@@ -289,7 +289,9 @@ constraint outperformed ISNet and RR-ClArC in all four comparisons and had highe
 ISNet performed better with calipers outside the nodule (0.673) than inside it (0.561), as expected for a method that acts
 only outside the ROI; its in-ROI result varied strongly across folds (0.681, 0.637 and 0.365).
 
-\emph{Reproduced papers (their test designs).} EPVT \cite{yan2023epvt} reproduced on Bissoto's dermoscopy trap sets
+\emph{Reproduced papers (their test designs).} EPVT \cite{yan2023epvt} was chosen over its extension PLDG
+\cite{yan2025pldg}, whose authors report EPVT as the more robust of the two on these trap sets. EPVT reproduced on
+Bissoto's dermoscopy trap sets
 \cite{bissoto2022artifact} after an audit of its code (five seeds). At bias~1 the gap to the value read from the published
 figure was 0.0497 (0.696 vs 0.746): this met the widened tolerance of 0.05 by a margin of 0.0003, smaller than the
 approximate 0.005 uncertainty of reading a value from a figure, and would not have met the original 0.03; under the original tolerance EPVT would not have reproduced and
@@ -334,7 +336,7 @@ matched the published value within the tolerance (0.05; 0.03 in the initial regi
 reproduced papers carry a verdict.}\label{tab:repl}
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}}\toprule
 Paper (artifact) & Reproduction & Outcome\\\midrule
-EPVT, MICCAI 2023 \cite{yan2023epvt} (hair, rulers, gel) & reproduced (bias 1: within 0.05 by 0.0003; bias 0.9: within 0.03) & outperformed at both bias levels\\
+EPVT, MICCAI 2023 \cite{yan2023epvt}; extended as PLDG \cite{yan2025pldg} (hair, rulers, gel) & reproduced (bias 1: within 0.05 by 0.0003; bias 0.9: within 0.03) & outperformed at both bias levels\\
 RR-ClArC, AAAI 2024 \cite{dreyer2024hope} (invisible trigger) & reproduced (VGG-16 only within 0.05) & not outperformed (artifact has no location)\\
 Viviano et al., ICLR 2021 \cite{viviano2021saliency} (hospital or view; tube in the location experiment) & preliminary (1 seed) & original tests: no verdict; location experiment (3 seeds): masking's location effect supported, gain over their model not significant\\
 DISC, ICML 2023 \cite{wu2023disc} (hair) & not reproduced & descriptive: above our run of the official code\\
