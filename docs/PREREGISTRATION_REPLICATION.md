@@ -994,3 +994,42 @@ added after the bias-1 results were seen** (A39 and section 2 register none for 
     crossed seed × image bootstrap (section 2; one Poisson weight per image, shared by seeds, methods and positions); Holm as
     registered for the location test; tier and verdict reported (E-L1 to E-L3 judged on the registered epoch-selection table,
     A17 unchanged).
+
+**A44 (2026-11-28; P6b = PLDG registered; author's instruction "we need to reproduce and beat it"; recorded before any PLDG
+run).** PLDG (Yan et al., *Prompt-Driven Latent Domain Generalization for Medical Image Classification*, IEEE TMI 44(1):348–360,
+2025; arXiv 2401.03002) is added as **P6b**, an extension of P6 on the same trap sets.
+- **Why it was not run before:** both papers were read in full on 2026-11-18 (`third_party/epvt/SOURCE.md`). PLDG's own text
+  states that EPVT is more robust than PLDG on the trap sets ("EPVT exhibits greater robustness than our PLDG"; PLDG Fig. 8), so
+  EPVT was taken as the stronger comparator. PLDG is now run so that the claim is tested against it directly.
+- **Disclosure — results seen before this amendment:** every P6 result: ERM and EPVT at bias 1 and 0.9 (5 seeds), the arms'
+  test AUROC on the same test sets (bias 1: a 0.758, b 0.782, c 0.625, d 0.718; bias 0.9: a 0.795, b 0.806, c 0.687, d 0.754),
+  the A42 clean check, and every other result of the programme. **Arms b, c and d are not re-run:** their committed per-image
+  scores (`results/replication/epvt/arms/scores_test_bias1*.csv.gz`) are reused unchanged, because they do not depend on the
+  competitor. Only arm a (which uses PLDG's own network) is new.
+- **Code:** github.com/SiyuanYan1/PLDG @ `1dd999924e72e98b277fcbbd145e69db07993e13` (pinned 2026-11-18). Skin trainer
+  `domainbed/scripts/train_latent_epvt.py`, algorithm `Latent_EPVT`, dataset `DG_Dataset` (label-free: 4 pseudo-domains from
+  clustering at epochs 0 and 10, as released). Port only: paths to environment variables and the trap-set split (as P6's
+  `paths_port.patch`, `EPVT_SPLIT` = `<bias>_1`), the domain-folder names, activation checkpointing if memory requires it (P6
+  check repeated: identical loss and gradients). Patches in `third_party/pldg/`.
+- **Recipe — the paper wins over the code (standing rule, as P6):** ViT-B/16 ImageNet, AdamW lr 5e-6, weight decay 1e-2, batch
+  130, prompt length 4 (PLDG skin), 100 epochs, early stopping patience 22 on `val_bias_<b>_1` ROC-AUC, best-validation
+  checkpoint scored once on `test_bias_<b>_1`; the paper's training augmentation (the released trainer builds its training set
+  with `split='val'`, i.e. no augmentation; the paper describes flips, crop, rotation and colour jitter: EPVT's training
+  transform is used). **Epoch unit:** before any run, the machine reports how the released PLDG code defines an epoch and how
+  many steps 100 epochs is; the author confirms the reading before training (as A33 for EPVT).
+- **Runs:** bias 1 and bias 0.9, Bissoto split 1, seeds 0–4 (10 runs). Bias 1 first, seed 0 timed; if the 10 runs would exceed
+  ≈ 15 GPU-hours, the author is asked before continuing.
+- **Target and gate:** PLDG publishes its trap-set result only as a figure, as differences from ERM (Fig. 8 labels): bias 1
+  +6.13, bias 0.9 +2.43. With the digitised ERM values (65.3, 76.2; ±≈0.5), the targets are **PLDG 0.714 (bias 1) and 0.786
+  (bias 0.9)**. Gate per bias: |5-seed mean − target| ≤ **0.05** (A38, the programme's tolerance for every paper since
+  2026-11-20; registered here before any PLDG result). The gap is also reported against 0.03 (the original tolerance), as for
+  EPVT. Our ERM runs (A34, A39) are reported beside as the check that the benchmark matches the figure.
+- **Comparison (as A39):** arms a, b, c, d vs **our PLDG** (5 seeds) on test AUROC; crossed seed × image bootstrap
+  (`wtss.replication_stats.paired_bootstrap`, 10,000 replicates; arm a paired seed by seed, arms b, c, d paired with every PLDG
+  seed); **Holm family = 8** (4 arms × 2 bias levels); "beaten" = section 2 (higher mean, Holm-adjusted 95 % CI of the
+  difference above 0). Arm a: mask_cmc on the 768-d input of PLDG's classifier (prompted pass) on lesion-masked images, one
+  head per PLDG seed, C ∈ {0.01, 0.1, 1, 10} chosen on validation AUROC; lesion ROIs as A39 (rebuilt with the unchanged lesion
+  U-Net script if not present; the ROI source table must match `results/replication/epvt/arms/roi_sources.csv`).
+  **If a bias level fails the gate,** its comparisons are second-tier (descriptive, vs our run of the official code).
+- **Reported, not part of the verdict (as A42):** each method's AUROC on the bias-0 test with the bias-1 and bias-0.9 models.
+- **Outside scope:** PLDG's out-of-distribution datasets (Derm7pt, PAD-UFES-20, PH2); not registered here.
