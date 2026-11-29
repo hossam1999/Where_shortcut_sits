@@ -1210,3 +1210,20 @@ P6 result; no PLDG run of ours.
   seeds) is reported as such and carries no verdict.
 - **If the cap is not reached,** A44 runs complete and the Holm family of 8 applies. The A50 descriptive comparison stays reported
   beside the formal one.
+
+**A54 (2026-11-30; P6b machine 4 runs unattended; author's pre-decisions replacing A53's "ask the author" points; recorded before
+any PLDG run).** No PLDG result has been seen.
+- **No questions before 08:00 UTC (10:00 Egypt).** Every stop point is decided here; the machine records each decision in STATUS
+  and continues. If a step cannot be done as written, it records why in STATUS, skips only that step and continues with every
+  step that does not depend on it.
+- **Memory:** batch 130 fp32 without activation checkpointing if it fits; otherwise with checkpointing after the identity check
+  (as P6). If the identity check fails, checkpointing is not used and the run is reported as blocked.
+- **Budget:** bias-1 seeds 0–4 are always completed (hard limit US$12 including bandwidth). Bias-0.9 seeds then start only while
+  the cumulative spend plus the measured cost of one more run stays ≤ US$10. Partial bias 0.9 follows A53.
+- **Gate and comparison:** the gate is computed and written to STATUS and `results/replication/pldg/gate.md`, then the
+  comparison runs without waiting, with the verdict rule fixed in A44/A53 (pass → formal; fail → second-tier, descriptive).
+- **Speed (engineering only; no change to the mathematics, numerics or recipe):** DataLoader workers sized to the CPU,
+  pinned memory, persistent workers and prefetching; data download and environment set-up in parallel; arm-a feature
+  extraction for finished seeds runs beside the next training run only if that run's step time stays within 10 % of its solo
+  speed. **Not allowed:** mixed precision, TF32, changed batch size, image size, augmentation, epochs, patience or any other
+  setting. Step time with and without each change is recorded.
