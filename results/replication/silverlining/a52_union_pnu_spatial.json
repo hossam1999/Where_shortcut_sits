@@ -1,6 +1,10 @@
 {
  "setting": "pnu_spatial",
- "note": "debiaser = the released-code run's best.pth (same training); union per Eq. 6/13",
+ "note": "debiaser = the released-code run's best.pth (same training); union per Eq. 6/13; letter coverage = share of the drawn letter's pixels inside the masked patches (spatial: image patches; spectral: the union is in the frequency domain, so pixel coverage is not meaningful and is reported for reference only)",
+ "letter_pixels": {
+  "R": 127,
+  "L": 64
+ },
  "runs": {
   "spatial_seed10": {
    "k": 2,
@@ -25,6 +29,10 @@
    "class_counts": {
     "0": 1214,
     "1": 3494
+   },
+   "letter_pixel_coverage": {
+    "R": 0.5196850393700787,
+    "L": 0.109375
    }
   },
   "spectral_seed10": {
@@ -46,7 +54,8 @@
    "class_counts": {
     "0": 1214,
     "1": 3494
-   }
+   },
+   "letter_pixel_coverage": null
   },
   "spatial_seed11": {
    "k": 2,
@@ -71,6 +80,10 @@
    "class_counts": {
     "0": 1214,
     "1": 3494
+   },
+   "letter_pixel_coverage": {
+    "R": 0.5196850393700787,
+    "L": 0.0
    }
   },
   "spectral_seed11": {
@@ -91,7 +104,8 @@
    "class_counts": {
     "0": 1214,
     "1": 3494
-   }
+   },
+   "letter_pixel_coverage": null
   }
  }
 }

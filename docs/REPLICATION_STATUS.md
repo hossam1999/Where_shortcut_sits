@@ -1680,6 +1680,34 @@ cache) needs the author's reading.
   downloaded concept images are placed); linked into `$WTSS_DATA/disc/synthetic_concepts/`. No code change.
 - P9 queue: pnu_spatial seed 11 at the spectral debiaser; P9 runs slow by ≈ 9 % while a P8 job shares the GPU (SLVR-ERM 21.1 vs 19.3 min).
 
+### 2026-11-29 ~22:45 UTC — machine 3: A52 set-up and the author's decisions (recorded before any paper-version run)
+**Author's decisions (2026-11-30, on the A52 pre-training report):**
+- **Order A:** after the released-code P9 runs (≈ 16:00 UTC 30 Nov): P8 DISC faithfulness first (arm-feature jobs beside it), then
+  the A52 paper-version runs (3 settings), then the location variant (released, then paper version). DISC (3.4 GB) cannot share the
+  GPU with any SilverLining job (11.6–12.8 GB). Master chain rewritten accordingly (stopped and restarted while still waiting for
+  the P9 queue; `m3_master.sh`, `m3_p9_a52_queue.sh`).
+- **A52 implementation confirmed:** (1) the paper-version spatial and spectral cleaning reuse the released runs' trained debiasers
+  (`best.pth` copied into `/workspace/runs/slvr_a52[_loc]/`); only the "Both" variant's spatial debiaser is retrained, on the
+  paper-cleaned spectral data; (2) spectral reference images: a different-class unbiased training image for training images
+  (Supp. B.3), a random-class one for validation and test images. ERM (no cleaning) is not rerun; its gate row is the released run's.
+- **No change to k, the patch rule or anything else** because the union misses the "L": reported as found.
+**Implementation:** `third_party/silverlining/paper_cleaning.patch` (new `engine/slvr_paper.py` + hooks in `z6_silver_lining.py`,
+active only with `SLVR_PAPER_CLEAN=1`), applied in a separate clone `silverlining_a52` (registered copy untouched). Unit tests
+(`scripts/replication/p9_paper_cleaning_test.py`, 9 pass): identical spatial mask on every image, exactly the union patches;
+spectral blend confined to the union patches (and, after the real-part inverse FFT, their point-mirrored frequencies, as in the
+released code); validation / test cleaning identical with the bias label removed or poisoned and with the image's own class
+flipped; the union reads only training images and their class labels.
+**Pre-training report — pnu_spatial** (`results/replication/silverlining/a52_union_pnu_spatial.json`; grid 16 × 16 patches of
+14 px; letters "R" 127 px, "L" 64 px as their code draws them):
+| debiaser | class 0 top-k | class 1 top-k | union | masked fraction of each image | "R" pixels covered | "L" pixels covered |
+|---|---|---|---|---|---|---|
+| spatial seed 10 | 34, 94 | 62, 95 | 34, 62, 94, 95 | 1.56 % | 52 % | 11 % |
+| spatial seed 11 | 34, 229 | 247, 248 | 34, 229, 247, 248 | 1.56 % | 52 % | 0 % |
+| spectral seed 10 | 50 | 136 | 50, 136 | 0.78 % (frequency domain) | — | — |
+| spectral seed 11 | 136 | 136 | 136 | 0.39 % (frequency domain) | — | — |
+Example cleaned images sent to the author (not committed). The other settings, seed 12 and the location variant are reported when
+their released debiasers exist.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)

@@ -6,7 +6,8 @@
 #   2. in parallel: lane A = P8 DISC faithfulness (waits for the ERM phase via the queue's lock, then DISC 1->5);
 #                   lane B = arms b, c, d features for pnu_spatial, pnu_spectral, pnu_both and pnu_spatial_loc, primary template ROI
 #                            then the secondary per-image ROI (the location arms need only the location renders);
-#   3. after both lanes: the location variant's own runs (their methods; 12.8 GB, alone).
+#   3. after both lanes (author 2026-11-30, order A): the A52 paper-version runs (3 settings), then the location variant's
+#      released-code runs, then its A52 paper-version runs (all SilverLining jobs alone: 11.6-12.8 GB).
 # Arm a features, heads, gates and comparisons are run by hand after each gate is reported.
 #   nohup scripts/replication/m3_master.sh > /workspace/logs/m3_master.log 2>&1 &
 export WTSS_DATA=${WTSS_DATA:-/workspace/data}; R=/root/Where_shortcut_sits; Q=$R/scripts/replication; V=$R/.venv/bin/python
@@ -24,5 +25,10 @@ arms(){ # setting roi
 for roi in template perimage; do for s in pnu_spatial pnu_spectral pnu_both pnu_spatial_loc; do arms $s $roi || exit 1; done; done
 log "lane B (arm features) done; waiting for lane A (P8)"
 wait $LANE_A; log "P8 faithfulness queue ended: $(tail -1 /workspace/logs/m3_p8_faith.log)"
+$Q/m3_p9_a52_queue.sh pnu_spatial pnu_spectral pnu_both > /workspace/logs/m3_p9_a52_queue.log 2>&1
+grep -q P9_A52_QUEUE_DONE /workspace/logs/m3_p9_a52_queue.log || { log "FAILED A52 queue"; exit 1; }; log "A52 queue (3 settings) done"
 $Q/m3_p9_loc_queue.sh > /workspace/logs/m3_p9_loc_queue.log 2>&1; grep -q P9_LOC_QUEUE_DONE /workspace/logs/m3_p9_loc_queue.log || { log "FAILED loc queue"; exit 1; }
-log "loc queue done"; log M3_MASTER_DONE
+log "loc queue done"
+$Q/m3_p9_a52_queue.sh pnu_spatial_loc > /workspace/logs/m3_p9_a52_loc_queue.log 2>&1
+grep -q P9_A52_QUEUE_DONE /workspace/logs/m3_p9_a52_loc_queue.log || { log "FAILED A52 loc queue"; exit 1; }; log "A52 loc queue done"
+log M3_MASTER_DONE
