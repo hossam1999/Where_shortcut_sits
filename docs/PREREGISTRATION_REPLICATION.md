@@ -1195,3 +1195,18 @@ ERM 0.0000); the cleaned-image statistics below. No other P9 test result.
 - **Scope and order:** the paper-version runs (≈ 30–40 GPU-hours) are queued after the registered released-code runs; P8 DISC
   faithfulness continues beside them as now. The authors are asked which version produced Table 1
   (`docs/EMAIL_DRAFT_SILVERLINING.md`); a reply is recorded but does not change this rule.
+
+**A53 (2026-11-30; P6b PLDG un-deferred on a separate machine with a budget cap; author's decision; recorded before any PLDG
+training run).** Seen before this amendment: the A50 published-value comparison (our arms vs PLDG's published values) and every
+P6 result; no PLDG run of ours.
+- **Machine 4 (separate from machine 3):** one RTX 3090 24 GB. PLDG runs **without activation checkpointing** if batch 130 fits
+  in fp32 (the authors used 24 GB RTX 3090s); otherwise with checkpointing as P6 (identity check repeated).
+- **Order and cap:** bias 1 seeds 0–4 first, then bias 0.9 seeds 0–4, everything else as A44, A45 and A49 (clustering as
+  released). **Budget cap: US$10 of machine time, bandwidth included.** Seed 0 is timed first; if the projected cost of the
+  remaining bias-1 seeds would exceed the cap, the author is asked before continuing.
+- **If the cap stops the programme before bias 0.9 is complete:** bias 1 is analysed as registered (gate on its 5-seed mean,
+  arms a–d vs our PLDG, crossed bootstrap). Bias 0.9 keeps the A50 descriptive published-value comparison, and the Holm family
+  shrinks to the comparisons actually run (4 instead of 8), stated with the verdict. A partially completed bias 0.9 (fewer than 5
+  seeds) is reported as such and carries no verdict.
+- **If the cap is not reached,** A44 runs complete and the Holm family of 8 applies. The A50 descriptive comparison stays reported
+  beside the formal one.
