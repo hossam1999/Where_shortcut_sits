@@ -1661,6 +1661,25 @@ cache) needs the author's reading.
   (unpatched clone): max |diff| = 0 on fit / val / test_counter; pnu_spectral, pnu_both still running.
 - Master chain waiting for the P9 queue. Disk 39 GB free.
 
+### 2026-11-29 ~21:20 UTC — machine 3: parallel lanes (author: "when it is possible make parallel experiments to finish faster")
+- **Pixel-match check complete:** their loader vs our renders, every image of fit / val / test_counter: pnu_spatial_loc (location clone,
+  template centroids), pnu_spatial, pnu_spectral, pnu_both (unpatched running clone): **max |diff| = 0 everywhere**; the three
+  original settings are unchanged by the location patch.
+- **GPU memory measured** (RTX 4060 Ti, 16,380 MiB; scratch roots only, never the faithfulness root): P9's own runs 11.6 GB (ERM on
+  cleaned data) to 12.5–12.8 GB (debiasers); P8 ERM (ResNet-50, batch 16) 2.1 GB; **P8 DISC 3.4 GB** (3.1 GB with
+  `expandable_segments`; a scratch DISC epoch ran out of memory when P9 entered its spectral debiaser — the P9 run was unaffected,
+  checked). So DISC cannot share the GPU with P9's own runs; the P8 ERM runs and our small arm-feature jobs can.
+- **Started now beside P9 (21:12):** the five P8 faithfulness ERM runs (`PHASE=erm m3_p8_faith_queue.sh`; their commands; ERM trap
+  set 1 builds the shared cache, A49). The queue holds a lock, so the master chain's later call waits and skips finished runs.
+- **Master chain rewritten** (stopped while waiting for the P9 queue): after the P9 queue, lane A = P8 DISC 1→5 beside lane B = arms
+  b, c, d features for pnu_spatial, pnu_spectral, pnu_both and pnu_spatial_loc (template, then per-image ROI); then the location
+  variant's own runs alone. Order relative to A50: P8's runs now overlap P9 (author's instruction for speed); no rule, setting or
+  scoring changes.
+- **Setup fix found by the scratch run (before any faithfulness DISC run):** DISC reads `<concept_img_folder>/metadata.json`, which
+  ships in the repository's `synthetic_concepts/` folder (their `isic.sh` points `--concept_img_folder` at that folder, where the
+  downloaded concept images are placed); linked into `$WTSS_DATA/disc/synthetic_concepts/`. No code change.
+- P9 queue: pnu_spatial seed 11 at the spectral debiaser; P9 runs slow by ≈ 9 % while a P8 job shares the GPU (SLVR-ERM 21.1 vs 19.3 min).
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
