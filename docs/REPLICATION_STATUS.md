@@ -1618,6 +1618,21 @@ cache) needs the author's reading.
   Spatial, Spectral, Both (debiaser → clean → ERM on cleaned data). Each run selects on clean-validation AUROC and scores test and
   test_counter once.
 
+### 2026-11-29 ~17:50 UTC — machine 3: P9 open points (proposed readings, recorded before any P9 test score is read; author to confirm)
+1. **"Best SilverLining variant per setting"** (A47 comparison target and arm a's network): the variant with the highest 3-seed
+   mean of the selection metric (best clean-validation AUROC, A49), not by test.
+2. **Arm a input:** lung-masked images (as P6 arm a: masked images through their pipeline), here the variant's **cleaned**
+   images (their classifier is trained and scored on cleaned images), outside the lungs filled as arm b's masking.
+3. **Empty PSPNet masks** (83 train / 9 val / 1 test images): the ROI falls back to the whole image for the masking arms (b, d,
+   a, masking alone), counted and reported; no image is dropped (the paper's test set stays intact).
+4. **Arm flags** from the bias label (A47): marker = bias 1 or 3, brightness = bias 2 or 3; within-class mean differences need
+   both flag values in each class of the fit set (≥ 3 images, A13 rule), so pnu_spatial / pnu_spectral have one flag and pnu_both
+   one combined flag (marker and brightness always co-occur there: bias 3 or 0).
+5. **Location variant letters:** "R" (class 0) at the centroid of the lung on the image's left (PSPNet "Right Lung", the patient's
+   right — the side the corner "R" marks), "L" (class 1) at the centroid of the image-right lung (PSPNet "Left Lung"); text box
+   centred on the centroid, same font and size as theirs. If that lung's mask is empty, the centroid of the union is used; if the
+   union is empty too, the image keeps the corner position (counted).
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
