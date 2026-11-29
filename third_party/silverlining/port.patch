@@ -1,0 +1,81 @@
+diff --git a/constants.py b/constants.py
+index 9d2f015..8a5aa6b 100644
+--- a/constants.py
++++ b/constants.py
+@@ -1,6 +1,8 @@
+ # REDACTED FOR ANONYMITY
+-CHKPT_PATH = ''
+-PNU_DIR = ''
++# port (WTSS P9): paths from environment variables
++import os
++CHKPT_PATH = os.environ.get('SLVR_CHKPT_PATH', '')
++PNU_DIR = os.environ.get('SLVR_PNU_DIR', '')
+ MIMIC_DIR = ''
+ CXP_DIR = ''
+ CIFAR10_DIR = ''
+diff --git a/dataloaders/animals_dataset.py b/dataloaders/animals_dataset.py
+index 14f2faa..815d3eb 100644
+--- a/dataloaders/animals_dataset.py
++++ b/dataloaders/animals_dataset.py
+@@ -11,7 +11,10 @@ from sklearn.utils.class_weight import compute_class_weight
+ from sklearn.model_selection import train_test_split
+ import torchmetrics
+ from tqdm import tqdm
+-from engine_miccai import utils
++try:  # port (WTSS P9): engine_miccai is not in the release (Animals dataset only)
++    from engine_miccai import utils
++except ImportError:
++    utils = None
+ import constants
+ 
+ 
+diff --git a/engine/z5_silver_lining.py b/engine/z5_silver_lining.py
+index 42f80c3..e7000df 100644
+--- a/engine/z5_silver_lining.py
++++ b/engine/z5_silver_lining.py
+@@ -10,7 +10,7 @@ import torchmetrics
+ import constants
+ from engine.base_classifier import ERMClassifier
+ from engine import networks,networks_bias,slvr_utils,dl_utils,utils
+-from dataloaders import xray_2cl_dataset,pnu_dataset,animals_dataset
++from dataloaders import pnu_dataset,animals_dataset  # port (WTSS P9): xray_2cl_dataset is not in the release
+ 
+ 
+ class SpatialDebiaser(ERMClassifier):
+diff --git a/engine/z6_silver_lining.py b/engine/z6_silver_lining.py
+index 42f80c3..e7000df 100644
+--- a/engine/z6_silver_lining.py
++++ b/engine/z6_silver_lining.py
+@@ -10,7 +10,7 @@ import torchmetrics
+ import constants
+ from engine.base_classifier import ERMClassifier
+ from engine import networks,networks_bias,slvr_utils,dl_utils,utils
+-from dataloaders import xray_2cl_dataset,pnu_dataset,animals_dataset
++from dataloaders import pnu_dataset,animals_dataset  # port (WTSS P9): xray_2cl_dataset is not in the release
+ 
+ 
+ class SpatialDebiaser(ERMClassifier):
+diff --git a/train.py b/train.py
+index 86a7d29..2818be3 100644
+--- a/train.py
++++ b/train.py
+@@ -3,7 +3,10 @@ from engine import z0_sampling_interventions
+ from engine import z1_loss_interventions
+ from engine import z2_arch_interventions
+ from engine import z3_two_stage_interventions
+-from engine import z4_data_level_interventions
++try:  # port (WTSS P9): z4 imports engine_miccai, which is not in the release (MaskTune/LISA only)
++    from engine import z4_data_level_interventions
++except ImportError:
++    z4_data_level_interventions = None
+ from engine import z6_silver_lining
+ 
+ 
+@@ -24,6 +27,7 @@ if __name__=='__main__':
+     parser.add_argument('--mul_factor',type=int,default=1)
+     parser.add_argument('--warm_start',type=str,default=False)
+     parser.add_argument('--pretrained',type=str,default=False)
++    parser.add_argument('--in_channel',type=int,default=3)  # port (WTSS P9): read by base_classifier.setup_model, never defined
+ 
+ 
+     # erm

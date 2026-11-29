@@ -1547,6 +1547,61 @@ c. **Backbone / preprocessing / data — no port error.** torchvision `vit_b_16(
 - The 3-seed script was re-run once to add a per-seed table to its report; its bootstrap seed is fixed and the expectations
   file is byte-identical to the first run.
 
+### 2026-11-29 ~16:50 UTC — machine 3: set-up for A44–A48 (PLDG, DISC faithfulness, SilverLining, Ada-ABC); FIRST REPORT, waiting for the author
+**Hardware / software (machine 3, Vast.ai container):** NVIDIA GeForce **RTX 4060 Ti 16 GB** (Ada, compute capability 8.9),
+driver 595.99.02 (CUDA 13.2), AMD EPYC 7402 (48 threads), 62 GB RAM, 115 GB disk. `$WTSS_DATA=/workspace/data`.
+- Ours (`.venv`): Python 3.12.16, torch 2.11.0+cu128 (cuDNN 9.19), torchvision 0.26.0, timm 1.0.30, scikit-learn 1.9.1,
+  TorchXRayVision 1.5.4, numpy 2.5.2 (`requirements.txt`; installed with uv, `--index-strategy unsafe-best-match` because the
+  cu128 index shadows tqdm).
+- PLDG (`/workspace/envs/pldg`): Python 3.10.22, torch 2.11.0+cu128, timm 0.4.12, scikit-learn 1.2.1, pandas 1.5.3
+  (`third_party/pldg/SOURCE.md`).
+- DISC (`/workspace/envs/disc`): Python 3.10.22, torch 2.11.0+cu128, numpy 1.23.5, scikit-learn 1.2.2, transformers 4.28.1.
+- SilverLining (`/workspace/envs/silverlining`): Python 3.12.16, **torch 2.3.0+cu121, torchvision 0.18.0 = their tested versions**
+  (runs on this GPU).
+- Pinned code (before any run): PLDG `1dd9999`, EPVT `8d46593` (+ both patches), DISC `d9865a8` (+ `torch2_port.patch`),
+  SilverLining `785feb6` (HEAD), Ada-ABC `f7c2e0d` (HEAD), Bissoto `54b20fb`.
+
+**Data counts.**
+- ISIC 2019 (25,335 files): listing hash **identical** to `docs/DATA_MANIFEST.md` (`7ce2d67e…`).
+- ISIC 2018 Task 1-2 input + Task 1 masks: 2,594 images + 2,594 masks + 4 licence/attribution files = 5,192 files,
+  11,264,158,200 bytes; manifest 5,194 / 11,264,158,204 (2 files of 2 bytes absent; not images or masks).
+- HAM10000 segmentations: 10,015 masks + metadata + 1 `__MACOSX` file = 10,017 files, 11,655,511 bytes; manifest 10,018 /
+  11,655,513 (again 1 two-byte file absent).
+- Bissoto ISIC 2019 trap sets (grouped by `p6_epvt_group.py`, unchanged): bias 1 split 1 train 12,359 (clean 3,197, dark corner
+  1,419, gel bubble 1,451, hair 5,942, ruler 350), val 2,059, test 6,181 (= `third_party/epvt/SOURCE.md`); bias 0.9 split 1
+  train 12,382, val 2,063, test 6,154. All images resolve.
+- DISC ISIC archive: 2,594 JPEGs, all MD5-identical to ISIC 2018; trap sets 1–5: train 1,822 / val 259 / test 772 each (2,594
+  rows = the 2,594 images in every set). DISC concept bank: 224 concepts.
+- PneumoniaMNIST 224 px: train 4,708 (1,214 / 3,494), val 524 (135 / 389), test 624 (234 / 390).
+- NIH ChestX-ray14 for Ada-ABC DbP: `Data_Entry_2017_v2020.csv` covers all 2,450 DbP images (train 1,550 / val 300 / test 600;
+  pneumothorax 550 / 100 / 200, healthy 1,000 / 200 / 400, labels agree with NIH). **No NIH image archive fetched**: the drain
+  column cannot be rebuilt (below), so step 6's image fetch is on hold. NEATX: 3,543 NIH pneumothorax images.
+
+**Step 8 — PLDG (A44 epoch-unit check):** `third_party/pldg/SOURCE.md`. Epoch = `int(len(train) / 130)` steps = 95 at bias 1 and at
+0.9 → 100 epochs = `--steps 9501`; patience counts validation evaluations (one per epoch), released 200, paper 22; prompt
+length 4; 4 pseudo-domains; clustering at epochs 0 and 10 as released (paper: once, at epoch 5 — flagged). The released
+trainer already uses EPVT's training transform (correction of `third_party/epvt/SOURCE.md`). Checkpointing check: identical
+losses, gradients within GPU non-determinism (1.89e-5 vs 1.33e-5 plain/plain). Smoke test on the trap-set split runs end to
+end. **Timing: ≈ 5.3 s/step (GPU-bound) → ≈ 14.6 h per 100-epoch run; 10 runs ≤ ≈ 146 GPU-h → over A44's ≈ 15 GPU-h: the
+author is asked before any PLDG run.**
+
+**Step 9 — SilverLining (A47):** `third_party/silverlining/SOURCE.md`. 224 px, patch 14 (code 7), K 1/128 spatial / 1/256 spectral
+(code 1/128), β 0.95 (code alpha 0.5), 20 epochs (code 15); AdamW 1e-3, batch 64, ResNet-18 from scratch (code). The release
+does not run without a port (missing modules, undefined `args.in_channel`, empty `PNU_DIR`). Validation carries the same-class
+shortcut (A47 says opposite). Table 1's metric = `auc_b<k>` on the counter test. Smoke test (1 epoch): ERM and SLVR (Spatial)
+run end to end; the released patch 7 runs out of memory on 16 GB, patch 14 fits (12.8 GB).
+
+**Step 10 — Ada-ABC (A48): STOPPED.** The released CSVs have no `drain` column. NEATX covers 0 of the 2,450 DbP images (0
+patients). The Oakden-Rayner (2020) labels are not public, and 235 / 51 / 103 of the train / val / test pneumothorax images are
+outside NIH's test list they were made for. Table 1's 500 / 50 / 50 / 50 / 100 / 100 cannot be checked. Per A48: stop; the
+authors are to be asked for the column (`third_party/adaabc/SOURCE.md`).
+
+**Step 11 — DISC (A46):** `scripts/isic.sh` lists DISC (GROUP=1) first, then ERM (GROUP=5), then ERM + aug (GROUP=5), all with one
+`--root_dir`; DISC 1 needs ERM 1's model, so the file cannot run top to bottom and "their order" (which run builds the shared
+cache) needs the author's reading.
+
+**Nothing has been trained beyond smoke and timing tests; no test set has been scored.** Waiting for the author.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)

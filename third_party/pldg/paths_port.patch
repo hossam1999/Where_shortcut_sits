@@ -1,0 +1,88 @@
+diff --git a/domainbed/clustering/domain_split.py b/domainbed/clustering/domain_split.py
+index 267357f..1bd05af 100644
+--- a/domainbed/clustering/domain_split.py
++++ b/domainbed/clustering/domain_split.py
+@@ -8,7 +8,10 @@ import os
+ import numpy as np
+ import pickle
+ # import gzip, cPickle
+-from tsne import bh_sne
++try:  # port: tsne==0.3.1 does not build on Python 3.10; bh_sne is only called when save_tsne=True (hard-coded False)
++    from tsne import bh_sne
++except ImportError:
++    bh_sne = None
+ import matplotlib.pyplot as plt
+ def calc_mean_std(feat, eps=1e-5):
+     # eps is a small value added to the variance to avoid divide-by-zero.
+diff --git a/domainbed/networks.py b/domainbed/networks.py
+index ba7f456..d39599a 100644
+--- a/domainbed/networks.py
++++ b/domainbed/networks.py
+@@ -1,6 +1,8 @@
++import os
+ from typing import Callable
+ from functools import partial
+ import torch
++import torch.utils.checkpoint
+ import torch.nn as nn
+ import torch.nn.functional as F
+ import torchvision.models
+@@ -331,6 +333,19 @@ class EncoderBlock(nn.Module):
+         return x + y
+ 
+ 
++def _checkpoint_blocks(layers):
++    """Recompute each encoder block in the backward pass instead of storing its activations (16 GB GPU). The block's forward
++    is wrapped in place, so parameter names (and saved checkpoints) are unchanged. torchvision ViT-B/16 blocks have dropout 0
++    and no BatchNorm, so outputs and gradients are those of the plain block. (Same port as EPVT, third_party/epvt.)"""
++    for blk in layers:
++        f = blk.forward
++        def fwd(x, f=f, blk=blk):
++            if torch.is_grad_enabled():   # not blk.training: their clustering leaves the network in eval() mode; blocks have no dropout
++                return torch.utils.checkpoint.checkpoint(f, x, use_reentrant=False)
++            return f(x)
++        blk.forward = fwd
++
++
+ class ViT(nn.Module):
+     """
+     ViT: Visual Identity Transformation
+@@ -360,6 +375,8 @@ class ViT(nn.Module):
+             self.network = torchvision.models.vit_b_16(pretrained=True, attention_dropout=hparams["attention_dropout"])
+             del self.network.heads
+             self.network.heads = Identity()
++            if os.environ.get("PLDG_GRAD_CKPT") == "1":   # port: activation checkpointing (identical math, see SOURCE.md)
++                _checkpoint_blocks(self.network.encoder.layers)
+         self.hook_handlers = []
+         self.layers_dict = {}
+         self.outputs_dict = {}
+diff --git a/domainbed/scripts/train_latent_epvt.py b/domainbed/scripts/train_latent_epvt.py
+index 91d94d2..d317f3c 100644
+--- a/domainbed/scripts/train_latent_epvt.py
++++ b/domainbed/scripts/train_latent_epvt.py
+@@ -128,11 +128,12 @@ if __name__ == "__main__":
+     batch_size_eval = 128 if args.dataset != "DomainNet" else 128
+     eval_class = FastDataLoader if args.dataset != "DomainNet" else dataloader
+     ###eval dataset and test dataset
+-    eval_root='/mount/neuron/Lamborghini/dir/pythonProject/TMI/PLDG/data_proc/'
+-    imfolder='/mount/neuron/Lamborghini/dir/pythonProject/TMI/PLDG/domainbed/data/ISIC2019_train/'
++    eval_root=os.environ['PLDG_EVAL_ROOT']   # port: paths and trap-set split from the environment (as EPVT paths_port.patch)
++    imfolder=os.environ['PLDG_IMFOLDER']
++    split=os.environ.get('PLDG_SPLIT','0_1')
+ 
+-    test_df = pd.read_csv(eval_root+'test_bias_0_1.csv')
+-    val_df=pd.read_csv(eval_root+'val_bias_0_1.csv')
++    test_df = pd.read_csv(eval_root+'test_bias_'+split+'.csv')
++    val_df=pd.read_csv(eval_root+'val_bias_'+split+'.csv')
+     val = datasets.MelanomaDataset(df=val_df,
+                           imfolder=imfolder)
+ 
+@@ -193,7 +194,7 @@ if __name__ == "__main__":
+         # create the folder if it does not exist
+         os.makedirs(exp_file)
+     last_results_keys = None
+-    es_patience = 200  # Early Stopping patience - for how many epochs with no improvements to wait
++    es_patience = int(os.environ.get('PLDG_PATIENCE', 200))  # port: paper's patience 22 via PLDG_PATIENCE (A44). Early Stopping patience - for how many epochs with no improvements to wait
+     best_val = 0  # Best validation score within this fold
+     patience = es_patience  # Current patience counter
+     for step in range(start_step, n_steps):

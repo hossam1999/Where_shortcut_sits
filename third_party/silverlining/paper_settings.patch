@@ -1,0 +1,11 @@
+--- a/engine/z6_silver_lining.py
++++ b/engine/z6_silver_lining.py
+@@ -22,7 +22,7 @@
+         if '95' in self.dataset:
+             self.model = networks_bias.BiasLearner(num_classes=args.num_classes,num_bias_classes=args.num_bias_classes,in_channel=3,img_sz=32,patch_size=2,num_attn_layers=1,num_heads=1,mlp_ratio=1)
+         elif 'pnu' in self.dataset:
+-            self.model = networks_bias.BiasLearner(num_classes=args.num_classes,num_bias_classes=args.num_bias_classes,in_channel=3,img_sz=224,patch_size=7,num_attn_layers=3,num_heads=4,mlp_ratio=1)
++            self.model = networks_bias.BiasLearner(num_classes=args.num_classes,num_bias_classes=args.num_bias_classes,in_channel=3,img_sz=224,patch_size=14,num_attn_layers=3,num_heads=4,mlp_ratio=1)
+         elif 'chexpert' in self.dataset or 'mimic' in self.dataset:
+             self.model = networks_bias.BiasLearner(num_classes=args.num_classes,num_bias_classes=args.num_bias_classes,in_channel=3,img_sz=224,patch_size=7,num_attn_layers=3,num_heads=4,mlp_ratio=1)
+ 

@@ -93,3 +93,8 @@ The first OOM'd attempts (20:11 beside P4's arm-a feature pass; 21:33 alone) lef
 Their `forward_prompt` (`algorithms.py:2106–2109` @ 8d46593) draws x_i, x_j, y_i, y_j from four separate
 `random_pairs_of_minibatches` calls; the paper (p. 5, Eq. 3) trains x_mix against its own pair's labels. Changed to one pairing
 per step (`mixup_eq3.patch`); verification in `docs/P6_EPVT_AUDIT.md` §4. The A33 runs used the released version.
+
+## Correction (machine 3, 2026-11-29, before any PLDG run)
+"PLDG skin path", quirk "its training set is built with `split='val'`, so no training augmentation is applied": wrong. PLDG's
+`my_dataloader` (`domainbed/dataloader.py:15–16` @ 1dd9999) copies that dataset and calls `set_transform('train')`, so training
+batches get EPVT's training transform. Details: `third_party/pldg/SOURCE.md`.

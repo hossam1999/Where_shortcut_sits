@@ -24,3 +24,17 @@ sets) until an amendment registers the comparison.
   hard-codes `id_val=True`: val = 20 % of the trap-set test CSV (154), test = 80 % (618), train = full train CSV (1,822).
 - **A37 (usage):** one `--root_dir` per trap set (`$WTSS_DATA/disc/isic_set<k>/`), because `ISICDataset` caches transformed
   images at `<root_dir>/features/feature_mat.npy` without the trap-set id (their `scripts/isic.sh` shares one root).
+
+## Machine 3 (2026-11-29; A46 faithfulness gate) — set-up only, no run yet
+- Code: https://github.com/Wuyxin/DISC @ `d9865a86a79c84abcdf1606bb6e2943924d4aab0` (= `d9865a8`), `torch2_port.patch` applied (applies
+  cleanly). Env `/workspace/envs/disc`: Python 3.10.22, torch 2.11.0+cu128, torchvision 0.26.0, numpy 1.23.5, pandas 2.0.1,
+  scikit-learn 1.2.2, transformers 4.28.1, diffusers 0.16.1 (their `requirements.txt` minus the torch, conda-only mkl and
+  `typing_extensions==4.5.0` pins; torch 2.11 needs typing-extensions ≥ 4.10).
+- Data: their ISIC archive (Drive `1Os34EapIAJM34DrwZMw2rRRJij3HAUDV`, 11.2 GB) → `$WTSS_DATA/disc/isic`: 2,594 JPEGs, **all 2,594
+  MD5-identical** to ISIC 2018 Task 1-2 input (replaced by symlinks to those files), 15 trap-set CSVs. Concept bank: their two
+  Drive zips, downloaded with gdown 6.5.2 (their pinned gdown 4.7.1 fails on Drive's confirmation page), extracted with the
+  logic of `concept_bank/download.py` → `$WTSS_DATA/disc/synthetic_concepts`.
+- **Script order (`scripts/isic.sh` @ d9865a8):** block 1 (lines 1–7) = DISC, `GROUP=1`, which needs `--erm_path …trapset_id=1/
+  best_model.pth`; block 2 (lines 10–13) = ERM, `GROUP=5`; block 3 (lines 16–19) = ERM + aug, `GROUP=5`. All use `--root_dir
+  $ROOT/data/isic/`. The file cannot be executed top to bottom (DISC 1 needs ERM 1, which the file never runs as written), so
+  "their script order" has to be read; see `docs/REPLICATION_STATUS.md` (2026-11-29) for the options put to the author.
