@@ -1033,3 +1033,77 @@ run).** PLDG (Yan et al., *Prompt-Driven Latent Domain Generalization for Medica
   **If a bias level fails the gate,** its comparisons are second-tier (descriptive, vs our run of the official code).
 - **Reported, not part of the verdict (as A42):** each method's AUROC on the bias-0 test with the bias-1 and bias-0.9 models.
 - **Outside scope:** PLDG's out-of-distribution datasets (Derm7pt, PAD-UFES-20, PH2); not registered here.
+
+**A45 (2026-11-29; addendum to A44, P6b = PLDG; author's instruction; recorded before any PLDG run).** PLDG uses no artifact
+labels; arms a, b and d use them (training only). Reported with every PLDG verdict: (i) the **information-matched comparison**
+is **arm c (U-MtE, label-free) vs PLDG**, inside the same Holm family of 8; (ii) a win by a labelled arm is stated as using
+information PLDG does not use. Arm c's test AUROC on these test sets is already known (0.625 / 0.687, below PLDG's published
+0.714 / 0.786); a loss of arm c is reported as such.
+
+**A46 (2026-11-29; P8 = DISC, faithfulness gate; author's instruction "try to make DISC a formal win"; recorded before any run
+described here).** Under A37 DISC failed its gate (ERM 0.507 vs 0.364, DISC 0.489 vs 0.551, correct one-cache-per-set data). The
+pre-specified A37 reading is that the published numbers come from the released code's shared image cache. That reading is now
+tested directly; the tolerance (0.05, A38) and the comparison are not changed.
+- **Disclosure — seen before this amendment:** every P8 result, including the second-tier comparison (arm b 0.736 vs DISC 0.489,
+  +0.247 [+0.204, +0.290]; arms a, c, d) and the invalid shared-cache runs ERM sets 2–3 (0.222, 0.350; ERM 1–3 mean 0.368).
+- **Faithfulness run (their released pipeline, bug included):** DISC's code at `d9865a8` with `torch2_port.patch` only, **one
+  shared `--root_dir` for all five trap sets in their `scripts/isic.sh` order**, so the cache is built by the first run, exactly
+  as their script does. ERM and DISC, trap sets 1–5, one run each (their single-run protocol), their commands, scored as A35.
+  The cache-building order is reported (which run built it).
+- **Faithfulness gate:** both 5-set means within 0.05 of the published values (ERM 0.364, DISC 0.551); the gap is also reported
+  against 0.03. **If it passes:** the published numbers are reproduced from the released code, and they are shown to depend on the
+  shared-cache bug. DISC is then **tier 1 with that caveat**, and the existing correct-cache comparison (A37 runs, A32/A35 rule,
+  Holm over 4, unchanged numbers) carries a formal verdict. **If it fails:** P8 stays second-tier; nothing else changes.
+- **Not done:** no new comparison, no re-run of our arms, no change of tolerance or metric. The verdict rule is the A32 one.
+  The decision to run this check was taken after the comparison results were known; this is stated with the verdict.
+
+**A47 (2026-11-29; P9 = SilverLining registered; author's instruction; recorded before any SilverLining run).** Unnikrishnan,
+Brudno and McIntosh, *SilverLining: Data-First Mitigation of Spatial and Spectral Shortcuts Without Introducing New
+Confounders*, WACV 2026. Code: github.com/theidentity/SilverLining_WACV2026 (commit pinned and recorded by the machine before any
+run). Seen before this amendment: the paper and its code only; no run of ours on its data.
+- **Benchmark (theirs, `dataloaders/pnu_dataset.py`, unchanged):** PneumoniaMNIST; settings `pnu_spatial` (a white "R" top-left
+  for class 0, "L" top-right for class 1, font = image side / 10), `pnu_spectral` (brightness ×1.1 for class 0, ×0.9 for class
+  1), `pnu_both`; shortcut on 95 % of training images; validation and counter-shortcut test: 50 % with the opposite-class
+  shortcut, 50 % clean. Metric: counter-shortcut test AUROC; 3 seeds, as the paper.
+- **Image size and recipe:** before any run, the machine reports which PneumoniaMNIST resolution, patch size and training
+  settings the released code and paper use (`PNU_DIR` is empty in the release); the author confirms before training.
+- **Reproduction gate (A38 tolerance 0.05, 3-seed means; Table 1):** SilverLining (Spatial) on `pnu_spatial` 0.93, (Spectral) on
+  `pnu_spectral` 0.97, (Both) on `pnu_both` 0.94; ERM 0.02 / 0.70 / 0.02 reported beside as the benchmark check. Each setting
+  passes or fails on its own.
+- **Comparison (per setting that passes):** each arm vs **the best SilverLining variant of our runs in that setting** (3 seeds);
+  crossed seed × image bootstrap (section 2), Holm over all arm × setting comparisons; "beaten" = section 2.
+- **Arms:** lung ROI = TorchXRayVision PSPNet lungs on the full-resolution image (as P1); a visual check of 40 images is reported
+  (paediatric radiographs). Artifact flags from the dataset's own bias label: marker (bias 1 or 3) and brightness (2 or 3); with
+  two flags, mask_cmc projects out the within-class mean differences of both. **a** mask_cmc on SilverLining's own trained
+  classifier features (best variant per setting); **b** DINOv2 ViT-B/14 @ 518 on lung-masked images + mask_cmc; **c** U-MtE
+  (label-free; the information-matched comparison, since SilverLining needs no shortcut labels); **d** EfficientNet-B0 trained on
+  lung-masked images (A20 recipe) + mask_cmc. Heads and C as A39 (validation only).
+- **Location variant (their benchmark, marker moved; confirmatory for the thesis, as the P1/P3 location tests):** `pnu_spatial`
+  with the same letters drawn at the centroid of the PSPNet lung mask (left lung for "R", right lung for "L"), everything else
+  unchanged. Run: ERM, the three SilverLining variants, ROI masking alone, arms a–d; 3 seeds. Reported: counter-shortcut AUROC
+  per method and the crossover [method(corner) − method(inside)]. Formal comparisons (arms vs best SilverLining variant) only if
+  the `pnu_spatial` gate passed; otherwise descriptive.
+
+**A48 (2026-11-29; P10 = Ada-ABC, drain benchmark registered; author's instruction; recorded before any Ada-ABC run).** Luo et
+al., *Mitigating medical dataset bias by learning adaptive agreement from a biased council*, Medical Image Analysis 105 (2025)
+103629; code github.com/LLYXC/Ada-ABC (commit pinned by the machine). Seen before this amendment: the paper (Tables 1–4) and the
+code; no run of ours on this split. **Scope: DbP only** (SbP, SeXbP and OL3I carry global biases without location).
+- **Data:** NIH ChestX-ray14 images listed in `dataset/csv/DbP-case1/{train,valid,test}.csv` (1,550 / 300 / 600). The released
+  CSVs lack the `drain` column their loader reads; drain labels per the paper come from Oakden-Rayner et al. (2020). Before any
+  training the machine reconstructs the drain column (Oakden-Rayner labels if obtainable; otherwise NEATX, zenodo 14944064) and
+  must reproduce Table 1 exactly: train pneumothorax with drain 500 / without 50 / healthy 1,000 (no drain); validation 50 / 50 /
+  200; test 100 / 100 / 400. If any count differs, stop and report (the authors are then asked for the column).
+- **Recipe (paper over `run.sh` where they differ):** DenseNet-121 from TorchXRayVision weights (their README's sigmoid edit),
+  Adam 1e-4, 50 epochs, **batch 64 (paper)**, λ = 1, 4 heads (Table 4), GCE q = 0.7, best overall validation AUROC; seeds 1, 2, 3.
+- **Gate (A38, 3-seed means, AUROC in %):** Ada-ABC w/o-drain 76.93 and overall 82.60, each within 5.0 points; ERM 75.43 /
+  81.46 reported beside as the benchmark check. Primary metric: **w/o-drain AUROC** (pneumothorax without drain vs healthy, the
+  bias-conflicting set); secondary: overall AUROC.
+- **Arms:** lung ROI = TorchXRayVision PSPNet lungs (as P1). **a** mask_cmc on Ada-ABC's DenseNet features (per seed); **b**
+  DINOv2 ViT-B/14 @ 518, lung-masked, mask_cmc; **c** U-MtE (label-free: the information-matched comparison); **d**
+  EfficientNet-B0 trained on lung-masked images (A20) + mask_cmc. Drain flags from the reconstructed column, training split
+  only; heads and C on validation only.
+- **Comparison:** each arm vs **our Ada-ABC** (3 seeds) on w/o-drain AUROC, crossed seed × image bootstrap, Holm over 4;
+  overall AUROC reported with its own Holm family. If the gate fails: second-tier (descriptive). Published PBBL (78.53 w/o drain)
+  and DFA (85.13 overall) are reported beside as descriptive references (not run).
+- **Location check (reported, no verdict):** ROI masking alone vs ERM on the same backbone as arm b. The thesis predicts little or
+  no gain, because the drain lies inside the lung ROI.
