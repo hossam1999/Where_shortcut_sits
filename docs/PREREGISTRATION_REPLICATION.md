@@ -1134,3 +1134,16 @@ reading, smoke and timing tests); no validation or test result of any of these i
   public (and cover only NIH's test list). The authors are asked for the drain column; nothing is trained until it arrives and
   reproduces Table 1 exactly.
 - **Checkpoints:** kept on the machine until each item's arm-a features and per-image scores are committed; no off-machine copy.
+
+**A50 (2026-11-29; order and PLDG deferral; author's decision for compute cost; recorded before any training run or test scoring
+of P6b, P8-faithfulness, P9 or P10).**
+- **Order:** P9 SilverLining first, then P8 DISC faithfulness. P10 Ada-ABC stays stopped until the drain column arrives (A48,
+  A49). **P6b PLDG is deferred:** its runs (≈ 60–146 GPU-hours) start only if the author decides so after P9 and P8.
+- **If P6b is not run,** PLDG is reported as **"published value, not reproduced" (descriptive)**, like the CBDebug row in P8:
+  our arms' committed per-image test scores (`results/replication/epvt/arms/scores_test_bias1*.csv.gz`, unchanged) against the
+  values derived from PLDG Fig. 8 (bias 1: 0.714; bias 0.9: 0.786; ±≈0.005 digitisation). Reported per arm: test AUROC with a
+  95 % image-bootstrap CI (10,000 replicates) and whether the CI lies above the published value. Supporting evidence that the
+  benchmark matches theirs: our ERM reproduces the ERM curve PLDG reprints (bias 1: 0.668 vs 0.653; bias 0.9: 0.762 vs 0.762).
+  No verdict ("beaten") is claimed, because PLDG itself is not reproduced; arm c (label-free) is named as the information-matched
+  comparison (A45).
+- **If P6b is run later,** A44, A45 and A49 apply unchanged.
