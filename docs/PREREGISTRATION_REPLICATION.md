@@ -1167,3 +1167,31 @@ failure counts; SilverLining's own runs (which use no lung ROI) are in progress 
   variant's cleaned images, template-masked, as P6's arm a; (3) superseded by the template (no empty masks); (4) in `pnu_both`,
   marker and brightness always co-occur and form one artifact flag; (6) "ROI masking alone" = DINOv2 ViT-B/14 + a linear head on
   template-masked vs unmasked images, reported on the counter-shortcut-half AUROC.
+
+**A52 (2026-11-30; P9 paper-version cleaning added; author's decision; recorded AFTER two seeds of the released-code version
+were scored and BEFORE any paper-version run).** Seen before this amendment: pnu_spatial counter-shortcut-half test AUROC of the
+released-code runs, seed 10 (SilverLining Spatial 0.091, Spectral 0.000, Both 0.009; ERM 0.0003) and seed 11 (Spatial 0.001,
+ERM 0.0000); the cleaned-image statistics below. No other P9 test result.
+- **Finding (machine 3, from the code and the paper):** the paper's cleaning (Eq. 6 and 13–14, p. 4) averages the debiaser's
+  attention over all images of each class, takes the top-k patches per class, and masks the union of the two classes' patch sets
+  **identically on every image** (patch 14, K = 1/128: at most 4 of 256 patches; consistent with the supplement's "0.78 % of
+  patches"). The released code (`engine/slvr_utils.py:8–42, 115–122`) takes the top-2 patches **per image**, masks the union of
+  those positions across every shortcut image in the batch, and **masks only test images whose ground-truth bias label marks a
+  shortcut** (test-time use of bias labels). Measured: 39–43 % of each shortcut test image greyed out (range 32–65 %); clean
+  images untouched.
+- **Decision:** the standing rule "the paper wins over the code" applies; it was not applied in A47/A49 only because the
+  difference was not known. **Both versions are reported:**
+  1. **Released code (A47/A49, unchanged, runs continue):** its gate is computed and reported. If it fails, it is labelled
+     "released code: not reproduced", with the paper–code difference and the test-time label use stated.
+  2. **Paper version (new):** cleaning per Eq. 6/13–14 (class-mean attention, top-k per class with K as A49, the union masked
+     identically on all train, validation and test images, no bias labels at test time); everything else as A47/A49/A51
+     (settings, seeds 10/11/12, metric, selection on clean-validation AUROC, gate values 0.93 / 0.97 / 0.94 within 0.05, also
+     reported against 0.03). All three settings and the location variant.
+- **Verdicts follow the paper version.** If its gate passes for a setting, SilverLining counts as reproduced (paper form) for that
+  setting and our arms are compared formally with its best variant (A47 rule, Holm over all arm × setting comparisons). If it
+  fails, that setting is second-tier (descriptive) against the better of the two versions.
+- **Disclosure, stated with every P9 result:** the decision was taken after two released-code seeds were seen; the change can
+  only favour the competitor (it removes the code's destructive masking); the released code uses test-time bias labels.
+- **Scope and order:** the paper-version runs (≈ 30–40 GPU-hours) are queued after the registered released-code runs; P8 DISC
+  faithfulness continues beside them as now. The authors are asked which version produced Table 1
+  (`docs/EMAIL_DRAFT_SILVERLINING.md`); a reply is recorded but does not change this rule.
