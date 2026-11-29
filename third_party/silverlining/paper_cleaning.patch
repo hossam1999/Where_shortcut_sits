@@ -1,0 +1,190 @@
+diff --git a/engine/slvr_paper.py b/engine/slvr_paper.py
+new file mode 100644
+index 0000000..577a618
+--- /dev/null
++++ b/engine/slvr_paper.py
+@@ -0,0 +1,93 @@
++"""WTSS P9, amendment A52: SilverLining cleaning as the PAPER describes it (Eq. 6, 13-14, p. 4; Supp. B.1, B.3), replacing the
++released code's per-image top-k union (engine/slvr_utils.py:8-42, 115-122) when SLVR_PAPER_CLEAN=1.
++
++  P_k^y = TopK( mean over the training images of class y of the debiaser's patch attention, k )      (Eq. 6)
++  P_union = union over classes y of P_k^y                                                            (Eq. 13)
++  spatial:  the P_union patches are masked (set to 0 in the normalised image, the released code's fill) on EVERY image
++  spectral: on EVERY image, the log-magnitude-spectrum patches in P_union are blended, x' = beta x + (1 - beta) x_ref  (Eq. 14),
++            phase unchanged; x_ref = an unbiased training image (Supp. B.3: "randomly sampled from the unbiased training samples"),
++            of a different class for training images (B.3) and of a random class for validation / test images (their class is
++            unknown at test time)
++Attention: the debiaser's last attention layer, averaged over query positions (the released get_top_k); k = int(K x number of
++patches) as in the released code (patch 14 at 224 px: 256 patches; K 1/128 -> k 2, K 1/256 -> k 1).
++No bias label of a validation or test image is read: the cleaning of an image depends only on the image, the fixed union, and
++(spectral) a reference drawn from the TRAINING pool.
++"""
++import json
++import numpy as np
++import torch
++from engine.networks import patchify, unpatchify
++from engine.slvr_utils import get_mag, get_phase_mag, get_image_from_phase_mag
++
++
++def _attn(model, x, attn_layer=-1):
++    ops = model(x)
++    a = ops['attn_wts']
++    a = a[attn_layer] if isinstance(a, (list, tuple)) else a
++    return a.mean(dim=1)                       # (b, n_patches): the released get_top_k's score
++
++
++@torch.inference_mode()
++def class_union(model, dl, k_frac, spectral, device='cuda'):
++    """Class-mean attention over every image of the (training) loader; top-k per class; union. Reads only 'img' and 'label'."""
++    model.eval()
++    sums, counts = {}, {}
++    for batch in dl:
++        x = batch['img'].to(device)
++        if spectral:
++            x = get_mag({'img': x}, apply_log=True)
++        s = _attn(model, x).float()
++        y = batch['label'].to(device).long()
++        for c in torch.unique(y).tolist():
++            m = y == c
++            sums[c] = sums.get(c, 0) + s[m].sum(0)
++            counts[c] = counts.get(c, 0) + int(m.sum())
++    n_patches = next(iter(sums.values())).numel()
++    k = int(k_frac * n_patches) if 0 < k_frac < 1 else int(k_frac)
++    per_class = {c: torch.topk(sums[c] / counts[c], k).indices.sort().values.tolist() for c in sorted(sums)}
++    union = sorted(set(i for v in per_class.values() for i in v))
++    return {'k': k, 'n_patches': n_patches, 'per_class': {str(c): v for c, v in per_class.items()},
++            'class_counts': {str(c): counts[c] for c in sorted(counts)}, 'union': union,
++            'class_mean_attention': {str(c): (sums[c] / counts[c]).cpu().tolist() for c in sorted(sums)}}
++
++
++def spatial_clean(img, union, patch_size):
++    """Mask the union patches identically on every image (fill 0, as the released process_patches)."""
++    p = patchify(img.clone(), patch_size=patch_size)
++    p[:, union] = 0
++    return unpatchify(p, patch_size=patch_size)
++
++
++def blend_mag(mag, mag_r, union, patch_size, beta):
++    """Eq. 14 on the |FFT| patches in the union (the released copy_blend's operation), identically for every image."""
++    p, pr = patchify(mag.clone(), patch_size=patch_size), patchify(mag_r, patch_size=patch_size)
++    p[:, union] = p[:, union] * beta + pr[:, union] * (1 - beta)
++    return unpatchify(p, patch_size=patch_size)
++
++
++def spectral_clean(img, ref, union, patch_size, beta, normalize=False):
++    """Blend the magnitude spectrum, keep the phase, back to the image (real part, as the released code; taking the real part
++    re-symmetrises the spectrum, so the point-mirrored frequencies of the union change too, as in the released code)."""
++    phase, mag = get_phase_mag({'img': img})
++    _, mag_r = get_phase_mag({'img': ref})
++    return get_image_from_phase_mag(phase, blend_mag(mag, mag_r, union, patch_size, beta), normalize=normalize)
++
++
++def pick_refs(n, ref_labels, own_labels, generator):
++    """Index into the reference pool for each of n images: a different class when own_labels is given (training images),
++    otherwise uniformly at random (validation / test images: labels not used)."""
++    out = []
++    for i in range(n):
++        if own_labels is not None:
++            cand = torch.nonzero(ref_labels != own_labels[i]).flatten()
++            if len(cand) == 0:
++                cand = torch.arange(len(ref_labels))
++        else:
++            cand = torch.arange(len(ref_labels))
++        out.append(int(cand[torch.randint(len(cand), (1,), generator=generator)]))
++    return out
++
++
++def save_union(info, path):
++    with open(path, 'w') as f:
++        json.dump(info, f, indent=1)
+diff --git a/engine/z6_silver_lining.py b/engine/z6_silver_lining.py
+index b0f22bc..aa3a103 100644
+--- a/engine/z6_silver_lining.py
++++ b/engine/z6_silver_lining.py
+@@ -10,6 +10,9 @@ import torchmetrics
+ import constants
+ from engine.base_classifier import ERMClassifier
+ from engine import networks,networks_bias,slvr_utils,dl_utils,utils
++from engine import slvr_paper  # WTSS P9 A52
++import os
++PAPER_CLEAN = os.environ.get('SLVR_PAPER_CLEAN') == '1'   # A52: paper Eq. 6/13-14 cleaning instead of the released per-image union
+ from dataloaders import pnu_dataset,animals_dataset  # port (WTSS P9): xray_2cl_dataset is not in the release
+ 
+ 
+@@ -42,7 +45,15 @@ class SpatialDebiaser(ERMClassifier):
+ 
+         return {'loss':loss,'op':op,'y_r':y_r,'y_b':y_b}
+ 
++    def paper_debias(self,joined_batch):   # A52: the class union, masked identically on every image
++        return slvr_paper.spatial_clean(joined_batch['img'].to(self.device), self._union['union'], self.model.patch_size)
++
++    def paper_k(self):
++        return self.args.k_spatial, False
++
+     def debias_batch(self,joined_batch):
++        if PAPER_CLEAN:
++            return self.paper_debias(joined_batch)
+         debiased_img = slvr_utils.perform_spatial_debiasing(batch=joined_batch,
+                                                     spatial_bias_model=self.model,k=self.args.k_spatial,
+                                                     strategy='remove_union',
+@@ -63,9 +74,19 @@ class SpatialDebiaser(ERMClassifier):
+ 
+         memmapper = dl_utils.MemmappedDataset(path=save_path)
+ 
++        if PAPER_CLEAN:   # A52
++            if not hasattr(self, '_union'):
++                kf, spec = self.paper_k()
++                self._union = slvr_paper.class_union(self.model, self.dls['train'], kf, spec, device=self.device)
++                slvr_paper.save_union(self._union, self.get_path('paper_union.json'))
++                print('A52 union', self._union['per_class'], self._union['union'])
++            self._split = dl_name
++            self._gen = torch.Generator().manual_seed(int(self.seed) * 1000 + ['train', 'valid', 'test', 'test_counter'].index(dl_name))
++
+         for idx,batch in enumerate(tqdm(dl,leave=True,desc='Debiasing %s'%dl_name)):
+             batch_ub = next(self.ub_dl_train_iter)
+             split_idx = len(batch['img'])
++            self._n_b = split_idx
+ 
+             joined_batch = dl_utils.join_batches(batch_b=batch,batch_ub=batch_ub)
+             debiased_img = self.debias_batch(joined_batch=joined_batch)
+@@ -136,7 +157,20 @@ class SpectralDebiaser(SpatialDebiaser):
+ 
+         return super().forward(batch, **kwargs)
+ 
++    def paper_k(self):
++        return self.args.k_spectral, True
++
++    def paper_debias(self,joined_batch):   # A52: Eq. 14 on the class union, every image; reference from the training pool
++        img = joined_batch['img'].to(self.device); n_b = self._n_b
++        ref_pool, ref_lab = img[n_b:], joined_batch['label'][n_b:].to(self.device)
++        own = joined_batch['label'][:n_b].to(self.device) if self._split == 'train' else None   # training labels only
++        j = slvr_paper.pick_refs(n_b, ref_lab, own, self._gen)
++        out = slvr_paper.spectral_clean(img[:n_b], ref_pool[j], self._union['union'], self.model.patch_size, self.args.alpha)
++        return torch.cat([out, img[n_b:]])
++
+     def debias_batch(self,joined_batch):
++        if PAPER_CLEAN:
++            return self.paper_debias(joined_batch)
+         debiased_img = slvr_utils.perform_spectral_debiasing(
+             batch=joined_batch,spectral_bias_model=self.model,
+             k=self.args.k_spectral,alpha=self.args.alpha,
+@@ -160,9 +194,19 @@ class SpectralDebiaser(SpatialDebiaser):
+ 
+         memmapper = dl_utils.MemmappedDataset(path=save_path)
+ 
++        if PAPER_CLEAN:   # A52
++            if not hasattr(self, '_union'):
++                kf, spec = self.paper_k()
++                self._union = slvr_paper.class_union(self.model, self.dls['train'], kf, spec, device=self.device)
++                slvr_paper.save_union(self._union, self.get_path('paper_union.json'))
++                print('A52 union', self._union['per_class'], self._union['union'])
++            self._split = dl_name
++            self._gen = torch.Generator().manual_seed(int(self.seed) * 1000 + ['train', 'valid', 'test', 'test_counter'].index(dl_name))
++
+         for idx,batch in enumerate(tqdm(dl,leave=True,desc='Debiasing %s'%dl_name)):
+             batch_ub = next(self.ub_dl_train_iter)
+             split_idx = len(batch['img'])
++            self._n_b = split_idx
+ 
+             joined_batch = dl_utils.join_batches(batch_b=batch,batch_ub=batch_ub)
+             debiased_img = self.debias_batch(joined_batch=joined_batch)

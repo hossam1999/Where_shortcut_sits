@@ -1,0 +1,97 @@
+{
+ "setting": "pnu_spatial",
+ "note": "debiaser = the released-code run's best.pth (same training); union per Eq. 6/13",
+ "runs": {
+  "spatial_seed10": {
+   "k": 2,
+   "per_class": {
+    "0": [
+     34,
+     94
+    ],
+    "1": [
+     62,
+     95
+    ]
+   },
+   "union": [
+    34,
+    62,
+    94,
+    95
+   ],
+   "n_masked_patches": 4,
+   "masked_fraction_of_each_image": 0.015625,
+   "class_counts": {
+    "0": 1214,
+    "1": 3494
+   }
+  },
+  "spectral_seed10": {
+   "k": 1,
+   "per_class": {
+    "0": [
+     50
+    ],
+    "1": [
+     136
+    ]
+   },
+   "union": [
+    50,
+    136
+   ],
+   "n_masked_patches": 2,
+   "masked_fraction_of_each_image": 0.0078125,
+   "class_counts": {
+    "0": 1214,
+    "1": 3494
+   }
+  },
+  "spatial_seed11": {
+   "k": 2,
+   "per_class": {
+    "0": [
+     34,
+     229
+    ],
+    "1": [
+     247,
+     248
+    ]
+   },
+   "union": [
+    34,
+    229,
+    247,
+    248
+   ],
+   "n_masked_patches": 4,
+   "masked_fraction_of_each_image": 0.015625,
+   "class_counts": {
+    "0": 1214,
+    "1": 3494
+   }
+  },
+  "spectral_seed11": {
+   "k": 1,
+   "per_class": {
+    "0": [
+     136
+    ],
+    "1": [
+     136
+    ]
+   },
+   "union": [
+    136
+   ],
+   "n_masked_patches": 1,
+   "masked_fraction_of_each_image": 0.00390625,
+   "class_counts": {
+    "0": 1214,
+    "1": 3494
+   }
+  }
+ }
+}
