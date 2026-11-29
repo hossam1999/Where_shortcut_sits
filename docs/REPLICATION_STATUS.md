@@ -1654,6 +1654,13 @@ cache) needs the author's reading.
   all four settings; the three originals against the unpatched clone) is running and is reported in the next entry.
 - First P9 run finished: ERM pnu_spatial seed 10 (17:15–17:35, 20 epochs).
 
+### 2026-11-29 19:19 UTC — machine 3 heartbeat
+- P9 queue: pnu_spatial seed 10 — ERM, SLVR Spatial (debiaser stopped by their early-stopping rule after 17 epochs), SLVR Spectral
+  done; SLVR Both (spectral-then-spatial debiaser) running. ≈ 2.4 h per seed (all four methods) → ≈ 7.3 h per setting. No gate yet.
+- Pixel match of their loader vs our renders (every image): pnu_spatial_loc (location clone, template centroids) and pnu_spatial
+  (unpatched clone): max |diff| = 0 on fit / val / test_counter; pnu_spectral, pnu_both still running.
+- Master chain waiting for the P9 queue. Disk 39 GB free.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
