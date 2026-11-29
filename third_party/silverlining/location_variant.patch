@@ -1,0 +1,118 @@
+diff --git a/dataloaders/pnu_dataset.py b/dataloaders/pnu_dataset.py
+index 299264d..95119ac 100644
+--- a/dataloaders/pnu_dataset.py
++++ b/dataloaders/pnu_dataset.py
+@@ -6,6 +6,7 @@ import pandas as pd
+ from torch.utils.data import Dataset, DataLoader, Subset
+ from PIL import Image, ImageDraw, ImageFont
+ import constants
++import os
+ 
+ 
+ class PnuDataset(Dataset):
+@@ -17,7 +18,8 @@ class PnuDataset(Dataset):
+                 verbose=0,
+                 cache=True,
+                 subsample=None,
+-                data_seed=10
++                data_seed=10,
++                loc=None   # WTSS P9 location variant (A47): npz of per-image letter centroids, or None = their corners
+                 ):
+         super().__init__()
+ 
+@@ -31,6 +33,10 @@ class PnuDataset(Dataset):
+         self.subsample = subsample
+         self.data_seed= data_seed
+         self.counter_bias = counter_bias
++        self.loc = None
++        if loc is not None:
++            z = np.load(loc); key = {'train': 'train', 'valid': 'val', 'test': 'test'}[split]
++            self.loc = {'R': z[key + '_R'], 'L': z[key + '_L']}   # (n, 2) x, y at 224 px; NaN = keep the corner
+ 
+         data = np.load(constants.PNU_DIR)
+ 
+@@ -137,7 +143,7 @@ class PnuDataset(Dataset):
+         return len(self.df)
+ 
+ 
+-    def apply_bias(self, img, label, bias_label,counter_bias):
++    def apply_bias(self, img, label, bias_label,counter_bias,img_idx=None):
+         # Convert to RGB if not already
+         img = img.convert('RGB')
+         if counter_bias:
+@@ -151,6 +157,14 @@ class PnuDataset(Dataset):
+             font = ImageFont.truetype("DejaVuSans.ttf", font_size)
+             padding = width // 10
+ 
++            if self.loc is not None and img_idx is not None:
++                # WTSS P9 location variant: the same letter, font and size, its box centred on the lung centroid
++                letter = 'R' if label == 0 else 'L'
++                cx, cy = self.loc[letter][img_idx]
++                if np.isfinite(cx):
++                    l, t, r, b = draw.textbbox((0, 0), letter, font=font)
++                    draw.text((cx * width / 224 - (l + r) / 2, cy * height / 224 - (t + b) / 2), letter, fill=(255, 255, 255), font=font)
++                    return image
+             if label == 0:
+                 # Add 'R' to top left
+                 draw.text((padding, padding), 'R', fill=(255, 255, 255), font=font)
+@@ -193,7 +207,7 @@ class PnuDataset(Dataset):
+         bias_label = self.df.bias_labels[idx]
+         img = self.images[img_idx]
+         img = Image.fromarray(img).convert('RGB')
+-        img = self.apply_bias(img,label,bias_label,counter_bias=self.counter_bias)
++        img = self.apply_bias(img,label,bias_label,counter_bias=self.counter_bias,img_idx=img_idx)
+         img = self.tfms(img)
+         return {'img':img,'label':label,'bias_label':bias_label,'img_idx':img_idx}
+ 
+@@ -214,12 +228,13 @@ def get_dataloaders(setup='pnu_spatial',batch_size=128,num_workers=4,
+                     num_samples=None,
+                     ):
+ 
++    LOC = os.environ['SLVR_LOC_CENTROIDS'] if setup == 'pnu_spatial_loc' else None   # WTSS P9
+     r1 = .95
+     r2 = 1 - r1
+ 
+     if setup == 'pnu_none':
+         bias_splitup_train = bias_splitup_test = bias_splitup_valid = {'spatial':(0.0,1),'spectral':(0.0,2),'both':(0.0,3),'none':(1.0,0)}
+-    elif setup == 'pnu_spatial':
++    elif setup in ('pnu_spatial', 'pnu_spatial_loc'):   # WTSS P9: _loc = same splits, letters at the lung centroids
+         bias_splitup_train = {'spatial':(r1,1),'spectral':(0.0,2),'both':(0.0,3),'none':(r2,0)}
+         bias_splitup_test = bias_splitup_valid = {'spatial':(.50,1),'spectral':(0.0,2),'both':(.0,3),'none':(.50,0)}
+     elif setup == 'pnu_spectral':
+@@ -232,10 +247,10 @@ def get_dataloaders(setup='pnu_spatial',batch_size=128,num_workers=4,
+         print('Setup not found')
+         return None
+ 
+-    ds_train = PnuDataset(split='train', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_train, verbose=verbose,cache=cache,subsample=subsample)
+-    ds_valid = PnuDataset(split='valid', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_valid, verbose=verbose,cache=cache,subsample=subsample)
+-    ds_test = PnuDataset(split='test', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_test, verbose=verbose,cache=cache,subsample=None)
+-    ds_counter_test = PnuDataset(split='test', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_test, verbose=verbose,cache=cache,subsample=None,counter_bias=True)
++    ds_train = PnuDataset(split='train', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_train, verbose=verbose,cache=cache,subsample=subsample,loc=LOC)
++    ds_valid = PnuDataset(split='valid', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_valid, verbose=verbose,cache=cache,subsample=subsample,loc=LOC)
++    ds_test = PnuDataset(split='test', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_test, verbose=verbose,cache=cache,subsample=None,loc=LOC)
++    ds_counter_test = PnuDataset(split='test', num_samples=num_samples, augment=augment, bias_perc = bias_splitup_test, verbose=verbose,cache=cache,subsample=None,counter_bias=True,loc=LOC)
+ 
+     dataloader_kwargs = {
+         'num_workers': num_workers,
+diff --git a/engine/base_classifier.py b/engine/base_classifier.py
+index 5988c8e..997b0b2 100644
+--- a/engine/base_classifier.py
++++ b/engine/base_classifier.py
+@@ -49,7 +49,7 @@ class ERMClassifier(nn.Module):
+         return save_path
+ 
+     def setup_dls(self,verbose=False):
+-        if self.dataset in ['pnu_none','pnu_spatial','pnu_spectral','pnu_both']:
++        if self.dataset in ['pnu_none','pnu_spatial','pnu_spectral','pnu_both','pnu_spatial_loc']:
+             assert self.shuffle_pixels == False
+             self.dls = pnu_dataset.get_dataloaders(setup=self.dataset,batch_size=self.args.batch_size,num_workers=self.args.num_workers,pin_memory=True,cache=False,verbose=verbose,subsample=None,augment=False,num_samples=None)
+         elif self.dataset in ['mimic','chexpert']:
+@@ -82,7 +82,7 @@ class ERMClassifier(nn.Module):
+         torch.save(state,path)
+ 
+     def setup_model(self):
+-        if self.dataset in ['pnu_none','pnu_spatial','pnu_spectral','pnu_both'] + ['95_line','95_brightness','95_both','full_none']:
++        if self.dataset in ['pnu_none','pnu_spatial','pnu_spectral','pnu_both','pnu_spatial_loc'] + ['95_line','95_brightness','95_both','full_none']:
+             self.model = networks.ResNet18(num_classes=self.args.num_classes,num_bias_classes=self.args.num_bias_classes,in_channel=self.args.in_channel,pretrained=self.args.pretrained)
+         elif self.dataset in ['mimic','chexpert']:
+             self.model = networks2.ImageClassifier(num_classes=self.args.num_classes,num_bias_classes=self.args.num_bias_classes,in_channel=self.args.in_channel,pretrained=self.args.pretrained,backbone='densenet121')

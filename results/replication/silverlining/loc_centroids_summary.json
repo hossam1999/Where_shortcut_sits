@@ -1,0 +1,17 @@
+{
+ "train": {
+  "n": 4708,
+  "lung_fallback_to_union": 326,
+  "letters_kept_in_corner": 166
+ },
+ "val": {
+  "n": 524,
+  "lung_fallback_to_union": 34,
+  "letters_kept_in_corner": 18
+ },
+ "test": {
+  "n": 624,
+  "lung_fallback_to_union": 15,
+  "letters_kept_in_corner": 2
+ }
+}
