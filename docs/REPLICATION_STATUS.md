@@ -1633,6 +1633,27 @@ cache) needs the author's reading.
    centred on the centroid, same font and size as theirs. If that lung's mask is empty, the centroid of the union is used; if the
    union is empty too, the image keeps the corner position (counted).
 
+### 2026-11-29 ~17:55 UTC — machine 3: A51 applied — fixed lung template; which ROI each stage uses (before any arm or location run)
+- **Template** (`scripts/replication/p9_lung_template.py`): pixel-wise mean of the PSPNet lung masks (left ∪ right) over the 1,214
+  normal training images (none empty), ≥ 0.5 → core 39.3 % of the image (two components, 10,099 / 9,605 px), dilated by 7 px
+  (= round(0.03 × 224); elliptical kernel 15 px) → **template area fraction 0.511** (one component after dilation).
+  Lung centroids of the core: "R" (image-left) (65.4, 111.9), "L" (image-right) (164.7, 115.0).
+  Figure: `results/replication/silverlining/lung_template.png` (a mask, no X-ray pixels); summary `lung_template_summary.json`.
+- **ROI per stage:**
+  | stage | ROI |
+  |---|---|
+  | SilverLining's own runs (ERM, 3 variants; 3 settings and location variant) | none (their code; unchanged) |
+  | arm a (best variant's classifier, its cleaned images), arm b (DINOv2 + mask_cmc), arm c (U-MtE, masked and insertion views), arm d (EfficientNet-B0 trained on masked images), "ROI masking alone" (DINOv2 + linear head, masked vs unmasked) | **template (primary)**; files without suffix |
+  | the same arms, secondary ("secondary, per-image PSPNet masks, no verdict") | per-image PSPNet union, empty → whole image; files with suffix `_pi` (`--roi perimage`) |
+  | location variant letters (`pnu_spatial_loc`) | template centroids, the same two points for every image (`loc_centroids.npz` rewritten from the template; the earlier per-image centroids are superseded and were never used by any run) |
+- Scripts: `p9_arms.py --roi template|perimage`, `p9_features_a.py <setting> <variant> [template|perimage]`; the old per-image
+  centroid stage was removed. Master chain rewritten (`m3_master.sh`; the earlier chain was stopped while still waiting for the P9
+  queue, before any arm): P9 queue → arms b, c, d features (template, then per-image) for the 3 settings → location queue → location
+  arms (template, then per-image) → P8 faithfulness. The P9 queue itself was not touched.
+- Location re-render with the template centroids done; the pixel-match check of their loader against our renders (all images,
+  all four settings; the three originals against the unpatched clone) is running and is reported in the next entry.
+- First P9 run finished: ERM pnu_spatial seed 10 (17:15–17:35, 20 epochs).
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)

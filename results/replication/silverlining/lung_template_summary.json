@@ -1,0 +1,22 @@
+{
+ "n_normal_train_images": 1214,
+ "n_normal_train_empty_masks": 0,
+ "threshold": 0.5,
+ "dilation_px": 7,
+ "core_area_fraction": 0.3926977040816326,
+ "template_area_fraction": 0.511100924744898,
+ "core_components": 2,
+ "core_component_areas_px": [
+  10099,
+  9605
+ ],
+ "template_components": 1,
+ "centroid_R_image_left_xy": [
+  65.37379938607783,
+  111.85582730963462
+ ],
+ "centroid_L_image_right_xy": [
+  164.660072878709,
+  114.99646017699115
+ ]
+}

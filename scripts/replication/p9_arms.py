@@ -4,7 +4,10 @@ location variant (pnu_spatial_loc: the same letters drawn at the lung centroids)
 Data = exactly the images their dataset class renders (`dataloaders/pnu_dataset.py` of the clone with `location_variant.patch`,
 which leaves the three original settings unchanged): fit = their training split (95 % shortcut), val = their validation split
 (50 % same-class shortcut, 50 % clean), test_counter = their counter test (50 % opposite-class shortcut, 50 % clean), 224 px RGB.
-Lung ROI: PSPNet lungs (`p9_lung_rois.py`); empty mask -> whole image (STATUS 2026-11-29 ~17:50, item 3). Outside = MEAN_RGB.
+Lung ROI (A51): PRIMARY = the fixed population template (`p9_lung_template.py`: mean PSPNet lung mask of the normal training
+images, > 0.5, dilated 7 px), the same region for every image (`--roi template`, default); SECONDARY ("secondary, per-image
+PSPNet masks, no verdict") = each image's own PSPNet mask, empty -> whole image (`--roi perimage`; files carry the suffix _pi).
+Outside the ROI = MEAN_RGB. The location variant's letters sit on the template's lung centroids for every image (A51).
 Flags (training only, A47): marker = bias label 1 or 3, brightness = 2 or 3; a flag is used if it has >= 3 fit images in each
 flag x class group (A13 rule). Selection for every head (A49): AUROC on the clean (bias 0) validation images.
   b  DINOv2 ViT-B/14 @ 518 on lung-masked images (wtss.umte masked view) + mask_cmc; C {0.01, 0.1, 1, 10}
@@ -16,8 +19,8 @@ flag x class group (A13 rule). Selection for every head (A49): AUROC on the clea
   masking alone (location check): DINOv2 on lung-masked images + plain logistic head, vs the same on unmasked images
 Primary metric: AUROC on the counter-shortcut half of test_counter (A49); clean half beside.
 
-Stages (each skips finished work):  centroids | render S | features_bc S | armd S | heads S
-    python scripts/replication/p9_arms.py <stage> [--setting pnu_spatial]
+Stages (each skips finished work):  render S | features_bc S | armd S | heads S
+    python scripts/replication/p9_arms.py <stage> [--setting pnu_spatial] [--roi template|perimage]
 """
 import argparse, json, os, sys
 from pathlib import Path
@@ -38,41 +41,27 @@ SPLITS = {"fit": "train", "val": "valid", "test_counter": "test"}
 SETTINGS = ("pnu_spatial", "pnu_spectral", "pnu_both", "pnu_spatial_loc")
 
 
+ROI = os.environ.get("P9_ROI", "template")
+
+
+def sfx():
+    return "" if ROI == "template" else "_pi"
+
+
 def rois():
-    z = np.load(SL / "lung_roi224.npz")
-    out = {}
+    """{split: (masks indexed by img_idx, empty flags)}: the template for every image (A51 primary) or per-image masks."""
+    z = np.load(SL / "lung_roi224.npz"); out = {}
     for k, s in (("fit", "train"), ("val", "val"), ("test_counter", "test")):
-        u = np.maximum(z[f"{s}_left"], z[f"{s}_right"]).astype(bool)
-        empty = u.reshape(len(u), -1).sum(1) == 0
-        u[empty] = True
-        out[k] = (u, empty)
+        n = len(z[f"{s}_left"])
+        if ROI == "template":
+            t = np.load(SL / "lung_template224.npz")["template"].astype(bool)
+            out[k] = (np.broadcast_to(t, (n, *t.shape)), np.zeros(n, bool))
+        else:
+            u = np.maximum(z[f"{s}_left"], z[f"{s}_right"]).astype(bool)
+            empty = u.reshape(len(u), -1).sum(1) == 0
+            u[empty] = True
+            out[k] = (u, empty)
     return out
-
-
-# ---------------------------------------------------------------------------------------------- location-variant centroids
-def centroids():
-    """'R' (class 0) at the centroid of the image-left lung (PSPNet 'Right Lung'), 'L' (class 1) at the image-right lung
-    (PSPNet 'Left Lung'); empty lung -> union centroid; empty union -> NaN (their corner)."""
-    z = np.load(SL / "lung_roi224.npz"); out, summ = {}, {}
-    def c(m):
-        yy, xx = np.nonzero(m); return (xx.mean(), yy.mean()) if len(xx) else (np.nan, np.nan)
-    for s in ("train", "val", "test"):
-        L, R = z[f"{s}_left"], z[f"{s}_right"]; n = len(L)
-        cR, cL, nfb, ncorner = np.zeros((n, 2)), np.zeros((n, 2)), 0, 0
-        for i in range(n):
-            u = np.maximum(L[i], R[i])
-            for arr, lung in ((cR, R[i]), (cL, L[i])):
-                v = c(lung)
-                if np.isnan(v[0]):
-                    v = c(u); nfb += 1
-                    if np.isnan(v[0]):
-                        ncorner += 1
-                arr[i] = v
-        out[f"{s}_R"], out[f"{s}_L"] = cR, cL
-        summ[s] = {"n": n, "lung_fallback_to_union": nfb, "letters_kept_in_corner": ncorner}
-    np.savez(SL / "loc_centroids.npz", **out)
-    (ROOT / "results/replication/silverlining/loc_centroids_summary.json").write_text(json.dumps(summ, indent=1))
-    print(summ)
 
 
 # ---------------------------------------------------------------------------------------------- render their images
@@ -134,7 +123,7 @@ def used_flags(y, A):
 # ---------------------------------------------------------------------------------------------- arms b, c features (GPU)
 def features_bc(st):
     from wtss.umte import UMtE
-    f = W / f"dino518_{st}.npz"
+    f = W / f"dino518_{st}{sfx()}.npz"
     if f.exists():
         return
     S = load(st); um = UMtE("dino518", device="cuda", seed=0, batch_size=16); out = {}
@@ -159,7 +148,7 @@ class P9Setting:
 
     def __init__(self, st):
         from wtss.ops import apply_roi_mask
-        self.st, self.KEY = st, f"p9_{st}"
+        self.st, self.KEY = st, f"p9_{st}{sfx()}"
         self.S = load(st); self.dir = W / "armd" / self.KEY; self.dir.mkdir(parents=True, exist_ok=True)
         for k, (X, y, b, idx, R) in self.S.items():
             p = self.dir / f"masked_{k}.npy"
@@ -220,17 +209,17 @@ def heads(st):
     S = load(st); ys = {k: v[1] for k, v in S.items()}; bt = S["test_counter"][2]
     Af = flags(S["fit"][2]); used = used_flags(ys["fit"], Af); Afl = Af[:, used]
     clean_val = S["val"][2] == 0
-    z = np.load(W / f"dino518_{st}.npz")
+    z = np.load(W / f"dino518_{st}{sfx()}.npz")
     Xb = {k: z[f"masked_{k}"] for k in SPLITS}; Xp = {k: z[f"plain_{k}"] for k in SPLITS}
     arms = {"b_dino518_mask_cmc": [_select(Xb, ys, clean_val, Afl, CA.CMC_MODES, CS)]}
     er = fit_difference_subspace(Xb["fit"], z["insert_fit"], energy=0.90, max_k=64, seed=0)
     arms["c_umte"] = [_select({k: er(v) for k, v in Xb.items()}, ys, clean_val, Afl[:, :0], (None,), CS)]
     arms["mask_alone_dino518"] = [_select(Xb, ys, clean_val, Afl[:, :0], (None,), CS)]
     arms["plain_dino518"] = [_select(Xp, ys, clean_val, Afl[:, :0], (None,), CS)]
-    fd = W / "armd" / f"p9_{st}" / "features.npz"
+    fd = W / "armd" / f"p9_{st}{sfx()}" / "features.npz"
     if fd.exists():
         F = np.load(fd); arms["d_effb0_mask_cmc"] = [_select({k: F[k] for k in SPLITS}, ys, clean_val, Afl, CA.CMC_MODES, A.CS)]
-    fa = sorted((W / "a").glob(f"{st}_seed*.npz"))
+    fa = sorted((W / f"a{sfx()}").glob(f"{st}_seed*.npz"))
     if fa:
         per = []
         for f in fa:
@@ -242,25 +231,23 @@ def heads(st):
         for j, (sc, info, sel) in enumerate(per):
             seed = int(fa[j].stem.split("seed")[1]) if name == "a_slvr_mask_cmc" else "all"
             y = ys["test_counter"]
-            rows.append({"setting": st, "arm": name, "seed": seed, "flags": ",".join(("marker", "brightness")[u] for u in used),
+            rows.append({"setting": st, "roi": ROI, "arm": name, "seed": seed, "flags": ",".join(("marker", "brightness")[u] for u in used),
                          "counter_shortcut_auroc": roc_auc_score(y[bt != 0], sc[bt != 0]), "clean_half_auroc": roc_auc_score(y[bt == 0], sc[bt == 0]),
                          "all_auroc": roc_auc_score(y, sc), **info})
             sels.append(pd.DataFrame(sel).assign(setting=st, arm=name, seed=seed))
             scores.append(pd.DataFrame({"setting": st, "method": name, "seed": seed, "img_idx": S["test_counter"][3], "label": y,
                                         "bias_label": bt, "score": sc}))
-    pd.DataFrame(rows).to_csv(RES / f"heads_{st}.csv", index=False, float_format="%.6f")
-    pd.concat(scores).to_csv(RES / f"scores_{st}.csv.gz", index=False, float_format="%.6f")
-    pd.concat(sels).to_csv(RES / f"selection_{st}.csv", index=False, float_format="%.6f")
+    pd.DataFrame(rows).to_csv(RES / f"heads_{st}{sfx()}.csv", index=False, float_format="%.6f")
+    pd.concat(scores).to_csv(RES / f"scores_{st}{sfx()}.csv.gz", index=False, float_format="%.6f")
+    pd.concat(sels).to_csv(RES / f"selection_{st}{sfx()}.csv", index=False, float_format="%.6f")
     n_empty = {k: int(rois()[k][1][S[k][3]].sum()) for k in SPLITS}
-    (RES / f"heads_{st}.json").write_text(json.dumps({"used_flags": [("marker", "brightness")[u] for u in used],
+    (RES / f"heads_{st}{sfx()}.json").write_text(json.dumps({"used_flags": [("marker", "brightness")[u] for u in used],
                                                       "empty_lung_mask_whole_image": n_empty}, indent=1))
     print(pd.DataFrame(rows).to_string())
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("stage"); ap.add_argument("--setting", default="pnu_spatial")
-    ap.add_argument("--workers", type=int, default=8); a = ap.parse_args()
-    if a.stage == "centroids":
-        centroids()
-    else:
-        {"render": render, "features_bc": features_bc, "armd": lambda s: armd(s, a.workers), "heads": heads}[a.stage](a.setting)
+    ap.add_argument("--workers", type=int, default=8); ap.add_argument("--roi", default="template", choices=("template", "perimage"))
+    a = ap.parse_args(); ROI = a.roi
+    {"render": render, "features_bc": features_bc, "armd": lambda s: armd(s, a.workers), "heads": heads}[a.stage](a.setting)
