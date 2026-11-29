@@ -1107,3 +1107,30 @@ code; no run of ours on this split. **Scope: DbP only** (SbP, SeXbP and OL3I car
   and DFA (85.13 overall) are reported beside as descriptive references (not run).
 - **Location check (reported, no verdict):** ROI masking alone vs ERM on the same backbone as arm b. The thesis predicts little or
   no gain, because the drain lies inside the lung ROI.
+
+**A49 (2026-11-29; decisions on the machine's first report for A44-A48 (commit 59a30a6); author's decisions; recorded before
+any training run or test scoring of P6b, P8-faithfulness, P9 or P10).** Seen: the first report only (data counts, code
+reading, smoke and timing tests); no validation or test result of any of these items.
+- **P6b PLDG compute:** approved up to ≈ 146 GPU-hours (5.3 s/step on an RTX 4060 Ti; 100 epochs = 9,501 steps of 130; patience
+  22 per-epoch validations, the paper's). Order: bias 1 seeds 0-4, then bias 0.9 seeds 0-4. Seeds and epochs unchanged.
+- **P6b clustering:** **as registered in A44, the released code** (pseudo-domain clustering at epochs 0 and 10). The paper's
+  single clustering at epoch 5 (p. 9) is recorded as a paper-code discrepancy and is not run. A44 named the released version
+  explicitly, so the registered contract takes precedence over the standing "paper wins" rule for this item.
+- **P6b augmentation:** the released trainer already applies EPVT's training transform (correction of the 2026-11-18 note in
+  `third_party/epvt/SOURCE.md`); no change is needed.
+- **P9 SilverLining settings (paper wins over code, from the supplement, Table 4 and section B):** patch size 14, spectral K =
+  1/256, β = 0.95, 20 epochs. Not stated in the paper, so taken from the code: AdamW lr 1e-3, batch 64, ResNet-18 from scratch.
+  **Seeds 10, 11, 12** (the code default and the next two).
+- **P9 metric (clarifies A47):** "counter-shortcut AUC" is the AUROC on the counter-shortcut half of the test set only (the half
+  carrying the opposite-class shortcut), as the released evaluation computes it; the clean half is reported beside.
+- **P9 validation (corrects A47's wording):** the released code puts the same-class shortcut on validation images (not the
+  opposite-class one, as A47 said). The released split is used. **Selection for every method, ours included, is the code's
+  criterion: AUROC on the clean validation images.**
+- **P8 DISC faithfulness order (A46):** their `scripts/isic.sh` cannot run top to bottom (DISC set 1 needs ERM set 1, which the
+  file never runs). Chosen before any faithfulness run, from the A37 hypothesis (a cache built by trap set 1, which produced the
+  ERM 0.368 that matched the published 0.364): **ERM trap sets 1→5, then DISC 1→5, one shared --root_dir; ERM set 1 builds the
+  cache.** All ten runs are new; the earlier invalid shared-cache runs are not reused.
+- **P10 Ada-ABC:** stopped under A48's own rule. NEATX covers none of the 2,450 DbP images, and the Oakden-Rayner labels are not
+  public (and cover only NIH's test list). The authors are asked for the drain column; nothing is trained until it arrives and
+  reproduces Table 1 exactly.
+- **Checkpoints:** kept on the machine until each item's arm-a features and per-image scores are committed; no off-machine copy.
