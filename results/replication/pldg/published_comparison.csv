@@ -1,0 +1,13 @@
+bias,method,label,n_runs,n_test_images,auroc,ci95_lo,ci95_hi,published_pldg,diff_vs_published,diff_ci95_lo,diff_ci95_hi,ci_above_published,n_boot_valid
+1.000000,a_epvt_mask_cmc,a: mask_cmc on EPVT's features (labelled),5,6181,0.757526,0.742562,0.772335,0.714000,0.043526,0.028562,0.058335,True,10000
+1.000000,b_dino518_mask_cmc,b: DINOv2 + mask_cmc (labelled),1,6181,0.781905,0.767243,0.796548,0.714000,0.067905,0.053243,0.082548,True,10000
+1.000000,c_umte,"c: U-MtE (label-free; information-matched, A45)",1,6181,0.624713,0.606837,0.642509,0.714000,-0.089287,-0.107163,-0.071491,False,10000
+1.000000,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc (labelled),1,6181,0.718208,0.700623,0.736007,0.714000,0.004208,-0.013377,0.022007,False,10000
+1.000000,EPVT,our EPVT (context),5,6181,0.696288,0.680741,0.711923,0.714000,-0.017712,-0.033259,-0.002077,False,10000
+1.000000,ERM,our ERM (context),5,6181,0.667727,0.651639,0.683791,0.714000,-0.046273,-0.062361,-0.030209,False,10000
+0.900000,a_epvt_mask_cmc,a: mask_cmc on EPVT's features (labelled),5,6154,0.795476,0.781447,0.809609,0.786000,0.009476,-0.004553,0.023609,False,10000
+0.900000,b_dino518_mask_cmc,b: DINOv2 + mask_cmc (labelled),1,6154,0.805827,0.792168,0.819888,0.786000,0.019827,0.006168,0.033888,True,10000
+0.900000,c_umte,"c: U-MtE (label-free; information-matched, A45)",1,6154,0.686663,0.669985,0.703325,0.786000,-0.099337,-0.116015,-0.082675,False,10000
+0.900000,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc (labelled),1,6154,0.753505,0.736885,0.770060,0.786000,-0.032495,-0.049115,-0.015940,False,10000
+0.900000,EPVT,our EPVT (context),5,6154,0.774956,0.760780,0.789128,0.786000,-0.011044,-0.025220,0.003128,False,10000
+0.900000,ERM,our ERM (context),5,6154,0.761928,0.747339,0.776262,0.786000,-0.024072,-0.038661,-0.009738,False,10000

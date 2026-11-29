@@ -331,6 +331,23 @@ image bootstrap, Holm over 8, Holm-adjusted CIs (`results/replication/epvt/arms/
 EPVT 0.696 / 0.775; ERM 0.668 / 0.762. The clean check is reported, not part of the verdict (A39 registered no clean
 condition; A42). Lesion ROIs: HAM10000 manual, ISIC 2018 manual, lesion U-Net (rebuilt on machine 2, held-out Dice 0.942).
 
+## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50) — published value, not reproduced (descriptive)
+**PLDG runs are deferred (A50; ≈ 60–146 GPU-hours on the RTX 4060 Ti).** Our arms' committed per-image test scores (the A39 runs,
+unchanged) against PLDG's **published** trap-set values derived from its Fig. 8 (bias 1 0.714, bias 0.9 0.786; ±≈0.005
+digitisation). Image bootstrap, 10,000 replicates (`results/replication/pldg/published_comparison.md`). **No verdict is claimed**:
+PLDG is not reproduced. Benchmark check: our ERM 0.668 / 0.762 vs the ERM curve PLDG reprints 0.653 / 0.762.
+
+| arm | bias 1: AUROC [95 % CI], − 0.714 | bias 0.9: AUROC [95 % CI], − 0.786 |
+|---|---|---|
+| a mask_cmc on EPVT's features (labelled) | 0.758 [0.743, 0.772], +0.044 | 0.795 [0.781, 0.810], +0.009 (CI includes 0.786) |
+| b DINOv2 + mask_cmc (labelled) | 0.782 [0.767, 0.797], +0.068 | 0.806 [0.792, 0.820], +0.020 |
+| **c U-MtE (label-free; the information-matched comparison, A45)** | **0.625 [0.607, 0.643], −0.089** | **0.687 [0.670, 0.703], −0.099** |
+| d EfficientNet-B0 + mask_cmc (labelled) | 0.718 [0.701, 0.736], +0.004 (CI includes 0.714) | 0.754 [0.737, 0.770], −0.032 |
+
+Arms a, b and d use artifact labels at training time, which PLDG does not use (A45); the label-free arm c is below PLDG's
+published values at both bias levels. The CIs cover test-image sampling only (not the digitisation uncertainty, PLDG's seed
+spread, or the training-seed variance of arms b–d).
+
 ## P7 — Dreyer et al., AAAI 2024 (RR-ClArC; tier 1; secondary: invisible whole-image trigger; A28, A38)
 **Reproduced** (biased-test accuracy): ResNet-18 0.713 vs 0.712, EfficientNet-B0 0.728 vs 0.756, VGG-16 0.531 vs 0.570 (passes at
 0.05). Our arms vs our RR-ClArC, Holm over 9; a clean drop > 0.01 = not beaten (`results/replication/rrclarc/p7/arms_comparison.md`):

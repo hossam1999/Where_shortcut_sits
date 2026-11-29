@@ -1602,6 +1602,22 @@ cache) needs the author's reading.
 
 **Nothing has been trained beyond smoke and timing tests; no test set has been scored.** Waiting for the author.
 
+### 2026-11-29 ~17:35 UTC — machine 3: A49/A50 order started — P9 queue running; P6b descriptive comparison done; P9 lung ROIs
+- **P6b (A50, descriptive, CPU only):** `results/replication/pldg/published_comparison.{csv,md}` from the committed arm scores
+  (unchanged): bias 1 a 0.758 / b 0.782 / c 0.625 / d 0.718 vs published 0.714; bias 0.9 a 0.795 / b 0.806 / c 0.687 / d 0.754 vs
+  0.786. "Published value, not reproduced"; no verdict. No PLDG run started (A50).
+- **P9 lung ROIs** (`scripts/replication/p9_lung_rois.py`): PSPNet lungs at 512 px from the 224-px images, p > 0.5. Union covers
+  37.8 / 37.5 / 41.1 % of the image (train / val / test); **empty union mask for 83 / 9 / 1 images** (empty left lung 117 / 14 / 5,
+  right 209 / 20 / 10). PSPNet "Right Lung" lies at image x ≈ 58, "Left Lung" at x ≈ 167 (patient orientation). 40-image contact
+  sheet sent to the author (kept under `$WTSS_DATA`, not committed): normals well outlined; in several pneumonia images
+  (train 4012, 3415; test 175, 82, 99, 369, 389) opacified lung is left out of the mask, so masking removes part of the disease
+  evidence in pneumonia cases only. Summary: `results/replication/silverlining/lung_roi_summary.json`.
+- **P9 queue** (`scripts/replication/m3_p9_queue.sh`, started 17:15:51): released code + `port.patch` + `paper_settings.patch`
+  (patch 14), `--num_epochs 20 --k_spatial 1/128 --k_spectral 1/256 --alpha 0.95`; settings spatial → spectral → both; seeds 10,
+  11, 12 (one checkpoint root per seed, because their cleaned-data paths do not contain the seed); per seed ERM, then SLVR
+  Spatial, Spectral, Both (debiaser → clean → ERM on cleaned data). Each run selects on clean-validation AUROC and scores test and
+  test_counter once.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
