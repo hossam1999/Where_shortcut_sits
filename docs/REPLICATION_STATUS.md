@@ -1780,3 +1780,25 @@ measurement shows the loader is the bottleneck.
 **Open questions (for the author after 08:00 UTC):**
 1. PyTorch's default `cudnn.allow_tf32 = True` applies TF32 to the patch-embedding convolution (all earlier P6/P6b machines ran
    with the same default). A54 forbids enabling TF32; it is not enabled, and the default was not changed. Confirm.
+
+### 2026-11-29 23:37 UTC — Machine 4: measured speed and budget projection (A54 steps 6, 8)
+- **Speed, solo, released settings:** 349 s per epoch (epochs 2→5, 95 steps + one validation of 2,059 images) = **3.67 s/step
+  including validation** (≈ 3.52 s/step training, ≈ 15 s per validation). Machine 3: 5.3 s/step with checkpointing on an RTX 4060 Ti.
+- **No speed change made:** the training loader is not the bottleneck (their transform costs 15 ms/image/worker → 0.25 s per
+  batch of 130 with their 8 workers vs ≈ 3.5 s of GPU work; GPU 100 % busy), so DataLoader settings stay as released; there is no
+  "after" measurement because there is no change.
+- Seed 0 sanity (not a result): epoch-0 val ROC-AUC 0.697, epoch 1 0.914 (machine 3's smoke test: 0.696 / 0.914).
+- **Projection:** a full 100-epoch run = 9,501 steps ≈ 9.7 h ≈ **US$2.15**; five bias-1 runs ≈ US$10.7, cumulative ≈ US$11.3 with
+  set-up, scoring and the post-training lesion U-Net/arm-a stage (below the US$12 hard limit). Bias 0.9 then starts only if early
+  stopping shortens the bias-1 runs enough that spend + one run ≤ US$10 (A54). Early stopping (patience 22) may end runs sooner.
+- Pipeline (all automatic): `m4_p6b_queue.sh` (train → score on `test_bias_<b>_1` and `test_bias_0_1` → commit/push each run);
+  `m4_p6b_post.sh` (gate after the fifth bias-1 seed; after the queue: lesion U-Net → ROIs → arm-a features → heads → comparison
+  → push); `m4_p6b_heartbeat.sh` (this file, every 2 h). Arm-a features run after training, not beside it: training occupies
+  18.6 of 20 GB, so a parallel feature pass would not fit (A54 allows it only within 10 % of solo speed).
+
+**Open questions (continued):**
+2. A53 named an RTX 3090 24 GB; this machine is an RTX 4000 Ada 20 GB. Batch 130 fp32 fits without checkpointing (17.2 GiB peak),
+   so A53/A54's memory rule is met as written; recorded as a hardware difference only.
+3. Budget: at ≈ US$2.15 per full run, bias 0.9 will probably not start under A54's US$10 rule (bias 1 alone ≈ US$11.3). A53's
+   fallback then applies (bias 1 formal with Holm over 4; bias 0.9 keeps the A50 descriptive comparison). Raise the cap if you
+   want bias 0.9 (≈ US$2.15 per seed more).
