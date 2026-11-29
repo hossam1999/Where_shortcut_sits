@@ -1743,3 +1743,40 @@ their released debiasers exist.
 - 2026-11-20_04:43:09 UTC watchdog (machine 2): queue failure in m2_p8_post.log: '2026-11-20_04:42:57 FAILED P8POST features_a' — alert only (not retried)
 - 2026-11-20_04:41:39 UTC watchdog (machine 2): queue failure in m2_p8_post.log: '2026-11-20_04:41:13 FAILED P8POST features_a' — alert only (not retried)
 - 2026-11-20_04:41:08 UTC watchdog (machine 2): queue failure in m2_p8_post.log: '**Gate: FAILED.** ERM mean misses 0.364 by > 0.03: gate FAILED; the published numbers may carry the shared-cache bug of DISC's released code (A37 hypothesis).' — alert only (not retried)
+
+## Machine 4 — P6b PLDG (A53/A54; unattended)
+
+### 2026-11-29 23:12 UTC — Machine 4: set-up done, bias 1 seed 0 started
+**Hardware / software:** Vast.ai container 63232511, **NVIDIA RTX 4000 Ada Generation 20 GB** (compute capability 8.9; A53 planned
+an RTX 3090 24 GB), driver 595.91.07, AMD EPYC 7452 (32 effective cores), 109 GB RAM, 76 GB local disk (no volume). Price
+**US$0.2211/h** (`dph_total`, storage included); bandwidth US$0.0026/GB down, US$0.0039/GB up. Instance start 22:56:17 UTC.
+PLDG env `/workspace/envs/pldg`: Python 3.10, torch 2.11.0+cu128, torchvision 0.26.0, **timm 0.4.12**, numpy 1.26.4, pandas
+1.5.3, scikit-learn 1.2.1, imbalanced-learn 0.10.1, wilds 2.0.0, TorchSnooper 0.8, wandb (disabled) = machine 3's list. Ours
+`.venv` (requirements.txt; Python 3.12; `uv --index-strategy unsafe-best-match` needed because the cu128 index also lists tqdm).
+Code: PLDG `1dd9999` + `third_party/pldg/paths_port.patch`; EPVT `8d46593` + both patches; Bissoto `54b20fb`.
+
+**Data (listing hash as `docs/DATA_MANIFEST.md`):**
+- ISIC 2019 training images + ground truth + metadata: 25,335 files, 9,803,958,095 bytes, `7ce2d67e…2233` — **identical**.
+- ISIC 2018 Task 1-2 images + Task 1 masks: 2,594 + 2,594 images/masks (+ ATTRIBUTION/LICENSE) = 5,192 files, 11,264,158,200 bytes;
+  manifest 5,194 files / 11,264,158,204 bytes: two extra 2-byte files there (no data file missing; hash differs for that reason).
+- HAM10000 segmentations + metadata: 10,016 files, 11,655,278 bytes; manifest 10,018 / 11,655,513 (two extra files of 235 bytes
+  in total there; all 10,015 masks and the metadata present).
+- Grouped trap sets (`p6_epvt_group.py` unchanged, symlinks to PLDG's full folder names): **bias 1 split 1: train 12,359 (clean
+  3,197, dark corner 1,419, gel bubble 1,451, hair 5,942, ruler 350), val 2,059, test 6,181; bias 0.9: train 12,382 (3,148 /
+  1,559 / 1,468 / 5,821 / 386), val 2,063, test 6,154** — identical to `third_party/pldg/SOURCE.md` (hard stop passed). Every image
+  of train/val/test at bias 1, 0.9 and 0 resolves.
+
+**Memory (A54 step 7):** batch 130 fp32 **fits without activation checkpointing**: one full `Latent_EPVT.update` peaks at 17.17
+GiB allocated / 17.75 GiB reserved of 19.55 GiB; 3.44 s per update (random tensors, steps 2–3). → `PLDG_GRAD_CKPT=0`; no
+identity check needed. TF32: not enabled (`torch.backends.cuda.matmul.allow_tf32 = False`); PyTorch's default
+`cudnn.allow_tf32 = True` (ViT patch-embedding convolution only) is left as it is, as on machines 2 and 3 (open question 1).
+
+**Runs:** `/workspace/work/queue.sh` (copied to `scripts/replication/m4_p6b_queue.sh`): bias 1 seeds 0–4, then bias 0.9 while
+spend + one measured run ≤ US$10. Released skin command (README:110) with `--steps 9501 --seed <s>`, `PLDG_PATIENCE=22`,
+`PLDG_SPLIT=<b>_1`; best-val checkpoint scored by `scripts/replication/p6b_pldg_score.py` (= `p6_epvt_score.py` with PLDG's code)
+on `test_bias_<b>_1` and `test_bias_0_1`. DataLoader settings: the released ones (training 8 workers), unchanged until a step-time
+measurement shows the loader is the bottleneck.
+
+**Open questions (for the author after 08:00 UTC):**
+1. PyTorch's default `cudnn.allow_tf32 = True` applies TF32 to the patch-embedding convolution (all earlier P6/P6b machines ran
+   with the same default). A54 forbids enabling TF32; it is not enabled, and the default was not changed. Confirm.
