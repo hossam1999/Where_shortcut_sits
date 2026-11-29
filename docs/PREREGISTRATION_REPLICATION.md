@@ -1147,3 +1147,23 @@ of P6b, P8-faithfulness, P9 or P10).**
   No verdict ("beaten") is claimed, because PLDG itself is not reproduced; arm c (label-free) is named as the information-matched
   comparison (A45).
 - **If P6b is run later,** A44, A45 and A49 apply unchanged.
+
+**A51 (2026-11-29; P9 lung ROI and open points; author's decision; recorded before any P9 arm, U-MtE, "ROI masking alone" or
+location-variant run, and before any P9 test score was read).** Seen: the 40-image PSPNet lung-mask contact sheet and the mask
+failure counts; SilverLining's own runs (which use no lung ROI) are in progress and are unaffected.
+- **Problem:** per-image PSPNet lung masks omit opacified lung in several pneumonia images and are empty in 83 training, 9
+  validation and 1 test image, so the mask shape depends on the diagnosis (a label leak through the ROI, as A11 for P1 RSNA).
+- **Primary lung ROI (all masked arms, arm c U-MtE, "ROI masking alone", the location variant): a fixed population template** =
+  the pixel-wise mean of the PSPNet lung masks over the NORMAL (class 0) training images, thresholded at 0.5, dilated by 3 % of the
+  image side. The same region for every image, so it carries no label information. The template image and its area fraction are
+  reported.
+- **Secondary analysis (labelled as such, no verdict):** the same arms with per-image PSPNet masks; an empty mask falls back to
+  the whole image.
+- **Location variant:** the letters are drawn at the template's left and right lung centroids for every image: "R" (class 0) on
+  the image-left lung (the patient's right), "L" (class 1) on the image-right lung. No fallback is needed. The loader and renderer
+  pixel match is re-verified.
+- **Open points settled (as the machine proposed in STATUS before any P9 test score):** (1) the best SilverLining variant per
+  setting is the one with the highest 3-seed mean clean-validation AUROC, never chosen on test; (2) arm a's inputs are the best
+  variant's cleaned images, template-masked, as P6's arm a; (3) superseded by the template (no empty masks); (4) in `pnu_both`,
+  marker and brightness always co-occur and form one artifact flag; (6) "ROI masking alone" = DINOv2 ViT-B/14 + a linear head on
+  template-masked vs unmasked images, reported on the counter-shortcut-half AUROC.
