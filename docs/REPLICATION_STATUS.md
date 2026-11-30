@@ -1845,3 +1845,10 @@ measurement shows the loader is the bottleneck.
 ### 2026-11-30 07:23 UTC — Machine 4 heartbeat
 - runs done 1 (pldg_bias1_1_seed0); running: pldg_bias1_1_seed1, 25 validations, best val ROC-AUC 0.9523 at epoch 13; **3.74 s/step** (incl. the per-epoch validation)
 - spend so far **US$1.93** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 1.1 h (≤ 11 more validations: 100 epochs, or patience 22 after best epoch 13); bias-1 runs not yet started: 3 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-11-30 07:35 UTC — Machine 4: first PLDG run; push fix
+- **Bias 1 seed 0** (`pldg_bias1_1_seed0`): early stopping after 58 validations (best val ROC-AUC 0.956 at epoch 35), 5.7 h.
+  **Test AUROC on `test_bias_1_1`: 0.606** (target 0.714; one seed, no gate yet); clean check `test_bias_0_1`: 0.909.
+- **Push failure 04:55–07:30 UTC (fixed):** after machine 3's pushes the branches diverged and `git pull` stopped with "Need to
+  specify how to reconcile divergent branches" (no `pull.rebase` setting on this clone), so the three heartbeats and seed 0's
+  results stayed local. Fixed with `git config pull.rebase false` (merge, as `git pull --no-edit` intends); all now pushed.
