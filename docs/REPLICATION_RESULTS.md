@@ -370,6 +370,21 @@ rows; image bootstrap shared across sets; Holm over 4; `results/replication/disc
 
 Our DISC 0.489, our ERM 0.507. Published row (descriptive): CBDebug (ICLR 2026) 0.580 ± 0.116 — not reproduced: no ISIC code.
 
+## P9 — Unnikrishnan et al., WACV 2026 (SilverLining; PneumoniaMNIST letter / brightness shortcuts; A47, A49, A51, A52) — in progress
+**A52 disclosure (stated with every P9 result):** the paper-version cleaning was decided after two released-code seeds of pnu_spatial
+were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses
+test-time bias labels (`engine/slvr_utils.py:8–42, 115–122`).
+
+**Gates — released code (A47/A49).** Counter-shortcut-half AUROC of the 624-image counter test, 3-seed means (seeds 10, 11, 12):
+
+| setting | ERM (Table 1) | SLVR Spatial | SLVR Spectral | SLVR Both | gate | label |
+|---|---|---|---|---|---|---|
+| pnu_spatial | 0.009 (0.02) | **0.031** (0.93) | 0.000 (0.93) | 0.004 (0.95) | **fail** (gap −0.899; also at 0.03) | released code: not reproduced |
+| pnu_spectral | pending | | | | | |
+| pnu_both | pending | | | | | |
+
+Paper-version (A52) gates, comparisons and the location variant: pending (order A: after P8 DISC).
+
 ## Phase 5 — thyroid TN3K calipers (confirmatory; `docs/PREREGISTRATION_PHASE5.md`, approved 2026-11-20)
 72 networks (ERM ResNet-50d bases, arm d, RR-ClArC 3 λ × 3 layers chosen on val_clean, ISNet ImageNet init), folds 0–2, one
 selection criterion (val_clean AUROC) (`results/replication/phase5/analysis/results.md`). test_rev AUROC (mean ± SD):

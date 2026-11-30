@@ -1708,6 +1708,33 @@ flipped; the union reads only training images and their class labels.
 Example cleaned images sent to the author (not committed). The other settings, seed 12 and the location variant are reported when
 their released debiasers exist.
 
+### 2026-11-30 00:30 UTC — machine 3 heartbeat: P8 faithfulness ERM phase done (half of the A46 gate)
+- Five ERM runs, their commands, ONE shared `--root_dir`, order 1→5 (ERM set 1 built the cache; verified 2,594 / 2,594 rows = set 1),
+  run beside P9 (≈ 36–43 min each). Test ROC-AUC at the best-validation epoch (A35 rows): set 1 0.513 (ep 84), set 2 0.309 (ep 13),
+  set 3 0.385 (ep 10), set 4 0.410 (ep 8), set 5 0.406 (ep 8); **5-set mean 0.405 vs published 0.364: gap +0.041 (inside 0.05,
+  outside 0.03)**. The correct-cache runs (A37) gave 0.507 (gap +0.143). The DISC half (published 0.551) runs after the released-code
+  P9 runs (order A); the gate needs both. Per-epoch logs: `results/replication/disc/faithfulness_runs/`.
+- P9 released code: pnu_spatial seeds 10, 11 complete; seed 12 at its spatial debiaser (gate ≈ 02:15 UTC).
+
+### 2026-11-30 02:40 UTC — machine 3: P9 pnu_spatial gate (released code) — FAIL: "released code: not reproduced"
+- `results/replication/silverlining/gate_pnu_spatial.{json,md}`, per-image scores `runs/scores_pnu_spatial.csv.gz`. Counter-shortcut-half
+  AUROC, 3-seed mean ± SD: ERM 0.009 ± 0.015 (Table 1 0.02; benchmark check holds), SLVR Spatial **0.031 ± 0.052 vs 0.93 (gap −0.899;
+  fail at 0.05 and 0.03)**, Spectral 0.000 ± 0.000 (0.93), Both 0.004 ± 0.005 (0.95). Clean half 0.915–0.931 for every method; the
+  aligned test's shortcut half is 1.000 for every run. Best variant by clean-validation AUROC: SLVR (Both) (0.980).
+- Label (A52): **released code: not reproduced**; the released code differs from the paper (per-image top-k union, 39–43 % of each
+  shortcut image masked) and uses test-time bias labels (`engine/slvr_utils.py:8–42, 115–122`). A52 disclosure stated in the gate file.
+- No comparison yet: verdicts follow the paper version (A52), which runs after P8 DISC (order A).
+- **A52 pre-training report, seed 12** (`a52_union_pnu_spatial.json`): spatial union 0, 3, 13, 15 (top-row corners; 1.56 %), covering
+  **0 % of the "R" and 0 % of the "L"**; spectral union 120 (0.39 %). Seeds 10 / 11 as before (R 52 % / 52 %, L 11 % / 0 %).
+- P9 queue continues with pnu_spectral (seed 10 ERM started 02:36).
+
+### 2026-11-30 04:43 UTC — machine 3 heartbeat
+- P9 released code: pnu_spectral seed 10 — ERM, SLVR Spatial, SLVR Spectral done; SLVR Both (debiaser) running. P9 runs alone on the GPU
+  now (P8 ERM phase finished 00:27), ≈ 2.1 h per seed; pnu_spectral gate ≈ 09:00 UTC, pnu_both ≈ 15:30 UTC. No failures.
+
+### 2026-11-30 06:40 UTC — machine 3 heartbeat
+- P9 released code: pnu_spectral seed 10 complete; seed 11 at the SLVR Spectral debiaser. No failures. pnu_spectral gate ≈ 09:30 UTC.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
