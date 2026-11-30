@@ -217,7 +217,19 @@ def report():
             J["3"].setdefault(s, []).append({"epoch": [0, 10][k] if k < 2 else k, "sizes": n.tolist(), "ari": ari, "nmi_domain": nd, "nmi_class": nc})
             md.append(f"| {s} | epoch {[0, 10][k] if k < 2 else k} | {', '.join(f'{a} ({b:.0%})' for a, b in zip(n, sh))} | {sh.max():.0%} | "
                       f"{'**yes**' if sh.max() > 0.8 else 'no'} | {ari:.3f} | {nd:.3f} | {nc:.3f} |")
-    md += ["", "Artifact domains = P6's grouping of Bissoto's annotations (clean, dark corner, gel bubble, hair, ruler), the folders PLDG reads.", ""]
+    cross = []
+    for k, ep in ((0, 0), (1, 10)):
+        zs = {s: np.load(f) for s in seeds() for f in sorted(glob.glob(f"{RUNS}/pldg_bias1_1_seed{s}/clusters_*.npz"))[k:k + 1]}
+        ks = sorted(zs)
+        for i in range(len(ks)):
+            for j in range(i + 1, len(ks)):
+                assert (zs[ks[i]]["images"] == zs[ks[j]]["images"]).all()
+                cross.append(f"epoch {ep} seeds {ks[i]}/{ks[j]}: {adjusted_rand_score(zs[ks[i]]['clusters'], zs[ks[j]]['clusters']):.3f}")
+    J["3"]["cross_seed_ari"] = cross
+    md += ["", "Artifact domains = P6's grouping of Bissoto's annotations (clean, dark corner, gel bubble, hair, ruler), the folders PLDG reads.",
+           "Agreement between seeds (ARI): " + ("; ".join(cross) or "—") + ". The epoch-0 clustering uses layer-1 CLS features of the "
+           "pretrained backbone before any training step (`domain_split.py`, no prompts), so it is the same for every seed when K-means "
+           "converges to the same partition.", ""]
     # ---- 4. seed spread
     t = np.array(g["test_auroc_per_seed"])
     J["4"] = {"per_seed": t.tolist(), "sd": float(t.std(ddof=1)), "min": float(t.min()), "max": float(t.max()),
