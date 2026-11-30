@@ -1962,3 +1962,7 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 - Operational: two seed-2 starts at 08:35–08:37 UTC were stopped within ≈ 1 min while switching (no validation reached; folder
   deleted; not results). Seed 2 restarted 08:37 UTC (queue v4 = v3 with cluster-only logging; `m4_p6b_queue.sh`). Spend US$2.20.
 - Note for the gate: with seeds 0–1 at 0.606 / 0.562, the bias-1 gate needs seeds 2–4 to average ≥ 0.718 to pass (mean ≥ 0.664).
+
+### 2026-11-30 09:25 UTC — Machine 4 heartbeat
+- runs done 2 (pldg_bias1_1_seed0, pldg_bias1_1_seed1); running: pldg_bias1_1_seed2, 8 validations, best val ROC-AUC 0.9478 at epoch 7; **3.76 s/step** (incl. the per-epoch validation)
+- spend so far **US$2.38** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 2.2 h (≤ 22 more validations: 100 epochs, or patience 22 after best epoch 7); bias-1 runs not yet started: 2 (≤ 9.8 h, ≤ US$2.2 each)
