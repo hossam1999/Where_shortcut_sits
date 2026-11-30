@@ -1907,7 +1907,7 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 - d1–d3, d5, d7, e1, f1–f3, g1, g3, g6, g7: same as EPVT's (code shared via DomainBed), no paper difference found.
 - b3 (OOD test-time augmentation): OOD sets are outside A44's scope.
 
-### 2026-11-30 ~08:45 UTC — Machine 4: author's decisions (to be committed by the author as A55; recorded before any bias-0.9 run)
+### 2026-11-30 ~08:45 UTC — Machine 4: author's decisions = A55 (committed by the author, 21f9f94; recorded before any bias-0.9 run)
 1. **Budget:** cap raised to **US$14** (bandwidth included) so that bias 0.9 can complete 5 seeds; same rule otherwise — a bias-0.9
    seed starts only while cumulative spend + the measured cost of one more run ≤ US$14.
 2. **Registered runs stand unchanged.** No prompt-fixed or "mix every image" PLDG variant is added.
