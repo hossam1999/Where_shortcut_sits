@@ -1,0 +1,3 @@
+PLDG, equal clusters 0.25 x 4, 1000 steps of 130: rows 130000: labels not of the mixed pair 0 (0.0%); not mixed (image with itself) 12866 (9.9%); prompt != pseudo-domain of x_i 96815 (74.5%); prompt of neither mixed image 67120 (51.6%)
+PLDG, unequal clusters 0.40/0.30/0.20/0.10, 1000 steps of 130: rows 130000: labels not of the mixed pair 0 (0.0%); not mixed (image with itself) 43764 (33.7%); prompt != pseudo-domain of x_i 90100 (69.3%); prompt of neither mixed image 66391 (51.1%)
+EPVT (A36), 26 per domain x 5, 1000 steps: rows 130000: labels not of the mixed pair 0 (0.0%); not mixed (image with itself) 0 (0.0%); prompt != pseudo-domain of x_i 103870 (79.9%); prompt of neither mixed image 76986 (59.2%)

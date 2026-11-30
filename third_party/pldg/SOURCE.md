@@ -64,3 +64,10 @@
   end (epoch-0 val ROC-AUC 0.696, epoch-1 0.914 — not a result).
 - **Timing:** 95 steps + one validation pass = 525 s (≈ 5.3 s/step, GPU 100 % busy, CPU 95 % idle) → ≈ 8.8 min per epoch,
   ≈ 14.6 h per 100-epoch run without early stopping; 10 runs ≤ ≈ 146 GPU-h (A44 asks the author above ≈ 15 GPU-h).
+
+## Fidelity check of the domain mixup (machine 4, 2026-11-30; findings only, nothing changed)
+`scripts/replication/p6b_pldg_mixup_check.py`; details in `docs/REPLICATION_STATUS.md` (Machine 4, ~08:15 UTC). Labels follow their
+own pairs (one pairing per step; 0 / 130,000 mismatched rows; not EPVT's released d6 pattern). Two paper-vs-code differences in
+`Latent_EPVT.forward_prompt`: (1) the prepended domain prompt follows the loader order, not the re-ordered mixed images (prompt of
+neither mixed image in ≈ 51 % of rows; the same holds for EPVT's `DoPrompt_group_decompose`, also after A36: 59 %); (2) each pair's
+surplus images are "mixed" with themselves (≈ 10–34 % of rows depending on the cluster sizes), while the paper mixes every image.

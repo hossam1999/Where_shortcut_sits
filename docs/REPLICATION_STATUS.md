@@ -1852,3 +1852,57 @@ measurement shows the loader is the bottleneck.
 - **Push failure 04:55–07:30 UTC (fixed):** after machine 3's pushes the branches diverged and `git pull` stopped with "Need to
   specify how to reconcile divergent branches" (no `pull.rebase` setting on this clone), so the three heartbeats and seed 0's
   results stayed local. Fixed with `git config pull.rebase false` (merge, as `git pull --no-edit` intends); all now pushed.
+
+### 2026-11-30 ~08:15 UTC — Machine 4: author's answers to the open questions (recorded as given)
+1. **TF32:** accepted — **library default, unchanged** (PyTorch's default `cudnn.allow_tf32 = True`, i.e. TF32 on the ViT
+   patch-embedding convolution only; matmul TF32 off), the same as P6 on machines 2 and 3.
+2. **Hardware:** RTX 4000 Ada 20 GB instead of A53's RTX 3090 24 GB = **hardware difference only** (batch 130 fp32 fits without
+   checkpointing).
+3. **Budget:** unchanged for now (A54 rule); the author decides on raising it after the fidelity check below.
+4. **Fidelity check of PLDG's domain mixup:** requested; findings only, no rerun, nothing paused (below).
+
+### 2026-11-30 ~08:15 UTC — Machine 4: PLDG fidelity check (findings only; nothing changed, runs continue)
+Code PLDG @ `1dd9999`; check script `scripts/replication/p6b_pldg_mixup_check.py` (CPU; the released `forward_prompt` runs
+unchanged with recorders in place of the network, the loss and the prompt hook; each image carries its id as pixel value and as
+label; 1,000 steps of 130). Paper: arXiv 2401.03002 v1.
+
+**(a) Same pattern as EPVT's released d6? No.** `Latent_EPVT.forward_prompt` (`domainbed/algorithms.py:3531–3573`) makes **one**
+call per step to `my_random_pairs_of_minibatches` (`algorithms.py:3543`; `lib/misc.py:182–208`), which returns x_i with y_i and
+x_j with y_j from the same index sets (`misc.py:197–206`, one `torch.randperm` of the pseudo-domains, `misc.py:191`). Pairing is by
+pseudo-domain (cluster labels, `minibatches[3]`), domain i with the next domain of the permutation.
+**(b) Rows whose labels are not their own pair's: 0 / 130,000** (0.0 %; EPVT released: 988 / 1,000 steps, P6 audit d6).
+**(c) Paper (p. 4, Sec. III-B "Domain Mixup", Eq. 4):** L_mixup = λ·CE(H(F_m(x_mix)), y_i) + (1 − λ)·CE(H(F_m(x_mix)), y_j),
+x_mix = λ·x_i^k + (1 − λ)·x_j^q with x_i^k, x_j^q from two different (pseudo-)domains k, q and y_i, y_j "the corresponding labels";
+"a mixing operation is applied to **every image in each batch**". λ's distribution is not stated (code: Beta(0.2, 0.2) per step,
+`algorithms.py:3556`). F_m = the encoder with domain prompt P^m (Eq. 2–3: "each prompt P^m ... fed ... with the image ... from a
+specific domain"; "each prompt P^m becomes a domain expert only responsible for the images from its own domain").
+
+**Two paper-vs-code differences found in the same function (not fixed):**
+1. **Prompt not aligned with the mixed images.** The prompts are indexed by the batch's pseudo-domain labels in loader order
+   (`minibatch_domain_prompt`, `algorithms.py:3510–3514`, called at 3568), but the mixed images are re-ordered by the pairing
+   (concatenated pair by pair, 3543–3561). Measured: the prompt is **not the pseudo-domain of x_i in 74.5 %** of rows and **belongs
+   to neither mixed image in 51.6 %** (4 equal clusters; 69.3 % / 51.1 % with clusters 0.40/0.30/0.20/0.10) — the chance level,
+   i.e. during the mixup loss each image gets an effectively random domain prompt. Paper Eq. 2–4: each prompt sees its own
+   domain's images. **The same pattern exists in EPVT's code, also after A36:** `DoPrompt_group_decompose.minibatch_domain_prompt`
+   (EPVT `algorithms.py:2083–2089`) labels the rows by domain position 0–4 while A36's `forward_prompt` (2105–2110) concatenates
+   the pairs in permuted order: prompt ≠ x_i's domain in **79.9 %**, neither mixed image's domain in **59.2 %** of rows (A36 fixed
+   the labels, not the prompts). This was not found by the P6 audit (d4/d6 checked the prompts' construction and the labels).
+2. **Not every image is mixed.** In each pair the larger pseudo-domain's surplus (`x_remain`, `misc.py:203–206`) is concatenated
+   to both sides (`algorithms.py:3558–3559`), so x_mix = x_r (an image mixed with itself, trained on its own label): **9.9 %** of
+   rows with 4 equal clusters, **33.7 %** with 0.40/0.30/0.20/0.10 (the real cluster sizes are not saved by their trainer). Paper:
+   "applied to every image in each batch".
+
+**Other P6 audit items on PLDG's code path (`docs/P6_EPVT_AUDIT.md`):**
+- a7 (sampling): PLDG draws batches of 130 uniformly with replacement from the pooled training set (`dataloader.py:21`
+  `weights=None`; `class_balanced` False, `hparams_registry.py:36`), not EPVT's class-balanced 26 per domain. The PLDG paper does
+  not describe sampling → **not a paper-vs-code difference**; a difference from P6's EPVT recipe only.
+- c1 (augmentation): code = paper ("random flip, crop, rotation, and color jitter", p. 6) — met (machine 3's correction; A49).
+- f4/g2 (epoch unit, patience): paper 100 epochs / patience 22 (p. 6); code patience 200 → handled by A44 (`PLDG_PATIENCE=22`),
+  epoch = one pass over the pooled set (`train_latent_epvt.py:175, 201–204`).
+- g4 (trap-set scorer): as EPVT, **no released in-domain scorer** — PLDG's in-domain block in `test_prompt10.py:213–` is commented
+  out; `p6b_pldg_score.py` uses `test_erm.py`'s block as P6 (same ambiguity as g4).
+- Clustering (already A49): paper "layer 1 CLS token in epoch 5" (p. 9); code epochs 0 and 10, layer index 1.
+- Number of prompts (already in SOURCE.md): code builds 5 domain prompts (`DG_Dataset.num_domain = 5`) for 4 pseudo-domains; the
+  adapter's softmax runs over 5 with the 5th supervised to 0 (paper: M = 4). Minor.
+- d1–d3, d5, d7, e1, f1–f3, g1, g3, g6, g7: same as EPVT's (code shared via DomainBed), no paper difference found.
+- b3 (OOD test-time augmentation): OOD sets are outside A44's scope.
