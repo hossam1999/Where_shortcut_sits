@@ -2041,3 +2041,7 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 ### 2026-11-30 13:25 UTC — Machine 4 heartbeat
 - runs done 2 (pldg_bias1_1_seed0, pldg_bias1_1_seed1); running: pldg_bias1_1_seed2, 49 validations, best val ROC-AUC 0.9590 at epoch 46; **3.75 s/step** (incl. the per-epoch validation)
 - spend so far **US$3.26** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 2.0 h (≤ 20 more validations: 100 epochs, or patience 22 after best epoch 46); bias-1 runs not yet started: 2 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-11-30 15:25 UTC — Machine 4 heartbeat
+- runs done 2 (pldg_bias1_1_seed0, pldg_bias1_1_seed1); running: pldg_bias1_1_seed2, 69 validations, best val ROC-AUC 0.9601 at epoch 68; **3.75 s/step** (incl. the per-epoch validation)
+- spend so far **US$3.70** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 2.2 h (≤ 22 more validations: 100 epochs, or patience 22 after best epoch 68); bias-1 runs not yet started: 2 (≤ 9.8 h, ≤ US$2.2 each)
