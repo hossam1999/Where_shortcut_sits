@@ -2082,3 +2082,8 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 ### 2026-11-30 21:26 UTC — Machine 4 heartbeat
 - runs done 3 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2); running: pldg_bias1_1_seed3, 29 validations, best val ROC-AUC 0.9577 at epoch 24; **3.73 s/step** (incl. the per-epoch validation)
 - spend so far **US$5.03** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 1.8 h (≤ 18 more validations: 100 epochs, or patience 22 after best epoch 24); bias-1 runs not yet started: 1 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-11-30 23:20 UTC — Machine 4: bias 1 seed 3
+- **Bias 1 seed 3:** early stopping after 47 validations (best val ROC-AUC 0.958 at epoch 24), 4.6 h. **Test AUROC on
+  `test_bias_1_1`: 0.573.** Seeds 0–3: 0.606, 0.562, 0.614, 0.573 (mean 0.589). The gate (5-seed mean ≥ 0.664) would need seed 4
+  ≥ 0.965; seed 4 runs as registered (A54). Spend US$5.44.
