@@ -1818,6 +1818,14 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
 ### 2026-11-30 19:29 UTC — machine 3 heartbeat
 - P8 DISC: set 1 at epoch 81, set 2 at epoch 78 (≈ 6.4–6.5 min per epoch); MemAvailable 15 GB. No failures. DISC 1–2 ≈ 21:30–22:00 UTC.
 
+### 2026-11-30 22:07 UTC — machine 3 heartbeat: P8 DISC 1–2 finished, 3–4 running
+- DISC trap set 1 finished 21:34 (100 epochs; their selection: best validation at epoch 0, test 0.344), set 2 finished 21:51 (best
+  validation at epoch 1, test 0.189). Per-epoch logs committed (`results/replication/disc/faithfulness_runs/`).
+- For the gate the DISC 5-set mean must reach ≥ 0.501; sets 3–5 would need to average ≈ ≥ 0.66 — higher than any single-set DISC value
+  seen on this benchmark (machine 2 correct-cache: 0.451–0.525). Sets 3–5 still run as registered; the gate is computed on all five.
+- DISC 3 started 21:35, DISC 4 22:06 (≥ 30 min apart; MemAvailable 31 GB at start). DISC 5 follows when a lane frees (≈ 07:30 UTC).
+- `p8_faith_gate.py` now ignores the OOM-killed `killed_oom_*` folders (they matched its folder pattern).
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
