@@ -19,7 +19,8 @@ OUT = str(Path(__file__).resolve().parents[2] / "results/replication/disc")
 
 
 def run(m, k):
-    d = glob.glob(f"{D}/disc/faith/output/ISIC/{m}/*-trapset_id={k}")
+    d = [x for x in glob.glob(f"{D}/disc/faith/output/ISIC/{m}/*-trapset_id={k}")
+         if not os.path.basename(x).startswith("killed_")]   # runs killed by the OOM killer (2026-11-30 10:50) are never scored
     assert len(d) == 1, (m, k, d)
     v, t = pd.read_csv(f"{d[0]}/val.csv"), pd.read_csv(f"{d[0]}/test.csv")
     assert len(v) == len(t) == 100, (m, k, len(v), len(t))
