@@ -1770,6 +1770,24 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
 
 **P8:** DISC faithfulness phase started 09:50 UTC (DISC 1→5, shared root; ERM 1–5 done earlier), full GPU after 10:12.
 
+### 2026-11-30 ~10:45 UTC — machine 3: P8 DISC lanes — write-isolation check (author's condition 1), before any lane beyond DISC 1–3
+- **Why lanes:** DISC here is CPU-bound (≈ 5.3 min per epoch alone, GPU mostly idle, ≈ 16 of 48 cores), ≈ 9 h per trap set. The
+  sequential queue shell was stopped with DISC 1 running (its python process untouched); DISC 2 and 3 started 10:23 as lanes
+  (`scripts/replication/m3_p8_disc_lanes.sh`, the exact command of the queue). Concurrency ≤ 3 unless measured otherwise.
+- **Code check — every write in DISC @ d9865a8 (+ torch2_port):** `run_expt.py:31–34` log dir + `log.txt`; `run_expt.py:123–124`
+  `{train,val,test}.csv`; `disc/train.py:48` `concept_sens.csv`; `disc/train.py:210–222` `<epoch>_model.pth`, `last_model.pth`,
+  `best_model.pth`; `disc/utils/cluster.py:32–83` `cluster/assignments.pt`; all under `args.log_dir` = `…/ISIC/DISC/<config>-trapset_id=k`
+  (`disc/utils/tools.py:37–41`). `disc/concept_utils/filter_concepts.py:34–48, 125` `concept_bank.pt`, `concept_relevance.pt`,
+  `info.txt` under `…/ISIC/DISC/filtered/<categories>-n_concept_imgs=200-trapset_id=k` (the trap-set id is in the prefix).
+  `disc/dataset/isic_dataset.py:94–119` writes the shared image cache **only if it does not exist** (it exists: built by ERM 1).
+  Nothing writes into the concept-image folder (`concept_bank/generate_*.py` are not run).
+- **File check (all files modified since the DISC phase started, 09:50):** only `disc_{1,2,3}.log` and files inside the per-set
+  folders `…trapset_id=1/2/3/` and `filtered/…trapset_id=1/`; no file is written by more than one run.
+- **Shared image cache read-only:** `features/feature_mat.npy` mtime 2026-11-29 21:19:10 (ERM 1), 1,561,878,656 bytes, SHA-256
+  `9b28351b8a974acf0770ba6e67446fcf22e67047f61002f4f5e9996c3bd35481` (re-checked after the last DISC run). Concept images unchanged
+  since 2026-11-29 16:34.
+- Conclusion: parallel DISC runs never write the same file; no output path was changed.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
