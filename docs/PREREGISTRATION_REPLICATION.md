@@ -1227,3 +1227,21 @@ any PLDG run).** No PLDG result has been seen.
   extraction for finished seeds runs beside the next training run only if that run's step time stays within 10 % of its solo
   speed. **Not allowed:** mixed precision, TF32, changed batch size, image size, augmentation, epochs, patience or any other
   setting. Step time with and without each change is recorded.
+
+**A55 (2026-11-30; P6b budget and PLDG fidelity findings; author's decisions, sent to machine 4 before any bias-0.9 run and before
+the bias-1 gate).** Seen before this amendment: bias 1 seed 0 (test AUROC 0.606 on `test_bias_1_1`; 0.909 on `test_bias_0_1`; best
+validation 0.956 at epoch 35) and machine 4's fidelity check (`scripts/replication/p6b_pldg_mixup_check.py`).
+- **Budget:** the A53/A54 cap is raised from US$10 to **US$14** (bandwidth included) so that bias 0.9 can complete 5 seeds. Same
+  rule otherwise: a bias-0.9 seed starts only while cumulative spend plus the measured cost of one more run ≤ US$14; bias-1 seeds
+  are always completed.
+- **Fidelity check (findings only; registered runs unchanged):** PLDG's mixup pairs images and labels correctly (0 of 130,000
+  mismatched rows over 1,000 steps; EPVT's released code: 988 of 1,000 steps). Two paper–code differences are recorded for PLDG
+  and **not** changed: (a) domain prompts are assigned in loader order while the mixed images are reordered
+  (`domainbed/algorithms.py:3510–3514, 3543–3561, 3568`), so in effect each image gets a random domain prompt; (b) leftover images
+  of the larger pseudo-domain are mixed with themselves (`lib/misc.py:203–206`, `algorithms.py:3558–3559`), whereas the paper says
+  every image is mixed. No prompt-fix or mix-every-image version is run: the paper does not say which domain prompt a mixed image
+  receives, so any fix would be our interpretation, and EPVT kept the same flaw and reproduced.
+- **EPVT disclosure (verdict unchanged):** EPVT's released code has the same prompt–domain mismatch
+  (`algorithms.py:2083–2089, 2105–2110`; prompt not x_i's domain in 79.9 % of rows, neither image's in 59.2 %). A36 fixed only the
+  labels; our reproduced EPVT runs carry this mismatch. It was found after the P6 verdict, which stands as registered, and is
+  added to `docs/P6_EPVT_AUDIT.md` and section P6 of `docs/REPLICATION_RESULTS.md`.
