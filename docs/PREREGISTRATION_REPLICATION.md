@@ -1269,3 +1269,32 @@ Seen: bias 1 seed 0 only (0.606), the A55 fidelity findings; seeds 1–4 are run
     the bias-1 comparison is second-tier (Holm over the 4 comparisons run). The authors are asked about the gap.
 - **Never permitted:** changing hyperparameters, splits, seeds, epochs, patience, selection or the tolerance; adding seeds; trying
   other Bissoto splits. Every re-run stays within the US$14 cap; if a permitted re-run would exceed it, the author is asked.
+
+**A57 (2026-11-30; P9 moved to a larger machine and extended with a released-defaults run and diagnostics; author's decision;
+recorded AFTER released-code results with the paper's settings were seen, BEFORE any A52 paper-version run, any released-defaults
+run and any P9 arm).** Seen: released-algorithm runs with the paper's settings (A49): pnu_spatial (SilverLining Spatial 0.091 /
+0.001, …), pnu_spectral seeds 10–11 (gated variant 0.585 / 0.582), and the 1-epoch smoke result (0.743). No arm or location result.
+- **Why:** A49 applied the paper's settings (patch 14, K spectral 1/256, β 0.95, 20 epochs) to the released cleaning algorithm.
+  The released code's own defaults are patch 7, K spectral 1/128, alpha 0.5, 15 epochs. That combination of released algorithm
+  and paper settings may never have been run by the authors; the patch size alone changes how much the released cleaning masks
+  (≈ 40 % at patch 14). Patch 7 does not fit in 16–20 GB at the code's batch 64.
+- **Machine 3:** finishes the SilverLining run in progress (no partial run is discarded), then runs P8 DISC faithfulness
+  (A46/A49) to its gate and verdict, pushes and stops. It starts no further P9 work.
+- **Machine 5 (≥ 48 GB GPU) does all remaining P9 work:**
+  1. **Released defaults (new, faithful-to-code run, like A46 for DISC):** the released code exactly at its own defaults (patch 7,
+     K spectral 1/128, alpha 0.5, 15 epochs, batch 64, everything else as released; only `port.patch`), all three variants ×
+     three settings × seeds 10/11/12, same metric and gate values (0.93 / 0.97 / 0.94 within 0.05; also vs 0.03).
+  2. **Diagnostics (findings only):** the debiaser's own counter-shortcut AUROC (expected near 0 if it learned the shortcut); its
+     attention maps on 20 shortcut images per setting (does it peak on the "R"/"L" patches?); a synthetic patch-index test (a mark
+     in a known patch is reported at that index); a line-by-line list of every change in `port.patch` with a statement that none
+     touches the method; the clean-validation AUROC per epoch and the selected epoch of every run.
+  3. **The remaining A49 runs** (released algorithm, paper settings) not finished on machine 3, so that that configuration is
+     complete; **the A52 paper-version runs; the location variant; arms a–d; comparisons**, all as registered (A47, A49, A51,
+     A52), with the lung template rebuilt and checked against the committed `results/replication/silverlining/lung_template*`.
+- **Verdict rule (extends A52; it can only favour SilverLining):** per setting, SilverLining counts as reproduced if any of its
+  three configurations passes the gate (released defaults, released algorithm with paper settings, paper version). Our arms are
+  then compared formally with the passing configuration (if several pass, the one with the highest 3-seed mean clean-validation
+  AUROC), Holm as A47. If none passes, the setting is second-tier, compared descriptively with the best of the three. Every
+  configuration is reported.
+- **Disclosure, stated with every P9 result:** this extension was decided after seeing released-algorithm results with the paper's
+  settings; every added configuration can only favour SilverLining.
