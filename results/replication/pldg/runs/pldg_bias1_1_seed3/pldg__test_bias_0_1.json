@@ -1,0 +1,1 @@
+{"ckpt": "/workspace/runs/pldg_bias1_1_seed3/pldg.pkl", "test": "test_bias_0_1.csv", "n": 6199, "roc_auc": 0.9007043078773436, "acc": 0.854170027423778, "bacc": 0.8152551388090692, "f1": 0.779897566416867}
