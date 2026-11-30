@@ -2092,7 +2092,7 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 - runs done 4 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3); running: pldg_bias1_1_seed4, 2 validations, best val ROC-AUC 0.9136 at epoch 1
 - spend so far **US$5.47** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
 
-### 2026-11-30 ~23:55 UTC — Machine 4: gap investigation (author's request; findings only, nothing changed)
+### 2026-11-30 ~23:28 UTC — Machine 4: gap investigation (author's request; findings only, nothing changed)
 `results/replication/pldg/gap_investigation.md` (+ `checks/pyc/` disassemblies). PLDG's GitHub has one branch, no issues or pull
 requests, forks without new code. Main findings: (1) the repository's committed bytecode shows the released skin trainer is the
 OOD-experiment trainer (compiled source 21,166 bytes vs 13,705 released; bias-0 split hard-coded, per-epoch OOD evaluation); the
