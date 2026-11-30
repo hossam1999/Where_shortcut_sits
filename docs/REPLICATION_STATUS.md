@@ -1812,6 +1812,9 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
 ### 2026-11-30 15:35 UTC — machine 3 heartbeat
 - P8 DISC: set 1 at epoch 45, set 2 at epoch 41 (≈ 6.0–6.2 min per epoch); MemAvailable 16 GB, stable. No failures.
 
+### 2026-11-30 17:32 UTC — machine 3 heartbeat
+- P8 DISC: set 1 at epoch 63, set 2 at epoch 60 (≈ 6.2–6.4 min per epoch); MemAvailable 16 GB. No failures. DISC 1–2 ≈ 21:30–22:00 UTC.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
