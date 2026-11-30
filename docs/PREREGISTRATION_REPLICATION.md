@@ -1298,3 +1298,6 @@ run and any P9 arm).** Seen: released-algorithm runs with the paper's settings (
   configuration is reported.
 - **Disclosure, stated with every P9 result:** this extension was decided after seeing released-algorithm results with the paper's
   settings; every added configuration can only favour SilverLining.
+- **A57 addendum (2026-11-30, author; operational, before the run in progress was scored):** machine 3 finishes the SilverLining
+  run in progress only if it will end within about one hour; otherwise it stops it **unscored** (no test pass, no result) and
+  moves to P8 at once. Any stopped run is re-run from the start on machine 5 and listed in STATUS.
