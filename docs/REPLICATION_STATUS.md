@@ -1814,3 +1814,7 @@ measurement shows the loader is the bottleneck.
 ### 2026-11-30 05:22 UTC — Machine 4 heartbeat
 - runs done 1 (pldg_bias1_1_seed0); running: pldg_bias1_1_seed1, 5 validations, best val ROC-AUC 0.9388 at epoch 4; **3.75 s/step** (incl. the per-epoch validation)
 - spend so far **US$1.48** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 2.2 h (≤ 22 more validations: 100 epochs, or patience 22 after best epoch 4); bias-1 runs not yet started: 3 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-11-30 07:23 UTC — Machine 4 heartbeat
+- runs done 1 (pldg_bias1_1_seed0); running: pldg_bias1_1_seed1, 25 validations, best val ROC-AUC 0.9523 at epoch 13; **3.74 s/step** (incl. the per-epoch validation)
+- spend so far **US$1.93** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 1.1 h (≤ 11 more validations: 100 epochs, or patience 22 after best epoch 13); bias-1 runs not yet started: 3 (≤ 9.8 h, ≤ US$2.2 each)
