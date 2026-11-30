@@ -1788,6 +1788,17 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
   since 2026-11-29 16:34.
 - Conclusion: parallel DISC runs never write the same file; no output path was changed.
 
+### 2026-11-30 10:55 UTC — machine 3: P8 DISC runs 1–3 killed by the system OOM killer (no result); rerun from scratch, ≤ 2 lanes
+- At 10:50:35 the kernel killed all three DISC processes (DISC 1 after 7 of 100 epochs; DISC 2 and 3 while loading the 58 × 200
+  concept images, before any epoch): ≈ 14 GB RSS per training run plus the concept-loading spike exceeded the ≈ 45 GB available
+  RAM. The lane feeder was stopped before it started DISC 4. **No result from these runs is used**; their folders were moved aside
+  (`output/ISIC/DISC/killed_oom_*`, `filtered/killed_oom_*`, `killed_oom_disc_{1,2,3}.log`) so that the reruns rebuild everything
+  fresh. Section 0: a failed run is rerun with the same seed.
+- Shared image cache after the kill: SHA-256 `9b28351b…35481`, mtime 2026-11-29 21:19:10 — unchanged.
+- **Rerun:** `scripts/replication/m3_p8_disc_lanes2.sh` — DISC 1→5, at most 2 concurrent, a run starts only with > 30 GB RAM
+  available and ≥ 30 min after the previous start (concept loading never overlaps); same command; memory logged every 30 s
+  (`/workspace/logs/m3_p8_mem.log`). DISC 1 restarted 10:51. Expected: ≈ 2 lanes × 9–11 h → gate ≈ 1 Dec evening UTC.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
