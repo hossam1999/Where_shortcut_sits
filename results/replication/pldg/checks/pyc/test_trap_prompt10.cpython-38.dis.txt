@@ -1,0 +1,481 @@
+# dis.dis of PLDG @1dd9999 /workspace/third_party/pldg/domainbed/scripts/__pycache__/test_trap_prompt10.cpython-38.pyc (Python 3.8.20); evidence for gap_investigation.md
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (os)
+              6 STORE_NAME               0 (os)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               1 (None)
+             12 IMPORT_NAME              1 (types)
+             14 STORE_NAME               1 (types)
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               1 (None)
+             20 IMPORT_NAME              2 (argparse)
+             22 STORE_NAME               2 (argparse)
+
+  4          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               1 (None)
+             28 IMPORT_NAME              3 (torch)
+             30 STORE_NAME               3 (torch)
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               1 (None)
+             36 IMPORT_NAME              4 (torch.nn)
+             38 IMPORT_FROM              5 (nn)
+             40 STORE_NAME               5 (nn)
+             42 POP_TOP
+
+  6          44 LOAD_CONST               0 (0)
+             46 LOAD_CONST               1 (None)
+             48 IMPORT_NAME              6 (torch.nn.functional)
+             50 IMPORT_FROM              5 (nn)
+             52 ROT_TWO
+             54 POP_TOP
+             56 IMPORT_FROM              7 (functional)
+             58 STORE_NAME               8 (F)
+             60 POP_TOP
+
+  7          62 LOAD_CONST               0 (0)
+             64 LOAD_CONST               2 (('Dataset', 'DataLoader', 'Subset'))
+             66 IMPORT_NAME              9 (torch.utils.data)
+             68 IMPORT_FROM             10 (Dataset)
+             70 STORE_NAME              10 (Dataset)
+             72 IMPORT_FROM             11 (DataLoader)
+             74 STORE_NAME              11 (DataLoader)
+             76 IMPORT_FROM             12 (Subset)
+             78 STORE_NAME              12 (Subset)
+             80 POP_TOP
+
+  8          82 LOAD_CONST               0 (0)
+             84 LOAD_CONST               3 (('algorithms', 'datasets', 'hparams_registry'))
+             86 IMPORT_NAME             13 (domainbed)
+             88 IMPORT_FROM             14 (algorithms)
+             90 STORE_NAME              14 (algorithms)
+             92 IMPORT_FROM             15 (datasets)
+             94 STORE_NAME              15 (datasets)
+             96 IMPORT_FROM             16 (hparams_registry)
+             98 STORE_NAME              16 (hparams_registry)
+            100 POP_TOP
+
+  9         102 LOAD_CONST               0 (0)
+            104 LOAD_CONST               4 (('FastDataLoader', 'InfiniteDataLoader'))
+            106 IMPORT_NAME             17 (domainbed.lib.fast_data_loader)
+            108 IMPORT_FROM             18 (FastDataLoader)
+            110 STORE_NAME              18 (FastDataLoader)
+            112 IMPORT_FROM             19 (InfiniteDataLoader)
+            114 STORE_NAME              19 (InfiniteDataLoader)
+            116 POP_TOP
+
+ 10         118 LOAD_CONST               0 (0)
+            120 LOAD_CONST               1 (None)
+            122 IMPORT_NAME             20 (numpy)
+            124 STORE_NAME              21 (np)
+
+ 11         126 LOAD_CONST               0 (0)
+            128 LOAD_CONST               5 (('tqdm',))
+            130 IMPORT_NAME             22 (tqdm)
+            132 IMPORT_FROM             22 (tqdm)
+            134 STORE_NAME              22 (tqdm)
+            136 POP_TOP
+
+ 12         138 LOAD_CONST               0 (0)
+            140 LOAD_CONST               1 (None)
+            142 IMPORT_NAME             23 (pandas)
+            144 STORE_NAME              24 (pd)
+
+ 19         146 LOAD_CONST               0 (0)
+            148 LOAD_CONST               1 (None)
+            150 IMPORT_NAME             25 (pickle)
+            152 STORE_NAME              25 (pickle)
+
+ 21         154 LOAD_CONST               0 (0)
+            156 LOAD_CONST               6 (('misc',))
+            158 IMPORT_NAME             26 (domainbed.lib)
+            160 IMPORT_FROM             27 (misc)
+            162 STORE_NAME              27 (misc)
+            164 POP_TOP
+
+ 22         166 LOAD_CONST               0 (0)
+            168 LOAD_CONST               7 (('transforms',))
+            170 IMPORT_NAME             28 (torchvision)
+            172 IMPORT_FROM             29 (transforms)
+            174 STORE_NAME              29 (transforms)
+            176 POP_TOP
+
+ 23         178 LOAD_BUILD_CLASS
+            180 LOAD_CONST               8 (<code object AugmentOnTest at 0x7272e7e2fc90, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 23>)
+            182 LOAD_CONST               9 ('AugmentOnTest')
+            184 MAKE_FUNCTION            0
+            186 LOAD_CONST               9 ('AugmentOnTest')
+            188 CALL_FUNCTION            2
+            190 STORE_NAME              30 (AugmentOnTest)
+
+ 33         192 LOAD_NAME               31 (__name__)
+            194 LOAD_CONST              10 ('__main__')
+            196 COMPARE_OP               2 (==)
+            198 EXTENDED_ARG             2
+            200 POP_JUMP_IF_FALSE      684
+
+ 34         202 LOAD_NAME                2 (argparse)
+            204 LOAD_ATTR               32 (ArgumentParser)
+            206 LOAD_CONST              11 ('Domain generalization Testing')
+            208 LOAD_CONST              12 (('description',))
+            210 CALL_FUNCTION_KW         1
+            212 STORE_NAME              33 (parser)
+
+ 35         214 LOAD_NAME               33 (parser)
+            216 LOAD_ATTR               34 (add_argument)
+            218 LOAD_CONST              13 ('--model_name')
+            220 LOAD_NAME               35 (str)
+            222 LOAD_CONST              14 ('model.pkl')
+            224 LOAD_CONST              15 (('type', 'default'))
+            226 CALL_FUNCTION_KW         3
+            228 POP_TOP
+
+ 36         230 LOAD_NAME               33 (parser)
+            232 LOAD_ATTR               34 (add_argument)
+            234 LOAD_CONST              16 ('--hparams')
+            236 LOAD_NAME               35 (str)
+
+ 37         238 LOAD_CONST              17 ('JSON-serialized hparams dict')
+
+ 36         240 LOAD_CONST              18 (('type', 'help'))
+            242 CALL_FUNCTION_KW         3
+            244 POP_TOP
+
+ 38         246 LOAD_NAME               33 (parser)
+            248 LOAD_ATTR               34 (add_argument)
+            250 LOAD_CONST              19 ('--bias')
+            252 LOAD_NAME               36 (float)
+            254 LOAD_CONST              20 (0.3)
+            256 LOAD_CONST              15 (('type', 'default'))
+            258 CALL_FUNCTION_KW         3
+            260 POP_TOP
+
+ 39         262 LOAD_NAME               33 (parser)
+            264 LOAD_METHOD             37 (parse_args)
+            266 CALL_METHOD              0
+            268 STORE_NAME              38 (args)
+
+ 41         270 LOAD_CONST              21 ('/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/')
+            272 STORE_NAME              39 (root)
+
+ 42         274 LOAD_NAME               39 (root)
+            276 LOAD_CONST              22 ('prompt_derm/results/exp/')
+            278 BINARY_ADD
+            280 LOAD_NAME               38 (args)
+            282 LOAD_ATTR               40 (model_name)
+            284 BINARY_ADD
+            286 STORE_NAME              41 (BEST_MODEL_PATH)
+
+ 44         288 LOAD_NAME               42 (print)
+            290 LOAD_CONST              23 ('Performing tests. Loading model at {}')
+            292 LOAD_METHOD             43 (format)
+            294 LOAD_NAME               41 (BEST_MODEL_PATH)
+            296 CALL_METHOD              1
+            298 CALL_FUNCTION            1
+            300 POP_TOP
+
+ 45         302 LOAD_NAME               16 (hparams_registry)
+            304 LOAD_METHOD             44 (default_hparams)
+            306 LOAD_CONST              24 ('DoPrompt_group_decompose')
+            308 LOAD_CONST              25 ('SKIN')
+            310 CALL_METHOD              2
+            312 STORE_NAME              45 (hparams)
+
+ 46         314 LOAD_CONST              26 (10)
+            316 LOAD_NAME               45 (hparams)
+            318 LOAD_CONST              27 ('prompt_dim')
+            320 STORE_SUBSCR
+
+ 47         322 LOAD_NAME               42 (print)
+            324 LOAD_CONST              28 ('HHHHHHHH')
+            326 LOAD_NAME               45 (hparams)
+            328 CALL_FUNCTION            2
+            330 POP_TOP
+
+ 49         332 LOAD_NAME               14 (algorithms)
+            334 LOAD_METHOD             46 (get_algorithm_class)
+            336 LOAD_CONST              24 ('DoPrompt_group_decompose')
+            338 CALL_METHOD              1
+            340 STORE_NAME              47 (algorithm_class)
+
+ 51         342 LOAD_NAME               47 (algorithm_class)
+            344 LOAD_CONST              29 ((3, 224, 224))
+            346 LOAD_CONST              30 (2)
+
+ 52         348 LOAD_CONST              31 (5)
+            350 LOAD_NAME               45 (hparams)
+
+ 51         352 CALL_FUNCTION            4
+            354 STORE_NAME              48 (algorithm)
+
+ 55         356 LOAD_NAME               48 (algorithm)
+            358 LOAD_METHOD             49 (load_state_dict)
+            360 LOAD_NAME                3 (torch)
+            362 LOAD_METHOD             50 (load)
+            364 LOAD_NAME               41 (BEST_MODEL_PATH)
+            366 CALL_METHOD              1
+            368 LOAD_CONST              32 ('model_dict')
+            370 BINARY_SUBSCR
+            372 CALL_METHOD              1
+            374 POP_TOP
+
+ 56         376 LOAD_NAME                3 (torch)
+            378 LOAD_ATTR               51 (cuda)
+            380 LOAD_METHOD             52 (is_available)
+            382 CALL_METHOD              0
+            384 EXTENDED_ARG             1
+            386 POP_JUMP_IF_FALSE      394
+
+ 57         388 LOAD_CONST              33 ('cuda')
+            390 STORE_NAME              53 (device)
+            392 JUMP_FORWARD             4 (to 398)
+
+ 59     >>  394 LOAD_CONST              34 ('cpu')
+            396 STORE_NAME              53 (device)
+
+ 60     >>  398 LOAD_NAME               48 (algorithm)
+            400 STORE_NAME              54 (model)
+
+ 61         402 LOAD_NAME               54 (model)
+            404 LOAD_METHOD             55 (to)
+            406 LOAD_NAME               53 (device)
+            408 CALL_METHOD              1
+            410 POP_TOP
+
+ 63         412 LOAD_NAME               29 (transforms)
+            414 LOAD_METHOD             56 (Compose)
+
+ 64         416 LOAD_NAME               29 (transforms)
+            418 LOAD_METHOD             57 (RandomHorizontalFlip)
+            420 CALL_METHOD              0
+
+ 65         422 LOAD_NAME               29 (transforms)
+            424 LOAD_METHOD             58 (RandomVerticalFlip)
+            426 CALL_METHOD              0
+
+ 66         428 LOAD_NAME               29 (transforms)
+            430 LOAD_ATTR               59 (RandomResizedCrop)
+            432 LOAD_CONST              35 (224)
+            434 LOAD_CONST              36 ((0.75, 1.0))
+            436 LOAD_CONST              37 (('scale',))
+            438 CALL_FUNCTION_KW         2
+
+ 67         440 LOAD_NAME               29 (transforms)
+            442 LOAD_METHOD             60 (RandomRotation)
+            444 LOAD_CONST              38 (45)
+            446 CALL_METHOD              1
+
+ 68         448 LOAD_NAME               29 (transforms)
+            450 LOAD_ATTR               61 (ColorJitter)
+            452 LOAD_CONST              39 (0.1)
+            454 LOAD_CONST              40 (('hue',))
+            456 CALL_FUNCTION_KW         1
+
+ 69         458 LOAD_NAME               29 (transforms)
+            460 LOAD_METHOD             62 (ToTensor)
+            462 CALL_METHOD              0
+
+ 70         464 LOAD_NAME               29 (transforms)
+            466 LOAD_METHOD             63 (Normalize)
+            468 LOAD_CONST              41 (0.485)
+            470 LOAD_CONST              42 (0.456)
+            472 LOAD_CONST              43 (0.406)
+            474 BUILD_LIST               3
+            476 LOAD_CONST              44 (0.229)
+            478 LOAD_CONST              45 (0.224)
+            480 LOAD_CONST              46 (0.225)
+            482 BUILD_LIST               3
+            484 CALL_METHOD              2
+
+ 63         486 BUILD_LIST               7
+            488 CALL_METHOD              1
+            490 STORE_NAME              64 (val_transform)
+
+ 80         492 LOAD_CONST              47 (False)
+            494 STORE_NAME              65 (shuffle)
+
+ 81         496 LOAD_CONST               1 (None)
+            498 STORE_NAME              66 (data_sampler)
+
+ 82         500 LOAD_CONST              48 (16)
+            502 STORE_NAME              67 (num_workers)
+
+ 83         504 LOAD_CONST              49 (128)
+            506 STORE_NAME              68 (REPLICAS)
+
+ 86         508 LOAD_CONST               1 (None)
+            510 STORE_NAME              69 (weights)
+
+ 88         512 LOAD_NAME                3 (torch)
+            514 LOAD_ATTR               51 (cuda)
+            516 LOAD_METHOD             52 (is_available)
+            518 CALL_METHOD              0
+            520 EXTENDED_ARG             2
+            522 POP_JUMP_IF_FALSE      530
+
+ 89         524 LOAD_CONST              33 ('cuda')
+            526 STORE_NAME              53 (device)
+            528 JUMP_FORWARD             4 (to 534)
+
+ 91     >>  530 LOAD_CONST              34 ('cpu')
+            532 STORE_NAME              53 (device)
+
+ 93     >>  534 LOAD_NAME               42 (print)
+            536 LOAD_CONST              50 ('Indomain Evaluation')
+            538 CALL_FUNCTION            1
+            540 POP_TOP
+
+ 96         542 LOAD_NAME               18 (FastDataLoader)
+            544 STORE_NAME              70 (eval_class)
+
+ 97         546 LOAD_CONST              51 ('/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/data_proc/')
+            548 STORE_NAME              71 (eval_root)
+
+ 98         550 LOAD_NAME               24 (pd)
+            552 LOAD_METHOD             72 (read_csv)
+            554 LOAD_NAME               71 (eval_root)
+            556 LOAD_CONST              52 ('test_bias_{}_1.csv')
+            558 LOAD_METHOD             43 (format)
+            560 LOAD_NAME               38 (args)
+            562 LOAD_ATTR               73 (bias)
+            564 CALL_METHOD              1
+            566 BINARY_ADD
+            568 CALL_METHOD              1
+            570 STORE_NAME              74 (test_df)
+
+ 99         572 LOAD_CONST              53 ('/mount/neuron/Lamborghini/dir/pythonProject/CVPR/data/ISIC_2019_Training/')
+            574 STORE_NAME              75 (imfolder)
+
+100         576 LOAD_NAME               15 (datasets)
+            578 LOAD_ATTR               76 (MelanomaDataset)
+            580 LOAD_NAME               74 (test_df)
+
+101         582 LOAD_NAME               75 (imfolder)
+
+100         584 LOAD_CONST              54 (('df', 'imfolder'))
+            586 CALL_FUNCTION_KW         2
+            588 STORE_NAME              77 (test)
+
+102         590 LOAD_NAME               70 (eval_class)
+
+103         592 LOAD_NAME               77 (test)
+
+104         594 LOAD_NAME               68 (REPLICAS)
+
+105         596 LOAD_NAME               67 (num_workers)
+
+102         598 LOAD_CONST              55 (('dataset', 'batch_size', 'num_workers'))
+            600 CALL_FUNCTION_KW         3
+            602 STORE_NAME              78 (test_loaders)
+
+107         604 LOAD_NAME               27 (misc)
+            606 LOAD_ATTR               79 (eval_indomain)
+            608 LOAD_NAME               54 (model)
+            610 LOAD_NAME               78 (test_loaders)
+            612 LOAD_NAME               74 (test_df)
+
+108         614 LOAD_NAME               68 (REPLICAS)
+
+109         616 LOAD_NAME               69 (weights)
+            618 LOAD_NAME               53 (device)
+            620 LOAD_CONST               1 (None)
+
+110         622 LOAD_CONST               1 (None)
+
+107         624 LOAD_CONST              56 (('loader', 'valid_df', 'batch_size', 'weights', 'device', 'name', 'domain'))
+            626 CALL_FUNCTION_KW         8
+            628 UNPACK_SEQUENCE          9
+            630 STORE_NAME              80 (ACC)
+            632 STORE_NAME              81 (BACC)
+            634 STORE_NAME              82 (Prec)
+            636 STORE_NAME              83 (Rec)
+            638 STORE_NAME              84 (F1)
+            640 STORE_NAME              85 (AUC)
+            642 STORE_NAME              86 (SPEC)
+            644 STORE_NAME              87 (kappa)
+            646 STORE_NAME              88 (val_loss)
+
+113         648 LOAD_NAME               42 (print)
+            650 LOAD_CONST              57 ('---------------------ISIC2019 Testing---------------------')
+            652 CALL_FUNCTION            1
+            654 POP_TOP
+
+114         656 LOAD_NAME               42 (print)
+            658 LOAD_CONST              58 (' Test acc: {:.3f} | Test bacc: {:.3f} |Test roc_auc: {:.6f} | F1 : {:.3f}:')
+            660 LOAD_METHOD             43 (format)
+
+115         662 LOAD_NAME               80 (ACC)
+
+116         664 LOAD_NAME               81 (BACC)
+
+117         666 LOAD_NAME               85 (AUC)
+
+118         668 LOAD_NAME               84 (F1)
+
+114         670 CALL_METHOD              4
+            672 CALL_FUNCTION            1
+            674 POP_TOP
+
+119         676 LOAD_NAME               42 (print)
+            678 LOAD_CONST              59 ('done')
+            680 CALL_FUNCTION            1
+            682 POP_TOP
+        >>  684 LOAD_CONST               1 (None)
+            686 RETURN_VALUE
+
+Disassembly of <code object AugmentOnTest at 0x7272e7e2fc90, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 23>:
+ 23           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('AugmentOnTest')
+              6 STORE_NAME               2 (__qualname__)
+
+ 24           8 LOAD_CONST               1 (<code object __init__ at 0x7272e7e2fa80, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 24>)
+             10 LOAD_CONST               2 ('AugmentOnTest.__init__')
+             12 MAKE_FUNCTION            0
+             14 STORE_NAME               3 (__init__)
+
+ 28          16 LOAD_CONST               3 (<code object __len__ at 0x7272e7e2fb30, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 28>)
+             18 LOAD_CONST               4 ('AugmentOnTest.__len__')
+             20 MAKE_FUNCTION            0
+             22 STORE_NAME               4 (__len__)
+
+ 31          24 LOAD_CONST               5 (<code object __getitem__ at 0x7272e7e2fbe0, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 31>)
+             26 LOAD_CONST               6 ('AugmentOnTest.__getitem__')
+             28 MAKE_FUNCTION            0
+             30 STORE_NAME               5 (__getitem__)
+             32 LOAD_CONST               7 (None)
+             34 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x7272e7e2fa80, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 24>:
+ 25           0 LOAD_FAST                1 (dataset)
+              2 LOAD_FAST                0 (self)
+              4 STORE_ATTR               0 (dataset)
+
+ 26           6 LOAD_FAST                2 (n)
+              8 LOAD_FAST                0 (self)
+             10 STORE_ATTR               1 (n)
+             12 LOAD_CONST               0 (None)
+             14 RETURN_VALUE
+
+Disassembly of <code object __len__ at 0x7272e7e2fb30, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 28>:
+ 29           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (n)
+              4 LOAD_GLOBAL              1 (len)
+              6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                2 (dataset)
+             10 CALL_FUNCTION            1
+             12 BINARY_MULTIPLY
+             14 RETURN_VALUE
+
+Disassembly of <code object __getitem__ at 0x7272e7e2fbe0, file "/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/domainbed/scripts/test_trap_prompt10.py", line 31>:
+ 32           0 LOAD_FAST                0 (self)
+              2 LOAD_ATTR                0 (dataset)
+              4 LOAD_FAST                1 (i)
+              6 LOAD_FAST                0 (self)
+              8 LOAD_ATTR                1 (n)
+             10 BINARY_FLOOR_DIVIDE
+             12 BINARY_SUBSCR
+             14 RETURN_VALUE

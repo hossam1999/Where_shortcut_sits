@@ -2091,3 +2091,15 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 ### 2026-11-30 23:26 UTC — Machine 4 heartbeat
 - runs done 4 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3); running: pldg_bias1_1_seed4, 2 validations, best val ROC-AUC 0.9136 at epoch 1
 - spend so far **US$5.47** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-11-30 ~23:55 UTC — Machine 4: gap investigation (author's request; findings only, nothing changed)
+`results/replication/pldg/gap_investigation.md` (+ `checks/pyc/` disassemblies). PLDG's GitHub has one branch, no issues or pull
+requests, forks without new code. Main findings: (1) the repository's committed bytecode shows the released skin trainer is the
+OOD-experiment trainer (compiled source 21,166 bytes vs 13,705 released; bias-0 split hard-coded, per-epoch OOD evaluation); the
+core method files (Latent_EPVT, mixup pairing, datasets, networks, clustering) compiled from exactly the released sources; the
+authors' **trap-set** scripts exist only as bytecode and are EPVT-era (Feb 2023): split 1, patience 22, EPVT's epoch unit
+(min domain / 26 → 13 steps per epoch at bias 1), class-balanced per-domain sampling, 105-epoch cap, best-val selection — they
+cannot run Latent_EPVT, so PLDG's Fig. 8 came from an unreleased script; their trap test script = our scorer. (2) Paper–code
+differences in the pseudo-domain step: clustering "within each class" (Sec. III-A; code clusters all images; procedure
+unspecified) and one-time clustering at epoch 5 (A49). (3) The paper reports "the best performance achieved among all models" of a
+grid search (criterion unstated). No error of ours found so far; the A56 checklist runs after the gate.

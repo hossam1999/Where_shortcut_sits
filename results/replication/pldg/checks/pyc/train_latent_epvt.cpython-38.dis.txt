@@ -1,0 +1,2017 @@
+# dis.dis of PLDG @1dd9999 /workspace/third_party/pldg/domainbed/scripts/__pycache__/train_latent_epvt.cpython-38.pyc (Python 3.8.20); evidence for gap_investigation.md
+  1           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (None)
+              4 IMPORT_NAME              0 (argparse)
+              6 STORE_NAME               0 (argparse)
+
+  2           8 LOAD_CONST               0 (0)
+             10 LOAD_CONST               1 (None)
+             12 IMPORT_NAME              1 (collections)
+             14 STORE_NAME               1 (collections)
+
+  3          16 LOAD_CONST               0 (0)
+             18 LOAD_CONST               1 (None)
+             20 IMPORT_NAME              2 (json)
+             22 STORE_NAME               2 (json)
+
+  4          24 LOAD_CONST               0 (0)
+             26 LOAD_CONST               1 (None)
+             28 IMPORT_NAME              3 (os)
+             30 STORE_NAME               3 (os)
+
+  5          32 LOAD_CONST               0 (0)
+             34 LOAD_CONST               1 (None)
+             36 IMPORT_NAME              4 (random)
+             38 STORE_NAME               4 (random)
+
+  6          40 LOAD_CONST               0 (0)
+             42 LOAD_CONST               1 (None)
+             44 IMPORT_NAME              5 (sys)
+             46 STORE_NAME               5 (sys)
+
+  7          48 LOAD_CONST               0 (0)
+             50 LOAD_CONST               1 (None)
+             52 IMPORT_NAME              6 (uuid)
+             54 STORE_NAME               6 (uuid)
+
+  8          56 LOAD_CONST               0 (0)
+             58 LOAD_CONST               1 (None)
+             60 IMPORT_NAME              7 (wandb)
+             62 STORE_NAME               7 (wandb)
+
+  9          64 LOAD_CONST               0 (0)
+             66 LOAD_CONST               1 (None)
+             68 IMPORT_NAME              8 (numpy)
+             70 STORE_NAME               9 (np)
+
+ 10          72 LOAD_CONST               0 (0)
+             74 LOAD_CONST               1 (None)
+             76 IMPORT_NAME             10 (PIL)
+             78 STORE_NAME              10 (PIL)
+
+ 11          80 LOAD_CONST               0 (0)
+             82 LOAD_CONST               1 (None)
+             84 IMPORT_NAME             11 (torch)
+             86 STORE_NAME              11 (torch)
+
+ 12          88 LOAD_CONST               0 (0)
+             90 LOAD_CONST               1 (None)
+             92 IMPORT_NAME             12 (torch.utils.data)
+             94 STORE_NAME              11 (torch)
+
+ 13          96 LOAD_CONST               0 (0)
+             98 LOAD_CONST               1 (None)
+            100 IMPORT_NAME             13 (torchvision)
+            102 STORE_NAME              13 (torchvision)
+
+ 14         104 LOAD_CONST               0 (0)
+            106 LOAD_CONST               2 (('tqdm',))
+            108 IMPORT_NAME             14 (tqdm)
+            110 IMPORT_FROM             14 (tqdm)
+            112 STORE_NAME              14 (tqdm)
+            114 POP_TOP
+
+ 15         116 LOAD_CONST               0 (0)
+            118 LOAD_CONST               3 (('algorithms', 'datasets', 'hparams_registry'))
+            120 IMPORT_NAME             15 (domainbed)
+            122 IMPORT_FROM             16 (algorithms)
+            124 STORE_NAME              16 (algorithms)
+            126 IMPORT_FROM             17 (datasets)
+            128 STORE_NAME              17 (datasets)
+            130 IMPORT_FROM             18 (hparams_registry)
+            132 STORE_NAME              18 (hparams_registry)
+            134 POP_TOP
+
+ 16         136 LOAD_CONST               0 (0)
+            138 LOAD_CONST               4 (('misc',))
+            140 IMPORT_NAME             19 (domainbed.lib)
+            142 IMPORT_FROM             20 (misc)
+            144 STORE_NAME              20 (misc)
+            146 POP_TOP
+
+ 17         148 LOAD_CONST               0 (0)
+            150 LOAD_CONST               5 (('my_dataloader',))
+            152 IMPORT_NAME             21 (domainbed.dataloader)
+            154 IMPORT_FROM             22 (my_dataloader)
+            156 STORE_NAME              22 (my_dataloader)
+            158 POP_TOP
+
+ 18         160 LOAD_CONST               0 (0)
+            162 LOAD_CONST               6 (('FastDataLoader', 'InfiniteDataLoader'))
+            164 IMPORT_NAME             23 (domainbed.lib.fast_data_loader)
+            166 IMPORT_FROM             24 (FastDataLoader)
+            168 STORE_NAME              24 (FastDataLoader)
+            170 IMPORT_FROM             25 (InfiniteDataLoader)
+            172 STORE_NAME              25 (InfiniteDataLoader)
+            174 POP_TOP
+
+ 19         176 LOAD_CONST               0 (0)
+            178 LOAD_CONST               7 (('dataloader',))
+            180 IMPORT_NAME             26 (domainbed.lib.torchmisc)
+            182 IMPORT_FROM             27 (dataloader)
+            184 STORE_NAME              27 (dataloader)
+            186 POP_TOP
+
+ 20         188 LOAD_CONST               0 (0)
+            190 LOAD_CONST               8 (('domain_split',))
+            192 IMPORT_NAME             28 (domainbed.clustering.domain_split)
+            194 IMPORT_FROM             29 (domain_split)
+            196 STORE_NAME              29 (domain_split)
+            198 POP_TOP
+
+ 21         200 LOAD_CONST               0 (0)
+            202 LOAD_CONST               1 (None)
+            204 IMPORT_NAME             30 (pandas)
+            206 STORE_NAME              31 (pd)
+
+ 22         208 LOAD_CONST               0 (0)
+            210 LOAD_CONST               1 (None)
+            212 IMPORT_NAME             32 (datetime)
+            214 STORE_NAME              32 (datetime)
+
+ 23         216 LOAD_CONST               0 (0)
+            218 LOAD_CONST               1 (None)
+            220 IMPORT_NAME             33 (time)
+            222 STORE_NAME              33 (time)
+
+ 24         224 LOAD_CONST               0 (0)
+            226 LOAD_CONST               9 (('Dataset', 'DataLoader', 'Subset'))
+            228 IMPORT_NAME             12 (torch.utils.data)
+            230 IMPORT_FROM             34 (Dataset)
+            232 STORE_NAME              34 (Dataset)
+            234 IMPORT_FROM             35 (DataLoader)
+            236 STORE_NAME              35 (DataLoader)
+            238 IMPORT_FROM             36 (Subset)
+            240 STORE_NAME              36 (Subset)
+            242 POP_TOP
+
+ 25         244 LOAD_CONST               0 (0)
+            246 LOAD_CONST              10 (('transforms',))
+            248 IMPORT_NAME             13 (torchvision)
+            250 IMPORT_FROM             37 (transforms)
+            252 STORE_NAME              37 (transforms)
+            254 POP_TOP
+
+ 26         256 LOAD_NAME               38 (__name__)
+            258 LOAD_CONST              11 ('__main__')
+            260 COMPARE_OP               2 (==)
+            262 EXTENDED_ARG            12
+            264 POP_JUMP_IF_FALSE     3194
+
+ 27         266 LOAD_NAME                0 (argparse)
+            268 LOAD_ATTR               39 (ArgumentParser)
+            270 LOAD_CONST              12 ('Domain generalization')
+            272 LOAD_CONST              13 (('description',))
+            274 CALL_FUNCTION_KW         1
+            276 STORE_NAME              40 (parser)
+
+ 28         278 LOAD_NAME               40 (parser)
+            280 LOAD_ATTR               41 (add_argument)
+            282 LOAD_CONST              14 ('--data_dir')
+            284 LOAD_NAME               42 (str)
+            286 LOAD_CONST              15 (('type',))
+            288 CALL_FUNCTION_KW         2
+            290 POP_TOP
+
+ 29         292 LOAD_NAME               40 (parser)
+            294 LOAD_ATTR               41 (add_argument)
+            296 LOAD_CONST              16 ('--dataset')
+            298 LOAD_NAME               42 (str)
+            300 LOAD_CONST              17 ('RotatedMNIST')
+            302 LOAD_CONST              18 (('type', 'default'))
+            304 CALL_FUNCTION_KW         3
+            306 POP_TOP
+
+ 30         308 LOAD_NAME               40 (parser)
+            310 LOAD_ATTR               41 (add_argument)
+            312 LOAD_CONST              19 ('--algorithm')
+            314 LOAD_NAME               42 (str)
+            316 LOAD_CONST              20 ('ERM')
+            318 LOAD_CONST              18 (('type', 'default'))
+            320 CALL_FUNCTION_KW         3
+            322 POP_TOP
+
+ 31         324 LOAD_NAME               40 (parser)
+            326 LOAD_ATTR               41 (add_argument)
+            328 LOAD_CONST              21 ('--task')
+            330 LOAD_NAME               42 (str)
+            332 LOAD_CONST              22 ('domain_generalization')
+
+ 32         334 LOAD_CONST              22 ('domain_generalization')
+            336 LOAD_CONST              23 ('domain_adaptation')
+            338 BUILD_LIST               2
+
+ 31         340 LOAD_CONST              24 (('type', 'default', 'choices'))
+            342 CALL_FUNCTION_KW         4
+            344 POP_TOP
+
+ 33         346 LOAD_NAME               40 (parser)
+            348 LOAD_ATTR               41 (add_argument)
+            350 LOAD_CONST              25 ('--hparams')
+            352 LOAD_NAME               42 (str)
+
+ 34         354 LOAD_CONST              26 ('JSON-serialized hparams dict')
+
+ 33         356 LOAD_CONST              27 (('type', 'help'))
+            358 CALL_FUNCTION_KW         3
+            360 POP_TOP
+
+ 35         362 LOAD_NAME               40 (parser)
+            364 LOAD_ATTR               41 (add_argument)
+            366 LOAD_CONST              28 ('--hparams_seed')
+            368 LOAD_NAME               43 (int)
+            370 LOAD_CONST               0 (0)
+
+ 36         372 LOAD_CONST              29 ('Seed for random hparams (0 means "default hparams")')
+
+ 35         374 LOAD_CONST              30 (('type', 'default', 'help'))
+            376 CALL_FUNCTION_KW         4
+            378 POP_TOP
+
+ 37         380 LOAD_NAME               40 (parser)
+            382 LOAD_ATTR               41 (add_argument)
+            384 LOAD_CONST              31 ('--trial_seed')
+            386 LOAD_NAME               43 (int)
+            388 LOAD_CONST               0 (0)
+
+ 38         390 LOAD_CONST              32 ('Trial number (used for seeding split_dataset and random_hparams).')
+
+ 37         392 LOAD_CONST              30 (('type', 'default', 'help'))
+            394 CALL_FUNCTION_KW         4
+            396 POP_TOP
+
+ 40         398 LOAD_NAME               40 (parser)
+            400 LOAD_ATTR               41 (add_argument)
+            402 LOAD_CONST              33 ('--seed')
+            404 LOAD_NAME               43 (int)
+            406 LOAD_CONST               0 (0)
+
+ 41         408 LOAD_CONST              34 ('Seed for everything else')
+
+ 40         410 LOAD_CONST              30 (('type', 'default', 'help'))
+            412 CALL_FUNCTION_KW         4
+            414 POP_TOP
+
+ 42         416 LOAD_NAME               40 (parser)
+            418 LOAD_ATTR               41 (add_argument)
+            420 LOAD_CONST              35 ('--steps')
+            422 LOAD_NAME               43 (int)
+            424 LOAD_CONST               1 (None)
+
+ 43         426 LOAD_CONST              36 ('Number of steps. Default is dataset-dependent.')
+
+ 42         428 LOAD_CONST              30 (('type', 'default', 'help'))
+            430 CALL_FUNCTION_KW         4
+            432 POP_TOP
+
+ 44         434 LOAD_NAME               40 (parser)
+            436 LOAD_ATTR               41 (add_argument)
+            438 LOAD_CONST              37 ('--checkpoint_freq')
+            440 LOAD_NAME               43 (int)
+            442 LOAD_CONST               1 (None)
+
+ 45         444 LOAD_CONST              38 ('Checkpoint every N steps. Default is dataset-dependent.')
+
+ 44         446 LOAD_CONST              30 (('type', 'default', 'help'))
+            448 CALL_FUNCTION_KW         4
+            450 POP_TOP
+
+ 46         452 LOAD_NAME               40 (parser)
+            454 LOAD_ATTR               41 (add_argument)
+            456 LOAD_CONST              39 ('--test_envs')
+            458 LOAD_NAME               43 (int)
+            460 LOAD_CONST              40 ('+')
+            462 LOAD_CONST               0 (0)
+            464 BUILD_LIST               1
+            466 LOAD_CONST              41 (('type', 'nargs', 'default'))
+            468 CALL_FUNCTION_KW         4
+            470 POP_TOP
+
+ 47         472 LOAD_NAME               40 (parser)
+            474 LOAD_ATTR               41 (add_argument)
+            476 LOAD_CONST              42 ('--output_dir')
+            478 LOAD_NAME               42 (str)
+            480 LOAD_CONST              43 ('train_output')
+            482 LOAD_CONST              18 (('type', 'default'))
+            484 CALL_FUNCTION_KW         3
+            486 POP_TOP
+
+ 48         488 LOAD_NAME               40 (parser)
+            490 LOAD_ATTR               41 (add_argument)
+            492 LOAD_CONST              44 ('--holdout_fraction')
+            494 LOAD_NAME               44 (float)
+            496 LOAD_CONST              45 (0.2)
+            498 LOAD_CONST              18 (('type', 'default'))
+            500 CALL_FUNCTION_KW         3
+            502 POP_TOP
+
+ 49         504 LOAD_NAME               40 (parser)
+            506 LOAD_ATTR               41 (add_argument)
+            508 LOAD_CONST              46 ('--uda_holdout_fraction')
+            510 LOAD_NAME               44 (float)
+            512 LOAD_CONST               0 (0)
+
+ 50         514 LOAD_CONST              47 ('For domain adaptation, % of test to use unlabeled for training.')
+
+ 49         516 LOAD_CONST              30 (('type', 'default', 'help'))
+            518 CALL_FUNCTION_KW         4
+            520 POP_TOP
+
+ 51         522 LOAD_NAME               40 (parser)
+            524 LOAD_ATTR               41 (add_argument)
+            526 LOAD_CONST              48 ('--skip_model_save')
+            528 LOAD_CONST              49 ('store_true')
+            530 LOAD_CONST              50 (('action',))
+            532 CALL_FUNCTION_KW         2
+            534 POP_TOP
+
+ 52         536 LOAD_NAME               40 (parser)
+            538 LOAD_ATTR               41 (add_argument)
+            540 LOAD_CONST              51 ('--save_model_every_checkpoint')
+            542 LOAD_CONST              49 ('store_true')
+            544 LOAD_CONST              50 (('action',))
+            546 CALL_FUNCTION_KW         2
+            548 POP_TOP
+
+ 53         550 LOAD_NAME               40 (parser)
+            552 LOAD_ATTR               41 (add_argument)
+            554 LOAD_CONST              52 ('--restore')
+            556 LOAD_NAME               42 (str)
+            558 LOAD_CONST               1 (None)
+            560 LOAD_CONST              18 (('type', 'default'))
+            562 CALL_FUNCTION_KW         3
+            564 POP_TOP
+
+ 54         566 LOAD_NAME               40 (parser)
+            568 LOAD_ATTR               41 (add_argument)
+            570 LOAD_CONST              53 ('--exp')
+            572 LOAD_NAME               42 (str)
+            574 LOAD_CONST              54 ('miccai_project')
+            576 LOAD_CONST              18 (('type', 'default'))
+            578 CALL_FUNCTION_KW         3
+            580 POP_TOP
+
+ 55         582 LOAD_NAME               40 (parser)
+            584 LOAD_ATTR               41 (add_argument)
+            586 LOAD_CONST              55 ('--ood_vis')
+            588 LOAD_NAME               45 (bool)
+            590 LOAD_CONST              56 (False)
+            592 LOAD_CONST              18 (('type', 'default'))
+            594 CALL_FUNCTION_KW         3
+            596 POP_TOP
+
+ 56         598 LOAD_NAME               40 (parser)
+            600 LOAD_ATTR               41 (add_argument)
+            602 LOAD_CONST              57 ('--use_domain_labels')
+            604 LOAD_NAME               45 (bool)
+            606 LOAD_CONST              58 (True)
+            608 LOAD_CONST              18 (('type', 'default'))
+            610 CALL_FUNCTION_KW         3
+            612 POP_TOP
+
+ 57         614 LOAD_NAME               40 (parser)
+            616 LOAD_ATTR               41 (add_argument)
+            618 LOAD_CONST              59 ('--clustering')
+            620 LOAD_NAME               45 (bool)
+            622 LOAD_CONST              56 (False)
+            624 LOAD_CONST              18 (('type', 'default'))
+            626 CALL_FUNCTION_KW         3
+            628 POP_TOP
+
+ 58         630 LOAD_NAME               40 (parser)
+            632 LOAD_ATTR               41 (add_argument)
+            634 LOAD_CONST              60 ('--clustering-step')
+            636 LOAD_NAME               43 (int)
+            638 LOAD_CONST              61 (1)
+            640 LOAD_CONST              18 (('type', 'default'))
+            642 CALL_FUNCTION_KW         3
+            644 POP_TOP
+
+ 59         646 LOAD_NAME               40 (parser)
+            648 LOAD_ATTR               41 (add_argument)
+            650 LOAD_CONST              62 ('--clustering-method')
+            652 LOAD_NAME               42 (str)
+            654 LOAD_CONST              63 ('Kmeans')
+            656 LOAD_CONST              18 (('type', 'default'))
+            658 CALL_FUNCTION_KW         3
+            660 POP_TOP
+
+ 60         662 LOAD_NAME               40 (parser)
+            664 LOAD_ATTR               41 (add_argument)
+            666 LOAD_CONST              64 ('--num-clustering')
+            668 LOAD_NAME               43 (int)
+            670 LOAD_CONST              65 (5)
+            672 LOAD_CONST              18 (('type', 'default'))
+            674 CALL_FUNCTION_KW         3
+            676 POP_TOP
+
+ 61         678 LOAD_NAME               40 (parser)
+            680 LOAD_ATTR               41 (add_argument)
+            682 LOAD_CONST              66 ('--instance-stat')
+            684 LOAD_NAME               45 (bool)
+            686 LOAD_CONST              58 (True)
+            688 LOAD_CONST              18 (('type', 'default'))
+            690 CALL_FUNCTION_KW         3
+            692 POP_TOP
+
+ 62         694 LOAD_NAME               40 (parser)
+            696 LOAD_ATTR               41 (add_argument)
+            698 LOAD_CONST              67 ('--loss-disc-weight')
+            700 LOAD_CONST              49 ('store_true')
+            702 LOAD_CONST              50 (('action',))
+            704 CALL_FUNCTION_KW         2
+            706 POP_TOP
+
+ 65         708 LOAD_NAME               40 (parser)
+            710 LOAD_METHOD             46 (parse_args)
+            712 CALL_METHOD              0
+            714 STORE_NAME              47 (args)
+
+ 67         716 LOAD_NAME               48 (print)
+            718 LOAD_NAME               47 (args)
+            720 LOAD_ATTR               49 (ood_vis)
+            722 CALL_FUNCTION            1
+            724 POP_TOP
+
+ 68         726 LOAD_NAME                7 (wandb)
+            728 LOAD_ATTR               50 (init)
+            730 LOAD_NAME               47 (args)
+            732 LOAD_ATTR               51 (exp)
+
+ 69         734 LOAD_CONST              68 ('TMI')
+
+ 70         736 LOAD_CONST              69 ('prompt')
+
+ 71         738 LOAD_CONST              70 ('isic-19')
+            740 BUILD_LIST               1
+
+ 72         742 LOAD_NAME               47 (args)
+
+ 68         744 LOAD_CONST              71 (('name', 'project', 'notes', 'tags', 'config'))
+            746 CALL_FUNCTION_KW         5
+            748 POP_TOP
+
+ 76         750 LOAD_CONST               0 (0)
+            752 STORE_NAME              52 (start_step)
+
+ 77         754 LOAD_CONST               1 (None)
+            756 STORE_NAME              53 (algorithm_dict)
+
+ 79         758 LOAD_NAME                3 (os)
+            760 LOAD_ATTR               54 (makedirs)
+            762 LOAD_NAME               47 (args)
+            764 LOAD_ATTR               55 (output_dir)
+            766 LOAD_CONST              58 (True)
+            768 LOAD_CONST              72 (('exist_ok',))
+            770 CALL_FUNCTION_KW         2
+            772 POP_TOP
+
+ 80         774 LOAD_NAME               20 (misc)
+            776 LOAD_METHOD             56 (Tee)
+            778 LOAD_NAME                3 (os)
+            780 LOAD_ATTR               57 (path)
+            782 LOAD_METHOD             58 (join)
+            784 LOAD_NAME               47 (args)
+            786 LOAD_ATTR               55 (output_dir)
+            788 LOAD_CONST              73 ('out.txt')
+            790 CALL_METHOD              2
+            792 CALL_METHOD              1
+            794 LOAD_NAME                5 (sys)
+            796 STORE_ATTR              59 (stdout)
+
+ 81         798 LOAD_NAME               20 (misc)
+            800 LOAD_METHOD             56 (Tee)
+            802 LOAD_NAME                3 (os)
+            804 LOAD_ATTR               57 (path)
+            806 LOAD_METHOD             58 (join)
+            808 LOAD_NAME               47 (args)
+            810 LOAD_ATTR               55 (output_dir)
+            812 LOAD_CONST              74 ('err.txt')
+            814 CALL_METHOD              2
+            816 CALL_METHOD              1
+            818 LOAD_NAME                5 (sys)
+            820 STORE_ATTR              60 (stderr)
+
+ 83         822 LOAD_NAME               48 (print)
+            824 LOAD_CONST              75 ('Environment:')
+            826 CALL_FUNCTION            1
+            828 POP_TOP
+
+ 84         830 LOAD_NAME               48 (print)
+            832 LOAD_CONST              76 ('\tPython: {}')
+            834 LOAD_METHOD             61 (format)
+            836 LOAD_NAME                5 (sys)
+            838 LOAD_ATTR               62 (version)
+            840 LOAD_METHOD             63 (split)
+            842 LOAD_CONST              77 (' ')
+            844 CALL_METHOD              1
+            846 LOAD_CONST               0 (0)
+            848 BINARY_SUBSCR
+            850 CALL_METHOD              1
+            852 CALL_FUNCTION            1
+            854 POP_TOP
+
+ 85         856 LOAD_NAME               48 (print)
+            858 LOAD_CONST              78 ('\tPyTorch: {}')
+            860 LOAD_METHOD             61 (format)
+            862 LOAD_NAME               11 (torch)
+            864 LOAD_ATTR               64 (__version__)
+            866 CALL_METHOD              1
+            868 CALL_FUNCTION            1
+            870 POP_TOP
+
+ 86         872 LOAD_NAME               48 (print)
+            874 LOAD_CONST              79 ('\tTorchvision: {}')
+            876 LOAD_METHOD             61 (format)
+            878 LOAD_NAME               13 (torchvision)
+            880 LOAD_ATTR               64 (__version__)
+            882 CALL_METHOD              1
+            884 CALL_FUNCTION            1
+            886 POP_TOP
+
+ 87         888 LOAD_NAME               48 (print)
+            890 LOAD_CONST              80 ('\tCUDA: {}')
+            892 LOAD_METHOD             61 (format)
+            894 LOAD_NAME               11 (torch)
+            896 LOAD_ATTR               62 (version)
+            898 LOAD_ATTR               65 (cuda)
+            900 CALL_METHOD              1
+            902 CALL_FUNCTION            1
+            904 POP_TOP
+
+ 88         906 LOAD_NAME               48 (print)
+            908 LOAD_CONST              81 ('\tCUDNN: {}')
+            910 LOAD_METHOD             61 (format)
+            912 LOAD_NAME               11 (torch)
+            914 LOAD_ATTR               66 (backends)
+            916 LOAD_ATTR               67 (cudnn)
+            918 LOAD_METHOD             62 (version)
+            920 CALL_METHOD              0
+            922 CALL_METHOD              1
+            924 CALL_FUNCTION            1
+            926 POP_TOP
+
+ 89         928 LOAD_NAME               48 (print)
+            930 LOAD_CONST              82 ('\tNumPy: {}')
+            932 LOAD_METHOD             61 (format)
+            934 LOAD_NAME                9 (np)
+            936 LOAD_ATTR               64 (__version__)
+            938 CALL_METHOD              1
+            940 CALL_FUNCTION            1
+            942 POP_TOP
+
+ 90         944 LOAD_NAME               48 (print)
+            946 LOAD_CONST              83 ('\tPIL: {}')
+            948 LOAD_METHOD             61 (format)
+            950 LOAD_NAME               10 (PIL)
+            952 LOAD_ATTR               64 (__version__)
+            954 CALL_METHOD              1
+            956 CALL_FUNCTION            1
+            958 POP_TOP
+
+ 91         960 LOAD_NAME               48 (print)
+            962 LOAD_CONST              84 ('Args:')
+            964 CALL_FUNCTION            1
+            966 POP_TOP
+
+ 92         968 LOAD_NAME               68 (sorted)
+            970 LOAD_NAME               69 (vars)
+            972 LOAD_NAME               47 (args)
+            974 CALL_FUNCTION            1
+            976 LOAD_METHOD             70 (items)
+            978 CALL_METHOD              0
+            980 CALL_FUNCTION            1
+            982 GET_ITER
+        >>  984 FOR_ITER                26 (to 1012)
+            986 UNPACK_SEQUENCE          2
+            988 STORE_NAME              71 (k)
+            990 STORE_NAME              72 (v)
+
+ 93         992 LOAD_NAME               48 (print)
+            994 LOAD_CONST              85 ('\t{}: {}')
+            996 LOAD_METHOD             61 (format)
+            998 LOAD_NAME               71 (k)
+           1000 LOAD_NAME               72 (v)
+           1002 CALL_METHOD              2
+           1004 CALL_FUNCTION            1
+           1006 POP_TOP
+           1008 EXTENDED_ARG             3
+           1010 JUMP_ABSOLUTE          984
+
+ 95     >> 1012 LOAD_NAME               47 (args)
+           1014 LOAD_ATTR               73 (hparams_seed)
+           1016 LOAD_CONST               0 (0)
+           1018 COMPARE_OP               2 (==)
+           1020 EXTENDED_ARG             4
+           1022 POP_JUMP_IF_FALSE     1042
+
+ 96        1024 LOAD_NAME               18 (hparams_registry)
+           1026 LOAD_METHOD             74 (default_hparams)
+           1028 LOAD_NAME               47 (args)
+           1030 LOAD_ATTR               75 (algorithm)
+           1032 LOAD_NAME               47 (args)
+           1034 LOAD_ATTR               76 (dataset)
+           1036 CALL_METHOD              2
+           1038 STORE_NAME              77 (hparams)
+           1040 JUMP_FORWARD            30 (to 1072)
+
+ 98     >> 1042 LOAD_NAME               18 (hparams_registry)
+           1044 LOAD_METHOD             78 (random_hparams)
+           1046 LOAD_NAME               47 (args)
+           1048 LOAD_ATTR               75 (algorithm)
+           1050 LOAD_NAME               47 (args)
+           1052 LOAD_ATTR               76 (dataset)
+
+ 99        1054 LOAD_NAME               20 (misc)
+           1056 LOAD_METHOD             79 (seed_hash)
+           1058 LOAD_NAME               47 (args)
+           1060 LOAD_ATTR               73 (hparams_seed)
+           1062 LOAD_NAME               47 (args)
+           1064 LOAD_ATTR               80 (trial_seed)
+           1066 CALL_METHOD              2
+
+ 98        1068 CALL_METHOD              3
+           1070 STORE_NAME              77 (hparams)
+
+100     >> 1072 LOAD_NAME               47 (args)
+           1074 LOAD_ATTR               77 (hparams)
+           1076 EXTENDED_ARG             4
+           1078 POP_JUMP_IF_FALSE     1098
+
+101        1080 LOAD_NAME               77 (hparams)
+           1082 LOAD_METHOD             81 (update)
+           1084 LOAD_NAME                2 (json)
+           1086 LOAD_METHOD             82 (loads)
+           1088 LOAD_NAME               47 (args)
+           1090 LOAD_ATTR               77 (hparams)
+           1092 CALL_METHOD              1
+           1094 CALL_METHOD              1
+           1096 POP_TOP
+
+103     >> 1098 LOAD_NAME               48 (print)
+           1100 LOAD_CONST              86 ('HParams:')
+           1102 CALL_FUNCTION            1
+           1104 POP_TOP
+
+104        1106 LOAD_NAME               68 (sorted)
+           1108 LOAD_NAME               77 (hparams)
+           1110 LOAD_METHOD             70 (items)
+           1112 CALL_METHOD              0
+           1114 CALL_FUNCTION            1
+           1116 GET_ITER
+        >> 1118 FOR_ITER                26 (to 1146)
+           1120 UNPACK_SEQUENCE          2
+           1122 STORE_NAME              71 (k)
+           1124 STORE_NAME              72 (v)
+
+105        1126 LOAD_NAME               48 (print)
+           1128 LOAD_CONST              85 ('\t{}: {}')
+           1130 LOAD_METHOD             61 (format)
+           1132 LOAD_NAME               71 (k)
+           1134 LOAD_NAME               72 (v)
+           1136 CALL_METHOD              2
+           1138 CALL_FUNCTION            1
+           1140 POP_TOP
+           1142 EXTENDED_ARG             4
+           1144 JUMP_ABSOLUTE         1118
+
+107     >> 1146 LOAD_NAME                4 (random)
+           1148 LOAD_METHOD             83 (seed)
+           1150 LOAD_NAME               47 (args)
+           1152 LOAD_ATTR               83 (seed)
+           1154 CALL_METHOD              1
+           1156 POP_TOP
+
+108        1158 LOAD_NAME                9 (np)
+           1160 LOAD_ATTR                4 (random)
+           1162 LOAD_METHOD             83 (seed)
+           1164 LOAD_NAME               47 (args)
+           1166 LOAD_ATTR               83 (seed)
+           1168 CALL_METHOD              1
+           1170 POP_TOP
+
+109        1172 LOAD_NAME               11 (torch)
+           1174 LOAD_METHOD             84 (manual_seed)
+           1176 LOAD_NAME               47 (args)
+           1178 LOAD_ATTR               83 (seed)
+           1180 CALL_METHOD              1
+           1182 POP_TOP
+
+110        1184 LOAD_CONST              58 (True)
+           1186 LOAD_NAME               11 (torch)
+           1188 LOAD_ATTR               66 (backends)
+           1190 LOAD_ATTR               67 (cudnn)
+           1192 STORE_ATTR              85 (deterministic)
+
+111        1194 LOAD_CONST              56 (False)
+           1196 LOAD_NAME               11 (torch)
+           1198 LOAD_ATTR               66 (backends)
+           1200 LOAD_ATTR               67 (cudnn)
+           1202 STORE_ATTR              86 (benchmark)
+
+113        1204 LOAD_NAME               11 (torch)
+           1206 LOAD_ATTR               65 (cuda)
+           1208 LOAD_METHOD             87 (is_available)
+           1210 CALL_METHOD              0
+           1212 EXTENDED_ARG             4
+           1214 POP_JUMP_IF_FALSE     1222
+
+114        1216 LOAD_CONST              87 ('cuda')
+           1218 STORE_NAME              88 (device)
+           1220 JUMP_FORWARD             4 (to 1226)
+
+116     >> 1222 LOAD_CONST              88 ('cpu')
+           1224 STORE_NAME              88 (device)
+
+119     >> 1226 LOAD_CONST              89 ('clean')
+           1228 LOAD_CONST              90 ('dark_corner')
+           1230 LOAD_CONST              91 ('gel_bubble')
+           1232 LOAD_CONST              92 ('hair')
+           1234 LOAD_CONST              93 ('ruler')
+           1236 BUILD_LIST               5
+           1238 STORE_NAME              89 (domain)
+
+121        1240 LOAD_NAME               47 (args)
+           1242 LOAD_ATTR               76 (dataset)
+           1244 LOAD_NAME               69 (vars)
+           1246 LOAD_NAME               17 (datasets)
+           1248 CALL_FUNCTION            1
+           1250 COMPARE_OP               6 (in)
+           1252 EXTENDED_ARG             5
+           1254 POP_JUMP_IF_FALSE     1298
+
+122        1256 LOAD_NAME               69 (vars)
+           1258 LOAD_NAME               17 (datasets)
+           1260 CALL_FUNCTION            1
+           1262 LOAD_NAME               47 (args)
+           1264 LOAD_ATTR               76 (dataset)
+           1266 BINARY_SUBSCR
+           1268 LOAD_NAME               47 (args)
+           1270 LOAD_ATTR               90 (data_dir)
+           1272 LOAD_CONST              94 ('ISIC2019_train/')
+           1274 BINARY_ADD
+           1276 LOAD_NAME               89 (domain)
+           1278 LOAD_CONST              95 ('val')
+
+123        1280 LOAD_NAME               47 (args)
+           1282 LOAD_ATTR               91 (use_domain_labels)
+           1284 LOAD_NAME               47 (args)
+           1286 LOAD_ATTR               92 (clustering)
+           1288 LOAD_CONST              58 (True)
+
+122        1290 LOAD_CONST              96 (('root_dir', 'domain', 'split', 'get_domain_label', 'get_cluster', 'color_jitter'))
+           1292 CALL_FUNCTION_KW         6
+           1294 STORE_NAME              76 (dataset)
+           1296 JUMP_FORWARD             4 (to 1302)
+
+125     >> 1298 LOAD_NAME               93 (NotImplementedError)
+           1300 RAISE_VARARGS            1
+
+129     >> 1302 LOAD_CONST              56 (False)
+           1304 LOAD_NAME               47 (args)
+           1306 STORE_ATTR              49 (ood_vis)
+
+130        1308 LOAD_NAME               47 (args)
+           1310 LOAD_ATTR               76 (dataset)
+           1312 LOAD_CONST              97 ('DomainNet')
+           1314 COMPARE_OP               3 (!=)
+           1316 EXTENDED_ARG             5
+           1318 POP_JUMP_IF_FALSE     1324
+           1320 LOAD_CONST              98 (8)
+           1322 JUMP_FORWARD             2 (to 1326)
+        >> 1324 LOAD_CONST              98 (8)
+        >> 1326 STORE_NAME              94 (num_workers_eval)
+
+131        1328 LOAD_NAME               47 (args)
+           1330 LOAD_ATTR               76 (dataset)
+           1332 LOAD_CONST              97 ('DomainNet')
+           1334 COMPARE_OP               3 (!=)
+           1336 EXTENDED_ARG             5
+           1338 POP_JUMP_IF_FALSE     1344
+           1340 LOAD_CONST              99 (128)
+           1342 JUMP_FORWARD             2 (to 1346)
+        >> 1344 LOAD_CONST              99 (128)
+        >> 1346 STORE_NAME              95 (batch_size_eval)
+
+132        1348 LOAD_NAME               47 (args)
+           1350 LOAD_ATTR               76 (dataset)
+           1352 LOAD_CONST              97 ('DomainNet')
+           1354 COMPARE_OP               3 (!=)
+           1356 EXTENDED_ARG             5
+           1358 POP_JUMP_IF_FALSE     1364
+           1360 LOAD_NAME               24 (FastDataLoader)
+           1362 JUMP_FORWARD             2 (to 1366)
+        >> 1364 LOAD_NAME               27 (dataloader)
+        >> 1366 STORE_NAME              96 (eval_class)
+
+134        1368 LOAD_CONST             100 ('/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/prompt_derm/data_proc/')
+           1370 STORE_NAME              97 (eval_root)
+
+135        1372 LOAD_CONST             101 ('/mount/neuron/Lamborghini/dir/pythonProject/CVPR/data/ISIC_2019_Training/')
+           1374 STORE_NAME              98 (imfolder)
+
+137        1376 LOAD_NAME               31 (pd)
+           1378 LOAD_METHOD             99 (read_csv)
+           1380 LOAD_NAME               97 (eval_root)
+           1382 LOAD_CONST             102 ('test_bias_0_1.csv')
+           1384 BINARY_ADD
+           1386 CALL_METHOD              1
+           1388 STORE_NAME             100 (test_df)
+
+138        1390 LOAD_NAME               31 (pd)
+           1392 LOAD_METHOD             99 (read_csv)
+           1394 LOAD_NAME               97 (eval_root)
+           1396 LOAD_CONST             103 ('val_bias_0_1.csv')
+           1398 BINARY_ADD
+           1400 CALL_METHOD              1
+           1402 STORE_NAME             101 (val_df)
+
+139        1404 LOAD_NAME               17 (datasets)
+           1406 LOAD_ATTR              102 (MelanomaDataset)
+           1408 LOAD_NAME              101 (val_df)
+
+140        1410 LOAD_NAME               98 (imfolder)
+
+139        1412 LOAD_CONST             104 (('df', 'imfolder'))
+           1414 CALL_FUNCTION_KW         2
+           1416 STORE_NAME             103 (val)
+
+142        1418 LOAD_NAME               17 (datasets)
+           1420 LOAD_ATTR              102 (MelanomaDataset)
+           1422 LOAD_NAME              100 (test_df)
+
+143        1424 LOAD_NAME               98 (imfolder)
+
+142        1426 LOAD_CONST             104 (('df', 'imfolder'))
+           1428 CALL_FUNCTION_KW         2
+           1430 STORE_NAME             104 (test)
+
+145        1432 LOAD_NAME               48 (print)
+           1434 LOAD_CONST             105 ('Val Size:')
+           1436 LOAD_NAME              105 (len)
+           1438 LOAD_NAME              103 (val)
+           1440 CALL_FUNCTION            1
+           1442 LOAD_CONST             106 ('，')
+           1444 LOAD_CONST             107 ('Test Size:')
+           1446 LOAD_NAME              105 (len)
+           1448 LOAD_NAME              104 (test)
+           1450 CALL_FUNCTION            1
+           1452 CALL_FUNCTION            5
+           1454 POP_TOP
+
+147        1456 LOAD_NAME               96 (eval_class)
+
+148        1458 LOAD_NAME              103 (val)
+
+149        1460 LOAD_NAME               95 (batch_size_eval)
+
+150        1462 LOAD_NAME               94 (num_workers_eval)
+
+147        1464 LOAD_CONST             108 (('dataset', 'batch_size', 'num_workers'))
+           1466 CALL_FUNCTION_KW         3
+           1468 STORE_NAME             106 (eval_loaders)
+
+151        1470 LOAD_NAME               96 (eval_class)
+
+152        1472 LOAD_NAME              103 (val)
+
+153        1474 LOAD_NAME               95 (batch_size_eval)
+
+154        1476 LOAD_NAME               94 (num_workers_eval)
+
+151        1478 LOAD_CONST             108 (('dataset', 'batch_size', 'num_workers'))
+           1480 CALL_FUNCTION_KW         3
+           1482 STORE_NAME             107 (test_loaders)
+
+155        1484 LOAD_NAME               47 (args)
+           1486 LOAD_ATTR               49 (ood_vis)
+           1488 EXTENDED_ARG             7
+           1490 POP_JUMP_IF_FALSE     1812
+
+157        1492 LOAD_CONST             109 ('/mount/neuron/Lamborghini/dir/pythonProject/MICCAI/')
+           1494 STORE_NAME             108 (root)
+
+164        1496 LOAD_NAME               37 (transforms)
+           1498 LOAD_METHOD            109 (Compose)
+
+165        1500 LOAD_NAME               37 (transforms)
+           1502 LOAD_METHOD            110 (RandomHorizontalFlip)
+           1504 CALL_METHOD              0
+
+166        1506 LOAD_NAME               37 (transforms)
+           1508 LOAD_METHOD            111 (RandomVerticalFlip)
+           1510 CALL_METHOD              0
+
+167        1512 LOAD_NAME               37 (transforms)
+           1514 LOAD_ATTR              112 (RandomResizedCrop)
+           1516 LOAD_CONST             110 (224)
+           1518 LOAD_CONST             111 ((0.75, 1.0))
+           1520 LOAD_CONST             112 (('scale',))
+           1522 CALL_FUNCTION_KW         2
+
+168        1524 LOAD_NAME               37 (transforms)
+           1526 LOAD_METHOD            113 (RandomRotation)
+           1528 LOAD_CONST             113 (45)
+           1530 CALL_METHOD              1
+
+169        1532 LOAD_NAME               37 (transforms)
+           1534 LOAD_ATTR              114 (ColorJitter)
+           1536 LOAD_CONST             114 (0.1)
+           1538 LOAD_CONST             115 (('hue',))
+           1540 CALL_FUNCTION_KW         1
+
+170        1542 LOAD_NAME               37 (transforms)
+           1544 LOAD_METHOD            115 (ToTensor)
+           1546 CALL_METHOD              0
+
+171        1548 LOAD_NAME               37 (transforms)
+           1550 LOAD_METHOD            116 (Normalize)
+           1552 LOAD_CONST             116 (0.485)
+           1554 LOAD_CONST             117 (0.456)
+           1556 LOAD_CONST             118 (0.406)
+           1558 BUILD_LIST               3
+           1560 LOAD_CONST             119 (0.229)
+           1562 LOAD_CONST             120 (0.224)
+           1564 LOAD_CONST             121 (0.225)
+           1566 BUILD_LIST               3
+           1568 CALL_METHOD              2
+
+164        1570 BUILD_LIST               7
+           1572 CALL_METHOD              1
+           1574 STORE_NAME             117 (val_transform)
+
+174        1576 LOAD_NAME               17 (datasets)
+           1578 LOAD_ATTR              118 (CSVDataset)
+           1580 LOAD_NAME              108 (root)
+           1582 LOAD_CONST             122 ('/artifact-generalization-skin/datasets/edraAtlas')
+           1584 BINARY_ADD
+
+175        1586 LOAD_NAME              108 (root)
+           1588 LOAD_CONST             123 ('/artifact-generalization-skin/datasets/edraAtlas/atlas-clinical-all.csv')
+           1590 BINARY_ADD
+
+176        1592 LOAD_CONST             124 ('image')
+           1594 LOAD_CONST             125 ('label')
+           1596 LOAD_NAME              117 (val_transform)
+           1598 LOAD_CONST             126 ('.jpg')
+
+174        1600 LOAD_CONST             127 (('transform', 'add_extension'))
+           1602 CALL_FUNCTION_KW         6
+           1604 STORE_NAME             119 (test_ds_atlas_clin)
+
+177        1606 LOAD_NAME               17 (datasets)
+           1608 LOAD_ATTR              118 (CSVDataset)
+           1610 LOAD_NAME              108 (root)
+           1612 LOAD_CONST             122 ('/artifact-generalization-skin/datasets/edraAtlas')
+           1614 BINARY_ADD
+
+178        1616 LOAD_NAME              108 (root)
+           1618 LOAD_CONST             128 ('/artifact-generalization-skin/datasets/edraAtlas/atlas-dermato-all.csv')
+           1620 BINARY_ADD
+
+179        1622 LOAD_CONST             124 ('image')
+           1624 LOAD_CONST             125 ('label')
+           1626 LOAD_NAME              117 (val_transform)
+           1628 LOAD_CONST             126 ('.jpg')
+
+177        1630 LOAD_CONST             127 (('transform', 'add_extension'))
+           1632 CALL_FUNCTION_KW         6
+           1634 STORE_NAME             120 (test_ds_atlas_derm)
+
+180        1636 LOAD_NAME               17 (datasets)
+           1638 LOAD_ATTR              118 (CSVDataset)
+           1640 LOAD_NAME              108 (root)
+           1642 LOAD_CONST             129 ('/artifact-generalization-skin/datasets/ph2images/')
+           1644 BINARY_ADD
+
+181        1646 LOAD_NAME              108 (root)
+           1648 LOAD_CONST             130 ('/artifact-generalization-skin/datasets/ph2images/ph2.csv')
+           1650 BINARY_ADD
+           1652 LOAD_CONST             124 ('image')
+
+182        1654 LOAD_CONST             125 ('label')
+
+183        1656 LOAD_NAME              117 (val_transform)
+           1658 LOAD_CONST             131 ('.png')
+
+180        1660 LOAD_CONST             127 (('transform', 'add_extension'))
+           1662 CALL_FUNCTION_KW         6
+           1664 STORE_NAME             121 (test_ds_ph2)
+
+184        1666 LOAD_NAME               17 (datasets)
+           1668 LOAD_ATTR              118 (CSVDataset)
+           1670 LOAD_NAME              108 (root)
+           1672 LOAD_CONST             132 ('/artifact-generalization-skin/datasets/pad-ufes/')
+           1674 BINARY_ADD
+
+185        1676 LOAD_NAME              108 (root)
+           1678 LOAD_CONST             133 ('/artifact-generalization-skin/datasets/pad-ufes/padufes-test-wocarc.csv')
+           1680 BINARY_ADD
+
+186        1682 LOAD_CONST             134 ('img_id')
+           1684 LOAD_CONST             125 ('label')
+           1686 LOAD_NAME              117 (val_transform)
+           1688 LOAD_CONST               1 (None)
+
+184        1690 LOAD_CONST             127 (('transform', 'add_extension'))
+           1692 CALL_FUNCTION_KW         6
+           1694 STORE_NAME             122 (test_ds_padufes)
+
+188        1696 LOAD_CONST              56 (False)
+           1698 STORE_NAME             123 (shuffle)
+
+189        1700 LOAD_CONST               1 (None)
+           1702 STORE_NAME             124 (data_sampler)
+
+190        1704 LOAD_CONST              98 (8)
+           1706 STORE_NAME             125 (num_workers)
+
+191        1708 LOAD_CONST              99 (128)
+           1710 STORE_NAME             126 (REPLICAS)
+
+194        1712 LOAD_CONST              95 ('val')
+           1714 LOAD_NAME               35 (DataLoader)
+           1716 LOAD_NAME              120 (test_ds_atlas_derm)
+           1718 LOAD_NAME              126 (REPLICAS)
+
+195        1720 LOAD_NAME              123 (shuffle)
+           1722 LOAD_NAME              125 (num_workers)
+
+196        1724 LOAD_NAME              124 (data_sampler)
+           1726 LOAD_CONST              58 (True)
+
+194        1728 LOAD_CONST             135 (('batch_size', 'shuffle', 'num_workers', 'sampler', 'pin_memory'))
+           1730 CALL_FUNCTION_KW         6
+
+193        1732 BUILD_MAP                1
+           1734 STORE_NAME             127 (dataloaders_atlas_dermato)
+
+199        1736 LOAD_CONST              95 ('val')
+           1738 LOAD_NAME               35 (DataLoader)
+           1740 LOAD_NAME              119 (test_ds_atlas_clin)
+           1742 LOAD_NAME              126 (REPLICAS)
+
+200        1744 LOAD_NAME              123 (shuffle)
+           1746 LOAD_NAME              125 (num_workers)
+
+201        1748 LOAD_NAME              124 (data_sampler)
+           1750 LOAD_CONST              58 (True)
+
+199        1752 LOAD_CONST             135 (('batch_size', 'shuffle', 'num_workers', 'sampler', 'pin_memory'))
+           1754 CALL_FUNCTION_KW         6
+
+198        1756 BUILD_MAP                1
+           1758 STORE_NAME             128 (dataloaders_atlas_clin)
+
+204        1760 LOAD_CONST              95 ('val')
+           1762 LOAD_NAME               35 (DataLoader)
+           1764 LOAD_NAME              121 (test_ds_ph2)
+           1766 LOAD_NAME              126 (REPLICAS)
+
+205        1768 LOAD_NAME              123 (shuffle)
+           1770 LOAD_NAME              125 (num_workers)
+
+206        1772 LOAD_NAME              124 (data_sampler)
+           1774 LOAD_CONST              58 (True)
+
+204        1776 LOAD_CONST             135 (('batch_size', 'shuffle', 'num_workers', 'sampler', 'pin_memory'))
+           1778 CALL_FUNCTION_KW         6
+
+203        1780 BUILD_MAP                1
+           1782 STORE_NAME             129 (dataloaders_ph2)
+
+209        1784 LOAD_CONST              95 ('val')
+           1786 LOAD_NAME               35 (DataLoader)
+           1788 LOAD_NAME              122 (test_ds_padufes)
+           1790 LOAD_NAME              126 (REPLICAS)
+
+210        1792 LOAD_NAME              123 (shuffle)
+           1794 LOAD_NAME              125 (num_workers)
+
+211        1796 LOAD_NAME              124 (data_sampler)
+           1798 LOAD_CONST              58 (True)
+
+209        1800 LOAD_CONST             135 (('batch_size', 'shuffle', 'num_workers', 'sampler', 'pin_memory'))
+           1802 CALL_FUNCTION_KW         6
+
+208        1804 BUILD_MAP                1
+           1806 STORE_NAME             130 (dataloaders_padufes)
+
+214        1808 LOAD_CONST               1 (None)
+           1810 STORE_NAME             131 (weights)
+
+216     >> 1812 LOAD_NAME               16 (algorithms)
+           1814 LOAD_METHOD            132 (get_algorithm_class)
+           1816 LOAD_NAME               47 (args)
+           1818 LOAD_ATTR               75 (algorithm)
+           1820 CALL_METHOD              1
+           1822 STORE_NAME             133 (algorithm_class)
+
+218        1824 LOAD_NAME              133 (algorithm_class)
+           1826 LOAD_NAME               76 (dataset)
+           1828 LOAD_ATTR              134 (input_shape)
+           1830 LOAD_NAME               76 (dataset)
+           1832 LOAD_ATTR              135 (num_classes)
+           1834 LOAD_NAME               76 (dataset)
+           1836 LOAD_ATTR              136 (num_domain)
+           1838 LOAD_NAME               77 (hparams)
+           1840 CALL_FUNCTION            4
+           1842 STORE_NAME              75 (algorithm)
+
+220        1844 LOAD_NAME               53 (algorithm_dict)
+           1846 LOAD_CONST               1 (None)
+           1848 COMPARE_OP               9 (is not)
+           1850 EXTENDED_ARG             7
+           1852 POP_JUMP_IF_FALSE     1864
+
+221        1854 LOAD_NAME               75 (algorithm)
+           1856 LOAD_METHOD            137 (load_state_dict)
+           1858 LOAD_NAME               53 (algorithm_dict)
+           1860 CALL_METHOD              1
+           1862 POP_TOP
+
+223     >> 1864 LOAD_NAME               75 (algorithm)
+           1866 LOAD_METHOD            138 (to)
+           1868 LOAD_NAME               88 (device)
+           1870 CALL_METHOD              1
+           1872 POP_TOP
+
+225        1874 LOAD_NAME               47 (args)
+           1876 LOAD_ATTR              139 (restore)
+           1878 EXTENDED_ARG             7
+           1880 POP_JUMP_IF_FALSE     1960
+
+226        1882 LOAD_NAME               11 (torch)
+           1884 LOAD_METHOD            140 (load)
+           1886 LOAD_NAME               47 (args)
+           1888 LOAD_ATTR              139 (restore)
+           1890 CALL_METHOD              1
+           1892 STORE_NAME             141 (ckpt)
+
+227        1894 LOAD_NAME               75 (algorithm)
+           1896 LOAD_ATTR              137 (load_state_dict)
+           1898 LOAD_NAME              141 (ckpt)
+           1900 LOAD_CONST             136 ('model_dict')
+           1902 BINARY_SUBSCR
+           1904 LOAD_CONST              56 (False)
+           1906 LOAD_CONST             137 (('strict',))
+           1908 CALL_FUNCTION_KW         2
+           1910 UNPACK_SEQUENCE          2
+           1912 STORE_NAME             142 (missing_keys)
+           1914 STORE_NAME             143 (unexpected_keys)
+
+228        1916 LOAD_NAME               48 (print)
+           1918 LOAD_CONST             138 ('restored from {}')
+           1920 LOAD_METHOD             61 (format)
+           1922 LOAD_NAME               47 (args)
+           1924 LOAD_ATTR              139 (restore)
+           1926 CALL_METHOD              1
+           1928 CALL_FUNCTION            1
+           1930 POP_TOP
+
+229        1932 LOAD_NAME               48 (print)
+           1934 LOAD_CONST             139 ('missing keys: {}')
+           1936 LOAD_METHOD             61 (format)
+           1938 LOAD_NAME              142 (missing_keys)
+           1940 CALL_METHOD              1
+           1942 CALL_FUNCTION            1
+           1944 POP_TOP
+
+230        1946 LOAD_NAME               48 (print)
+           1948 LOAD_CONST             140 ('unexpected keys: {}')
+           1950 LOAD_METHOD             61 (format)
+           1952 LOAD_NAME              143 (unexpected_keys)
+           1954 CALL_METHOD              1
+           1956 CALL_FUNCTION            1
+           1958 POP_TOP
+
+234     >> 1960 LOAD_NAME                1 (collections)
+           1962 LOAD_METHOD            144 (defaultdict)
+           1964 LOAD_CONST             141 (<code object <lambda> at 0x7272e8049870, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 234>)
+           1966 LOAD_CONST             142 ('<lambda>')
+           1968 MAKE_FUNCTION            0
+           1970 CALL_METHOD              1
+           1972 STORE_NAME             145 (checkpoint_vals)
+
+236        1974 LOAD_NAME              105 (len)
+           1976 LOAD_NAME               76 (dataset)
+           1978 CALL_FUNCTION            1
+           1980 LOAD_NAME               77 (hparams)
+           1982 LOAD_CONST             143 ('batch_size')
+           1984 BINARY_SUBSCR
+           1986 BINARY_TRUE_DIVIDE
+           1988 STORE_NAME             146 (steps_per_epoch)
+
+237        1990 LOAD_NAME               47 (args)
+           1992 LOAD_ATTR              147 (steps)
+           1994 EXTENDED_ARG             7
+           1996 JUMP_IF_TRUE_OR_POP   2002
+           1998 LOAD_NAME               76 (dataset)
+           2000 LOAD_ATTR              148 (N_STEPS)
+        >> 2002 STORE_NAME             149 (n_steps)
+
+238        2004 LOAD_NAME               47 (args)
+           2006 LOAD_ATTR              150 (checkpoint_freq)
+           2008 EXTENDED_ARG             7
+           2010 JUMP_IF_TRUE_OR_POP   2016
+           2012 LOAD_NAME               76 (dataset)
+           2014 LOAD_ATTR              151 (CHECKPOINT_FREQ)
+        >> 2016 STORE_NAME             150 (checkpoint_freq)
+
+239        2018 LOAD_CONST             144 (<code object save_checkpoint at 0x7272e7e2f5b0, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 239>)
+           2020 LOAD_CONST             145 ('save_checkpoint')
+           2022 MAKE_FUNCTION            0
+           2024 STORE_NAME             152 (save_checkpoint)
+
+253        2026 LOAD_CONST             146 ('results/')
+           2028 LOAD_NAME               47 (args)
+           2030 LOAD_ATTR               51 (exp)
+           2032 BINARY_ADD
+           2034 STORE_NAME             153 (exp_file)
+
+254        2036 LOAD_NAME                3 (os)
+           2038 LOAD_ATTR               57 (path)
+           2040 LOAD_METHOD            154 (exists)
+           2042 LOAD_NAME              153 (exp_file)
+           2044 CALL_METHOD              1
+           2046 EXTENDED_ARG             8
+           2048 POP_JUMP_IF_TRUE      2060
+
+256        2050 LOAD_NAME                3 (os)
+           2052 LOAD_METHOD             54 (makedirs)
+           2054 LOAD_NAME              153 (exp_file)
+           2056 CALL_METHOD              1
+           2058 POP_TOP
+
+257     >> 2060 LOAD_CONST               1 (None)
+           2062 STORE_NAME             155 (last_results_keys)
+
+258        2064 LOAD_CONST             147 (200)
+           2066 STORE_NAME             156 (es_patience)
+
+259        2068 LOAD_CONST               0 (0)
+           2070 STORE_NAME             157 (best_val)
+
+260        2072 LOAD_NAME              156 (es_patience)
+           2074 STORE_NAME             158 (patience)
+
+261        2076 LOAD_NAME              159 (range)
+           2078 LOAD_NAME               52 (start_step)
+           2080 LOAD_NAME              149 (n_steps)
+           2082 CALL_FUNCTION            2
+           2084 GET_ITER
+        >> 2086 EXTENDED_ARG             4
+           2088 FOR_ITER              1052 (to 3142)
+           2090 STORE_NAME             160 (step)
+
+262        2092 LOAD_NAME               43 (int)
+           2094 LOAD_NAME              146 (steps_per_epoch)
+           2096 CALL_FUNCTION            1
+           2098 STORE_NAME             146 (steps_per_epoch)
+
+263        2100 LOAD_NAME              160 (step)
+           2102 LOAD_NAME              146 (steps_per_epoch)
+           2104 BINARY_FLOOR_DIVIDE
+           2106 STORE_NAME             161 (epoch)
+
+265        2108 LOAD_NAME              160 (step)
+           2110 LOAD_NAME              146 (steps_per_epoch)
+           2112 BINARY_MODULO
+           2114 LOAD_CONST               0 (0)
+           2116 COMPARE_OP               2 (==)
+           2118 EXTENDED_ARG             8
+           2120 POP_JUMP_IF_TRUE      2136
+           2122 LOAD_NAME              160 (step)
+           2124 LOAD_NAME              149 (n_steps)
+           2126 LOAD_CONST              61 (1)
+           2128 BINARY_SUBTRACT
+           2130 COMPARE_OP               2 (==)
+           2132 EXTENDED_ARG             8
+           2134 POP_JUMP_IF_FALSE     2144
+
+266     >> 2136 LOAD_NAME               33 (time)
+           2138 LOAD_METHOD             33 (time)
+           2140 CALL_METHOD              0
+           2142 STORE_NAME             162 (step_start_time)
+
+268     >> 2144 LOAD_NAME               47 (args)
+           2146 LOAD_ATTR               92 (clustering)
+           2148 EXTENDED_ARG             9
+           2150 POP_JUMP_IF_FALSE     2332
+
+269        2152 LOAD_NAME              161 (epoch)
+           2154 LOAD_NAME               47 (args)
+           2156 LOAD_ATTR              163 (clustering_step)
+           2158 BINARY_MODULO
+           2160 LOAD_CONST               0 (0)
+           2162 COMPARE_OP               2 (==)
+           2164 EXTENDED_ARG             9
+           2166 POP_JUMP_IF_FALSE     2332
+           2168 LOAD_NAME              160 (step)
+           2170 LOAD_NAME              146 (steps_per_epoch)
+           2172 BINARY_MODULO
+           2174 LOAD_CONST               0 (0)
+           2176 COMPARE_OP               2 (==)
+           2178 EXTENDED_ARG             9
+           2180 POP_JUMP_IF_FALSE     2332
+
+270        2182 LOAD_NAME              161 (epoch)
+           2184 LOAD_CONST               0 (0)
+           2186 COMPARE_OP               2 (==)
+           2188 EXTENDED_ARG             8
+           2190 POP_JUMP_IF_TRUE      2202
+           2192 LOAD_NAME              161 (epoch)
+           2194 LOAD_CONST             148 (10)
+           2196 COMPARE_OP               2 (==)
+           2198 EXTENDED_ARG             9
+           2200 POP_JUMP_IF_FALSE     2332
+
+271     >> 2202 LOAD_NAME               48 (print)
+           2204 LOAD_CONST             149 ('-----------pseudo label clustering----------')
+           2206 CALL_FUNCTION            1
+           2208 POP_TOP
+
+272        2210 LOAD_NAME               29 (domain_split)
+           2212 LOAD_NAME               76 (dataset)
+           2214 LOAD_NAME               75 (algorithm)
+           2216 LOAD_NAME               88 (device)
+
+273        2218 LOAD_NAME               76 (dataset)
+           2220 LOAD_ATTR              164 (clusters)
+
+274        2222 LOAD_CONST             146 ('results/')
+           2224 LOAD_NAME               47 (args)
+           2226 LOAD_ATTR               51 (exp)
+           2228 BINARY_ADD
+           2230 LOAD_CONST             150 ('/nmi.txt')
+           2232 BINARY_ADD
+           2234 LOAD_NAME              161 (epoch)
+
+275        2236 LOAD_NAME               47 (args)
+           2238 LOAD_ATTR              165 (num_clustering)
+           2240 LOAD_NAME               47 (args)
+           2242 LOAD_ATTR              166 (clustering_method)
+
+276        2244 LOAD_CONST             151 (256)
+           2246 LOAD_CONST              56 (False)
+           2248 LOAD_CONST              56 (False)
+           2250 LOAD_NAME               47 (args)
+           2252 LOAD_ATTR              167 (instance_stat)
+           2254 LOAD_NAME               47 (args)
+           2256 LOAD_ATTR               51 (exp)
+
+272        2258 LOAD_CONST             152 (('device', 'cluster_before', 'filename', 'epoch', 'nmb_cluster', 'method', 'pca_dim', 'whitening', 'L2norm', 'instance_stat', 'exp_name'))
+           2260 CALL_FUNCTION_KW        13
+           2262 STORE_NAME             168 (pseudo_domain_label)
+
+277        2264 LOAD_NAME               76 (dataset)
+           2266 LOAD_METHOD            169 (set_cluster)
+           2268 LOAD_NAME                9 (np)
+           2270 LOAD_METHOD            170 (array)
+           2272 LOAD_NAME              168 (pseudo_domain_label)
+           2274 CALL_METHOD              1
+           2276 CALL_METHOD              1
+           2278 POP_TOP
+
+278        2280 LOAD_NAME               22 (my_dataloader)
+           2282 LOAD_NAME               76 (dataset)
+           2284 LOAD_NAME               77 (hparams)
+           2286 LOAD_CONST             143 ('batch_size')
+           2288 BINARY_SUBSCR
+           2290 LOAD_CONST              98 (8)
+
+279        2292 LOAD_NAME               47 (args)
+           2294 LOAD_ATTR               91 (use_domain_labels)
+           2296 LOAD_NAME               47 (args)
+           2298 LOAD_ATTR               92 (clustering)
+
+278        2300 LOAD_CONST             153 (('dataset', 'batch_size', 'num_workers', 'get_domain_label', 'get_cluster'))
+           2302 CALL_FUNCTION_KW         5
+           2304 STORE_NAME             171 (train_loaders)
+
+280        2306 LOAD_NAME              172 (iter)
+           2308 LOAD_NAME              171 (train_loaders)
+           2310 CALL_FUNCTION            1
+           2312 STORE_NAME             173 (train_minibatches_iterator)
+
+282        2314 LOAD_CONST             154 ('/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/results/')
+           2316 LOAD_NAME               47 (args)
+           2318 LOAD_ATTR               51 (exp)
+           2320 BINARY_ADD
+           2322 LOAD_NAME               42 (str)
+           2324 LOAD_NAME              161 (epoch)
+           2326 CALL_FUNCTION            1
+           2328 BINARY_ADD
+           2330 STORE_NAME             174 (save_dir)
+
+300     >> 2332 LOAD_CONST             155 (<code object <listcomp> at 0x7272e7e2f9d0, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 300>)
+           2334 LOAD_CONST             156 ('<listcomp>')
+           2336 MAKE_FUNCTION            0
+           2338 LOAD_NAME              175 (next)
+           2340 LOAD_NAME              173 (train_minibatches_iterator)
+           2342 CALL_FUNCTION            1
+           2344 GET_ITER
+           2346 CALL_FUNCTION            1
+           2348 STORE_NAME             176 (minibatches_device)
+
+301        2350 LOAD_CONST               1 (None)
+           2352 STORE_NAME             177 (uda_device)
+
+302        2354 LOAD_NAME               75 (algorithm)
+           2356 LOAD_METHOD             81 (update)
+           2358 LOAD_NAME              176 (minibatches_device)
+           2360 LOAD_NAME              177 (uda_device)
+           2362 CALL_METHOD              2
+           2364 STORE_NAME             178 (step_vals)
+
+304        2366 LOAD_NAME              178 (step_vals)
+           2368 LOAD_CONST             157 ('loss_dp')
+           2370 BINARY_SUBSCR
+           2372 LOAD_NAME              178 (step_vals)
+           2374 LOAD_CONST             158 ('loss_a')
+           2376 BINARY_SUBSCR
+           2378 LOAD_NAME              178 (step_vals)
+           2380 LOAD_CONST             159 ('loss_w')
+           2382 BINARY_SUBSCR
+           2384 ROT_THREE
+           2386 ROT_TWO
+           2388 STORE_NAME             179 (loss_dp)
+           2390 STORE_NAME             180 (loss_a)
+           2392 STORE_NAME             181 (loss_w)
+
+307        2394 LOAD_NAME              178 (step_vals)
+           2396 LOAD_METHOD             70 (items)
+           2398 CALL_METHOD              0
+           2400 GET_ITER
+        >> 2402 FOR_ITER                24 (to 2428)
+           2404 UNPACK_SEQUENCE          2
+           2406 STORE_NAME             182 (key)
+           2408 STORE_NAME             103 (val)
+
+308        2410 LOAD_NAME              145 (checkpoint_vals)
+           2412 LOAD_NAME              182 (key)
+           2414 BINARY_SUBSCR
+           2416 LOAD_METHOD            183 (append)
+           2418 LOAD_NAME              103 (val)
+           2420 CALL_METHOD              1
+           2422 POP_TOP
+           2424 EXTENDED_ARG             9
+           2426 JUMP_ABSOLUTE         2402
+
+310     >> 2428 LOAD_NAME              160 (step)
+           2430 LOAD_NAME              146 (steps_per_epoch)
+           2432 BINARY_MODULO
+           2434 LOAD_CONST               0 (0)
+           2436 COMPARE_OP               2 (==)
+           2438 EXTENDED_ARG             9
+           2440 POP_JUMP_IF_TRUE      2456
+           2442 LOAD_NAME              160 (step)
+           2444 LOAD_NAME              149 (n_steps)
+           2446 LOAD_CONST              61 (1)
+           2448 BINARY_SUBTRACT
+           2450 COMPARE_OP               2 (==)
+           2452 EXTENDED_ARG             8
+           2454 POP_JUMP_IF_FALSE     2086
+
+312     >> 2456 LOAD_NAME              160 (step)
+
+313        2458 LOAD_NAME              160 (step)
+           2460 LOAD_NAME              146 (steps_per_epoch)
+           2462 BINARY_TRUE_DIVIDE
+
+311        2464 LOAD_CONST             160 (('step', 'epoch'))
+           2466 BUILD_CONST_KEY_MAP      2
+           2468 STORE_NAME             184 (results)
+
+316        2470 LOAD_NAME              145 (checkpoint_vals)
+           2472 LOAD_METHOD             70 (items)
+           2474 CALL_METHOD              0
+           2476 GET_ITER
+        >> 2478 FOR_ITER                24 (to 2504)
+           2480 UNPACK_SEQUENCE          2
+           2482 STORE_NAME             182 (key)
+           2484 STORE_NAME             103 (val)
+
+317        2486 LOAD_NAME                9 (np)
+           2488 LOAD_METHOD            185 (mean)
+           2490 LOAD_NAME              103 (val)
+           2492 CALL_METHOD              1
+           2494 LOAD_NAME              184 (results)
+           2496 LOAD_NAME              182 (key)
+           2498 STORE_SUBSCR
+           2500 EXTENDED_ARG             9
+           2502 JUMP_ABSOLUTE         2478
+
+318     >> 2504 LOAD_NAME              106 (eval_loaders)
+           2506 STORE_NAME             186 (evals)
+
+319        2508 LOAD_CONST               1 (None)
+           2510 STORE_NAME             131 (weights)
+
+322        2512 LOAD_NAME               20 (misc)
+           2514 LOAD_ATTR              187 (eval_indomain)
+           2516 LOAD_NAME               75 (algorithm)
+           2518 LOAD_NAME              186 (evals)
+           2520 LOAD_NAME              101 (val_df)
+           2522 LOAD_NAME               95 (batch_size_eval)
+           2524 LOAD_NAME              131 (weights)
+           2526 LOAD_NAME               88 (device)
+           2528 LOAD_CONST               1 (None)
+           2530 LOAD_CONST               1 (None)
+           2532 LOAD_CONST             161 (('loader', 'valid_df', 'batch_size', 'weights', 'device', 'name', 'domain'))
+           2534 CALL_FUNCTION_KW         8
+           2536 UNPACK_SEQUENCE          9
+           2538 STORE_NAME             188 (ACC)
+           2540 STORE_NAME             189 (BACC)
+           2542 STORE_NAME             190 (Prec)
+           2544 STORE_NAME             191 (Rec)
+           2546 STORE_NAME             192 (F1)
+           2548 STORE_NAME             193 (AUC_ovo)
+           2550 STORE_NAME             194 (SPEC)
+           2552 STORE_NAME             195 (kappa)
+           2554 STORE_NAME             196 (val_loss)
+
+323        2556 LOAD_NAME              188 (ACC)
+           2558 STORE_NAME             197 (val_acc)
+
+324        2560 LOAD_NAME              193 (AUC_ovo)
+           2562 STORE_NAME             198 (val_roc)
+
+326        2564 LOAD_NAME               48 (print)
+
+327        2566 LOAD_CONST             162 ('Epoch {:03}:  | Loss_dp: {:.3f} | Loss_a: {:.3f}  | Loss_w: {:.3f}  Val Loss: {:.3f} | Val acc: {:.3f} | Val bacc: {:.3f} |Val roc_auc: {:.6f} | F1 : {:.3f}| Training time: {}')
+           2568 LOAD_METHOD             61 (format)
+
+328        2570 LOAD_NAME              161 (epoch)
+
+329        2572 LOAD_NAME              179 (loss_dp)
+
+330        2574 LOAD_NAME              180 (loss_a)
+
+331        2576 LOAD_NAME              181 (loss_w)
+
+332        2578 LOAD_NAME              196 (val_loss)
+
+333        2580 LOAD_NAME              197 (val_acc)
+
+334        2582 LOAD_NAME              189 (BACC)
+
+335        2584 LOAD_NAME              198 (val_roc)
+
+336        2586 LOAD_NAME              192 (F1)
+
+337        2588 LOAD_NAME               42 (str)
+           2590 LOAD_NAME               32 (datetime)
+           2592 LOAD_ATTR              199 (timedelta)
+           2594 LOAD_NAME               33 (time)
+           2596 LOAD_METHOD             33 (time)
+           2598 CALL_METHOD              0
+           2600 LOAD_NAME              162 (step_start_time)
+           2602 BINARY_SUBTRACT
+           2604 LOAD_CONST             163 (('seconds',))
+           2606 CALL_FUNCTION_KW         1
+           2608 CALL_FUNCTION            1
+           2610 LOAD_CONST               1 (None)
+           2612 LOAD_CONST             164 (7)
+           2614 BUILD_SLICE              2
+           2616 BINARY_SUBSCR
+
+327        2618 CALL_METHOD             10
+
+326        2620 CALL_FUNCTION            1
+           2622 POP_TOP
+
+340        2624 LOAD_NAME               47 (args)
+           2626 LOAD_ATTR               49 (ood_vis)
+           2628 EXTENDED_ARG            11
+           2630 POP_JUMP_IF_FALSE     2890
+
+341        2632 LOAD_NAME               20 (misc)
+           2634 LOAD_ATTR              187 (eval_indomain)
+           2636 LOAD_NAME               75 (algorithm)
+
+342        2638 LOAD_NAME              127 (dataloaders_atlas_dermato)
+
+343        2640 LOAD_CONST              95 ('val')
+
+342        2642 BINARY_SUBSCR
+
+344        2644 LOAD_NAME              120 (test_ds_atlas_derm)
+
+345        2646 LOAD_NAME              126 (REPLICAS)
+
+346        2648 LOAD_NAME              131 (weights)
+           2650 LOAD_NAME               88 (device)
+
+347        2652 LOAD_CONST               1 (None)
+
+348        2654 LOAD_CONST               1 (None)
+
+341        2656 LOAD_CONST             161 (('loader', 'valid_df', 'batch_size', 'weights', 'device', 'name', 'domain'))
+           2658 CALL_FUNCTION_KW         8
+           2660 UNPACK_SEQUENCE          9
+           2662 STORE_NAME             188 (ACC)
+           2664 STORE_NAME             189 (BACC)
+           2666 STORE_NAME             190 (Prec)
+           2668 STORE_NAME             191 (Rec)
+           2670 STORE_NAME             192 (F1)
+           2672 STORE_NAME             200 (AUC1)
+           2674 STORE_NAME             194 (SPEC)
+           2676 STORE_NAME             195 (kappa)
+           2678 STORE_NAME             196 (val_loss)
+
+353        2680 LOAD_NAME               20 (misc)
+           2682 LOAD_ATTR              187 (eval_indomain)
+           2684 LOAD_NAME               75 (algorithm)
+
+354        2686 LOAD_NAME              128 (dataloaders_atlas_clin)
+
+355        2688 LOAD_CONST              95 ('val')
+
+354        2690 BINARY_SUBSCR
+
+356        2692 LOAD_NAME              119 (test_ds_atlas_clin)
+
+357        2694 LOAD_NAME              126 (REPLICAS)
+
+358        2696 LOAD_NAME              131 (weights)
+           2698 LOAD_NAME               88 (device)
+
+359        2700 LOAD_CONST               1 (None)
+
+360        2702 LOAD_CONST               1 (None)
+
+353        2704 LOAD_CONST             161 (('loader', 'valid_df', 'batch_size', 'weights', 'device', 'name', 'domain'))
+           2706 CALL_FUNCTION_KW         8
+           2708 UNPACK_SEQUENCE          9
+           2710 STORE_NAME             188 (ACC)
+           2712 STORE_NAME             189 (BACC)
+           2714 STORE_NAME             190 (Prec)
+           2716 STORE_NAME             191 (Rec)
+           2718 STORE_NAME             192 (F1)
+           2720 STORE_NAME             201 (AUC2)
+           2722 STORE_NAME             194 (SPEC)
+           2724 STORE_NAME             195 (kappa)
+           2726 STORE_NAME             196 (val_loss)
+
+364        2728 LOAD_NAME               20 (misc)
+           2730 LOAD_ATTR              187 (eval_indomain)
+           2732 LOAD_NAME               75 (algorithm)
+
+365        2734 LOAD_NAME              129 (dataloaders_ph2)
+           2736 LOAD_CONST              95 ('val')
+           2738 BINARY_SUBSCR
+
+366        2740 LOAD_NAME              121 (test_ds_ph2)
+
+367        2742 LOAD_NAME              126 (REPLICAS)
+
+368        2744 LOAD_NAME              131 (weights)
+           2746 LOAD_NAME               88 (device)
+
+369        2748 LOAD_CONST               1 (None)
+
+370        2750 LOAD_CONST               1 (None)
+
+364        2752 LOAD_CONST             161 (('loader', 'valid_df', 'batch_size', 'weights', 'device', 'name', 'domain'))
+           2754 CALL_FUNCTION_KW         8
+           2756 UNPACK_SEQUENCE          9
+           2758 STORE_NAME             188 (ACC)
+           2760 STORE_NAME             189 (BACC)
+           2762 STORE_NAME             190 (Prec)
+           2764 STORE_NAME             191 (Rec)
+           2766 STORE_NAME             192 (F1)
+           2768 STORE_NAME             202 (AUC3)
+           2770 STORE_NAME             194 (SPEC)
+           2772 STORE_NAME             195 (kappa)
+           2774 STORE_NAME             196 (val_loss)
+
+374        2776 LOAD_NAME               20 (misc)
+           2778 LOAD_ATTR              187 (eval_indomain)
+           2780 LOAD_NAME               75 (algorithm)
+
+375        2782 LOAD_NAME              130 (dataloaders_padufes)
+           2784 LOAD_CONST              95 ('val')
+           2786 BINARY_SUBSCR
+
+376        2788 LOAD_NAME              122 (test_ds_padufes)
+
+377        2790 LOAD_NAME              126 (REPLICAS)
+
+378        2792 LOAD_NAME              131 (weights)
+           2794 LOAD_NAME               88 (device)
+
+379        2796 LOAD_CONST               1 (None)
+
+380        2798 LOAD_CONST               1 (None)
+
+374        2800 LOAD_CONST             161 (('loader', 'valid_df', 'batch_size', 'weights', 'device', 'name', 'domain'))
+           2802 CALL_FUNCTION_KW         8
+           2804 UNPACK_SEQUENCE          9
+           2806 STORE_NAME             188 (ACC)
+           2808 STORE_NAME             189 (BACC)
+           2810 STORE_NAME             190 (Prec)
+           2812 STORE_NAME             191 (Rec)
+           2814 STORE_NAME             192 (F1)
+           2816 STORE_NAME             203 (AUC4)
+           2818 STORE_NAME             194 (SPEC)
+           2820 STORE_NAME             195 (kappa)
+           2822 STORE_NAME             196 (val_loss)
+
+381        2824 LOAD_NAME               48 (print)
+           2826 LOAD_CONST             165 ('--------OOD evaluation---------')
+           2828 CALL_FUNCTION            1
+           2830 POP_TOP
+
+383        2832 LOAD_NAME               48 (print)
+           2834 LOAD_CONST             166 (' derm7_derm_auc: {:.6f} | derm7_clin_auc: {:.6f}  | ph2_auc:{:.6f}| pad_auc  : {:.6f}:')
+           2836 LOAD_METHOD             61 (format)
+
+384        2838 LOAD_NAME              200 (AUC1)
+
+385        2840 LOAD_NAME              201 (AUC2)
+
+386        2842 LOAD_NAME              202 (AUC3)
+
+387        2844 LOAD_NAME              203 (AUC4)
+
+383        2846 CALL_METHOD              4
+           2848 CALL_FUNCTION            1
+           2850 POP_TOP
+
+393        2852 LOAD_NAME                7 (wandb)
+           2854 LOAD_METHOD            204 (log)
+           2856 LOAD_NAME              179 (loss_dp)
+           2858 LOAD_NAME              180 (loss_a)
+           2860 LOAD_NAME              181 (loss_w)
+           2862 LOAD_NAME              196 (val_loss)
+
+394        2864 LOAD_NAME              198 (val_roc)
+           2866 LOAD_NAME              197 (val_acc)
+           2868 LOAD_NAME              189 (BACC)
+           2870 LOAD_NAME              192 (F1)
+           2872 LOAD_NAME              200 (AUC1)
+           2874 LOAD_NAME              201 (AUC2)
+
+395        2876 LOAD_NAME              202 (AUC3)
+           2878 LOAD_NAME              203 (AUC4)
+
+393        2880 LOAD_CONST             167 (('train ce loss', 'train_second_ce_loss', 'train_loss_reg', 'val loss', 'val auc', 'val acc', 'val balanced acc', 'F1 score', 'derm7_derm_auc', 'derm7_clic_auc', 'ph2_auc', 'pad_auc'))
+           2882 BUILD_CONST_KEY_MAP     12
+           2884 CALL_METHOD              1
+           2886 POP_TOP
+           2888 JUMP_FORWARD            28 (to 2918)
+
+397     >> 2890 LOAD_NAME                7 (wandb)
+           2892 LOAD_METHOD            204 (log)
+           2894 LOAD_NAME              179 (loss_dp)
+           2896 LOAD_NAME              180 (loss_a)
+           2898 LOAD_NAME              181 (loss_w)
+
+398        2900 LOAD_NAME              196 (val_loss)
+
+399        2902 LOAD_NAME              198 (val_roc)
+           2904 LOAD_NAME              197 (val_acc)
+           2906 LOAD_NAME              189 (BACC)
+           2908 LOAD_NAME              192 (F1)
+
+397        2910 LOAD_CONST             168 (('train ce loss', 'train_second_ce_loss', 'train_loss_reg', 'val loss', 'val auc', 'val acc', 'val balanced acc', 'F1 score'))
+           2912 BUILD_CONST_KEY_MAP      8
+           2914 CALL_METHOD              1
+           2916 POP_TOP
+
+403     >> 2918 LOAD_NAME              161 (epoch)
+           2920 LOAD_CONST             169 (50)
+           2922 BINARY_MODULO
+           2924 LOAD_CONST               0 (0)
+           2926 COMPARE_OP               2 (==)
+           2928 EXTENDED_ARG            11
+           2930 POP_JUMP_IF_FALSE     2954
+
+404        2932 LOAD_NAME              152 (save_checkpoint)
+           2934 LOAD_NAME               47 (args)
+           2936 LOAD_ATTR               51 (exp)
+           2938 LOAD_NAME               42 (str)
+           2940 LOAD_NAME              161 (epoch)
+           2942 CALL_FUNCTION            1
+           2944 BINARY_ADD
+           2946 LOAD_CONST             170 ('.pkl')
+           2948 BINARY_ADD
+           2950 CALL_FUNCTION            1
+           2952 POP_TOP
+
+405     >> 2954 LOAD_NAME              198 (val_roc)
+           2956 LOAD_NAME              157 (best_val)
+           2958 COMPARE_OP               5 (>=)
+           2960 EXTENDED_ARG            11
+           2962 POP_JUMP_IF_FALSE     2988
+
+406        2964 LOAD_NAME              198 (val_roc)
+           2966 STORE_NAME             157 (best_val)
+
+407        2968 LOAD_NAME              156 (es_patience)
+           2970 STORE_NAME             158 (patience)
+
+408        2972 LOAD_NAME              152 (save_checkpoint)
+           2974 LOAD_NAME               47 (args)
+           2976 LOAD_ATTR               51 (exp)
+           2978 LOAD_CONST             170 ('.pkl')
+           2980 BINARY_ADD
+           2982 CALL_FUNCTION            1
+           2984 POP_TOP
+           2986 JUMP_FORWARD            38 (to 3026)
+
+410     >> 2988 LOAD_NAME              158 (patience)
+           2990 LOAD_CONST              61 (1)
+           2992 INPLACE_SUBTRACT
+           2994 STORE_NAME             158 (patience)
+
+411        2996 LOAD_NAME              158 (patience)
+           2998 LOAD_CONST               0 (0)
+           3000 COMPARE_OP               2 (==)
+           3002 EXTENDED_ARG            11
+           3004 POP_JUMP_IF_FALSE     3026
+
+412        3006 LOAD_NAME               48 (print)
+           3008 LOAD_CONST             171 ('Early stopping. Best Val roc_auc: {:.3f}')
+           3010 LOAD_METHOD             61 (format)
+           3012 LOAD_NAME              157 (best_val)
+           3014 CALL_METHOD              1
+           3016 CALL_FUNCTION            1
+           3018 POP_TOP
+
+413        3020 POP_TOP
+           3022 EXTENDED_ARG            12
+           3024 JUMP_ABSOLUTE         3142
+
+414     >> 3026 LOAD_NAME              184 (results)
+           3028 LOAD_METHOD             81 (update)
+
+415        3030 LOAD_NAME               77 (hparams)
+
+416        3032 LOAD_NAME               69 (vars)
+           3034 LOAD_NAME               47 (args)
+           3036 CALL_FUNCTION            1
+
+414        3038 LOAD_CONST             172 (('hparams', 'args'))
+           3040 BUILD_CONST_KEY_MAP      2
+           3042 CALL_METHOD              1
+           3044 POP_TOP
+
+419        3046 LOAD_NAME                3 (os)
+           3048 LOAD_ATTR               57 (path)
+           3050 LOAD_METHOD             58 (join)
+           3052 LOAD_NAME               47 (args)
+           3054 LOAD_ATTR               55 (output_dir)
+           3056 LOAD_CONST             173 ('results.jsonl')
+           3058 CALL_METHOD              2
+           3060 STORE_NAME             205 (epochs_path)
+
+420        3062 LOAD_NAME              206 (open)
+           3064 LOAD_NAME              205 (epochs_path)
+           3066 LOAD_CONST             174 ('a')
+           3068 CALL_FUNCTION            2
+           3070 SETUP_WITH              30 (to 3102)
+           3072 STORE_NAME             207 (f)
+
+421        3074 LOAD_NAME              207 (f)
+           3076 LOAD_METHOD            208 (write)
+           3078 LOAD_NAME                2 (json)
+           3080 LOAD_ATTR              209 (dumps)
+           3082 LOAD_NAME              184 (results)
+           3084 LOAD_CONST              58 (True)
+           3086 LOAD_CONST             175 (('sort_keys',))
+           3088 CALL_FUNCTION_KW         2
+           3090 LOAD_CONST             176 ('\n')
+           3092 BINARY_ADD
+           3094 CALL_METHOD              1
+           3096 POP_TOP
+           3098 POP_BLOCK
+           3100 BEGIN_FINALLY
+        >> 3102 WITH_CLEANUP_START
+           3104 WITH_CLEANUP_FINISH
+           3106 END_FINALLY
+
+423        3108 LOAD_NAME               75 (algorithm)
+           3110 LOAD_METHOD            210 (state_dict)
+           3112 CALL_METHOD              0
+           3114 STORE_NAME              53 (algorithm_dict)
+
+424        3116 LOAD_NAME              160 (step)
+           3118 LOAD_CONST              61 (1)
+           3120 BINARY_ADD
+           3122 STORE_NAME              52 (start_step)
+
+425        3124 LOAD_NAME                1 (collections)
+           3126 LOAD_METHOD            144 (defaultdict)
+           3128 LOAD_CONST             177 (<code object <lambda> at 0x7272e7e2f240, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 425>)
+           3130 LOAD_CONST             142 ('<lambda>')
+           3132 MAKE_FUNCTION            0
+           3134 CALL_METHOD              1
+           3136 STORE_NAME             145 (checkpoint_vals)
+           3138 EXTENDED_ARG             8
+           3140 JUMP_ABSOLUTE         2086
+
+427     >> 3142 LOAD_NAME              206 (open)
+           3144 LOAD_NAME                3 (os)
+           3146 LOAD_ATTR               57 (path)
+           3148 LOAD_METHOD             58 (join)
+           3150 LOAD_NAME               47 (args)
+           3152 LOAD_ATTR               55 (output_dir)
+           3154 LOAD_CONST             178 ('done')
+           3156 CALL_METHOD              2
+           3158 LOAD_CONST             179 ('w')
+           3160 CALL_FUNCTION            2
+           3162 SETUP_WITH              16 (to 3180)
+           3164 STORE_NAME             207 (f)
+
+428        3166 LOAD_NAME              207 (f)
+           3168 LOAD_METHOD            208 (write)
+           3170 LOAD_CONST             178 ('done')
+           3172 CALL_METHOD              1
+           3174 POP_TOP
+           3176 POP_BLOCK
+           3178 BEGIN_FINALLY
+        >> 3180 WITH_CLEANUP_START
+           3182 WITH_CLEANUP_FINISH
+           3184 END_FINALLY
+
+429        3186 LOAD_NAME                7 (wandb)
+           3188 LOAD_METHOD            211 (finish)
+           3190 CALL_METHOD              0
+           3192 POP_TOP
+        >> 3194 LOAD_CONST               1 (None)
+           3196 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7272e8049870, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 234>:
+234           0 BUILD_LIST               0
+              2 RETURN_VALUE
+
+Disassembly of <code object save_checkpoint at 0x7272e7e2f5b0, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 239>:
+240           0 LOAD_GLOBAL              0 (args)
+              2 LOAD_ATTR                1 (skip_model_save)
+              4 POP_JUMP_IF_FALSE       10
+
+241           6 LOAD_CONST               0 (None)
+              8 RETURN_VALUE
+
+243     >>   10 LOAD_GLOBAL              2 (vars)
+             12 LOAD_GLOBAL              0 (args)
+             14 CALL_FUNCTION            1
+
+244          16 LOAD_GLOBAL              3 (dataset)
+             18 LOAD_ATTR                4 (input_shape)
+
+245          20 LOAD_GLOBAL              3 (dataset)
+             22 LOAD_ATTR                5 (num_classes)
+
+246          24 LOAD_GLOBAL              6 (len)
+             26 LOAD_GLOBAL              3 (dataset)
+             28 CALL_FUNCTION            1
+             30 LOAD_GLOBAL              6 (len)
+             32 LOAD_GLOBAL              0 (args)
+             34 LOAD_ATTR                7 (test_envs)
+             36 CALL_FUNCTION            1
+             38 BINARY_SUBTRACT
+
+247          40 LOAD_GLOBAL              8 (hparams)
+
+248          42 LOAD_GLOBAL              9 (algorithm)
+             44 LOAD_METHOD             10 (state_dict)
+             46 CALL_METHOD              0
+
+242          48 LOAD_CONST               1 (('args', 'model_input_shape', 'model_num_classes', 'model_num_domains', 'model_hparams', 'model_dict'))
+             50 BUILD_CONST_KEY_MAP      6
+             52 STORE_FAST               1 (save_dict)
+
+250          54 LOAD_GLOBAL             11 (torch)
+             56 LOAD_METHOD             12 (save)
+             58 LOAD_FAST                1 (save_dict)
+             60 LOAD_GLOBAL             13 (os)
+             62 LOAD_ATTR               14 (path)
+             64 LOAD_METHOD             15 (join)
+             66 LOAD_GLOBAL              0 (args)
+             68 LOAD_ATTR               16 (output_dir)
+             70 LOAD_FAST                0 (filename)
+             72 CALL_METHOD              2
+             74 CALL_METHOD              2
+             76 POP_TOP
+             78 LOAD_CONST               0 (None)
+             80 RETURN_VALUE
+
+Disassembly of <code object <listcomp> at 0x7272e7e2f9d0, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 300>:
+300           0 BUILD_LIST               0
+              2 LOAD_FAST                0 (.0)
+        >>    4 FOR_ITER                14 (to 20)
+              6 STORE_FAST               1 (ele)
+              8 LOAD_FAST                1 (ele)
+             10 LOAD_METHOD              0 (to)
+             12 LOAD_GLOBAL              1 (device)
+             14 CALL_METHOD              1
+             16 LIST_APPEND              2
+             18 JUMP_ABSOLUTE            4
+        >>   20 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x7272e7e2f240, file "/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/domainbed/scripts/train_latent_epvt.py", line 425>:
+425           0 BUILD_LIST               0
+              2 RETURN_VALUE
