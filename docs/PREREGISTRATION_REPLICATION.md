@@ -1301,3 +1301,21 @@ run and any P9 arm).** Seen: released-algorithm runs with the paper's settings (
 - **A57 addendum (2026-11-30, author; operational, before the run in progress was scored):** machine 3 finishes the SilverLining
   run in progress only if it will end within about one hour; otherwise it stops it **unscored** (no test pass, no result) and
   moves to P8 at once. Any stopped run is re-run from the start on machine 5 and listed in STATUS.
+
+**A58 (2026-11-30; P6b exploratory test of the recovered trap protocol; author's decision; recorded AFTER bias-1 seeds 0–3 of
+the registered runs (0.606, 0.562, 0.614, 0.573) and machine 4's gap investigation
+(`results/replication/pldg/gap_investigation.md`), BEFORE any run described here).**
+- **Status: exploratory.** It never replaces the registered P6b result (A44/A53–A56), carries no verdict and no gate, and is
+  reported beside the registered runs as a test of one hypothesis: that PLDG's Fig. 8 came from the authors' unreleased trap-set
+  trainer, whose protocol survives in the repository's bytecode (`trap_train_ept.py`, Feb 2023).
+- **Protocol (recovered from that bytecode; everything else exactly as the registered P6b runs, i.e. PLDG's released method
+  code, A44/A49 settings):** (1) epoch = EPVT's unit, `int(min over artifact domains |env| / 26)` = 13 steps at bias 1, so 100
+  epochs = 1,300 steps; (2) class-balanced sampling (`make_weights_for_balanced_classes`) over the pooled training set, batch
+  130; (3) validation on `val_bias_1_1` once per epoch in that unit, patience 22, best-validation checkpoint (`>=`), hard stop at
+  epoch 105; (4) clustering at epochs 0 and 10 counted in that unit, as released. Bias 1, Bissoto split 1, seeds 0–4, scored once
+  on `test_bias_1_1` and on `test_bias_0_1`.
+- **One shot:** no other protocol variant, setting, seed or split is tried. Reported: the five seeds, their mean, and its
+  distance from 0.714. Reading fixed in advance: a mean within 0.05 of 0.714 is reported as evidence that the gap comes from the
+  unreleased protocol; otherwise the gap is reported as unexplained (grid-search selection or other unreleased code).
+- **Budget:** within the A55 cap (US$14). Runs after the registered seed 4, the gate, the A56 checklist, arm a and the comparison.
+- **Authors:** asked on 2026-11-30 which script and settings produced Fig. 8 (`docs/EMAIL_DRAFT_YAN_PLDG.md`).
