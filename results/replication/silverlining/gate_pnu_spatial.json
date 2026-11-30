@@ -1,7 +1,7 @@
 {
  "setting": "pnu_spatial",
  "version": "released",
- "disclosure": "A52 disclosure: the paper-version cleaning was decided after two released-code seeds of pnu_spatial were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses test-time bias labels (engine/slvr_utils.py:8-42, 115-122).",
+ "disclosure": "A52 disclosure: the paper-version cleaning was decided after two released-code seeds of pnu_spatial were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses test-time bias labels (engine/slvr_utils.py:8-42, 115-122). A57 disclosure: the extension to three configurations (released defaults, released algorithm with the paper's settings, paper version) was decided after seeing released-algorithm results with the paper's settings; every added configuration can only favour SilverLining. This gate is one configuration (released algorithm, paper settings, A49); per A57 a setting counts as reproduced if any configuration passes.",
  "gate_method": "SLVR (Spatial)",
  "ours_3seed_mean": 0.03121905760382084,
  "published": 0.93,
@@ -16,6 +16,7 @@
  "per_method": [
   {
    "method": "ERM",
+   "n_seeds": 3,
    "counter": 0.00860562641970994,
    "counter_sd": 0.014603780212370897,
    "clean": 0.9231175228712174,
@@ -25,6 +26,7 @@
   },
   {
    "method": "SLVR (Spatial)",
+   "n_seeds": 3,
    "counter": 0.03121905760382084,
    "counter_sd": 0.051582831051487955,
    "clean": 0.9274132066619751,
@@ -34,6 +36,7 @@
   },
   {
    "method": "SLVR (Spectral)",
+   "n_seeds": 3,
    "counter": 0.00013105014852350132,
    "counter_sd": 0.00022698551558215176,
    "clean": 0.9148633591367581,
@@ -43,6 +46,7 @@
   },
   {
    "method": "SLVR (Both)",
+   "n_seeds": 3,
    "counter": 0.003698526413885486,
    "counter_sd": 0.004519770258429928,
    "clean": 0.9308365587614356,
@@ -232,5 +236,12 @@
    "test_counter_all_auroc": 0.3799583607275915,
    "test_counter_n": 624
   }
- ]
+ ],
+ "missing_runs": [],
+ "n_seeds_per_method": {
+  "ERM": 3,
+  "SLVR (Both)": 3,
+  "SLVR (Spatial)": 3,
+  "SLVR (Spectral)": 3
+ }
 }

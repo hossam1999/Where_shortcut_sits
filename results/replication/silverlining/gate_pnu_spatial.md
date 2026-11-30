@@ -1,6 +1,6 @@
 # P9 gate — pnu_spatial — released code (A47/A49)
 
-A52 disclosure: the paper-version cleaning was decided after two released-code seeds of pnu_spatial were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses test-time bias labels (engine/slvr_utils.py:8-42, 115-122).
+A52 disclosure: the paper-version cleaning was decided after two released-code seeds of pnu_spatial were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses test-time bias labels (engine/slvr_utils.py:8-42, 115-122). A57 disclosure: the extension to three configurations (released defaults, released algorithm with the paper's settings, paper version) was decided after seeing released-algorithm results with the paper's settings; every added configuration can only favour SilverLining. This gate is one configuration (released algorithm, paper settings, A49); per A57 a setting counts as reproduced if any configuration passes.
 
 Counter-shortcut AUROC = AUROC on the 312-image counter-shortcut half of the 624-image counter test (A49); clean half beside. Seeds 10, 11, 12. Selection: best clean-validation AUROC (their code).
 
