@@ -1940,3 +1940,21 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 - Seeds 0–1: cluster sizes / ARI at epochs 0 and 10 are not recoverable (not saved; the epoch-10 model is not kept); their NMI
   against the artifact domains is in their logs (seed 0: 0.080 / 0.079; seed 1: 0.080 / 0.077 at epochs 0 / 10). Their test
   curve has the saved checkpoints only (epoch 0, epoch 50 if reached, best).
+
+### 2026-11-30 08:40 UTC — Machine 4: seed 1 done; logging check failed → cluster-only logging for seeds 2–4
+- **Bias 1 seed 1:** early stopping after 36 validations (best val ROC-AUC 0.952 at epoch 13), 3.5 h. **Test AUROC on
+  `test_bias_1_1`: 0.562** (seed 0: 0.606). Pushed.
+- **Logging-launcher neutrality check (seed 2, 3 steps, plain vs logged): FAIL** under the rule set beforehand (|Δloss| < 1e-4).
+  Losses at step 0 (after the epoch-0 clustering, before the first test pass) are identical (loss_dp 0.64237010 both); at step 2,
+  after one logged test pass, loss_dp 0.53888804 vs 0.53940609 (max |Δ| over the three losses 4.5e-3). This cannot separate an
+  effect of the test pass (despite restoring the Python/NumPy/torch/CUDA RNG states) from ordinary run-to-run GPU
+  non-determinism amplified by AdamW's first updates, because no plain-vs-plain baseline was run — the check was designed
+  without one. Either way the rule applies: **the per-epoch test-curve pass is not used.** Files:
+  `results/replication/pldg/checks/logging_neutrality_*`.
+- **Seeds 2–4 run with cluster-only logging** (`m4_p6b_train_logged.py` with `PLDG_LOG_TEST=0`: only `set_cluster` is wrapped to
+  save the assignment array; no extra forward pass, no RNG use; the identical step-0 losses above already include this
+  wrapper). So A56 item 3 (cluster sizes, ARI) is available for seeds 2–4; item 2's test curve has the saved checkpoints only
+  (epoch 0, epoch 50 if reached, best) for every seed.
+- Operational: two seed-2 starts at 08:35–08:37 UTC were stopped within ≈ 1 min while switching (no validation reached; folder
+  deleted; not results). Seed 2 restarted 08:37 UTC (queue v4 = v3 with cluster-only logging; `m4_p6b_queue.sh`). Spend US$2.20.
+- Note for the gate: with seeds 0–1 at 0.606 / 0.562, the bias-1 gate needs seeds 2–4 to average ≥ 0.718 to pass (mean ≥ 0.664).

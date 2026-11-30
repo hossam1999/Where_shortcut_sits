@@ -53,6 +53,7 @@ def eval_indomain(model, loader, valid_df, batch_size, weights, device, name, do
     return res
 
 
-misc.eval_indomain = eval_indomain
+if os.environ.get("PLDG_LOG_TEST", "1") == "1":   # 0: cluster logging only (the test-curve pass failed the neutrality check, STATUS)
+    misc.eval_indomain = eval_indomain
 sys.argv = ["train_latent_epvt"] + sys.argv[1:]
 runpy.run_module("domainbed.scripts.train_latent_epvt", run_name="__main__")

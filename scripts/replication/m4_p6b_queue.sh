@@ -1,5 +1,5 @@
 #!/bin/bash
-# Machine 4 P6b orchestrator v3 (A55 order + A56 gate branch, author 2026-11-30): bias 1 seeds 0-4 -> gate -> lesion U-Net/ROIs -> arm a (bias 1)
+# Machine 4 P6b orchestrator v4 (A55 order + A56 gate branch, author 2026-11-30): bias 1 seeds 0-4 -> gate -> lesion U-Net/ROIs -> arm a (bias 1)
 # -> interim comparison (bias 1) -> bias 0.9 seeds while spend + one measured run <= US$14 -> arm a (0.9) -> final gate/comparison.
 R=/workspace/Where_shortcut_sits; L=/workspace/logs/queue.log; PL=/workspace/envs/pldg/bin/python; OURS=$R/.venv/bin/python
 DPH=0.22114145982227057; T0=1795992977.9; BW_GB=21.5; BW_USD=0.0026041666666666665; CAP=14
@@ -59,24 +59,10 @@ LAUNCH=""
 while pgrep -f "domainbed.scripts.train_latent_epvt|m4_p6b_train_logged" >/dev/null; do sleep 30; done
 log "queue v3 (A55 order, A56 gate branch, cap US\$$CAP) started"
 for s in 0 1; do one 1 $s || one 1 $s; done
-# A56 items 2-3 logging for seeds 2-4: check first that the logging launcher leaves training unchanged (3 steps, seed 2, plain vs logged)
-C=/workspace/runs_check
-if [ ! -f $C/verdict ]; then
-  rm -rf $C; mkdir -p $C
-  PLDG_RUNROOT=$C/plain PLDG_STEPS=3 /workspace/Where_shortcut_sits/scripts/replication/m4_p6b_run.sh 1 2
-  PLDG_RUNROOT=$C/logged PLDG_STEPS=3 PLDG_LAUNCH="$R/scripts/replication/m4_p6b_train_logged.py" /workspace/Where_shortcut_sits/scripts/replication/m4_p6b_run.sh 1 2
-  python3 - > $C/verdict <<PY
-import json
-a=[json.loads(l) for l in open('$C/plain/pldg_bias1_1_seed2/results.jsonl')]; b=[json.loads(l) for l in open('$C/logged/pldg_bias1_1_seed2/results.jsonl')]
-keys=['loss_dp','loss_a','loss_w']
-d=max(abs(x[k]-y[k]) for x,y in zip(a,b) for k in keys) if len(a)==len(b)==2 else 9
-import glob
-ok = d < 1e-4 and len(glob.glob('$C/logged/pldg_bias1_1_seed2/clusters_*.npz'))==1 and sum(1 for _ in open('$C/logged/pldg_bias1_1_seed2/test_curve.jsonl'))==2
-print('PASS' if ok else 'FAIL', 'max |loss diff| over', len(a), 'logged evaluations:', d, [(x['loss_dp'],y['loss_dp']) for x,y in zip(a,b)])
-PY
-fi
-log "logging-launcher neutrality check: $(cat $C/verdict)"
-grep -q '^PASS' $C/verdict && LAUNCH="$R/scripts/replication/m4_p6b_train_logged.py" || log "logging launcher NOT used (check failed); seeds 2-4 run plain"
+# A56 item 3 logging for seeds 2-4: cluster assignments only (the test-curve pass failed its neutrality check, 08:35 UTC)
+export PLDG_LOG_TEST=0
+LAUNCH="$R/scripts/replication/m4_p6b_train_logged.py"
+log "seeds 2-4 with cluster-only logging (PLDG_LOG_TEST=0); no per-epoch test curve"
 for s in 2 3 4; do one 1 $s || one 1 $s; done
 LAUNCH=""
 cd $R && $OURS scripts/replication/p6b_pldg_arms.py --stage gate --bias 1 0.9 >> /workspace/logs/post.log 2>&1
