@@ -187,9 +187,9 @@ def report():
     ax[0].set(title="validation ROC-AUC (val_bias_1_1)", xlabel="epoch"); ax[1].set(title="test ROC-AUC (test_bias_1_1), descriptive", xlabel="epoch")
     ax[1].axhline(TARGET, color="k", ls=":", lw=1); [a.legend(fontsize=7) for a in ax]; fig.tight_layout(); fig.savefig(OUT / "diag_curves.png", dpi=90)
     J["2"]["test_curves"] = {str(k): v for k, v in cur.items()}
-    md += ["", "Per-epoch curves: `diag_curves.png` (left validation, right test — descriptive only, never used for selection). Seeds 2–4: "
-           "test AUROC after every validation (logging launcher, RNG-neutral); seeds 0–1: the saved checkpoints only (epoch 0, epoch 50 if "
-           "reached, best).", ""]
+    md += ["", "Per-epoch curves: `diag_curves.png` (left validation every epoch; right test — descriptive only, never used for selection — at "
+           "the saved checkpoints: epoch 0, epoch 50 if reached, and the selected best epoch). A per-epoch test curve was not logged: the "
+           "logging pass failed its neutrality check (STATUS 08:40 UTC), so it was not used.", ""]
     for s, c in cur.items():
         if c and isinstance(c[0], float):
             md.append(f"- seed {s}: test AUROC max over epochs {max(c):.3f} (epoch {int(np.argmax(c))}), at the selected epoch "
