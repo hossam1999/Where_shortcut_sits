@@ -1735,6 +1735,10 @@ their released debiasers exist.
 ### 2026-11-30 06:40 UTC — machine 3 heartbeat
 - P9 released code: pnu_spectral seed 10 complete; seed 11 at the SLVR Spectral debiaser. No failures. pnu_spectral gate ≈ 09:30 UTC.
 
+### 2026-11-30 08:37 UTC — machine 3 heartbeat
+- P9 released code: pnu_spectral seeds 10, 11 complete; seed 12 at the SLVR Spatial debiaser (ERM done). No failures.
+  pnu_spectral gate ≈ 10:15 UTC.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
