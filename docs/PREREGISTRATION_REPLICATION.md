@@ -1245,3 +1245,27 @@ validation 0.956 at epoch 35) and machine 4's fidelity check (`scripts/replicati
   (`algorithms.py:2083–2089, 2105–2110`; prompt not x_i's domain in 79.9 % of rows, neither image's in 59.2 %). A36 fixed only the
   labels; our reproduced EPVT runs carry this mismatch. It was found after the P6 verdict, which stands as registered, and is
   added to `docs/P6_EPVT_AUDIT.md` and section P6 of `docs/REPLICATION_RESULTS.md`.
+
+**A56 (2026-11-30; P6b: what happens if the bias-1 gate fails; author's decision; recorded before the bias-1 gate is computed).**
+Seen: bias 1 seed 0 only (0.606), the A55 fidelity findings; seeds 1–4 are running and unscored.
+- **If the bias-1 gate passes:** continue to bias 0.9 under the US$14 rule (A55), as registered.
+- **If it fails:** no bias-0.9 run starts. Machine 4 runs a **fixed diagnostic checklist** (findings only; no setting is tuned):
+  1. **Port check:** a diff of our PLDG tree against `1dd9999` shows only the registered port changes (paths, split, folder names).
+  2. **Data and scoring:** the trap-set images and labels, the eval transform, the best-validation checkpoint and the scorer are
+     the ones registered; the per-epoch validation and test curves of every seed are plotted (test curve descriptive only).
+  3. **Pseudo-domains:** the cluster sizes at epochs 0 and 10 for each seed, and their agreement with Bissoto's artifact domains
+     (adjusted Rand index); a degenerate clustering (one cluster > 80 %) is reported.
+  4. **Seed spread:** the five seeds' test AUROC and whether any seed reaches the target.
+  5. **Shared components:** the parts PLDG shares with EPVT (backbone, data loader, augmentation, scorer) behave as in our
+     reproduced EPVT runs (same transform outputs on fixed images; same ERM path).
+  6. **Known open points:** which Bissoto split PLDG's figure uses (not stated; split 1 assumed, as for EPVT) and the A55
+     paper–code differences, listed without action.
+- **What a finding permits:**
+  - **A port or pipeline error of ours** (items 1, 2, 5): fix it, re-run the five bias-1 seeds unchanged otherwise, recompute the
+    gate; disclosed. This corrects our mistake, so the new gate replaces the old one.
+  - **A paper–code difference with an unambiguous paper version** (not the A55 items, which are ambiguous): one disclosed
+    paper-version re-run of the five bias-1 seeds, reported beside the registered runs, as A52 did for SilverLining.
+  - **Anything else, or nothing found:** stop. P6b is "not reproduced" at bias 1; bias 0.9 keeps the A50 descriptive comparison;
+    the bias-1 comparison is second-tier (Holm over the 4 comparisons run). The authors are asked about the gap.
+- **Never permitted:** changing hyperparameters, splits, seeds, epochs, patience, selection or the tolerance; adding seeds; trying
+  other Bissoto splits. Every re-run stays within the US$14 cap; if a permitted re-run would exceed it, the author is asked.
