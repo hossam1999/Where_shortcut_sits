@@ -92,3 +92,15 @@ EPVT). Nothing to amend as a port fix.
   A34 runs EPVT seeds 0–4 as new runs with A36; ERM seed 0 = A33, seeds 1–4 new; gate on 5-seed means, unchanged.
 - **Re-audit after the change:** only `forward_prompt` lines 2106–2110 differ from their code; every other row of section 1 is
   untouched. No new difference → the loop stops.
+
+## 5. Post-verdict finding (2026-11-30; found by the P6b PLDG fidelity check; nothing rerun, the P6 verdict is unchanged)
+**d4/d6 — prompt-domain mismatch in the mixup pass, not caught by this audit.** EPVT's released code assigns the domain prompts in
+the minibatches' domain order (`DoPrompt_group_decompose.minibatch_domain_prompt`, `algorithms.py:2083–2089`: rows 0–25 → prompt 0,
+…, 104–129 → prompt 4), while `forward_prompt` (2105–2110; with A36) concatenates the mixed images in the order of
+`random_pairs_of_minibatches`' random domain permutation. Measured with the real `forward_prompt` on CPU
+(`scripts/replication/p6b_pldg_mixup_check.py`; ids as pixels and labels, recorders for the network, loss and prompt hook; 1,000
+steps of 26 × 5): the prepended prompt is **not x_i's domain in 79.9 %** of rows (chance: 4/5) and **is neither mixed image's
+domain in 59.2 %** (chance: 3/5). Paper Eq. 2–3: each domain prompt is trained on its own domain's images. **A36 fixed only the
+labels (Eq. 3), not the prompts; our reproduced EPVT runs (A34, A36, A39) carry this mismatch**, exactly as the released code
+does. Found after the P6 verdict (A39); recorded as a disclosure, the verdict is unchanged (author, 2026-11-30). PLDG's code has
+the same pattern (`third_party/pldg/SOURCE.md`).

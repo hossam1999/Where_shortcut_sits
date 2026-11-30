@@ -211,7 +211,7 @@ def replicates(seeds, n_boot=10000, seed=20260918, chunk=250):
 
 
 # ------------------------------------------------------------------------------------------------------ compare (ours)
-def compare(biases):
+def compare(biases, interim=False):
     from sklearn.metrics import roc_auc_score
     from wtss.replication_stats import paired_bootstrap, holm, beaten
     g = json.loads((OUT / "gate.json").read_text())
@@ -245,7 +245,9 @@ def compare(biases):
     o["higher_mean_and_holm_ci_above_0_descriptive"] = [bool(r.ours_mean > r.theirs_mean and r.holm_ci_lo > 0 and r.p_holm < 0.05)
                                                          if r.in_family else None for _, r in o.iterrows()]
     o.drop(columns=["_arr"]).to_csv(OUT / "comparison.csv", index=False)
-    md = ["# P6b — our arms vs our PLDG (A44, A45, A53; machine 4)", "",
+    md = ["# P6b — our arms vs our PLDG (A44, A45, A53, A55; machine 4)" + (" — INTERIM (bias 1 only)" if interim else ""), "",
+          *(["**Interim (A55 order: bias 1 analysed before the bias-0.9 runs). Holm over the bias-1 comparisons only; the final "
+             "table replaces this one: Holm over 8 if bias 0.9 completes 5 seeds, otherwise this family of 4 stands (A53).**", ""] if interim else []),
           "Test AUROC on `test_bias_<b>_1`, each arm scored once; crossed seed × image bootstrap (10,000) vs our PLDG's seeds "
           "(arm a seed by seed; arms b, c, d — committed P6 scores, unchanged — paired with every PLDG seed). "
           f"Holm over the {m} comparisons actually run (A53). 'beaten' = section 2 (higher mean, 95 % CI above 0, Holm p < 0.05), "
@@ -289,7 +291,7 @@ def compare(biases):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["gate", "features_a", "heads", "compare"], required=True)
-    ap.add_argument("--bias", nargs="+", type=float, default=[1.0])
+    ap.add_argument("--bias", nargs="+", type=float, default=[1.0]); ap.add_argument("--interim", action="store_true")
     a = ap.parse_args()
     {"gate": lambda: gate(a.bias), "features_a": lambda: features_a(a.bias), "heads": lambda: heads(a.bias),
-     "compare": lambda: compare(a.bias)}[a.stage]()
+     "compare": lambda: compare(a.bias, a.interim)}[a.stage]()

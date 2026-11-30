@@ -331,7 +331,33 @@ image bootstrap, Holm over 8, Holm-adjusted CIs (`results/replication/epvt/arms/
 EPVT 0.696 / 0.775; ERM 0.668 / 0.762. The clean check is reported, not part of the verdict (A39 registered no clean
 condition; A42). Lesion ROIs: HAM10000 manual, ISIC 2018 manual, lesion U-Net (rebuilt on machine 2, held-out Dice 0.942).
 
-## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50) — published value, not reproduced (descriptive)
+**Disclosure (found 2026-11-30, after the P6 verdict; the verdict is unchanged).** EPVT's released code assigns the domain
+prompts of the mixup pass in the minibatches' domain order (`DoPrompt_group_decompose.minibatch_domain_prompt`, EPVT
+`algorithms.py:2083–2089`) while the mixed images are concatenated in the pairing's permuted domain order (`forward_prompt`,
+2105–2110): the prepended prompt is **not x_i's domain in 79.9 %** of rows and **neither mixed image's domain in 59.2 %**
+(`scripts/replication/p6b_pldg_mixup_check.py`, 1,000 steps). The paper (Eq. 2–3) feeds each domain prompt its own domain's
+images. A36 fixed only the mixup labels (paper Eq. 3), not the prompts, so **our reproduced EPVT runs (A34/A36/A39) carry this
+mismatch**, as the released code does. It was found by the P6b fidelity check of PLDG (same pattern), after the P6 verdict;
+nothing was rerun (`docs/P6_EPVT_AUDIT.md` section 5).
+
+## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50, A53–A55)
+**Status (2026-11-30): our PLDG runs are in progress on machine 4** (A53–A55: RTX 4000 Ada, batch 130 fp32 without
+checkpointing; bias 1 seeds 0–4, gate, arm a and comparison, then bias 0.9 while spend + one run ≤ US$14). The formal
+results (gate, arms a–d vs our PLDG) will be added here; the A50 descriptive table below stays reported beside them (A53).
+
+**Paper-code differences of the released PLDG code (author accepted 2026-11-30, A55; the registered runs use the released code
+unchanged — no prompt-fixed or "mix every image" variant is run).** Both are in `Latent_EPVT.forward_prompt` (PLDG @ `1dd9999`),
+measured with `scripts/replication/p6b_pldg_mixup_check.py` (1,000 steps of 130; the mixup labels do follow their own pairs:
+0 / 130,000 mismatched rows, unlike EPVT's released d6):
+- **(a) Domain prompts in loader order, mixed images re-ordered.** The prompts are indexed by the pseudo-domain labels in the
+  batch's loader order (`algorithms.py:3510–3514`, called at 3568), while the mixed images are concatenated pair by pair
+  (3543–3561): prompt ≠ x_i's pseudo-domain in 74.5 % of rows, neither mixed image's in 51.6 % (4 equal clusters; 69.3 % / 51.1 %
+  with 0.40/0.30/0.20/0.10). Paper Eq. 2–4: each domain prompt sees its own domain's images.
+- **(b) Surplus images mixed with themselves.** In each pseudo-domain pair the larger domain's leftover images (`misc.py:203–206`)
+  are concatenated to both sides (`algorithms.py:3558–3559`), so x_mix = x: 9.9 % of rows with 4 equal clusters, 33.7 % with
+  0.40/0.30/0.20/0.10 (their trainer does not save the cluster sizes). Paper p. 4: mixing "is applied to every image in each batch".
+
+### P6b, A50 descriptive comparison — published value (kept beside the formal one, A53)
 **PLDG runs are deferred (A50; ≈ 60–146 GPU-hours on the RTX 4060 Ti).** Our arms' committed per-image test scores (the A39 runs,
 unchanged) against PLDG's **published** trap-set values derived from its Fig. 8 (bias 1 0.714, bias 0.9 0.786; ±≈0.005
 digitisation). Image bootstrap, 10,000 replicates (`results/replication/pldg/published_comparison.md`). **No verdict is claimed**:

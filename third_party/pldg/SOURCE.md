@@ -65,9 +65,13 @@
 - **Timing:** 95 steps + one validation pass = 525 s (≈ 5.3 s/step, GPU 100 % busy, CPU 95 % idle) → ≈ 8.8 min per epoch,
   ≈ 14.6 h per 100-epoch run without early stopping; 10 runs ≤ ≈ 146 GPU-h (A44 asks the author above ≈ 15 GPU-h).
 
-## Fidelity check of the domain mixup (machine 4, 2026-11-30; findings only, nothing changed)
-`scripts/replication/p6b_pldg_mixup_check.py`; details in `docs/REPLICATION_STATUS.md` (Machine 4, ~08:15 UTC). Labels follow their
-own pairs (one pairing per step; 0 / 130,000 mismatched rows; not EPVT's released d6 pattern). Two paper-vs-code differences in
-`Latent_EPVT.forward_prompt`: (1) the prepended domain prompt follows the loader order, not the re-ordered mixed images (prompt of
-neither mixed image in ≈ 51 % of rows; the same holds for EPVT's `DoPrompt_group_decompose`, also after A36: 59 %); (2) each pair's
-surplus images are "mixed" with themselves (≈ 10–34 % of rows depending on the cluster sizes), while the paper mixes every image.
+## Paper-code differences (machine 4, 2026-11-30; author accepted, A55; the released code is run unchanged)
+Found by the domain-mixup fidelity check (`scripts/replication/p6b_pldg_mixup_check.py`; details in `docs/REPLICATION_STATUS.md`,
+Machine 4 ~08:15 UTC). The mixup labels follow their own pairs (one `my_random_pairs_of_minibatches` call per step,
+`algorithms.py:3543`; 0 / 130,000 mismatched rows; not EPVT's released d6 pattern). Two differences from the paper (p. 4, Eq. 2–4):
+- **(a) Domain prompts assigned in loader order while the mixed images are re-ordered** (`algorithms.py:3510–3514`, `3543–3561`,
+  `3568`): the prompt is not x_i's pseudo-domain in 74.5 % of rows and neither mixed image's in 51.6 % (4 equal clusters). EPVT's
+  released code has the same mismatch, also after A36 (`docs/P6_EPVT_AUDIT.md` section 5).
+- **(b) Leftover images of the larger pseudo-domain are mixed with themselves** (`misc.py:203–206`, `algorithms.py:3558–3559`):
+  9.9 % of rows with 4 equal clusters, 33.7 % with 0.40/0.30/0.20/0.10; the paper mixes every image in each batch.
+No prompt-fixed or "mix every image" variant is run (A55).

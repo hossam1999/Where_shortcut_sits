@@ -1906,3 +1906,20 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
   adapter's softmax runs over 5 with the 5th supervised to 0 (paper: M = 4). Minor.
 - d1–d3, d5, d7, e1, f1–f3, g1, g3, g6, g7: same as EPVT's (code shared via DomainBed), no paper difference found.
 - b3 (OOD test-time augmentation): OOD sets are outside A44's scope.
+
+### 2026-11-30 ~08:45 UTC — Machine 4: author's decisions (to be committed by the author as A55; recorded before any bias-0.9 run)
+1. **Budget:** cap raised to **US$14** (bandwidth included) so that bias 0.9 can complete 5 seeds; same rule otherwise — a bias-0.9
+   seed starts only while cumulative spend + the measured cost of one more run ≤ US$14.
+2. **Registered runs stand unchanged.** No prompt-fixed or "mix every image" PLDG variant is added.
+3. Both PLDG findings are recorded as **paper-code differences** in `third_party/pldg/SOURCE.md` and section P6b of
+   `docs/REPLICATION_RESULTS.md`: (a) domain prompts assigned in loader order while mixed images are re-ordered
+   (`algorithms.py:3510–3514, 3543–3561, 3568`); (b) leftover images of the larger pseudo-domain mixed with themselves
+   (`misc.py:203–206`, `algorithms.py:3558–3559`).
+4. **EPVT disclosure** added to `docs/P6_EPVT_AUDIT.md` (section 5) and section P6 of `docs/REPLICATION_RESULTS.md`: the released
+   EPVT code has the same prompt-domain mismatch (`algorithms.py:2083–2089, 2105–2110`; prompt not x_i's domain in 79.9 % of rows,
+   neither image's in 59.2 %); A36 fixed only the labels; our reproduced EPVT runs carry the mismatch; found after the P6 verdict,
+   which is unchanged.
+5. **Order:** bias-1 seeds 1–4 → gate → lesion U-Net/ROIs → arm a → comparison (bias 1, labelled interim) → bias 0.9 seeds (US$14
+   rule) → arm a for 0.9 → final gate and comparison (Holm over 8 if bias 0.9 completes 5 seeds, else the bias-1 family of 4).
+   Implemented by replacing the queue process (`scripts/replication/m4_p6b_queue.sh`, v2) without touching the running seed-1
+   training (v2 waits for it, then scores and pushes it); the old separate post-training script is retired.
