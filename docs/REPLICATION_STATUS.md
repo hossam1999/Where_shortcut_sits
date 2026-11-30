@@ -1799,6 +1799,13 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
   available and ≥ 30 min after the previous start (concept loading never overlaps); same command; memory logged every 30 s
   (`/workspace/logs/m3_p8_mem.log`). DISC 1 restarted 10:51. Expected: ≈ 2 lanes × 9–11 h → gate ≈ 1 Dec evening UTC.
 
+### 2026-11-30 11:45 UTC — machine 3 heartbeat: P8 DISC, 2 lanes running safely
+- DISC 1 (restarted 10:51) and DISC 2 (11:22) run side by side: ≈ 5.5–5.8 min per epoch each (alone 4.7), ≈ 1.7× the throughput of one
+  lane. RAM: one DISC run uses ≈ 15 GB (MemAvailable 46 → 31 GB; summed RSS over its loader workers overstates it); during DISC 2's
+  concept loading MemAvailable fell to 17 GB at its lowest — safe. A third concurrent run would not fit (hence the 10:50 OOM).
+- Expected: DISC 1–2 ≈ 21:00 UTC; DISC 3–4 ≈ 07:00 UTC 1 Dec; DISC 5 ≈ 15:00–17:00 UTC 1 Dec → faithfulness gate. ERM half already in
+  (5-set mean 0.405 vs 0.364).
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
