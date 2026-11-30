@@ -1728,6 +1728,10 @@ their released debiasers exist.
   **0 % of the "R" and 0 % of the "L"**; spectral union 120 (0.39 %). Seeds 10 / 11 as before (R 52 % / 52 %, L 11 % / 0 %).
 - P9 queue continues with pnu_spectral (seed 10 ERM started 02:36).
 
+### 2026-11-30 04:43 UTC — machine 3 heartbeat
+- P9 released code: pnu_spectral seed 10 — ERM, SLVR Spatial, SLVR Spectral done; SLVR Both (debiaser) running. P9 runs alone on the GPU
+  now (P8 ERM phase finished 00:27), ≈ 2.1 h per seed; pnu_spectral gate ≈ 09:00 UTC, pnu_both ≈ 15:30 UTC. No failures.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
