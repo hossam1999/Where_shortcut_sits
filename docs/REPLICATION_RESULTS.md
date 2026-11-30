@@ -406,10 +406,13 @@ test-time bias labels (`engine/slvr_utils.py:8–42, 115–122`).
 | setting | ERM (Table 1) | SLVR Spatial | SLVR Spectral | SLVR Both | gate | label |
 |---|---|---|---|---|---|---|
 | pnu_spatial | 0.009 (0.02) | **0.031** (0.93) | 0.000 (0.93) | 0.004 (0.95) | **fail** (gap −0.899; also at 0.03) | released code: not reproduced |
-| pnu_spectral | pending | | | | | |
-| pnu_both | pending | | | | | |
+| pnu_spectral | 0.593 (0.70) | 0.460 (0.92) | **0.582** (0.97) | 0.516 (0.91; seeds 10–11) | **fail** (gap −0.388; also at 0.03) | released code: not reproduced |
+| pnu_both | not run on machine 3 (A57) | | | | | |
 
-Paper-version (A52) gates, comparisons and the location variant: pending (order A: after P8 DISC).
+**A57 (2026-11-30):** the remaining P9 work moves to machine 5 (≥ 48 GB): released defaults (patch 7), the rest of A49, the A52 paper
+version, the location variant, arms and comparisons; a setting counts as reproduced if any of the three configurations passes.
+**A57 disclosure:** the extension was decided after seeing released-algorithm results with the paper's settings; every added
+configuration can only favour SilverLining. The table above is the A49 configuration only.
 
 ## Phase 5 — thyroid TN3K calipers (confirmatory; `docs/PREREGISTRATION_PHASE5.md`, approved 2026-11-20)
 72 networks (ERM ResNet-50d bases, arm d, RR-ClArC 3 λ × 3 layers chosen on val_clean, ISNet ImageNet init), folds 0–2, one

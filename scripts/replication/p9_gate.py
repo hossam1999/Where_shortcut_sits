@@ -21,7 +21,11 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNS = Path("/workspace/runs/slvr"); VERSION = "released"
 DISCLOSURE = ("A52 disclosure: the paper-version cleaning was decided after two released-code seeds of pnu_spatial were seen; the "
               "change can only favour SilverLining (it removes the released code's destructive masking); the released code uses "
-              "test-time bias labels (engine/slvr_utils.py:8-42, 115-122).")
+              "test-time bias labels (engine/slvr_utils.py:8-42, 115-122). A57 disclosure: the extension to three configurations "
+              "(released defaults, released algorithm with the paper's settings, paper version) was decided after seeing released-"
+              "algorithm results with the paper's settings; every added configuration can only favour SilverLining. This gate is "
+              "one configuration (released algorithm, paper settings, A49); per A57 a setting counts as reproduced if any "
+              "configuration passes.")
 OUT = ROOT / "results/replication/silverlining"; (OUT / "runs").mkdir(parents=True, exist_ok=True)
 SEEDS = (10, 11, 12)
 METHODS = {"ERM": "erm", "SLVR (Spatial)": "slvr_spatial_erm", "SLVR (Spectral)": "slvr_spectral_erm",
@@ -46,10 +50,14 @@ def run_dir(setting, method, seed):
 
 def main(settings):
     for st in settings:
-        rows, per = [], []
+        rows, per, missing = [], [], []
         for m in METHODS:
             for s in SEEDS:
-                d = run_dir(st, m, s)
+                try:
+                    d = run_dir(st, m, s)
+                    assert (d / "test_counter.npz").exists()
+                except AssertionError:
+                    missing.append(f"{m} seed {s}"); continue   # not run on this machine (A57): listed, not imputed
                 sel = float(torch.load(d / "best.pth", map_location="cpu", weights_only=False)["best_score"])
                 r = {"setting": st, "method": m, "seed": s, "run": d.name, "val_clean_auroc_selected": sel}
                 for split in ("test", "test_counter"):
@@ -66,7 +74,7 @@ def main(settings):
         r = pd.DataFrame(rows)
         sx = "_a52" if VERSION == "paper" else ""
         pd.concat(per).assign(version=VERSION).to_csv(OUT / "runs" / f"scores_{st}{sx}.csv.gz", index=False, float_format="%.6f")
-        g = r.groupby("method", sort=False).agg(counter=("test_counter_shortcut_half_auroc", "mean"),
+        g = r.groupby("method", sort=False).agg(n_seeds=("seed", "size"), counter=("test_counter_shortcut_half_auroc", "mean"),
                                                 counter_sd=("test_counter_shortcut_half_auroc", "std"),
                                                 clean=("test_counter_clean_half_auroc", "mean"),
                                                 val_sel=("val_clean_auroc_selected", "mean")).reset_index()
@@ -76,7 +84,8 @@ def main(settings):
                "published": TABLE1.get(st, {}).get(gm, float("nan")), "gap": gap, "passes_0.05": abs(gap) <= 0.05, "passes_0.03": abs(gap) <= 0.03,
                "erm_check": {"ours": float(g.loc[g.method == "ERM", "counter"].iloc[0]), "published": TABLE1.get(st, {}).get("ERM", float("nan"))},
                "best_variant_by_validation": g[g.method != "ERM"].sort_values("val_sel", ascending=False).method.iloc[0],
-               "per_method": g.to_dict("records"), "per_run": r.to_dict("records")}
+               "per_method": g.to_dict("records"), "per_run": r.to_dict("records"), "missing_runs": missing,
+               "n_seeds_per_method": r.groupby("method").size().to_dict()}
         (OUT / f"gate_{st}{sx}.json").write_text(json.dumps(res, indent=1, default=float))
         lab = "released code (A47/A49)" if VERSION == "released" else "PAPER-VERSION cleaning (A52)"
         L = [f"# P9 gate — {st} — {lab}", "", DISCLOSURE, "",
@@ -84,11 +93,12 @@ def main(settings):
              "counter test (A49); clean half beside. Seeds 10, 11, 12. Selection: best clean-validation AUROC (their code).", "",
              "| method | counter-shortcut AUROC (mean ± SD) | Table 1 | gap | clean half | selected clean-val AUROC |", "|---|---|---|---|---|---|"]
         for _, x in g.iterrows():
-            L.append(f"| {x.method} | {x.counter:.3f} ± {x.counter_sd:.3f} | {x.table1:.2f} | {x.gap:+.3f} | {x.clean:.3f} | {x.val_sel:.3f} |")
+            L.append(f"| {x.method}{'' if x.n_seeds == 3 else f' ({x.n_seeds} seeds)'} | {x.counter:.3f} ± {x.counter_sd:.3f} | {x.table1:.2f} | {x.gap:+.3f} | {x.clean:.3f} | {x.val_sel:.3f} |")
         L += ["", f"**Gate ({gm} vs {res['published']:.2f}): gap {gap:+.4f} → {'PASS' if abs(gap) <= 0.05 else 'FAIL'} at 0.05; "
               f"{'pass' if abs(gap) <= 0.03 else 'fail'} at 0.03.** ERM check: {res['erm_check']['ours']:.3f} vs {res['erm_check']['published']:.2f}."
               + (" **Label: released code: not reproduced** (paper-code difference and test-time bias labels: see disclosure)." if VERSION == "released" and abs(gap) > 0.05 else ""),
-              f"Best variant by validation (A51 (1)): {res['best_variant_by_validation']}.", "",
+              f"Best variant by validation (A51 (1)): {res['best_variant_by_validation']}"
+              + (f" — provisional: runs missing on this machine (A57): {', '.join(missing)}." if missing else "."), "",
               "| run | seed | counter-shortcut | clean half | all 624 | test (aligned) shortcut half |", "|---|---|---|---|---|---|"]
         for _, x in r.iterrows():
             L.append(f"| {x.method} | {x.seed} | {x.test_counter_shortcut_half_auroc:.3f} | {x.test_counter_clean_half_auroc:.3f} | "

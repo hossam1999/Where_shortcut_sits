@@ -1739,6 +1739,37 @@ their released debiasers exist.
 - P9 released code: pnu_spectral seeds 10, 11 complete; seed 12 at the SLVR Spatial debiaser (ERM done). No failures.
   pnu_spectral gate ≈ 10:15 UTC.
 
+### 2026-11-30 10:20 UTC — machine 3: P9 stopped (A57 + addendum); pnu_spectral gate; exact list of P9 runs done here
+**A57 addendum applied.** At 09:47 UTC the step in progress was pnu_spectral seed 12 SLVR (Spectral) (debiaser finishing; cleaning and
+ERM ≈ 25 min left → within one hour): it was finished and scored (cleaning ended after the queue shell was stopped; the final ERM was
+run by hand with the queue's exact command, 09:50–10:12). The queue and master shells were stopped before any further step started.
+**No run was stopped unscored.** No further P9 run will start on machine 3.
+
+**pnu_spectral gate — released algorithm, paper settings (A49): FAIL → "released code: not reproduced".** Counter-shortcut-half AUROC,
+mean ± SD over seeds 10–12: ERM 0.593 ± 0.066 (Table 1 0.70), SLVR Spatial 0.460 ± 0.028 (0.92), **SLVR Spectral 0.582 ± 0.004 vs 0.97
+(gap −0.388; fail at 0.05 and 0.03)**, SLVR Both 0.516 ± 0.011 over seeds 10–11 only (0.91). Clean half 0.912–0.920. Best variant by
+clean-validation AUROC provisional (Both seed 12 missing). Files: `results/replication/silverlining/gate_pnu_spectral.{json,md}`,
+`runs/scores_pnu_spectral.csv.gz`. A52 and A57 disclosures in the gate file. Per A57 this is one of three configurations.
+
+**P9 runs finished AND scored on machine 3** (configuration = released algorithm with the paper's settings, A49: `port.patch` +
+`paper_settings.patch` (patch 14), 20 epochs, K 1/128 / 1/256, alpha 0.95; per-image scores committed in
+`results/replication/silverlining/runs/scores_<setting>.csv.gz`; queue log `results/replication/silverlining/logs_machine3/`):
+| setting | ERM | SLVR Spatial | SLVR Spectral | SLVR Both (spectral-then-spatial) |
+|---|---|---|---|---|
+| pnu_spatial | seeds 10, 11, 12 | 10, 11, 12 | 10, 11, 12 | 10, 11, 12 |
+| pnu_spectral | seeds 10, 11, 12 | 10, 11, 12 | 10, 11, 12 | **10, 11** |
+| pnu_both | — | — | — | — |
+(Each SLVR entry = debiaser train → clean → ERM on cleaned data → test and test_counter scored once.)
+
+**Not run on machine 3 (machine 5 does them; nothing to repeat above):** A49 pnu_spectral SLVR Both seed 12 (never started; the
+pnu_spectral seed-12 Spatial and Spectral debiasers exist only on this machine and are not copied); all of A49 pnu_both (ERM and three
+variants × 3 seeds); every A52 paper-version run; every released-defaults run (A57); the location variant (released and paper versions);
+arms a–d, "ROI masking alone" and all P9 comparisons. **Stopped unscored: none.**
+Also produced here (inputs, not runs): PSPNet lung ROIs, lung template (committed figure + summary), template centroids, rendered
+images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_spatial A52 class unions (`a52_union_pnu_spatial.json`).
+
+**P8:** DISC faithfulness phase started 09:50 UTC (DISC 1→5, shared root; ERM 1–5 done earlier), full GPU after 10:12.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
