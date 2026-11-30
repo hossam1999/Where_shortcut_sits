@@ -67,7 +67,7 @@
 
 ## Paper-code differences (machine 4, 2026-11-30; author accepted, A55; the released code is run unchanged)
 Found by the domain-mixup fidelity check (`scripts/replication/p6b_pldg_mixup_check.py`; details in `docs/REPLICATION_STATUS.md`,
-Machine 4 ~08:15 UTC). The mixup labels follow their own pairs (one `my_random_pairs_of_minibatches` call per step,
+Machine 4 ~07:40 UTC). The mixup labels follow their own pairs (one `my_random_pairs_of_minibatches` call per step,
 `algorithms.py:3543`; 0 / 130,000 mismatched rows; not EPVT's released d6 pattern). Two differences from the paper (p. 4, Eq. 2–4):
 - **(a) Domain prompts assigned in loader order while the mixed images are re-ordered** (`algorithms.py:3510–3514`, `3543–3561`,
   `3568`): the prompt is not x_i's pseudo-domain in 74.5 % of rows and neither mixed image's in 51.6 % (4 equal clusters). EPVT's

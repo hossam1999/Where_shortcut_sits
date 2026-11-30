@@ -1853,7 +1853,7 @@ measurement shows the loader is the bottleneck.
   specify how to reconcile divergent branches" (no `pull.rebase` setting on this clone), so the three heartbeats and seed 0's
   results stayed local. Fixed with `git config pull.rebase false` (merge, as `git pull --no-edit` intends); all now pushed.
 
-### 2026-11-30 ~08:15 UTC — Machine 4: author's answers to the open questions (recorded as given)
+### 2026-11-30 ~07:40 UTC — Machine 4: author's answers to the open questions (recorded as given)
 1. **TF32:** accepted — **library default, unchanged** (PyTorch's default `cudnn.allow_tf32 = True`, i.e. TF32 on the ViT
    patch-embedding convolution only; matmul TF32 off), the same as P6 on machines 2 and 3.
 2. **Hardware:** RTX 4000 Ada 20 GB instead of A53's RTX 3090 24 GB = **hardware difference only** (batch 130 fp32 fits without
@@ -1861,7 +1861,7 @@ measurement shows the loader is the bottleneck.
 3. **Budget:** unchanged for now (A54 rule); the author decides on raising it after the fidelity check below.
 4. **Fidelity check of PLDG's domain mixup:** requested; findings only, no rerun, nothing paused (below).
 
-### 2026-11-30 ~08:15 UTC — Machine 4: PLDG fidelity check (findings only; nothing changed, runs continue)
+### 2026-11-30 ~07:40 UTC — Machine 4: PLDG fidelity check (findings only; nothing changed, runs continue)
 Code PLDG @ `1dd9999`; check script `scripts/replication/p6b_pldg_mixup_check.py` (CPU; the released `forward_prompt` runs
 unchanged with recorders in place of the network, the loss and the prompt hook; each image carries its id as pixel value and as
 label; 1,000 steps of 130). Paper: arXiv 2401.03002 v1.
@@ -1907,7 +1907,7 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
 - d1–d3, d5, d7, e1, f1–f3, g1, g3, g6, g7: same as EPVT's (code shared via DomainBed), no paper difference found.
 - b3 (OOD test-time augmentation): OOD sets are outside A44's scope.
 
-### 2026-11-30 ~08:45 UTC — Machine 4: author's decisions = A55 (committed by the author, 21f9f94; recorded before any bias-0.9 run)
+### 2026-11-30 ~07:50 UTC — Machine 4: author's decisions = A55 (committed by the author, 21f9f94; recorded before any bias-0.9 run)
 1. **Budget:** cap raised to **US$14** (bandwidth included) so that bias 0.9 can complete 5 seeds; same rule otherwise — a bias-0.9
    seed starts only while cumulative spend + the measured cost of one more run ≤ US$14.
 2. **Registered runs stand unchanged.** No prompt-fixed or "mix every image" PLDG variant is added.
@@ -1923,3 +1923,20 @@ specific domain"; "each prompt P^m becomes a domain expert only responsible for 
    rule) → arm a for 0.9 → final gate and comparison (Holm over 8 if bias 0.9 completes 5 seeds, else the bias-1 family of 4).
    Implemented by replacing the queue process (`scripts/replication/m4_p6b_queue.sh`, v2) without touching the running seed-1
    training (v2 waits for it, then scores and pushes it); the old separate post-training script is retired.
+
+### 2026-11-30 ~08:05 UTC — Machine 4: A56 read (480421b); gate branch and logging for its checklist (before the bias-1 gate)
+- Queue v3 (`scripts/replication/m4_p6b_queue.sh`; the v2 process was replaced while it waited — the seed-1 training was not
+  touched): after the five bias-1 seeds the gate is computed and pushed; **PASS** → arm a + interim bias-1 comparison → bias 0.9
+  under the US$14 rule (A55); **FAIL** → no bias-0.9 run, A56's checklist (`results/replication/pldg/diagnostics.md`), arm a and
+  the second-tier bias-1 comparison (Holm over 4); the A56 decision (port error → fix and re-run; unambiguous paper-code
+  difference → one paper-version re-run; otherwise stop) is then taken from the checklist and reported.
+- **Logging for A56 items 2–3 (seeds 2–4; seeds 0–1 had started before A56):** PLDG's trainer saves neither the cluster
+  assignments nor a test curve. `scripts/replication/m4_p6b_train_logged.py` runs the released trainer unchanged and (i) saves
+  every `set_cluster` assignment (epochs 0 and 10) with the artifact-domain labels; (ii) after each per-epoch validation scores the
+  same model on `test_bias_1_1` (descriptive only; never used for selection) with a sequential loader on its own generator,
+  saving and restoring the Python/NumPy/torch/CUDA RNG states around this pass so the training stream is unchanged. **Neutrality
+  check before seed 2:** 3-step runs of seed 2, plain vs logged, must give the same losses (|Δ| < 1e-4); if not, seeds 2–4 run
+  plain and items 2–3 are reported for what exists. Cost ≈ 45 s per epoch of test scoring (≈ US$0.15 per seed) plus ≈ 10 min.
+- Seeds 0–1: cluster sizes / ARI at epochs 0 and 10 are not recoverable (not saved; the epoch-10 model is not kept); their NMI
+  against the artifact domains is in their logs (seed 0: 0.080 / 0.079; seed 1: 0.080 / 0.077 at epochs 0 / 10). Their test
+  curve has the saved checkpoints only (epoch 0, epoch 50 if reached, best).
