@@ -2103,3 +2103,27 @@ cannot run Latent_EPVT, so PLDG's Fig. 8 came from an unreleased script; their t
 differences in the pseudo-domain step: clustering "within each class" (Sec. III-A; code clusters all images; procedure
 unspecified) and one-time clustering at epoch 5 (A49). (3) The paper reports "the best performance achieved among all models" of a
 grid search (criterion unstated). No error of ours found so far; the A56 checklist runs after the gate.
+
+### 2026-11-30 ~23:55 UTC — Machine 4: A58 read (b769eaa); implementation recorded BEFORE any A58 training (EXPLORATORY)
+Order unchanged: the registered P6b work finishes first (seed 4 → gate → A56 checklist → arm a → comparison; no bias 0.9); the A58
+queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 0–4 once each.
+- **Code:** a separate tree `/workspace/third_party/pldg_a58` = the registered tree (PLDG `1dd9999` + `paths_port.patch`) +
+  `third_party/pldg/a58_trap_protocol.patch` (verified: the patch applies to the registered tree and reproduces the A58 tree
+  exactly). The registered tree is not touched. All three changes are active only with `PLDG_A58=1`:
+  - **13-step epoch:** `domainbed/scripts/train_latent_epvt.py:176–179` — `steps_per_epoch = min(np.bincount(dataset.domains)) / 26`
+    (the trainer applies `int()` at line 205 as released) = int(350 / 26) = **13** at bias 1 (domain sizes 3,197 / 1,419 / 1,451 /
+    5,942 / 350; released unit 95). `--steps 1301` = 100 epochs × 13 + 1 (the +1 final evaluation, as A44's 9,501).
+    Validation, patience 22 and the `>=` best-checkpoint rule are the released code, now counted per 13-step epoch; the
+    clustering condition `epoch==0 or epoch==10` (released, line 213) therefore runs at steps 0 and 130.
+  - **Class-balanced sampling:** `train_latent_epvt.py:221–225` computes `misc.make_weights_for_balanced_classes` (PLDG
+    `lib/misc.py:89–107`, unchanged) on `(None, label)` pairs taken from `DG_Dataset.labels` in index order (the function
+    unpacks `(x, y)`; DG_Dataset returns 4-tuples, and the labels are exactly what `__getitem__` returns), and passes them to
+    `my_dataloader(..., weights=)` (`domainbed/dataloader.py:9, 21`) → `InfiniteDataLoader` → `WeightedRandomSampler(replacement=True)`
+    (`lib/fast_data_loader.py:21–24`, unchanged), batch 130 over the pooled training set. CPU check: per-class weights
+    4.95e-5 (benign, 10,109) / 2.22e-4 (melanoma, 2,250); melanoma share in 1,300 sampled batches 0.4996 (released uniform 0.182).
+  - **Hard stop at epoch 105:** `train_latent_epvt.py:316–318`; not reached within 1,301 steps (A58 sets 100 epochs = 1,300 steps).
+- **Nothing else differs** from the registered runs: PLDG's released `algorithms.py` / `datasets.py` / `networks.py` /
+  `clustering/` / `misc.py` (identical files), README skin hparams (lr 5e-6, lr_classifier 5e-5, wd 1e-2, wd_classifier 1e-2,
+  batch 130, prompt 4, 4 clusters), EPVT's training transform, fp32 without checkpointing, `PLDG_PATIENCE=22`, split 1, seeds
+  0–4, scorer `p6b_pldg_score.py` on `test_bias_1_1` and `test_bias_0_1`. The queue checks the printed `steps_per_epoch 13`
+  before scoring. Budget: spend + one measured A58 run ≤ US$14 (estimate ≈ US$0.4–0.6 per run).

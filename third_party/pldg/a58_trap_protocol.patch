@@ -1,0 +1,55 @@
+--- a/domainbed/scripts/train_latent_epvt.py
++++ b/domainbed/scripts/train_latent_epvt.py
+@@ -173,6 +173,10 @@
+     checkpoint_vals = collections.defaultdict(lambda: [])
+     # steps_per_epoch = min([len(env)/hparams['batch_size'] for env,_ in in_splits])
+     steps_per_epoch=len(dataset)/hparams['batch_size']
++    A58 = os.environ.get('PLDG_A58') == '1'   # A58 (exploratory): the trap protocol recovered from trap_train_ept.cpython-38.pyc
++    if A58:   # EPVT's epoch unit: int(min over the artifact domains |env| / 26) (trap_train_ept: min(len(env) / batch_size), batch 26 per domain)
++        steps_per_epoch = min(np.bincount(dataset.domains.astype(int))) / 26
++        print('A58: steps_per_epoch', int(steps_per_epoch), 'domain sizes', np.bincount(dataset.domains.astype(int)).tolist())
+     n_steps = args.steps or dataset.N_STEPS
+     checkpoint_freq = args.checkpoint_freq or dataset.CHECKPOINT_FREQ
+     def save_checkpoint(filename):
+@@ -214,8 +218,11 @@
+                                                 nmb_cluster=args.num_clustering, method=args.clustering_method,
+                                                 pca_dim=256, whitening=False, L2norm=False, instance_stat=args.instance_stat,exp_name=args.exp)
+                     dataset.set_cluster(np.array(pseudo_domain_label))
++                    # A58: class-balanced sampling over the pooled training set (misc.make_weights_for_balanced_classes, unchanged,
++                    # on (None, label) pairs = DG_Dataset's labels in index order; the released trainer passes weights=None)
++                    a58_w = misc.make_weights_for_balanced_classes(list(zip([None] * len(dataset), dataset.labels))) if A58 else None
+                     train_loaders = my_dataloader(dataset=dataset, batch_size=hparams['batch_size'], num_workers=8,
+-                                                  get_domain_label=args.use_domain_labels, get_cluster=args.clustering)
++                                                  get_domain_label=args.use_domain_labels, get_cluster=args.clustering, weights=a58_w)
+                     train_minibatches_iterator = iter(train_loaders)
+                     # Define the path to the directory where you want to save the images
+                     save_dir = '/mount/neuron/Lamborghini/dir/pythonProject/TMI/latent_prompt/results/' + args.exp+str(epoch)
+@@ -306,6 +313,9 @@
+             algorithm_dict = algorithm.state_dict()
+             start_step = step + 1
+             checkpoint_vals = collections.defaultdict(lambda: [])
++            if A58 and epoch == 105:   # A58: hard stop at epoch 105 (trap_train_ept: 'reach maximum epoch:105')
++                print('reach maximum epoch:105')
++                break
+ 
+     with open(os.path.join(args.output_dir, 'done'), 'w') as f:
+         f.write('done')
+--- a/domainbed/dataloader.py
++++ b/domainbed/dataloader.py
+@@ -6,7 +6,7 @@
+ from domainbed.lib.fast_data_loader import InfiniteDataLoader
+ 
+ # @torchsnooper.snoop()
+-def my_dataloader(dataset,  batch_size,num_workers=8,get_domain_label=True,get_cluster=False):
++def my_dataloader(dataset,  batch_size,num_workers=8,get_domain_label=True,get_cluster=False,weights=None):  # A58: weights (default None = released)
+ 
+     # source = (img,label,domain label,pseudo). initialize using 0
+     source_train=dataset
+@@ -18,5 +18,5 @@
+     source_train.get_cluster = get_cluster
+ 
+     # (img,labwel,domain label)
+-    source_train=InfiniteDataLoader(dataset=source_train,weights=None,batch_size=batch_size,num_workers=num_workers)
++    source_train=InfiniteDataLoader(dataset=source_train,weights=weights,batch_size=batch_size,num_workers=num_workers)
+     return source_train
+\ No newline at end of file
