@@ -1,0 +1,6 @@
+bias,arm,pldg_seed,flags,test_auroc,clean_auroc,mode,C,val_auroc,C_edge
+1.0,a_pldg_mask_cmc,0,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.7413008214242833,0.8915213597485626,pooled,0.1,0.8848796698634716,
+1.0,a_pldg_mask_cmc,1,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.7765873129049421,0.8833997503310324,pooled,0.01,0.8799559046615071,lowest
+1.0,a_pldg_mask_cmc,2,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.7413538131318733,0.9033073068521431,pooled,0.1,0.8915100403671613,
+1.0,a_pldg_mask_cmc,3,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.7847233885679458,0.8906457991687526,pooled,0.01,0.8823743989921066,lowest
+1.0,a_pldg_mask_cmc,4,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.7304331200637169,0.8972324145824078,pooled,0.1,0.889441866145579,
