@@ -545,3 +545,45 @@ Trap A, Holm family of 4, crossed fold × image bootstrap; "beaten" also needs a
 [+0.159, +0.292]; arm d vs ISNet +0.129 [+0.035, +0.239]; DINOv2 + mask_cmc vs RR-ClArC +0.249 [+0.192, +0.304]; DINOv2 +
 mask_cmc vs ISNet +0.155 [+0.019, +0.316] — **all beaten**, clean AUROC higher in every case. ISNet improves when the marker is
 outside (0.673) rather than inside (0.561), as the thesis predicts for location-based methods.
+
+## P11 — Kina & Petersen, MICCAI 2026 MLMI (prevalence calibration / DCSM; CheXpert drain shortcut; A62) — **REPRODUCED**; no arm beats DCSM
+**Gate (A62): passed.** Their code (`f88bddb`, unchanged; frozen MedImageInsight from `lion-ai/MedImageInsights`, weights SHA-256
+`5eeda63b…`), CheXpert-v1.0-small, their splits (train 2,307 / val 577; pure test sets 50 aligned + 50 misaligned), 75 epochs, batch 64,
+10 final runs (seeds 42–51). DCSM selected by 50 GPSampler trials on validation (best λ = 37.18). Means over runs with crossed run ×
+image bootstrap 95 % CIs (`results/replication/kina/gate.md`):
+
+| method | aligned AUROC | **misaligned AUROC** | fairness score | paper (aligned / misaligned / fairness) |
+|---|---|---|---|---|
+| **DCSM** (target) | 0.772 [0.626, 0.901] | **0.885 [0.778, 0.963]** | 0.824 [0.724, 0.905] | 0.773 / **0.890** / 0.828 |
+| ERM\* (benchmark check) | 0.921 [0.812, 0.999] | 0.694 [0.537, 0.836] | 0.792 [0.673, 0.884] | 0.898 / 0.642 / 0.749 |
+
+DCSM misaligned gap −0.005 (within 0.05 and 0.03). Their logged metrics are reproduced exactly from per-image logits re-scored from the
+kept checkpoints with their own numerics (`precision="16-mixed"`, their setting). The test sets are small (50 images each), hence the
+wide CIs.
+
+**Our arms vs DCSM — formal (gate passed), primary ROI = fixed lung template (A51/A62: mean PSPNet lung mask of the 866 training
+images without pneumothorax or drain, > 0.5, dilated 3 %; 39.0 % of the image). Selection = validation fairness score (their criterion).
+Holm over arms a, b, d; "beaten" = Holm-adjusted CI of the misaligned-AUROC difference above 0 AND fairness mean ≥ DCSM's**
+(`results/replication/kina/comparison.md`):
+
+| arm | misaligned AUROC | Δ vs DCSM [Holm-adjusted CI] | fairness | beaten |
+|---|---|---|---|---|
+| a mask_cmc on MedImageInsight (Drain labels) | 0.837 | −0.048 [−0.112, +0.013] | 0.792 | no |
+| b DINOv2 @ 518 + mask_cmc (Drain labels) | 0.581 | −0.304 [−0.484, −0.128] | 0.624 | no (worse) |
+| d EfficientNet-B0 + mask_cmc (Drain labels; 10 seeds) | 0.423 | −0.461 [−0.630, −0.285] | 0.558 | no (worse) |
+| c U-MtE (label-free; reported, not information-matched) | 0.339 | −0.545 [−0.698, −0.389] (unadj.) | 0.477 | — |
+| ROI masking alone (DINOv2 + logistic) | 0.301 | −0.584 | 0.437 | — |
+| ERM (DINOv2 unmasked + logistic) | 0.387 | −0.497 | 0.530 | — |
+
+**No arm beats DCSM.** Arm a (the same frozen encoder as DCSM, lung-masked, with mask_cmc) is closest and not significantly different
+(−0.048, Holm-adjusted CI includes 0); arms b and d are significantly worse. Lung masking does not remove this shortcut: the drain
+lies largely inside the lung region, so masking alone (0.301) is no better than unmasked ERM (0.387) — the drain stays in the ROI by
+design (A62: "that is the point of the test"). The drain-location measurement on author-traced drains (A62 finding) was not run: no
+tracings were available on this machine.
+
+**Secondary ROI (per-image PSPNet masks; no verdict; `comparison_pi.md`):** arm a 0.886 (Δ +0.002 [−0.058, +0.061] unadjusted),
+b 0.648, d 0.389, c 0.330, masking alone 0.309.
+
+Caveats: arms a, b, c, ERM and masking alone are deterministic (fixed features, liblinear heads) — one fit, paired with every DCSM
+run; arm d's selected C is at the grid's lowest edge in 8 of 10 seeds (validation fairness 0.57–0.67); arm a's C at the highest edge
+(10). Per-image scores of every method: `results/replication/kina/{scores/,arms_scores*.csv.gz}`.

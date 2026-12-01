@@ -2472,3 +2472,19 @@ machine-3 per-epoch logs as a limitation. Applied:
 ### 2026-12-01 18:22 UTC — P11 machine heartbeat
 - stage: 2026-12-01_17:37:20 P11 MASTER DONE (spend $1.242)
 - final runs scored: ERM* 10/10, DCSM 10/10; spend **US$1.41** of US$5 (P11 clock since 12:09:41 UTC 1 Dec); ETA: competitor ≈ 1–2 h after data, arms ≈ 2–3 h after that
+
+### 2026-12-01 19:51 UTC — P11 machine: final report; P11 MACHINE DONE
+- **Preflight:** 4(a) train.csv 223,414 = archive images; 4(b) all 4,700 CSV paths resolve; 4(c) pure 50 + 50 test sets; 4(d) small
+  version (median 390 × 320). Encoder = lion-ai copy (SHA-256 recorded; Microsoft's Azure release not reachable). No released P11 model.
+- **Gate PASS:** DCSM misaligned 0.885 (paper 0.890), aligned 0.772 (0.773), fairness 0.824 (0.828); ERM\* 0.921 / 0.694 / 0.792
+  (0.898 / 0.642 / 0.749). **Formal comparison: no arm beats DCSM** (a −0.048 n.s.; b −0.304, d −0.461 significantly worse).
+  Section P11 in `docs/REPLICATION_RESULTS.md`.
+- **Open questions for the author:** (1) the drain-location finding needs the ≈ 40 author-traced drains (not available here);
+  (2) MedImageInsight could not be compared with Microsoft's official (Azure) release; (3) arm d's C sits at the grid's lowest edge in
+  8/10 seeds and arm a's at the highest — reported, not changed (A21 grid / A62); (4) their code trains in fp16 mixed precision
+  (their unchanged setting; per-image logits re-scored with it).
+- **Final P11 spend: US$1.74** (7.7 h × US$0.2211/h since 12:09:41 UTC + ≈ 13.2 GB downloads), within the US$5 cap. This includes
+  ≈ 2.2 h idle between the end of the chain (17:37 UTC) and this write-up. Everything is pushed; no data, images, features,
+  checkpoints, weights or credentials committed. No process running.
+
+**P11 MACHINE DONE - safe to destroy**
