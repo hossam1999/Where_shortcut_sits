@@ -2213,3 +2213,14 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - Item 6 continues (A59): pnu_spatial SLVR (Spatial) seeds 11, 12 → pnu_spectral SLVR (Spectral) seeds 11, 12 → the other two variants
   of both surviving settings, seeds 10–12. Spend US$0.93 at 02:14; projection: item 6 ≈ 6.5 GPU-h more, items 8–10 ≈ 5 h → total
   ≈ US$7.5 at the end (cap US$15).
+
+### 2026-12-01 03:05 UTC — Machine 5 heartbeat
+- **Runs done (P9, this machine):** released defaults (rd) pnu_spatial SLVR (Spatial) seeds 10 / 11 / 12 = **0.776 / 0.041 / 0.010**
+  (counter-shortcut half; 3-seed mean 0.276 vs 0.93 → its gate will fail); pnu_spectral SLVR (Spectral) seed 10 = 0.740; pnu_both SLVR
+  (Both) seed 10 = 0.0008 (failed by futility, A59). Run ledger: `results/replication/silverlining/m5_run_ledger.md` (regenerated and
+  pushed after every finished run).
+- **Running:** rd pnu_spectral SLVR (Spectral) seed 11; then seed 12, then the other variants of the two surviving settings (A59).
+- **Spend US$1.41** (2.45 h × US$0.578). **Projection:** item 6 ≈ 4.7 h more (14 variant runs × ≈ 20 min), items 8 + 9 ≈ 1.5 h, item 10 +
+  arms + diagnostics ≈ 3 h → **≈ US$7 total, ETA ≈ 12:30 UTC** (cap US$15; no budget skip expected). No crash, no memory block.
+- Finding recorded for diagnostics: their `--task train` also scores each **debiaser** on test and test_counter (`test_and_save`), so the
+  debiaser's own counter-shortcut AUROC (A57 item 2) is read from that file; the test set is not scored a second time (A60 (5)).
