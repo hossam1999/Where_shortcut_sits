@@ -2504,3 +2504,7 @@ machine-3 per-epoch logs as a limitation. Applied:
   images (paper Table 2: 12,360 / 2,060 / 6,182 — the same +1 as in P6), all annotated, all images present; 69–72 non-empty training
   groups (class × artifact combination).
 - Run 1 (split 1, seed 1) started 21:40 UTC.
+
+### 2026-12-01 21:45 UTC — P12 machine: author's instruction "Focus on papers after 2024 and not xray" → A63-P12 withdrawn
+Run 1 stopped before its first epoch finished (no number computed). Withdrawal recorded in `docs/PREREGISTRATION_REPLICATION.md`
+("A63-P12 withdrawn"). Re-screening papers from 2025–2026, non-X-ray (interpretation: "after 2024" = published 2025 or later).

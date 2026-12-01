@@ -1508,3 +1508,10 @@ programme on the same trap test set `test_bias_1_1` (P6: ERM, EPVT, arms a–d; 
 - **Budget:** US$5 for all of P12 (A63), spend clock from 21:07:05 UTC 2026-12-01. Before each run k ≥ 2: if spend + one measured run
   + ≈ US$0.8 reserved for the arms would exceed US$5, no further run starts; a gate on fewer than 10 runs is reported as partial
   (no verdict).
+
+**A63-P12 withdrawn (2026-12-01 ~21:45 UTC by machine 4's clock; author's instruction "Focus on papers after 2024 and not xray",
+received after A63-P12 was pushed; recorded BEFORE any P12 number exists).** Run 1 (split 1) had been started at 21:40 UTC and was
+stopped before its first epoch ended (no validation or test value was computed or read). The A63-P12 target (Bissoto et al., ECCV
+2022 Workshops) is a 2022 paper, so it no longer meets the author's added restriction; it is withdrawn, not changed. The screen
+continues with papers published in 2025 or 2026 on non-X-ray medical images; a new target, if any, is registered as A63-P12b
+before any download, build, run or score. The 512-px image copy and the port of A63-P12 stay on disk unused (rebuildable).
