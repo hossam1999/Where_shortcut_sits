@@ -2198,3 +2198,9 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   allowed (A60); GPU jobs run one at a time, CPU-only checks beside them are capped at 2 threads (42–44 s, within 10 %).
 - Spend US$0.45 at 01:24. Measured cost of one released-defaults Spatial variant run ≈ 20 min ≈ US$0.20. Protected reserve (location
   runs + arms + diagnostics) ≈ US$2.5. Chain: `scripts/replication/m5_p9_master.sh` (item 6 → diagnostics → item 8 → item 9 → item 10).
+
+### 2026-12-01 01:43 UTC — Machine 5: P9 released defaults, pnu_spectral SLVR (Spectral) seed 10 — futility check: CONTINUES
+- Debiaser 15 epochs (selected index 9, clean-val 0.932) → cleaning 1.9 min → ERM on cleaned data (selected by clean-val AUROC).
+- **Counter-shortcut-half AUROC 0.740** (clean half 0.941) vs published 0.97 → gap −0.230; futility threshold 0.72 → **not futile** (A59):
+  seeds 11, 12 and the other two variants run. (A49 configuration: 0.582 ± 0.004.) Spend US$0.63 at 01:42.
+- Next: pnu_both SLVR (Both) seed 10 (spectral debiaser → clean → spatial debiaser on the spectrally cleaned data → clean → ERM).
