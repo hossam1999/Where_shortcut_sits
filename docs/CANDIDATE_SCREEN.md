@@ -40,3 +40,14 @@ Screened from the released code at the commits below and the papers supplied by 
   per-group monotone map can move the misaligned AUROC freely; the headline 0.23 -> 0.73 should be read in that light.
 - **Possibly useful:** the released CSVs (`csv_data/`, `Drain` column for 2,984 CheXpert images) as a drain-inside-lung
   cohort, provided the label provenance (pseudo-labels) and the licence (none in the repository) are acceptable.
+- **Update (same day, mining agent's report, checked):** the agent reports acceptance at the MICCAI 2026 MLMI workshop
+  (LNCS 17272; not verified here: the proceedings site is not reachable from this session). If confirmed, requirement 1 is
+  met and the paper becomes a **conditional candidate**. Checked against the code and arXiv v1: Table 1 values for
+  MedImageInsight (DCSM, no recalibration: aligned 0.773 ± 0.003, misaligned 0.890 ± 0.017, fairness 0.828 ± 0.007;
+  ERM* 0.898 / 0.642 / 0.749; N = 10) match; `dataset.py:192-218` rebuilds pure 50-image aligned / misaligned test sets from
+  the two raw CSVs (each raw CSV is 40 + 10 of the other kind), so the raw CSVs must not be used directly; MedImageInsight is
+  loaded from a local clone of the `lion-ai` MedImageInsights repository (`model.py:30-78`; weights licence to be checked).
+  Still open: (1) venue confirmation; (2) CheXpert drain labels are pseudo-labels, test labels included; (3) 100 test images
+  per dataset, so image-sampling uncertainty (roughly +/- 0.08-0.10 AUROC per 50-image set) dominates the reported run SDs;
+  (4) target = DCSM without recalibration (recalibration needs the drain label at inference); (5) MedImageInsight and
+  CheXpert licences.
