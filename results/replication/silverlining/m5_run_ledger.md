@@ -1,6 +1,6 @@
 # P9 machine-5 run ledger (regenerated after every finished run)
 
-Updated 2026-12-01 07:14 UTC; spend US$3.83 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
+Updated 2026-12-01 07:32 UTC; spend US$4.00 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
 Counter = AUROC on the counter-shortcut half of test_counter (A49), written once by their code; clean = clean half. Final-stage minutes = the ERM-on-cleaned-data step (debiaser and cleaning steps are in /workspace/logs/p9m5/steps.jsonl). Configurations: rd = released defaults, a49 = paper settings, a52 = paper cleaning, loc / rdloc = location variant.
 
 | finished (UTC) | cfg | setting | seed | method | selected clean-val AUROC | counter | clean | final-stage min |
@@ -23,9 +23,11 @@ Counter = AUROC on the counter-shortcut half of test_counter (A49), written once
 | 2026-12-01 06:37:12 | rd | pnu_spectral | 12 | SLVR (Spatial) | 0.9718 | 0.4418 | 0.8957 | 5.5 |
 | 2026-12-01 06:55:40 | rd | pnu_spectral | 10 | SLVR (Both) | 0.9728 | 0.6483 | 0.9133 | 5.6 |
 | 2026-12-01 07:14:03 | rd | pnu_spectral | 11 | SLVR (Both) | 0.9793 | 0.6769 | 0.9321 | 5.5 |
+| 2026-12-01 07:32:22 | rd | pnu_spectral | 12 | SLVR (Both) | 0.9644 | 0.6253 | 0.8954 | 5.5 |
 
 ## Queue decisions (A59 futility, A60 budget / crash / memory)
 
 - {"event": "futility check", "cfg": "rd", "setting": "pnu_spatial", "variant": "spatial", "seed": 10, "counter_auc": 0.7759, "published": 0.93, "threshold": 0.68, "result": "continues", "utc": "2026-12-01 01:23:49", "spend_usd": 0.447}
 - {"event": "futility check", "cfg": "rd", "setting": "pnu_spectral", "variant": "spectral", "seed": 10, "counter_auc": 0.7402, "published": 0.97, "threshold": 0.72, "result": "continues", "utc": "2026-12-01 01:42:27", "spend_usd": 0.627}
 - {"event": "futility check", "cfg": "rd", "setting": "pnu_both", "variant": "spectral_then_spatial", "seed": 10, "counter_auc": 0.0008, "published": 0.94, "threshold": 0.69, "result": "failed by futility after 1 seed", "utc": "2026-12-01 02:13:43", "spend_usd": 0.928}
+- {"event": "item finished", "cfg": "rd", "survivors": ["pnu_spatial", "pnu_spectral"], "utc": "2026-12-01 07:32:22", "spend_usd": 3.998}
