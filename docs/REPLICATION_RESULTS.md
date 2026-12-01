@@ -340,10 +340,32 @@ images. A36 fixed only the mixup labels (paper Eq. 3), not the prompts, so **our
 mismatch**, as the released code does. It was found by the P6b fidelity check of PLDG (same pattern), after the P6 verdict;
 nothing was rerun (`docs/P6_EPVT_AUDIT.md` section 5).
 
-## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50, A53–A55)
-**Status (2026-11-30): our PLDG runs are in progress on machine 4** (A53–A55: RTX 4000 Ada, batch 130 fp32 without
-checkpointing; bias 1 seeds 0–4, gate, arm a and comparison, then bias 0.9 while spend + one run ≤ US$14). The formal
-results (gate, arms a–d vs our PLDG) will be added here; the A50 descriptive table below stays reported beside them (A53).
+## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50, A53–A58) — **not reproduced** at bias 1 (machine 4)
+**Gate (A44, bias 1, 5 seeds): failed.** Our runs of PLDG's released skin trainer (`Latent_EPVT`, 4 pseudo-domains, clustering at
+epochs 0 and 10, prompt 4, batch 130 fp32 without checkpointing, ≤ 9,501 steps, patience 22 on `val_bias_1_1`), best-validation
+checkpoint scored once on `test_bias_1_1`: **0.606, 0.562, 0.614, 0.573, 0.619 → mean 0.595 (SD 0.026) vs 0.714, gap −0.119**
+(`results/replication/pldg/gate.md`). Our ERM 0.668 / EPVT 0.696 on the same test are within the A38 tolerance of the curves PLDG reprints
+(0.653 / 0.746), so the benchmark agrees with theirs. **A56 checklist clean** (`diagnostics.md`: port = registered patch; data, labels, checkpoints and scorer
+verified exactly; transforms, backbone and ERM path identical to EPVT's; pseudo-domains not degenerate) → **stop**: P6b "not
+reproduced" at bias 1, **bias 0.9 not run** (A56; the A50 published-value table below stands for it), the authors asked
+(`docs/EMAIL_DRAFT_YAN_PLDG.md`). Why the gap may arise: `results/replication/pldg/gap_investigation.md` (the released trainer is the
+OOD-experiment trainer; the authors' trap-set protocol survives only as bytecode and differs: EPVT's epoch unit, class-balanced
+sampling, 105-epoch cap; best-of-grid reporting) — tested once by A58 below (exploratory).
+
+**Second-tier comparison (descriptive; gate failed → no verdict), bias 1, our arms vs our PLDG (5 seeds), crossed seed × image
+bootstrap, Holm over the 4 comparisons run (A53)** (`results/replication/pldg/comparison.md`):
+
+| arm | AUROC | Δ vs our PLDG [Holm-adjusted CI] | clean check (`test_bias_0_1`; PLDG 0.905) |
+|---|---|---|---|
+| a mask_cmc on PLDG's features (labelled; per seed 0.741 / 0.777 / 0.741 / 0.785 / 0.730) | 0.755 | +0.160 [+0.112, +0.213] | 0.893 |
+| b DINOv2 + mask_cmc (labelled) | 0.782 | +0.187 [+0.156, +0.219] | 0.889 |
+| **c U-MtE (label-free; information-matched, A45)** | **0.625** | **+0.030 [+0.005, +0.055]** | 0.870 |
+| d EfficientNet-B0 + mask_cmc (labelled) | 0.718 | +0.123 [+0.095, +0.153] | 0.924 |
+
+All four arms are above **our run of PLDG's released code**, which itself is 0.119 below PLDG's published value; this is
+second-tier and claims nothing against PLDG's published 0.714 (the A50 table below compares with that value). Arms a, b, d use
+artifact labels at training time, which PLDG does not (A45). Lesion ROIs rebuilt for arm a (U-Net held-out Dice 0.942; ROI counts
+per source identical to P6's).
 
 **Paper-code differences of the released PLDG code (author accepted 2026-11-30, A55; the registered runs use the released code
 unchanged — no prompt-fixed or "mix every image" variant is run).** Both are in `Latent_EPVT.forward_prompt` (PLDG @ `1dd9999`),
