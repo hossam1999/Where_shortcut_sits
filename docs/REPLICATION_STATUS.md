@@ -2233,5 +2233,5 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - **Spend US$2.56.** Projection unchanged: ≈ US$7 total, ETA ≈ 12:30 UTC. No crash, no skip.
 - **Location configuration (A59 item 5), provisional:** by clean-validation AUROC on pnu_spatial, released-defaults Spatial (3-seed mean
   0.9818) is ahead of A49 Both (0.9802); rd Both is still running. If an rd variant is chosen, the location runs use the released defaults
-  ( clone) and, so that ERM's crossover compares like with like, ERM is run at the same defaults on pnu_spatial
+  (`silverlining_rd_loc` clone) and, so that ERM's crossover compares like with like, ERM is run at the same defaults on pnu_spatial
   (corner, 3 seeds, new configuration, never scored before) as well as on pnu_spatial_loc; machine 3's A49 ERM is reported beside.
