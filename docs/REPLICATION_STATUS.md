@@ -2547,3 +2547,9 @@ Run 1 stopped before its first epoch finished (no number computed). Withdrawal r
 - Open question for the report: are Jin's exact five `split_1` through `split_5` assignments publicly archived alongside a runnable scorer for the targeted row?
 
 **MACHINE 4 DONE - safe to destroy**
+
+### P12 machine — 2026-12-02 deeper literature screen
+
+Row 38 corrected after inspecting the released notebook and reconstructing the five ISIC folds from public metadata. Jin and Ghassemi provide a usable published lesion-only classifier baseline. Their Table 1 measures ordinary ISIC AUROC. The artifact intervention is evaluated separately on PH2. No A63-P12b registration, model run, gate or comparison. Last recorded rental spend US$0.11, subsequent idle billing UNVERIFIED. Additional planned training spend US$0.
+
+**MACHINE 4 DONE - safe to destroy**
