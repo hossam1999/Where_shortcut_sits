@@ -2224,3 +2224,14 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   arms + diagnostics ≈ 3 h → **≈ US$7 total, ETA ≈ 12:30 UTC** (cap US$15; no budget skip expected). No crash, no memory block.
 - Finding recorded for diagnostics: their `--task train` also scores each **debiaser** on test and test_counter (`test_and_save`), so the
   debiaser's own counter-shortcut AUROC (A57 item 2) is read from that file; the test set is not scored a second time (A60 (5)).
+
+### 2026-12-01 05:05 UTC — Machine 5 heartbeat
+- **Runs done since 03:05 (released defaults):** pnu_spectral SLVR (Spectral) seeds 11 / 12 = 0.696 / 0.682 (3-seed mean 0.706 vs 0.97 →
+  gate will fail); pnu_spatial SLVR (Spectral) seeds 10–12 = 0.001 / 0.001 / 0.000; pnu_spatial SLVR (Both) seed 10 = 0.011. Ledger
+  pushed after each run.
+- **Running:** rd pnu_spatial SLVR (Both) seeds 11, 12, then pnu_spectral SLVR (Spatial) and (Both) seeds 10–12 (6 runs, ≈ 2 h).
+- **Spend US$2.56.** Projection unchanged: ≈ US$7 total, ETA ≈ 12:30 UTC. No crash, no skip.
+- **Location configuration (A59 item 5), provisional:** by clean-validation AUROC on pnu_spatial, released-defaults Spatial (3-seed mean
+  0.9818) is ahead of A49 Both (0.9802); rd Both is still running. If an rd variant is chosen, the location runs use the released defaults
+  ( clone) and, so that ERM's crossover compares like with like, ERM is run at the same defaults on pnu_spatial
+  (corner, 3 seeds, new configuration, never scored before) as well as on pnu_spatial_loc; machine 3's A49 ERM is reported beside.
