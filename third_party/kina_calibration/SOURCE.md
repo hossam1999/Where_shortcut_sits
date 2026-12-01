@@ -9,7 +9,9 @@
   W&B is disabled with their own `--no_wandb` flag.
 - **Environment** `/workspace/envs/kina` (their `requirements.txt`, unpinned, resolved 2026-12-01, Python 3.10): torch 2.14.1+cu130,
   pytorch-lightning 2.6.6, transformers 5.20.2, optuna 5.1.0, scikit-learn 1.7.2; plus what the lion-ai MedImageInsight code
-  imports (einops, timm 1.0.31, ftfy, fvcore, pyyaml).
+  imports (einops, timm 1.0.31, ftfy, fvcore, pyyaml, tenacity — the last added after the first extraction attempt failed at
+  import, before any feature was computed; `mpi4py` and `ort_moe` are only imported by its distributed-training code and are not
+  needed: one encoder forward pass verified, 480 × 480 input → 1,024-d L2-normalised feature).
 
 ## Encoder (MedImageInsight, as `model.py` loads it)
 - Source used = the code's source: Hugging Face `lion-ai/MedImageInsights` @ `8b332dbcc542ca6b84b955269e547533960ab197`
