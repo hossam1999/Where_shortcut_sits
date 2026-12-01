@@ -1,0 +1,92 @@
+{
+ "amendments": [
+  "A46",
+  "A49",
+  "A59"
+ ],
+ "pipeline": "DISC @ d9865a8 + torch2_port.patch; their scripts/isic.sh commands; ONE shared --root_dir; ERM trap sets 1->5 then DISC 1->5; ERM set 1 built the shared image cache (verified: 2,594/2,594 rows = trap set 1; SHA-256 9b28351b...35481 unchanged at the end)",
+ "scoring": "per set: test ROC-AUC (DISC's 618-image test part, A35) at the epoch with the highest validation ROC-AUC (154 images), their rule",
+ "ERM": {
+  "per_set": [
+   {
+    "method": "ERM",
+    "trapset": 1,
+    "best_epoch": 84,
+    "val_auroc": 0.4975085234723315,
+    "test_auroc": 0.5127207029646054
+   },
+   {
+    "method": "ERM",
+    "trapset": 2,
+    "best_epoch": 13,
+    "val_auroc": 0.3019607843137255,
+    "test_auroc": 0.3085676037483266
+   },
+   {
+    "method": "ERM",
+    "trapset": 3,
+    "best_epoch": 10,
+    "val_auroc": 0.4537109887227904,
+    "test_auroc": 0.3853987024718732
+   },
+   {
+    "method": "ERM",
+    "trapset": 4,
+    "best_epoch": 8,
+    "val_auroc": 0.4234118852459016,
+    "test_auroc": 0.4099021681649921
+   },
+   {
+    "method": "ERM",
+    "trapset": 5,
+    "best_epoch": 8,
+    "val_auroc": 0.3653291371623393,
+    "test_auroc": 0.4059292108072596
+   }
+  ],
+  "mean": 0.4045036776314114,
+  "sd": 0.07299114803315028,
+  "published": 0.364,
+  "diff": 0.04050367763141138,
+  "within_0.05": true,
+  "within_0.03": false
+ },
+ "DISC": {
+  "per_set_scored": [
+   {
+    "method": "DISC",
+    "trapset": 1,
+    "best_epoch": 0,
+    "val_auroc": 0.4841332284290583,
+    "test_auroc": 0.344370534614437
+   },
+   {
+    "method": "DISC",
+    "trapset": 2,
+    "best_epoch": 1,
+    "val_auroc": 0.3156862745098039,
+    "test_auroc": 0.188855421686747
+   }
+  ],
+  "sets_scored": [
+   1,
+   2
+  ],
+  "sets_stopped_unscored": [
+   3,
+   4,
+   5
+  ],
+  "published": 0.551,
+  "gate_threshold_mean": 0.501,
+  "futility_arithmetic": "a 5-set mean >= 0.501 needs sets 3-5 to sum >= 5 x 0.501 - (0.344 + 0.189) = 1.972, i.e. average >= 0.657; every DISC trap-set result seen on this benchmark is 0.451-0.525 (correct cache, A37) and the published mean is 0.551",
+  "needed_mean_sets_3_5": 0.657258014566272
+ },
+ "gate": "FAILED (decided by futility after 2 of 5 DISC sets, A59)",
+ "consequence": "P8 stays second-tier (A37/A46); the existing descriptive comparison (correct cache, results/replication/disc/arms/comparison.md) stands; no formal verdict",
+ "reading": "the shared-cache bug of the released code explains the published ERM value (0.405 vs 0.364, within 0.05) but not the published DISC value; see docs/P8_DISC_GAP_AUDIT.md",
+ "runs_not_used": {
+  "killed_oom (2026-11-30 10:50)": "DISC 1-3 first attempts, no result",
+  "stopped_futility (2026-12-01 00:25)": "DISC 3 (epoch 22) and 4 (epoch 20) stopped unscored; DISC 5 never started"
+ }
+}

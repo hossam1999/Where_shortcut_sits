@@ -1837,6 +1837,24 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
   500-image concept bank plus options that no longer exist; the released DISC command dates from 2023-03-31. The ERM gap is largely
   the shared-cache bug; the DISC gap is not.
 
+### 2026-12-01 00:30 UTC — machine 3: P8 faithfulness gate failed by futility after 2 of 5 sets (A59): sets 3-5 would need >= 0.657 on average
+- DISC trap sets 3 (epoch 22) and 4 (epoch 20) were stopped **unscored** at 00:25 UTC (no test pass used, no result); set 5 never started.
+  Their folders were moved aside (`output/ISIC/DISC/stopped_futility_*`, `filtered/stopped_futility_*`). Shared image cache at the end:
+  SHA-256 `9b28351b…35481`, mtime 2026-11-29 21:19:10 — unchanged throughout.
+- `results/replication/disc/faithfulness_gate.{json,md}`: ERM 5-set mean **0.405** vs 0.364 (+0.041; within 0.05, not within 0.03);
+  DISC sets 1–2: 0.344 (epoch 0), 0.189 (epoch 1); arithmetic: 5 × 0.501 − 0.533 = 1.972 → sets 3–5 average ≥ 0.657. P8 stays second-tier;
+  the descriptive comparison stands; no formal verdict. Section P8 of `docs/REPLICATION_RESULTS.md` updated (audit pointer; authors
+  re-contacted 2026-12-01).
+
+### 2026-12-01 00:35 UTC — machine 3: final state
+- **P8:** done (above). **P9 runs finished and scored here:** listed in the 2026-11-30 10:20 UTC entry (A49 configuration: pnu_spatial all
+  four methods × seeds 10–12; pnu_spectral ERM, Spatial, Spectral × seeds 10–12 and Both × seeds 10–11). **Stopped unscored: none (P9);
+  DISC 3–4 (P8, A59).** Everything else in P9 is machine 5's (A57, A59).
+- No process of this programme runs on machine 3 any more; every result, per-image score and log is committed. Machine-local data
+  (images, caches, checkpoints, features) are not needed by any later step (machine 5 rebuilds what it needs; A57).
+
+**MACHINE 3 DONE - safe to destroy**
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
