@@ -2309,3 +2309,10 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - Spend US$4.67. Next (chain): diagnostics of the A49 / A52 debiasers → item 10 (location: released defaults SLVR (Both), the highest
   3-seed mean clean-validation AUROC on pnu_spatial, 0.9838; ERM; seeds 10–12) → arms b, c, d → corner ERM at the same defaults → gates,
   arm a, heads, comparison, location table. ETA ≈ 12:30–13:00 UTC; projection ≈ US$7.
+
+### 2026-12-01 09:05 UTC — Machine 5 heartbeat
+- **Runs done:** items 6, 8, 9 complete (see 07:55, 08:23, 08:43 entries). Item 10 (protected): location ERM (released defaults)
+  seeds 10, 11 done (seed 10 counter-shortcut AUROC 0.000 with the letters inside the lungs); seed 12 running, then SilverLining
+  released-defaults Both on pnu_spatial_loc, seeds 10–12.
+- **Spend US$4.89.** Projection ≈ US$7; ETA ≈ 12:30–13:00 UTC. Diagnostics of all debiasers trained here are done (interim
+  diagnostics.md pushed). No further crash since 06:35.
