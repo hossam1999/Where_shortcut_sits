@@ -184,3 +184,33 @@ The feasible published scientific comparison is Table 1, ISIC lesion-only ResNet
 | Basak, PFD–GSTE, brain tumour MRI | Project cites its own work via Zenodo. Peer-reviewed publication UNVERIFIED. |
 
 **P12: no eligible target (A63).** No additional candidate cleared the release requirements.
+
+### P12 citation snowball, round 2 (machine 4, 2026-12-01 21:50–22:40 UTC): 2024–2026, not X-ray
+Method: backward/forward citation snowball. 29 seed papers (the artifact-shortcut methods screened above plus 7 generation-2
+seeds). Their 2024+ citers came from the Semantic Scholar Graph API (OpenAlex dropped after HTTP 429, on the author's instruction):
+4,841 works, of which 186 pass a medical / shortcut / not-X-ray title-and-abstract filter. Ranked by the number of seeds cited.
+Rows 38–40 and the tables above come from the parallel workspace (2026-12-02 Cairo entries); the rows below continue the numbering.
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 41 | Ghitu et al., "Model Guidance via Robust Feature Attribution" (R4), TMLR 2025 (arXiv 2506.19680; github.com/Mihneaghitu/ModelGuidanceViaRobustFeatureAttribution @ 3b07ac8, opened) | rejected | ISIC table (Table 1) = 3 restarts with SD up to 11.7 points in worst-group accuracy (a 0.05 gate does not separate methods); data = the Rieger CDEP folders `processed/{cancer,no_cancer,patch_no_cancer_again}` + `segmentation`, which no released code builds: the CDEP builder (laura-rieger/deep-explanation-penalization @ ac82aa4) uses the retired, login-only ISIC API v1 with an unstated image count, and R4's `patch_no_cancer_again` set has no script; the 80/20 split is a seeded permutation of that unreleased file list; notebook-only, cluster-local path |
+| 42 | Mikołajczyk-Bareła, Ferlin, Grochowski, "Targeted Data Augmentation for Improving Model Robustness" (TDA), AMCS 2025 (github.com/AgaMiko/targeted-data-augmentations @ 2a6fe49, opened; arXiv 2308.11386 read) | rejected | skin table = one model per setting, no seeds/SD (averages over 5 inserted masks); metric = CBI switch rate / F1; data = ISIC 2020 from the Kaggle SIIM-ISIC competition (prepared copy on mostwiedzy.pl, licence UNVERIFIED: anti-bot page); printed table has copy errors (ViT p=0.25 row duplicates EfficientNet's) |
+| 43 | Kang et al., "Token-Based Detection of Spurious Correlations in Vision Transformers", TMLR 2025 | rejected | detection pipeline, not a mitigation target |
+| 44 | Aniraj et al., "Two-Stage Vision Transformers and Hard Masking …", ICPR 2025 | rejected | natural-image object benchmarks |
+| 45 | "Robust Mitigation of Age-Dependent Confounding Effects via Sample-Difficulty Decorrelation", MICCAI 2026 | rejected | age confounder (demographic), no artifact location |
+| 46 | "Shortcut Learning in Glomerular AI: Adversarial Penalties Hurt, Entropy Helps", ISBI 2026 | rejected | curated multi-centre lupus-nephritis set (not public as far as found); reports no measurable shortcut |
+| 47 | "Shortcut Invariance: Targeted Jacobian Regularization in Disentangled Latent Space", arXiv 2511.19525 | rejected | preprint |
+| 48 | "MeDi: Metadata-Guided Diffusion Models for Mitigating Biases in Tumor Classification", MICCAI 2025 | rejected | TCGA whole-slide pipeline (does not fit the disk); generative augmentation; site/demographic subpopulations |
+| 49 | BackMix, MICCAI 2024 | rejected | TMED needs an access agreement; WASE proprietary |
+| 50 | LCRReg (in-hoc concept representations), ICCVW 2025 (arXiv 2508.13880, read) | rejected | APTOS/EyePACS = Kaggle competitions; no code found |
+| 51 | CHORD ("Let Samples Sing in Chorus"), 2026; Unsupervised Causal Prototypical Networks (dermoscopy), arXiv 2026 | rejected | preprints |
+| 52 | Causally Guided Gaussian Perturbations (CGP), 2025 | rejected | Camelyon17 (does not fit the disk) |
+| 53 | Invariant Shape Representation Learning (ISRL), WACV 2024 | rejected | brain MRI cohort (credentialed) / not an artifact-location task |
+| 54 | AIM, ICCV 2025; MiMu, Front. Comput. Sci. 2025 | rejected | natural images / text |
+| 55 | Generative classifiers, ICLR 2025 | rejected | repository has a LICENSE only, no weights; Camelyon17 |
+
+Remaining top-ranked works in the 186 are analyses, audits, surveys, datasets, demographic fairness, segmentation or
+non-medical (e.g. MMFair, "There Are No Shortcuts to Anywhere Worth Going", ICON, DermArtifactDB, PatchAlign, DuetMoE).
+
+**Result: P12: no eligible target (A63)** under A63 + "2024–2026, not X-ray". Agrees with the parallel workspace. Nothing
+is registered or run.

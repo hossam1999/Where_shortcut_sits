@@ -2559,3 +2559,12 @@ Row 38 corrected after inspecting the released notebook and reconstructing the f
 Asaad et al. report an explicit three-trial shortcut-conflicting microscopy result. The original GERNE implementation and the source imaging archive are public. The training release for the specific medical table remains UNVERIFIED. No registration, score or rented GPU work. Last recorded spend US$0.11, further rental idle charges UNVERIFIED, projected new experiment spend US$0.
 
 **MACHINE 4 DONE - safe to destroy**
+
+### P12 machine — 2026-12-01 22:40 UTC citation snowball (machine 4)
+
+Semantic Scholar citation snowball (29 seeds → 4,841 citers from 2024 on → 186 non-X-ray medical shortcut works). The two closest
+were R4 (TMLR 2025; ISIC data unbuildable from released code, 3 restarts with wide SD) and TDA (AMCS 2025; no seeds or SD,
+Kaggle-competition data). **P12: no eligible target (A63)**, which agrees with the parallel workspace. No registration, run
+or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), well under the US$5 cap.
+
+**MACHINE 4 DONE - safe to destroy**
