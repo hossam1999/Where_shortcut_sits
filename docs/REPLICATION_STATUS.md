@@ -2553,3 +2553,9 @@ Run 1 stopped before its first epoch finished (no number computed). Withdrawal r
 Row 38 corrected after inspecting the released notebook and reconstructing the five ISIC folds from public metadata. Jin and Ghassemi provide a usable published lesion-only classifier baseline. Their Table 1 measures ordinary ISIC AUROC. The artifact intervention is evaluated separately on PH2. No A63-P12b registration, model run, gate or comparison. Last recorded rental spend US$0.11, subsequent idle billing UNVERIFIED. Additional planned training spend US$0.
 
 **MACHINE 4 DONE - safe to destroy**
+
+### P12 machine — 2026-12-02 microscopy follow-up
+
+Asaad et al. report an explicit three-trial shortcut-conflicting microscopy result. The original GERNE implementation and the source imaging archive are public. The training release for the specific medical table remains UNVERIFIED. No registration, score or rented GPU work. Last recorded spend US$0.11, further rental idle charges UNVERIFIED, projected new experiment spend US$0.
+
+**MACHINE 4 DONE - safe to destroy**
