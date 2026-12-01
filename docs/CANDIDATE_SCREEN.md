@@ -51,3 +51,14 @@ Screened from the released code at the commits below and the papers supplied by 
   per dataset, so image-sampling uncertainty (roughly +/- 0.08-0.10 AUROC per 50-image set) dominates the reported run SDs;
   (4) target = DCSM without recalibration (recalibration needs the drain label at inference); (5) MedImageInsight and
   CheXpert licences.
+- **Update 2 (author's agent, links supplied by the author; not re-checked from this session):** acceptance confirmed (MICCAI
+  2026 proceedings page MLMI_069, MLMI 2026 programme, Fraunhofer MEVIS news; workshop, not main track; DOI pending).
+  MedImageInsight is open-weight, MIT licence (Microsoft); the code loads the `lion-ai` mirror. Status stays **conditional,
+  no GPU spending** until the preflight below is done:
+  1. CheXpert data-use agreement read by the author: does it allow processing on rented cloud GPUs (vast.ai)?
+  2. Weights: use what the code uses (`lion-ai` MedImageInsights) and record its file hashes; compare with Microsoft's
+     official release; any difference is recorded before any run.
+  3. Every released CSV path resolves in CheXpert-v1.0-small; the rebuilt test sets are 50 + 50.
+  4. **Drain location is measured, not assumed:** on frontal images a drain usually crosses both the chest wall (outside the
+     lung mask) and the pleural space (inside it), so this benchmark is a mixed case. The share of drain pixels inside a
+     label-independent lung mask is measured on a sample before the benchmark is used as evidence for the location claim.
