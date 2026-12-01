@@ -2327,3 +2327,11 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   finished at 08:59.)
 - Now: arms b, c (DINOv2 features), d (EfficientNet-B0) for the four settings → corner ERM at the same defaults → gates, arm a, heads,
   comparison, location table. Spend ≈ US$5.75.
+
+### 2026-12-01 11:08 UTC — Machine 5 heartbeat
+- **Done:** items 6, 8, 9 (reproduction: no configuration passes any setting), item 10 SilverLining / ERM location runs, diagnostics of
+  every debiaser trained here, arms b, c (DINOv2 features) and d (EfficientNet-B0, A20 recipe) for pnu_spatial, pnu_spatial_loc,
+  pnu_spectral, pnu_both (template ROI). No failure since 06:35.
+- **Running:** corner ERM at the released defaults on pnu_spatial, seeds 10–12 (new configuration, never scored; so that ERM's crossover
+  compares the same settings at both positions), then gates, arm a features, heads, comparison and location tables.
+- **Spend ≈ US$6.05**; projection ≈ US$6.8; ETA ≈ 12:00–12:15 UTC.
