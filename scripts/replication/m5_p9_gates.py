@@ -29,6 +29,8 @@ TABLE1 = {"pnu_spatial": {"ERM": 0.02, "SLVR (Spatial)": 0.93, "SLVR (Spectral)"
           "pnu_both": {"ERM": 0.02, "SLVR (Spatial)": 0.91, "SLVR (Spectral)": 0.92, "SLVR (Both)": 0.94}}
 GATE = {"pnu_spatial": "SLVR (Spatial)", "pnu_spectral": "SLVR (Spectral)", "pnu_both": "SLVR (Both)"}
 SETTINGS = ("pnu_spatial", "pnu_spectral", "pnu_both")
+NOT_RUN = {("a52", "pnu_spatial"): "not run (A59 item 3: its class-mean patch union covers 52 / 52 / 0 % of the \"R\" and 11 / 0 / 0 % of "
+                                   "the \"L\" across seeds, so it cannot remove the shortcut)"}
 DISCLOSURE = ("A52 disclosure: the paper-version cleaning was decided after two released-code seeds of pnu_spatial were seen; the change "
               "can only favour SilverLining; the released code uses test-time bias labels (engine/slvr_utils.py:8-42, 115-122). A57 "
               "disclosure: the extension to three configurations (released defaults, released algorithm with the paper's settings, paper "
@@ -107,7 +109,7 @@ def main():
         for cfg in ("rd", "a49", "a52"):
             t = T[(T.cfg == cfg) & (T.setting == st) & (T.method == GATE[st])]
             if t.empty:
-                status = "not run (A59 order / budget: see skipped runs)"; gates.append({"setting": st, "cfg": cfg, "status": status}); continue
+                status = NOT_RUN.get((cfg, st), "not run (see skipped runs: A59 futility / A60 budget)"); gates.append({"setting": st, "cfg": cfg, "status": status}); continue
             t = t.iloc[0]
             if (cfg, st) in futile:
                 status = "failed by futility after 1 seed (A59)"
