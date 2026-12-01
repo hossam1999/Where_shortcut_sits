@@ -2538,3 +2538,12 @@ Run 1 stopped before its first epoch finished (no number computed). Withdrawal r
   Berens OCT benchmark with code and Zenodo models; SCORE on ISIC).
 
 **MACHINE 4 DONE - safe to destroy**
+
+### 2026-12-02 (Cairo) — P12 machine: 2025–2026 non-X-ray follow-up
+
+- **P12: no eligible target (A63).** The latest author instruction restores the after-2024 cutoff. The follow-up screen is in `docs/CANDIDATE_SCREEN.md`. Jin (CHIL 2025) has a table with five-fold AUROC and a trainer, but the exact fold assignments it consumes could not be verified in public releases.
+- The attached workspace has no visible NVIDIA GPU or mounted Machine 4 datasets. No new target was registered. No dataset, weights, environment, training, scoring, or arm comparison was started.
+- Last recorded Machine 4 spend was **US$0.11 of US$5**. No additional rented GPU time was initiated in this follow-up. Any subsequent idle time on the original host is UNVERIFIED. Projected additional experiment spend for this closed screen is **US$0**.
+- Open question for the report: are Jin's exact five `split_1` through `split_5` assignments publicly archived alongside a runnable scorer for the targeted row?
+
+**MACHINE 4 DONE - safe to destroy**
