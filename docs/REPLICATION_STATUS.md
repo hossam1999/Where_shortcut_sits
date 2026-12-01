@@ -2157,6 +2157,21 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   0–4, scorer `p6b_pldg_score.py` on `test_bias_1_1` and `test_bias_0_1`. The queue checks the printed `steps_per_epoch 13`
   before scoring. Budget: spend + one measured A58 run ≤ US$14 (estimate ≈ US$0.4–0.6 per run).
 
+### 2026-12-01 01:26 UTC — Machine 4 heartbeat
+- runs done 4 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3); running: pldg_bias1_1_seed4, 22 validations, best val ROC-AUC 0.9522 at epoch 20; **3.74 s/step** (incl. the per-epoch validation)
+- spend so far **US$5.92** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 2.1 h (≤ 21 more validations: 100 epochs, or patience 22 after best epoch 20); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-12-01 03:28 UTC — Machine 4 heartbeat
+- runs done 4 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3); running: pldg_bias1_1_seed4, 42 validations, best val ROC-AUC 0.9541 at epoch 28; **3.76 s/step** (incl. the per-epoch validation)
+- spend so far **US$6.37** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 0.9 h (≤ 9 more validations: 100 epochs, or patience 22 after best epoch 28); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-12-01 05:30 UTC — Machine 4 heartbeat
+- runs done 4 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3); running: pldg_bias1_1_seed4, 63 validations, best val ROC-AUC 0.9579 at epoch 53; **3.79 s/step** (incl. the per-epoch validation)
+- spend so far **US$6.81** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 1.3 h (≤ 13 more validations: 100 epochs, or patience 22 after best epoch 53); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-12-01 07:31 UTC — Machine 4 heartbeat
+- runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
+- spend so far **US$7.26** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
 ### 2026-12-01 01:10 UTC — Machine 5: set-up done; A60 spend clock started; P9 queue running (A57, A59, A60)
 - **Machine:** vast.ai RTX 6000 Ada Generation 48 GB (49,140 MiB), driver 580.126.09 (max CUDA 13.0), AMD EPYC 7542 (128 threads
   visible), 503 GB RAM, 65 GB disk; `/workspace` is NOT a volume (nothing survives destroy; everything that matters is pushed).
@@ -2271,3 +2286,17 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   **failed by futility after 1 seed** (A59). Item 8 finished with no surviving setting (spend US$4.48). Letter coverage of the unions:
   reported with the final results (`a52_union_m5.json`).
 - **Item 9 (A49 pnu_both, Both, seed 10)** running (reuses the A49 spectral debiaser trained for item 8: same command and seed).
+
+### 2026-12-01 08:10 UTC — Machine 4: bias-1 gate FAILED; A56 checklist clean → stop (as registered); push conflict fixed
+- **Seed 4:** 76 validations (best val 0.958 at epoch 53), **test 0.619**. **Gate (A44): seeds 0.606, 0.562, 0.614, 0.573, 0.619;
+  mean 0.595 (SD 0.026) vs 0.714 → gap −0.119 → FAIL** (also outside 0.03). `results/replication/pldg/gate.{json,md}`.
+- **A56 checklist** (`results/replication/pldg/diagnostics.md`, `diag_curves.png`): no port or pipeline error (port = registered
+  patch; data/labels/CSVs as registered; checkpoints re-validate and re-score exactly; transforms, backbone and ERM path identical to
+  EPVT's, max |Δ| 0); no degenerate pseudo-domains (largest cluster ≤ 35 %; ARI vs artifact domains ≈ 0.05; epoch-0 clustering
+  identical across seeds); seed spread 0.562–0.619, no seed near 0.714. **A56 decision: stop** — P6b "not reproduced" at bias 1; no
+  bias-0.9 run; second-tier bias-1 comparison (Holm over 4) is running (lesion U-Net Dice 0.942, ROI counts = P6's); then A58
+  (exploratory).
+- **Push failures 06:53–08:05 UTC (fixed):** machine 5 and machine 4 both appended to the end of this file → a content conflict that
+  the queue's retry loop (`git merge --abort`) could not resolve; seed 4, the gate and the checklist were committed locally but not
+  pushed. Resolved by keeping both sides (no text lost) and pushed; this clone now uses a local `merge=union` attribute for this
+  file (`.git/info/attributes`, not committed) so appended sections from different machines merge automatically.
