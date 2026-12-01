@@ -2156,3 +2156,30 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   batch 130, prompt 4, 4 clusters), EPVT's training transform, fp32 without checkpointing, `PLDG_PATIENCE=22`, split 1, seeds
   0–4, scorer `p6b_pldg_score.py` on `test_bias_1_1` and `test_bias_0_1`. The queue checks the printed `steps_per_epoch 13`
   before scoring. Budget: spend + one measured A58 run ≤ US$14 (estimate ≈ US$0.4–0.6 per run).
+
+### 2026-12-01 01:10 UTC — Machine 5: set-up done; A60 spend clock started; P9 queue running (A57, A59, A60)
+- **Machine:** vast.ai RTX 6000 Ada Generation 48 GB (49,140 MiB), driver 580.126.09 (max CUDA 13.0), AMD EPYC 7542 (128 threads
+  visible), 503 GB RAM, 65 GB disk; `/workspace` is NOT a volume (nothing survives destroy; everything that matters is pushed).
+  **Rate US$0.5782/h** (vast `dph_total`) + bandwidth US$0.0039/GB. **Spend clock = instance start 2026-12-01 00:37:25 UTC**
+  (spend = elapsed hours × rate + bandwidth; cap US$15 → ≈ 25.9 h → hard stop by ≈ 02:30 UTC 2 Dec).
+- **SilverLining** `785feb60feadd775ac7720256252aaeeed6087b4`. Environment `/workspace/envs/silverlining` = their pinned stack, installed
+  as is (A60 (3) not needed): **Python 3.12.16, torch 2.3.0+cu121, torchvision 0.18.0+cu121**, torchmetrics 1.9.0, numpy 1.26.4,
+  einops 0.8.2, scikit-learn 1.9.1, IPython; plus the modules their import chain needs that SOURCE.md did not list (`engine/utils.py`
+  imports cv2; `base_classifier.py` → `xray_dataloaders.py` imports albumentations): opencv-python-headless 4.10.0.84,
+  albumentations 1.4.18, scipy, joblib, grad-cam (none is used on the PneumoniaMNIST path). Our environment `.venv`: requirements.txt
+  (torch 2.11.0+cu128) + `pip install -e .`.
+- **Clones** (`/workspace/third_party/`): `silverlining` = port.patch only (released defaults); `silverlining_a49` = + paper_settings;
+  `silverlining_a52` = + paper_settings + location_variant + paper_cleaning (machine 3's order); `silverlining_loc` = + paper_settings
+  + location_variant; `silverlining_rd_loc` = port + location_variant (only used if the location configuration is the released
+  defaults). All patches applied cleanly (`git apply --check`).
+- **Data:** `pneumoniamnist_224.npz` from zenodo 10519652, **MD5 d6a3c71de1b945ea11211b03746c1fe1 (matches)**.
+- **Released defaults fit in 48 GB:** the patch-7 spatial debiaser at batch 64 uses 19.7 GB (A60 (2) not triggered); ≈ 1 min per
+  debiaser epoch.
+- **Queue:** `scripts/replication/m5_p9_queue.py` (A59 order; futility after seed 10 of each configuration's gated variant; budget check
+  before every run; one restart per crashed step). Only engineering flags are added to their command (`--num_workers 16`,
+  `--disable_tqdm True`). A first launch failed at import (cv2 missing in the environment, before any training step); the state was
+  reset and the queue relaunched at 01:03 UTC after the modules above were installed — not a run crash.
+- **Machine 3's per-epoch logs were not committed** (`logs_machine3/` is not in the repository), so the per-epoch clean-validation
+  AUROC of machine 3's runs cannot be recovered; their selected value (`best_score`) is in the committed gate files (diagnostics will
+  say so).
+- Started now: item 6 (released defaults, seed 10 of Spatial on pnu_spatial); lung ROI + A51 template rebuild beside it.
