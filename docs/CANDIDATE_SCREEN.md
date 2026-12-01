@@ -124,3 +124,21 @@ now: A63 + published 2025 or later + not X-ray. Every paper considered (opened =
 **Result: P12: no eligible target (A63)** under A63 + the author's restriction (2025 or later, not X-ray). Nothing is registered or run.
 Closest to eligible, for the author: the Müller & Berens benchmark (OCT drusen task; code, pretrained models and result files on
 Zenodo) if it is accepted at a peer-reviewed venue; SCORE (ISIC) if peer-reviewed and code is released.
+
+### P12 re-screen 2 after the author's instruction "Allow 2024" (2026-12-01 ~22:05–22:20 UTC): 2024–2026, not X-ray
+Rows 13–28 above stay valid (MaskMedPaint #16 is now in the window; it stays rejected for the other reasons below). Further papers:
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 16b | Jin, Gerych, Ghassemi, "MaskMedPaint", ML4H 2024 Findings (github.com/QixuanJin99/generative_validation @ 40048f7, opened) | rejected | research notebooks and one-off generation scripts (last commit 2024-05, before the paper), no training script for the ISIC table; ISIC splits "released upon publication" (not found in the repository); Stable-Diffusion inpainting pipeline (disk/compute) |
+| 29 | Bayasi, Fayyad, Bissoto, Hamarneh, Garbi, "BiasPruner: Debiased Continual Learning for Medical Image Classification", MICCAI 2024 (github.com/nourhanb/BiasPruner @ d0cd574, opened) | rejected | continual-learning setting; biases = demographic attributes (Fitzpatrick skin type, HAM10000 age/sex) and NIH (X-ray); no artifact location |
+| 30 | Wu et al., "Gaze-Directed Vision GNN for Mitigating Shortcut Learning in Medical Image" (GD-ViG), MICCAI 2024 (github.com/SX-SS/GD-ViG → IPMI-NWU/GD-ViG) | rejected | radiologist-gaze datasets = chest X-ray |
+| 31 | Weng et al., "Shortcut Learning in Medical Image Segmentation", MICCAI 2024 (github.com/nina-weng/shortcut_skinseg) | rejected | segmentation (Dice), not classification: our arms a–d do not apply; mitigation = removing the annotations |
+| 32 | Pahde et al., "Navigating Neural Space: Revisiting Concept Activation Vectors …" (pattern-CAV), ICLR 2025 (github.com/frederikpahde/pattern-cav @ 4b6ac06; paper opened) | rejected | Table 1: one model per setting (appendix ± = standard errors over test samples, no seeds); ISIC "real" columns barely move (vanilla 0.82–0.83 vs corrected 0.83 biased accuracy) so a 0.05 gate cannot separate methods; same RR-ClArC model-correction family as P2 (not reproduced) and P7; Bone Age column is X-ray |
+| 33 | "Debiased Noise Editing on Foundation Models for Fair Medical Image Classification", MICCAI 2024 | rejected | sensitive (demographic) attributes; no artifact location |
+| 34 | "Dataset Distribution Impacts Model Fairness: Single vs. Multi-Task Learning", arXiv 2407.17543 (MICCAI 2024 workshop) | rejected | fairness study, not a mitigation method |
+| 35 | "Out of Spuriousity …", arXiv 2407.14974 (2024) | rejected (UNVERIFIED) | natural-image benchmarks; no medical experiment found |
+| 36 | "Equitable Dermatology: Adversarial and Spectral Techniques for Fair Skin Lesion Classification", ACM 2025 | rejected (UNVERIFIED) | skin-tone fairness (demographic); ISIC 2020 (≈ 23 GB, does not fit) |
+| 37 | Pewton, Cassidy, Kendrick, Yap, "Dermoscopic Dark Corner Artifacts Removal: Friend or Foe?" (arXiv 2306.13446; paper opened) | rejected | no seeds/folds; code "link will be provided following acceptance" (none found) |
+
+**Result (2024–2026, not X-ray): still no eligible target.** Nothing is registered or run.

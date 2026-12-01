@@ -2526,3 +2526,15 @@ Run 1 stopped before its first epoch finished (no number computed). Withdrawal r
 ### 2026-12-01 ~22:05 UTC — P12 machine: author's instruction "Allow 2024" → screening resumes (2024–2026, not X-ray)
 "MACHINE 4 DONE" above is superseded: the machine continues P12 under A63 + papers from 2024 onwards + not X-ray. Same budget
 (P12 spend clock from 21:07:05 UTC).
+
+### 2026-12-01 21:36 UTC — P12 machine: re-screen with 2024 allowed → **P12: no eligible target (A63)**; MACHINE 4 DONE
+- 10 further papers (rows 16b, 29–37 of `docs/CANDIDATE_SCREEN.md`): none meets every rule (demographic rather than artifact
+  bias: BiasPruner, Debiased Noise Editing, Equitable Dermatology; X-ray: GD-ViG; segmentation: Weng et al.; one run per setting and
+  a non-discriminating gate, RR-ClArC family as P2/P7: pattern-CAV ICLR 2025; notebooks / unreleased splits: MaskMedPaint; no code /
+  no seeds: dark-corner study; not a method: LABELS 2024 fairness study).
+- **P12 spend: US$0.11** (0.49 h since 21:07:05 UTC) of US$5. Nothing new on disk.
+- **Open question:** within the author's current window nothing qualifies. Options: (a) accept no P12; (b) allow 2022–2023 again —
+  Bissoto et al. 2022 (A63-P12, withdrawn only for its year) is ready to re-register; (c) allow preprints (watch list: Müller &
+  Berens OCT benchmark with code and Zenodo models; SCORE on ISIC).
+
+**MACHINE 4 DONE - safe to destroy**
