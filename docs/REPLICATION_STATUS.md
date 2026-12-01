@@ -2407,3 +2407,16 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
   misaligned** (≠, non-missing Drain: 25 + 25) images from the two CSVs (raw CSVs are 80/20 mixtures), no overlap. Splits: train
   2,307 (Ptx×Drain 866/288/288/865), val 577 (216/72/72/217) = A62. 4(a), 4(b), 4(d) wait for the images.
 - **Their test scoring:** no test loop inside Optuna trials (`train.py:389–409`, `run_name` is None there) → nothing to ignore.
+
+### 2026-12-01 12:25 UTC — P11 machine: data obtained; preflight 4(a, b, d) PASS → competitor runs started
+- Data: Kaggle `ashery/chexpert` archive (11,496,130,509 B; per-file download was rate-limited, HTTP 429, after 49 files); only the
+  4,700 files P11's CSVs reference (+ `train.csv`, `valid.csv`) extracted to `/workspace/data/chexpert/CheXpert-v1.0-small/`
+  (outside the repository); the archive was then deleted (rebuildable; 14 GB free afterwards). No P6b file was deleted.
+- **4(a) PASS:** `train.csv` 223,414 rows = 223,414 training JPEGs in the archive (+ 234 valid, = `valid.csv`; 1 macOS
+  resource-fork file ignored); every `train.csv` path is in the archive.
+- **4(b) PASS:** all 4,700 unique paths of `csv_data/*.csv` (train 2,307, val 577, test 50 + 50, v2 splits 2,016 / 100) resolve
+  (their CSVs already name `CheXpert-v1.0-small/`; the rewrite is a no-op).
+- **4(c) PASS** (12:20 entry). **4(d) PASS:** small version — median 390 × 320 px (390 × 320: 2,829; 389 × 320: 671; 320 × 320: 520;
+  width 320–800, height 320–390). `results/replication/kina/preflight_4abd.json`.
+- Started: MedImageInsight feature extraction into a fresh P11-only cache (`/workspace/p11/features_cache`), then ERM* and DCSM
+  (`scripts/replication/p11_master.sh`). P11 spend US$0.08.
