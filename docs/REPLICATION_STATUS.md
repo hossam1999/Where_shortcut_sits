@@ -2235,3 +2235,12 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   0.9818) is ahead of A49 Both (0.9802); rd Both is still running. If an rd variant is chosen, the location runs use the released defaults
   (`silverlining_rd_loc` clone) and, so that ERM's crossover compares like with like, ERM is run at the same defaults on pnu_spatial
   (corner, 3 seeds, new configuration, never scored before) as well as on pnu_spatial_loc; machine 3's A49 ERM is reported beside.
+
+### 2026-12-01 06:35 UTC — Machine 5: one hung step, restarted from the start (A60 (4))
+- `rd pnu_spectral seed 12 SLVR (Spatial)`, final stage (ERM on the cleaned data), started 06:07:26, **hung before its first epoch**:
+  main process and all 16 DataLoader workers asleep in poll / futex, GPU at 0 % with 12 GB allocated, no log line for 24 min (a
+  DataLoader deadlock; the debiaser and cleaning steps of this run had finished normally). Treated as a crash: killed at 06:31:42; the
+  queue restarted that step **from the start** (attempt 2, same command and seed; their code trains from scratch, nothing resumed). Attempt
+  2 is training normally. A second failure of this step would make it "failed (crash)".
+- Added a hang watchdog (`/workspace/logs/m5_watchdog.sh`, engineering only): a queue-launched `train.py` with the GPU at 0 % for 10
+  consecutive minutes is killed and counts as that step's crash (A60 (4)); orphaned DataLoader workers of a killed step are removed.
