@@ -2383,3 +2383,27 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
   features, credentials. Heartbeat and queues stopped; no process is running.
 
 **MACHINE 4 DONE - safe to destroy**
+
+## P11 machine (= machine 4 after "MACHINE 4 DONE") — P11 Kina & Petersen (A62)
+
+### 2026-12-01 12:20 UTC — P11 machine: set-up and preflight (in progress)
+- **Hardware / rate:** same instance as machine 4 (Vast.ai 63232511): NVIDIA RTX 4000 Ada 20 GB, driver 595.91.07, AMD EPYC 7452
+  (32 effective cores), 109 GB RAM; **US$0.2211/h** + bandwidth US$0.0026/GB down. **P11 spend clock starts 2026-12-01 12:09:41 UTC**
+  (machine 4's P6b spend, US$8.27, is not counted). **Budget cap US$5 (A62)** ≈ 22.6 h of machine time.
+- **Disk (before step 3):** 23 GB free of 76 GB (P6b checkpoints, per-image scores and logs kept, as instructed). Allowed deletions
+  (zips, pip/torch caches) amount to ≈ 0.35 GB. Plan that fits: the full CheXpert-small archive (≈ 11 GB) is downloaded, only the
+  4,702 files P11's CSVs reference (+ `train.csv`, `valid.csv`) are extracted, the file count for check 4(a) is read from the
+  archive's directory, and the archive is deleted. A per-file download (to avoid the archive) was tried first and stopped by
+  Kaggle's rate limit (HTTP 429) after 49 files; the archive download retries every 2 min.
+- **Data agreement (A62 "AUTHOR CONFIRMATION REQUIRED"):** confirmed by the author on 2026-12-01 ("download the data its ok") —
+  processing CheXpert on this rented cloud GPU is permitted under the Stanford AIMI research-use agreement the author accepted.
+- **Code / port / environments / encoder / released models:** `third_party/kina_calibration/SOURCE.md`. Summary: `f88bddb`; no
+  port change needed (paths are config overrides + `MEDIMAGEINSIGHT_REPO`; `port.patch` empty); their env torch 2.14.1+cu130,
+  Lightning 2.6.6, transformers 5.20.2, Optuna 5.1.0; our `.venv` as for P6b. MedImageInsight from `lion-ai/MedImageInsights` @
+  `8b332db`, vision weights SHA-256 `5eeda63b…1414` (= HF LFS id; = the `joortif` mirror); **Microsoft's official release (Azure AI
+  Foundry) is not reachable without an Azure account → not compared** (A62: recorded, the code's source is used). **No trained P11
+  model is released** (repository, releases, PRs, HF, arXiv searched) → no descriptive checkpoint check.
+- **Preflight 4(c) — PASS:** their test rule (`dataset.py:192–218`) rebuilds **50 aligned** (Pneumothorax = Drain: 25 + 25) and **50
+  misaligned** (≠, non-missing Drain: 25 + 25) images from the two CSVs (raw CSVs are 80/20 mixtures), no overlap. Splits: train
+  2,307 (Ptx×Drain 866/288/288/865), val 577 (216/72/72/217) = A62. 4(a), 4(b), 4(d) wait for the images.
+- **Their test scoring:** no test loop inside Optuna trials (`train.py:389–409`, `run_name` is None there) → nothing to ignore.
