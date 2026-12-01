@@ -2248,7 +2248,7 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 ### 2026-12-01 07:05 UTC — Machine 5 heartbeat
 - **Runs done since 05:05 (released defaults):** pnu_spatial SLVR (Both) seeds 11 / 12 = 0.234 / 0.000; pnu_spectral SLVR (Spatial)
   seeds 10–12 = 0.504 / 0.471 / 0.442; pnu_spectral SLVR (Both) seed 10 = 0.648. One hung step restarted (06:35 entry). Item 6 so far:
-  21 variant runs scored, no other failure.
+  17 variant runs scored, no other failure.
 - **Running:** rd pnu_spectral SLVR (Both) seeds 11, 12 (≈ 35 min), then: diagnostics of the rd debiasers → item 8 (A52) → item 9 (A49
   pnu_both) → item 10 (location, released defaults Both = highest 3-seed mean clean-validation AUROC on pnu_spatial, 0.9838) → arms.
 - **Spend US$3.73.** Projection ≈ US$7 total; ETA ≈ 13:00 UTC.
