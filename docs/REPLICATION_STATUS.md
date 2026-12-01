@@ -2183,3 +2183,18 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   AUROC of machine 3's runs cannot be recovered; their selected value (`best_score`) is in the committed gate files (diagnostics will
   say so).
 - Started now: item 6 (released defaults, seed 10 of Spatial on pnu_spatial); lung ROI + A51 template rebuild beside it.
+
+### 2026-12-01 01:25 UTC — Machine 5: P9 released defaults, pnu_spatial SLVR (Spatial) seed 10 — futility check: CONTINUES
+- Run (A57 item 1; `port.patch` only, their defaults: patch 7, K 1/128, 15 epochs, batch 64): debiaser 12.9 min (15 epochs, best clean-val
+  AUROC at epoch index 3), cleaning 1.8 min, ERM on cleaned data 5.6 min (15 epochs); peak 19.7 GB.
+- **Counter-shortcut-half AUROC 0.776** (clean half 0.967; aligned-test shortcut half 0.981) vs published 0.93 → gap −0.154; A59 futility
+  threshold 0.68 → **not futile; seeds 11, 12 and then the other two variants run** (A59). (A49 configuration on the same setting: 0.031.)
+- Lung template rebuilt (A51 recipe, PSPNet on this machine): **identical to the committed one** (25,645 px, area fraction 0.5111; PNG and
+  both summaries bit-identical) — A60 (1) not triggered. Our renders vs their loader: max |diff| = 0 on every image of fit / val /
+  test_counter for pnu_spatial, pnu_spectral, pnu_both and pnu_spatial_loc (A51 re-verification).
+- Synthetic patch-index test (A57 item 2): passes for patch 7 and 14 (a mark in patch k is at patchify index k and is the patch their
+  `perform_spatial_debiasing` masks). Port review written (`results/replication/silverlining/port_review.md`).
+- Side-by-side GPU jobs measured: a DINOv2 feature job beside the patch-7 debiaser raised its epoch from 41 s to 56 s (+35 %) → not
+  allowed (A60); GPU jobs run one at a time, CPU-only checks beside them are capped at 2 threads (42–44 s, within 10 %).
+- Spend US$0.45 at 01:24. Measured cost of one released-defaults Spatial variant run ≈ 20 min ≈ US$0.20. Protected reserve (location
+  runs + arms + diagnostics) ≈ US$2.5. Chain: `scripts/replication/m5_p9_master.sh` (item 6 → diagnostics → item 8 → item 9 → item 10).
