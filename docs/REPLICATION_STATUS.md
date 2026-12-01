@@ -2204,3 +2204,12 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - **Counter-shortcut-half AUROC 0.740** (clean half 0.941) vs published 0.97 → gap −0.230; futility threshold 0.72 → **not futile** (A59):
   seeds 11, 12 and the other two variants run. (A49 configuration: 0.582 ± 0.004.) Spend US$0.63 at 01:42.
 - Next: pnu_both SLVR (Both) seed 10 (spectral debiaser → clean → spatial debiaser on the spectrally cleaned data → clean → ERM).
+
+### 2026-12-01 02:15 UTC — Machine 5: P9 released defaults, pnu_both SLVR (Both) seed 10 — FAILED BY FUTILITY AFTER 1 SEED (A59)
+- Spectral debiaser 11.2 min → clean 1.8 min → spatial debiaser on the spectrally cleaned data 10.7 min → clean 1.8 min → ERM 5.5 min.
+- **Counter-shortcut-half AUROC 0.0008** (clean half 0.900; aligned-test shortcut half 1.000) vs published 0.94; threshold 0.69 →
+  **released defaults on pnu_both: failed by futility after 1 seed**; seeds 11, 12 and the other two variants on pnu_both are skipped
+  (A59). Decision recorded in `/workspace/logs/p9m5/decisions.jsonl` (summarised in gates.json at the end).
+- Item 6 continues (A59): pnu_spatial SLVR (Spatial) seeds 11, 12 → pnu_spectral SLVR (Spectral) seeds 11, 12 → the other two variants
+  of both surviving settings, seeds 10–12. Spend US$0.93 at 02:14; projection: item 6 ≈ 6.5 GPU-h more, items 8–10 ≈ 5 h → total
+  ≈ US$7.5 at the end (cap US$15).
