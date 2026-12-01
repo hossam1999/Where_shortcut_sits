@@ -2300,3 +2300,12 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   the queue's retry loop (`git merge --abort`) could not resolve; seed 4, the gate and the checklist were committed locally but not
   pushed. Resolved by keeping both sides (no text lost) and pushed; this clone now uses a local `merge=union` attribute for this
   file (`.git/info/attributes`, not committed) so appended sections from different machines merge automatically.
+
+### 2026-12-01 08:43 UTC — Machine 5: item 9 (A49 pnu_both) FAILED BY FUTILITY; items 6, 8, 9 complete
+- **A49 pnu_both SLVR (Both) seed 10:** A49 spectral debiaser (shared with item 8) → released cleaning → spatial debiaser → cleaning → ERM:
+  **counter-shortcut AUROC 0.0087** vs 0.94, threshold 0.69 → **failed by futility after 1 seed** (A59). The missing A49 pnu_spectral
+  Both seed 12 is not run (A59 item 4).
+- **pnu_both: all three configurations failed by futility after 1 seed** (released defaults 0.0008, A52 paper version 0.0027, A49 0.0087).
+- Spend US$4.67. Next (chain): diagnostics of the A49 / A52 debiasers → item 10 (location: released defaults SLVR (Both), the highest
+  3-seed mean clean-validation AUROC on pnu_spatial, 0.9838; ERM; seeds 10–12) → arms b, c, d → corner ERM at the same defaults → gates,
+  arm a, heads, comparison, location table. ETA ≈ 12:30–13:00 UTC; projection ≈ US$7.
