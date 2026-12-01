@@ -1,5 +1,5 @@
 method,n_seeds,seeds,corner,inside,crossover,ci95_lo,ci95_hi,p_boot_two_sided,seed_crossovers
-ERM (their code),3,"10,11,12",0.008606,0.000058,0.008547,-0.000205,0.027837,0.256600,"[0.0003, -0.0002, 0.0255]"
+"ERM (their code) — corner runs at the released defaults added by machine 5, not registered",3,"10,11,12",0.008606,0.000058,0.008547,-0.000205,0.027837,0.256600,"[0.0003, -0.0002, 0.0255]"
 SilverLining SLVR (Both) (rd),3,"10,11,12",0.081717,0.059781,0.021936,-0.131119,0.182763,0.740800,"[0.0084, 0.1999, -0.1425]"
 "ROI masking alone (DINOv2 + linear head, template-masked)",1,all,0.989603,0.511183,0.478420,0.414146,0.543733,0.000100,[0.4784]
 "reference: DINOv2 + linear head, unmasked",1,all,0.717063,0.675564,0.041499,0.022950,0.060606,0.000100,[0.0415]

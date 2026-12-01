@@ -62,12 +62,17 @@ def their_scores(st, cfg, method):
     return {int(k): g.set_index("img_idx").sort_index() for k, g in s.groupby("seed")}
 
 
-def main():
+SEC = "secondary, per-image PSPNet masks, no verdict"
+
+
+def main(roi="template"):
+    sx = "" if roi == "template" else "_pi"
     ch = choice(); cfg_c = ch["cfg"]; cfg_i = {"a49": "loc", "rd": "rdloc"}[cfg_c]
     export_loc(cfg_i)
     vname = {"spatial": "SLVR (Spatial)", "spectral": "SLVR (Spectral)", "spectral_then_spatial": "SLVR (Both)"}[ch["variant"]]
     rows, out = [], {"chosen_configuration": ch}
-    pairs = [("ERM", "ERM", "ERM (their code)"), (vname, vname, f"SilverLining {vname} ({cfg_c})")]
+    erm = "ERM (their code)" + (" — corner runs at the released defaults added by machine 5, not registered" if cfg_c == "rd" else "")
+    pairs = [("ERM", "ERM", erm), (vname, vname, f"SilverLining {vname} ({cfg_c})")]
     for mc, mi, label in pairs:
         C, I = their_scores("pnu_spatial", cfg_c, mc), their_scores("pnu_spatial_loc", cfg_i, mi)
         per = {}
@@ -77,7 +82,7 @@ def main():
             per[s] = (c.index[h].astype(str).tolist(), c.label.values[h], c.score.values[h], i.score.values[h])
         rows.append((label, per))
     for arm, label in ARMS:
-        fc, fi = RES / "arms/scores_pnu_spatial.csv.gz", RES / "arms/scores_pnu_spatial_loc.csv.gz"
+        fc, fi = RES / f"arms/scores_pnu_spatial{sx}.csv.gz", RES / f"arms/scores_pnu_spatial_loc{sx}.csv.gz"
         if not (fc.exists() and fi.exists()):
             continue
         C, I = pd.read_csv(fc), pd.read_csv(fi); C, I = C[C.method == arm], I[I.method == arm]
@@ -88,7 +93,7 @@ def main():
             c = C[C.seed.astype(str) == s].set_index("img_idx").sort_index(); i = I[I.seed.astype(str) == s].set_index("img_idx").loc[c.index]
             h = c.bias_label.values != 0
             per[s] = (c.index[h].astype(str).tolist(), c.label.values[h], c.score.values[h], i.score.values[h])
-        rows.append((label, per))
+        rows.append((label if roi == "template" else label.replace("template-masked", "per-image-PSPNet-masked"), per))
     T = []
     for label, per in rows:
         if not per:
@@ -97,9 +102,16 @@ def main():
         T.append({"method": label, "n_seeds": len(per), "seeds": ",".join(map(str, per)), "corner": r["ours_mean"], "inside": r["theirs_mean"],
                   "crossover": r["delta"], "ci95_lo": r["ci95_lo"], "ci95_hi": r["ci95_hi"], "p_boot_two_sided": r["p_boot_two_sided"],
                   "seed_crossovers": json.dumps([round(x, 4) for x in r["seed_deltas"]])})
-    D = pd.DataFrame(T); D.to_csv(RES / "location.csv", index=False, float_format="%.6f")
-    out["rows"] = D.to_dict("records"); (RES / "location.json").write_text(json.dumps(out, indent=1, default=float))
-    M = ["# P9 location variant — corner vs inside the lungs (machine 5; A47, A51, A59 item 5)", "",
+    D = pd.DataFrame(T); D.to_csv(RES / f"location{sx}.csv", index=False, float_format="%.6f")
+    out["roi"] = roi if roi == "template" else SEC
+    out["rows"] = D.to_dict("records"); (RES / f"location{sx}.json").write_text(json.dumps(out, indent=1, default=float))
+    if roi != "template":
+        M = ["", f"## SECONDARY — {SEC} (A51)", "",
+             "The same table with each image's own PSPNet lung mask (empty mask -> whole image) for the masked methods (ROI masking alone, "
+             "arms a-d); ERM, SilverLining and the unmasked reference do not use a ROI and are repeated unchanged. No verdict (A51).", "",
+             "| method | seeds | corner | inside | crossover [corner − inside] (95 % CI) |", "|---|---|---|---|---|"]
+    else:
+        M = ["# P9 location variant — corner vs inside the lungs (machine 5; A47, A51, A59 item 5)", "",
          "Counter-shortcut-half AUROC of test_counter (312 images). Corner = their pnu_spatial; inside = pnu_spatial_loc (the same letters, "
          "font and size at the A51 template's lung centroids: \"R\" (65.4, 111.9), \"L\" (164.7, 115.0)). Crossover = corner − inside, "
          "crossed seed × image bootstrap (10,000 replicates; one weight per image shared by both positions). Arms use the A51 template ROI.",
@@ -108,12 +120,21 @@ def main():
          "Descriptive (the pnu_spatial gate did not pass under any configuration, A47) unless gates.md says otherwise. A52 / A57 / A59 "
          "disclosures as in gates.md.", "",
          "| method | seeds | corner | inside | crossover [corner − inside] (95 % CI) |", "|---|---|---|---|---|"]
+        M[2:2] = ["## PRIMARY — A51 template ROI", ""]
     for t in T:
         if not t.get("n_seeds"):
             M.append(f"| {t['method']} | — | — | — | not available |"); continue
         M.append(f"| {t['method']} | {t['seeds']} | {t['corner']:.3f} | {t['inside']:.3f} | {t['crossover']:+.3f} [{t['ci95_lo']:+.3f}, {t['ci95_hi']:+.3f}] |")
-    (RES / "location.md").write_text("\n".join(M) + "\n"); print("\n".join(M))
+    if roi == "template":
+        (RES / "location.md").write_text("\n".join(M) + "\n")
+    else:
+        (RES / "location_pi.md").write_text("\n".join(M) + "\n")
+        with open(RES / "location.md", "a") as f:
+            f.write("\n".join(M) + "\n")
+    print("\n".join(M))
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--roi", default="template", choices=("template", "perimage"))
+    main(ap.parse_args().roi)

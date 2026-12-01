@@ -1,0 +1,10 @@
+{
+ "used_flags": [
+  "brightness"
+ ],
+ "empty_lung_mask_whole_image": {
+  "fit": 83,
+  "val": 9,
+  "test_counter": 1
+ }
+}

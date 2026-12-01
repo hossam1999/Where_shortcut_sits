@@ -458,7 +458,7 @@ debiasers learned the shortcut (e.g. pnu_spatial spatial debiaser, released defa
 attention on the letter patches (uniform 0.007; top-8 hits a letter in 7 of 20 validation images); in pnu_both the spatial debiaser trained on
 the spectrally cleaned images puts 0.004 there (below uniform) — it does not find the letters, which matches the failure of every "Both"
 run. Large seed variance of the released defaults on pnu_spatial (0.776 vs 0.041 / 0.010) with similar clean-validation AUROC (0.986 /
-0.980 / 0.980). Machine 3's per-epoch logs were not committed (only their selected values survive). Our renders equal their loader's input
+0.980 / 0.980) — reported as is, no exploratory follow-up (author's decision 2026-12-01). **Limitation:** machine 3's per-epoch logs were never committed and are lost (only their selected values survive), so per-epoch curves cover machine 5's runs only. Our renders equal their loader's input
 on every image (max |diff| 0); the rebuilt A51 lung template is bit-identical to the committed one.
 
 **Our arms vs SilverLining (second-tier, descriptive; `comparison.md`).** Target = the best configuration run by clean-validation AUROC (A57):
@@ -475,11 +475,11 @@ On pnu_spatial the corner letters lie outside the lung template, so masking alon
 
 **Location variant (thesis evidence; `location.md`).** Letters moved from the corner to the template's lung centroids; counter-shortcut-half
 AUROC, crossover = corner − inside [95 % CI]; SilverLining = released defaults Both (highest 3-seed mean clean-validation AUROC on
-pnu_spatial, 0.9838); ERM at the same defaults at both positions (new corner runs; their 3-seed mean selected clean-validation AUROC 0.9791 and counter-shortcut mean 0.009 equal machine 3's A49 ERM, which has the same seeds and recipe apart from 20 vs 15 epochs). Descriptive (no pnu_spatial gate passed).
+pnu_spatial, 0.9838); ERM at the same defaults at both positions (the corner ERM runs were **added by machine 5, not registered**; their 3-seed mean selected clean-validation AUROC 0.9791 and counter-shortcut mean 0.009 equal machine 3's A49 ERM, which has the same seeds and recipe apart from 20 vs 15 epochs). Descriptive (no pnu_spatial gate passed).
 
 | method | corner | inside | crossover |
 |---|---|---|---|
-| ERM (their code) | 0.009 | 0.000 | +0.009 [−0.000, +0.028] |
+| ERM (their code; corner runs at the released defaults **added by machine 5, not registered**) | 0.009 | 0.000 | +0.009 [−0.000, +0.028] |
 | SilverLining (Both, released defaults) | 0.082 | 0.060 | +0.022 [−0.131, +0.183] |
 | ROI masking alone (DINOv2 + linear head, template-masked) | 0.990 | 0.511 | **+0.478 [+0.414, +0.544]** |
 | reference: DINOv2 + linear head, unmasked | 0.717 | 0.676 | +0.041 [+0.023, +0.061] |
@@ -488,15 +488,35 @@ pnu_spatial, 0.9838); ERM at the same defaults at both positions (new corner run
 | **arm c: U-MtE (label-free; information-matched)** | 0.990 | **0.946** | +0.044 [+0.026, +0.064] |
 | arm d: EfficientNet-B0 + mask_cmc | 0.986 | 0.005 | +0.981 [+0.967, +0.992] |
 
-Reading: ROI masking works only while the shortcut is outside the ROI (it loses 0.48 when the letter moves inside); U-MtE keeps 0.946 inside
-the lungs. mask_cmc on a network trained on masked images (arm d) fails completely inside (0.005): the network trained with the letter in
-view encodes it in a way the within-class mean difference does not remove; on frozen DINOv2 features (arm b) it keeps 0.786.
+Observed: ROI masking works only while the shortcut is outside the ROI (it loses 0.48 when the letter moves inside); U-MtE keeps 0.946
+inside the lungs; mask_cmc keeps 0.786 on frozen DINOv2 features (arm b) but falls to 0.005 on the EfficientNet-B0 trained on masked images
+(arm d). *Interpretation (not tested; no exploratory work, author's decision 2026-12-01):* a network trained with the letter in view may
+encode it in directions that the within-class mean difference does not capture, so projecting out that difference leaves the shortcut in
+arm d's features.
+
+**SECONDARY — secondary, per-image PSPNet masks, no verdict (A51; run after the author's decision of 2026-12-01).** The same arms with
+each image's own PSPNet lung mask (empty → whole image) instead of the template; full tables in `location.md` and `comparison.md` (second
+sections), `location_pi.*`, `comparison_pi.*`, `arms/*_pi.*`.
+
+| location (counter-shortcut half) | corner | inside | crossover [95 % CI] |
+|---|---|---|---|
+| ROI masking alone (per-image masks) | 0.989 | 0.664 | +0.326 [+0.270, +0.382] |
+| arm a: mask_cmc on the SilverLining classifier | 0.874 | 0.355 | +0.519 [+0.252, +0.786] |
+| arm b: DINOv2 + mask_cmc | 0.986 | 0.831 | +0.155 [+0.117, +0.196] |
+| arm c: U-MtE | 0.989 | 0.817 | +0.172 [+0.130, +0.217] |
+| arm d: EfficientNet-B0 + mask_cmc | 0.983 | 0.071 | +0.912 [+0.880, +0.941] |
+
+(ERM, SilverLining and the unmasked reference use no ROI and are unchanged.) Arms vs SilverLining with per-image masks: a 0.874 / 0.770 /
+0.674, b 0.986 / 0.972 / 0.977, c 0.989 / 0.971 / 0.974, d 0.983 / 0.825 / 0.802 (pnu_spatial / pnu_spectral / pnu_both) vs 0.082 /
+0.706 / 0.009 — above the target everywhere, as with the template. No verdict.
 
 **Skipped runs (A59 / A60).** Released defaults pnu_both: seeds 11, 12 and the Spatial / Spectral variants (futility). A52: pnu_spatial (A59
 item 3); pnu_spectral seeds 11, 12 and other variants (futility); pnu_both seeds 11, 12 and other variants (futility). A49: pnu_both seeds
 11, 12 and the other variants (futility); pnu_spectral Both seed 12 (A59 item 4). No run skipped for budget; no memory block. One step hung
-(DataLoader deadlock before its first epoch) and was restarted from the start (A60 (4)); no run failed. Not run: the A51 secondary
-per-image-mask arms; arm a with machine 3's A49 networks (not kept). Spend (machine 5): ≈ US$6.4 of the US$15 cap.
+(DataLoader deadlock before its first epoch) and was restarted from the start (A60 (4)); no run failed. Added by machine 5, not
+registered: the corner ERM runs at the released defaults (pnu_spatial, seeds 10–12), used only for ERM's location crossover. Arm a uses
+the targets' networks trained on machine 5 (machine 3's A49 networks were not kept and no target needed them). The A51 secondary
+per-image-mask arms were run after the author's decision of 2026-12-01 (below). Spend (machine 5): see STATUS.
 
 ## Phase 5 — thyroid TN3K calipers (confirmatory; `docs/PREREGISTRATION_PHASE5.md`, approved 2026-11-20)
 72 networks (ERM ResNet-50d bases, arm d, RR-ClArC 3 λ × 3 layers chosen on val_clean, ISNet ImageNet init), folds 0–2, one

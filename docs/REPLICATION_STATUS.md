@@ -2365,5 +2365,19 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
   exploratory look at why mask_cmc fails on a network trained with the letter in view? (4) run the A51 secondary per-image-mask arms (≈ 20 min)?
   (5) machine 3's per-epoch P9 logs were never committed; only their selected values survive.
 
-**MACHINE 5 DONE - safe to destroy**
+**MACHINE 5 DONE - safe to destroy** (superseded: reopened at the author's request, see 12:40 UTC)
 
+### 2026-12-01 12:40 UTC — Machine 5: author's answers applied; A51 secondary arms done; P9 final
+Author's decisions (2026-12-01, on the 11:45 report): (1) seed sensitivity reported as is, no exploratory work; (2) no action; (3) no
+exploratory work, the arm-d reading written as an interpretation; (4) run the A51 secondary per-image-mask arms; (5) record the missing
+machine-3 per-epoch logs as a limitation. Applied:
+- **A51 secondary arms run** (`scripts/replication/m5_p9_secondary.sh`; arms b, c, d features, arm a for the same targets, heads; all
+  steps succeeded), labelled "secondary, per-image PSPNet masks, no verdict" in `location.md`, `comparison.md` (second sections) and § P9.
+  Location: ROI masking alone 0.989 → 0.664 (+0.326); U-MtE 0.989 → 0.817 (+0.172); arm b 0.986 → 0.831; arm a 0.874 → 0.355; arm d
+  0.983 → 0.071. Every arm stays above SilverLining in every setting.
+- `diagnostics.md`: a Limitations section (machine 3's per-epoch logs lost; machine 3's debiasers not kept; seed sensitivity reported as is).
+- § P9: the arm-d sentence is now marked as an interpretation (not tested); the corner ERM runs at the released defaults are labelled
+  **"added by machine 5, not registered"** in § P9, `location.md`, `gates.md` and the run ledger.
+- **Spend: ≈ US$6.9** (12.05 h × US$0.578 + ≈ US$0.04 bandwidth) of the US$15 cap. Nothing is running; no further work starts.
+
+**MACHINE 5 DONE - safe to destroy**

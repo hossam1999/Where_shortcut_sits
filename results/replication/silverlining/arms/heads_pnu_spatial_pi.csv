@@ -1,0 +1,9 @@
+setting,roi,arm,seed,flags,counter_shortcut_auroc,clean_half_auroc,all_auroc,mode,C,val_clean_auroc,C_edge
+pnu_spatial,perimage,b_dino518_mask_cmc,all,marker,0.986371,0.985530,0.985711,per_class,10.000000,0.997140,highest
+pnu_spatial,perimage,c_umte,all,marker,0.989341,0.986585,0.987826,none,1.000000,0.996711,
+pnu_spatial,perimage,mask_alone_dino518,all,marker,0.989254,0.987729,0.988188,none,1.000000,0.996782,
+pnu_spatial,perimage,plain_dino518,all,marker,0.717063,0.975325,0.863193,none,0.100000,0.990347,
+pnu_spatial,perimage,d_effb0_mask_cmc,all,marker,0.983313,0.985090,0.983552,pooled,1.000000,0.997998,
+pnu_spatial,perimage,a_slvr_mask_cmc,10,marker,0.866329,0.938248,0.905665,pooled,10.000000,0.980909,highest
+pnu_spatial,perimage,a_slvr_mask_cmc,11,marker,0.889175,0.909571,0.899890,pooled,10.000000,0.987344,highest
+pnu_spatial,perimage,a_slvr_mask_cmc,12,marker,0.865586,0.932002,0.898444,pooled,10.000000,0.976691,highest

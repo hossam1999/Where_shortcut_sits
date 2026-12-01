@@ -35,7 +35,7 @@ Metric: AUROC on the counter-shortcut half (312 images) of the 624-image counter
 | pnu_spatial | a49 | SLVR (Spatial) | 10,11,12 | 0.031 ± 0.052 | 0.93 | -0.899 | 0.927 | 0.9701 |
 | pnu_spatial | a49 | SLVR (Spectral) | 10,11,12 | 0.000 ± 0.000 | 0.93 | -0.930 | 0.915 | 0.9745 |
 | pnu_spatial | a49 | SLVR (Both) | 10,11,12 | 0.004 ± 0.005 | 0.95 | -0.946 | 0.931 | 0.9802 |
-| pnu_spatial | rd | ERM | 10,11,12 | 0.009 ± 0.015 | 0.02 | -0.011 | 0.925 | 0.9791 |
+| pnu_spatial | rd | ERM — added by machine 5, not registered (corner ERM for the location crossover) | 10,11,12 | 0.009 ± 0.015 | 0.02 | -0.011 | 0.925 | 0.9791 |
 | pnu_spatial | rd | SLVR (Spatial) | 10,11,12 | 0.276 ± 0.433 | 0.93 | -0.654 | 0.951 | 0.9818 |
 | pnu_spatial | rd | SLVR (Spectral) | 10,11,12 | 0.001 ± 0.000 | 0.93 | -0.929 | 0.926 | 0.9764 |
 | pnu_spatial | rd | SLVR (Both) | 10,11,12 | 0.082 ± 0.132 | 0.95 | -0.868 | 0.941 | 0.9838 |

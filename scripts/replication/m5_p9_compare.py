@@ -26,14 +26,18 @@ def target_scores(st, cfg, method):
     return {int(k): g.set_index("img_idx").sort_index() for k, g in s.groupby("seed")}
 
 
-def main():
+SEC = "secondary, per-image PSPNet masks, no verdict"
+
+
+def main(roi="template"):
+    sx = "" if roi == "template" else "_pi"
     G = json.loads((RES / "gates.json").read_text())
     rows, reps, notes = [], {}, []
     for st, v in G["setting_verdict"].items():
         if not v.get("target_cfg"):
             notes.append(f"{st}: no SilverLining run, no comparison"); continue
         T = target_scores(st, v["target_cfg"], v["target_variant"])
-        af = RES / "arms" / f"scores_{st}.csv.gz"
+        af = RES / "arms" / f"scores_{st}{sx}.csv.gz"
         if not af.exists():
             notes.append(f"{st}: arms not computed"); continue
         ar = pd.read_csv(af); ar = ar[ar.bias_label != 0]
@@ -58,8 +62,9 @@ def main():
     df = pd.DataFrame(rows)
     if df.empty:
         print("no comparisons", notes); return
-    fam = df.reproduced
-    df["in_holm_family"] = fam; df["p_holm"] = np.nan; df["holm_ci_lo"] = np.nan; df["holm_ci_hi"] = np.nan; df["verdict"] = "descriptive (second-tier)"
+    fam = df.reproduced & (roi == "template")
+    df["in_holm_family"] = fam; df["p_holm"] = np.nan; df["holm_ci_lo"] = np.nan; df["holm_ci_hi"] = np.nan
+    df["verdict"] = "descriptive (second-tier)" if roi == "template" else SEC
     if fam.any():
         df.loc[fam, "p_holm"] = holm(df.loc[fam, "p_boot_two_sided"].tolist())
         sub = df[fam].copy(); sub["rank"] = sub.p_boot_two_sided.rank(method="first").astype(int); m = len(sub)
@@ -67,10 +72,17 @@ def main():
             arr = replicates(reps[(r.setting, r.arm)]); al = 0.05 / (m - r["rank"] + 1)
             df.loc[i, ["holm_ci_lo", "holm_ci_hi"]] = [float(np.quantile(arr, al / 2)), float(np.quantile(arr, 1 - al / 2))]
             df.loc[i, "verdict"] = "beaten" if beaten(r.to_dict(), df.loc[i, "p_holm"]) else "not beaten"
-    df.to_csv(RES / "comparison.csv", index=False, float_format="%.6f")
-    (RES / "comparison.json").write_text(json.dumps({"disclosure": G["disclosure"], "setting_verdict": G["setting_verdict"],
+    df.to_csv(RES / f"comparison{sx}.csv", index=False, float_format="%.6f")
+    (RES / f"comparison{sx}.json").write_text(json.dumps({"disclosure": G["disclosure"], "setting_verdict": G["setting_verdict"],
                                                      "rows": df.to_dict("records"), "notes": notes}, indent=1, default=float))
-    L = ["# P9 — our arms vs SilverLining (machine 5; A47, A51, A57)", "", G["disclosure"], "",
+    if roi != "template":
+        L = ["", f"## SECONDARY — {SEC} (A51)", "",
+             "The same comparison with each image's own PSPNet lung mask (left ∪ right, p > 0.5; an empty mask falls back to the whole image) "
+             "instead of the fixed template. A51: the per-image masks depend on the diagnosis (opacified lung left out, empty masks), so this "
+             "analysis carries no verdict.", ""]
+    else:
+        L = ["# P9 — our arms vs SilverLining (machine 5; A47, A51, A57)", "", G["disclosure"], "", "## PRIMARY — A51 template ROI", ""]
+    L += [
          "Counter-shortcut-half AUROC of test_counter (312 images; A49). Target per setting (A57): the passing configuration's best variant, "
          "else (second-tier, descriptive) the best configuration run (gates.md). Crossed seed × image bootstrap, 10,000 replicates; arm a "
          f"paired seed by seed, arms b–d (one run) with every target seed. Holm family = comparisons in reproduced settings ({int(fam.sum())}). "
@@ -82,8 +94,16 @@ def main():
         L.append(f"| {r.setting} ({'reproduced' if r.reproduced else 'not reproduced'}) | {r.target} (seeds {r.target_seeds}) | {r.label} | "
                  f"{r.ours_mean:.3f} | {r.theirs_mean:.3f} | {r.delta:+.3f} [{r.ci95_lo:+.3f}, {r.ci95_hi:+.3f}] | {hp} | {hc} | {r.verdict} |")
     L += ["", "Notes:"] + [f"- {n}" for n in notes]
-    (RES / "comparison.md").write_text("\n".join(L) + "\n"); print("\n".join(L))
+    if roi == "template":
+        (RES / "comparison.md").write_text("\n".join(L) + "\n")
+    else:
+        (RES / "comparison_pi.md").write_text("\n".join(L) + "\n")
+        with open(RES / "comparison.md", "a") as f:
+            f.write("\n".join(L) + "\n")
+    print("\n".join(L))
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--roi", default="template", choices=("template", "perimage"))
+    main(ap.parse_args().roi)

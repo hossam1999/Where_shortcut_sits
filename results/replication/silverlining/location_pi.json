@@ -1,0 +1,108 @@
+{
+ "chosen_configuration": {
+  "cfg": "rd",
+  "variant": "spectral_then_spatial",
+  "n_seeds": 3,
+  "mean_val": 0.9838409821192423,
+  "source": "this machine"
+ },
+ "roi": "secondary, per-image PSPNet masks, no verdict",
+ "rows": [
+  {
+   "method": "ERM (their code) \u2014 corner runs at the released defaults added by machine 5, not registered",
+   "n_seeds": 3,
+   "seeds": "10,11,12",
+   "corner": 0.008605626419709942,
+   "inside": 5.824451045488962e-05,
+   "crossover": 0.008547381909255051,
+   "ci95_lo": -0.00020483290783380377,
+   "ci95_hi": 0.027837166750932986,
+   "p_boot_two_sided": 0.2566,
+   "seed_crossovers": "[0.0003, -0.0002, 0.0255]"
+  },
+  {
+   "method": "SilverLining SLVR (Both) (rd)",
+   "n_seeds": 3,
+   "seeds": "10,11,12",
+   "corner": 0.08171704816821014,
+   "inside": 0.05978070941813734,
+   "crossover": 0.02193633875007281,
+   "ci95_lo": -0.13111912032723552,
+   "ci95_hi": 0.18276310195614184,
+   "p_boot_two_sided": 0.7408,
+   "seed_crossovers": "[0.0084, 0.1999, -0.1425]"
+  },
+  {
+   "method": "ROI masking alone (DINOv2 + linear head, per-image-PSPNet-masked)",
+   "n_seeds": 1,
+   "seeds": "all",
+   "corner": 0.9892538878210728,
+   "inside": 0.6636816355058536,
+   "crossover": 0.32557225231521925,
+   "ci95_lo": 0.27004755846764544,
+   "ci95_hi": 0.3820987076648842,
+   "p_boot_two_sided": 0.0001,
+   "seed_crossovers": "[0.3256]"
+  },
+  {
+   "method": "reference: DINOv2 + linear head, unmasked",
+   "n_seeds": 1,
+   "seeds": "all",
+   "corner": 0.7170627293377599,
+   "inside": 0.675563515638651,
+   "crossover": 0.04149921369910892,
+   "ci95_lo": 0.022950245056616577,
+   "ci95_hi": 0.06060637159775096,
+   "p_boot_two_sided": 0.0001,
+   "seed_crossovers": "[0.0415]"
+  },
+  {
+   "method": "arm a: mask_cmc on the SilverLining classifier",
+   "n_seeds": 3,
+   "seeds": "10,11,12",
+   "corner": 0.8736967790785718,
+   "inside": 0.3550294134777798,
+   "crossover": 0.5186673656007922,
+   "ci95_lo": 0.25178950396328836,
+   "ci95_hi": 0.7864446662762531,
+   "p_boot_two_sided": 0.0001,
+   "seed_crossovers": "[0.7983, 0.5197, 0.2379]"
+  },
+  {
+   "method": "arm b: DINOv2 + mask_cmc",
+   "n_seeds": 1,
+   "seeds": "all",
+   "corner": 0.9863707845535559,
+   "inside": 0.8310326751703652,
+   "crossover": 0.1553381093831907,
+   "ci95_lo": 0.11685034700998012,
+   "ci95_hi": 0.19645892381121086,
+   "p_boot_two_sided": 0.0001,
+   "seed_crossovers": "[0.1553]"
+  },
+  {
+   "method": "arm c: U-MtE (label-free; information-matched)",
+   "n_seeds": 1,
+   "seeds": "all",
+   "corner": 0.9893412545867551,
+   "inside": 0.8174471431067621,
+   "crossover": 0.171894111479993,
+   "ci95_lo": 0.12962927595280538,
+   "ci95_hi": 0.2167194186077351,
+   "p_boot_two_sided": 0.0001,
+   "seed_crossovers": "[0.1719]"
+  },
+  {
+   "method": "arm d: EfficientNet-B0 + mask_cmc",
+   "n_seeds": 1,
+   "seeds": "all",
+   "corner": 0.9833129477546741,
+   "inside": 0.07137864756246724,
+   "crossover": 0.9119343001922069,
+   "ci95_lo": 0.8797488776655444,
+   "ci95_hi": 0.9411899469358856,
+   "p_boot_two_sided": 0.0001,
+   "seed_crossovers": "[0.9119]"
+  }
+ ]
+}

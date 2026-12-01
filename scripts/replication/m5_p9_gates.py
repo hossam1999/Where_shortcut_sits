@@ -162,7 +162,8 @@ def main():
           "|---|---|---|---|---|---|---|---|---|"]
     for _, t in T.sort_values(["setting", "cfg"]).iterrows():
         sd = "" if pd.isna(t.counter_sd) else f" ± {t.counter_sd:.3f}"
-        M.append(f"| {t.setting} | {t.cfg} | {t.method} | {t.seeds} | {t.counter_mean:.3f}{sd} | {t.published:.2f} | {t.gap:+.3f} | "
+        lab = t.method + (" — added by machine 5, not registered (corner ERM for the location crossover)" if (t.cfg == "rd" and t.method == "ERM") else "")
+        M.append(f"| {t.setting} | {t.cfg} | {lab} | {t.seeds} | {t.counter_mean:.3f}{sd} | {t.published:.2f} | {t.gap:+.3f} | "
                  f"{t.clean_half_mean:.3f} | {t.val_clean_mean:.4f} |")
     M += ["", "## Configurations", ""] + [f"- **{k}**: {v}" for k, v in CFG_LABEL.items()]
     M += ["", "## Skipped / failed runs (A59, A60)", ""] + ([f"- {json.dumps(s)}" for s in skipped] or ["- none recorded by the queue (see STATUS for runs not in the order)"])

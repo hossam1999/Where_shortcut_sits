@@ -6,9 +6,10 @@
   "mean_val": 0.9838409821192423,
   "source": "this machine"
  },
+ "roi": "template",
  "rows": [
   {
-   "method": "ERM (their code)",
+   "method": "ERM (their code) \u2014 corner runs at the released defaults added by machine 5, not registered",
    "n_seeds": 3,
    "seeds": "10,11,12",
    "corner": 0.008605626419709942,

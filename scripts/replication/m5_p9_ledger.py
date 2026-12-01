@@ -42,7 +42,8 @@ def main():
          "rd = released defaults, a49 = paper settings, a52 = paper cleaning, loc / rdloc = location variant.", "",
          "| finished (UTC) | cfg | setting | seed | method | selected clean-val AUROC | counter | clean | final-stage min |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        M.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]:.4f} | {r[6]:.4f} | {r[7]:.4f} | {r[8]:.1f} |")
+        lab = r[4] + (" — added by machine 5, not registered" if (r[1] == "rd" and r[4] == "ERM") else "")
+        M.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {lab} | {r[5]:.4f} | {r[6]:.4f} | {r[7]:.4f} | {r[8]:.1f} |")
     dec = [json.loads(x) for x in open(L / "decisions.jsonl")] if (L / "decisions.jsonl").exists() else []
     M += ["", "## Queue decisions (A59 futility, A60 budget / crash / memory)", ""] + [f"- {json.dumps(d)}" for d in dec]
     (ROOT / "results/replication/silverlining/m5_run_ledger.md").write_text("\n".join(M) + "\n"); print("\n".join(M[-len(dec) - 4 - len(rows):-len(dec) - 3]))

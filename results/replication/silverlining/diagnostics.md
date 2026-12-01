@@ -157,3 +157,9 @@ Machine 3's runs (A49 configuration; per-epoch logs were not committed and are l
 ## 5. Renders vs their loader (A51 re-verification)
 
 Every image of fit / val / test_counter for pnu_spatial, pnu_spectral, pnu_both, pnu_spatial_loc (23424 images): max |difference| of the network input = 0.0.
+
+## Limitations
+
+- **Machine 3's per-epoch logs are missing.** The per-epoch clean-validation AUROC of machine 3's runs (A49 configuration: pnu_spatial, all four methods × seeds 10-12; pnu_spectral ERM, Spatial, Spectral × seeds 10-12 and Both × seeds 10-11) cannot be reported: their logs (`logs_machine3/`) were never committed and were lost when machine 3 was destroyed. Only each run's selected value (best clean-validation AUROC, from best.pth via the committed gate files) survives, so A57 item 2's per-epoch curve and selected epoch are given for machine 5's runs only (author's decision 2026-12-01: recorded as a limitation).
+- Machine 3's debiasers were not kept either, so the debiaser diagnostics (section 1) cover the debiasers trained on machine 5 only.
+- Released-defaults pnu_spatial shows a large seed sensitivity (SLVR (Spatial) 0.776 / 0.041 / 0.010 at selected clean-validation AUROC 0.986 / 0.980 / 0.980); reported as is, no exploratory follow-up (author's decision 2026-12-01).
