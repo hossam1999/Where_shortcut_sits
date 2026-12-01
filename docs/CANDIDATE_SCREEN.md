@@ -160,3 +160,15 @@ The trainer and scorer read a hard-coded local copy of `isic_bias.csv` and requi
 Watch-list updates. [SCORE v2](https://arxiv.org/abs/2605.13340v2) is dated 2026-11-13 and identifies itself as a preprint. A peer-reviewed venue remains UNVERIFIED. [Müller and Berens](https://arxiv.org/abs/2602.18502) still cite arXiv for the scientific results in the [released code](https://github.com/berenslab/medical-shortcut-mitigation). A peer-reviewed publication remains UNVERIFIED. Both were already screened above.
 
 **P12: no eligible target (A63).** No scorecard applies because no additional candidate cleared eligibility.
+
+### P12 deeper screen and correction to row 38 (2026-12-02)
+
+**Jin and Ghassemi, CHIL 2025, PMLR 287:844–861.** The previous rejection for missing folds was incorrect. At [commit 0f17653](https://github.com/QixuanJin99/dermoscopic_artifacts/blob/0f176536697cfd0887a85cea9ad3b328f4f7c961/dermatology_melanoma_classification.ipynb), notebook cells 10–11 implement shuffled five-fold KFold with random_state=42. Cells 20 and 23 train and score the same checkpoint naming scheme. Using the public semicolon-delimited Bissoto CSV at f93c865 in its original row order, the reconstruction gives 519/519/519/519/518 test images. All ten image IDs and test-fold assignments visible in the authors' saved dataframe output agree after normalizing filename extensions. The notebook does not print the intervening IDs. These are metadata checks only.
+
+The feasible published scientific comparison is Table 1, ISIC lesion-only ResNet-50, 0.746 ± 0.040 AUROC, beside whole-image 0.792 ± 0.024. This is a five-fold ROI baseline on ordinary held-out images. The paper's proposed diffusion method inserts artifacts for evaluation. Its Table 4 concerns PH2 perturbations, whose exact generated images remain UNVERIFIED. A win on Table 1 would establish a difference on ordinary ISIC classification only. No formal P12 mitigation target cleared this deeper screen.
+
+| Lead | Verdict |
+|---|---|
+| Le et al., *Out of Spuriousity*, TMLR 2025 (row 35 correction) | Section 6 and Table 2 do include dermoscopy. PruSC scores 75.1 ± 1.7% worst-group accuracy over five runs. Already screened under A63. Inspected aix-group/prusc @ 8264fdc: the ISIC loader expects a local multi_groups image tree and split metadata. Exact Table 8 inputs remain UNVERIFIED. |
+| Yang et al., *Attribution-Guided Model Rectification*, CVPR 2026 | Table 6 studies ISIC colored patches. Its n=10 counts manually cleansed samples. Training-seed count, SD and released code for this table remain UNVERIFIED. |
+| Fazla and Hashemi, UAI 2026 | Discovery lead only. The proceedings record establishes publication. An eligible medical target table and its code remain UNVERIFIED. |
