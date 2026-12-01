@@ -1,0 +1,149 @@
+diff --git a/data/skin_dataset.py b/data/skin_dataset.py
+index 4af24e0..6491f48 100644
+--- a/data/skin_dataset.py
++++ b/data/skin_dataset.py
+@@ -24,7 +24,7 @@ class SkinDataset(ConfounderDataset):
+         self.model_type = model_type
+         print(confounder_names)
+         # Read in attributes
+-        self.attrs_df = pd.read_csv('/artifact-generalization-skin/isic_inferred_wocarcinoma.csv')
++        self.attrs_df = pd.read_csv(os.path.join(os.environ['BISSOTO_ROOT'], 'isic_inferred_wocarcinoma.csv'))  # port: path
+         self.data = pd.read_csv(self.root_csv)
+         self.attrs_df = self.attrs_df[self.attrs_df['image'].isin(self.data['image'])]
+ 
+diff --git a/run_expt.py b/run_expt.py
+index cad331d..e093531 100644
+--- a/run_expt.py
++++ b/run_expt.py
+@@ -170,7 +170,7 @@ def main(cfg):
+     elif args.shift_type == 'label_shift_step':
+         train_data, val_data = prepare_data(args, train=True)
+ 
+-    loader_kwargs = {'batch_size':args.batch_size, 'num_workers':4, 'pin_memory':True}
++    loader_kwargs = {'batch_size':args.batch_size, 'num_workers':int(os.environ.get('BISSOTO_WORKERS', 4)), 'pin_memory':True}  # port: workers (engineering)
+     train_loader = train_data.get_loader(train=True, reweight_groups=args.reweight_groups, **loader_kwargs)
+     val_loader = val_data.get_loader(train=False, reweight_groups=None, **loader_kwargs)
+     if test_data is not None:
+diff --git a/train.py b/train.py
+index 6478c96..ce6bc71 100644
+--- a/train.py
++++ b/train.py
+@@ -81,6 +81,8 @@ def run_epoch(epoch, model, optimizer, loader, loss_computer, logger, csv_logger
+         all_labels = np.array(all_labels)
+         auc = roc_auc_score(all_labels, all_preds[:, 1])
+         print('Epoch: ' + str(epoch) + ' -- AUC: ', str(auc))
++        if (not is_training) and os.environ.get('BISSOTO_DUMP') and len(all_labels) > 100000:  # port: logging only (the 50-replica test pass)
++            np.savez(os.environ['BISSOTO_DUMP'], prob1=all_preds[:, 1], label=all_labels, auc=auc)
+ 
+         if (not is_training) or loss_computer.batch_count > 0:
+             csv_logger.log(epoch, batch_idx, loss_computer.get_stats(model, args))
+@@ -274,56 +276,61 @@ def train(model, criterion, dataset,
+ 
+     # Test for Skin
+     if args.dataset == 'Skin':
+-        test_ds_atlas_clin = CSVDataset('/artifact-generalization-skin/datasets/edraAtlas', '/artifact-generalization-skin/datasets/edraAtlas/atlas-clinical-all.csv', 'image', 'label', transform=get_transform_skin(False), add_extension='.jpg')
+-        test_ds_atlas_derm = CSVDataset('/artifact-generalization-skin/datasets/edraAtlas', '/artifact-generalization-skin/datasets/edraAtlas/atlas-dermato-all.csv', 'image', 'label',transform=get_transform_skin(False), add_extension='.jpg')
+-        test_ds_ph2 = CSVDataset('/artifact-generalization-skin/datasets/ph2images/', '/artifact-generalization-skin/datasets/ph2images/ph2.csv', 'image', 'label',transform=get_transform_skin(False), add_extension='.jpg')
+-        test_ds_padufes = CSVDataset('/artifact-generalization-skin/datasets/pad-ufes/', '/artifact-generalization-skin/datasets/pad-ufes/padufes-test-wocarc.csv', 'img_id', 'label',transform=get_transform_skin(False), add_extension=None)
+-
++        if os.environ.get('BISSOTO_OOD', '0') == '1':  # port: OOD sets not on this machine (not part of the target)
++            test_ds_atlas_clin = CSVDataset('/artifact-generalization-skin/datasets/edraAtlas', '/artifact-generalization-skin/datasets/edraAtlas/atlas-clinical-all.csv', 'image', 'label', transform=get_transform_skin(False), add_extension='.jpg')
++            test_ds_atlas_derm = CSVDataset('/artifact-generalization-skin/datasets/edraAtlas', '/artifact-generalization-skin/datasets/edraAtlas/atlas-dermato-all.csv', 'image', 'label',transform=get_transform_skin(False), add_extension='.jpg')
++            test_ds_ph2 = CSVDataset('/artifact-generalization-skin/datasets/ph2images/', '/artifact-generalization-skin/datasets/ph2images/ph2.csv', 'image', 'label',transform=get_transform_skin(False), add_extension='.jpg')
++            test_ds_padufes = CSVDataset('/artifact-generalization-skin/datasets/pad-ufes/', '/artifact-generalization-skin/datasets/pad-ufes/padufes-test-wocarc.csv', 'img_id', 'label',transform=get_transform_skin(False), add_extension=None)
++
++            shuffle = False
++            data_sampler = None
++            num_workers = int(os.environ.get('BISSOTO_WORKERS', 8))  # port: workers (engineering)
++            REPLICAS = 50
++            dataloaders_atlas_dermato = {
++                'val': DataLoader(AugmentOnTest(test_ds_atlas_derm, REPLICAS), batch_size=REPLICAS,
++                                        shuffle=shuffle, num_workers=num_workers,
++                                        sampler=data_sampler, pin_memory=True)
++            }
++            dataloaders_atlas_clin = {
++                'val': DataLoader(AugmentOnTest(test_ds_atlas_clin, REPLICAS), batch_size=REPLICAS,
++                                        shuffle=shuffle, num_workers=num_workers,
++                                        sampler=data_sampler, pin_memory=True)
++            }
++            dataloaders_ph2 = {
++                'val': DataLoader(AugmentOnTest(test_ds_ph2, REPLICAS), batch_size=REPLICAS,
++                                        shuffle=shuffle, num_workers=num_workers,
++                                        sampler=data_sampler, pin_memory=True)
++            }
++            dataloaders_padufes = {
++                'val': DataLoader(AugmentOnTest(test_ds_padufes, REPLICAS), batch_size=REPLICAS,
++                                        shuffle=shuffle, num_workers=num_workers,
++                                        sampler=data_sampler, pin_memory=True)
++            }
++
++            atlas_dermato_auc = run_eval(
++                    epoch, model,
++                    dataloaders_atlas_dermato['val'],
++                    args)
++            atlas_clin_auc = run_eval(
++                    epoch, model,
++                    dataloaders_atlas_clin['val'],
++                    args)
++            ph2_auc = run_eval(
++                    epoch, model,
++                    dataloaders_ph2['val'],
++                    args)
++            padufes_auc = run_eval(
++                    epoch, model,
++                    dataloaders_padufes['val'],
++                    args)
++            metrics_ood = {'atlas_dermato/auc': atlas_dermato_auc,  'atlas_clin/auc': atlas_clin_auc,  'ph2/auc': ph2_auc, 'padufes/auc': padufes_auc}
++            print(metrics_ood)
++            wandb.log(metrics_ood, commit=True)
++
++        num_workers = int(os.environ.get('BISSOTO_WORKERS', 8))  # port: workers (engineering)
++        REPLICAS = 50
+         shuffle = False
+         data_sampler = None
+-        num_workers = 8
+-        REPLICAS = 50
+-        dataloaders_atlas_dermato = {
+-            'val': DataLoader(AugmentOnTest(test_ds_atlas_derm, REPLICAS), batch_size=REPLICAS,
+-                                    shuffle=shuffle, num_workers=num_workers,
+-                                    sampler=data_sampler, pin_memory=True)
+-        }
+-        dataloaders_atlas_clin = {
+-            'val': DataLoader(AugmentOnTest(test_ds_atlas_clin, REPLICAS), batch_size=REPLICAS,
+-                                    shuffle=shuffle, num_workers=num_workers,
+-                                    sampler=data_sampler, pin_memory=True)
+-        }
+-        dataloaders_ph2 = {
+-            'val': DataLoader(AugmentOnTest(test_ds_ph2, REPLICAS), batch_size=REPLICAS,
+-                                    shuffle=shuffle, num_workers=num_workers,
+-                                    sampler=data_sampler, pin_memory=True)
+-        }
+-        dataloaders_padufes = {
+-            'val': DataLoader(AugmentOnTest(test_ds_padufes, REPLICAS), batch_size=REPLICAS,
+-                                    shuffle=shuffle, num_workers=num_workers,
+-                                    sampler=data_sampler, pin_memory=True)
+-        }
+-
+-        atlas_dermato_auc = run_eval(
+-                epoch, model,
+-                dataloaders_atlas_dermato['val'],
+-                args)
+-        atlas_clin_auc = run_eval(
+-                epoch, model,
+-                dataloaders_atlas_clin['val'],
+-                args)
+-        ph2_auc = run_eval(
+-                epoch, model,
+-                dataloaders_ph2['val'],
+-                args)
+-        padufes_auc = run_eval(
+-                epoch, model,
+-                dataloaders_padufes['val'],
+-                args)
+-        metrics_ood = {'atlas_dermato/auc': atlas_dermato_auc,  'atlas_clin/auc': atlas_clin_auc,  'ph2/auc': ph2_auc, 'padufes/auc': padufes_auc}
+-        print(metrics_ood)
+-        wandb.log(metrics_ood, commit=True)
+-        
+         test_loss_computer = LossComputer(
+             criterion,
+             is_robust=args.robust,

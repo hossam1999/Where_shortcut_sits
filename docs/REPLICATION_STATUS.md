@@ -2488,3 +2488,19 @@ machine-3 per-epoch logs as a limitation. Applied:
   checkpoints, weights or credentials committed. No process running.
 
 **P11 MACHINE DONE - safe to destroy**
+
+## P12 machine (= machine 4 after "P11 MACHINE DONE") — P12 chosen and registered under A63
+
+### 2026-12-01 21:40 UTC — P12 machine: screen, registration (A63-P12, 3d43819), port, preflight; run 1 started
+- **Spend clock from 21:07:05 UTC** (US$0.2211/h; cap US$5 including search and idle). Free disk at start 7.5 GB (A63 assumed ≈ 14 GB).
+- **Screen** (`docs/CANDIDATE_SCREEN.md`, "2026-12-01, P12"): 12 papers; **chosen: Bissoto et al., ECCV 2022 Workshops** (artifact-based
+  environments + GroupDRO; NoiseCrop = lesion-ROI masking at test time). Data already here; no reproduction found; not excluded.
+- **Registration A63-P12 pushed (3d43819) before any download, build, run or score.** Gate: Table 3 "GroupDRO (Ours)" 0.68 ± 0.05 over
+  10 runs (bias-1 splits 1–10); secondary: "Full Pipeline" 0.74 with our NoiseCrop implementation; futility < 0.43 after run 1.
+- **Port / environment:** `third_party/bissoto_dg/SOURCE.md`, `port.patch` (paths, workers, OOD block off, logging). Environment = PLDG's
+  packages + sacred / pretrainedmodels / pytorch_transformers (38 MB; a first attempt pulled its own torch via dependencies, ran out of
+  disk and was deleted). 512-px image copy (their default folder is `isic-archive-512`): 20,599 images, 1.5 GB.
+- **Preflight PASS** (`results/replication/bissoto_dg/preflight.json`): every split k = 1…10 has train 12,359 / val 2,059 / test 6,181
+  images (paper Table 2: 12,360 / 2,060 / 6,182 — the same +1 as in P6), all annotated, all images present; 69–72 non-empty training
+  groups (class × artifact combination).
+- Run 1 (split 1, seed 1) started 21:40 UTC.
