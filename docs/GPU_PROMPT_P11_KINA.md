@@ -27,6 +27,9 @@ PREFLIGHT (A62; any failure stops P11 before training; report it)
 5. Encoder: their model.py loads MedImageInsight from a local clone of the lion-ai MedImageInsights repository (MEDIMAGEINSIGHT_REPO).
    Use exactly that. Record SHA-256 of every weight file; compare with Microsoft's official release if reachable; record any
    difference and continue with the code's source.
+5b. Released trained models (A62 addendum): search their repository (README, issues, releases), the paper and supplement,
+   Hugging Face and the authors' pages for trained P11 heads/checkpoints. None were found at screening. If found: record the
+   source and hashes, score each once on the two test sets as a DESCRIPTIVE check only. The gate always uses our re-runs.
 6. Record GPU, driver, CUDA, versions and the hourly rate in STATUS ("P11 machine"). Start a spend clock. Budget cap US$5 (A62).
 
 COMPETITOR RUNS (A62 protocol; paper wins over code)
