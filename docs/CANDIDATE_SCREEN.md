@@ -172,3 +172,15 @@ The feasible published scientific comparison is Table 1, ISIC lesion-only ResNet
 | Le et al., *Out of Spuriousity*, TMLR 2025 (row 35 correction) | Section 6 and Table 2 do include dermoscopy. PruSC scores 75.1 ± 1.7% worst-group accuracy over five runs. Already screened under A63. Inspected aix-group/prusc @ 8264fdc: the ISIC loader expects a local multi_groups image tree and split metadata. Exact Table 8 inputs remain UNVERIFIED. |
 | Yang et al., *Attribution-Guided Model Rectification*, CVPR 2026 | Table 6 studies ISIC colored patches. Its n=10 counts manually cleansed samples. Training-seed count, SD and released code for this table remain UNVERIFIED. |
 | Fazla and Hashemi, UAI 2026 | Discovery lead only. The proceedings record establishes publication. An eligible medical target table and its code remain UNVERIFIED. |
+
+### P12 additional search, 2026-12-02 — microscopy, dermoscopy and MRI
+
+| Candidate | Verdict and evidence |
+|---|---|
+| Asaad, Shadaydeh & Denzler, [Mitigating Spurious Correlations in Patch-wise Tumor Classification on High-Resolution Multimodal Images](https://arxiv.org/abs/2511.13527), EurIPS 2025 UPLB workshop record | Closest new lead. Table 1 explicitly gives three-trial mean and SD on shortcut-conflicting microscopy groups. At tissue fraction threshold 0.10, GERNE WGA 80.93 ± 0.94% and balanced-class accuracy 90.90 ± 0.22%. At 0.03, 76.40 ± 0.46% and 88.63 ± 0.57%. The shortcut is tissue coverage. The original study supplies a [3.7 GB archive](https://zenodo.org/records/14604803). Exact workshop patch splits and masks are UNVERIFIED. [Official implementation](https://github.com/Ihab-Asaad/GERNE_Debias/tree/618b3dcc57eb57b816274cd7ada7d88b1584cec7) targets the original ICCV benchmarks. Inspection of the dataset modules, configuration and script tree found no microscopy loader or Table 1 configuration. No separate workshop repository surfaced in the author's public repositories. No GitHub issues or forks. Target-specific training release and full runtime remain UNVERIFIED. No registration. |
+| Hao et al., AIRL, *Artifact-invariant representation learning for shortcut-robust histopathology image classification* | Localized acquisition artifacts with synthetic masks. Publisher lists January 2027 issue, a 2026 SSRN version exists. Exact online publication date, target training code and seed spread UNVERIFIED. |
+| CUDE, *Causal Uncertainty-Decomposed Ensemble Learning for Confounding-Aware Skin Cancer Detection in Dermoscopic Images* | [Authors' package](https://github.com/drfaheem-007/CUDE_Git_Package) describes nuisance indicators as placeholders unless populated by detection or manual annotation. Released label-conflicting test group identity UNVERIFIED. |
+| Yunianta, brain MRI leakage benchmark | Repository releases folds and predictions for a leakage audit. A published artifact mitigation target row remains UNVERIFIED. |
+| Basak, PFD–GSTE, brain tumour MRI | Project cites its own work via Zenodo. Peer-reviewed publication UNVERIFIED. |
+
+**P12: no eligible target (A63).** No additional candidate cleared the release requirements.
