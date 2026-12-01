@@ -2468,3 +2468,7 @@ machine-3 per-epoch logs as a limitation. Applied:
 ### 2026-12-01 16:22 UTC — P11 machine heartbeat
 - stage: 2026-12-01_15:48:56 arms start (spend $0.842)
 - final runs scored: ERM* 10/10, DCSM 10/10; spend **US$0.97** of US$5 (P11 clock since 12:09:41 UTC 1 Dec); ETA: competitor ≈ 1–2 h after data, arms ≈ 2–3 h after that
+
+### 2026-12-01 18:22 UTC — P11 machine heartbeat
+- stage: 2026-12-01_17:37:20 P11 MASTER DONE (spend $1.242)
+- final runs scored: ERM* 10/10, DCSM 10/10; spend **US$1.41** of US$5 (P11 clock since 12:09:41 UTC 1 Dec); ETA: competitor ≈ 1–2 h after data, arms ≈ 2–3 h after that
