@@ -2278,3 +2278,17 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - **Item 8 (A52 paper version), pnu_spectral SLVR (Spectral) seed 10:** A49-setting spectral debiaser retrained here (the machine-3
   one was not kept; same command and seed) → paper cleaning (class union = frequency patches 215, 216 of 256) → ERM: **counter-shortcut
   AUROC 0.537** vs 0.97, threshold 0.72 → **failed by futility after 1 seed** (A59); seeds 11, 12 skipped. Now: A52 pnu_both (Both) seed 10.
+
+### 2026-12-01 08:10 UTC — Machine 4: bias-1 gate FAILED; A56 checklist clean → stop (as registered); push conflict fixed
+- **Seed 4:** 76 validations (best val 0.958 at epoch 53), **test 0.619**. **Gate (A44): seeds 0.606, 0.562, 0.614, 0.573, 0.619;
+  mean 0.595 (SD 0.026) vs 0.714 → gap −0.119 → FAIL** (also outside 0.03). `results/replication/pldg/gate.{json,md}`.
+- **A56 checklist** (`results/replication/pldg/diagnostics.md`, `diag_curves.png`): no port or pipeline error (port = registered
+  patch; data/labels/CSVs as registered; checkpoints re-validate and re-score exactly; transforms, backbone and ERM path identical to
+  EPVT's, max |Δ| 0); no degenerate pseudo-domains (largest cluster ≤ 35 %; ARI vs artifact domains ≈ 0.05; epoch-0 clustering
+  identical across seeds); seed spread 0.562–0.619, no seed near 0.714. **A56 decision: stop** — P6b "not reproduced" at bias 1; no
+  bias-0.9 run; second-tier bias-1 comparison (Holm over 4) is running (lesion U-Net Dice 0.942, ROI counts = P6's); then A58
+  (exploratory).
+- **Push failures 06:53–08:05 UTC (fixed):** machine 5 and machine 4 both appended to the end of this file → a content conflict that
+  the queue's retry loop (`git merge --abort`) could not resolve; seed 4, the gate and the checklist were committed locally but not
+  pushed. Resolved by keeping both sides (no text lost) and pushed; this clone now uses a local `merge=union` attribute for this
+  file (`.git/info/attributes`, not committed) so appended sections from different machines merge automatically.

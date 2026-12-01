@@ -72,3 +72,21 @@ Agreement between seeds (ARI): epoch 0 seeds 2/3: 1.000; epoch 0 seeds 2/4: 1.00
 - Clustering at epochs 0 and 10 as released (paper: layer-1 CLS at epoch 5; A49).
 - Their papers' trap-set results are figures only (digitised ±≈0.5 AUC); PLDG's value is ERM + the Fig. 8 label.
 
+
+## A56 decision (machine 4, 2026-12-01 08:10 UTC, applied as registered)
+- **Port or pipeline error of ours (items 1, 2, 5): none found.** Port diff = the registered patch; data, splits, labels and CSVs as
+  registered; every scored checkpoint re-validates to its logged best validation ROC-AUC and re-scores to its test AUROC;
+  transforms, backbone and the ERM path are numerically identical to EPVT's (max |Δ| = 0); the scorer = the authors' own trap-set
+  test procedure (`gap_investigation.md`, finding 1).
+- **Unambiguous paper–code difference outside A55: none.** "Clustering within each class" (procedure unspecified) and "one-time
+  clustering at epoch 5" (A49; epoch unit unstated) are ambiguous; the protocol facts recovered from the authors' bytecode are code
+  facts, not paper statements (A58 tests them as an exploratory run).
+- **→ Stop (A56):** P6b is **"not reproduced" at bias 1** (5-seed mean 0.595 vs 0.714, gap −0.119); **no bias-0.9 run**; bias 0.9
+  keeps the A50 descriptive published-value comparison; the bias-1 comparison is **second-tier (descriptive), Holm over 4**; the
+  authors have been asked (`docs/EMAIL_DRAFT_YAN_PLDG.md`).
+- Item 2 detail: per seed, the test AUROC of the saved checkpoints rises from 0.35–0.49 after one step (epoch 0) to 0.56–0.62 at
+  the selected epoch and stays there (epoch 50: 0.60–0.62) — no seed passes through a high-test region that selection missed, as far
+  as the saved checkpoints show.
+- Arm a's lesion ROIs (A39): U-Net retrained with the unchanged script, held-out Dice 0.942 (P6: 0.942); ROI source table: the
+  counts per source are identical to P6's (HAM 9,083 / ISIC 2018 2,593 / U-Net 8,923, 1 empty U-Net mask); the U-Net masks' mean
+  area fraction is 0.3486 vs P6's 0.3455 (a retrained network; the manual masks are identical).

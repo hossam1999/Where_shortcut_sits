@@ -1,0 +1,9 @@
+{
+  "heldout_dice_mean": 0.9416585652872871,
+  "heldout_dice_median": 0.9652290571605879,
+  "heldout_n": 1253,
+  "heldout_dice_ham": 0.9514221063717984,
+  "heldout_dice_isic2018": 0.9036341494229989,
+  "epochs": 25,
+  "input": 384
+}
