@@ -62,3 +62,38 @@ Screened from the released code at the commits below and the papers supplied by 
   4. **Drain location is measured, not assumed:** on frontal images a drain usually crosses both the chest wall (outside the
      lung mask) and the pleural space (inside it), so this benchmark is a mixed case. The share of drain pixels inside a
      label-independent lung mask is measured on a sample before the benchmark is used as evidence for the location claim.
+
+## 2026-12-01, P12 (machine 4, A63)
+Screen by machine 4 under A63 (≈ 0.1 h of machine time; web search + the papers/code named below). Free disk at the start: 7.5 GB
+(not ≈ 14 GB as A63 assumed: P11's caches). Data already here: ISIC 2019 (+ Bissoto trap sets, inferred artifact labels), HAM10000
+and ISIC 2018 lesion masks, the lesion U-Net / ROI cache of P6 (A39), 4,700 CheXpert-small images (P11).
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 1 | **Bissoto, Barata, Valle, Avila, "Artifact-Based Domain Generalization of Skin Lesion Models", ECCV 2022 Workshops (ISIC), LNCS, doi 10.1007/978-3-031-25069-9_10; arXiv 2208.09756v1; code github.com/alceubissoto/artifact-generalization-skin @ 54b20fb** | **ELIGIBLE → chosen** | peer-reviewed (workshop proceedings); training code + trap sets + artifact labels released; Table 3 numbers (bias 1); 10 runs stated; data already on the machine; no reproduction found; not in any excluded list (P4/P6 used its trap sets, not its method) |
+| 2 | Bissoto, Barata, Valle, Avila, "Test-Time Selection for Robust Skin Lesion Analysis", ISIC Workshop @ MICCAI 2023, doi 10.1007/978-3-031-47401-9_4; arXiv 2308.05595; code github.com/alceubissoto/skin-tts | not chosen (UNVERIFIED details) | human-in-the-loop: needs annotator keypoints on every test image (released for a subset only); not a training method our arms can be compared with on the same test set; paper/code not opened beyond the abstract |
+| 3 | Bissoto, Valle, Avila, "Debiasing Skin Lesion Datasets and Models? Not So Fast", CVPR Workshops 2020 | rejected | outside 2022–2026 |
+| 4 | Yan et al., "Towards Trustable Skin Cancer Diagnosis via Rewriting Model's Decision", CVPR 2023 | rejected | no code released (author's project page lists paper only) |
+| 5 | Nauta et al., "Uncovering and Correcting Shortcut Learning in Machine Learning Models for Skin Cancer Diagnosis", Diagnostics 12(1):40, 2022 | rejected (UNVERIFIED code) | no code repository found; colour-patch inpainting on ISIC (patch masks not released as far as found) |
+| 6 | Jiménez-Sánchez et al., "Detecting Shortcuts in Medical Images — A Case Study in Chest X-rays", ISBI 2023 (github.com/ameliajimenez/shortcuts-chest-xray) | rejected | detection / analysis, not a mitigation method with a target table |
+| 7 | Boland, Tsaftaris, Dahdouh, "Preventing Shortcut Learning … Intermediate Layer Knowledge Distillation from Specialist Teachers", MELBA 2025 (arXiv 2511.17421) | rejected (UNVERIFIED code) | needs full CheXpert (≈ 11 GB) + ISIC 2017, not on the machine; does not fit 7.5 GB free disk |
+| 8 | Fay et al., "MIMM-X", FAIMI 2025 (arXiv 2511.22990) | rejected | UK Biobank / NAKO (credentialed data) |
+| 9 | Müller & Berens, "Mitigating Shortcut Learning via Feature Disentanglement in Medical Imaging: A Benchmark Study", arXiv 2602.18502 (2026) | watch list | preprint (peer review not found) |
+| 10 | "ICON decomposition: multivariate concept auditing …", arXiv 2608.26083 (2026) | rejected | preprint; auditing, not mitigation |
+| 11 | Bissoto et al., "Even Small Correlation and Diversity Shifts Pose Dataset-Bias Issues", arXiv 2305.05807 | rejected | analysis; no mitigation target table identified |
+| 12 | Pewton & Yap, dark-corner artifact studies (2022) / "Dermoscopic Dark Corner Artifacts Removal: Friend or Foe?" (arXiv 2306.13446) | rejected (UNVERIFIED) | inpainting analysis; no training-code + table target identified |
+
+### Scorecard — #1 Bissoto et al. 2022 (artifact-based environments + GroupDRO; NoiseCrop at test)
+- **Relevance 5:** NoiseCrop is lesion-ROI masking at test time (artifacts mostly outside the lesion) — the outside-ROI case of the
+  thesis; GroupDRO uses the artifact labels (arms a, b, d information-matched; A45).
+- **Reproducibility risk 3:** training/test code released (`run_expt.py`, `train.py`, `run.sh`); **NoiseCrop is not released** (text
+  only, §3.3; its segmentation model [10] differs from ours) → the code-complete row "GroupDRO (Ours)" is the primary target and
+  "Full Pipeline" is secondary; `run.sh` experiment names contradict its own arguments (`exp_name …wd0.0001_lr0.001` vs `cfg.lr=0.0001
+  cfg.weight_decay=0.01`; the arguments are what runs); validation and test use the random training augmentation (test: 50
+  replicas, AUC over all replicas); hard-coded paths; OOD evaluation needs datasets not on the machine (not part of the target).
+  No issues, no forks, no reproduction found (GitHub API; SOTAverified lists none).
+- **Venue 3:** ECCV 2022 workshop (LNCS). **Benchmark fit 5:** Bissoto trap sets + ISIC 2019 + lesion ROIs already here (P4/P6);
+  P6's DINOv2 / U-MtE features cover the whole 20,599-image pool. **Compute 4:** ResNet-50, ≈ 12.4k training images, ≤ 100 epochs
+  (patience 22), AMP in their own code; ≈ 0.5–1 h per run on this GPU → 10 runs ≈ 5–10 h. **Labels:** uses artifact (group) labels.
+- **Table caveat:** Table 3 prints no SD; §4.2 states 10 runs per curve (each with its own train/val partition and seed); Table 3's
+  values are the bias-1 points of those curves (inferred, not stated next to the table).
