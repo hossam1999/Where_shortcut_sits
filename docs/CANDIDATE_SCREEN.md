@@ -97,3 +97,30 @@ and ISIC 2018 lesion masks, the lesion U-Net / ROI cache of P6 (A39), 4,700 CheX
   (patience 22), AMP in their own code; ≈ 0.5–1 h per run on this GPU → 10 runs ≈ 5–10 h. **Labels:** uses artifact (group) labels.
 - **Table caveat:** Table 3 prints no SD; §4.2 states 10 runs per curve (each with its own train/val partition and seed); Table 3's
   values are the bias-1 points of those curves (inferred, not stated next to the table).
+
+### P12 re-screen after the author's instruction "Focus on papers after 2024 and not xray" (2026-12-01 ~21:45–22:00 UTC)
+A63-P12 (Bissoto et al. 2022, row #1 above) was withdrawn before any P12 number (see `docs/PREREGISTRATION_REPLICATION.md`). Rules
+now: A63 + published 2025 or later + not X-ray. Every paper considered (opened = paper and/or code read on this machine):
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 13 | Kuhn, Sadiya, Schlötterer, Buettner, Seifert, Roig, "Efficient Unsupervised Shortcut Learning Detection and Mitigation in Transformers", ICCV 2025 (github.com/Arsu-Lab/Shortcut-Detection-Mitigation-Transformers @ acb45bf; opened) | rejected | no training code: one notebook that loads an unreleased trained ViT (`models/vit_isic_{seed}.pth`) and unreleased `val/test_{w,wo}_patches` folders (construction not released) and calls an external API (`replicate`) |
+| 14 | Pahde, Wiegand, Lapuschkin, Samek, "Ensuring Medical AI Safety …", Machine Learning 114:206, 2025 (github.com/frederikpahde/medical-ai-safety) | excluded | = our P2 (RR-ClArC) |
+| 15 | "Background-Invariant Independence-Guided Multi-head Attention Network for Skin Lesion Classification" (BIIGMA-Net), MICCAI 2025 (github.com/shb2908/BIIGMA-Net @ dff308f; paper opened) | rejected | Table 1/2 without seeds or SD; random 80:20 train/test split not released (`dataset.py`: `path/to/train`); no validation split (ablation "best configuration" chosen on the test numbers); plain accuracy/F1, no shortcut test set; TensorFlow |
+| 16 | Jin, Gerych, Ghassemi, "MaskMedPaint", ML4H 2024 Findings | rejected | 2024 (before the window); ISIC splits "released upon publication" |
+| 17 | Boland, Tsaftaris, Dahdouh, "Preventing Shortcut Learning … Specialist Teachers", MELBA 2025 (arXiv 2511.17421) | rejected (UNVERIFIED code) | no code repository found; non-X-ray part = ISIC 2017 (not on the machine; does not fit the free disk with the archive) |
+| 18 | Müller & Berens, "Mitigating Shortcut Learning via Feature Disentanglement in Medical Imaging: A Benchmark Study", arXiv 2602.18502 (github.com/berenslab/medical-shortcut-mitigation @ e2e045c; opened) | watch list | preprint (its own CITATION.cff cites arXiv; no peer-reviewed venue found); OCT drusen task is non-X-ray |
+| 19 | Le, Schlötterer, Sadiya, Roig, Seifert, "Shortcut Mitigation via Spurious-Positive Samples" (SCORE), arXiv 2605.13340 (2026) | watch list | preprint; no code link found |
+| 20 | "SpurCon …", arXiv 2608.17598 (2026) | watch list | preprint; no code found; ISIC 2020 (≈ 23 GB, does not fit) |
+| 21 | Fay et al., "MIMM-X", FAIMI 2025 (github.com/lab-midas/MIMM-X) | rejected | UK Biobank / NAKO MRI (credentialed data) |
+| 22 | "ShortcutProbe", IJCAI 2025 (paper opened) | rejected | only medical benchmark = CheXpert (X-ray; demographic attributes) |
+| 23 | "Bias-Resilient Feature Learning … Mammography" (BRFL), 2025/26 | rejected | mammography = X-ray |
+| 24 | "DermDiT", ISBI 2025 (github.com/Munia03/DermDiT) / "DermDiff" (arXiv 2503.17536) / skin-tone reweighting (arXiv 2512.08733) | rejected | demographic (skin-tone / race) bias, no artifact location; generative augmentation (DermDiT/DermDiff) |
+| 25 | "Echo-DM: ultrasound marker removal via conditional latent diffusion" (2025/26, PubMed 42906425) | rejected (UNVERIFIED) | no code found; preprocessing method |
+| 26 | Vigneshwaran et al., MIDL 2025 (counterfactual shortcut evaluation) | rejected | evaluation, not mitigation |
+| 27 | GRASP-PsONet, MICCAI 2025 | rejected (UNVERIFIED) | no code found; psoriasis data not public as far as found |
+| 28 | FairMoE ("Incorporating Rather Than Eliminating"), MICCAI 2025 | rejected | demographic fairness (skin type), no artifact location |
+
+**Result: P12: no eligible target (A63)** under A63 + the author's restriction (2025 or later, not X-ray). Nothing is registered or run.
+Closest to eligible, for the author: the Müller & Berens benchmark (OCT drusen task; code, pretrained models and result files on
+Zenodo) if it is accepted at a peer-reviewed venue; SCORE (ISIC) if peer-reviewed and code is released.

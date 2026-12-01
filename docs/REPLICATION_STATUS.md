@@ -2508,3 +2508,17 @@ machine-3 per-epoch logs as a limitation. Applied:
 ### 2026-12-01 21:45 UTC — P12 machine: author's instruction "Focus on papers after 2024 and not xray" → A63-P12 withdrawn
 Run 1 stopped before its first epoch finished (no number computed). Withdrawal recorded in `docs/PREREGISTRATION_REPLICATION.md`
 ("A63-P12 withdrawn"). Re-screening papers from 2025–2026, non-X-ray (interpretation: "after 2024" = published 2025 or later).
+
+### 2026-12-01 21:20 UTC — P12 machine: **P12: no eligible target (A63)**; MACHINE 4 DONE
+- Re-screen under A63 + the author's restriction ("papers after 2024 and not xray"): 16 further papers (rows 13–28 of
+  `docs/CANDIDATE_SCREEN.md`); none meets every rule (missing training code, no seeds/SD or no released split, X-ray or
+  credentialed data, preprint only, demographic rather than artifact bias, or excluded as P2). Watch list: Müller & Berens (arXiv
+  2602.18502, OCT), SCORE (arXiv 2605.13340, ISIC), SpurCon (arXiv 2608.17598).
+- Nothing was registered or run for a new target. A63-P12 (Bissoto et al. 2022) stays withdrawn; its run 1 was stopped before the
+  first epoch (no number). Left on disk, rebuildable and unused: the 512-px ISIC copy (1.5 GB), the port copy and the thin environment.
+- **P12 spend: US$0.05** (0.22 h × US$0.2211/h since 21:07:05 UTC), of the US$5 cap.
+- **Open questions for the author:** (1) accept "no eligible target", or relax one rule (e.g. allow a 2024 paper, a preprint, or
+  X-ray)? Under the original A63 rules, Bissoto et al. 2022 (artifact GroupDRO + NoiseCrop, data on this machine, registration text
+  kept in the history as A63-P12) was eligible; (2) the watch-list papers could become eligible on acceptance.
+
+**MACHINE 4 DONE - safe to destroy**
