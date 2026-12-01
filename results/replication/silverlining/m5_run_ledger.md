@@ -1,6 +1,6 @@
 # P9 machine-5 run ledger (regenerated after every finished run)
 
-Updated 2026-12-01 09:00 UTC; spend US$4.85 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
+Updated 2026-12-01 09:31 UTC; spend US$5.15 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
 Counter = AUROC on the counter-shortcut half of test_counter (A49), written once by their code; clean = clean half. Final-stage minutes = the ERM-on-cleaned-data step (debiaser and cleaning steps are in /workspace/logs/p9m5/steps.jsonl). Configurations: rd = released defaults, a49 = paper settings, a52 = paper cleaning, loc / rdloc = location variant.
 
 | finished (UTC) | cfg | setting | seed | method | selected clean-val AUROC | counter | clean | final-stage min |
@@ -27,9 +27,10 @@ Counter = AUROC on the counter-shortcut half of test_counter (A49), written once
 | 2026-12-01 07:53:02 | a52 | pnu_spectral | 10 | SLVR (Spectral) | 0.9638 | 0.5368 | 0.9152 | 7.3 |
 | 2026-12-01 08:21:57 | a52 | pnu_both | 10 | SLVR (Both) | 0.9783 | 0.0027 | 0.9216 | 7.3 |
 | 2026-12-01 08:42:07 | a49 | pnu_both | 10 | SLVR (Both) | 0.9803 | 0.0087 | 0.9110 | 7.3 |
-| 2026-12-01 08:48:39 | rdloc | pnu_spatial_loc | 10 | ERM | 0.9748 | 0.0000 | 0.9254 | 5.7 |
 | 2026-12-01 08:54:16 | rdloc | pnu_spatial_loc | 11 | ERM | 0.9803 | 0.0002 | 0.9232 | 5.6 |
 | 2026-12-01 08:59:57 | rdloc | pnu_spatial_loc | 12 | ERM | 0.9748 | 0.0000 | 0.9103 | 5.7 |
+| 2026-12-01 09:31:22 | rdloc | pnu_spatial_loc | 10 | ERM | 0.9748 | 0.0000 | 0.9254 | 11.3 |
+| 2026-12-01 09:31:22 | rdloc | pnu_spatial_loc | 10 | SLVR (Both) | 0.9770 | 0.0029 | 0.9358 | 5.6 |
 
 ## Queue decisions (A59 futility, A60 budget / crash / memory)
 
