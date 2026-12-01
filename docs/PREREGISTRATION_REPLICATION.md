@@ -1372,3 +1372,14 @@ before any machine-5 run).** No machine-5 result exists. Machine: RTX 6000 Ada 4
   environment set-up and data download in parallel; independent jobs side by side only if each job's step time stays within
   10 % of solo. **Not allowed:** mixed precision, TF32 changes, batch size, patch size, image size, epochs or any other setting.
 - **Disclosure:** none needed beyond A57/A59; these are operational rules and can only reduce what is run.
+
+**A61 (2026-12-01; P6b A58 stopped early; author's decision; recorded after A58 seed 0 (0.577 on `test_bias_1_1`) was seen and
+before seed 1 is scored).**
+- **Decision:** A58 seed 1 (running, due ≈ 12:00 UTC) is finished and scored once as registered; **seeds 2–4 are not run**.
+- **Why:** A58 is exploratory and carries no gate (A58). Its pre-set reading ("within 0.05 of 0.714") would need seeds 1–4 to
+  average ≈ 0.686, above every PLDG model trained in this programme (ten registered and A58 runs, 0.562–0.619). The author stops
+  it to free the machine; the futility rule (A59) did not trigger (seed 0 is 0.137 below the target, not 0.25), so this is a
+  discretionary stop, not a futility stop.
+- **Reporting:** "A58 stopped by the author after 2 of 5 seeds (A61)"; both seeds reported with their mean and distance from
+  0.714; **no reading is applied** (the A58 reading was defined for five seeds). The registered P6b result (A56: not
+  reproduced) is unchanged.
