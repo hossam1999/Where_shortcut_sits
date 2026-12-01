@@ -2301,6 +2301,9 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   pushed. Resolved by keeping both sides (no text lost) and pushed; this clone now uses a local `merge=union` attribute for this
   file (`.git/info/attributes`, not committed) so appended sections from different machines merge automatically.
 
+### 2026-12-01 09:33 UTC — Machine 4 heartbeat
+- runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
+- spend so far **US$7.71** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
 ### 2026-12-01 08:43 UTC — Machine 5: item 9 (A49 pnu_both) FAILED BY FUTILITY; items 6, 8, 9 complete
 - **A49 pnu_both SLVR (Both) seed 10:** A49 spectral debiaser (shared with item 8) → released cleaning → spatial debiaser → cleaning → ERM:
   **counter-shortcut AUROC 0.0087** vs 0.94, threshold 0.69 → **failed by futility after 1 seed** (A59). The missing A49 pnu_spectral
