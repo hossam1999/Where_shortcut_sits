@@ -1349,3 +1349,26 @@ any machine-5 run).**
      configuration with the highest 3-seed mean clean-validation AUROC on pnu_spatial (or, if none completed three seeds, the
      best single-seed one, labelled as such); 3 seeds.
   6. Gates and comparisons per A57; every skipped run is listed with its reason.
+
+**A60 (2026-12-01; P9 machine 5 runs unattended overnight; author's pre-decisions; recorded before machine 5 is rented and
+before any machine-5 run).** No machine-5 result exists. Machine: RTX 6000 Ada 48 GB (vast.ai, US$0.579/h plus bandwidth).
+- **No questions before 08:00 UTC (10:00 Egypt).** Every stop point is decided here or in A57/A59; the machine records each
+  decision in STATUS and continues. If a step cannot be done as written, it records why, skips only that step and continues with
+  every step that does not depend on it. Open questions are collected for the final report.
+- **Pre-decided stop points:** (1) lung template differs from the committed one → record both, use the **committed** template for
+  every template-dependent run (it is the one registered under A51) and flag it; (2) the released code does not fit in 48 GB at
+  patch 7, batch 64 → that configuration is "blocked (memory)", no batch, precision or patch change, continue with the next step;
+  (3) SilverLining's pinned stack (torch 2.3.0, torchvision 0.18.0, Python 3.12) cannot be installed → use the nearest torch 2.x
+  build that installs on this GPU, record the exact versions as a deviation, continue; (4) a run crashes → one restart from the
+  start (never from a partial checkpoint unless the released code resumes by itself); a second crash → "failed (crash)", logged,
+  continue; (5) a test set is never scored twice.
+- **Budget: hard cap US$15** (bandwidth included; spend = elapsed rental hours × hourly rate + bandwidth). After the first full
+  run the machine measures the cost per run and keeps a projection in STATUS. **Protected:** item 5 of the A59 order (location
+  variant, ERM, "ROI masking alone", arms a–d and one SilverLining configuration, 3 seeds) and the diagnostics always run. Items
+  1, 3 and 4 run in the A59 order only while spend + their projected cost + the projected cost of the protected runs stays ≤ US$15;
+  any run skipped for budget is listed as "skipped (budget, A60)". At US$15 everything stops, results are pushed and the
+  machine reports.
+- **Speed (engineering only, as A54):** DataLoader workers sized to the CPU, pinned memory, persistent workers, prefetching;
+  environment set-up and data download in parallel; independent jobs side by side only if each job's step time stays within
+  10 % of solo. **Not allowed:** mixed precision, TF32 changes, batch size, patch size, image size, epochs or any other setting.
+- **Disclosure:** none needed beyond A57/A59; these are operational rules and can only reduce what is run.
