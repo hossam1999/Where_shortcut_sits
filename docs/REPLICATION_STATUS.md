@@ -2336,6 +2336,10 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   compares the same settings at both positions), then gates, arm a features, heads, comparison and location tables.
 - **Spend ≈ US$6.05**; projection ≈ US$6.8; ETA ≈ 12:00–12:15 UTC.
 
+### 2026-12-01 11:33 UTC — Machine 4 heartbeat
+- runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
+- spend so far **US$8.15** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+
 ### 2026-12-01 11:45 UTC — Machine 5: P9 COMPLETE — final report
 **Verdict (A57): SilverLining is NOT reproduced in any setting under any configuration; all comparisons are second-tier (descriptive).**
 Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/silverlining/{gates,comparison,location}.{md,json,csv}`,
@@ -2362,3 +2366,4 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
   (5) machine 3's per-epoch P9 logs were never committed; only their selected values survive.
 
 **MACHINE 5 DONE - safe to destroy**
+

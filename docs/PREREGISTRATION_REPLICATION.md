@@ -1372,3 +1372,60 @@ before any machine-5 run).** No machine-5 result exists. Machine: RTX 6000 Ada 4
   environment set-up and data download in parallel; independent jobs side by side only if each job's step time stays within
   10 % of solo. **Not allowed:** mixed precision, TF32 changes, batch size, patch size, image size, epochs or any other setting.
 - **Disclosure:** none needed beyond A57/A59; these are operational rules and can only reduce what is run.
+
+**A61 (2026-12-01; P6b A58 stopped early; author's decision; recorded after A58 seed 0 (0.577 on `test_bias_1_1`) was seen and
+before seed 1 is scored).**
+- **Decision:** A58 seed 1 (running, due ≈ 12:00 UTC) is finished and scored once as registered; **seeds 2–4 are not run**.
+- **Why:** A58 is exploratory and carries no gate (A58). Its pre-set reading ("within 0.05 of 0.714") would need seeds 1–4 to
+  average ≈ 0.686, above every PLDG model trained in this programme (ten registered and A58 runs, 0.562–0.619). The author stops
+  it to free the machine; the futility rule (A59) did not trigger (seed 0 is 0.137 below the target, not 0.25), so this is a
+  discretionary stop, not a futility stop.
+- **Reporting:** "A58 stopped by the author after 2 of 5 seeds (A61)"; both seeds reported with their mean and distance from
+  0.714; **no reading is applied** (the A58 reading was defined for five seeds). The registered P6b result (A56: not
+  reproduced) is unchanged.
+
+**A62 (2026-12-01; P11 = Kina & Petersen, "Prevalence calibration as shortcut mitigation", MICCAI 2026 MLMI workshop; author's
+decision; recorded before any P11 data download, feature extraction, training or score).** Screen: `docs/CANDIDATE_SCREEN.md`.
+Seen: the paper (arXiv 2609.07922v1; accepted version as reported by the author) and the code at
+`github.com/Amineki6/calibration` @ `f88bddb`. No P11 run of any kind.
+- **Target (tier 1 if the gate passes):** Table 1, CheXpert, frozen MedImageInsight, **DCSM without recalibration**
+  (`method=dataset_score_matching`, fairness selection, no `*`): aligned AUROC 0.773 ± 0.003, **misaligned AUROC 0.890 ± 0.017**,
+  fairness score 0.828 ± 0.007 (N = 10). Post-hoc recalibration is not a target: it needs the drain label at inference, and on the
+  fully misaligned test set the drain label determines the class.
+- **Benchmark check (not a gate):** ERM* (`method=standard`, BCE selection, frozen MedImageInsight): 0.898 / 0.642 / 0.749.
+- **Gate:** 10-run mean misaligned AUROC within **0.05** of 0.890 (also reported vs 0.03). Aligned AUROC and fairness score are
+  reported against their published values beside it (no gate).
+- **Data:** CheXpert-v1.0-small (the version the code's paths name), obtained from the Kaggle mirror `ashery/chexpert`; the
+  author obtained Stanford AIMI access on 2026-12-01 and accepts its research-use agreement; **AUTHOR CONFIRMATION REQUIRED:** that
+  the agreement permits processing on rented cloud GPUs. Integrity before any run: every path in the repository's `csv_data/`
+  resolves; the test loader (`dataset.py:192-218`) rebuilds pure 50-image aligned / misaligned sets; image sizes match the small
+  version. Any failure stops P11 before training. Their CSVs and our per-image scores of the 100 test images are not images and
+  may be committed; no image is committed.
+- **Encoder:** the code's own source (`model.py`: a local clone of the `lion-ai` MedImageInsights repository); file hashes are
+  recorded and compared with Microsoft's official release where reachable; a difference is recorded before any run, and the code's
+  source is still used.
+- **Protocol (paper wins over code where they differ):** their code unchanged except a paths-only port patch; train / val =
+  `train_drain_shortcut.csv` / `val_drain_shortcut.csv` (2,307 / 577; `balance_val=false`, the code's default and the paper's sizes);
+  2-layer head, AdamW lr 1e-4, weight decay 0.005, **75 epochs** (paper; code default 150), batch 64, EMA 0.9 (code); features
+  extracted once into a fresh, P11-only cache; **50 Optuna trials** with `GPSampler` on validation only (DCSM λ in [0.1, 1e4],
+  log), DCSM selected on the fairness score, ERM* on BCE; then **10 final runs** (seeds 42-51, the code's rule). Test sets are
+  scored once per final run and never used for any choice. If the code also scores test during Optuna trials, those scores are
+  recorded as such and never read.
+- **Futility (A59):** if final run 1's misaligned AUROC is below 0.640 (more than 0.25 under 0.890), DCSM is "failed by futility
+  after 1 run" and runs 2-10 are skipped.
+- **Uncertainty:** each test set has 50 images (25 per cell), so image sampling dominates; every mean is reported with a crossed
+  run × image bootstrap CI (10,000), as in A39.
+- **Our arms (information-matched: DCSM uses the drain labels in training and in validation selection, as arms a, b, d do; A45):**
+  a = mask_cmc on the frozen MedImageInsight features; b = DINOv2 ViT-B/14 @ 518 + mask_cmc; d = EfficientNet-B0 trained on masked
+  images (A20 recipe) + mask_cmc; c = U-MtE (label-free; reported, not the information-matched comparison here); plus ERM and
+  "ROI masking alone" (DINOv2 + logistic head, masked vs unmasked), as P9 (`scripts/replication/p9_arms.py`). Group flag = `Drain`.
+  Selection for every head: the fairness score on the validation split (the competitor's own criterion). 10 seeds per arm.
+- **Lung ROI (as A51):** primary = a fixed population template (mean torchxrayvision PSPNet lung mask over the training images with
+  Pneumothorax = 0 and Drain = 0, > 0.5, dilated by 3 % of the side), the same region for every image; secondary (no verdict) =
+  per-image PSPNet masks, empty -> whole image. A drain inside the lungs stays inside this ROI; that is the point of the test.
+- **Comparison:** misaligned AUROC is primary; arms a, b, d vs DCSM, crossed run × image bootstrap, Holm over 3. **"Beaten"** = the
+  Holm-adjusted CI of the misaligned-AUROC difference excludes 0 **and** the arm's fairness-score mean is not below DCSM's. Aligned
+  AUROC reported beside. Gate failed → second-tier, descriptive, same table.
+- **Drain location (finding, not a gate):** the share of drain pixels inside the lung template, measured on author-traced drains
+  in about 40 drain-positive images (tracings kept off the repository; only summary numbers committed).
+- **Budget:** US$5 including bandwidth (estimate: a few GPU-hours; frozen encoder, ≈ 3,000 images).
