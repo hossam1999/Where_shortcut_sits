@@ -1826,6 +1826,10 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
 - DISC 3 started 21:35, DISC 4 22:06 (≥ 30 min apart; MemAvailable 31 GB at start). DISC 5 follows when a lane frees (≈ 07:30 UTC).
 - `p8_faith_gate.py` now ignores the OOM-killed `killed_oom_*` folders (they matched its folder pattern).
 
+### 2026-12-01 00:04 UTC — machine 3 heartbeat
+- P8 DISC: set 3 at epoch 19, set 4 at epoch 16 (≈ 6.5–7.2 min per epoch); DISC 4's concept loading passed safely (MemAvailable ≥ 16 GB).
+  No failures. DISC 3–4 ≈ 08:00 UTC; DISC 5 after (≈ 9 h alone) → gate ≈ 17:00 UTC.
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
