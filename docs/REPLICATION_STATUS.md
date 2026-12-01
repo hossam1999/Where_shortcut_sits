@@ -2300,3 +2300,7 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   the queue's retry loop (`git merge --abort`) could not resolve; seed 4, the gate and the checklist were committed locally but not
   pushed. Resolved by keeping both sides (no text lost) and pushed; this clone now uses a local `merge=union` attribute for this
   file (`.git/info/attributes`, not committed) so appended sections from different machines merge automatically.
+
+### 2026-12-01 09:33 UTC — Machine 4 heartbeat
+- runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
+- spend so far **US$7.71** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
