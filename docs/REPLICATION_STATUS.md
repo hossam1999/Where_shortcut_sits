@@ -2522,3 +2522,7 @@ Run 1 stopped before its first epoch finished (no number computed). Withdrawal r
   kept in the history as A63-P12) was eligible; (2) the watch-list papers could become eligible on acceptance.
 
 **MACHINE 4 DONE - safe to destroy**
+
+### 2026-12-01 ~22:05 UTC — P12 machine: author's instruction "Allow 2024" → screening resumes (2024–2026, not X-ray)
+"MACHINE 4 DONE" above is superseded: the machine continues P12 under A63 + papers from 2024 onwards + not X-ray. Same budget
+(P12 spend clock from 21:07:05 UTC).
