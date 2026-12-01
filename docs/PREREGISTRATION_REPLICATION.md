@@ -1460,3 +1460,51 @@ P12 search result, download or run).** The author delegates the choice of ONE ta
 - **No target is a valid outcome:** if no candidate meets every eligibility rule, nothing is registered or run; the screen is
   pushed and the machine stops.
 - **Budget:** US$5 for P12 including idle and search time (US$0.221/h). Screening ≤ 3 h of machine time.
+
+**A63-P12 (2026-12-01 ~21:20 UTC by machine 4's clock; P12 = Bissoto et al., ECCV 2022 Workshops; registered by machine 4 under
+A63 BEFORE any P12 download, environment build, run or score).** Screen: `docs/CANDIDATE_SCREEN.md` ("2026-12-01, P12").
+Seen before this registration: the paper (arXiv 2208.09756v1, full text), its code (read, not run), and every earlier result of the
+programme on the same trap test set `test_bias_1_1` (P6: ERM, EPVT, arms a–d; P4/P6 used the same trap sets). No P12 number.
+- **Paper:** A. Bissoto, C. Barata, E. Valle, S. Avila, "Artifact-Based Domain Generalization of Skin Lesion Models", ECCV 2022
+  Workshops (ISIC Skin Image Analysis), LNCS, doi 10.1007/978-3-031-25069-9_10. **Code:** github.com/alceubissoto/artifact-
+  generalization-skin @ `54b20fbcd53524616f64bb5b9237eebc2cb270b8` (HEAD, 2022-10-21; trap-set CSVs and the inferred artifact
+  annotations `isic_inferred_wocarcinoma.csv` included).
+- **Primary target (gate): Table 3, "GroupDRO (Ours)", ROC AUC 0.68** on the strong trap test (training bias = 1) — the row the
+  released code produces end to end (artifact-based environments + GroupDRO, ResNet-50). **Gate: |mean over runs − 0.68| ≤ 0.05**
+  (also reported vs 0.03). **Secondary (reported, separate check, no effect on the arms' verdict): Table 3, "Full Pipeline (Ours)",
+  0.74** = the same trained models tested on NoiseCrop images; NoiseCrop is NOT released and is implemented from §3.3 (below).
+  ERM (0.58) is not re-run (budget); it is not part of A63.
+- **Runs:** 10 (paper §4.2: "average of 10 runs … Each run has a different training/validation partition and random seed"; Table
+  3's values are taken to be the bias-1 points of those curves — inferred, not printed next to the table). Run k = Bissoto trap set
+  bias 1, split k (`trap_sets/{train,val,test}_bias_1_k.csv`, k = 1…10), `cfg.seed = k` (`run.sh`).
+- **Protocol (paper; where it is silent, `run.sh`'s GroupDRO command, whose ARGUMENTS are used — its `exp_name` string disagrees and
+  is ignored):** ResNet-50 ImageNet-pretrained (`torchvision`, `train_from_scratch=False`); SGD momentum 0.9 (`train.py:155-158`),
+  **lr 1e-4, weight decay 0.01, batch 128** (grid values not printed in the paper → code), GroupDRO (`robust=True`,
+  `reweight_groups=True`, `alpha=0.01`, `gamma=0.1`, `generalization_adjustment=0`, `robust_step_size=0.01` default); groups = class ×
+  combination of the 7 inferred artifacts binarised > 0.6 (`data/skin_dataset.py`); up to 100 epochs, **early stopping patience 22**
+  on validation AUC, best-validation checkpoint (`train.py:248, 267-270`); their transforms (train: flips, RandomResizedCrop(224,
+  0.75–1), rotation 45, ColorJitter(hue 0.1); validation and test use the same random transform; **test = 50 augmented replicas per
+  image**); mixed precision as in their own code (`torch.cuda.amp`). **Gate metric = their code's test AUC** (`train.py:336-341`:
+  AUC over all replica predictions); beside it, the AUROC of the per-image mean of the 50 replica probabilities. Port: paths only
+  (`/artifact-generalization-skin/…`, `.jpeg` → our ISIC 2019 mirror), the OOD block (`train.py:277-324`; PH2, Derm7pt, PAD-UFES
+  not on the machine, not part of the target) skipped; per-image test probabilities written (logging only).
+- **NoiseCrop (secondary; our implementation of §3.3):** lesion mask = A39 ROI (HAM10000 manual → ISIC 2018 Task 1 manual → our
+  lesion U-Net, label-independent; the paper's segmentation model [10] differs) → convex hull → background (outside the hull)
+  replaced by uniform noise U{0..255} per RGB channel (seeded by image id) → square crop centred on the hull's bounding box with
+  side = max(width, height) (aspect ratio kept; area outside the image filled with noise) → their test transform, 50 replicas,
+  the same best checkpoints.
+- **Futility (A59):** if run 1 (split 1) has gate-metric AUC < 0.43 (0.25 below 0.68), P12 stops ("failed by futility after 1 run").
+- **Arms (GroupDRO uses artifact/group labels → arms a, b, d are the information-matched comparison, A45; arm c reported):** on each
+  split k, as A39/A41 (lesion ROI as A39; flags = Bissoto's artifacts > 0.6 with ≥ 3 fit images per flag × class; heads class-balanced
+  logistic regression, mask_cmc mode and C chosen on validation AUROC of `val_bias_1_k`, C ∈ {0.01, 0.1, 1, 10}; arm d's grid A21):
+  **a** = mask_cmc on the 2,048-d penultimate features (input of `fc`) of run k's GroupDRO network on lesion-masked images, deterministic
+  transform (Resize 224 × 224, ImageNet normalisation); **b** = DINOv2 ViT-B/14 @ 518 lesion-masked + mask_cmc; **c** = U-MtE (label-free);
+  **d** = EfficientNet-B0 trained on lesion-masked images (A20 recipe, seed 1234, one encoder per split) + mask_cmc; plus ERM (DINOv2
+  unmasked + logistic) and "ROI masking alone" (DINOv2 masked + logistic). Each test set scored once per split.
+- **Comparison:** primary metric = test AUROC on `test_bias_1_k` (per image: the competitor's mean of 50 replica probabilities; the
+  arms' single deterministic score); arms a, b, d vs GroupDRO, paired by split; crossed split × image bootstrap (10,000; one Poisson
+  weight per image id shared by every split and method); **Holm over 3; "beaten" = Holm-adjusted CI of the AUROC difference above 0**
+  (the paper has no secondary metric). Gate failed → second-tier (descriptive). Full Pipeline reported beside (descriptive).
+- **Budget:** US$5 for all of P12 (A63), spend clock from 21:07:05 UTC 2026-12-01. Before each run k ≥ 2: if spend + one measured run
+  + ≈ US$0.8 reserved for the arms would exceed US$5, no further run starts; a gate on fewer than 10 runs is reported as partial
+  (no verdict).
