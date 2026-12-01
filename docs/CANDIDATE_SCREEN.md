@@ -142,3 +142,21 @@ Rows 13–28 above stay valid (MaskMedPaint #16 is now in the window; it stays r
 | 37 | Pewton, Cassidy, Kendrick, Yap, "Dermoscopic Dark Corner Artifacts Removal: Friend or Foe?" (arXiv 2306.13446; paper opened) | rejected | no seeds/folds; code "link will be provided following acceptance" (none found) |
 
 **Result (2024–2026, not X-ray): still no eligible target.** Nothing is registered or run.
+
+### 2026-12-02 (Cairo), P12 follow-up under the restored 2025–2026 non-X-ray restriction
+
+The prior screen is retained above. This follow-up searched dermoscopy, ultrasound, endoscopy, and histopathology for localized artifact mitigation in classification, and checked for new publication evidence for the closest watch-list entries. The attached workspace had 16 GiB free, no visible NVIDIA devices, and no mounted Machine 4 datasets. This is distinct from the hardware and data inventory recorded in A63.
+
+| # | Paper | Verdict | Reason |
+|---|---|---|---|
+| 38 | Qixuan Jin, [A Study of Artifacts on Melanoma Classification under Diffusion-Based Perturbations](https://proceedings.mlr.press/v287/jin25b.html), CHIL 2025, PMLR 287:1–14 | Rejected | The released trainer requires five fold-assignment columns absent from the public annotation CSV. The paper describes five-fold CV without giving a fold assignment or reconstruction seed. |
+| 39 | [SHORTKIT-ML](https://pmc.ncbi.nlm.nih.gov/articles/PMC13142594/), 2026 | Rejected | Its medical experiments use CheXpert and MIMIC-CXR chest radiographs. |
+| 40 | [When multi-institutional dataset aggregation masks shortcut-like behavior in Foundation Models for medical imaging](https://www.sciencedirect.com/science/article/pii/S1361841526003270), Medical Image Analysis, 2026 | Rejected | Mammography uses X-rays. |
+
+Jin audit. The full paper and [training, dataset and evaluation code at 0f176536697cfd0887a85cea9ad3b328f4f7c961](https://github.com/QixuanJin99/dermoscopic_artifacts/tree/0f176536697cfd0887a85cea9ad3b328f4f7c961) were opened. Table 1 (p. 6) reports within-ISIC AUROC of 0.746 ± 0.040 for lesion-only training and 0.792 ± 0.024 for whole-image training. Section 3.4 specifies five folds. The ResNet-50 trainer matches the paper's 10 epochs, Adam at 1e-4, batch 32 and 224-pixel inputs. The five-fold training estimate is about 104,000 image passes on a single row (2,594 × 0.8 × 10 × 5), before scoring and arms. Wall-clock and disk needs on Machine 4 are UNVERIFIED.
+
+The trainer and scorer read a hard-coded local copy of `isic_bias.csv` and require `split_1` through `split_5` with train/test values. The [public Bissoto CSV](https://github.com/alceubissoto/debiasing-skin/blob/f93c865/artefacts-annotation/isic_bias.csv) contains 2,594 artifact-annotated records and none of those columns. The training script has no fold builder. The released scorer omits lesion-only from its active mode list, points by default to PH2 checkpoints, and expects `resnet50_split{split}.pth` while the trainer saves `resnet50_split_{split}.pth`. The inspected ISIC loader applies provided lesion masks before returning diagnosis labels. No label-conditioned mask branch or shared image cache was found in that path. Table 4 is an artifact-insertion evaluation and prints no per-row seed counts or SDs. Public availability of its exact generated PH2 images is UNVERIFIED. The GitHub issues and releases lists were empty and the inspected fork was identical to upstream. A title search for an independent reproduction surfaced no match. Exact folds and exact published test identity remain UNVERIFIED.
+
+Watch-list updates. [SCORE v2](https://arxiv.org/abs/2605.13340v2) is dated 2026-11-13 and identifies itself as a preprint. A peer-reviewed venue remains UNVERIFIED. [Müller and Berens](https://arxiv.org/abs/2602.18502) still cite arXiv for the scientific results in the [released code](https://github.com/berenslab/medical-shortcut-mitigation). A peer-reviewed publication remains UNVERIFIED. Both were already screened above.
+
+**P12: no eligible target (A63).** No scorecard applies because no additional candidate cleared eligibility.
