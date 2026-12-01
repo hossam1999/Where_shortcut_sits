@@ -1,0 +1,166 @@
+Environment:
+	Python: 3.10.22
+	PyTorch: 2.11.0+cu128
+	Torchvision: 0.26.0+cu128
+	CUDA: 12.8
+	CUDNN: 91900
+	NumPy: 1.26.4
+	PIL: 10.1.0
+Args:
+	algorithm: Latent_EPVT
+	checkpoint_freq: None
+	clustering: True
+	clustering_method: Kmeans
+	clustering_step: 1
+	data_dir: /workspace/data/pldg/bias1_1/
+	dataset: DG_Dataset
+	exp: pldg
+	holdout_fraction: 0.2
+	hparams: {"lr": 5e-6, "lr_classifier": 5e-5,"batch_size":130,"wd_classifier": 1e-2, "prompt_dim":4}
+	hparams_seed: 0
+	instance_stat: True
+	loss_disc_weight: True
+	num_clustering: 4
+	output_dir: /workspace/runs_a58/pldg_a58_bias1_1_seed0
+	restore: None
+	save_model_every_checkpoint: False
+	seed: 0
+	skip_model_save: False
+	steps: 1301
+	task: domain_generalization
+	test_envs: [0]
+	trial_seed: 0
+	uda_holdout_fraction: 0
+	use_domain_labels: True
+HParams:
+	attention_dropout: 0.0
+	batch_size: 130
+	class_balanced: False
+	data_augmentation: True
+	im21k: False
+	lambda: 1.0
+	lr: 5e-06
+	lr_classifier: 5e-05
+	lr_project: 0.0001
+	lr_prompt: 0.001
+	nonlinear_classifier: False
+	prompt_dim: 4
+	resnet18: False
+	resnet_dropout: 0.1
+	vit_base_16: True
+	wd_classifier: 0.01
+	wd_project: 1e-05
+	weight_decay: 0.01
+Val Size: 2059 ， Test Size: 6181
+/workspace/envs/pldg/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/workspace/envs/pldg/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=ViT_B_16_Weights.IMAGENET1K_V1`. You can also use `weights=ViT_B_16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+A58: steps_per_epoch 13 domain sizes [3197, 1419, 1451, 5942, 350]
+-----------pseudo label clustering----------
+/workspace/envs/pldg/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py:870: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+  warnings.warn(
+Epoch 000:  | Loss_dp: 0.678 | Loss_a: 0.689  | Loss_w: 0.501  Val Loss: 0.655 | Val acc: 0.544 | Val bacc: 0.640 |Val roc_auc: 0.737380 | F1 : 0.511| Training time: 0:01:13
+Epoch 001:  | Loss_dp: 0.550 | Loss_a: 0.533  | Loss_w: 0.354  Val Loss: 0.506 | Val acc: 0.700 | Val bacc: 0.771 |Val roc_auc: 0.878633 | F1 : 0.648| Training time: 0:00:18
+Epoch 002:  | Loss_dp: 0.509 | Loss_a: 0.431  | Loss_w: 0.314  Val Loss: 0.462 | Val acc: 0.772 | Val bacc: 0.802 |Val roc_auc: 0.893014 | F1 : 0.708| Training time: 0:00:18
+Epoch 003:  | Loss_dp: 0.378 | Loss_a: 0.374  | Loss_w: 0.248  Val Loss: 0.418 | Val acc: 0.797 | Val bacc: 0.811 |Val roc_auc: 0.902336 | F1 : 0.729| Training time: 0:00:18
+Epoch 004:  | Loss_dp: 0.441 | Loss_a: 0.462  | Loss_w: 0.221  Val Loss: 0.638 | Val acc: 0.759 | Val bacc: 0.804 |Val roc_auc: 0.904976 | F1 : 0.699| Training time: 0:00:18
+Epoch 005:  | Loss_dp: 0.561 | Loss_a: 0.371  | Loss_w: 0.213  Val Loss: 0.378 | Val acc: 0.788 | Val bacc: 0.816 |Val roc_auc: 0.909699 | F1 : 0.724| Training time: 0:00:18
+Epoch 006:  | Loss_dp: 0.343 | Loss_a: 0.382  | Loss_w: 0.224  Val Loss: 0.400 | Val acc: 0.780 | Val bacc: 0.815 |Val roc_auc: 0.916718 | F1 : 0.718| Training time: 0:00:18
+Epoch 007:  | Loss_dp: 0.575 | Loss_a: 0.306  | Loss_w: 0.207  Val Loss: 0.519 | Val acc: 0.786 | Val bacc: 0.818 |Val roc_auc: 0.920577 | F1 : 0.723| Training time: 0:00:18
+Epoch 008:  | Loss_dp: 0.585 | Loss_a: 0.279  | Loss_w: 0.222  Val Loss: 0.396 | Val acc: 0.822 | Val bacc: 0.832 |Val roc_auc: 0.921104 | F1 : 0.757| Training time: 0:00:18
+Epoch 009:  | Loss_dp: 0.429 | Loss_a: 0.327  | Loss_w: 0.173  Val Loss: 0.723 | Val acc: 0.798 | Val bacc: 0.828 |Val roc_auc: 0.923171 | F1 : 0.736| Training time: 0:00:18
+-----------pseudo label clustering----------
+/workspace/envs/pldg/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py:870: FutureWarning: The default value of `n_init` will change from 10 to 'auto' in 1.4. Set the value of `n_init` explicitly to suppress the warning
+  warnings.warn(
+Epoch 010:  | Loss_dp: 0.552 | Loss_a: 0.360  | Loss_w: 0.145  Val Loss: 0.228 | Val acc: 0.808 | Val bacc: 0.833 |Val roc_auc: 0.925920 | F1 : 0.745| Training time: 0:01:15
+Epoch 011:  | Loss_dp: 0.336 | Loss_a: 0.270  | Loss_w: 0.168  Val Loss: 0.516 | Val acc: 0.818 | Val bacc: 0.835 |Val roc_auc: 0.927845 | F1 : 0.754| Training time: 0:00:18
+Epoch 012:  | Loss_dp: 0.268 | Loss_a: 0.262  | Loss_w: 0.189  Val Loss: 0.217 | Val acc: 0.844 | Val bacc: 0.841 |Val roc_auc: 0.928808 | F1 : 0.778| Training time: 0:00:18
+Epoch 013:  | Loss_dp: 0.322 | Loss_a: 0.329  | Loss_w: 0.173  Val Loss: 0.469 | Val acc: 0.841 | Val bacc: 0.842 |Val roc_auc: 0.929862 | F1 : 0.776| Training time: 0:00:18
+Epoch 014:  | Loss_dp: 0.387 | Loss_a: 0.287  | Loss_w: 0.135  Val Loss: 0.364 | Val acc: 0.811 | Val bacc: 0.837 |Val roc_auc: 0.929592 | F1 : 0.749| Training time: 0:00:18
+Epoch 015:  | Loss_dp: 0.569 | Loss_a: 0.218  | Loss_w: 0.141  Val Loss: 0.841 | Val acc: 0.808 | Val bacc: 0.836 |Val roc_auc: 0.930312 | F1 : 0.746| Training time: 0:00:18
+Epoch 016:  | Loss_dp: 0.311 | Loss_a: 0.315  | Loss_w: 0.135  Val Loss: 0.380 | Val acc: 0.785 | Val bacc: 0.830 |Val roc_auc: 0.929817 | F1 : 0.726| Training time: 0:00:18
+Epoch 017:  | Loss_dp: 0.624 | Loss_a: 0.309  | Loss_w: 0.169  Val Loss: 0.635 | Val acc: 0.801 | Val bacc: 0.834 |Val roc_auc: 0.930082 | F1 : 0.740| Training time: 0:00:18
+Epoch 018:  | Loss_dp: 0.433 | Loss_a: 0.291  | Loss_w: 0.182  Val Loss: 0.439 | Val acc: 0.819 | Val bacc: 0.841 |Val roc_auc: 0.932293 | F1 : 0.756| Training time: 0:00:18
+Epoch 019:  | Loss_dp: 0.349 | Loss_a: 0.315  | Loss_w: 0.146  Val Loss: 0.242 | Val acc: 0.849 | Val bacc: 0.851 |Val roc_auc: 0.932999 | F1 : 0.786| Training time: 0:00:18
+Epoch 020:  | Loss_dp: 0.374 | Loss_a: 0.233  | Loss_w: 0.132  Val Loss: 0.670 | Val acc: 0.873 | Val bacc: 0.854 |Val roc_auc: 0.932369 | F1 : 0.809| Training time: 0:00:18
+Epoch 021:  | Loss_dp: 0.491 | Loss_a: 0.321  | Loss_w: 0.129  Val Loss: 0.479 | Val acc: 0.883 | Val bacc: 0.859 |Val roc_auc: 0.934318 | F1 : 0.821| Training time: 0:00:18
+Epoch 022:  | Loss_dp: 0.328 | Loss_a: 0.334  | Loss_w: 0.159  Val Loss: 0.342 | Val acc: 0.831 | Val bacc: 0.851 |Val roc_auc: 0.935222 | F1 : 0.770| Training time: 0:00:18
+Epoch 023:  | Loss_dp: 0.549 | Loss_a: 0.195  | Loss_w: 0.115  Val Loss: 0.130 | Val acc: 0.837 | Val bacc: 0.851 |Val roc_auc: 0.934045 | F1 : 0.775| Training time: 0:00:18
+Epoch 024:  | Loss_dp: 0.559 | Loss_a: 0.329  | Loss_w: 0.108  Val Loss: 0.386 | Val acc: 0.824 | Val bacc: 0.847 |Val roc_auc: 0.933953 | F1 : 0.763| Training time: 0:00:18
+Epoch 025:  | Loss_dp: 0.308 | Loss_a: 0.285  | Loss_w: 0.095  Val Loss: 0.233 | Val acc: 0.809 | Val bacc: 0.840 |Val roc_auc: 0.935276 | F1 : 0.748| Training time: 0:00:18
+Epoch 026:  | Loss_dp: 0.304 | Loss_a: 0.301  | Loss_w: 0.150  Val Loss: 0.326 | Val acc: 0.812 | Val bacc: 0.843 |Val roc_auc: 0.935866 | F1 : 0.752| Training time: 0:00:18
+Epoch 027:  | Loss_dp: 0.460 | Loss_a: 0.251  | Loss_w: 0.135  Val Loss: 0.720 | Val acc: 0.799 | Val bacc: 0.839 |Val roc_auc: 0.935528 | F1 : 0.740| Training time: 0:00:18
+Epoch 028:  | Loss_dp: 0.402 | Loss_a: 0.328  | Loss_w: 0.157  Val Loss: 0.126 | Val acc: 0.817 | Val bacc: 0.843 |Val roc_auc: 0.936386 | F1 : 0.756| Training time: 0:00:18
+Epoch 029:  | Loss_dp: 0.396 | Loss_a: 0.257  | Loss_w: 0.125  Val Loss: 0.299 | Val acc: 0.867 | Val bacc: 0.866 |Val roc_auc: 0.936804 | F1 : 0.807| Training time: 0:00:18
+Epoch 030:  | Loss_dp: 0.295 | Loss_a: 0.258  | Loss_w: 0.116  Val Loss: 0.139 | Val acc: 0.869 | Val bacc: 0.863 |Val roc_auc: 0.937955 | F1 : 0.808| Training time: 0:00:18
+Epoch 031:  | Loss_dp: 0.481 | Loss_a: 0.217  | Loss_w: 0.100  Val Loss: 0.391 | Val acc: 0.869 | Val bacc: 0.867 |Val roc_auc: 0.938904 | F1 : 0.810| Training time: 0:00:18
+Epoch 032:  | Loss_dp: 0.312 | Loss_a: 0.270  | Loss_w: 0.158  Val Loss: 0.203 | Val acc: 0.871 | Val bacc: 0.865 |Val roc_auc: 0.938639 | F1 : 0.810| Training time: 0:00:18
+Epoch 033:  | Loss_dp: 0.306 | Loss_a: 0.279  | Loss_w: 0.169  Val Loss: 0.259 | Val acc: 0.829 | Val bacc: 0.849 |Val roc_auc: 0.937558 | F1 : 0.767| Training time: 0:00:18
+Epoch 034:  | Loss_dp: 0.249 | Loss_a: 0.226  | Loss_w: 0.154  Val Loss: 0.611 | Val acc: 0.807 | Val bacc: 0.840 |Val roc_auc: 0.938843 | F1 : 0.747| Training time: 0:00:18
+Epoch 035:  | Loss_dp: 0.582 | Loss_a: 0.297  | Loss_w: 0.118  Val Loss: 0.406 | Val acc: 0.847 | Val bacc: 0.863 |Val roc_auc: 0.940418 | F1 : 0.787| Training time: 0:00:18
+Epoch 036:  | Loss_dp: 0.358 | Loss_a: 0.277  | Loss_w: 0.111  Val Loss: 0.212 | Val acc: 0.871 | Val bacc: 0.859 |Val roc_auc: 0.940135 | F1 : 0.808| Training time: 0:00:18
+Epoch 037:  | Loss_dp: 0.203 | Loss_a: 0.200  | Loss_w: 0.122  Val Loss: 0.227 | Val acc: 0.864 | Val bacc: 0.863 |Val roc_auc: 0.940976 | F1 : 0.804| Training time: 0:00:18
+Epoch 038:  | Loss_dp: 0.178 | Loss_a: 0.177  | Loss_w: 0.135  Val Loss: 0.110 | Val acc: 0.863 | Val bacc: 0.861 |Val roc_auc: 0.939305 | F1 : 0.801| Training time: 0:00:18
+Epoch 039:  | Loss_dp: 0.244 | Loss_a: 0.231  | Loss_w: 0.117  Val Loss: 0.412 | Val acc: 0.850 | Val bacc: 0.863 |Val roc_auc: 0.942215 | F1 : 0.791| Training time: 0:00:18
+Epoch 040:  | Loss_dp: 0.286 | Loss_a: 0.285  | Loss_w: 0.144  Val Loss: 0.565 | Val acc: 0.813 | Val bacc: 0.847 |Val roc_auc: 0.941603 | F1 : 0.753| Training time: 0:00:18
+Epoch 041:  | Loss_dp: 0.287 | Loss_a: 0.282  | Loss_w: 0.131  Val Loss: 0.916 | Val acc: 0.828 | Val bacc: 0.852 |Val roc_auc: 0.941084 | F1 : 0.767| Training time: 0:00:18
+Epoch 042:  | Loss_dp: 0.291 | Loss_a: 0.197  | Loss_w: 0.099  Val Loss: 0.253 | Val acc: 0.795 | Val bacc: 0.838 |Val roc_auc: 0.940533 | F1 : 0.736| Training time: 0:00:18
+Epoch 043:  | Loss_dp: 0.274 | Loss_a: 0.260  | Loss_w: 0.128  Val Loss: 0.136 | Val acc: 0.844 | Val bacc: 0.862 |Val roc_auc: 0.941704 | F1 : 0.784| Training time: 0:00:18
+Epoch 044:  | Loss_dp: 0.248 | Loss_a: 0.249  | Loss_w: 0.145  Val Loss: 0.287 | Val acc: 0.846 | Val bacc: 0.866 |Val roc_auc: 0.942474 | F1 : 0.787| Training time: 0:00:18
+Epoch 045:  | Loss_dp: 0.187 | Loss_a: 0.188  | Loss_w: 0.121  Val Loss: 0.258 | Val acc: 0.860 | Val bacc: 0.864 |Val roc_auc: 0.940945 | F1 : 0.799| Training time: 0:00:18
+Epoch 046:  | Loss_dp: 0.253 | Loss_a: 0.248  | Loss_w: 0.101  Val Loss: 0.158 | Val acc: 0.864 | Val bacc: 0.868 |Val roc_auc: 0.941725 | F1 : 0.804| Training time: 0:00:18
+Epoch 047:  | Loss_dp: 0.210 | Loss_a: 0.227  | Loss_w: 0.129  Val Loss: 0.732 | Val acc: 0.885 | Val bacc: 0.869 |Val roc_auc: 0.942281 | F1 : 0.826| Training time: 0:00:18
+Epoch 048:  | Loss_dp: 0.299 | Loss_a: 0.291  | Loss_w: 0.103  Val Loss: 0.346 | Val acc: 0.876 | Val bacc: 0.867 |Val roc_auc: 0.941861 | F1 : 0.816| Training time: 0:00:18
+Epoch 049:  | Loss_dp: 0.461 | Loss_a: 0.264  | Loss_w: 0.136  Val Loss: 0.121 | Val acc: 0.879 | Val bacc: 0.865 |Val roc_auc: 0.941918 | F1 : 0.818| Training time: 0:00:18
+Epoch 050:  | Loss_dp: 0.223 | Loss_a: 0.222  | Loss_w: 0.091  Val Loss: 0.145 | Val acc: 0.869 | Val bacc: 0.866 |Val roc_auc: 0.939845 | F1 : 0.809| Training time: 0:00:18
+Epoch 051:  | Loss_dp: 0.283 | Loss_a: 0.213  | Loss_w: 0.110  Val Loss: 0.185 | Val acc: 0.867 | Val bacc: 0.868 |Val roc_auc: 0.940928 | F1 : 0.807| Training time: 0:00:18
+Epoch 052:  | Loss_dp: 0.190 | Loss_a: 0.182  | Loss_w: 0.106  Val Loss: 0.142 | Val acc: 0.858 | Val bacc: 0.866 |Val roc_auc: 0.941238 | F1 : 0.798| Training time: 0:00:18
+Epoch 053:  | Loss_dp: 0.415 | Loss_a: 0.201  | Loss_w: 0.117  Val Loss: 0.453 | Val acc: 0.859 | Val bacc: 0.864 |Val roc_auc: 0.938861 | F1 : 0.798| Training time: 0:00:18
+Epoch 054:  | Loss_dp: 0.258 | Loss_a: 0.193  | Loss_w: 0.084  Val Loss: 0.099 | Val acc: 0.840 | Val bacc: 0.860 |Val roc_auc: 0.941027 | F1 : 0.780| Training time: 0:00:18
+Epoch 055:  | Loss_dp: 0.362 | Loss_a: 0.192  | Loss_w: 0.127  Val Loss: 0.155 | Val acc: 0.827 | Val bacc: 0.856 |Val roc_auc: 0.941755 | F1 : 0.768| Training time: 0:00:18
+Epoch 056:  | Loss_dp: 0.268 | Loss_a: 0.239  | Loss_w: 0.098  Val Loss: 0.672 | Val acc: 0.819 | Val bacc: 0.854 |Val roc_auc: 0.944407 | F1 : 0.760| Training time: 0:00:18
+Epoch 057:  | Loss_dp: 0.263 | Loss_a: 0.255  | Loss_w: 0.104  Val Loss: 0.670 | Val acc: 0.816 | Val bacc: 0.853 |Val roc_auc: 0.944074 | F1 : 0.758| Training time: 0:00:18
+Epoch 058:  | Loss_dp: 0.170 | Loss_a: 0.172  | Loss_w: 0.116  Val Loss: 0.188 | Val acc: 0.828 | Val bacc: 0.859 |Val roc_auc: 0.941959 | F1 : 0.770| Training time: 0:00:18
+Epoch 059:  | Loss_dp: 0.465 | Loss_a: 0.177  | Loss_w: 0.107  Val Loss: 0.655 | Val acc: 0.831 | Val bacc: 0.858 |Val roc_auc: 0.940600 | F1 : 0.772| Training time: 0:00:18
+Epoch 060:  | Loss_dp: 0.298 | Loss_a: 0.238  | Loss_w: 0.108  Val Loss: 0.664 | Val acc: 0.821 | Val bacc: 0.854 |Val roc_auc: 0.940394 | F1 : 0.762| Training time: 0:00:18
+Epoch 061:  | Loss_dp: 0.401 | Loss_a: 0.228  | Loss_w: 0.089  Val Loss: 0.151 | Val acc: 0.855 | Val bacc: 0.870 |Val roc_auc: 0.945418 | F1 : 0.797| Training time: 0:00:18
+Epoch 062:  | Loss_dp: 0.442 | Loss_a: 0.189  | Loss_w: 0.123  Val Loss: 0.071 | Val acc: 0.864 | Val bacc: 0.871 |Val roc_auc: 0.944087 | F1 : 0.806| Training time: 0:00:18
+Epoch 063:  | Loss_dp: 0.229 | Loss_a: 0.230  | Loss_w: 0.152  Val Loss: 0.460 | Val acc: 0.873 | Val bacc: 0.875 |Val roc_auc: 0.944281 | F1 : 0.815| Training time: 0:00:18
+Epoch 064:  | Loss_dp: 0.129 | Loss_a: 0.129  | Loss_w: 0.103  Val Loss: 0.124 | Val acc: 0.863 | Val bacc: 0.870 |Val roc_auc: 0.944747 | F1 : 0.804| Training time: 0:00:18
+Epoch 065:  | Loss_dp: 0.402 | Loss_a: 0.249  | Loss_w: 0.118  Val Loss: 0.226 | Val acc: 0.845 | Val bacc: 0.863 |Val roc_auc: 0.946229 | F1 : 0.786| Training time: 0:00:18
+Epoch 066:  | Loss_dp: 0.147 | Loss_a: 0.152  | Loss_w: 0.074  Val Loss: 0.367 | Val acc: 0.845 | Val bacc: 0.862 |Val roc_auc: 0.944037 | F1 : 0.785| Training time: 0:00:18
+Epoch 067:  | Loss_dp: 0.233 | Loss_a: 0.232  | Loss_w: 0.109  Val Loss: 0.649 | Val acc: 0.877 | Val bacc: 0.869 |Val roc_auc: 0.943772 | F1 : 0.818| Training time: 0:00:18
+Epoch 068:  | Loss_dp: 0.277 | Loss_a: 0.265  | Loss_w: 0.132  Val Loss: 0.277 | Val acc: 0.856 | Val bacc: 0.865 |Val roc_auc: 0.945948 | F1 : 0.796| Training time: 0:00:18
+Epoch 069:  | Loss_dp: 0.157 | Loss_a: 0.162  | Loss_w: 0.116  Val Loss: 0.346 | Val acc: 0.871 | Val bacc: 0.870 |Val roc_auc: 0.944243 | F1 : 0.812| Training time: 0:00:18
+Epoch 070:  | Loss_dp: 0.337 | Loss_a: 0.199  | Loss_w: 0.067  Val Loss: 0.093 | Val acc: 0.877 | Val bacc: 0.871 |Val roc_auc: 0.943735 | F1 : 0.818| Training time: 0:00:18
+Epoch 071:  | Loss_dp: 0.547 | Loss_a: 0.168  | Loss_w: 0.113  Val Loss: 0.585 | Val acc: 0.851 | Val bacc: 0.867 |Val roc_auc: 0.944823 | F1 : 0.792| Training time: 0:00:18
+Epoch 072:  | Loss_dp: 0.229 | Loss_a: 0.221  | Loss_w: 0.138  Val Loss: 0.803 | Val acc: 0.770 | Val bacc: 0.837 |Val roc_auc: 0.939941 | F1 : 0.717| Training time: 0:00:18
+Epoch 073:  | Loss_dp: 0.285 | Loss_a: 0.272  | Loss_w: 0.129  Val Loss: 0.113 | Val acc: 0.840 | Val bacc: 0.868 |Val roc_auc: 0.944330 | F1 : 0.783| Training time: 0:00:18
+Epoch 074:  | Loss_dp: 0.237 | Loss_a: 0.200  | Loss_w: 0.101  Val Loss: 0.047 | Val acc: 0.854 | Val bacc: 0.865 |Val roc_auc: 0.944571 | F1 : 0.794| Training time: 0:00:18
+Epoch 075:  | Loss_dp: 0.147 | Loss_a: 0.144  | Loss_w: 0.103  Val Loss: 0.142 | Val acc: 0.865 | Val bacc: 0.871 |Val roc_auc: 0.947402 | F1 : 0.807| Training time: 0:00:18
+Epoch 076:  | Loss_dp: 0.177 | Loss_a: 0.175  | Loss_w: 0.140  Val Loss: 0.273 | Val acc: 0.862 | Val bacc: 0.874 |Val roc_auc: 0.947892 | F1 : 0.804| Training time: 0:00:18
+Epoch 077:  | Loss_dp: 0.222 | Loss_a: 0.185  | Loss_w: 0.101  Val Loss: 0.169 | Val acc: 0.871 | Val bacc: 0.872 |Val roc_auc: 0.944704 | F1 : 0.813| Training time: 0:00:18
+Epoch 078:  | Loss_dp: 0.211 | Loss_a: 0.192  | Loss_w: 0.127  Val Loss: 0.356 | Val acc: 0.876 | Val bacc: 0.870 |Val roc_auc: 0.945258 | F1 : 0.817| Training time: 0:00:18
+Epoch 079:  | Loss_dp: 0.209 | Loss_a: 0.181  | Loss_w: 0.104  Val Loss: 0.033 | Val acc: 0.887 | Val bacc: 0.873 |Val roc_auc: 0.947039 | F1 : 0.829| Training time: 0:00:18
+Epoch 080:  | Loss_dp: 0.192 | Loss_a: 0.163  | Loss_w: 0.108  Val Loss: 0.232 | Val acc: 0.847 | Val bacc: 0.866 |Val roc_auc: 0.945771 | F1 : 0.788| Training time: 0:00:18
+Epoch 081:  | Loss_dp: 0.292 | Loss_a: 0.181  | Loss_w: 0.147  Val Loss: 0.670 | Val acc: 0.865 | Val bacc: 0.874 |Val roc_auc: 0.944772 | F1 : 0.807| Training time: 0:00:18
+Epoch 082:  | Loss_dp: 0.126 | Loss_a: 0.128  | Loss_w: 0.119  Val Loss: 0.161 | Val acc: 0.851 | Val bacc: 0.865 |Val roc_auc: 0.946113 | F1 : 0.791| Training time: 0:00:18
+Epoch 083:  | Loss_dp: 0.156 | Loss_a: 0.155  | Loss_w: 0.109  Val Loss: 0.393 | Val acc: 0.864 | Val bacc: 0.869 |Val roc_auc: 0.947010 | F1 : 0.804| Training time: 0:00:18
+Epoch 084:  | Loss_dp: 0.506 | Loss_a: 0.178  | Loss_w: 0.123  Val Loss: 0.391 | Val acc: 0.883 | Val bacc: 0.879 |Val roc_auc: 0.949192 | F1 : 0.826| Training time: 0:00:18
+Epoch 085:  | Loss_dp: 0.129 | Loss_a: 0.124  | Loss_w: 0.119  Val Loss: 0.512 | Val acc: 0.871 | Val bacc: 0.868 |Val roc_auc: 0.946517 | F1 : 0.811| Training time: 0:00:18
+Epoch 086:  | Loss_dp: 0.226 | Loss_a: 0.214  | Loss_w: 0.128  Val Loss: 0.444 | Val acc: 0.900 | Val bacc: 0.868 |Val roc_auc: 0.945390 | F1 : 0.841| Training time: 0:00:18
+Epoch 087:  | Loss_dp: 0.480 | Loss_a: 0.112  | Loss_w: 0.075  Val Loss: 0.647 | Val acc: 0.893 | Val bacc: 0.872 |Val roc_auc: 0.945866 | F1 : 0.835| Training time: 0:00:18
+Epoch 088:  | Loss_dp: 0.151 | Loss_a: 0.154  | Loss_w: 0.113  Val Loss: 0.206 | Val acc: 0.879 | Val bacc: 0.874 |Val roc_auc: 0.945794 | F1 : 0.821| Training time: 0:00:18
+Epoch 089:  | Loss_dp: 0.431 | Loss_a: 0.222  | Loss_w: 0.102  Val Loss: 0.648 | Val acc: 0.863 | Val bacc: 0.875 |Val roc_auc: 0.945906 | F1 : 0.805| Training time: 0:00:18
+Epoch 090:  | Loss_dp: 0.403 | Loss_a: 0.110  | Loss_w: 0.131  Val Loss: 0.520 | Val acc: 0.891 | Val bacc: 0.880 |Val roc_auc: 0.947523 | F1 : 0.835| Training time: 0:00:18
+Epoch 091:  | Loss_dp: 0.583 | Loss_a: 0.188  | Loss_w: 0.106  Val Loss: 0.278 | Val acc: 0.883 | Val bacc: 0.872 |Val roc_auc: 0.947233 | F1 : 0.825| Training time: 0:00:18
+Epoch 092:  | Loss_dp: 0.497 | Loss_a: 0.139  | Loss_w: 0.079  Val Loss: 0.235 | Val acc: 0.869 | Val bacc: 0.873 |Val roc_auc: 0.946605 | F1 : 0.811| Training time: 0:00:18
+Epoch 093:  | Loss_dp: 0.073 | Loss_a: 0.086  | Loss_w: 0.118  Val Loss: 0.261 | Val acc: 0.868 | Val bacc: 0.872 |Val roc_auc: 0.947380 | F1 : 0.810| Training time: 0:00:18
+Epoch 094:  | Loss_dp: 0.219 | Loss_a: 0.189  | Loss_w: 0.115  Val Loss: 0.098 | Val acc: 0.869 | Val bacc: 0.875 |Val roc_auc: 0.946716 | F1 : 0.812| Training time: 0:00:18
+Epoch 095:  | Loss_dp: 0.486 | Loss_a: 0.148  | Loss_w: 0.109  Val Loss: 0.332 | Val acc: 0.868 | Val bacc: 0.877 |Val roc_auc: 0.946240 | F1 : 0.811| Training time: 0:00:18
+Epoch 096:  | Loss_dp: 0.139 | Loss_a: 0.081  | Loss_w: 0.117  Val Loss: 0.254 | Val acc: 0.875 | Val bacc: 0.870 |Val roc_auc: 0.946660 | F1 : 0.815| Training time: 0:00:18
+Epoch 097:  | Loss_dp: 0.183 | Loss_a: 0.164  | Loss_w: 0.105  Val Loss: 0.112 | Val acc: 0.897 | Val bacc: 0.880 |Val roc_auc: 0.945222 | F1 : 0.841| Training time: 0:00:18
+Epoch 098:  | Loss_dp: 0.173 | Loss_a: 0.177  | Loss_w: 0.105  Val Loss: 0.367 | Val acc: 0.861 | Val bacc: 0.868 |Val roc_auc: 0.946277 | F1 : 0.801| Training time: 0:00:18
+Epoch 099:  | Loss_dp: 0.573 | Loss_a: 0.162  | Loss_w: 0.085  Val Loss: 0.258 | Val acc: 0.877 | Val bacc: 0.872 |Val roc_auc: 0.943605 | F1 : 0.818| Training time: 0:00:18
+Epoch 100:  | Loss_dp: 0.227 | Loss_a: 0.087  | Loss_w: 0.131  Val Loss: 0.277 | Val acc: 0.880 | Val bacc: 0.878 |Val roc_auc: 0.943002 | F1 : 0.823| Training time: 0:00:18

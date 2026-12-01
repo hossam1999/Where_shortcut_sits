@@ -2300,3 +2300,30 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
   the queue's retry loop (`git merge --abort`) could not resolve; seed 4, the gate and the checklist were committed locally but not
   pushed. Resolved by keeping both sides (no text lost) and pushed; this clone now uses a local `merge=union` attribute for this
   file (`.git/info/attributes`, not committed) so appended sections from different machines merge automatically.
+
+### 2026-12-01 09:33 UTC — Machine 4 heartbeat
+- runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
+- spend so far **US$7.71** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+### 2026-12-01 08:43 UTC — Machine 5: item 9 (A49 pnu_both) FAILED BY FUTILITY; items 6, 8, 9 complete
+- **A49 pnu_both SLVR (Both) seed 10:** A49 spectral debiaser (shared with item 8) → released cleaning → spatial debiaser → cleaning → ERM:
+  **counter-shortcut AUROC 0.0087** vs 0.94, threshold 0.69 → **failed by futility after 1 seed** (A59). The missing A49 pnu_spectral
+  Both seed 12 is not run (A59 item 4).
+- **pnu_both: all three configurations failed by futility after 1 seed** (released defaults 0.0008, A52 paper version 0.0027, A49 0.0087).
+- Spend US$4.67. Next (chain): diagnostics of the A49 / A52 debiasers → item 10 (location: released defaults SLVR (Both), the highest
+  3-seed mean clean-validation AUROC on pnu_spatial, 0.9838; ERM; seeds 10–12) → arms b, c, d → corner ERM at the same defaults → gates,
+  arm a, heads, comparison, location table. ETA ≈ 12:30–13:00 UTC; projection ≈ US$7.
+
+### 2026-12-01 09:05 UTC — Machine 5 heartbeat
+- **Runs done:** items 6, 8, 9 complete (see 07:55, 08:23, 08:43 entries). Item 10 (protected): location ERM (released defaults)
+  seeds 10, 11 done (seed 10 counter-shortcut AUROC 0.000 with the letters inside the lungs); seed 12 running, then SilverLining
+  released-defaults Both on pnu_spatial_loc, seeds 10–12.
+- **Spend US$4.89.** Projection ≈ US$7; ETA ≈ 12:30–13:00 UTC. Diagnostics of all debiasers trained here are done (interim
+  diagnostics.md pushed). No further crash since 06:35.
+
+### 2026-12-01 10:37 UTC — Machine 5: item 10 SilverLining / ERM location runs complete
+- Location variant `pnu_spatial_loc` (letters at the A51 template centroids), released defaults (`silverlining_rd_loc` = port +
+  location_variant), seeds 10–12: **ERM ×3** (seed 10 counter-shortcut AUROC 0.000) and **SilverLining (Both) ×3** (the location
+  configuration chosen by A59 item 5): **0.003 / 0.034 / 0.143**. (Correction to the 09:05 heartbeat: location ERM seed 12 had already
+  finished at 08:59.)
+- Now: arms b, c (DINOv2 features), d (EfficientNet-B0) for the four settings → corner ERM at the same defaults → gates, arm a, heads,
+  comparison, location table. Spend ≈ US$5.75.
