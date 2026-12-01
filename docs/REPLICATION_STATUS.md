@@ -2435,3 +2435,7 @@ machine-3 per-epoch logs as a limitation. Applied:
 - **Spend: ≈ US$6.9** (12.05 h × US$0.578 + ≈ US$0.04 bandwidth) of the US$15 cap. Nothing is running; no further work starts.
 
 **MACHINE 5 DONE - safe to destroy**
+
+### 2026-12-01 14:22 UTC — P11 machine heartbeat
+- stage: 2026-12-01_12:55:48 DCSM start
+- final runs scored: ERM* 10/10, DCSM 0/10; spend **US$0.52** of US$5 (P11 clock since 12:09:41 UTC 1 Dec); ETA: competitor ≈ 1–2 h after data, arms ≈ 2–3 h after that
