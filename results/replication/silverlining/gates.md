@@ -13,21 +13,23 @@ Metric: AUROC on the counter-shortcut half (312 images) of the 624-image counter
 | pnu_spatial | a52 | — | — | | | | | not run (A59 item 3: its class-mean patch union covers 52 / 52 / 0 % of the "R" and 11 / 0 / 0 % of the "L" across seeds, so it cannot remove the shortcut) |
 | pnu_spectral | rd | 3 | 0.706 ± 0.031 | 0.97 | -0.264 | fail | fail | FAIL |
 | pnu_spectral | a49 | 3 | 0.582 ± 0.004 | 0.97 | -0.388 | fail | fail | FAIL |
-| pnu_spectral | a52 | — | — | | | | | not run (see skipped runs: A59 futility / A60 budget) |
+| pnu_spectral | a52 | 1 | 0.537 | 0.97 | -0.433 | fail | fail | failed by futility after 1 seed (A59) |
 | pnu_both | rd | 1 | 0.001 | 0.94 | -0.939 | fail | fail | failed by futility after 1 seed (A59) |
-| pnu_both | a49 | — | — | | | | | not run (see skipped runs: A59 futility / A60 budget) |
-| pnu_both | a52 | — | — | | | | | not run (see skipped runs: A59 futility / A60 budget) |
+| pnu_both | a49 | 1 | 0.009 | 0.94 | -0.931 | fail | fail | failed by futility after 1 seed (A59) |
+| pnu_both | a52 | 1 | 0.003 | 0.94 | -0.937 | fail | fail | failed by futility after 1 seed (A59) |
 
 ## Setting verdicts (A57)
 
 - **pnu_spatial: not reproduced (second-tier)** — comparison target: rd SLVR (Both) (A57: no configuration passes -> second-tier, descriptive, against the best configuration run = highest mean clean-validation AUROC among variant runs with 3 seeds).
 - **pnu_spectral: not reproduced (second-tier)** — comparison target: rd SLVR (Spectral) (A57: no configuration passes -> second-tier, descriptive, against the best configuration run = highest mean clean-validation AUROC among variant runs with 3 seeds).
-- **pnu_both: not reproduced (second-tier)** — comparison target: rd SLVR (Both) (A57: no configuration passes -> second-tier, descriptive, against the best configuration run = highest mean clean-validation AUROC among variant runs with 3 seeds (none had 3 seeds: best single-seed)).
+- **pnu_both: not reproduced (second-tier)** — comparison target: a49 SLVR (Both) (A57: no configuration passes -> second-tier, descriptive, against the best configuration run = highest mean clean-validation AUROC among variant runs with 3 seeds (none had 3 seeds: best single-seed)).
 
 ## Every configuration × method
 
 | setting | cfg | method | seeds | counter-shortcut mean ± SD | published | gap | clean half | clean-val (selected) |
 |---|---|---|---|---|---|---|---|---|
+| pnu_both | a49 | SLVR (Both) | 10 | 0.009 | 0.94 | -0.931 | 0.911 | 0.9803 |
+| pnu_both | a52 | SLVR (Both) | 10 | 0.003 | 0.94 | -0.937 | 0.922 | 0.9783 |
 | pnu_both | rd | SLVR (Both) | 10 | 0.001 | 0.94 | -0.939 | 0.900 | 0.9621 |
 | pnu_spatial | a49 | ERM | 10,11,12 | 0.009 ± 0.015 | 0.02 | -0.011 | 0.923 | 0.9791 |
 | pnu_spatial | a49 | SLVR (Spatial) | 10,11,12 | 0.031 ± 0.052 | 0.93 | -0.899 | 0.927 | 0.9701 |
@@ -40,6 +42,7 @@ Metric: AUROC on the counter-shortcut half (312 images) of the 624-image counter
 | pnu_spectral | a49 | SLVR (Spatial) | 10,11,12 | 0.460 ± 0.028 | 0.92 | -0.460 | 0.913 | 0.9720 |
 | pnu_spectral | a49 | SLVR (Spectral) | 10,11,12 | 0.582 ± 0.004 | 0.97 | -0.388 | 0.917 | 0.9640 |
 | pnu_spectral | a49 | SLVR (Both) | 10,11 | 0.516 ± 0.011 | 0.91 | -0.394 | 0.912 | 0.9676 |
+| pnu_spectral | a52 | SLVR (Spectral) | 10 | 0.537 | 0.97 | -0.433 | 0.915 | 0.9638 |
 | pnu_spectral | rd | SLVR (Spatial) | 10,11,12 | 0.472 ± 0.031 | 0.92 | -0.448 | 0.902 | 0.9704 |
 | pnu_spectral | rd | SLVR (Spectral) | 10,11,12 | 0.706 ± 0.031 | 0.97 | -0.264 | 0.935 | 0.9770 |
 | pnu_spectral | rd | SLVR (Both) | 10,11,12 | 0.650 ± 0.026 | 0.91 | -0.260 | 0.914 | 0.9722 |
