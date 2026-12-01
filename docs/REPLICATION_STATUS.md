@@ -2335,3 +2335,30 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - **Running:** corner ERM at the released defaults on pnu_spatial, seeds 10–12 (new configuration, never scored; so that ERM's crossover
   compares the same settings at both positions), then gates, arm a features, heads, comparison and location tables.
 - **Spend ≈ US$6.05**; projection ≈ US$6.8; ETA ≈ 12:00–12:15 UTC.
+
+### 2026-12-01 11:45 UTC — Machine 5: P9 COMPLETE — final report
+**Verdict (A57): SilverLining is NOT reproduced in any setting under any configuration; all comparisons are second-tier (descriptive).**
+Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/silverlining/{gates,comparison,location}.{md,json,csv}`,
+`diagnostics.md`, `port_review.md`, `a52_union_m5.json`, `m5_run_ledger.md`, `arms/`, `runs/`. A52 / A57 / A59 disclosures stated there.
+- **Gates** (counter-shortcut half, 3-seed mean, published value): pnu_spatial — released defaults 0.276 ± 0.433 (0.776 / 0.041 / 0.010),
+  A49 0.031, A52 not run (A59) → FAIL; pnu_spectral — released defaults 0.706 ± 0.031, A49 0.582, A52 0.537 (futility) → FAIL; pnu_both —
+  released defaults 0.001, A49 0.009, A52 0.003, all failed by futility after 1 seed.
+- **Diagnostics:** port.patch touches no method code (7 changes listed); patch-index test passes; the debiasers learn the shortcut (pnu_spatial
+  spatial debiaser counter-shortcut AUROC 0.000; 0.118 of attention on letter patches vs 0.007 uniform); in pnu_both the second-stage spatial
+  debiaser does not attend to the letters (0.004), and the A52 class union there covers 0 % of "R" and "L" — consistent with every Both failure.
+- **Arms vs SilverLining (descriptive):** every arm above the target in every setting (e.g. U-MtE 0.990 / 0.979 / 0.986 vs 0.082 / 0.706 /
+  0.009).
+- **Location (corner → inside the lungs):** ROI masking alone 0.990 → 0.511 (crossover +0.478 [+0.414, +0.544]); U-MtE 0.990 → 0.946
+  (+0.044); arm b 0.989 → 0.786; arm a 0.931 → 0.231; arm d 0.986 → 0.005; SilverLining 0.082 → 0.060; ERM 0.009 → 0.000.
+- **Skipped runs:** futility (A59) — released defaults pnu_both seeds 11–12 + other variants; A52 pnu_spectral and pnu_both seeds 11–12 +
+  other variants; A49 pnu_both seeds 11–12 + other variants. A59 item 3 — A52 pnu_spatial. A59 item 4 — A49 pnu_spectral Both seed 12. Budget
+  (A60): none. Memory (A60 (2)): none (patch 7 used 19.7 GB). Crash (A60 (4)): one hung step restarted from the start, completed. Not run
+  (not in the machine-5 order): the A51 secondary per-image-mask arms.
+- **Spend:** ≈ US$6.4 (11.1 h × US$0.578 + ≈ 9.3 GB download ≈ US$0.04) of the US$15 cap.
+- **Open questions for the author:** (1) the released defaults give 0.776 on one pnu_spatial seed and ≈ 0.03 on the other two at similar
+  clean-validation AUROC — report as is, or is a seed-sensitivity follow-up wanted (exploratory)? (2) the authors' answer on which code /
+  settings produced Table 1 (A52 email) is still outstanding; (3) arm d collapses inside the lungs (0.005) while arm b holds 0.786 — worth an
+  exploratory look at why mask_cmc fails on a network trained with the letter in view? (4) run the A51 secondary per-image-mask arms (≈ 20 min)?
+  (5) machine 3's per-epoch P9 logs were never committed; only their selected values survive.
+
+**MACHINE 5 DONE - safe to destroy**

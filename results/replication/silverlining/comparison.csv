@@ -1,0 +1,13 @@
+setting,reproduced,target,target_seeds,arm,label,n_images,ours_mean,theirs_mean,delta,ci95_lo,ci95_hi,p_boot_two_sided,seed_deltas,in_holm_family,p_holm,holm_ci_lo,holm_ci_hi,verdict
+pnu_spatial,False,rd SLVR (Both),"10,11,12",a_slvr_mask_cmc,a: mask_cmc on the target's classifier,312,0.930602,0.081717,0.848885,0.713306,0.942019,0.000100,"[0.9212, 0.6989, 0.9265]",False,,,,descriptive (second-tier)
+pnu_spatial,False,rd SLVR (Both),"10,11,12",b_dino518_mask_cmc,b: DINOv2 + mask_cmc,312,0.989429,0.081717,0.907712,0.772125,0.990980,0.000100,"[0.9782, 0.7557, 0.9893]",False,,,,descriptive (second-tier)
+pnu_spatial,False,rd SLVR (Both),"10,11,12",c_umte,c: U-MtE (label-free; information-matched),312,0.989909,0.081717,0.908192,0.771855,0.991550,0.000100,"[0.9786, 0.7562, 0.9898]",False,,,,descriptive (second-tier)
+pnu_spatial,False,rd SLVR (Both),"10,11,12",d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,312,0.986458,0.081717,0.904741,0.767544,0.989087,0.000100,"[0.9752, 0.7527, 0.9863]",False,,,,descriptive (second-tier)
+pnu_spectral,False,rd SLVR (Spectral),"10,11,12",a_slvr_mask_cmc,a: mask_cmc on the target's classifier,312,0.826999,0.705887,0.121112,0.065279,0.177170,0.000100,"[0.0751, 0.1247, 0.1636]",False,,,,descriptive (second-tier)
+pnu_spectral,False,rd SLVR (Spectral),"10,11,12",b_dino518_mask_cmc,b: DINOv2 + mask_cmc,312,0.980342,0.705887,0.274455,0.212781,0.338843,0.000100,"[0.2401, 0.2847, 0.2985]",False,,,,descriptive (second-tier)
+pnu_spectral,False,rd SLVR (Spectral),"10,11,12",c_umte,c: U-MtE (label-free; information-matched),312,0.978857,0.705887,0.272970,0.211298,0.336842,0.000100,"[0.2387, 0.2832, 0.297]",False,,,,descriptive (second-tier)
+pnu_spectral,False,rd SLVR (Spectral),"10,11,12",d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,312,0.830115,0.705887,0.124228,0.055434,0.191953,0.000400,"[0.0899, 0.1345, 0.1483]",False,,,,descriptive (second-tier)
+pnu_both,False,a49 SLVR (Both),10,a_slvr_mask_cmc,a: mask_cmc on the target's classifier,312,0.727765,0.008737,0.719028,0.662515,0.771326,0.000100,[0.719],False,,,,descriptive (second-tier)
+pnu_both,False,a49 SLVR (Both),10,b_dino518_mask_cmc,b: DINOv2 + mask_cmc,312,0.980342,0.008737,0.971606,0.950446,0.987852,0.000100,[0.9716],False,,,,descriptive (second-tier)
+pnu_both,False,a49 SLVR (Both),10,c_umte,c: U-MtE (label-free; information-matched),312,0.985890,0.008737,0.977154,0.958655,0.991047,0.000100,[0.9772],False,,,,descriptive (second-tier)
+pnu_both,False,a49 SLVR (Both),10,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,312,0.831164,0.008737,0.822427,0.767977,0.872557,0.000100,[0.8224],False,,,,descriptive (second-tier)

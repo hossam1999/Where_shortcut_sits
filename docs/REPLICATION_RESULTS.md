@@ -430,23 +430,73 @@ initialised from the ERM's last epoch, a 500-image concept bank that was never r
 version of their script runs ERM with GROUP=5 first (so their cache was probably built from trap set 5, not set 1). The authors were
 re-contacted on 2026-12-01 (cache order, code and concept bank behind Table 1, ISIC logs).
 
-## P9 — Unnikrishnan et al., WACV 2026 (SilverLining; PneumoniaMNIST letter / brightness shortcuts; A47, A49, A51, A52) — in progress
-**A52 disclosure (stated with every P9 result):** the paper-version cleaning was decided after two released-code seeds of pnu_spatial
-were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses
-test-time bias labels (`engine/slvr_utils.py:8–42, 115–122`).
+## P9 — Unnikrishnan et al., WACV 2026 (SilverLining; PneumoniaMNIST letter / brightness shortcuts; A47, A49, A51, A52, A57, A59, A60) — complete: NOT REPRODUCED in any setting
+**Disclosures (stated with every P9 result).** A52: the paper-version cleaning was decided after two released-code seeds of pnu_spatial
+were seen; it can only favour SilverLining; the released code uses test-time bias labels (`engine/slvr_utils.py:8–42, 115–122`). A57: the
+extension to three configurations (released defaults, released algorithm with the paper's settings, paper version) and the diagnostics were
+decided after released-algorithm results with the paper's settings were seen; every added configuration can only favour SilverLining. A59:
+the futility rule and the reduced order were decided after those results; they only stop runs early. Machines 3 (A49 pnu_spatial,
+pnu_spectral) and 5 (everything else; RTX 6000 Ada, their pinned stack torch 2.3.0 / torchvision 0.18.0 / Python 3.12.16).
 
-**Gates — released code (A47/A49).** Counter-shortcut-half AUROC of the 624-image counter test, 3-seed means (seeds 10, 11, 12):
+**Gates (A47 / A57).** Counter-shortcut-half AUROC (312 images of the 624-image counter test; A49), seeds 10–12; gate = the setting's own
+variant within 0.05 of Table 1 (0.03 also reported). Futility (A59): first seed > 0.25 below the published value → remaining seeds skipped.
 
-| setting | ERM (Table 1) | SLVR Spatial | SLVR Spectral | SLVR Both | gate | label |
-|---|---|---|---|---|---|---|
-| pnu_spatial | 0.009 (0.02) | **0.031** (0.93) | 0.000 (0.93) | 0.004 (0.95) | **fail** (gap −0.899; also at 0.03) | released code: not reproduced |
-| pnu_spectral | 0.593 (0.70) | 0.460 (0.92) | **0.582** (0.97) | 0.516 (0.91; seeds 10–11) | **fail** (gap −0.388; also at 0.03) | released code: not reproduced |
-| pnu_both | not run on machine 3 (A57) | | | | | |
+| setting (published) | released defaults (patch 7, 15 ep.; A57) | A49: released algorithm, paper settings | A52: paper-version cleaning |
+|---|---|---|---|
+| pnu_spatial, Spatial (0.93) | 0.276 ± 0.433 (0.776 / 0.041 / 0.010) **FAIL** | 0.031 ± 0.052 **FAIL** | not run (A59: its class union covers 52 / 52 / 0 % of "R", 11 / 0 / 0 % of "L") |
+| pnu_spectral, Spectral (0.97) | 0.706 ± 0.031 **FAIL** | 0.582 ± 0.004 **FAIL** | 0.537 — failed by futility after 1 seed |
+| pnu_both, Both (0.94) | 0.001 — failed by futility after 1 seed | 0.009 — failed by futility after 1 seed | 0.003 — failed by futility after 1 seed (its spatial union covers 0 % of "R" and "L") |
 
-**A57 (2026-11-30):** the remaining P9 work moves to machine 5 (≥ 48 GB): released defaults (patch 7), the rest of A49, the A52 paper
-version, the location variant, arms and comparisons; a setting counts as reproduced if any of the three configurations passes.
-**A57 disclosure:** the extension was decided after seeing released-algorithm results with the paper's settings; every added
-configuration can only favour SilverLining. The table above is the A49 configuration only.
+**Verdict (A57): SilverLining is not reproduced in any of the three settings under any configuration**; every comparison is second-tier
+(descriptive). ERM benchmark check (A49): pnu_spatial 0.009 (Table 1 0.02), pnu_spectral 0.593 (0.70). All variants, seeds, clean halves
+and selection values: `results/replication/silverlining/gates.{md,json,csv}`; per-image scores `runs/`; run ledger `m5_run_ledger.md`.
+
+**Diagnostics (A57 item 2; findings only; `diagnostics.md`, `port_review.md`).** `port.patch`: 7 changes in 5 files (two paths, three import
+guards for modules missing from the release, one argument the release reads but never defines) — none touches the method. Synthetic
+patch-index test passes (patch 7 and 14). Their code scores every debiaser on the test sets when it trains; read from that file, the
+debiasers learned the shortcut (e.g. pnu_spatial spatial debiaser, released defaults: counter-shortcut AUROC 0.000) and put 0.118 of their
+attention on the letter patches (uniform 0.007; top-8 hits a letter in 7 of 20 validation images); in pnu_both the spatial debiaser trained on
+the spectrally cleaned images puts 0.004 there (below uniform) — it does not find the letters, which matches the failure of every "Both"
+run. Large seed variance of the released defaults on pnu_spatial (0.776 vs 0.041 / 0.010) with similar clean-validation AUROC (0.986 /
+0.980 / 0.980). Machine 3's per-epoch logs were not committed (only their selected values survive). Our renders equal their loader's input
+on every image (max |diff| 0); the rebuilt A51 lung template is bit-identical to the committed one.
+
+**Our arms vs SilverLining (second-tier, descriptive; `comparison.md`).** Target = the best configuration run by clean-validation AUROC (A57):
+pnu_spatial released-defaults Both (3 seeds; 0.082), pnu_spectral released-defaults Spectral (3 seeds; 0.706), pnu_both A49 Both (best
+single seed; 0.009). Template ROI (A51). Δ = ours − theirs [95 % CI], crossed seed × image bootstrap:
+
+| setting | a: mask_cmc on their classifier | b: DINOv2 + mask_cmc | c: U-MtE (label-free) | d: EfficientNet-B0 + mask_cmc |
+|---|---|---|---|---|
+| pnu_spatial | 0.931 (+0.849 [+0.713, +0.942]) | 0.989 (+0.908) | 0.990 (+0.908 [+0.772, +0.992]) | 0.986 (+0.905) |
+| pnu_spectral | 0.827 (+0.121 [+0.065, +0.177]) | 0.980 (+0.274) | 0.979 (+0.273 [+0.211, +0.337]) | 0.830 (+0.124) |
+| pnu_both | 0.728 (+0.719) | 0.980 (+0.972) | 0.986 (+0.977 [+0.959, +0.991]) | 0.831 (+0.822) |
+
+On pnu_spatial the corner letters lie outside the lung template, so masking alone already removes them (next table).
+
+**Location variant (thesis evidence; `location.md`).** Letters moved from the corner to the template's lung centroids; counter-shortcut-half
+AUROC, crossover = corner − inside [95 % CI]; SilverLining = released defaults Both (highest 3-seed mean clean-validation AUROC on
+pnu_spatial, 0.9838); ERM at the same defaults at both positions (new corner runs; their 3-seed mean selected clean-validation AUROC 0.9791 and counter-shortcut mean 0.009 equal machine 3's A49 ERM, which has the same seeds and recipe apart from 20 vs 15 epochs). Descriptive (no pnu_spatial gate passed).
+
+| method | corner | inside | crossover |
+|---|---|---|---|
+| ERM (their code) | 0.009 | 0.000 | +0.009 [−0.000, +0.028] |
+| SilverLining (Both, released defaults) | 0.082 | 0.060 | +0.022 [−0.131, +0.183] |
+| ROI masking alone (DINOv2 + linear head, template-masked) | 0.990 | 0.511 | **+0.478 [+0.414, +0.544]** |
+| reference: DINOv2 + linear head, unmasked | 0.717 | 0.676 | +0.041 [+0.023, +0.061] |
+| arm a: mask_cmc on the SilverLining classifier | 0.931 | 0.231 | +0.699 [+0.422, +0.918] |
+| arm b: DINOv2 + mask_cmc | 0.989 | 0.786 | +0.204 [+0.158, +0.252] |
+| **arm c: U-MtE (label-free; information-matched)** | 0.990 | **0.946** | +0.044 [+0.026, +0.064] |
+| arm d: EfficientNet-B0 + mask_cmc | 0.986 | 0.005 | +0.981 [+0.967, +0.992] |
+
+Reading: ROI masking works only while the shortcut is outside the ROI (it loses 0.48 when the letter moves inside); U-MtE keeps 0.946 inside
+the lungs. mask_cmc on a network trained on masked images (arm d) fails completely inside (0.005): the network trained with the letter in
+view encodes it in a way the within-class mean difference does not remove; on frozen DINOv2 features (arm b) it keeps 0.786.
+
+**Skipped runs (A59 / A60).** Released defaults pnu_both: seeds 11, 12 and the Spatial / Spectral variants (futility). A52: pnu_spatial (A59
+item 3); pnu_spectral seeds 11, 12 and other variants (futility); pnu_both seeds 11, 12 and other variants (futility). A49: pnu_both seeds
+11, 12 and the other variants (futility); pnu_spectral Both seed 12 (A59 item 4). No run skipped for budget; no memory block. One step hung
+(DataLoader deadlock before its first epoch) and was restarted from the start (A60 (4)); no run failed. Not run: the A51 secondary
+per-image-mask arms; arm a with machine 3's A49 networks (not kept). Spend (machine 5): ≈ US$6.4 of the US$15 cap.
 
 ## Phase 5 — thyroid TN3K calipers (confirmatory; `docs/PREREGISTRATION_PHASE5.md`, approved 2026-11-20)
 72 networks (ERM ResNet-50d bases, arm d, RR-ClArC 3 λ × 3 layers chosen on val_clean, ISNet ImageNet init), folds 0–2, one
