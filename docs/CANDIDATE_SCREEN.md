@@ -214,3 +214,11 @@ non-medical (e.g. MMFair, "There Are No Shortcuts to Anywhere Worth Going", ICON
 
 **Result: P12: no eligible target (A63)** under A63 + "2024–2026, not X-ray". Agrees with the parallel workspace. Nothing
 is registered or run.
+
+### P12 check of the parallel workspace's closest lead (machine 4, 2026-12-01 ~23:00 UTC)
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 56 | Asaad, Shadaydeh, Denzler, "Mitigating Spurious Correlations in Patch-wise Tumor Classification on High-Resolution Multimodal Images", EurIPS 2025 UPLB workshop (arXiv 2511.13527v1, 5 pp., read in full) | rejected | **no released training code for Table 1.** The only release, the GERNE codebase (github.com/Ihab-Asaad/GERNE_Debias @ 618b3dc, 2026-04-07, 2 commits; linked from gerne-debias.github.io), covers the ICCV 2025 benchmarks only (Waterbirds, CelebA, CMNIST, CIFAR-10C, bFFHQ, MetaShift, NICO++, CivilComments, dogs/cats). It has no microscopy loader, patch extraction, tissue-ratio grouping (τ = 0.1 / 0.03) or Table 1 configuration. The paper gives no patch size, β, epochs, learning rate, batch composition or split procedure beyond "following [5]". Otherwise: Table 1 = 3 trials, mean ± SD (GERNE WGA 80.93 ± 0.94 at τ = 0.1); data = Calvarese et al. 2024, Zenodo 14604803, CC BY 4.0, 3.74 GB (open, would fit). Fit to arms a–d is also poor: the spurious attribute is tissue size, so a tissue ROI *is* the shortcut, not a region to mask. Workshop peer review stated ("Accepted at …") but not checked on OpenReview. |
+
+**Result unchanged: P12: no eligible target (A63).** This confirms the parallel workspace's "training release UNVERIFIED" as *not released*.
