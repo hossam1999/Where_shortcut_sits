@@ -2252,3 +2252,14 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - **Running:** rd pnu_spectral SLVR (Both) seeds 11, 12 (≈ 35 min), then: diagnostics of the rd debiasers → item 8 (A52) → item 9 (A49
   pnu_both) → item 10 (location, released defaults Both = highest 3-seed mean clean-validation AUROC on pnu_spatial, 0.9838) → arms.
 - **Spend US$3.73.** Projection ≈ US$7 total; ETA ≈ 13:00 UTC.
+
+### 2026-12-01 07:55 UTC — Machine 5: item 6 complete; diagnostics (rd); A52 pnu_spectral FAILED BY FUTILITY
+- **Item 6 (released defaults) complete** at 07:32 (spend US$4.00). Gates (3-seed means, counter-shortcut half): **pnu_spatial SLVR
+  (Spatial) 0.276 ± 0.433 (0.776 / 0.041 / 0.010) vs 0.93 → FAIL**; **pnu_spectral SLVR (Spectral) 0.706 ± 0.031 vs 0.97 → FAIL**;
+  pnu_both failed by futility (0.0008). Other variants: see `results/replication/silverlining/gates.md` (interim) and the run ledger.
+- **Diagnostics of the 24 rd debiasers** done (`diagnostics.md`, interim). Example: the pnu_spatial spatial debiaser scores 0.000 on the
+  counter-shortcut half (it learned the shortcut) and puts 0.118 of its attention mass on letter patches (uniform 0.007); in pnu_both the
+  spatial debiaser trained on the spectrally cleaned images puts 0.004 there (below uniform) — it does not find the letters.
+- **Item 8 (A52 paper version), pnu_spectral SLVR (Spectral) seed 10:** A49-setting spectral debiaser retrained here (the machine-3
+  one was not kept; same command and seed) → paper cleaning (class union = frequency patches 215, 216 of 256) → ERM: **counter-shortcut
+  AUROC 0.537** vs 0.97, threshold 0.72 → **failed by futility after 1 seed** (A59); seeds 11, 12 skipped. Now: A52 pnu_both (Both) seed 10.
