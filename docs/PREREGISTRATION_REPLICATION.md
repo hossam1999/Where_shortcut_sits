@@ -1429,3 +1429,7 @@ Seen: the paper (arXiv 2609.07922v1; accepted version as reported by the author)
 - **Drain location (finding, not a gate):** the share of drain pixels inside the lung template, measured on author-traced drains
   in about 40 drain-positive images (tracings kept off the repository; only summary numbers committed).
 - **Budget:** US$5 including bandwidth (estimate: a few GPU-hours; frozen encoder, ≈ 3,000 images).
+- **A62 addendum (2026-12-01, author; before any P11 run):** before training, the machine searches for trained P11 models released
+  by the authors (their repository, README, issues and releases; the paper and its supplement; Hugging Face; the authors' pages).
+  None were found at screening. If any are found, each is scored once on the two test sets as a **descriptive check only**; the
+  gate is always computed from our own re-runs of their method (A62), never from a released checkpoint.

@@ -1,0 +1,70 @@
+{
+ "archive_members": 223651,
+ "archive_jpg_train": 223414,
+ "archive_jpg_valid": 234,
+ "macos_resource_fork_files": 1,
+ "train_csv_rows": 223414,
+ "valid_csv_rows": 234,
+ "train_csv_paths_in_archive": 223414,
+ "csv_data_files": {
+  "test_drain_shortcut_aligned.csv": 50,
+  "test_drain_shortcut_misaligned.csv": 50,
+  "train_drain_shortcut.csv": 2307,
+  "train_drain_shortcut_v2.csv": 2016,
+  "val_drain_shortcut.csv": 577,
+  "val_drain_shortcut_v2.csv": 100
+ },
+ "csv_data_unique_paths": 4700,
+ "csv_data_paths_missing": 0,
+ "missing_examples": [],
+ "resolves_after_extraction": 4700,
+ "image_size_most_common": [
+  [
+   [
+    390,
+    320
+   ],
+   2829
+  ],
+  [
+   [
+    389,
+    320
+   ],
+   671
+  ],
+  [
+   [
+    320,
+    320
+   ],
+   520
+  ],
+  [
+   [
+    369,
+    320
+   ],
+   90
+  ],
+  [
+   [
+    371,
+    320
+   ],
+   42
+  ]
+ ],
+ "image_size_range_w": [
+  320,
+  800
+ ],
+ "image_size_range_h": [
+  320,
+  390
+ ],
+ "image_size_median_wh": [
+  390,
+  320
+ ]
+}

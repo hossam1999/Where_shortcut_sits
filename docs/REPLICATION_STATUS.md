@@ -2367,6 +2367,60 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
 
 **MACHINE 5 DONE - safe to destroy** (superseded: reopened at the author's request, see 12:40 UTC)
 
+
+### 2026-12-01 12:04 UTC — Machine 4: A61 applied; final report; MACHINE 4 DONE
+- **A58 (EXPLORATORY), stopped by the author after 2 of 5 seeds (A61):** seed 0 0.577, seed 1 0.565 on `test_bias_1_1` (clean
+  0.892 / 0.887); mean 0.571, distance from 0.714 −0.143; **no reading applied** (defined for five seeds). The A58 queue was stopped at
+  11:28 UTC while seed 1 trained (seed 1 finished at 12:00 UTC and was scored once); seeds 2–4 never started. Added beside the
+  registered result in section P6b of `docs/REPLICATION_RESULTS.md` with the A61 disclosure.
+- **Registered P6b (unchanged):** bias-1 gate failed (0.606, 0.562, 0.614, 0.573, 0.619; mean 0.595 vs 0.714); A56 checklist clean →
+  not reproduced at bias 1; bias 0.9 not run (A50 descriptive table stands); second-tier bias-1 comparison (Holm over 4): arms a 0.755,
+  b 0.782, c 0.625 (label-free), d 0.718 vs our PLDG 0.595 — all above, descriptive only.
+- **Final spend: US$8.27** (37.1 h × US$0.2211/h since 22:56:17 UTC 29 Nov + ≈ 21.5 GB downloads × US$0.0026/GB; uploads negligible),
+  within the US$14 cap (A55). Idle time until the instance is destroyed adds US$0.22/h.
+- Everything is pushed: per-run logs and per-image scores (`results/replication/pldg/runs/`, `a58/runs/`), gate, diagnostics,
+  comparison, clean check, gap investigation, scripts and patches. Not committed (as registered): data, images, checkpoints,
+  features, credentials. Heartbeat and queues stopped; no process is running.
+
+**MACHINE 4 DONE - safe to destroy**
+
+## P11 machine (= machine 4 after "MACHINE 4 DONE") — P11 Kina & Petersen (A62)
+
+### 2026-12-01 12:20 UTC — P11 machine: set-up and preflight (in progress)
+- **Hardware / rate:** same instance as machine 4 (Vast.ai 63232511): NVIDIA RTX 4000 Ada 20 GB, driver 595.91.07, AMD EPYC 7452
+  (32 effective cores), 109 GB RAM; **US$0.2211/h** + bandwidth US$0.0026/GB down. **P11 spend clock starts 2026-12-01 12:09:41 UTC**
+  (machine 4's P6b spend, US$8.27, is not counted). **Budget cap US$5 (A62)** ≈ 22.6 h of machine time.
+- **Disk (before step 3):** 23 GB free of 76 GB (P6b checkpoints, per-image scores and logs kept, as instructed). Allowed deletions
+  (zips, pip/torch caches) amount to ≈ 0.35 GB. Plan that fits: the full CheXpert-small archive (≈ 11 GB) is downloaded, only the
+  4,702 files P11's CSVs reference (+ `train.csv`, `valid.csv`) are extracted, the file count for check 4(a) is read from the
+  archive's directory, and the archive is deleted. A per-file download (to avoid the archive) was tried first and stopped by
+  Kaggle's rate limit (HTTP 429) after 49 files; the archive download retries every 2 min.
+- **Data agreement (A62 "AUTHOR CONFIRMATION REQUIRED"):** confirmed by the author on 2026-12-01 ("download the data its ok") —
+  processing CheXpert on this rented cloud GPU is permitted under the Stanford AIMI research-use agreement the author accepted.
+- **Code / port / environments / encoder / released models:** `third_party/kina_calibration/SOURCE.md`. Summary: `f88bddb`; no
+  port change needed (paths are config overrides + `MEDIMAGEINSIGHT_REPO`; `port.patch` empty); their env torch 2.14.1+cu130,
+  Lightning 2.6.6, transformers 5.20.2, Optuna 5.1.0; our `.venv` as for P6b. MedImageInsight from `lion-ai/MedImageInsights` @
+  `8b332db`, vision weights SHA-256 `5eeda63b…1414` (= HF LFS id; = the `joortif` mirror); **Microsoft's official release (Azure AI
+  Foundry) is not reachable without an Azure account → not compared** (A62: recorded, the code's source is used). **No trained P11
+  model is released** (repository, releases, PRs, HF, arXiv searched) → no descriptive checkpoint check.
+- **Preflight 4(c) — PASS:** their test rule (`dataset.py:192–218`) rebuilds **50 aligned** (Pneumothorax = Drain: 25 + 25) and **50
+  misaligned** (≠, non-missing Drain: 25 + 25) images from the two CSVs (raw CSVs are 80/20 mixtures), no overlap. Splits: train
+  2,307 (Ptx×Drain 866/288/288/865), val 577 (216/72/72/217) = A62. 4(a), 4(b), 4(d) wait for the images.
+- **Their test scoring:** no test loop inside Optuna trials (`train.py:389–409`, `run_name` is None there) → nothing to ignore.
+
+### 2026-12-01 12:25 UTC — P11 machine: data obtained; preflight 4(a, b, d) PASS → competitor runs started
+- Data: Kaggle `ashery/chexpert` archive (11,496,130,509 B; per-file download was rate-limited, HTTP 429, after 49 files); only the
+  4,700 files P11's CSVs reference (+ `train.csv`, `valid.csv`) extracted to `/workspace/data/chexpert/CheXpert-v1.0-small/`
+  (outside the repository); the archive was then deleted (rebuildable; 14 GB free afterwards). No P6b file was deleted.
+- **4(a) PASS:** `train.csv` 223,414 rows = 223,414 training JPEGs in the archive (+ 234 valid, = `valid.csv`; 1 macOS
+  resource-fork file ignored); every `train.csv` path is in the archive.
+- **4(b) PASS:** all 4,700 unique paths of `csv_data/*.csv` (train 2,307, val 577, test 50 + 50, v2 splits 2,016 / 100) resolve
+  (their CSVs already name `CheXpert-v1.0-small/`; the rewrite is a no-op).
+- **4(c) PASS** (12:20 entry). **4(d) PASS:** small version — median 390 × 320 px (390 × 320: 2,829; 389 × 320: 671; 320 × 320: 520;
+  width 320–800, height 320–390). `results/replication/kina/preflight_4abd.json`.
+- Started: MedImageInsight feature extraction into a fresh P11-only cache (`/workspace/p11/features_cache`), then ERM* and DCSM
+  (`scripts/replication/p11_master.sh`). P11 spend US$0.08.
+
 ### 2026-12-01 12:40 UTC — Machine 5: author's answers applied; A51 secondary arms done; P9 final
 Author's decisions (2026-12-01, on the 11:45 report): (1) seed sensitivity reported as is, no exploratory work; (2) no action; (3) no
 exploratory work, the arm-d reading written as an interpretation; (4) run the A51 secondary per-image-mask arms; (5) record the missing
