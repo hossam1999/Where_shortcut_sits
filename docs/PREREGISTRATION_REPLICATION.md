@@ -1319,3 +1319,33 @@ the registered runs (0.606, 0.562, 0.614, 0.573) and machine 4's gap investigati
   unreleased protocol; otherwise the gap is reported as unexplained (grid-search selection or other unreleased code).
 - **Budget:** within the A55 cap (US$14). Runs after the registered seed 4, the gate, the A56 checklist, arm a and the comparison.
 - **Authors:** asked on 2026-11-30 which script and settings produced Fig. 8 (`docs/EMAIL_DRAFT_YAN_PLDG.md`).
+
+**A59 (2026-12-01; stop runs whose outcome is settled, futility rule, machine-5 order; author's decision; recorded after P8
+faithfulness sets 1–2 and the P9 released-algorithm/paper-settings results were seen, before any further P8 set is scored and before
+any machine-5 run).**
+- **P8 DISC faithfulness: stopped after trap sets 1–2.** DISC scored 0.344 and 0.189 (sets 1, 2); a 5-set mean ≥ 0.501 would need
+  sets 3–5 to average ≥ 0.657, above every DISC trap-set result seen on this benchmark (0.45–0.53 with the correct cache; published
+  mean 0.551). Sets 3–5 in progress are stopped **unscored**. Reported: ERM 5-set mean 0.405 (within 0.05 of the published 0.364:
+  the shared-cache bug explains the published ERM value) and DISC sets 1–2; the faithfulness gate is **failed (decided by
+  futility after 2 of 5 sets)**. P8 stays second-tier (A37/A46); the descriptive comparison stands. The authors are asked about
+  the cache order, the code and concept bank behind Table 1, and their ISIC logs (`docs/P8_DISC_GAP_AUDIT.md`;
+  `docs/EMAIL_DRAFT_WU_DISC.md`). No set-5-cache or "Owl" variant is run.
+- **Futility rule for every remaining reproduction attempt** (P9 configurations; A58): after the **first seed** of a configuration
+  in a setting, if its score on the gated metric is **more than 0.25 below the published value**, that configuration is declared
+  failed for that setting ("failed by futility after 1 seed") and its remaining seeds are skipped. Otherwise all registered seeds
+  run and the gate is computed as registered.
+- **Machine-5 order (replaces the order in `docs/GPU_PROMPT_MACHINE5_SILVERLINING.md`):**
+  1. Released defaults (A57 item 1): seed 10 of pnu_spatial, pnu_spectral and pnu_both (gated variant per setting: Spatial,
+     Spectral, Both); futility rule; complete to seeds 10/11/12 only the settings that survive, then the other two variants of
+     those settings (needed for "best variant").
+  2. Diagnostics (A57 item 2): debiaser counter-shortcut AUROC, attention maps, patch-index test, port review, per-epoch
+     clean-validation AUROC (cheap; all run).
+  3. A52 paper version: **pnu_spatial is not run** (its class-mean patch union covers 52 / 52 / 0 % of the "R" and 11 / 0 / 0 % of
+     the "L" across seeds, measured on the masks before any paper-version training, so it cannot remove the shortcut); pnu_spectral
+     and pnu_both: seed 10 first, futility rule.
+  4. A49 configuration (released algorithm, paper settings): already failed on pnu_spatial and pnu_spectral; pnu_both seed 10
+     with the futility rule; the missing pnu_spectral "Both" seed 12 is not run (its setting's gate already failed).
+  5. Location variant and arms a–d (thesis evidence, run in any case): ERM, "ROI masking alone", arms a–d, and the SilverLining
+     configuration with the highest 3-seed mean clean-validation AUROC on pnu_spatial (or, if none completed three seeds, the
+     best single-seed one, labelled as such); 3 seeds.
+  6. Gates and comparisons per A57; every skipped run is listed with its reason.
