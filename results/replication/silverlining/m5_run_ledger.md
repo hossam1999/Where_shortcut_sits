@@ -1,0 +1,17 @@
+# P9 machine-5 run ledger (regenerated after every finished run)
+
+Updated 2026-12-01 02:35 UTC; spend US$1.14 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
+Counter = AUROC on the counter-shortcut half of test_counter (A49), written once by their code; clean = clean half. Final-stage minutes = the ERM-on-cleaned-data step (debiaser and cleaning steps are in /workspace/logs/p9m5/steps.jsonl). Configurations: rd = released defaults, a49 = paper settings, a52 = paper cleaning, loc / rdloc = location variant.
+
+| finished (UTC) | cfg | setting | seed | method | selected clean-val AUROC | counter | clean | final-stage min |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 01:23:46 | rd | pnu_spatial | 10 | SLVR (Spatial) | 0.9857 | 0.7759 | 0.9669 | 5.6 |
+| 2026-12-01 01:42:27 | rd | pnu_spectral | 10 | SLVR (Spectral) | 0.9824 | 0.7402 | 0.9413 | 5.8 |
+| 2026-12-01 02:13:43 | rd | pnu_both | 10 | SLVR (Both) | 0.9621 | 0.0008 | 0.8999 | 5.5 |
+| 2026-12-01 02:32:32 | rd | pnu_spatial | 11 | SLVR (Spatial) | 0.9796 | 0.0414 | 0.9377 | 5.8 |
+
+## Queue decisions (A59 futility, A60 budget / crash / memory)
+
+- {"event": "futility check", "cfg": "rd", "setting": "pnu_spatial", "variant": "spatial", "seed": 10, "counter_auc": 0.7759, "published": 0.93, "threshold": 0.68, "result": "continues", "utc": "2026-12-01 01:23:49", "spend_usd": 0.447}
+- {"event": "futility check", "cfg": "rd", "setting": "pnu_spectral", "variant": "spectral", "seed": 10, "counter_auc": 0.7402, "published": 0.97, "threshold": 0.72, "result": "continues", "utc": "2026-12-01 01:42:27", "spend_usd": 0.627}
+- {"event": "futility check", "cfg": "rd", "setting": "pnu_both", "variant": "spectral_then_spatial", "seed": 10, "counter_auc": 0.0008, "published": 0.94, "threshold": 0.69, "result": "failed by futility after 1 seed", "utc": "2026-12-01 02:13:43", "spend_usd": 0.928}
