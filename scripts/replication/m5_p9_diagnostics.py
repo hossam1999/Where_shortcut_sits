@@ -5,9 +5,10 @@
     python m5_p9_diagnostics.py epochs          (any Python; parses the run logs of /workspace/logs/p9m5)
 
 debiasers: for every trained debiaser (best.pth = their clean-validation selection) under the root:
-  (1) the debiaser's OWN counter-shortcut AUROC: their classifier head (fc1) on the test_counter loader through their own forward
-      (`validate`, which applies the log-magnitude spectrum for the spectral debiaser), AUROC on the counter-shortcut half (auc_b<k>),
-      clean half beside; a debiaser that learned the shortcut scores near 0 there (diagnostic; the test set is read once per debiaser);
+  (1) the debiaser's OWN counter-shortcut AUROC: their code already scores every debiaser once on test_counter at the end of its
+      `--task train` (train.py -> test_and_save -> test_counter.npz in the debiaser directory, through their own forward, i.e. the
+      log-magnitude spectrum for the spectral debiaser); that file is read (the test set is not scored again, A60 (5)); AUROC of its
+      class head on the counter-shortcut half (auc_b<k>), clean half beside; a debiaser that learned the shortcut scores near 0;
   (2) attention on 20 shortcut images of the VALIDATION split (first 20 with bias label != 0, loader order): the last attention
       layer averaged over queries (their get_top_k score); share of the attention mass on the patches that contain letter pixels
       ("R" for class 0, "L" for class 1, rendered with their own apply_bias on a black image), its uniform expectation, and whether
@@ -72,12 +73,13 @@ def debiasers(clone, cfg, seed):
         clf = cls[algo](dataset=st, algo=algo, seed=seed, args=a)
         clf.setup(resume="best")
         best_epoch, best_score = int(clf.epoch), float(clf.best_score)
-        clf.model.eval(); clf.auc_metrics.reset()
-        with torch.no_grad():
-            for batch in clf.dls["test_counter"]:
-                clf.forward(batch)
-        r = clf.auc_metrics.compute(return_ops=True); clf.auc_metrics.reset()
-        op, y, b = r["op"].float().cpu().numpy(), r["y_r"].cpu().numpy().astype(int), r["y_b"].cpu().numpy().astype(int)
+        # their `--task train` already scored this debiaser once on test_counter (train.py -> test_and_save); read that file
+        # instead of scoring the test set a second time (A60 (5))
+        if not (Path(d).parent / "test_counter.npz").exists():   # A52 root: debiaser copied from the A49 run (diagnosed there)
+            print(json.dumps({"skip": name, "reason": "copied best.pth (A52 reuses the A49 debiaser); diagnosed in the A49 root"}), flush=True)
+            del clf; torch.cuda.empty_cache(); continue
+        z = np.load(Path(d).parent / "test_counter.npz", allow_pickle=True)
+        op, y, b = z["op"].astype(float), z["y_r"].astype(int), z["y_b"].astype(int)
         s = op[:, 1] - op[:, 0]
         row = {"cfg": cfg, "setting": st, "debiaser": algo, "seed": seed, "best_epoch_index": best_epoch, "selected_clean_val_auroc": best_score,
                "debiaser_counter_shortcut_auroc": float(roc_auc_score(y[b != 0], s[b != 0])),

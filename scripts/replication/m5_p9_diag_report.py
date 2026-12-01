@@ -18,7 +18,7 @@ def main():
     for f in sorted(glob.glob(str(D / "debiasers_*.json"))):
         deb += json.loads(Path(f).read_text())
     M += ["## 1. The debiaser's own counter-shortcut AUROC, and its attention on the letters", "",
-          "Each trained debiaser (their best.pth = best clean-validation AUROC), its own class head on test_counter: AUROC on the counter-shortcut "
+          "Each trained debiaser (their best.pth = best clean-validation AUROC): its own class head on test_counter, as their code scored it once at the end of the debiaser training (test_counter.npz; not re-scored): AUROC on the counter-shortcut "
           "half (a debiaser that learned the shortcut scores near 0) and on the clean half. Attention: last attention layer averaged over "
           "queries (their `get_top_k` score) on the first 20 shortcut images of the VALIDATION split; share of the attention mass on the "
           "patches that contain letter pixels (\"R\" for class 0, \"L\" for class 1, drawn by their own `apply_bias`), its uniform expectation "
