@@ -2139,3 +2139,7 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 ### 2026-12-01 05:30 UTC — Machine 4 heartbeat
 - runs done 4 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3); running: pldg_bias1_1_seed4, 63 validations, best val ROC-AUC 0.9579 at epoch 53; **3.79 s/step** (incl. the per-epoch validation)
 - spend so far **US$6.81** (US$0.2211/h since 22:56 UTC + bandwidth); current run ends at the latest in 1.3 h (≤ 13 more validations: 100 epochs, or patience 22 after best epoch 53); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+
+### 2026-12-01 07:31 UTC — Machine 4 heartbeat
+- runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
+- spend so far **US$7.26** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
