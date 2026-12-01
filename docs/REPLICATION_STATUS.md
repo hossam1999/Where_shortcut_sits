@@ -2263,3 +2263,11 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 - **Item 8 (A52 paper version), pnu_spectral SLVR (Spectral) seed 10:** A49-setting spectral debiaser retrained here (the machine-3
   one was not kept; same command and seed) → paper cleaning (class union = frequency patches 215, 216 of 256) → ERM: **counter-shortcut
   AUROC 0.537** vs 0.97, threshold 0.72 → **failed by futility after 1 seed** (A59); seeds 11, 12 skipped. Now: A52 pnu_both (Both) seed 10.
+
+### 2026-12-01 08:23 UTC — Machine 5: A52 pnu_both FAILED BY FUTILITY; item 8 done; item 9 running
+- **A52 pnu_both SLVR (Both) seed 10:** A49-setting spectral debiaser (trained here; also used by item 9) → paper spectral cleaning
+  (union = frequency patch 135) → spatial debiaser on the paper-cleaned data → paper spatial cleaning (class union = patches 12, 13
+  (class 0) and 247, 248 (class 1): top and bottom image rows) → ERM: **counter-shortcut AUROC 0.0027** vs 0.94, threshold 0.69 →
+  **failed by futility after 1 seed** (A59). Item 8 finished with no surviving setting (spend US$4.48). Letter coverage of the unions:
+  reported with the final results (`a52_union_m5.json`).
+- **Item 9 (A49 pnu_both, Both, seed 10)** running (reuses the A49 spectral debiaser trained for item 8: same command and seed).
