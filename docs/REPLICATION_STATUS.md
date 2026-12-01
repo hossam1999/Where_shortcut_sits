@@ -2464,3 +2464,7 @@ machine-3 per-epoch logs as a limitation. Applied:
   permits processing on a rented cloud GPU. What is on record is the author's decision to proceed; whether the agreement's terms
   permit third-party cloud processing is **not yet confirmed** and stays "AUTHOR CONFIRMATION REQUIRED" in A62 until the author
   states it. No result changes.
+
+### 2026-12-01 16:22 UTC — P11 machine heartbeat
+- stage: 2026-12-01_15:48:56 arms start (spend $0.842)
+- final runs scored: ERM* 10/10, DCSM 10/10; spend **US$0.97** of US$5 (P11 clock since 12:09:41 UTC 1 Dec); ETA: competitor ≈ 1–2 h after data, arms ≈ 2–3 h after that
