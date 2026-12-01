@@ -396,6 +396,18 @@ rows; image bootstrap shared across sets; Holm over 4; `results/replication/disc
 
 Our DISC 0.489, our ERM 0.507. Published row (descriptive): CBDebug (ICLR 2026) 0.580 ± 0.116 — not reproduced: no ISIC code.
 
+**Faithfulness gate (A46, A49, A59; machine 3) — FAILED, decided by futility after 2 of 5 DISC sets.** Their released pipeline with
+one shared `--root_dir` (ERM 1→5 then DISC 1→5; ERM set 1 built the shared image cache): **ERM 5-set mean 0.405 vs published 0.364
+(+0.041: within 0.05, not within 0.03)**; DISC sets 1–2 scored 0.344 and 0.189, so a DISC mean ≥ 0.501 would need sets 3–5 to average
+≥ 0.657, above every DISC trap-set result seen on this benchmark (0.451–0.525) — sets 3–4 were stopped unscored, set 5 not run
+(`results/replication/disc/faithfulness_gate.{json,md}`). **P8 stays second-tier; the descriptive comparison above stands; no formal
+verdict.** The shared-cache bug of the released code **explains the published ERM value but not DISC's**: with it, ERM falls from 0.507
+(correct cache) to 0.405, near 0.364, while DISC falls further from 0.551. Audit of the paper, the full repository history and its issues
+(`docs/P8_DISC_GAP_AUDIT.md`): the published DISC numbers most likely come from an unreleased internal configuration ("Owl": method
+initialised from the ERM's last epoch, a 500-image concept bank that was never released, options that no longer exist), and every
+version of their script runs ERM with GROUP=5 first (so their cache was probably built from trap set 5, not set 1). The authors were
+re-contacted on 2026-12-01 (cache order, code and concept bank behind Table 1, ISIC logs).
+
 ## P9 — Unnikrishnan et al., WACV 2026 (SilverLining; PneumoniaMNIST letter / brightness shortcuts; A47, A49, A51, A52) — in progress
 **A52 disclosure (stated with every P9 result):** the paper-version cleaning was decided after two released-code seeds of pnu_spatial
 were seen; the change can only favour SilverLining (it removes the released code's destructive masking); the released code uses

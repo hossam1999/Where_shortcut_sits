@@ -1826,6 +1826,35 @@ images (pixel-verified against their loader), A52 unit tests (9 pass) and pnu_sp
 - DISC 3 started 21:35, DISC 4 22:06 (≥ 30 min apart; MemAvailable 31 GB at start). DISC 5 follows when a lane frees (≈ 07:30 UTC).
 - `p8_faith_gate.py` now ignores the OOM-killed `killed_oom_*` folders (they matched its folder pattern).
 
+### 2026-12-01 00:04 UTC — machine 3 heartbeat
+- P8 DISC: set 3 at epoch 19, set 4 at epoch 16 (≈ 6.5–7.2 min per epoch); DISC 4's concept loading passed safely (MemAvailable ≥ 16 GB).
+  No failures. DISC 3–4 ≈ 08:00 UTC; DISC 5 after (≈ 9 h alone) → gate ≈ 17:00 UTC.
+
+### 2026-12-01 ~01:00 UTC — machine 3: DISC gap audit (author's request; findings only, nothing changed)
+- `docs/P8_DISC_GAP_AUDIT.md`. Main points: selection and metric match the author's own statement (issue #2); the shared image cache
+  exists in every version of their ISIC loader; every version of their `isic.sh` runs ERM with GROUP=5 first (A49 chose set 1); their
+  earliest committed script (internal name "Owl", 2023-03-27) initialises the method from the ERM's last epoch and uses an unreleased
+  500-image concept bank plus options that no longer exist; the released DISC command dates from 2023-03-31. The ERM gap is largely
+  the shared-cache bug; the DISC gap is not.
+
+### 2026-12-01 00:30 UTC — machine 3: P8 faithfulness gate failed by futility after 2 of 5 sets (A59): sets 3-5 would need >= 0.657 on average
+- DISC trap sets 3 (epoch 22) and 4 (epoch 20) were stopped **unscored** at 00:25 UTC (no test pass used, no result); set 5 never started.
+  Their folders were moved aside (`output/ISIC/DISC/stopped_futility_*`, `filtered/stopped_futility_*`). Shared image cache at the end:
+  SHA-256 `9b28351b…35481`, mtime 2026-11-29 21:19:10 — unchanged throughout.
+- `results/replication/disc/faithfulness_gate.{json,md}`: ERM 5-set mean **0.405** vs 0.364 (+0.041; within 0.05, not within 0.03);
+  DISC sets 1–2: 0.344 (epoch 0), 0.189 (epoch 1); arithmetic: 5 × 0.501 − 0.533 = 1.972 → sets 3–5 average ≥ 0.657. P8 stays second-tier;
+  the descriptive comparison stands; no formal verdict. Section P8 of `docs/REPLICATION_RESULTS.md` updated (audit pointer; authors
+  re-contacted 2026-12-01).
+
+### 2026-12-01 00:35 UTC — machine 3: final state
+- **P8:** done (above). **P9 runs finished and scored here:** listed in the 2026-11-30 10:20 UTC entry (A49 configuration: pnu_spatial all
+  four methods × seeds 10–12; pnu_spectral ERM, Spatial, Spectral × seeds 10–12 and Both × seeds 10–11). **Stopped unscored: none (P9);
+  DISC 3–4 (P8, A59).** Everything else in P9 is machine 5's (A57, A59).
+- No process of this programme runs on machine 3 any more; every result, per-image score and log is committed. Machine-local data
+  (images, caches, checkpoints, features) are not needed by any later step (machine 5 rebuilds what it needs; A57).
+
+**MACHINE 3 DONE - safe to destroy**
+
 ### Watchdog log (machine 2, automatic; `scripts/replication/m2_watchdog.sh`)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: 'FAILED P1LOC seed 3221' — alert only (not retried)
 - 2026-11-21_14:07:14 UTC watchdog (machine 2): queue failure in p1loc_seed3221.log: '2026-11-21_14:06:53 FAILED P1LOC armd_heads_s3221_inside' — alert only (not retried)
@@ -2143,3 +2172,109 @@ queue (`scripts/replication/m4_p6b_a58_queue.sh`) waits for it, then runs seeds 
 ### 2026-12-01 07:31 UTC — Machine 4 heartbeat
 - runs done 5 (pldg_bias1_1_seed0, pldg_bias1_1_seed1, pldg_bias1_1_seed2, pldg_bias1_1_seed3, pldg_bias1_1_seed4); running: none
 - spend so far **US$7.26** (US$0.2211/h since 22:56 UTC + bandwidth); bias-1 runs not yet started: 0 (≤ 9.8 h, ≤ US$2.2 each)
+### 2026-12-01 01:10 UTC — Machine 5: set-up done; A60 spend clock started; P9 queue running (A57, A59, A60)
+- **Machine:** vast.ai RTX 6000 Ada Generation 48 GB (49,140 MiB), driver 580.126.09 (max CUDA 13.0), AMD EPYC 7542 (128 threads
+  visible), 503 GB RAM, 65 GB disk; `/workspace` is NOT a volume (nothing survives destroy; everything that matters is pushed).
+  **Rate US$0.5782/h** (vast `dph_total`) + bandwidth US$0.0039/GB. **Spend clock = instance start 2026-12-01 00:37:25 UTC**
+  (spend = elapsed hours × rate + bandwidth; cap US$15 → ≈ 25.9 h → hard stop by ≈ 02:30 UTC 2 Dec).
+- **SilverLining** `785feb60feadd775ac7720256252aaeeed6087b4`. Environment `/workspace/envs/silverlining` = their pinned stack, installed
+  as is (A60 (3) not needed): **Python 3.12.16, torch 2.3.0+cu121, torchvision 0.18.0+cu121**, torchmetrics 1.9.0, numpy 1.26.4,
+  einops 0.8.2, scikit-learn 1.9.1, IPython; plus the modules their import chain needs that SOURCE.md did not list (`engine/utils.py`
+  imports cv2; `base_classifier.py` → `xray_dataloaders.py` imports albumentations): opencv-python-headless 4.10.0.84,
+  albumentations 1.4.18, scipy, joblib, grad-cam (none is used on the PneumoniaMNIST path). Our environment `.venv`: requirements.txt
+  (torch 2.11.0+cu128) + `pip install -e .`.
+- **Clones** (`/workspace/third_party/`): `silverlining` = port.patch only (released defaults); `silverlining_a49` = + paper_settings;
+  `silverlining_a52` = + paper_settings + location_variant + paper_cleaning (machine 3's order); `silverlining_loc` = + paper_settings
+  + location_variant; `silverlining_rd_loc` = port + location_variant (only used if the location configuration is the released
+  defaults). All patches applied cleanly (`git apply --check`).
+- **Data:** `pneumoniamnist_224.npz` from zenodo 10519652, **MD5 d6a3c71de1b945ea11211b03746c1fe1 (matches)**.
+- **Released defaults fit in 48 GB:** the patch-7 spatial debiaser at batch 64 uses 19.7 GB (A60 (2) not triggered); ≈ 1 min per
+  debiaser epoch.
+- **Queue:** `scripts/replication/m5_p9_queue.py` (A59 order; futility after seed 10 of each configuration's gated variant; budget check
+  before every run; one restart per crashed step). Only engineering flags are added to their command (`--num_workers 16`,
+  `--disable_tqdm True`). A first launch failed at import (cv2 missing in the environment, before any training step); the state was
+  reset and the queue relaunched at 01:03 UTC after the modules above were installed — not a run crash.
+- **Machine 3's per-epoch logs were not committed** (`logs_machine3/` is not in the repository), so the per-epoch clean-validation
+  AUROC of machine 3's runs cannot be recovered; their selected value (`best_score`) is in the committed gate files (diagnostics will
+  say so).
+- Started now: item 6 (released defaults, seed 10 of Spatial on pnu_spatial); lung ROI + A51 template rebuild beside it.
+
+### 2026-12-01 01:25 UTC — Machine 5: P9 released defaults, pnu_spatial SLVR (Spatial) seed 10 — futility check: CONTINUES
+- Run (A57 item 1; `port.patch` only, their defaults: patch 7, K 1/128, 15 epochs, batch 64): debiaser 12.9 min (15 epochs, best clean-val
+  AUROC at epoch index 3), cleaning 1.8 min, ERM on cleaned data 5.6 min (15 epochs); peak 19.7 GB.
+- **Counter-shortcut-half AUROC 0.776** (clean half 0.967; aligned-test shortcut half 0.981) vs published 0.93 → gap −0.154; A59 futility
+  threshold 0.68 → **not futile; seeds 11, 12 and then the other two variants run** (A59). (A49 configuration on the same setting: 0.031.)
+- Lung template rebuilt (A51 recipe, PSPNet on this machine): **identical to the committed one** (25,645 px, area fraction 0.5111; PNG and
+  both summaries bit-identical) — A60 (1) not triggered. Our renders vs their loader: max |diff| = 0 on every image of fit / val /
+  test_counter for pnu_spatial, pnu_spectral, pnu_both and pnu_spatial_loc (A51 re-verification).
+- Synthetic patch-index test (A57 item 2): passes for patch 7 and 14 (a mark in patch k is at patchify index k and is the patch their
+  `perform_spatial_debiasing` masks). Port review written (`results/replication/silverlining/port_review.md`).
+- Side-by-side GPU jobs measured: a DINOv2 feature job beside the patch-7 debiaser raised its epoch from 41 s to 56 s (+35 %) → not
+  allowed (A60); GPU jobs run one at a time, CPU-only checks beside them are capped at 2 threads (42–44 s, within 10 %).
+- Spend US$0.45 at 01:24. Measured cost of one released-defaults Spatial variant run ≈ 20 min ≈ US$0.20. Protected reserve (location
+  runs + arms + diagnostics) ≈ US$2.5. Chain: `scripts/replication/m5_p9_master.sh` (item 6 → diagnostics → item 8 → item 9 → item 10).
+
+### 2026-12-01 01:43 UTC — Machine 5: P9 released defaults, pnu_spectral SLVR (Spectral) seed 10 — futility check: CONTINUES
+- Debiaser 15 epochs (selected index 9, clean-val 0.932) → cleaning 1.9 min → ERM on cleaned data (selected by clean-val AUROC).
+- **Counter-shortcut-half AUROC 0.740** (clean half 0.941) vs published 0.97 → gap −0.230; futility threshold 0.72 → **not futile** (A59):
+  seeds 11, 12 and the other two variants run. (A49 configuration: 0.582 ± 0.004.) Spend US$0.63 at 01:42.
+- Next: pnu_both SLVR (Both) seed 10 (spectral debiaser → clean → spatial debiaser on the spectrally cleaned data → clean → ERM).
+
+### 2026-12-01 02:15 UTC — Machine 5: P9 released defaults, pnu_both SLVR (Both) seed 10 — FAILED BY FUTILITY AFTER 1 SEED (A59)
+- Spectral debiaser 11.2 min → clean 1.8 min → spatial debiaser on the spectrally cleaned data 10.7 min → clean 1.8 min → ERM 5.5 min.
+- **Counter-shortcut-half AUROC 0.0008** (clean half 0.900; aligned-test shortcut half 1.000) vs published 0.94; threshold 0.69 →
+  **released defaults on pnu_both: failed by futility after 1 seed**; seeds 11, 12 and the other two variants on pnu_both are skipped
+  (A59). Decision recorded in `/workspace/logs/p9m5/decisions.jsonl` (summarised in gates.json at the end).
+- Item 6 continues (A59): pnu_spatial SLVR (Spatial) seeds 11, 12 → pnu_spectral SLVR (Spectral) seeds 11, 12 → the other two variants
+  of both surviving settings, seeds 10–12. Spend US$0.93 at 02:14; projection: item 6 ≈ 6.5 GPU-h more, items 8–10 ≈ 5 h → total
+  ≈ US$7.5 at the end (cap US$15).
+
+### 2026-12-01 03:05 UTC — Machine 5 heartbeat
+- **Runs done (P9, this machine):** released defaults (rd) pnu_spatial SLVR (Spatial) seeds 10 / 11 / 12 = **0.776 / 0.041 / 0.010**
+  (counter-shortcut half; 3-seed mean 0.276 vs 0.93 → its gate will fail); pnu_spectral SLVR (Spectral) seed 10 = 0.740; pnu_both SLVR
+  (Both) seed 10 = 0.0008 (failed by futility, A59). Run ledger: `results/replication/silverlining/m5_run_ledger.md` (regenerated and
+  pushed after every finished run).
+- **Running:** rd pnu_spectral SLVR (Spectral) seed 11; then seed 12, then the other variants of the two surviving settings (A59).
+- **Spend US$1.41** (2.45 h × US$0.578). **Projection:** item 6 ≈ 4.7 h more (14 variant runs × ≈ 20 min), items 8 + 9 ≈ 1.5 h, item 10 +
+  arms + diagnostics ≈ 3 h → **≈ US$7 total, ETA ≈ 12:30 UTC** (cap US$15; no budget skip expected). No crash, no memory block.
+- Finding recorded for diagnostics: their `--task train` also scores each **debiaser** on test and test_counter (`test_and_save`), so the
+  debiaser's own counter-shortcut AUROC (A57 item 2) is read from that file; the test set is not scored a second time (A60 (5)).
+
+### 2026-12-01 05:05 UTC — Machine 5 heartbeat
+- **Runs done since 03:05 (released defaults):** pnu_spectral SLVR (Spectral) seeds 11 / 12 = 0.696 / 0.682 (3-seed mean 0.706 vs 0.97 →
+  gate will fail); pnu_spatial SLVR (Spectral) seeds 10–12 = 0.001 / 0.001 / 0.000; pnu_spatial SLVR (Both) seed 10 = 0.011. Ledger
+  pushed after each run.
+- **Running:** rd pnu_spatial SLVR (Both) seeds 11, 12, then pnu_spectral SLVR (Spatial) and (Both) seeds 10–12 (6 runs, ≈ 2 h).
+- **Spend US$2.56.** Projection unchanged: ≈ US$7 total, ETA ≈ 12:30 UTC. No crash, no skip.
+- **Location configuration (A59 item 5), provisional:** by clean-validation AUROC on pnu_spatial, released-defaults Spatial (3-seed mean
+  0.9818) is ahead of A49 Both (0.9802); rd Both is still running. If an rd variant is chosen, the location runs use the released defaults
+  (`silverlining_rd_loc` clone) and, so that ERM's crossover compares like with like, ERM is run at the same defaults on pnu_spatial
+  (corner, 3 seeds, new configuration, never scored before) as well as on pnu_spatial_loc; machine 3's A49 ERM is reported beside.
+
+### 2026-12-01 06:35 UTC — Machine 5: one hung step, restarted from the start (A60 (4))
+- `rd pnu_spectral seed 12 SLVR (Spatial)`, final stage (ERM on the cleaned data), started 06:07:26, **hung before its first epoch**:
+  main process and all 16 DataLoader workers asleep in poll / futex, GPU at 0 % with 12 GB allocated, no log line for 24 min (a
+  DataLoader deadlock; the debiaser and cleaning steps of this run had finished normally). Treated as a crash: killed at 06:31:42; the
+  queue restarted that step **from the start** (attempt 2, same command and seed; their code trains from scratch, nothing resumed). Attempt
+  2 is training normally. A second failure of this step would make it "failed (crash)".
+- Added a hang watchdog (`/workspace/logs/m5_watchdog.sh`, engineering only): a queue-launched `train.py` with the GPU at 0 % for 10
+  consecutive minutes is killed and counts as that step's crash (A60 (4)); orphaned DataLoader workers of a killed step are removed.
+
+### 2026-12-01 07:05 UTC — Machine 5 heartbeat
+- **Runs done since 05:05 (released defaults):** pnu_spatial SLVR (Both) seeds 11 / 12 = 0.234 / 0.000; pnu_spectral SLVR (Spatial)
+  seeds 10–12 = 0.504 / 0.471 / 0.442; pnu_spectral SLVR (Both) seed 10 = 0.648. One hung step restarted (06:35 entry). Item 6 so far:
+  17 variant runs scored, no other failure.
+- **Running:** rd pnu_spectral SLVR (Both) seeds 11, 12 (≈ 35 min), then: diagnostics of the rd debiasers → item 8 (A52) → item 9 (A49
+  pnu_both) → item 10 (location, released defaults Both = highest 3-seed mean clean-validation AUROC on pnu_spatial, 0.9838) → arms.
+- **Spend US$3.73.** Projection ≈ US$7 total; ETA ≈ 13:00 UTC.
+
+### 2026-12-01 07:55 UTC — Machine 5: item 6 complete; diagnostics (rd); A52 pnu_spectral FAILED BY FUTILITY
+- **Item 6 (released defaults) complete** at 07:32 (spend US$4.00). Gates (3-seed means, counter-shortcut half): **pnu_spatial SLVR
+  (Spatial) 0.276 ± 0.433 (0.776 / 0.041 / 0.010) vs 0.93 → FAIL**; **pnu_spectral SLVR (Spectral) 0.706 ± 0.031 vs 0.97 → FAIL**;
+  pnu_both failed by futility (0.0008). Other variants: see `results/replication/silverlining/gates.md` (interim) and the run ledger.
+- **Diagnostics of the 24 rd debiasers** done (`diagnostics.md`, interim). Example: the pnu_spatial spatial debiaser scores 0.000 on the
+  counter-shortcut half (it learned the shortcut) and puts 0.118 of its attention mass on letter patches (uniform 0.007); in pnu_both the
+  spatial debiaser trained on the spectrally cleaned images puts 0.004 there (below uniform) — it does not find the letters.
+- **Item 8 (A52 paper version), pnu_spectral SLVR (Spectral) seed 10:** A49-setting spectral debiaser retrained here (the machine-3
+  one was not kept; same command and seed) → paper cleaning (class union = frequency patches 215, 216 of 256) → ERM: **counter-shortcut
+  AUROC 0.537** vs 0.97, threshold 0.72 → **failed by futility after 1 seed** (A59); seeds 11, 12 skipped. Now: A52 pnu_both (Both) seed 10.

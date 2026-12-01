@@ -53,3 +53,18 @@ Kind regards,
 
 *Attachments for the author to add: `results/replication/disc/gate.md` and the cache check
 (`scripts/replication/p8_cache_check.py` with its output in `docs/REPLICATION_STATUS.md`, 2026-11-19 ~15:05).*
+
+---
+
+## Follow-up (sent 2026-12-01 from the author's Gmail account at the author's request)
+
+**To:** Shirley Wu <shirwu@cs.stanford.edu>; **Cc:** James Zou <jamesz@stanford.edu>
+**Subject:** Follow-up: DISC ISIC trap-set results (ICML 2023) - cache order, code and concept bank behind Table 1
+
+Reports the A46/A59 findings: faithful shared-cache pipeline gives ERM 0.405 (published 0.364; correct cache 0.507), DISC 0.344 / 0.189
+on sets 1–2 (correct cache 5-set mean 0.489; published 0.551); every `scripts/isic.sh` version runs ERM with GROUP=5; the first commit's
+internal "Owl" configuration (last-epoch ERM start, 500-image concept bank, `--topk`, `--mix_ent`, `--intervene_grad_reset`) differs from
+the released command. Asks (a) which trap set built their ISIC cache, (b) which code and concept bank produced Table 1, (c) whether
+ISIC logs or checkpoints exist. Details: `docs/P8_DISC_GAP_AUDIT.md`.
+
+**Reply:** none yet.

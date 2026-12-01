@@ -30,7 +30,9 @@ def main(st, v, roi_mode="template"):
         f = OUT / f"{st}_seed{seed}.npz"
         if f.exists():
             continue
-        run = glob.glob(f"{RUNS}/s{seed}/{st}_slvr_{v}_erm_{seed}_k*"); assert len(run) == 1, run
+        run = glob.glob(f"{RUNS}/s{seed}/{st}_slvr_{v}_erm_{seed}_k*")
+        if len(run) != 1:   # machine 5: a seed not run (futility / budget) is skipped, not an error
+            note["seeds"][seed] = "not run"; continue
         m = networks.ResNet18(num_classes=2, num_bias_classes=4, in_channel=3, pretrained=False)
         m.load_state_dict(torch.load(f"{run[0]}/best.pth", map_location="cpu", weights_only=False)["model"]); m.cuda().eval()
         res = {}
