@@ -2371,7 +2371,7 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
 ### 2026-12-01 12:04 UTC — Machine 4: A61 applied; final report; MACHINE 4 DONE
 - **A58 (EXPLORATORY), stopped by the author after 2 of 5 seeds (A61):** seed 0 0.577, seed 1 0.565 on `test_bias_1_1` (clean
   0.892 / 0.887); mean 0.571, distance from 0.714 −0.143; **no reading applied** (defined for five seeds). The A58 queue was stopped at
-  10:52 UTC while seed 1 trained (seed 1 finished at 12:00 UTC and was scored once); seeds 2–4 never started. Added beside the
+  11:28 UTC while seed 1 trained (seed 1 finished at 12:00 UTC and was scored once); seeds 2–4 never started. Added beside the
   registered result in section P6b of `docs/REPLICATION_RESULTS.md` with the A61 disclosure.
 - **Registered P6b (unchanged):** bias-1 gate failed (0.606, 0.562, 0.614, 0.573, 0.619; mean 0.595 vs 0.714); A56 checklist clean →
   not reproduced at bias 1; bias 0.9 not run (A50 descriptive table stands); second-tier bias-1 comparison (Holm over 4): arms a 0.755,
