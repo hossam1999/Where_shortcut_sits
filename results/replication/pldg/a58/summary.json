@@ -1,0 +1,21 @@
+{
+ "status": "EXPLORATORY (A58), no verdict",
+ "n_seeds": 1,
+ "runs": [
+  {
+   "seed": 0,
+   "test_bias_1_1": 0.5769581316215426,
+   "test_bias_0_1": 0.8916168802325753,
+   "validations": 101,
+   "best_val": 0.949192,
+   "best_epoch": 84,
+   "early_stopped": false
+  }
+ ],
+ "mean": 0.5769581316215426,
+ "sd": null,
+ "target": 0.714,
+ "distance": -0.13704186837845733,
+ "reading": null,
+ "registered_mean": 0.5951462764786888
+}
