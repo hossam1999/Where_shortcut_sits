@@ -22,6 +22,7 @@ from wtss.replication_stats import holm  # noqa: E402
 P = Path("/workspace/p11"); RES = ROOT / "results/replication/kina"; RES.mkdir(parents=True, exist_ok=True)
 TARGET = {"DCSM": {"aligned": 0.773, "misaligned": 0.890, "fairness": 0.828}, "ERM*": {"aligned": 0.898, "misaligned": 0.642, "fairness": 0.749}}
 N_BOOT, SEED = 10000, 20260918
+LOGGED_FAIR = {}
 
 
 def hm(a, b):
@@ -32,10 +33,12 @@ def competitor(name):
     d = P / "scores" / {"DCSM": "dcsm", "ERM*": "erm"}[name]; runs = {}
     for f in sorted(glob.glob(str(d / "final_run_*.csv.gz")), key=lambda x: int(x.split("_")[-1].split(".")[0])):
         k = int(f.split("_")[-1].split(".")[0]); x = pd.read_csv(f); m = json.load(open(f[:-7] + ".json"))
-        al, mi = (binary_auc(q.label.to_numpy(), q.prob.to_numpy()) for _, q in (("a", x[x.test_set == "aligned"]), ("m", x[x.test_set == "misaligned"])))
-        for key, v in (("test/auroc_aligned", al), ("test/auroc_misaligned", mi), ("test/fairness_score", hm(al, mi))):
+        # score = their fp16 logit (p11_rescore_logits.py); their logged AUROCs are computed on it and are reproduced here. Their
+        # logged fairness uses fp16-quantised sigmoid probabilities (ties); the harmonic mean of the two AUROCs is used and reported.
+        al, mi = (binary_auc(q.label.to_numpy(), q.logit.to_numpy()) for _, q in (("a", x[x.test_set == "aligned"]), ("m", x[x.test_set == "misaligned"])))
+        for key, v in (("test/auroc_aligned", al), ("test/auroc_misaligned", mi)):
             assert abs(m[key] - v) < 1e-5, (name, k, key, m[key], v)   # their logged metric reproduced from the per-image file
-        runs[k] = x.rename(columns={"prob": "score"})
+        runs[k] = x.drop(columns=["prob"]).rename(columns={"logit": "score"}); LOGGED_FAIR.setdefault(name, {})[k] = m["test/fairness_score"]
     return runs
 
 
@@ -85,7 +88,7 @@ def gate():
             if name == "DCSM":
                 s["pass_0.05"] = (not fut) and len(runs) == 10 and abs(s["gap_misaligned"]) <= 0.05
                 s["within_0.03"] = (not fut) and len(runs) == 10 and abs(s["gap_misaligned"]) <= 0.03
-        res[name] = s
+        s["their_logged_fairness_per_run"] = LOGGED_FAIR.get(name, {}); res[name] = s
     (RES / "gate.json").write_text(json.dumps(res, indent=1, default=str))
     g = res["DCSM"]
     md = ["# P11 — gate (A62; P11 machine)", "",
@@ -105,10 +108,13 @@ def gate():
                     f"{'PASS' if g['pass_0.05'] else 'FAIL'}** (within 0.03: {'yes' if g['within_0.03'] else 'no'})."),
                f"Benchmark check (no gate): ERM* misaligned {res['ERM*']['misaligned']['mean']:.3f} vs 0.642, aligned "
                f"{res['ERM*']['aligned']['mean']:.3f} vs 0.898." if res["ERM*"].get("n_runs") else ""]
-    md += ["", "Per run (aligned / misaligned / fairness):", ""]
+    md += ["", "Scores = their fp16 logits (their Trainer runs `precision=\"16-mixed\"`, matmul precision \"high\" — their settings); "
+           "their logged AUROCs are reproduced exactly from the per-image files. Fairness here = harmonic mean of the two AUROCs; their logged "
+           "fairness (computed on fp16-quantised probabilities, with ties) is shown beside.", "", "Per run (aligned / misaligned / fairness):", ""]
     for name in ("DCSM", "ERM*"):
         for c, v in res[name].get("per_run", {}).items():
-            md.append(f"- {name} run {int(c) + 1} (seed {42 + int(c)}): {v['aligned']:.3f} / {v['misaligned']:.3f} / {v['fairness']:.3f}")
+            md.append(f"- {name} run {int(c) + 1} (seed {42 + int(c)}): {v['aligned']:.3f} / {v['misaligned']:.3f} / {v['fairness']:.3f}"
+                      f" (their logged fairness {LOGGED_FAIR[name][int(c)]:.3f})")
     (RES / "gate.md").write_text("\n".join(md) + "\n"); print("\n".join(md))
 
 

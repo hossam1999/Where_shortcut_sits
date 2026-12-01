@@ -1,0 +1,71 @@
+{
+ "n_images": 2984,
+ "template_from": "fit, Pneumothorax = 0 and Drain = 0",
+ "n_template_images": 866,
+ "threshold": 0.5,
+ "dilation_px_at_512": 15,
+ "core_area_fraction": 0.298828125,
+ "template_area_fraction": 0.38956451416015625,
+ "per_cell_own_mask": {
+  "fit|Pneumothorax=0|Drain=0": {
+   "n": 866,
+   "mean_mask_area_fraction": 0.314848051886085,
+   "empty_masks": 0
+  },
+  "fit|Pneumothorax=0|Drain=1": {
+   "n": 288,
+   "mean_mask_area_fraction": 0.29734765158759224,
+   "empty_masks": 0
+  },
+  "fit|Pneumothorax=1|Drain=0": {
+   "n": 288,
+   "mean_mask_area_fraction": 0.30836229854159886,
+   "empty_masks": 0
+  },
+  "fit|Pneumothorax=1|Drain=1": {
+   "n": 865,
+   "mean_mask_area_fraction": 0.31565880306883354,
+   "empty_masks": 0
+  },
+  "val|Pneumothorax=0|Drain=0": {
+   "n": 216,
+   "mean_mask_area_fraction": 0.3129760954115126,
+   "empty_masks": 0
+  },
+  "val|Pneumothorax=0|Drain=1": {
+   "n": 72,
+   "mean_mask_area_fraction": 0.3111776245964898,
+   "empty_masks": 0
+  },
+  "val|Pneumothorax=1|Drain=0": {
+   "n": 72,
+   "mean_mask_area_fraction": 0.3225035137600369,
+   "empty_masks": 0
+  },
+  "val|Pneumothorax=1|Drain=1": {
+   "n": 217,
+   "mean_mask_area_fraction": 0.3190183859266993,
+   "empty_masks": 0
+  },
+  "test_aligned|Pneumothorax=0|Drain=0": {
+   "n": 25,
+   "mean_mask_area_fraction": 0.32809097290039063,
+   "empty_masks": 0
+  },
+  "test_aligned|Pneumothorax=1|Drain=1": {
+   "n": 25,
+   "mean_mask_area_fraction": 0.33090408325195314,
+   "empty_masks": 0
+  },
+  "test_misaligned|Pneumothorax=0|Drain=1": {
+   "n": 25,
+   "mean_mask_area_fraction": 0.29466217041015624,
+   "empty_masks": 0
+  },
+  "test_misaligned|Pneumothorax=1|Drain=0": {
+   "n": 25,
+   "mean_mask_area_fraction": 0.31705734252929685,
+   "empty_masks": 0
+  }
+ }
+}

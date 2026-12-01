@@ -2439,3 +2439,22 @@ machine-3 per-epoch logs as a limitation. Applied:
 ### 2026-12-01 14:22 UTC — P11 machine heartbeat
 - stage: 2026-12-01_12:55:48 DCSM start
 - final runs scored: ERM* 10/10, DCSM 0/10; spend **US$0.52** of US$5 (P11 clock since 12:09:41 UTC 1 Dec); ETA: competitor ≈ 1–2 h after data, arms ≈ 2–3 h after that
+
+### 2026-12-01 16:05 UTC — P11 machine: ERM* and DCSM done; **gate PASS** (A62)
+- **DCSM** (their code, `dataset_score_matching`, fairness selection; Optuna 50 GPSampler trials on validation → best trial 44,
+  λ = 37.18, validation fairness 0.824; 10 final runs, seeds 42–51; futility check passed: run 1 misaligned 0.894 ≥ 0.640):
+  **aligned 0.772 [0.626, 0.901] (paper 0.773), misaligned 0.885 [0.778, 0.963] (paper 0.890), fairness 0.824 [0.724, 0.905]
+  (paper 0.828)** — means over 10 runs, crossed run × image bootstrap 95 % CIs (10,000). **Gate: |0.885 − 0.890| = 0.005 ≤ 0.05 →
+  PASS (also within 0.03).** P11 is reproduced (tier 1, A62).
+- **ERM\*** (benchmark check, no gate): aligned 0.921 (0.898), misaligned 0.694 (0.642), fairness 0.792 (0.749) — the same shortcut
+  pattern, slightly less shortcut-reliant than the paper's (misaligned +0.052).
+- **Integrity check and fix (before the gate was read):** the gate script's check (their logged metric must be reproduced from
+  our per-image file) failed on DCSM run 2 (aligned 0.7816 vs logged 0.7808). Cause: their Trainer runs `precision="16-mixed"`
+  with `float32_matmul_precision("high")` (`train.py:337, 506`; their settings, unchanged), so the stored `y_prob` is the fp16
+  sigmoid (quantised, ties), while their logged AUROCs use the fp16 logits. Fix: `scripts/replication/p11_rescore_logits.py`
+  rebuilds each kept best checkpoint's EMA model with the final-run config (+ the Optuna best λ) and re-scores the cached test
+  features on the GPU with their numerics; for all 20 final runs it reproduces their logged aligned / misaligned AUROC and
+  fairness to 1e-6 and their stored probabilities exactly, and writes the logits. The gate uses the logits; fairness = harmonic
+  mean of the two AUROCs (their logged prob-based fairness, within 0.001, is shown beside per run).
+- Per-image scores (100 test images × 20 runs, logits + probabilities) and their training logs: `results/replication/kina/`.
+  Arms (ROIs, arm a/b/c/d, ERM, masking alone) are running. P11 spend ≈ US$0.9.
