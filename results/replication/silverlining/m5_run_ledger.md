@@ -1,6 +1,6 @@
 # P9 machine-5 run ledger (regenerated after every finished run)
 
-Updated 2026-12-01 02:51 UTC; spend US$1.29 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
+Updated 2026-12-01 03:09 UTC; spend US$1.47 (rate US$0.578/h since 00:37:25 UTC; bandwidth added at the end).
 Counter = AUROC on the counter-shortcut half of test_counter (A49), written once by their code; clean = clean half. Final-stage minutes = the ERM-on-cleaned-data step (debiaser and cleaning steps are in /workspace/logs/p9m5/steps.jsonl). Configurations: rd = released defaults, a49 = paper settings, a52 = paper cleaning, loc / rdloc = location variant.
 
 | finished (UTC) | cfg | setting | seed | method | selected clean-val AUROC | counter | clean | final-stage min |
@@ -10,6 +10,7 @@ Counter = AUROC on the counter-shortcut half of test_counter (A49), written once
 | 2026-12-01 02:13:43 | rd | pnu_both | 10 | SLVR (Both) | 0.9621 | 0.0008 | 0.8999 | 5.5 |
 | 2026-12-01 02:32:32 | rd | pnu_spatial | 11 | SLVR (Spatial) | 0.9796 | 0.0414 | 0.9377 | 5.8 |
 | 2026-12-01 02:50:55 | rd | pnu_spatial | 12 | SLVR (Spatial) | 0.9800 | 0.0099 | 0.9471 | 5.6 |
+| 2026-12-01 03:09:20 | rd | pnu_spectral | 11 | SLVR (Spectral) | 0.9788 | 0.6957 | 0.9443 | 5.6 |
 
 ## Queue decisions (A59 futility, A60 budget / crash / memory)
 
