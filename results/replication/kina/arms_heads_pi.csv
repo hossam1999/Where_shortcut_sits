@@ -1,0 +1,15 @@
+roi,arm,seed,flags,aligned_auroc,misaligned_auroc,fairness_score,mode,C,val_fairness,C_edge
+perimage,a_mii_mask_cmc,all,Drain,0.707200,0.886400,0.786724,pooled,10.000000,0.803183,highest
+perimage,b_dino518_mask_cmc,all,Drain,0.681600,0.648000,0.664375,pooled,0.010000,0.704243,lowest
+perimage,c_umte,all,Drain,0.835200,0.329600,0.472668,none,10.000000,0.598654,highest
+perimage,mask_alone_dino518,all,Drain,0.809600,0.308800,0.447075,none,10.000000,0.588989,highest
+perimage,d_effb0_mask_cmc,42,Drain,0.833600,0.352000,0.494985,per_class,10.000000,0.654035,highest
+perimage,d_effb0_mask_cmc,43,Drain,0.899200,0.408000,0.561312,pooled,0.001000,0.655194,lowest
+perimage,d_effb0_mask_cmc,44,Drain,0.822400,0.403200,0.541109,pooled,0.003000,0.667678,
+perimage,d_effb0_mask_cmc,45,Drain,0.867200,0.465600,0.605895,per_class,0.100000,0.635167,
+perimage,d_effb0_mask_cmc,46,Drain,0.779200,0.446400,0.567616,per_class,0.010000,0.704566,
+perimage,d_effb0_mask_cmc,47,Drain,0.816000,0.464000,0.591600,pooled,0.001000,0.647329,lowest
+perimage,d_effb0_mask_cmc,48,Drain,0.756800,0.443200,0.559023,pooled,0.001000,0.723955,lowest
+perimage,d_effb0_mask_cmc,49,Drain,0.889600,0.262400,0.405262,pooled,10.000000,0.630708,highest
+perimage,d_effb0_mask_cmc,50,Drain,0.891200,0.336000,0.488010,per_class,0.001000,0.684130,lowest
+perimage,d_effb0_mask_cmc,51,Drain,0.796800,0.305600,0.441767,per_class,0.100000,0.681126,
