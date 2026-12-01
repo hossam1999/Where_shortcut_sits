@@ -8,6 +8,10 @@ Each trained debiaser (their best.pth = best clean-validation AUROC): its own cl
 
 | configuration | setting | debiaser | seed | selected epoch (index) | sel. clean-val AUROC | debiaser counter-shortcut AUROC | clean half | patch / k | letter-patch attention share (min–max) | uniform | top-k hits a letter (of 20) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| A49 (paper settings) | pnu_both | spectral | 10 | 1 | 0.9333 | 0.604 | 0.867 | 14 / 1 | n/a (spectral input) | — | — |
+| A49 (paper settings) | pnu_both | spectral_then_spatial | 10 | 2 | 0.8165 | 0.106 | 0.784 | 14 / 2 | 0.017 (0.005–0.020) | 0.0207 | 0 |
+| A49 (paper settings) | pnu_spectral | spectral | 10 | 17 | 0.9366 | 0.739 | 0.871 | 14 / 1 | n/a (spectral input) | — | — |
+| A52 (paper cleaning) | pnu_both | spectral_then_spatial | 10 | 16 | 0.8861 | 0.330 | 0.852 | 14 / 2 | 0.019 (0.006–0.059) | 0.0207 | 1 |
 | released defaults | pnu_both | spectral | 10 | 1 | 0.9274 | 0.499 | 0.863 | 7 / 8 | n/a (spectral input) | — | — |
 | released defaults | pnu_both | spectral_then_spatial | 10 | 5 | 0.8636 | 0.060 | 0.797 | 7 / 8 | 0.004 (0.001–0.010) | 0.0070 | 0 |
 | released defaults | pnu_spatial | spatial | 10 | 3 | 0.8577 | 0.000 | 0.832 | 7 / 8 | 0.118 (0.002–0.386) | 0.0070 | 7 |
@@ -60,6 +64,13 @@ Their selection: the epoch with the best clean-validation AUROC (`auc_ub` on the
 
 | run | epochs run | selected epoch | selected clean-val AUROC | clean-val AUROC per epoch |
 |---|---|---|---|---|
+| a49_pnu_both_10_slvr_spectral_db_train | 18 | 1 | 0.9333 | 0.923 0.933 0.924 0.924 0.917 0.921 0.916 0.916 0.917 0.918 0.916 0.923 0.921 0.921 0.922 0.921 0.921 0.921 |
+| a49_pnu_both_10_slvr_spectral_then_spatial_db_train | 19 | 2 | 0.8165 | 0.500 0.565 0.817 0.488 0.814 0.779 0.796 0.777 0.683 0.583 0.638 0.531 0.504 0.560 0.682 0.634 0.629 0.609 0.650 |
+| a49_pnu_both_10_slvr_spectral_then_spatial_erm_train | 20 | 16 | 0.9803 | 0.888 0.939 0.941 0.910 0.955 0.963 0.971 0.974 0.976 0.976 0.975 0.978 0.979 0.980 0.980 0.980 0.980 0.980 0.979 0.979 |
+| a49_pnu_spectral_10_slvr_spectral_db_train | 20 | 17 | 0.9366 | 0.926 0.925 0.921 0.923 0.921 0.920 0.921 0.924 0.920 0.922 0.918 0.930 0.927 0.929 0.933 0.931 0.932 0.937 0.935 0.936 |
+| a52_pnu_both_10_slvr_spectral_then_spatial_db_train | 20 | 16 | 0.8861 | 0.795 0.702 0.748 0.806 0.554 0.787 0.715 0.690 0.781 0.803 0.647 0.856 0.872 0.878 0.879 0.874 0.886 0.878 0.877 0.880 |
+| a52_pnu_both_10_slvr_spectral_then_spatial_erm_train | 20 | 16 | 0.9783 | 0.865 0.860 0.935 0.940 0.941 0.937 0.932 0.969 0.967 0.970 0.972 0.974 0.974 0.962 0.977 0.978 0.978 0.977 0.978 0.977 |
+| a52_pnu_spectral_10_slvr_spectral_erm_train | 20 | 14 | 0.9638 | 0.907 0.957 0.949 0.921 0.919 0.951 0.964 0.950 0.958 0.961 0.955 0.964 0.961 0.961 0.964 0.963 0.962 0.963 0.962 0.964 |
 | rd_pnu_both_10_slvr_spectral_db_train | 15 | 1 | 0.9274 | 0.922 0.927 0.576 0.923 0.854 0.922 0.919 0.918 0.906 0.908 0.909 0.909 0.908 0.906 0.905 |
 | rd_pnu_both_10_slvr_spectral_then_spatial_db_train | 15 | 5 | 0.8636 | 0.730 0.671 0.814 0.694 0.773 0.864 0.857 0.809 0.777 0.789 0.800 0.797 0.787 0.752 0.740 |
 | rd_pnu_both_10_slvr_spectral_then_spatial_erm_train | 15 | 14 | 0.9621 | 0.923 0.849 0.938 0.898 0.941 0.935 0.905 0.940 0.955 0.946 0.960 0.953 0.947 0.961 0.962 |
@@ -99,6 +110,7 @@ Their selection: the epoch with the best clean-validation AUROC (`auc_ub` on the
 | rd_pnu_spectral_12_slvr_spectral_erm_train | 15 | 14 | 0.9698 | 0.944 0.955 0.951 0.870 0.944 0.925 0.939 0.966 0.957 0.964 0.965 0.966 0.967 0.967 0.970 |
 | rd_pnu_spectral_12_slvr_spectral_then_spatial_db_train | 15 | 2 | 0.8826 | 0.841 0.854 0.883 0.853 0.551 0.852 0.825 0.839 0.849 0.853 0.848 0.830 0.842 0.829 0.830 |
 | rd_pnu_spectral_12_slvr_spectral_then_spatial_erm_train | 15 | 12 | 0.9644 | 0.587 0.933 0.953 0.942 0.953 0.963 0.936 0.959 0.959 0.960 0.958 0.961 0.964 0.963 0.963 |
+| rdloc_pnu_spatial_loc_10_erm_train | 2 | 1 | 0.9405 | 0.914 0.941 |
 
 Machine 3's runs (A49 configuration; per-epoch logs were not committed and are lost with machine 3; selected value from their best.pth via the committed gate files):
 
