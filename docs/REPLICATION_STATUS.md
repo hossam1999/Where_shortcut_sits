@@ -2367,3 +2367,19 @@ Full section: `docs/REPLICATION_RESULTS.md` § P9; files `results/replication/si
 
 **MACHINE 5 DONE - safe to destroy**
 
+
+### 2026-12-01 12:04 UTC — Machine 4: A61 applied; final report; MACHINE 4 DONE
+- **A58 (EXPLORATORY), stopped by the author after 2 of 5 seeds (A61):** seed 0 0.577, seed 1 0.565 on `test_bias_1_1` (clean
+  0.892 / 0.887); mean 0.571, distance from 0.714 −0.143; **no reading applied** (defined for five seeds). The A58 queue was stopped at
+  10:52 UTC while seed 1 trained (seed 1 finished at 12:00 UTC and was scored once); seeds 2–4 never started. Added beside the
+  registered result in section P6b of `docs/REPLICATION_RESULTS.md` with the A61 disclosure.
+- **Registered P6b (unchanged):** bias-1 gate failed (0.606, 0.562, 0.614, 0.573, 0.619; mean 0.595 vs 0.714); A56 checklist clean →
+  not reproduced at bias 1; bias 0.9 not run (A50 descriptive table stands); second-tier bias-1 comparison (Holm over 4): arms a 0.755,
+  b 0.782, c 0.625 (label-free), d 0.718 vs our PLDG 0.595 — all above, descriptive only.
+- **Final spend: US$8.27** (37.1 h × US$0.2211/h since 22:56:17 UTC 29 Nov + ≈ 21.5 GB downloads × US$0.0026/GB; uploads negligible),
+  within the US$14 cap (A55). Idle time until the instance is destroyed adds US$0.22/h.
+- Everything is pushed: per-run logs and per-image scores (`results/replication/pldg/runs/`, `a58/runs/`), gate, diagnostics,
+  comparison, clean check, gap investigation, scripts and patches. Not committed (as registered): data, images, checkpoints,
+  features, credentials. Heartbeat and queues stopped; no process is running.
+
+**MACHINE 4 DONE - safe to destroy**

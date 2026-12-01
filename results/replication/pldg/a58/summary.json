@@ -1,6 +1,6 @@
 {
- "status": "EXPLORATORY (A58), no verdict",
- "n_seeds": 1,
+ "status": "EXPLORATORY (A58), no verdict; stopped by the author after 2 of 5 seeds (A61)",
+ "n_seeds": 2,
  "runs": [
   {
    "seed": 0,
@@ -10,12 +10,21 @@
    "best_val": 0.949192,
    "best_epoch": 84,
    "early_stopped": false
+  },
+  {
+   "seed": 1,
+   "test_bias_1_1": 0.565020473108557,
+   "test_bias_0_1": 0.8868421717410937,
+   "validations": 101,
+   "best_val": 0.952164,
+   "best_epoch": 84,
+   "early_stopped": false
   }
  ],
- "mean": 0.5769581316215426,
- "sd": null,
+ "mean": 0.5709893023650499,
+ "sd": 0.008441199286021486,
  "target": 0.714,
- "distance": -0.13704186837845733,
+ "distance": -0.1430106976349501,
  "reading": null,
  "registered_mean": 0.5951462764786888
 }

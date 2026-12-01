@@ -367,6 +367,16 @@ second-tier and claims nothing against PLDG's published 0.714 (the A50 table bel
 artifact labels at training time, which PLDG does not (A45). Lesion ROIs rebuilt for arm a (U-Net held-out Dice 0.942; ROI counts
 per source identical to P6's).
 
+**A58 — exploratory test of the authors' recovered trap protocol; stopped by the author after 2 of 5 seeds (A61).** PLDG's
+released method code with the trap-set protocol recovered from the authors' bytecode (`trap_train_ept.cpython-38.pyc`): EPVT's
+epoch unit (13 steps at bias 1, 100 epochs = 1,300 steps), class-balanced sampling (batch 130), patience 22, best-validation
+checkpoint, 105-epoch cap; everything else as the registered runs (`third_party/pldg/a58_trap_protocol.patch`). **Seeds 0–1 on
+`test_bias_1_1`: 0.577, 0.565 → mean 0.571, distance from 0.714: −0.143** (clean `test_bias_0_1`: 0.892, 0.887; both ran the full
+100 epochs). **A61 disclosure:** the author stopped A58 after seed 0 (0.577) was seen and before seed 1 was scored (seed 1 was
+finished and scored once as registered; seeds 2–4 were not run); a discretionary stop, not a futility stop (A59 did not trigger).
+**No reading is applied** — A58's pre-set reading was defined for five seeds. EXPLORATORY: no verdict; the registered P6b result
+(A56: not reproduced) is unchanged (`results/replication/pldg/a58/summary.md`).
+
 **Paper-code differences of the released PLDG code (author accepted 2026-11-30, A55; the registered runs use the released code
 unchanged — no prompt-fixed or "mix every image" variant is run).** Both are in `Latent_EPVT.forward_prompt` (PLDG @ `1dd9999`),
 measured with `scripts/replication/p6b_pldg_mixup_check.py` (1,000 steps of 130; the mixup labels do follow their own pairs:
