@@ -1433,3 +1433,30 @@ Seen: the paper (arXiv 2609.07922v1; accepted version as reported by the author)
   by the authors (their repository, README, issues and releases; the paper and its supplement; Hugging Face; the authors' pages).
   None were found at screening. If any are found, each is scored once on the two test sets as a **descriptive check only**; the
   gate is always computed from our own re-runs of their method (A62), never from a released checkpoint.
+
+**A63 (2026-12-01; P12 = one further target chosen by the machine under rules fixed here; author's decision; recorded before any
+P12 search result, download or run).** The author delegates the choice of ONE target to machine 4 (RTX 4000 Ada 20 GB; about
+14 GB free disk; ISIC 2019 / HAM10000 / ISIC 2018 / Bissoto trap sets and 4,700 CheXpert-small images already on it; Kaggle CLI).
+- **Eligible:** peer-reviewed 2022-2026 method for shortcut / spurious-correlation / artifact mitigation evaluated on medical
+  images; released training code for the targeted table; a target number in a TABLE with seeds or SD; data obtainable without a
+  new agreement by the author (already on the machine, or an open licence such as CC BY / CC0 / MIT); fits the disk; 5 seeds
+  within the budget. **Excluded:** every paper in `docs/CANDIDATE_SCREEN.md` and `docs/AGENT_PROMPT_PAPER_MINING.md`'s done /
+  screened lists (P1-P11, LADDER, Evidential Alignment, LVLM-VA, ASM, SLIM, TIE, ...), credentialed data (PhysioNet, data-use
+  committees), Kaggle competition data, purchases, and any paper with a published or public independent reproduction (checked:
+  ML Reproducibility Challenge / ReScience, GitHub issues and forks reporting reproduced numbers).
+- **Ranking:** the scorecard of `docs/AGENT_PROMPT_PAPER_MINING.md` (relevance to the inside / outside-ROI claim first, then
+  reproducibility risk, venue, benchmark fit, compute, label use). Preference for benchmarks whose data are already on the machine.
+  The screen (every paper considered, with its reason) is written to `docs/CANDIDATE_SCREEN.md` before the choice.
+- **Registration before anything else:** the machine writes the target-specific registration as **A63-P12** (target table and
+  number, gate metric, protocol as written in the paper, where paper and code differ the paper wins unless the paper names the
+  code version, seeds, ROI, arms, comparison), commits and pushes it **before any P12 download, environment build, run or score**.
+  Nothing in A63-P12 may be changed after any P12 number is seen; a later correction is a new, dated, disclosed amendment.
+- **Fixed rules (as A38 / A39 / A45 / A59 / A62):** gate within 0.05 of the published value (also vs 0.03); 5 seeds unless the
+  paper states another number; futility after the first seed (> 0.25 below); arms a-d with an information-matched comparison
+  (label-free competitor → arm c; competitor using artifact / group labels → arms a, b, d); label-independent ROI only (a fixed
+  template as A51 if per-image masks could depend on the label; arms needing an ROI are "not applicable" if none exists);
+  crossed seed x image bootstrap; Holm over the arms compared; **"beaten" = Holm-adjusted CI of the primary-metric difference
+  above 0** (plus the paper's own secondary metric not worse, if it has one); gate failed → second-tier, descriptive.
+- **No target is a valid outcome:** if no candidate meets every eligibility rule, nothing is registered or run; the screen is
+  pushed and the machine stops.
+- **Budget:** US$5 for P12 including idle and search time (US$0.221/h). Screening ≤ 3 h of machine time.
