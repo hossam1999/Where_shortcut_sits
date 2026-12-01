@@ -2458,3 +2458,9 @@ machine-3 per-epoch logs as a limitation. Applied:
   mean of the two AUROCs (their logged prob-based fairness, within 0.001, is shown beside per run).
 - Per-image scores (100 test images × 20 runs, logits + probabilities) and their training logs: `results/replication/kina/`.
   Arms (ROIs, arm a/b/c/d, ERM, masking alone) are running. P11 spend ≈ US$0.9.
+
+### 2026-12-01 ~16:30 UTC — Note on the P11 data-agreement line (12:20 entry)
+- The 12:20 entry reads the author's instruction "download the data its ok" as a confirmation that the Stanford AIMI agreement
+  permits processing on a rented cloud GPU. What is on record is the author's decision to proceed; whether the agreement's terms
+  permit third-party cloud processing is **not yet confirmed** and stays "AUTHOR CONFIRMATION REQUIRED" in A62 until the author
+  states it. No result changes.
