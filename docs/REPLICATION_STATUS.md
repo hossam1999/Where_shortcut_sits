@@ -2799,3 +2799,15 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - Author: "don't spend too much time on deadend roads". Recorded as A63-P9c / A63-P6c addendum 3 (P9c: stop a setting after 3
   configurations all > 0.25 below target; P6c: stop after 2 configurations both < 0.464). pnu_spatial has used its 6 configurations
   (config 6 running). The calibration driver is restarted (resumable from the log) right after config 6 is logged.
+
+### 2026-12-03 22:00 UTC — P9c finding (no run; recorded for the final report and the authors)
+- **Supp. Table 5 is inconsistent with the stated patch 14.** At 224 px / patch 14 (N = 256), K = 1/512 gives k = int(0.5) = 0 patches —
+  nothing is masked by Eq. 6 or by the released code (`slvr_utils.perform_spatial_debiasing` returns the image unchanged when k = 0) —
+  so the pipeline equals ERM (Table 1: 0.02, our checks 0.0001–0.009), yet Table 5 reports pnu_spatial **0.879** at K = 1/512 (0.907–0.930
+  over 1/32 … 1/512). At the code's default **patch 7** (N = 1,024; k = 2 at 1/512, 8 at 1/128) the table is arithmetically possible.
+  Together with Supp. B.1's wording ("top 1/128 fraction of biased patches **from the batch**", i.e. the released per-batch union that
+  masks ≈ 40 % of each shortcut image, A52), this suggests the published numbers come from patch 7 with the released batch-union
+  cleaning (which also uses test-time bias labels), not from the stated patch 14 / Eq. 6. Consistent with our data: the only
+  configuration near the target is A57's released defaults (patch 7; seeds 0.776 / 0.041 / 0.010). Not tested (patch and K are fixed
+  paper values under A63-P9c; a test would need a new amendment by the author). Added to the open questions.
+- P9c calibration so far: pnu_spatial best 0.131 (6 configurations, done); pnu_spectral 0.772 / 0.679 / 0.710 (ERM check 0.739).
