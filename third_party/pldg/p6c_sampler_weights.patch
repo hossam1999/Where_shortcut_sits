@@ -1,0 +1,21 @@
+diff --git a/domainbed/dataloader.py b/domainbed/dataloader.py
+index 02cdb1d..5207026 100644
+--- a/domainbed/dataloader.py
++++ b/domainbed/dataloader.py
+@@ -6,7 +6,7 @@ import torchsnooper
+ from domainbed.lib.fast_data_loader import InfiniteDataLoader
+ 
+ # @torchsnooper.snoop()
+-def my_dataloader(dataset,  batch_size,num_workers=8,get_domain_label=True,get_cluster=False):
++def my_dataloader(dataset,  batch_size,num_workers=8,get_domain_label=True,get_cluster=False,weights=None):  # A58/P6c: weights (default None = released)
+ 
+     # source = (img,label,domain label,pseudo). initialize using 0
+     source_train=dataset
+@@ -18,5 +18,5 @@ def my_dataloader(dataset,  batch_size,num_workers=8,get_domain_label=True,get_c
+     source_train.get_cluster = get_cluster
+ 
+     # (img,labwel,domain label)
+-    source_train=InfiniteDataLoader(dataset=source_train,weights=None,batch_size=batch_size,num_workers=num_workers)
++    source_train=InfiniteDataLoader(dataset=source_train,weights=weights,batch_size=batch_size,num_workers=num_workers)
+     return source_train
+\ No newline at end of file
