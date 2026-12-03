@@ -2726,3 +2726,12 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   exact, not per class); spectral FFT test tolerance for float32.
 - **Not yet done:** calibration_log.csv / calibrate.py / final.py / compare.py, README, timing run, every calibration and final run,
   P9c results section, and all of P6c (PLDG). No P9c number exists. Spend so far ≈ US$0.85 (1.7 h × US$0.492/h).
+
+### 2026-12-03 19:47 UTC — P13 machine: calibration A1 logged; arm features done
+- **A1** (Baseline, batch 32, last epoch, training-set class weights): calibration macro-F1 **0.7834** (accuracy 0.871) vs published
+  Baseline 0.7256 (gap 0.058). Stage A continues in the fixed order (A2 running). Log: `results/replication/biigma/calibration_log.csv`.
+- Competitor-independent arm features complete: DINOv2 @ 518 (masked / unmasked / insertion view) and arm d (EfficientNet-B0, A20,
+  seed 1234; early-stopped at epoch 15, inner-validation macro-F1 0.778). Their heads are scored only at the final stage.
+- **Correction:** the registration entries say "~19:30 UTC"; by this machine's clock A63-P13 (`e5fbefe`) was pushed before 19:05.
+  Order unchanged (registration before any download).
+- Spend: **US$.260** (P13 clock).
