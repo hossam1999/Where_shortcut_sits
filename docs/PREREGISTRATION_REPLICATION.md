@@ -1803,3 +1803,30 @@ the HAM10000 Dataverse file list (metadata only). No P13 number. **Label everywh
   bandwidth; implementation ≤ 10 h; calibration ≤ 20 configurations. Projection: ≈ 1 h per configuration → ≤ 20 h calibration +
   10 final runs ≈ 10 h + arms ≈ 3 h → ≈ US$7.5. If a measured run is slower, stage B is cut first (fewer configurations), then the
   Baseline final seeds (3 instead of 5, reported), never the method's 5 seeds.
+
+**A69 (2026-12-03; P9c and P6c: calibrated paper-version re-implementations of SilverLining (WACV 2026) and PLDG (IEEE TMI 2025),
+A68 protocol; author's decision; recorded before any P9c / P6c registration, build, calibration run or score).**
+**Seen before this amendment:** every registered P9 and P6b result (released code and paper-settings runs not reproduced; our arms'
+test scores on the same test sets). **Disclosure, stated with every result:** decided after both methods failed to reproduce from
+their released code and after our arms' scores on these test sets were known. Our arms are NOT re-run or re-tuned: their committed
+registered test scores are used unchanged. The competitors' calibration can only move them toward their published values, so any
+win is conservative; labelled "calibrated paper-version re-implementation" everywhere.
+- **Re-implementation from the paper:** each method is written from its paper (equations, stated settings), the released code used
+  only to settle details the paper leaves open (A64 rule); where paper and code differ, the paper's version is used (e.g. PLDG's
+  A55 items (a) prompt per own pseudo-domain and (b) every image mixed; SilverLining's A52 paper-version cleaning and the paper's
+  patch 14, K 1/256 spectral, β 0.95, 20 epochs). Unit tests against the equations and a toy check before any calibration run.
+- **Calibration (A68):** only details neither the paper nor the code fixes, plus the A55 / A52 paper-code items listed in the
+  registration, may be adjusted; on a calibration set never containing a test image; every configuration logged; the configuration
+  closest to the published value is frozen before any test score. **SilverLining:** calibration set = counter-shortcut images
+  rendered by the paper's protocol from training images (none of the test images), per setting; ≤ 20 configurations in total.
+  **PLDG:** calibration set = images built like `test_bias_1_1` (opposite artifact-label correlation) from Bissoto split-2 data that
+  are NOT in split 1's test set (checked by image id); ≤ 6 configurations (each run ≈ 4-10 GPU-h).
+- **Final:** the frozen configuration, registered seeds (SilverLining 10-12; PLDG 0-4), each scored once on the registered test sets
+  (P9: counter-shortcut half of `test_counter` per setting; P6b: `test_bias_1_1`, clean check `test_bias_0_1`). Gate distance
+  (0.05, also 0.03). If calibration never came within 0.05 of the published value on the calibration set: "not reached even with a
+  calibrated paper-version re-implementation (N configurations)" and the comparison stays descriptive.
+- **Comparison (calibration reached the target):** formal, with the registered arms' committed scores and the original
+  registered rules (P9: A47 / A57, Holm as A47, per setting; P6b: A44 / A53, Holm over 4, arm c information-matched); "beaten" as
+  registered there.
+- **Order and budget:** SilverLining first (US$10 cap; patch 14 fits a 16-24 GB GPU), then PLDG (US$15 cap; it starts only if the
+  SilverLining part is pushed). Registrations "A63-P9c" and "A63-P6c" pushed before any build, calibration run or score.
