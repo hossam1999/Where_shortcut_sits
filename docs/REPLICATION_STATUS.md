@@ -2714,3 +2714,15 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   final seeds 10–12 on the full 4,708.
 - Open question collected: the code's debiaser checkpoint rule (best clean-val AUROC) and Supp. Table 3's short debiaser phase are
   not calibrated (fixed by the code / A69) although they plausibly matter.
+
+### 2026-12-03 21:00 UTC — P9c/P6c machine: implementation, tests, toy check; addendum; STOPPED (usage limit of the operating agent)
+- Data: `pneumoniamnist_224.npz` MD5 d6a3c71de1b945ea11211b03746c1fe1 (match). Env `/workspace/envs/slvr`: Python 3.12.15, torch
+  2.3.0+cu121, torchvision 0.18.0, Pillow 13.0.0.
+- Implementation `scripts/replication/p9c_silverlining/{data,model,clean,train}.py`. **Tests: 14 pass, 1 xfail**
+  (renderer pixel-identical to their loader in all three settings; Eqs. 2–5; Eq. 6/13; spatial mask; Eq. 14 via FFT identity;
+  references; write-as-code; calibration split 707 / 4,001 with no test access; released-block equality). Toy check: released
+  block PASS, as-written block FAIL (xfail) → **A63-P9c addendum** (C3 knob) committed before any calibration run.
+- Two test corrections before any real run: the code permutes bias labels over the whole split (only the total shortcut count is
+  exact, not per class); spectral FFT test tolerance for float32.
+- **Not yet done:** calibration_log.csv / calibrate.py / final.py / compare.py, README, timing run, every calibration and final run,
+  P9c results section, and all of P6c (PLDG). No P9c number exists. Spend so far ≈ US$0.85 (1.7 h × US$0.492/h).

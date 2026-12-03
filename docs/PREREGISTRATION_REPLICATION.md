@@ -1933,3 +1933,17 @@ per-image scores are used unchanged); calibration can only move SilverLining tow
   US$0.0039/GB). **US$10 cap for P9c**, spend clock from instance start 19:18:32 UTC 2026-12-03 (conservative: includes reading
   time). If the projected spend of the remaining planned runs would exceed the cap, calibration repeats are cut first, then final
   seeds 11–12 of the setting furthest from its target (reported), never a test re-score.
+
+**A63-P9c addendum (2026-12-03 ~21:00 UTC; recorded after the registered toy check and BEFORE any calibration run, real-data
+training or score).** The registered toy check (`tests/test_p9c_silverlining.py::test_toy_check`) shows that the as-written single
+attention (Eqs. 2–5: no normalisation, no position embedding) gives the shortcut-marked patches the LOWEST attention (≈ 0.003 vs
+uniform 0.066), so Eq. 6 cannot find them (union [10, 12], not the mark patches [0, 3]); unit tests confirm the equations are
+implemented exactly. The released attention block (3 pre-LN layers × 4 heads, MLP ratio 1, learned position embedding; unit-tested
+identical to `networks_bias.BiasLearner`) localises them exactly (union [0, 3]; counter AUROC 0.00 raw → 0.99 corrected). The
+toy design was also corrected before this result: (i) a weaker real signal (disk +0.03; at +0.12 no debiaser used the mark), and
+(ii) different marks per class (square / "L", as "R" / "L"), because a model without position embedding cannot tell identical
+marks at different corners apart. **Change:** the debiaser block becomes a listed paper-code item **C3 ∈ {Eqs. 2–5 as written;
+the released block}** (it can only favour SilverLining; disclosed with every P9c result). Cap unchanged (≤ 20 configurations). Order
+per setting, stopping at the first within 0.02: (paper, all, A52), (code, all, A52), (code, shortcut, A52), (paper, shortcut,
+A52); for pnu_spectral and pnu_both then the same four with C2 = one-rule (spatial ≤ 4, spectral ≤ 8, both ≤ 8). The calibration-
+seed repeats of the original plan are dropped (the cap is used by the grid).
