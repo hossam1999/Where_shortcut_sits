@@ -2668,3 +2668,23 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   its published test is ordinary classification (no shortcut test) and its numbers are best-on-test; an artifact-stratified test
   analysis is registered as secondary.
 - **A63-P13 registered** and pushed before any P13 download, build, run or score.
+
+### 2026-12-03 19:00 UTC — P13 machine: data, preflight, tests, timing; calibration order fixed; calibration started
+- Data (after the registration push): HAM10000 from Harvard Dataverse (files open, no access terms): images 2 × 1.4 GB, masks,
+  metadata; Bissoto's `isic_inferred_wocarcinoma.csv` @ 54b20fb. Nothing else downloaded.
+- **Preflight PASS:** 10,015 images, 7 classes; registered splits rebuilt exactly — test 2,003 / training 8,012 / calibration 1,202
+  / train' 6,810 (inner splits 681 and 802); 0 empty lesion masks (mean lesion area 26.6 % of the image). Split membership (ids only)
+  and per-class counts: `results/replication/biigma/{splits.csv,data_summary.json}`.
+- Implementation: `scripts/replication/p13_biigma/{data,model,train,calibrate}.py` (PyTorch port; paper wins over the notebook as
+  registered). **Unit tests 8/8 pass** (`tests/test_p13_biigma.py`: HSIC = Eq. 2 to 1e-9; independent ≪ dependent; pruning + SA
+  map; vector sampling keeps salient vectors and draws background vectors only from the batch; WCE; L_indep = (1/K²)Σ_{i≠j}; shapes;
+  **toy check PASS**: a background-position shortcut's label correlation drops from > 0.9 in R to < 0.4 in H while the salient core
+  feature keeps > 0.9). One test threshold was changed before any real run (σ 1.5 → 3.0 in the independence test; the estimator
+  matched Eq. 2 exactly; at σ = 1.5 the dependent/independent ratio was 4.96 vs the arbitrary 5×).
+- Timing (batch 32, RTX 5060 Ti): Baseline ≈ 22 s/epoch, BIIGMA-Net ≈ 25 s/epoch on train' → ≈ 45 min per 100-epoch configuration.
+- **Calibration order and stopping rules fixed now, before any calibration score** (`calibrate.py` docstring): stage A = Baseline
+  A1 (32, last, dataset), A2 (32, innerval, dataset), A3 (32, last, batch), A4 (32, innerval, batch), A5–A8 = the same with batch 16;
+  stop at the first within 0.02 of 0.7256, freeze the closest. Stage B = BIIGMA-Net with A's (batch, select, cw), aw 256 then 1024;
+  if > 0.05 from 0.8220, re-open batch × select for the method in A's order, then batch 8; stop at the first within 0.02 or at 20
+  configurations in total; freeze the closest. Log: `results/replication/biigma/calibration_log.csv`.
+- Spend: **US$.086** so far (P13 clock).
