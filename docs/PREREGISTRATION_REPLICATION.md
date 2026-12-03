@@ -2059,3 +2059,15 @@ P9c — a setting stops calibrating after 3 configurations if every one is more 
 P6c — calibration stops after 2 configurations if both are below 0.464. The freeze (closest configuration), the final seeds with
 A59 futility after the first seed, the gate distance and the comparison rules are unchanged. Stopped settings are reported as "not
 reached even with calibration (N configurations; stopped by calibration futility)".
+
+**A63-P9c / A63-P6c author's addendum 4 (2026-12-03 ~22:00 UTC; author's decision "start the second paper now as there is no
+hope"; recorded after P9c calibration configurations 1–10 were seen and before any P9c test score and any P6c run).**
+- **P9c calibration stopped after 10 configurations** (pnu_spatial 6: best 0.131 vs 0.93; pnu_spectral 4: 0.772 / 0.679 / 0.710 /
+  0.664 vs 0.97; pnu_both 0). Frozen (closest per setting): pnu_spatial configuration 1 (released block, D_y all, best clean-val, 15
+  epochs; 0.131), pnu_spectral configuration 7 (same, C2 = A52; 0.772); **pnu_both: uncalibrated** — configuration 1 of the
+  registered order (released block, all, A52, best, 15), labelled "uncalibrated (calibration stopped by the author)". No setting
+  reached within 0.05: every P9c comparison is descriptive ("not reached even with a calibrated paper-version re-implementation (N
+  configurations; stopped by the author)").
+- **Order changed:** P6c starts on the GPU now (spend clock from 22:00:19 UTC); the **P9c final seeds (10–12, A59
+  futility), gate distance and descriptive comparison run after P6c** (within the P9c budget), before the final report. Everything
+  else in A63-P9c / A63-P6c is unchanged.

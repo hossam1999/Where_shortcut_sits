@@ -2819,3 +2819,9 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   configuration near the target is A57's released defaults (patch 7; seeds 0.776 / 0.041 / 0.010). Not tested (patch and K are fixed
   paper values under A63-P9c; a test would need a new amendment by the author). Added to the open questions.
 - P9c calibration so far: pnu_spatial best 0.131 (6 configurations, done); pnu_spectral 0.772 / 0.679 / 0.710 (ERM check 0.739).
+
+### 2026-12-03 22:05 UTC — author: P9c calibration stopped, P6c starts on the GPU (addendum 4)
+- **P9c frozen BEFORE any test score** (`results/replication/silverlining_p9c/frozen.json`): pnu_spatial cfg 1 (code block, D_y all,
+  best clean-val, 15 ep.; calibration 0.131), pnu_spectral cfg 7 (same + A52 reference; 0.772), pnu_both uncalibrated (registered
+  cfg 1). None reached (closest gaps 0.80, 0.20). P9c finals run after P6c.
+- **P6c spend clock starts 22:00:19 UTC** (US$15 cap). P9c spend at the switch ≈ US$1.4 (2.78 h).

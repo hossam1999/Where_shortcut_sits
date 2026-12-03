@@ -1,0 +1,13 @@
+n,utc,setting,kind,block,d_y,ref,db_select,db_epochs,seed,calib_counter_auroc,calib_clean_auroc,published,abs_gap,debiaser_selected_epochs,classifier_selected_epoch,unions,minutes,rule
+,2026-12-03 20:23:38,pnu_spatial,erm_check,-,-,-,-,-,0,0.0001,0.9663,0.02,0.0199,,9,,4.67,ERM benchmark check (not a configuration)
+1,2026-12-03 20:33:24,pnu_spatial,config,code,all,-,best,15,0,0.1313,0.9813,0.93,0.7987,0,15,"[[0, 34, 45, 104]]",9.78,"1: released block, D_y all, best clean-val, 15 epochs"
+2,2026-12-03 20:43:18,pnu_spatial,config,code,all,-,lowest,15,0,0.0032,0.9704,0.93,0.9268,1,5,"[[6, 34, 45, 248]]",9.88,2: C4 lowest clean-val
+3,2026-12-03 20:53:06,pnu_spatial,config,code,all,-,last,15,0,0.0003,0.9719,0.93,0.9297,14,13,"[[0, 9, 15, 34]]",9.8,3: C4 last epoch
+4,2026-12-03 20:59:01,pnu_spatial,config,code,all,-,best,3,0,0.0575,0.9836,0.93,0.8725,0,18,"[[0, 34, 45, 104]]",5.91,4: C5 short phase (3 epochs) with best-so-far C4 = best
+5,2026-12-03 21:08:52,pnu_spatial,config,code,shortcut,-,best,15,0,0.1313,0.9813,0.93,0.7987,0,15,"[[0, 34, 45, 104]]",9.86,"5: best so far ('code', 'all', '-', 'best', '15') with D_y = shortcut"
+6,2026-12-03 21:18:28,pnu_spatial,config,paper,all,-,best,15,0,0.0003,0.9701,0.93,0.9297,0,9,"[[247, 248]]",9.6,"6: best so far ('code', 'all', '-', 'best', '15') with the as-written block"
+,2026-12-03 21:23:54,pnu_spectral,erm_check,-,-,-,-,-,0,0.7388,0.9584,0.7,0.0388,,19,,4.69,ERM benchmark check (not a configuration)
+7,2026-12-03 21:33:50,pnu_spectral,config,code,all,a52,best,15,0,0.7715,0.9638,0.97,0.1985,6,10,"[[185, 217]]",9.93,"1: released block, D_y all, best clean-val, 15 epochs"
+8,2026-12-03 21:43:42,pnu_spectral,config,code,all,a52,lowest,15,0,0.6789,0.9581,0.97,0.2911,3,19,"[[11, 25]]",9.87,2: C4 lowest clean-val
+9,2026-12-03 21:53:40,pnu_spectral,config,code,all,a52,last,15,0,0.7101,0.9647,0.97,0.2599,14,19,"[[7, 255]]",9.96,3: C4 last epoch
+10,2026-12-03 21:59:44,pnu_spectral,config,code,all,a52,best,3,0,0.6644,0.9603,0.97,0.3056,0,17,"[[184, 243]]",6.06,4: C5 short phase (3 epochs) with best-so-far C4 = best
