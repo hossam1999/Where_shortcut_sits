@@ -2652,3 +2652,19 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   by the authors (the only blocking detail; 8 others have defaults), or (b) a code-released paper that is not a near-duplicate.
 
 **MACHINE DONE - safe to destroy**
+
+## P13 machine (= machine 4) — calibrated re-implementation of one 2024–2026 ISIC method (A68)
+
+### 2026-12-03 19:30 UTC — P13 machine: target chosen and registered
+- **Spend clock from 18:36:21 UTC** (US$0.221/h conservative; billed US$0.105/h); budget US$15.
+- **Disk decision:** A68 says "needs ≥ 100 GB"; this machine has 31 GB (≈ 25 GB free). The chosen target needs ≈ 12 GB, so P13 runs
+  here; recorded as a deviation from A68's sizing note (not from its rules).
+- **APDG (preferred) not usable under A68:** its tests are external datasets (two Derm7pt columns also need an account the machine
+  may not accept), so A68's calibration set (15 % of the training data built like the test) cannot be built; tuning toward the
+  published OOD numbers on an in-domain hold-out would be meaningless. Open question for the author (held-out ISIC 2019 source as a
+  calibration set?).
+- CPT (ICML 2024), SLIM (ECCV 2024), TIE (ICLR 2025) excluded (unreleased split; human labels; Rieger data), and the rest as in the
+  screen. **Chosen: BIIGMA-Net (MICCAI 2025), Table 2, ISIC-18 (HAM10000): macro-F1 0.8220 (Baseline 0.7256).** Weakness stated:
+  its published test is ordinary classification (no shortcut test) and its numbers are best-on-test; an artifact-stratified test
+  analysis is registered as secondary.
+- **A63-P13 registered** and pushed before any P13 download, build, run or score.

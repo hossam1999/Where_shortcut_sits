@@ -393,3 +393,24 @@ record found under that title outside one OpenAlex entry; not in the CVPR 2026 m
 (IJCARS 2026; closed, no abstract; fairness framing; UNVERIFIED). None can be counted, so none qualifies.
 
 **P12e: no eligible target (A67).** Nothing registered, downloaded, built or run for P12e.
+
+## 2026-12-03, P13 (A68)
+
+Target choice by the P13 machine under A68 (≈ 0.75 h, 18:36–19:25 UTC). Eligible = shortcut / artifact mitigation (not demographic),
+2024–2026, A64 strong venue, ISIC data, a TABLE number for the method and a baseline, open data, test set constructible, method
+inputs specifiable, not a near-duplicate; released code not required.
+
+| candidate | verdict (A68) | reason |
+|---|---|---|
+| **APDG**, Jia et al., MICCAI 2026 (preferred first) | **not usable** | Data: training = ISIC 2019 + Bissoto's inferred artifacts (public); tests = Derm7pt-D, Derm7pt-C (need a registered account / agreement, which the machine may not accept), PH2, PAD-UFES-20 (CC BY 4.0). No supplement, no code. **Blocking:** A68's calibration set (15 % of the training data, "built exactly as the paper builds its test set") cannot reproduce APDG's test construction: its tests are *external* datasets never seen in training, so any calibration set cut from ISIC 2019 measures in-domain AUROC, which has no known relation to the published OOD numbers (PAD 87.55, PH2 93.28); tuning unstated details toward them on such a set would be meaningless. Open question to the author: accept a calibration set = one held-out ISIC 2019 source (e.g. MSK or BCN), not as A68 words it? |
+| CPT, Phan, Wilson, Lei, "Controllable Prompt Tuning …", ICML 2024 (ISIC AUROC: ERM 36.4 ± 0.7, CPT 64.9 ± 1.2) | excluded | ISIC split 1,826 / 154 / 618 matches no public trap set (Bissoto / DISC = 1,822 / 259 / 772) and is not released (github.com/VietHoang1512/CPT holds only a README, "coming soon"); its ISIC baselines are copied from DISC, not run on its split |
+| SLIM, Xuan et al., ECCV 2024 (ISIC colour patches) | excluded | needs human attention-correctness labels (120 images) — an input that cannot be specified; Rieger-type colour-patch data (row 41: not rebuildable); A63 screened list |
+| TIE, Lu et al., ICLR 2025 (ISIC, zero-shot BioMedCLIP) | excluded | Rieger-type colour-patch groups (not rebuildable); A63 screened list |
+| pattern-CAV (ICLR 2025) | excluded | near-duplicate of P7 (A63-P12c withdrawn) |
+| CBDebug (ICLR 2026); ASM (ICCV 2025); Yang (CVPR 2026) | excluded | A68: LLM-chosen concept list; hand-made test images; hand-made cleansed images |
+| PLDG (TMI 2025), EPVT (MICCAI 2023) | excluded | earlier targets (P6b, P6) |
+| 2024 strong-venue citers of the ISIC shortcut benchmarks (MAVias, RaVL, ConBias, multi-objective spurious, concept-based ECCV 2024, GIC, ExMap, Decompose-and-Compose, CoBalT, Common-sense bias; full texts grepped) | rejected | no ISIC experiment |
+| MICCAI 2024 skin titles (skin-tone fairness, XTranPrune, federated debiasing) | rejected | demographic / not artifact |
+| **BIIGMA-Net**, "Background-Invariant Independence-Guided Multi-head Attention Network for Skin Lesion Classification", MICCAI 2025 (paper 2868; code github.com/shb2908/BIIGMA-Net @ dff308f) | **CHOSEN (P13)** | A64 venue, 2025; method designed against spurious background cues (background-vector shuffling with a saliency mask + HSIC-independent attention heads); Table 2 gives the method ("Best Configuration") and a "Baseline" row per dataset; data open (HAM10000, Harvard Dataverse, files open, no access terms); test = random 80:20 split, rebuildable by rule, which a 15 % random calibration set mirrors exactly; inputs fully specifiable; not a near-duplicate. **Weaknesses (stated with every result):** the published test is ordinary classification (no shortcut test set) → an artifact-stratified test analysis is registered as secondary; released code is a stub (`train.py` model/data loaders are TODO) plus a notebook (`BIGMA_HAM_4H.ipynb`) that differs from the paper (4 heads, batch 2, extra map-distance and KL loss terms) and selects its best model **on the test set** — the published numbers are best-on-test (Table 2's "Best Configuration" = the best ablation row per dataset). |
+
+**P13 target: BIIGMA-Net, Table 2, ISIC-18 (HAM10000) column.** Registered as A63-P13 before any download, build, run or score.
