@@ -2800,6 +2800,14 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   configurations all > 0.25 below target; P6c: stop after 2 configurations both < 0.464). pnu_spatial has used its 6 configurations
   (config 6 running). The calibration driver is restarted (resumable from the log) right after config 6 is logged.
 
+### 2026-12-03 21:17 UTC — P13 machine: calibration shortened on the author's instruction (after A1–A3 were seen)
+- Author: "don't spend too much time on dead-end roads". Seen: A1 0.7834, A2 0.8004, A3 0.8015 (Baseline, calibration set; all
+  0.06–0.08 *above* the published 0.7256). **Deviation from the fixed calibration order (disclosed):** stage A stops after A4 (the
+  last batch-32 configuration, already half-trained); A5–A8 (batch 16) are not run. Stage B unchanged (B1 aw 256, B2 aw 1024) except
+  that the re-opening step is capped at **2** further configurations (was: up to the 20-configuration cap). The freeze rule (closest
+  to the published value) is unchanged. No test score exists.
+- Implementation: the old runner was stopped (A4's training process kept); `calibrate.py --a-max=4 --b-extra=2` resumes when A4 ends
+  and reuses finished runs' `result.json` instead of retraining.
 ### 2026-12-03 22:00 UTC — P9c finding (no run; recorded for the final report and the authors)
 - **Supp. Table 5 is inconsistent with the stated patch 14.** At 224 px / patch 14 (N = 256), K = 1/512 gives k = int(0.5) = 0 patches —
   nothing is masked by Eq. 6 or by the released code (`slvr_utils.perform_spatial_debiasing` returns the image unchanged when k = 0) —

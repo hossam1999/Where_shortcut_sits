@@ -35,13 +35,17 @@ def run_cfg(tag, stage, arch, batch, select, cw, aw):
     for r in rows:
         if r["tag"] == tag:
             return r
-    cmd = [sys.executable, str(HERE / "train.py"), "--arch", arch, "--mode", "calib", "--batch", str(batch), "--select", select,
-           "--cw", cw, "--aw", str(aw), "--seed", "0", "--tag", f"calib_{tag}"]
-    print("RUN", tag, " ".join(cmd[2:]), flush=True)
-    out = subprocess.run(cmd, capture_output=True, text=True)
-    Path("/workspace/logs").mkdir(exist_ok=True)
-    Path(f"/workspace/logs/p13_calib_{tag}.log").write_text(out.stdout + out.stderr)
-    res = json.loads([l for l in out.stdout.splitlines() if l.startswith("RESULT ")][-1][7:])
+    done_json = Path("/workspace/data/p13/runs") / f"calib_{tag}" / "result.json"
+    if done_json.exists():                       # finished run not yet logged (e.g. after a restart): reuse, never retrain
+        res = json.load(open(done_json))["result"]
+    else:
+        cmd = [sys.executable, str(HERE / "train.py"), "--arch", arch, "--mode", "calib", "--batch", str(batch), "--select", select,
+               "--cw", cw, "--aw", str(aw), "--seed", "0", "--tag", f"calib_{tag}"]
+        print("RUN", tag, " ".join(cmd[2:]), flush=True)
+        out = subprocess.run(cmd, capture_output=True, text=True)
+        Path("/workspace/logs").mkdir(exist_ok=True)
+        Path(f"/workspace/logs/p13_calib_{tag}.log").write_text(out.stdout + out.stderr)
+        res = json.loads([l for l in out.stdout.splitlines() if l.startswith("RESULT ")][-1][7:])
     target = TB if arch == "baseline" else TM
     row = {"tag": tag, "stage": stage, "arch": arch, "batch": batch, "select": select, "cw": cw,
            "aw": aw if arch == "biigma" else "", "seed": 0, "epochs": 100, "selected_epoch": res["selected_epoch"],
@@ -59,11 +63,15 @@ def run_cfg(tag, stage, arch, batch, select, cw, aw):
 
 
 def main():
+    # Author's instruction 2026-12-03 ~21:15 UTC ("don't spend too much time on dead-end roads"), after A1-A3 were seen:
+    # stage A stops after A4; stage B re-opens at most 2 further configurations.
+    A_MAX = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--a-max=")), 8))
+    B_EXTRA = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--b-extra=")), 18))
     LOG.parent.mkdir(parents=True, exist_ok=True)
     grid = [(32, "last", "dataset"), (32, "innerval", "dataset"), (32, "last", "batch"), (32, "innerval", "batch"),
             (16, "last", "dataset"), (16, "innerval", "dataset"), (16, "last", "batch"), (16, "innerval", "batch")]
     A = []
-    for k, (b, s, c) in enumerate(grid, 1):
+    for k, (b, s, c) in enumerate(grid[:A_MAX], 1):
         A.append(run_cfg(f"A{k}", "A", "baseline", b, s, c, 0))
         if abs(float(A[-1]["macro_f1"]) - TB) <= 0.02:
             break
@@ -80,7 +88,7 @@ def main():
         extra = [(b, s) for (b, s, _) in grid if (b, s) != (b0, s0)]
         extra = list(dict.fromkeys(extra)) + [(8, "last"), (8, "innerval")]
         k = 3
-        for (b, s) in extra:
+        for (b, s) in extra[:B_EXTRA]:
             if n >= CAP:
                 break
             B.append(run_cfg(f"B{k}", "B", "biigma", b, s, c0, aw)); n += 1; k += 1
