@@ -2611,3 +2611,12 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   "eligible at step 1, withdrawn as a P7 duplicate" — keep that wording?
 
 **MACHINE DONE - safe to destroy**
+
+## P12d machine (= machine 4 after "MACHINE DONE") — re-implementation-only search under A66
+
+### 2026-12-03 16:22 UTC — P12d machine: start
+- A66 read (with A63, A64, A65 + addendum). Eligibility: no released training code for the targeted table; seeds/SD not required;
+  2024+; any peer-reviewed journal or main-track conference; non-X-ray; artifact/acquisition shortcut; TABLE number; open data
+  fitting the disk; ≤ 3 unstated details (counted per paper); near-duplicates of P1–P11, A63-P12, A63-P12c excluded.
+- **P12d spend clock from 16:21:57 UTC** (US$0.221/h conservative; billed US$0.105/h), budget US$8; screening ≤ 3 h (ends 19:22).
+- Machine unchanged: RTX 5060 Ti 16 GB, ≈ 31 GB free, no datasets; no PyTorch in /venv/main yet (the P12c install failed on a pin).
