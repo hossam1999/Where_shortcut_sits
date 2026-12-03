@@ -2820,6 +2820,12 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   paper values under A63-P9c; a test would need a new amendment by the author). Added to the open questions.
 - P9c calibration so far: pnu_spatial best 0.131 (6 configurations, done); pnu_spectral 0.772 / 0.679 / 0.710 (ERM check 0.739).
 
+### 2026-12-03 21:56 UTC — P13 machine: stage A done; Baseline pipeline frozen (A1); stage B started
+- A4 (batch 32, best inner-validation epoch 53, per-batch weights): 0.7907 (gap 0.065). Stage A (A1–A4): 0.7834 / 0.8004 / 0.8015 /
+  0.7907 vs published Baseline 0.7256 — **never within 0.05** (our Baseline is stronger than the paper's). **Frozen pipeline = A1**
+  (batch 32, last of 100 epochs, training-set class weights), the closest.
+- Note: stopping the old runner killed A4's first training process (pipe to the dead parent); A4 was retrained from scratch (≈ 12 min lost).
+- Stage B running: B1 = BIIGMA-Net with A1's settings, adapter width 256.
 ### 2026-12-03 22:05 UTC — author: P9c calibration stopped, P6c starts on the GPU (addendum 4)
 - **P9c frozen BEFORE any test score** (`results/replication/silverlining_p9c/frozen.json`): pnu_spatial cfg 1 (code block, D_y all,
   best clean-val, 15 ep.; calibration 0.131), pnu_spectral cfg 7 (same + A52 reference; 0.772), pnu_both uncalibrated (registered
