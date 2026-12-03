@@ -1648,3 +1648,10 @@ model with no seed spread; row 32's earlier rejection is overturned by A65 step 
   the remaining registered work would exceed US$8, the lowest-priority remaining work is not started (priority: benchmark checks →
   EfficientNet-B0 runs → ResNet-18 → VGG-16 → arms b, a, d, c, ERM, ROI-only) and the gap is reported (a gate on < 5 runs = partial,
   no verdict). Implementation and checks ≤ 8 h of machine time.
+
+**A63-P12c withdrawn by the author before any P12c number (2026-12-03 ~16:20 UTC by machine 4's clock; author's decision).**
+Reason (author): P12c duplicates P7's benchmark, models, procedure and arms (same code lineage, ISIC 2019 with a synthetic artifact in
+MEL, the released Vanilla models + RR-ClArC with the `signal` = pattern-CAV, the same arms); it adds no new test of the thesis. State
+at withdrawal: the registration (A63-P12c) had been pushed; the ISIC 2019 download had been started but had fetched **no file** (both
+data folders empty); no checkpoint downloaded, no environment built, no run, no score. A63-P12c is withdrawn, not changed. No further
+P12 target is searched (author's instruction).

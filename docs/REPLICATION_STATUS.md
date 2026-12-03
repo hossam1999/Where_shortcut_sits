@@ -2596,3 +2596,18 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - **A63-P12c registered** (end of `docs/PREREGISTRATION_REPLICATION.md`) and pushed before any P12c download, build, run or score.
 - Spend at registration: **US$0.24** (1.08 h × US$0.221/h, conservative; billed rate US$0.105/h). Projection for P12c: ISIC 2019
   download ≈ 9.2 GB (≈ US$0.49), corrections ≈ 3 h, ROIs / U-Net / arms ≈ 4 h → ≈ US$2.1 at US$0.221/h; well inside US$8.
+
+### 2026-12-03 16:20 UTC — P12c machine: **A63-P12c withdrawn by the author before any P12c number**; MACHINE DONE
+- Author's decision: P12c (pattern-CAV, ICLR 2025) duplicates P7's benchmark, models, procedure and arms and adds no new test of
+  the thesis → **A63-P12c withdrawn by the author before any P12c number** (recorded in `docs/PREREGISTRATION_REPLICATION.md`).
+- Downloads stopped. Nothing had been fetched (ISIC 2019 and checkpoint folders empty); no environment build (the dependency
+  install had failed on a pin and was not retried), no run, no score. Nothing to delete beyond an empty data folder; read-only scratch
+  copies of the papers and of the pattern-cav code are outside the repository.
+- Outcome: **P12b: no eligible target (A64)**; **P12c: target found at A65 step 1 and registered, then withdrawn by the author**.
+- **Spend P12b + P12c: US$.229** (1.04 h × US$0.221/h, conservative; billed rate US$0.105/h, i.e. ≈ half that) of the US$8 cap;
+  bandwidth ≈ 0.
+- Open questions for the author: (1) should steps 2–3 of A65 (2024; any peer-reviewed journal / main-track conference) still be
+  searched for a target that is not a P7 duplicate, or is P12 closed? (2) Row 32's controlled-ISIC cell stays in the screen as
+  "eligible at step 1, withdrawn as a P7 duplicate" — keep that wording?
+
+**MACHINE DONE - safe to destroy**
