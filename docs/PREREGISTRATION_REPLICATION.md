@@ -1655,3 +1655,22 @@ MEL, the released Vanilla models + RR-ClArC with the `signal` = pattern-CAV, the
 at withdrawal: the registration (A63-P12c) had been pushed; the ISIC 2019 download had been started but had fetched **no file** (both
 data folders empty); no checkpoint downloaded, no environment built, no run, no score. A63-P12c is withdrawn, not changed. No further
 P12 target is searched (author's instruction).
+
+**A66 (2026-12-03; P12d: papers WITHOUT released training code only, under the A65 loosening; no near-duplicates; author's
+decision; recorded after A63-P12c was withdrawn and before any P12d search, registration, download, run or score).** No P12d
+number exists. **Disclosure:** the search is restricted to re-implementation targets after the code-released candidates found so
+far duplicated earlier targets (A63-P12 = Bissoto 2022 benchmark; A63-P12c = P7's benchmark, models and procedure).
+- **Eligible:** A64 + A65 with all three A65 steps applied at once (seeds / SD not required; 2024 or later; any peer-reviewed
+  journal or main-track conference, no workshops, no preprints), **no released training code for the targeted table** (a released
+  model definition or partial code may be used), **non-X-ray** (never loosened), an artifact / acquisition shortcut (not
+  demographic), a TABLE number, open data fitting the machine's disk, and **at most 3 unstated details** (A64; never loosened).
+- **No near-duplicates:** a paper is excluded if its target re-uses an earlier target's benchmark AND method family (P1-P11, the
+  withdrawn A63-P12 and A63-P12c), because it would not test anything new.
+- **Ranking:** A63 scorecard; within equal relevance, a strong venue (A64 list) and fewer unstated details rank higher; methods
+  using information our arms cannot use rank lower (A65).
+- **Everything else as A63 / A64:** registration "A63-P12d" pushed before any download, build, run or score, listing every
+  unstated detail and the A64 rule that fixed it; unit tests and a toy check; the paper's baseline row as the benchmark check;
+  A64 wording ("reproduced from the paper (our re-implementation)" / "our re-implementation did not reach the published value");
+  gate 0.05 (also 0.03); futility (A59); information-matched arms; label-independent ROI; crossed bootstrap; Holm; "beaten";
+  "no eligible target" is a valid outcome.
+- **Budget:** US$8 for P12d (search, implementation, checks, runs, idle). Screening <= 3 h; implementation and checks <= 8 h.
