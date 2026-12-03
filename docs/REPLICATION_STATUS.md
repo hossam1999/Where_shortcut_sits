@@ -2762,3 +2762,9 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   clean-val}, C5 ∈ {15 (code), 3 (short phase)}; fixed greedy order (spatial ≤ 6, spectral ≤ 7, both ≤ 7). "Code value" for C5 read
   literally as 15 epochs (the registered 20 stay for the classifier) — listed as an open question.
 - Calibration driver `scripts/replication/p9c_silverlining/calibrate.py`; log `results/replication/silverlining_p9c/calibration_log.csv`.
+
+### 2026-12-03 ~20:40 UTC — author's decision: P6c CPU-side overlap
+- Author (chat, 2026-12-03): "yes do the CPU-side overlap". **Change to the prompt's order (step 4 "only if step 3 is pushed"):**
+  the A63-P6c registration is written and pushed now, and after that push PLDG's CPU-side preparation (downloads, environment,
+  calibration-set construction and its image-id check, code and unit tests) runs while P9c trains on the GPU. **No PLDG GPU training,
+  calibration run or score starts until P9c is finished and pushed.** Cap unchanged (US$15; the author did not raise it).
