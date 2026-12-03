@@ -2832,6 +2832,16 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   cfg 1). None reached (closest gaps 0.80, 0.20). P9c finals run after P6c.
 - **P6c spend clock starts 22:00:19 UTC** (US$15 cap). P9c spend at the switch ≈ US$1.4 (2.78 h).
 
+### 2026-12-03 23:28 UTC — P13 machine: **calibration frozen** (recorded before any test score)
+- Stage B: **B1** (BIIGMA-Net, batch 32, last of 100 epochs, training-set class weights, adapter width 256): calibration macro-F1
+  **0.7998** (accuracy 0.8827) vs published 0.8220 → gap **0.022 (within 0.05; not within 0.02)**; **B2** (width 1024): 0.7916 (gap 0.030).
+  No re-opening needed (already within 0.05). **6 configurations in total** (A1–A4, B1–B2); log `calibration_log.csv`.
+- **Frozen method = B1; frozen pipeline / Baseline = A1** (0.7834; its benchmark row stays 0.058 above the published 0.7256 — our
+  Baseline is stronger than the paper's). `calibration_frozen.json`: reached_0.05 = true → the comparison is **formal** (A68).
+- Note for the write-up: on the calibration set BIIGMA-Net is only ≈ +0.016 macro-F1 over our Baseline (paper: +0.096).
+- Next: `final.py` — frozen BIIGMA-Net seeds 0–4 (A59 futility after seed 0: < 0.572) and the frozen Baseline seeds 0–4, each trained
+  on the 8,012 training images and scored once on the test set; the Baseline seeds run in a parallel process (per-run locks; speed only);
+  then arm a features, all arm heads, `compare.py`. Spend so far: **US$1.076**.
 ### 2026-12-03 23:55 UTC — P6c: scorer bug found and fixed; calibration REACHED at configuration 1; FROZEN before any test score
 - Configuration 1 (plain paper version: own-domain prompts, every image mixed, one-time clustering at epoch 5, global K-means,
   pooled unit; seed 0) trained 51 validations (best val' ROC-AUC 0.9663 at epoch 29; 1.43 h). Its first calibration score, **0.5080,
