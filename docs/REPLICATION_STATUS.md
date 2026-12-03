@@ -2699,3 +2699,18 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   annotated test images 1,808 of 2,003). Summary: `results/replication/biigma/flags_summary.json`.
 - Arms b, c, ERM, "ROI masking alone" (DINOv2 features) and arm d (EfficientNet-B0, A20, seed 1234) are computed now, alongside
   calibration; their heads are selected on `train_val` only. Arm a waits for the final BIIGMA-Net runs.
+
+## P9c/P6c machine — calibrated paper-version re-implementations of SilverLining (P9c) and PLDG (P6c) (A69)
+
+### 2026-12-03 19:52 UTC — P9c/P6c machine: start; A63-P9c registered
+- Machine: RTX 4090 24 GB, 176 GB disk, 256 CPU threads (vast.ai US$0.492/h incl. storage; bandwidth US$0.0039/GB). `/workspace` is
+  not a volume (nothing survives destroy). **Spend clock from instance start 19:18:32 UTC** (conservative). Budgets: P9c US$10,
+  P6c US$15.
+- Read: pre-registration 1–2, A38, A44–A47, A49–A59, A64, A68, A69; P6b / P9 results; `results/replication/{pldg,silverlining}/`;
+  both SOURCE.md files; the SilverLining paper + supplement (CVF open access) and code @ 785feb6.
+- **A63-P9c registered and pushed (7f8a7e2) before any P9c download, build, calibration run or score.** Decisions recorded there:
+  only the setting's own variant; single attention per Eqs. 2–5 (code's 3-layer block not used); log M (not log1p); two knobs only
+  (C1 D_y in Eq. 6; C2 spectral reference for validation / test images); calibration pool 707 / train' 4,001 (seed 0, 15 %);
+  final seeds 10–12 on the full 4,708.
+- Open question collected: the code's debiaser checkpoint rule (best clean-val AUROC) and Supp. Table 3's short debiaser phase are
+  not calibrated (fixed by the code / A69) although they plausibly matter.
