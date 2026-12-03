@@ -371,3 +371,25 @@ whereas the paper uses an 80,000 / 10,000 / 10,000 class-stratified split (paper
 means (seeds 42, 123, 456): severe-artifact balanced accuracy 0.9341 ± 0.0086 vs contaminated ERM 0.6570 ± 0.0470; AIRL trains
 with oracle clean views and oracle artifact masks (information our arms do not use); NCT-CRC-HE-100K (Zenodo 1214456, CC BY 4.0)
 is an ≈ 11.7 GB archive.
+
+## 2026-12-03, P12e (A67)
+
+A67 = A66 except that **up to 6 unstated details** are allowed, each fixable before any run by the A64 rule (code-base default, else
+the most common default; never by trying values); a detail with **no** such default makes a paper ineligible whatever the count.
+Re-rank of the P12d screen (≈ 0.3 h, 18:10–18:30 UTC). AIRL is out (released code, github.com/tyut2018/AIRL; author's correction
+above). Every P12d candidate that failed A66 **only** on the unstated-detail count:
+
+| # | paper | unstated details (fixable by the A64 rule?) | verdict (A67) |
+|---|---|---|---|
+| 17 | **Boland, Tsaftaris, Dahdouh, MELBA 2025** — target would be Table 3, ISIC 2017, ResNet-18, 100 % prevalence, **biased-test AUC: Ours 0.777 ± 0.024 (Square C) / 0.805 ± 0.016 (Square R)**; benchmark row ERM 0.600 / 0.612; 5-fold CV; official ISIC 2017 test (207 / 393) | (1) **synthetic square: size, colour / intensity, the fixed position (C) and the position distribution (R)** — no code base, no common default (data construction, shown only in Fig. 2) → **NOT fixable**; (2) share of test images carrying the square ("balanced across both classes") → 50 % per class (natural reading; fixable); (3) seeds of the benign down-sampling, the 20 % teacher subset and the 5 folds → 0 / sklearn defaults (fixable); (4) ImageNet pre-training → torchvision ImageNet weights (most common; fixable); (5) batch size → 32 (fixable); (6) KD per-layer weights α_i (and temperature) → 1 (fixable); (7) which layers carry probes (Fig. 4 shows 17 positions) → after every conv layer (partly fixable from the figure); (8) probe fine-tuning amount per epoch → one pass over the training split (common default; fixable); (9) whether ERM / the augmentation baselines train on the teacher's 20 % too (unstated; fixable only by choice) | **ineligible** — 9 > 6 and detail (1) has no A64 default |
+| 59 | APDG, Jia et al., MICCAI 2026 | λ, β, τ (method-specific; no code base, no common default), validation split, "standard" augmentation, mask-MLP width, branch combination at inference, multi-artifact domain assignment (≥ 8) | **ineligible** — 8 > 6; λ, β, τ have no A64 default |
+| 58 / 13r / 57 / 16b | CBDebug (ICLR 2026); ASM (ICCV 2025); Yang (CVPR 2026); MaskMedPaint (ML4H 2024 Findings) | unlisted LLM-chosen concept set (CBDebug); hand-made test images (ASM); hand-made cleansed images and a non-rebuildable Rieger split (Yang); unreleased ISIC splits + non-main-track Findings (MaskMedPaint) | **ineligible whatever the count** (A67: no default exists) |
+
+**New search (only because nothing above qualifies):** the P12d search already covered the same population (no released code,
+2024+, any peer-reviewed venue, non-X-ray, artifact shortcut); A67 changes only the count threshold, which matters only for
+code-free papers whose details can be counted. The three code-free leads P12d could not open were re-checked: **BOUND-U** (CCIS 2026;
+closed, no abstract anywhere; UNVERIFIED), **"Debiasing Ultrasound Video Learning via Motion-Aware State-Space Modeling"** (no
+record found under that title outside one OpenAlex entry; not in the CVPR 2026 main-track index; UNVERIFIED), **"Shift happens"**
+(IJCARS 2026; closed, no abstract; fairness framing; UNVERIFIED). None can be counted, so none qualifies.
+
+**P12e: no eligible target (A67).** Nothing registered, downloaded, built or run for P12e.

@@ -2637,3 +2637,18 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   "no eligible target" for P12 overall (P12, P12b, P12d none; P12c withdrawn)?
 
 **MACHINE DONE - safe to destroy**
+
+### 2026-12-03 18:11 UTC — P12e machine: **P12e: no eligible target (A67)**; MACHINE DONE
+- A67 read. Re-rank of the P12d screen (`docs/CANDIDATE_SCREEN.md` "2026-12-03, P12e (A67)"): the only candidate that failed A66
+  solely on the count, **Boland et al. (MELBA 2025, ISIC 2017 Table 3)**, has 9 unstated details, and one of them — the synthetic
+  square's size / colour / position — has no A64 default → ineligible. APDG: ≥ 8, with λ, β, τ lacking any default → ineligible.
+  CBDebug, ASM, Yang, MaskMedPaint: a detail with no default (LLM-chosen concepts, hand-made images, non-rebuildable split) →
+  ineligible whatever the count. AIRL: released code (author's correction) → outside A66/A67.
+- New search: the A66 population is unchanged by A67; the three code-free leads that could not be opened in P12d (BOUND-U,
+  the ultrasound-video debiasing paper, "Shift happens") remain unverifiable (closed / not found).
+- Nothing registered, downloaded, built or run for P12e.
+- **Spend P12d + P12e: US$.402** (1.82 h since 16:21:57 UTC × US$0.221/h, conservative; billed US$0.105/h) of the US$8.
+- Open question for the author: if P12 is to continue, the remaining routes are (a) Boland with the square specification supplied
+  by the authors (the only blocking detail; 8 others have defaults), or (b) a code-released paper that is not a near-duplicate.
+
+**MACHINE DONE - safe to destroy**
