@@ -2051,3 +2051,11 @@ arms are not re-run or re-tuned (committed per-image scores); calibration can on
   If the projected cost of the remaining planned runs would exceed the cap: calibration configurations are cut first (the order
   above is kept, later steps dropped; reported as "skipped (budget)"), never the five final seeds or the single scoring of each; if
   even 1 calibration configuration + 5 final seeds cannot fit, P6c stops before any final run and reports why.
+
+**A63-P9c / A63-P6c author's addendum 3 (2026-12-03 ~21:20 UTC; author's decision "don't spend too much time on dead-end
+roads"; recorded after P9c pnu_spatial calibration configurations 1–5 were seen (0.131, 0.003, 0.0003, 0.058, 0.131 vs 0.93) and
+before any pnu_spectral / pnu_both calibration run, any P6c run and any test score).** **Calibration futility** (only removes runs):
+P9c — a setting stops calibrating after 3 configurations if every one is more than 0.25 below its target (the A59 threshold);
+P6c — calibration stops after 2 configurations if both are below 0.464. The freeze (closest configuration), the final seeds with
+A59 futility after the first seed, the gate distance and the comparison rules are unchanged. Stopped settings are reported as "not
+reached even with calibration (N configurations; stopped by calibration futility)".

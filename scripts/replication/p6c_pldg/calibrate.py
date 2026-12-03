@@ -32,6 +32,9 @@ def plan(done):
     """done: list of (cfg tuple, score) in run order. Returns (cfg, rule) or None."""
     if any(abs(v - TARGET) <= 0.02 for _, v in done) or len(done) >= CAP_N:
         return None
+    # author's decision 2026-12-03: calibration futility -- stop after 2 configurations if both are below 0.464 (0.25 under 0.714)
+    if len(done) >= 2 and all(v < TARGET - 0.25 for _, v in done):
+        return None
     seen = {c for c, _ in done}
     best = lambda: min(done, key=lambda kv: abs(kv[1] - TARGET))[0]
     steps = []

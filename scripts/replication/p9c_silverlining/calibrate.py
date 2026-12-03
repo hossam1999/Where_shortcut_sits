@@ -54,6 +54,10 @@ def plan_next(st, done):
         return min(hist, key=lambda kv: abs(kv[1] - tgt))[0]
     if any(abs(v - tgt) <= 0.02 for _, v in hist) or len(hist) >= CAP[st]:
         return None
+    # author's decision 2026-12-03 ("don't spend too much time on dead-end roads"): calibration futility -- a setting stops after 3
+    # configurations if every one of them is more than 0.25 below its target (the A59 threshold)
+    if len(hist) >= 3 and all(v < tgt - 0.25 for _, v in hist):
+        return None
     steps = [lambda: (("code", "all", ref0, "best", "15"), "1: released block, D_y all, best clean-val, 15 epochs"),
              lambda: (("code", "all", ref0, "lowest", "15"), "2: C4 lowest clean-val"),
              lambda: (("code", "all", ref0, "last", "15"), "3: C4 last epoch")]

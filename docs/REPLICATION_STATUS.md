@@ -2794,3 +2794,8 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   P3 clustering at start-up + epoch 5 only; trainer differs from the ported released trainer only in marked P6c lines; balanced
   sampling ≈ 0.5; calibration checks; epoch units 95 / 13. Two unit tests ran briefly on the GPU (ViT forward of 8 images).
 - Spend: ≈ US$0.80 (1.6 h × US$0.492/h).
+
+### 2026-12-03 21:20 UTC — author's decision: calibration futility (addendum 3)
+- Author: "don't spend too much time on deadend roads". Recorded as A63-P9c / A63-P6c addendum 3 (P9c: stop a setting after 3
+  configurations all > 0.25 below target; P6c: stop after 2 configurations both < 0.464). pnu_spatial has used its 6 configurations
+  (config 6 running). The calibration driver is restarted (resumable from the log) right after config 6 is logged.
