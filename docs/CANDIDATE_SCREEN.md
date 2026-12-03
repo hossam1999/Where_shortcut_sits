@@ -360,3 +360,14 @@ marks, fundus / OCT / endoscopy overlays).
 candidates that are specified best still leave ≥ 6 (Boland) or ≥ 8 (APDG) open. **Closest lead: AIRL (Pattern Recognition Letters
 2026)** — admissible venue, open data, localized synthetic artifacts, no code found — whose full text could not be read from this
 machine; it can be re-screened if the author supplies the PDF. Nothing is registered, downloaded or run for P12d.
+
+### Correction to the P12d AIRL row (2026-12-03, from the author's copy of the paper; checked in this session)
+AIRL (Hao, Cai, Yang, Zhao, Liu, *Pattern Recognition Letters* 211 (2027) 142–159, online 2 Nov 2026) **has released code**: the
+paper's Code availability section points to github.com/tyut2018/AIRL (2 commits, 2026-05-27: `prepare_data.py`, `dataset.py`,
+`train_airl.py`, `train_erm_baseline.py`, `train_baselines{,_ext}.py`, `eval_histoartifacts.py`). So it is **outside A66** (no-code
+targets only). Further points for any later decision: the repository README names an earlier submission ("Submitted to
+Computerized Medical Imaging and Graphics") and its data-preparation example builds a balanced 300 / 100 / 100-per-class subset,
+whereas the paper uses an 80,000 / 10,000 / 10,000 class-stratified split (paper ≠ code); the published values are three-seed
+means (seeds 42, 123, 456): severe-artifact balanced accuracy 0.9341 ± 0.0086 vs contaminated ERM 0.6570 ± 0.0470; AIRL trains
+with oracle clean views and oracle artifact masks (information our arms do not use); NCT-CRC-HE-100K (Zenodo 1214456, CC BY 4.0)
+is an ≈ 11.7 GB archive.
