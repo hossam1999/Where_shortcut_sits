@@ -2582,3 +2582,17 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   latest); implementation and checks ≤ 8 h.
 - Phase 1 (search and screen) starting: first the rows rejected **only** for missing code (A64 may change their verdict), then
   new 2025+ strong-venue, non-X-ray papers.
+
+### 2026-12-03 16:25 UTC — P12b machine: **P12b: no eligible target (A64)** → P12c (A65) step 1: pattern-CAV registered
+- P12b screen (≈ 0.6 h): `docs/CANDIDATE_SCREEN.md` "2026-12-03, P12b (A64)" (rows 13r, 57–75). Rows rejected only for missing code
+  (Kuhn ICCV 2025, Yang CVPR 2026, CBDebug ICLR 2026) all fail A64's specification rule (> 3 unstated details); new 2025+
+  A64-venue papers fail on seeds / SD, task type, demographic bias, data size, compute or venue. A venue-filtered abstract search
+  was stopped incomplete (Semantic Scholar HTTP 429). **P12b: no eligible target (A64).** Nothing downloaded or run for P12b.
+- Author's new decision A65 + addendum received → this machine continues as the **P12c machine**. Step 1 (seeds / SD not required):
+  row 32, **pattern-CAV (Pahde et al., ICLR 2025)**, re-screened → eligible; chosen (code @ 4b6ac06 and the trained Vanilla models of
+  the controlled ISIC 2019 timestamp experiment are released). Steps 2–3 not opened. **Decision recorded for the author:** row 32's
+  other notes ("real columns barely move", "same family as P2/P7") were read as ranking notes, not eligibility rules; the target
+  is the *controlled* column, which separates methods.
+- **A63-P12c registered** (end of `docs/PREREGISTRATION_REPLICATION.md`) and pushed before any P12c download, build, run or score.
+- Spend at registration: **US$0.24** (1.08 h × US$0.221/h, conservative; billed rate US$0.105/h). Projection for P12c: ISIC 2019
+  download ≈ 9.2 GB (≈ US$0.49), corrections ≈ 3 h, ROIs / U-Net / arms ≈ 4 h → ≈ US$2.1 at US$0.221/h; well inside US$8.

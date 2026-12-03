@@ -1566,3 +1566,85 @@ with every P12c result. Loosening changes which paper may be chosen, never how i
 - **A65 addendum (2026-12-03, author; before any P12c search or result):** X-ray stays EXCLUDED (the author's restriction of
   2026-12-01 is not loosened). Step 2 is removed; the steps are now: 1 = seeds / SD not required; 2 = + 2024; 3 = + any
   peer-reviewed journal or main-track conference. X-ray joins the "never loosened" list.
+
+**A63-P12c (2026-12-03 ~16:25 UTC by machine 4's clock; P12c = Pahde et al., ICLR 2025, found at A65 STEP 1 (seeds / SD not
+required); registered by machine 4 under A63 + A64 + A65 BEFORE any P12c download, environment build, run or score).** Screen:
+`docs/CANDIDATE_SCREEN.md` ("2026-12-03, P12b (A64)": no eligible target; "2026-12-03, P12c (A65)", step 1). Seen before this
+registration: the paper (arXiv 2202.03482v3, full text), its code at the commit below (read, not run), the file names in the authors'
+released-model folder (no file downloaded). No P12c number. **Disclosure (A65):** found at step 1, i.e. the published cell is one
+model with no seed spread; row 32's earlier rejection is overturned by A65 step 1 as argued in the screen (author may overrule).
+- **Paper:** F. Pahde, M. Dreyer, L. Weber, M. Weckbecker, C. J. Anders, T. Wiegand, W. Samek, S. Lapuschkin, "Navigating Neural
+  Space: Revisiting Concept Activation Vectors to Overcome Directional Divergence", ICLR 2025. **Code:** github.com/frederikpahde/
+  pattern-cav @ `4b6ac068199f56b80d15b92ee189ff657f86c7d9` → `third_party/pattern_cav/` (SOURCE.md, paths-only `port.patch`,
+  plus the registered deviations below as separate, listed hunks). **Released models:** the README's Google Drive folder
+  (`19C7Ancvz_JjuyPr90qP0xhHWRj5br25A`): `checkpoint_{vgg16,resnet18,efficientnet_b0}_isic_attacked_ch_time.pth` (2024-02-02) =
+  their Vanilla models of the controlled ISIC 2019 experiment; SHA-256 recorded on download.
+- **Targets (gate), Table 1 / Table 8, ISIC 2019 (controlled, timestamp artifact), RR-ClArC with pattern-CAV ("Pattern (ours)"),
+  accuracy on the BIASED test set:** **EfficientNet-B0 0.72** (Tables 1, 8), **VGG-16 0.69** (Tables 1, 8), **ResNet-18 0.66**
+  (Table 8). Gate per architecture: **|mean over the 5 runs − published| ≤ 0.05** (also reported vs 0.03). Clean-test accuracy
+  reported beside (published 0.85 / 0.80 / 0.83). ResNet-50 and ViT (Table 1) have no released checkpoint and are not run.
+- **Benchmark check (A64; before any correction run):** each released Vanilla checkpoint scored once with their evaluation code
+  on the clean and the biased test sets; published Vanilla (Table 8) EfficientNet-B0 0.87 / 0.55, VGG-16 0.82 / 0.28, ResNet-18
+  0.84 / 0.43 (clean / biased). |ours − published| > 0.05 on either → that architecture is "not reproducible from the paper
+  (benchmark check failed)", second-tier, its comparison descriptive.
+- **Data:** ISIC 2019 Training Input + Ground Truth from the README's S3 links (CC BY-NC 4.0; 25,331 images, 8 classes + empty
+  UNK); their loader `datasets/isic/isic_attacked.py`, their split `do_train_val_test_split` (`default_rng(0)`, 80 / 10 / 10);
+  timestamp in `p_artifact = 0.01` of MEL images (`np.random.seed(0)` draw, as their code); **biased test = their
+  `evaluate_by_subset_attacked` (`p_artifact = 1.0`, all classes); clean test = no artifact.** Preflight before any score: image
+  count 25,331; split sizes; test identity (image ids) saved; the share of MEL training images with the artifact (≈ 1 %); a
+  contact sheet of 20 attacked images (timestamp rendered at a corner); checkpoint keys load without missing / unexpected keys.
+  Any failure stops P12c before scoring. Speed engineering only: a cache of the exact output of their first
+  `T.Resize((224, 224))` (PIL bilinear) per image, verified pixel-identical to their loader on 50 images before use.
+- **Protocol (paper wins over code; where the paper is silent, the code at the commit):** RR-ClArC fine-tuning of each released
+  Vanilla model for **10 epochs** (D.7) with **lr = the initial training lr / 10** (D.7 + Table 4, ISIC controlled): VGG-16
+  5·10⁻⁴, ResNet-18 5·10⁻⁵, EfficientNet-B0 5·10⁻⁵; **λ from Table 7 (Pattern, ISIC controlled): VGG-16 10⁷, ResNet-18 10⁶,
+  EfficientNet-B0 10⁹** (no grid is run); CAV = `signal` (pattern-CAV, Eq. 3), `cavs_max`, `cav_scope` = MEL, criterion
+  `all_logits_random`, `l2_mean`, layers up to the CAV layer frozen (their `Freeze`); correction data = the training split with
+  `p_artifact = 0.01`; checkpoint after the last epoch; their evaluation code; accuracy over the 8 classes (their `compute_metrics`).
+  **Unstated in the paper (values from the code base, A64 rule; none tuned):** (1) the CAV layer, "one of the last three Conv layers"
+  → the last Conv layer: VGG-16 `features.28`, ResNet-18 and EfficientNet-B0 `last_conv` (the code's layer lists; the layer P7 used);
+  (2) the correction optimizer → the code's `configs_by_model_name`: SGD (VGG-16, ResNet-18), Adam (EfficientNet-B0); (3) batch
+  size → 12 (`config_files/local_config.yaml`). Recorded code ≠ paper: training generator `p_artifact 0.0` / 150 epochs vs 1 % /
+  300 (not used: released checkpoints); correction lr ResNet-18 5·10⁻⁴ and EfficientNet-B0 10⁻⁴ in the code (paper wins); λ grid
+  {10⁵} in the generator (Table 7 wins). No mixed precision is added. Logging: wandb disabled; per-image test logits written.
+- **Runs:** the paper reports one corrected model per cell. **5 correction runs per architecture**: run 1 = seed 0 (the value their
+  `start_model_correction.py` fixes), runs 2–5 = seeds 1–4 (only that line changes; it sets the data order, the random logit
+  weights of `all_logits_random` and the augmentation draws). The gate uses the 5-run mean; run 1 is also reported alone. Order:
+  EfficientNet-B0, ResNet-18, VGG-16; within an architecture, seeds 0 → 4.
+- **Futility (A59):** if run 1 of an architecture has biased accuracy more than 0.25 below its published value (< 0.47 / 0.41 /
+  0.44 for EfficientNet-B0 / ResNet-18 / VGG-16), that architecture is "failed by futility after 1 run" and its runs 2–5 are skipped.
+- **Unit tests and toy check (before any correction run; `tests/test_p12c_pattern_cav.py`):** (i) their `signal` CAV equals Eq. 3
+  (covariance of activations with the concept label over the label variance, then normalised) on random data; (ii) toy check with a
+  known answer (App. B.3): for a binary concept label the pattern-CAV is parallel to the difference of class means (cosine > 0.999),
+  and on a 2-D example with a distractor direction it recovers the planted concept direction while an SVM filter-CAV does not;
+  (iii) our 224-px cache equals their loader's tensors on 50 images (clean and attacked); (iv) the biased test set inserts the
+  artifact into every test image and the clean one into none.
+- **Lesion ROI (arms b, c, d, arm a's input, "ROI masking alone"; A39 recipe, label-independent of the diagnosis):** HAM10000 manual
+  mask (Harvard Dataverse, CC BY-NC) → ISIC 2018 Task 1 manual mask → our lesion U-Net (`scripts/data/train_lesion_unet.py`,
+  unchanged, trained on ISIC 2019 training-split images that have a manual mask; no test image used) for every other image; masks
+  resized (nearest) to 224 px; outside = mean colour. Reported: ROI source counts; mask area by class; **the share of timestamp
+  pixels inside the lesion ROI on the biased test set** (finding, not a gate). The artifact is drawn on the 224-px image, so every
+  arm sees the 224-px attacked image (upsampled to 518 px for DINOv2).
+- **Arms (artifact flag = timestamp inserted yes / no, training split only; RR-ClArC uses the same flags → arms a, b, d are the
+  information-matched comparison, A45; arm c reported):** a = mask_cmc on each released **Vanilla** network's penultimate global-
+  average-pooled features of lesion-masked attacked images (their transform: Resize 224 bicubic, Normalize 0.5); b = DINOv2 ViT-B/14
+  @ 518 on the lesion-masked images + mask_cmc; c = U-MtE (label-free); d = EfficientNet-B0 trained on lesion-masked 224-px images
+  (A20 recipe: Adam 1e-4, batch 64, ≤ 50 epochs, early stopping patience 5 on the validation selection metric, seed 1234; their
+  ISIC augmentation) + mask_cmc on the A21 grid; plus ERM (DINOv2 on unmasked images + logistic head) and "ROI masking alone"
+  (DINOv2 on lesion-masked images + logistic head). Only MEL has images with and without the artifact, so mask_cmc has one δ (the
+  two modes coincide). Heads: class-balanced multinomial logistic regression, C ∈ {0.001, 0.003, 0.01, 0.03, 0.1, 1, 10} (A21/A28).
+  **Selection (every head and arm d's stopping) = mean of the clean and biased validation accuracies** (the A28 / P2 rule); first
+  maximum; edge choices reported. Each test set scored once per arm.
+- **Comparison:** primary metric = biased-test accuracy (8 classes). Arms a (per architecture), b and d vs **our** RR-ClArC (pattern)
+  of each architecture, on identical test images; crossed run × image bootstrap (`wtss.replication_stats.paired_bootstrap`,
+  `accuracy`, 10,000 replicates; RR-ClArC's 5 runs as clusters, each deterministic arm paired with every run). **Holm over 9**
+  (arms a, b, d × 3 architectures). **"Beaten"** = Holm-adjusted 95 % CI of the biased-accuracy difference above 0 **and** the arm's
+  clean-test accuracy not more than 0.01 below the competitor's 5-run mean (the paper's other accuracy; the P7 / A28 margin).
+  Architecture whose gate fails → its comparisons second-tier (descriptive), same table. Vanilla reported beside.
+- **Wording (A64, code released):** gate passed → "reproduced (their code and released models)"; failed with the benchmark check
+  passed → "our run did not reach the published value".
+- **Budget:** the remainder of US$8 for P12b + P12c (A65); spend clock from 15:17:04 UTC 2026-12-03 at US$0.221/h (conservative;
+  billed US$0.105/h) plus bandwidth (≈ US$0.053/GB). Before each correction run and before the arms: if spend + projected cost of
+  the remaining registered work would exceed US$8, the lowest-priority remaining work is not started (priority: benchmark checks →
+  EfficientNet-B0 runs → ResNet-18 → VGG-16 → arms b, a, d, c, ERM, ROI-only) and the gap is reported (a gate on < 5 runs = partial,
+  no verdict). Implementation and checks ≤ 8 h of machine time.
