@@ -1947,3 +1947,30 @@ the released block}** (it can only favour SilverLining; disclosed with every P9c
 per setting, stopping at the first within 0.02: (paper, all, A52), (code, all, A52), (code, shortcut, A52), (paper, shortcut,
 A52); for pnu_spectral and pnu_both then the same four with C2 = one-rule (spatial ≤ 4, spectral ≤ 8, both ≤ 8). The calibration-
 seed repeats of the original plan are dropped (the cap is used by the grid).
+
+**A63-P9c author's addendum 2 (2026-12-03 ~20:25 UTC; author's decision; recorded BEFORE any calibration run, real-data score or
+test score).** Two calibration knobs are added within the same cap of 20 configurations. Reason (author): the paper does not
+state C4, and C5 is a paper-code difference where A69 lets the paper's version be tried; both can only favour SilverLining.
+Disclosed with every P9c result.
+- **C4 — debiaser checkpoint selection** ∈ {code rule: best clean-validation AUROC; last epoch; lowest clean-validation AUROC (the
+  debiaser that relies most on the shortcut)}. Applies to every debiaser of the run (both stages in pnu_both). The classifier keeps
+  the code rule (best clean-validation AUROC).
+- **C5 — debiaser training length** ∈ {code value: 15 epochs (`train.py` `--num_epochs 15`); short phase E_short = **3 epochs**}.
+  The registered 20 epochs (Supp. A) stay for the classifier. **Derivation of E_short:** Supp. Table 3 (same GPU, same data for both
+  phases): "Initial Train" (debiaser) 2.92 min; "Final Train" (classifier, 20 epochs) 13.54 min → 0.677 min per classifier epoch.
+  Measured on this machine before any calibration run (train' of pnu_spatial, batch 64, autocast, epoch incl. the validation pass;
+  no calibration or test image scored): classifier 13.9–14.7 s / epoch, debiaser 19.2 s (released block) / 18.4 s (as-written
+  block) → debiaser / classifier epoch ratio r ≈ 1.38 (1.32). Debiaser epoch on their GPU ≈ 0.677 × 1.38 = 0.93 min → 2.92 / 0.93 =
+  3.1 epochs (3.3 with r = 1.32) → **E_short = 3**. Caveat: the table's PneumoniaMNIST "10,000 images" and any validation overhead
+  cancel in the ratio only if both phases used the same data and validation; stated as an assumption. Interpretation recorded: the
+  author's "code value" is read literally as the code's 15 epochs (replacing the registered 20 for the debiaser only).
+- **Fixed search order (≤ 20 configurations in total; one calibration seed (0) each; greedy one knob at a time; a setting stops
+  at its first configuration within 0.02 of its target; "best so far" = the setting's configuration closest to its target so far).**
+  Notation (C3 block, C1 D_y, C2 reference, C4 selection, C5 length).
+  - pnu_spatial (≤ 6; C2 n/a): 1 (code, all, –, best, 15); 2 (code, all, –, lowest, 15); 3 (code, all, –, last, 15); 4 (code, all,
+    –, C4*, 3) with C4* = the best-so-far C4; 5 = best so far with D_y = shortcut; 6 = best so far with block = paper.
+  - pnu_spectral (≤ 7): 1–4 as pnu_spatial with C2 = A52; 5 = best so far with D_y = shortcut; 6 = best so far with C2 = one-rule;
+    7 = best so far with block = paper.
+  - pnu_both (≤ 7): as pnu_spectral.
+  This replaces the addendum-1 order (the released block first, following the toy check). The freeze rule (closest per setting),
+  "reached" (within 0.05), final runs, futility, gate and comparison are unchanged.

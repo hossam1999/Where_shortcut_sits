@@ -2726,3 +2726,15 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   exact, not per class); spectral FFT test tolerance for float32.
 - **Not yet done:** calibration_log.csv / calibrate.py / final.py / compare.py, README, timing run, every calibration and final run,
   P9c results section, and all of P6c (PLDG). No P9c number exists. Spend so far ≈ US$0.85 (1.7 h × US$0.492/h).
+
+### 2026-12-03 20:30 UTC — P9c: author's addendum 2 recorded (C4 checkpoint selection, C5 debiaser length); calibration starts
+- Correction of the previous entry's spend: the machine clock read 20:14 UTC at the timing run (the entry's "21:00" was an
+  estimate); spend at 20:30 UTC ≈ **US$0.58** (1.19 h × US$0.492/h).
+- **Timing run (train' of pnu_spatial only; no calibration or test image scored):** classifier 13.9–14.7 s / epoch, debiaser 19.2 s
+  (released block), 18.4 s (as-written), peak 9.3 GB → debiaser / classifier ratio ≈ 1.38 → **E_short = 3 epochs** from Supp.
+  Table 3 (derivation in the addendum). Projection: ≈ 11 min per spatial / spectral configuration, ≈ 17 min per pnu_both one →
+  20 configurations ≈ 4.5 h, final 9 runs ≈ 2.5 h → ≈ US$3.5 more.
+- **Author's addendum 2** recorded in the pre-registration and pushed before any calibration run: C4 ∈ {best, last, lowest
+  clean-val}, C5 ∈ {15 (code), 3 (short phase)}; fixed greedy order (spatial ≤ 6, spectral ≤ 7, both ≤ 7). "Code value" for C5 read
+  literally as 15 epochs (the registered 20 stay for the classifier) — listed as an open question.
+- Calibration driver `scripts/replication/p9c_silverlining/calibrate.py`; log `results/replication/silverlining_p9c/calibration_log.csv`.

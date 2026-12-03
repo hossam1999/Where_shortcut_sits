@@ -58,15 +58,19 @@ def clean_val_auroc(model, valid, kind):
     return auroc(valid["label"].numpy()[m], p[m])
 
 
-def fit(model, train, valid, kind, seed, log, tag, debiaser):
-    """kind: 'spatial' | 'spectral' (input = log|F|) ; debiaser: loss on shortcut images only (the code's SpatialDebiaser.forward)."""
+def fit(model, train, valid, kind, seed, log, tag, debiaser, epochs=None, select="best"):
+    """kind: 'spatial' | 'spectral' (input = log|F|) ; debiaser: loss on shortcut images only (the code's SpatialDebiaser.forward).
+    epochs: default EPOCHS (A63-P9c C5 for debiasers). select (C4): 'best' (code: highest clean-val AUROC), 'last', 'lowest'
+    (lowest clean-val AUROC). The scheduler and early stopping always follow the code's best-score bookkeeping."""
+    epochs = epochs or EPOCHS
     set_seed(seed)
     model = model.to(DEV)
     opt = torch.optim.AdamW(model.parameters(), lr=LR)
     sch = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, patience=PATIENCE, factor=0.1)
     scaler = torch.cuda.amp.GradScaler()
     n = len(train["label"]); best, best_state, no_imp, hist = 0.0, None, 0, []
-    for ep in range(EPOCHS):
+    low, low_state = float("inf"), None
+    for ep in range(epochs):
         t0 = time.time(); model.train()
         perm = torch.randperm(n)
         for i in range(0, n, BATCH):
@@ -90,14 +94,23 @@ def fit(model, train, valid, kind, seed, log, tag, debiaser):
             best, best_state, no_imp = v, copy.deepcopy(model.state_dict()), 0
         else:
             no_imp += 1
+        if select == "lowest" and v < low:
+            low, low_state = v, copy.deepcopy(model.state_dict())
         hist.append({"stage": tag, "epoch": ep, "clean_val_auroc": round(v, 6), "best": star, "lr": opt.param_groups[0]["lr"],
                      "sec": round(time.time() - t0, 1)})
         log(json.dumps(hist[-1]))
         if EARLY_STOP > 0 and no_imp > EARLY_STOP:
             break
-    model.load_state_dict(best_state)
-    sel = max((h for h in hist if h["best"]), key=lambda h: h["clean_val_auroc"])
-    return model, {"selected_epoch": sel["epoch"], "selected_clean_val_auroc": best, "epochs_run": len(hist), "history": hist}
+    if select == "best":
+        model.load_state_dict(best_state)
+        sel = max((h for h in hist if h["best"]), key=lambda h: h["clean_val_auroc"])
+    elif select == "lowest":
+        model.load_state_dict(low_state)
+        sel = min(hist, key=lambda h: h["clean_val_auroc"])
+    else:
+        sel = hist[-1]
+    return model, {"selected_epoch": sel["epoch"], "selected_clean_val_auroc": sel["clean_val_auroc"], "epochs_run": len(hist),
+                   "select": select, "history": hist}
 
 
 @torch.no_grad()
@@ -129,7 +142,7 @@ def correct_split(split, kind, union, gen, shuffle, ref_pool=None, ref_own=False
 
 def run(setting, cfg, seed, mode, outdir, log=print, data=None):
     """One SilverLining run (the setting's own variant). cfg: {'block': 'paper'|'code' (C3), 'd_y': 'all'|'shortcut' (C1),
-    'ref': 'a52'|'one_rule' (C2)}.
+    'ref': 'a52'|'one_rule' (C2), 'db_select': 'best'|'last'|'lowest' (C4), 'db_epochs': 15|3 (C5)}.
     Returns a result dict and writes per-image scores of the eval split."""
     os.makedirs(outdir, exist_ok=True)
     t_start = time.time()
@@ -138,7 +151,8 @@ def run(setting, cfg, seed, mode, outdir, log=print, data=None):
     info = {"setting": setting, "cfg": cfg, "seed": seed, "mode": mode, "stages": []}
     for si, kind in enumerate(VARIANT[setting]):
         block = PaperDebiaser(PATCH) if cfg.get("block", "paper") == "paper" else CodeDebiaser(PATCH)   # A63-P9c C3
-        deb, sel = fit(block, cur["train"], cur["valid"], kind, seed, log, f"{kind}_debiaser", debiaser=True)
+        deb, sel = fit(block, cur["train"], cur["valid"], kind, seed, log, f"{kind}_debiaser", debiaser=True,
+                       epochs=int(cfg.get("db_epochs", 15)), select=cfg.get("db_select", "best"))   # C5, C4
         k = int((K_SPATIAL if kind == "spatial" else K_SPECTRAL) * (224 // PATCH) ** 2)
         sc = train_scores(deb, cur["train"], kind)
         U = class_union(sc, cur["train"]["label"], cur["train"]["bias_label"], k, cfg["d_y"])
