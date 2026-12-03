@@ -1696,3 +1696,30 @@ labelled EXPLORATORY in every table and sentence.
   "no eligible target" is a valid outcome.
 - **Budget:** what is left of the A66 US$8 (screening ≤ 1 h: re-rank the existing P12d screen first, new search only if nothing
   qualifies; implementation and checks ≤ 8 h).
+
+**A68 (2026-12-03; P13: calibrated re-implementation of one 2024-2026 ISIC method; author's decision; recorded after the P12
+series found no eligible target and before any P13 registration, download, run or score).** No P13 number exists. **Disclosure:**
+this protocol was adopted after five screens found no target reproducible as published; its results are labelled "calibrated
+re-implementation" everywhere.
+- **Eligible:** a shortcut / artifact mitigation method (not demographic) published 2024-2026 at a strong venue (A64 list),
+  evaluated on ISIC data (any ISIC challenge year, HAM10000, Bissoto annotations / trap sets) with a TABLE number for the method
+  and for a baseline (ERM or equivalent); open data. Released code is not required. Excluded: near-duplicates (A66); papers whose
+  test set cannot be constructed (hand-edited images, unreleased and unrebuildable splits) or whose method needs an input that
+  cannot be specified (e.g. an unlisted LLM-chosen concept list). Preferred first: APDG (MICCAI 2026), if its data are usable.
+- **Calibration (the only place a free choice may be adjusted):** the training data are split (seed 0, stratified, 15 %) into
+  train' and a **calibration set** built exactly as the paper builds its test set. Only details the paper does not state may be
+  adjusted, and only on train' + calibration set, toward the published method number on the calibration set (the published
+  baseline row is matched first with the same pipeline). Every configuration tried is logged (settings, calibration score) and
+  reported; **at most 20 configurations**; the one closest to the published number is frozen. The real test set is never used
+  during calibration.
+- **Final evaluation:** the frozen method (5 seeds unless the paper states otherwise) and our arms are each scored **once** on the
+  real test set. Reported: distance from the published value (0.05, also 0.03; no verdict needed). If calibration never got within
+  0.05 of the published number on the calibration set: "not reached even with calibration (20 configurations)"; the comparison is
+  then descriptive.
+- **Comparison (calibration reached the target):** formal, as A63 (information-matched arms a, b, d or c by label use; crossed
+  bootstrap; Holm; "beaten" = Holm-adjusted CI above 0 and the paper's secondary metric not worse). Our arms are never tuned on the
+  calibration or test set; their recipes are fixed (A20, A21, A39) with validation selection only. The competitor's calibration
+  can only favour the competitor, so a win is conservative; this is stated with the result.
+- **Registration "A63-P13"** before any download, build, run or score: paper, target table / row / numbers, every stated setting,
+  every unstated detail with its calibration range, the calibration-set construction, seeds, arms, ROI (A51 rule), comparison.
+- **Budget:** US$15 (search ≤ 2 h, implementation ≤ 10 h, calibration ≤ 20 configurations). Needs ≥ 100 GB disk.
