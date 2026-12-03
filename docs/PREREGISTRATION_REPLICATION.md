@@ -1563,3 +1563,6 @@ with every P12c result. Loosening changes which paper may be chosen, never how i
 - **Ranking addition:** a method that uses information our arms cannot use (e.g. oracle clean images or pixel artifact masks)
   ranks below one that does not, because no information-matched comparison exists for it.
 - **Budget:** the remaining A64 allowance (US$8 for P12b + P12c together).
+- **A65 addendum (2026-12-03, author; before any P12c search or result):** X-ray stays EXCLUDED (the author's restriction of
+  2026-12-01 is not loosened). Step 2 is removed; the steps are now: 1 = seeds / SD not required; 2 = + 2024; 3 = + any
+  peer-reviewed journal or main-track conference. X-ray joins the "never loosened" list.
