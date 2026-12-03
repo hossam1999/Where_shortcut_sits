@@ -1830,3 +1830,106 @@ win is conservative; labelled "calibrated paper-version re-implementation" every
   registered there.
 - **Order and budget:** SilverLining first (US$10 cap; patch 14 fits a 16-24 GB GPU), then PLDG (US$15 cap; it starts only if the
   SilverLining part is pushed). Registrations "A63-P9c" and "A63-P6c" pushed before any build, calibration run or score.
+
+**A63-P9c (2026-12-03 ~19:50 UTC by the P9c/P6c machine's clock; P9c = SilverLining (WACV 2026), calibrated paper-version
+re-implementation under A69 / A68; registered BEFORE any P9c download, environment build, calibration run or score).** Seen before
+this registration: every registered P9 result (`docs/REPLICATION_RESULTS.md` P9; `results/replication/silverlining/`), the paper
+(CVF open access WACV 2026 pp. 1294–1303) and its 3-page supplement (read in full), the released code @ `785feb6` (read, not run on
+this machine). No P9c number exists. **Label everywhere: "calibrated paper-version re-implementation".** **Disclosure (A69), stated
+with every P9c result:** decided after SilverLining failed to reproduce from its released code (all three configurations, every
+setting) and after our arms' test scores on these test sets were known; our arms are not re-run or re-tuned (their committed
+per-image scores are used unchanged); calibration can only move SilverLining toward its published values, so any win is conservative.
+- **Target (Table 1, Pneumonia, "Counter-Shortcut AUC", mean ± SD over 3 runs; the setting's own variant, as A47):**
+  pnu_spatial — SLVR (Spatial) **0.93** ± .00; pnu_spectral — SLVR (Spectral) **0.97** ± .00; pnu_both — SLVR (Both) **0.94** ± .01.
+  Baseline row (benchmark check, matched first with the same pipeline, A68): ERM 0.02 / 0.70 / 0.02. Only the setting's own
+  variant is re-implemented and run (the other two variants per setting are not run; they carry no gate under A47).
+- **Benchmark (unchanged, A47 / A49):** PneumoniaMNIST 224 px (`pneumoniamnist_224.npz`, MD5 d6a3c71de1b945ea11211b03746c1fe1),
+  rendered exactly as the released `dataloaders/pnu_dataset.py` (white "R" top-left for class 0 / "L" top-right for class 1,
+  DejaVuSans, size = side // 10, padding side // 10; brightness × 1.1 / × 0.9 clipped; `both` = letter then brightness; training: 95 %
+  shortcut per class, bias labels permuted with seed 42; validation: 50 % same-class shortcut / 50 % clean; counter test: 50 %
+  opposite-class shortcut / 50 % clean), RGB, ImageNet mean / SD normalisation, no augmentation. Our renderer is unit-tested to be
+  pixel-identical to their loader before any run.
+- **The method as written (fixed; page / equation):** (1) **Spatial debiaser** (p. 3, Eqs. 1–5): the image is cut into N patches
+  of 14 × 14 (Supp. Table 4: patch 14 at 224 px → N = 256); h_i = φ(p_i), φ = ResNet-18 (p. 3); a = (hW^Q)(hW^K)^T / √d_k,
+  α_s = softmax(a) (row-wise), o = α_s(hW^V), z = (1/N) Σ o_i — **one attention operation, as the equations state** (no position
+  embedding, no extra layers, heads, MLP or normalisation: the released 3-layer, 4-head block with position embedding is a code
+  difference and is not used; paper wins); z → linear layer → cross-entropy with the image's class label (p. 3). W^Q, W^K, W^V are
+  bias-free linear maps (the equations), d_k = 512 (φ's width; the code's attention width). (2) **Eq. 6:** per class y, the
+  attention weights α_s(x) are averaged over the images D_y of class y and the top-k patches taken (k = int(K · N), the code's
+  rounding; K spatial = 1/128 → k = 2; Supp. Table 4). (3) **Eq. 13:** P_union = ∪_y P_k^y. (4) **Spatial correction (p. 4):** the
+  P_union patches are masked **identically on every training, validation and test image, regardless of class; no bias label of a
+  validation or test image is read** (A52 paper-version cleaning; paper wins). (5) **Spectral debiaser** (Eqs. 7–12): F(x) = 2-D
+  FFT (shifted, as the code), M = |F|, h_f = **log M** (the paper's Eq. 9; the code's log1p is a code difference, not used; a floor
+  of 1e-8 guards log 0), patched with patch 14 and passed through the same attention classifier; Eq. 6 / 13 on its attention give
+  the spectral union (K spectral = 1/256 → k = 1). (6) **Eq. 14:** on every image, the magnitude patches in the spectral P_union are
+  blended x'_i = β x_i + (1 − β) x_r^i with **β = 0.95** (Supp. B.1), phase unchanged, back to the image (real part, as the code);
+  x_r = a reference image "randomly sampled from the unbiased training samples (those without shortcuts) … from a different class"
+  (Supp. B.3) — for training images exactly that. (7) **Both:** spectral correction, then the spatial debiaser trained on the
+  spectrally corrected images and its spatial correction (the code's `slvr_spectral_then_spatial` order; the paper gives no
+  order). (8) **Classifier** trained on the corrected images (p. 3, Fig. 1): ResNet-18 from scratch. **20 epochs** for every
+  training stage (Supp. A; paper wins over the code's 15).
+- **Code values for details the paper leaves open (fixed, never calibrated; A64 rule):** φ and the classifier = the code's
+  ResNet-18 (`engine/networks.py` `FeatureExtractor`: 3 × 3 stride-1 stem, no max-pool, random init; classifier = linear on the
+  512-d GAP feature); AdamW lr 1e-3, ReduceLROnPlateau (patience 5, × 0.1) on clean-validation AUROC, batch 64, early stop 15, mixed
+  precision (autocast + GradScaler) exactly as the code; model selection of every network (both debiasers and the classifier) =
+  the epoch with the best AUROC on the clean (shortcut-free) validation images (`base_classifier.py:172–175`); the debiaser's loss
+  is computed on the shortcut-carrying training images only (`z6_silver_lining.py:38–40`); the per-patch score from the N × N
+  attention matrix = its mean over query positions (the code's `get_top_k`); spatial mask fill = 0 in the normalised image (the
+  code's `process_patches`); spectral blending acts on the magnitude spectrum with the image's own phase (the code); corrected
+  images are written as the code writes them (min–max over each batch of 64 in loader order → uint8 → RGB → ImageNet normalisation
+  on reading, `dl_utils.set_batch`, `normalize=False`); seed handling as the code (`utils.set_seed`).
+- **Calibration knobs (A69: only details neither the paper nor the code fixes; ranges fixed now):** (C1) **D_y in Eq. 6:**
+  {all training images of class y (the text "across all examples"); the shortcut-carrying training images of class y (Sec. 3.6:
+  the attention analysis is focused on the shortcut-contaminated samples)} — the paper is ambiguous and the code has no class mean.
+  (C2) **spectral reference for validation / test images** (their class is unknown, and reading their bias or class label would be
+  test-time label use; the code instead blends only shortcut images using bias labels): {a random unbiased training image of either
+  class, training images keeping B.3's different-class rule (the A52 choice); a random unbiased training image of either class for
+  every image of every split (one rule for all splits)}. C2 applies to pnu_spectral and pnu_both only. No other detail is adjusted;
+  the paper-code items fixed above (A52 cleaning, single attention, log M, patch 14, K 1/128 / 1/256, β 0.95, 20 epochs) are never
+  calibrated. Not calibrated although open to question (listed for the author): the code's debiaser checkpoint rule (best
+  clean-validation AUROC, which favours the debiaser least reliant on the shortcut) and the debiaser training length implied by
+  Supp. Table 3 (2.92 min of "initial train" vs 13.54 min for 20 classifier epochs); both are fixed by the code / A69.
+- **Calibration set (A68 / A69; no test image):** the 4,708 PneumoniaMNIST training images split stratified by class, seed 0, 15 %
+  → **calibration pool 707 / train' 4,001**. train' is rendered with the training protocol (95 % shortcut); the calibration pool is
+  rendered with the counter-test protocol of each setting (50 % opposite-class shortcut / 50 % clean, the code's bias-label rule
+  applied to the pool). **Calibration score = AUROC on the counter-shortcut half of the calibration pool** (the A49 metric).
+  Validation (selection) = the released 524-image validation split, rendered as the code (not a test image). The test split is never
+  loaded by the calibration code (checked by a unit test: the calibration path has no test-split argument).
+- **Calibration order (≤ 20 configurations in total; single seed 0 each; every configuration logged in
+  `results/replication/silverlining_p9c/calibration_log.csv` with settings and score):** first the ERM benchmark check per setting
+  (logged, not a configuration; no knob). Then per setting, in this order, stopping a setting at the first configuration within
+  0.02 of its published value: pnu_spatial C1 ∈ {all, shortcut} (≤ 2); pnu_spectral (C1, C2) ∈ {(all, A52), (shortcut, A52), (all,
+  one-rule), (shortcut, one-rule)} (≤ 4); pnu_both, the same four (≤ 4). ≤ 10 configurations are planned; the remaining ≤ 10 are
+  used only to repeat the two closest configurations of a setting that is between 0.02 and 0.10 from its target with calibration
+  seeds 1 and 2 (the mean over calibration seeds is then that configuration's score), never for a new knob value. **Freeze, per
+  setting, the configuration closest to the published value**; recorded in STATUS with its calibration score before any test score.
+  "Reached" = within 0.05 of the published value on the calibration set; otherwise "not reached even with a calibrated
+  paper-version re-implementation (N configurations)" and that setting's comparison stays descriptive.
+- **Final runs:** per setting, the frozen configuration trained on the full 4,708 training images (the registered P9 training data;
+  validation as above), **seeds 10, 11, 12**, each scored **once** on that setting's `test_counter` (624 images; metric = AUROC on
+  the counter-shortcut half, 312 images; clean half reported beside); per-image scores saved. ERM is not re-run (the committed P9
+  ERM runs are the benchmark). **Futility (A59):** seed 10 more than 0.25 below the published value → seeds 11, 12 skipped.
+- **Gate distance (no verdict needed, A68):** |3-seed mean − published| against 0.05 and 0.03, per setting.
+- **Unit tests and toy check (before any calibration run; `tests/test_p9c_silverlining.py`):** renderer = their loader pixel for
+  pixel (train / valid / test_counter, all three settings, sample of images); attention block = a direct numpy evaluation of Eqs.
+  2–5; Eq. 6 / 13 class-mean top-k union = a manual computation on a synthetic attention array (both C1 options); spatial correction
+  masks exactly the union patches on every image and nothing else, without reading a label; Eq. 14 changes only the union magnitude
+  patches (β x + (1 − β) x_r there, phase kept) and the training reference has a different class; calibration pool ∩ train' = ∅,
+  pool ∪ train' = the training split, the calibration path never opens the test split; per-class counts of the calibration
+  rendering = the test protocol. **Toy check:** a synthetic two-class set where a bright square in one corner patch predicts the
+  class in 95 % of training images and is reversed at test: the spatial union contains the square's patch and the classifier trained
+  on corrected images has a higher counter-shortcut AUROC than one trained on raw images.
+- **Comparison (A69: formal only for a setting whose calibration reached within 0.05; otherwise descriptive):** the committed
+  per-image test scores of arms a, b, c, d (`results/replication/silverlining/arms/scores_<setting>.csv.gz`, template ROI, A51;
+  unchanged, never re-run) vs the frozen P9c configuration's three seeds on the identical counter-shortcut-half images; crossed seed ×
+  image bootstrap (`paired_bootstrap`, AUROC, 10,000), arm a paired seed by seed (its committed heads were fitted on the earlier
+  target networks of the same seeds; used unchanged), arms b, c, d paired with every seed; **Holm over all formal arm × setting
+  comparisons (A47)**; "beaten" = section 2 (higher mean, Holm-adjusted 95 % CI of the difference above 0). Arm c (U-MtE,
+  label-free) is the information-matched comparison (SilverLining uses shortcut labels in training; a, b, d use them too). The
+  per-image PSPNet-mask arms (A51 secondary) are reported descriptively beside.
+- **Not done:** no other variant, setting, dataset, seed or knob; no location variant (A47's location test stays as registered);
+  no re-run of ERM or of any arm.
+- **Machine and budget:** RTX 4090 24 GB, 176 GB disk (vast.ai, US$0.492/h; storage included in that rate; bandwidth
+  US$0.0039/GB). **US$10 cap for P9c**, spend clock from instance start 19:18:32 UTC 2026-12-03 (conservative: includes reading
+  time). If the projected spend of the remaining planned runs would exceed the cap, calibration repeats are cut first, then final
+  seeds 11–12 of the setting furthest from its target (reported), never a test re-score.
