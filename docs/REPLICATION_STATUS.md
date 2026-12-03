@@ -2744,3 +2744,10 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   --mode final --save_model`); arm a features (`arms.py a`) and all arm heads (`arms.py heads`); gate, comparison, artifact-stratified
   analysis; section P13 in `docs/REPLICATION_RESULTS.md`. No test score exists yet.
 - **Not** "P13 MACHINE DONE": do not destroy the machine if P13 is to be finished (data, caches and calibration runs live on it).
+
+### 2026-12-03 20:13 UTC — P13 machine heartbeat (session resumed)
+- Calibration continues (A1 logged; A2 running). Final-stage scripts written and committed before any test score:
+  `final.py` (frozen configs, seeds 0–4, A59 futility after BIIGMA-Net seed 0, then arm a + heads) and `compare.py` (gate, crossed
+  bootstrap, Holm over arms a–d, "beaten" incl. the accuracy condition, artifact-stratified secondary analysis). The frozen
+  configuration will be recorded here before `final.py` is started.
+- Spend: **US$.358** (P13 clock).
