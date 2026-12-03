@@ -1545,3 +1545,21 @@ be chosen, never how a chosen paper is judged.
   bootstrap; Holm; "beaten"; "no target" is a valid outcome.
 - **Budget:** US$8 for P12b including search, implementation and idle time (re-implementation takes machine time). Screening
   ≤ 3 h; implementation and checks ≤ 8 h, else stop and report.
+
+**A65 (2026-12-03; P12c: stepwise loosening of the A64 eligibility rules; author's decision; recorded after the A64 screen found
+no eligible target and before any P12c search, registration, download, run or score).** No P12 / P12b / P12c number exists.
+**Disclosure:** eligibility was loosened after two screens found no target; the step at which the target was found is reported
+with every P12c result. Loosening changes which paper may be chosen, never how it is judged (A63 / A64 gate, checks, wording,
+"beaten" and budget unchanged).
+- **Steps, applied in order; the search stops at the first step that yields an eligible paper; within a step, the A63 ranking:**
+  1. the seeds / SD requirement is dropped (a single published table number is gated as A63 / A64; our run-to-run spread is
+     reported beside it);
+  2. + X-ray allowed (artifact or device shortcuts only, e.g. drains, tubes, markers, text; not demographic attributes);
+  3. + 2024 allowed;
+  4. + any peer-reviewed journal or main-track conference (still no workshops, no preprints).
+- **Never loosened:** peer review; an artifact / acquisition shortcut (not demographic); a TABLE number; open data that fit the
+  machine; at most 3 unstated details for a re-implementation (A64); papers excluded by A63 stay excluded unless they were
+  rejected only for a rule loosened here, in which case they are re-screened at the step that admits them.
+- **Ranking addition:** a method that uses information our arms cannot use (e.g. oracle clean images or pixel artifact masks)
+  ranks below one that does not, because no information-matched comparison exists for it.
+- **Budget:** the remaining A64 allowance (US$8 for P12b + P12c together).
