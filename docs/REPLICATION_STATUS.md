@@ -2568,3 +2568,17 @@ Kaggle-competition data). **P12: no eligible target (A63)**, which agrees with t
 or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), well under the US$5 cap.
 
 **MACHINE 4 DONE - safe to destroy**
+
+## P12b machine (= machine 4, new rental) — one 2025+ strong-venue target under A63 + A64
+
+### 2026-12-03 15:27 UTC — P12b machine: start
+- New rental, **not** the earlier machine 4: RTX 5060 Ti 16 GB (Blackwell), 32 GB disk (≈ 31.6 GB free), fresh image. **None of the
+  earlier data is here** (no ISIC 2019, HAM10000 / ISIC 2018 masks, trap sets, CheXpert, P6 feature caches). Any data a target
+  needs must be downloaded (bandwidth billed ≈ US$0.053/GB).
+- Repository cloned at `0ccbb3f` (branch `claude/festive-bohr-95evo5`). Contract read: §1–2, A38, A39, A45, A51, A59, A62, A63,
+  A63-P12 (withdrawn), A64; `docs/CANDIDATE_SCREEN.md` (rows 1–56); `docs/AGENT_PROMPT_PAPER_MINING.md`.
+- **Spend clock from 15:17:04 UTC** (instance start). Billed rate here is US$0.105/h (`vastai show instance`); spend and projections
+  are computed at the brief's **US$0.221/h** (conservative) plus bandwidth. Cap US$8 (A64). Screening ≤ 3 h (ends 18:17 UTC at the
+  latest); implementation and checks ≤ 8 h.
+- Phase 1 (search and screen) starting: first the rows rejected **only** for missing code (A64 may change their verdict), then
+  new 2025+ strong-venue, non-X-ray papers.
