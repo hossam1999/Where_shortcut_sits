@@ -2727,6 +2727,30 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - **Not yet done:** calibration_log.csv / calibrate.py / final.py / compare.py, README, timing run, every calibration and final run,
   P9c results section, and all of P6c (PLDG). No P9c number exists. Spend so far ≈ US$0.85 (1.7 h × US$0.492/h).
 
+### 2026-12-03 19:47 UTC — P13 machine: calibration A1 logged; arm features done
+- **A1** (Baseline, batch 32, last epoch, training-set class weights): calibration macro-F1 **0.7834** (accuracy 0.871) vs published
+  Baseline 0.7256 (gap 0.058). Stage A continues in the fixed order (A2 running). Log: `results/replication/biigma/calibration_log.csv`.
+- Competitor-independent arm features complete: DINOv2 @ 518 (masked / unmasked / insertion view) and arm d (EfficientNet-B0, A20,
+  seed 1234; early-stopped at epoch 15, inner-validation macro-F1 0.778). Their heads are scored only at the final stage.
+- **Correction:** the registration entries say "~19:30 UTC"; by this machine's clock A63-P13 (`e5fbefe`) was pushed before 19:05.
+  Order unchanged (registration before any download).
+- Spend: **US$.260** (P13 clock).
+
+### 2026-12-03 19:47 UTC — P13 machine: session usage limit reached; calibration left running unattended
+- The agent session hit its usage limit. **`calibrate.py` keeps running on the machine** (PID in `ps`; log
+  `/workspace/logs/p13_calibrate.log`; results appended to `results/replication/biigma/calibration_log.csv` on the machine, not yet
+  pushed beyond A1). It runs stage A then stage B under the fixed rules and stops by itself, writing `calibration_frozen.json`.
+- **Not yet done:** freeze record in STATUS; final runs (frozen BIIGMA-Net and Baseline, seeds 0–4, test scored once; `train.py
+  --mode final --save_model`); arm a features (`arms.py a`) and all arm heads (`arms.py heads`); gate, comparison, artifact-stratified
+  analysis; section P13 in `docs/REPLICATION_RESULTS.md`. No test score exists yet.
+- **Not** "P13 MACHINE DONE": do not destroy the machine if P13 is to be finished (data, caches and calibration runs live on it).
+
+### 2026-12-03 20:13 UTC — P13 machine heartbeat (session resumed)
+- Calibration continues (A1 logged; A2 running). Final-stage scripts written and committed before any test score:
+  `final.py` (frozen configs, seeds 0–4, A59 futility after BIIGMA-Net seed 0, then arm a + heads) and `compare.py` (gate, crossed
+  bootstrap, Holm over arms a–d, "beaten" incl. the accuracy condition, artifact-stratified secondary analysis). The frozen
+  configuration will be recorded here before `final.py` is started.
+- Spend: **US$.358** (P13 clock).
 ### 2026-12-03 20:30 UTC — P9c: author's addendum 2 recorded (C4 checkpoint selection, C5 debiaser length); calibration starts
 - Correction of the previous entry's spend: the machine clock read 20:14 UTC at the timing run (the entry's "21:00" was an
   estimate); spend at 20:30 UTC ≈ **US$0.58** (1.19 h × US$0.492/h).

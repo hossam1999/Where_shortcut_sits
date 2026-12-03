@@ -1,0 +1,2 @@
+tag,stage,arch,batch,select,cw,aw,seed,epochs,selected_epoch,macro_f1,accuracy,macro_recall,macro_precision,target,abs_gap,minutes
+A1,A,baseline,32,last,dataset,,0,100,100,0.7834,0.871,0.7613,0.8164,0.7256,0.0578,47.0
