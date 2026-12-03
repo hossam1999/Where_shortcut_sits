@@ -2768,3 +2768,8 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   the A63-P6c registration is written and pushed now, and after that push PLDG's CPU-side preparation (downloads, environment,
   calibration-set construction and its image-id check, code and unit tests) runs while P9c trains on the GPU. **No PLDG GPU training,
   calibration run or score starts until P9c is finished and pushed.** Cap unchanged (US$15; the author did not raise it).
+
+### 2026-12-03 20:50 UTC — A63-P6c registered and pushed (6d85dfc) before any P6c download; CPU-side preparation starts
+- P9c calibration continues on the GPU (ERM check pnu_spatial 0.0001 vs Table 1 0.02; config 1 union [0, 34, 45, 104] touches the
+  "R" (34) and the "L" (45)). P6c: downloads (ISIC 2019 training images from the ISIC S3 bucket, Bissoto trap sets @ 54b20fb, PLDG @
+  1dd9999), environment, calibration set + checks, patch and unit tests — CPU only; no P6c GPU run before P9c is pushed.
