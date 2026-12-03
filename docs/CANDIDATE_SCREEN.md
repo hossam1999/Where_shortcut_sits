@@ -222,3 +222,86 @@ is registered or run.
 | 56 | Asaad, Shadaydeh, Denzler, "Mitigating Spurious Correlations in Patch-wise Tumor Classification on High-Resolution Multimodal Images", EurIPS 2025 UPLB workshop (arXiv 2511.13527v1, 5 pp., read in full) | rejected | **no released training code for Table 1.** The only release, the GERNE codebase (github.com/Ihab-Asaad/GERNE_Debias @ 618b3dc, 2026-04-07, 2 commits; linked from gerne-debias.github.io), covers the ICCV 2025 benchmarks only (Waterbirds, CelebA, CMNIST, CIFAR-10C, bFFHQ, MetaShift, NICO++, CivilComments, dogs/cats). It has no microscopy loader, patch extraction, tissue-ratio grouping (τ = 0.1 / 0.03) or Table 1 configuration. The paper gives no patch size, β, epochs, learning rate, batch composition or split procedure beyond "following [5]". Otherwise: Table 1 = 3 trials, mean ± SD (GERNE WGA 80.93 ± 0.94 at τ = 0.1); data = Calvarese et al. 2024, Zenodo 14604803, CC BY 4.0, 3.74 GB (open, would fit). Fit to arms a–d is also poor: the spurious attribute is tissue size, so a tissue ROI *is* the shortcut, not a region to mask. Workshop peer review stated ("Accepted at …") but not checked on OpenReview. |
 
 **Result unchanged: P12: no eligible target (A63).** This confirms the parallel workspace's "training release UNVERIFIED" as *not released*.
+
+## 2026-12-03, P12b (A64)
+
+Screen by the P12b machine (new rental: RTX 5060 Ti 16 GB, 31.6 GB free, **no earlier data on disk**) under A63 + A64: 2025 or
+later, A64 strong venues only, non-X-ray, artifact / spurious-correlation mitigation, a TABLE number with seeds or SD, open data
+that fits, re-implementation allowed when the paper specifies the method (≤ 3 unstated details that could move the target).
+≈ 0.6 h of machine time (15:24–16:00 UTC). Sources: the full MICCAI 2025 (1,027) and MICCAI 2026 (1,165) open-access title lists
+(keyword scan, then abstract + reviews page of each hit); Semantic Scholar bulk queries 2025–2026 (556 works, A64-venue filter);
+2025+ A64-venue citers of seven ISIC-shortcut seed papers (DISC, CDEP/Rieger, Bissoto 2020 and 2022, Nauta 2022, EPVT, Codella
+2019); targeted web searches (MedIA, TMI, Nature family, npj Digit Med, ICLR/NeurIPS/ICML/CVPR/ICCV/AAAI). A venue-filtered
+abstract search (15 venues × 8 queries) was stopped incomplete after repeated HTTP 429 responses (10 of the queries failed).
+
+**Re-check of rows rejected only for missing code (A64 could change their verdict):**
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 13r | Kuhn et al., "Efficient Unsupervised Shortcut Learning Detection and Mitigation in Transformers", ICCV 2025 (arXiv 2501.00942v2, read in full incl. supplement) | rejected (A64) | > 3 unstated details: which 2 × 2,000 ISIC images; the 10 "artificially generated" malignant-with-bandage training images; the test images were made by hand in GIMP from Replicate cut-outs (no reproducible rule); fine-tuning settings chosen by Optuna and not reported; KNN k, M, λ1–3 of Eq. 5 |
+| 57 | Yang, Akhtar, Jiang, Mian, "Attribution-Guided Model Rectification of Unreliable Neural Network Behaviors", CVPR 2026 (arXiv 2603.15656 + CVF supplement, read) | rejected (A64) | Table 6 (ISIC) = one model, no seeds/SD ("n=10" = cleansed images, not seeds); cleansed images made by hand ("covering the patches with skin tissue", App. 10) and not released; data = Rieger et al.'s ISIC setting, not rebuildable (row 41); no code |
+| 58 | Enouen & Galhotra, "Debugging Concept Bottleneck Models through Removal and Retraining" (CBDebug), ICLR 2026 (arXiv 2509.21385v2, read; code ericenouen/cbdebug @ 3808f71, unchanged since 2025-09-29) | rejected (A64) | ISIC row (Table 2, 58.0 ± 11.6 AUROC; DISC's trap sets) has > 3 unstated details: the spurious-concept set removed by GPT-3.5-turbo for ISIC (prompt task description for ISIC not given, concepts not listed); how 3 seeds map onto the 5 trap-set splits; CAV vs BioMedCLIP text concept vectors; ISIC concept-bank images for the Mixup step |
+
+**New papers:**
+
+| # | paper | verdict | reason (one line) |
+|---|---|---|---|
+| 59 | Jia, Zhang, Xu, Fan, "Artifact-aware Prompt Learning for Domain Generalization" (APDG), MICCAI 2026 (paper 4954, read in full) | rejected | Table 1 single numbers, no seeds/SD; no code; > 3 unstated details (λ, β, τ, validation split, "standard" augmentation, mask-MLP width, how the two branches are combined at inference, assignment of multi-artifact images to the five domains) |
+| 60 | Won et al., "SpurBreast", MICCAI 2025 | rejected | dataset paper (breast MRI), no mitigation method (also dropped in A28) |
+| 61 | Lin et al., "Enhancing Soft Tissue Sarcoma Classification by Mitigating Patient-Specific Bias in WSI", MICCAI 2025 | rejected | patient/site bias (not an artifact); private STS cohorts; no code |
+| 62 | Corbetta et al., "Beyond Clean Test Sets: Spurious Correlations in Medical VLMs …", MICCAI 2026 | excluded | = valecorbetta/framework_for_vlm_eval (A63 screened list); evaluation framework; mammography part is X-ray |
+| 63 | "CIPHER: Causal Intervention Pathways for Healthcare Equity and Robustness", MICCAI 2026 | rejected | demographic (sensitive-attribute) bias; CheXpert/MIMIC part is X-ray |
+| 64 | "SmartStu" adversarial distillation of pathology foundation models, MICCAI 2026 (paper 0753) | rejected | site / nuisance confounding in WSI foundation-model distillation (TCGA-scale data, does not fit); no artifact with a location |
+| 65 | Fournel et al., "Are Foundational Models Less Biased Than Specialized Models? An Ultrasound Study", MICCAI 2026 | rejected | bias analysis, not a mitigation method; private data |
+| 66 | Lu, Chai, Wang, "Mitigating Spurious Correlations in Zero-Shot Multimodal Models", ICLR 2025 | excluded | = lu876/TIE (A63 screened list) |
+| 67 | Mulchandani & Kim, "Severing Spurious Correlations with Data Pruning", ICLR 2025 (arXiv 2503.18258) | rejected | no medical experiment |
+| 68 | De Santis et al., "Learning Concept Bottleneck Models from Mechanistic Explanations", ICLR 2026 (arXiv 2603.07343) | rejected | interpretability (CBM accuracy on ISIC 2018), not shortcut mitigation |
+| 69 | Anthony et al., "The Invisible Gorilla Effect in Out-of-distribution Detection", CVPR 2026 (arXiv 2602.20068) | rejected | OOD artefact detection, not mitigation of a classifier's shortcut; our arms do not apply |
+| 70 | Li, Kumar, Pathak, "Generative Classifiers Avoid Shortcut Solutions", ICLR 2025 (row 55 re-checked: code and disk no longer block) | rejected | compute: "models can be trained on a single GPU in 2-3 days" (diffusion classifier), several runs far above US$8; Camelyon17 = hospital shift, not an artifact |
+| 71 | Hierarchical-ambiguity DRO (ICLR 2026, arXiv 2510.02818); NeuronTune (ICML 2025); DDB (ICCV 2025); Gradient Extrapolation (ICCV 2025); Project-Probe-Aggregate (CVPR 2025); Let Samples Speak (CVPR 2025); ALIGN (AAAI 2025); Black Sheep (ICLR 2025) | rejected | full texts grepped: no medical experiment |
+| 72 | Hao et al., AIRL, "Artifact-invariant representation learning for shortcut-robust histopathology image classification" (row in the 2026-12-02 microscopy table) | rejected | venue = Pattern Recognition Letters (vol. 211, 2027), not an A64 venue |
+| 73 | "FLEX: knowledge-guided adaptation of pathology foundation models", Nature Communications 16:11485 (2025) | rejected | site-specific signatures (no location; ROI arms do not apply); TCGA WSI cohorts do not fit 31 GB |
+| 74 | SCORE (arXiv 2605.13340v2); Müller & Berens (arXiv 2602.18502v1) | watch list | still preprints (no venue found 2026-12-03) |
+| 75 | Echo-DM (ultrasound marker removal) | rejected (UNVERIFIED venue) | no venue or code found |
+
+**P12b: no eligible target (A64).** Nothing registered, downloaded or run for P12b. Closest: CBDebug (ISIC trap sets; fails the
+unstated-details limit) and APDG (dermoscopy artifacts as domains; no SD and > 3 unstated details).
+
+## 2026-12-03, P12c (A65)
+
+A65 + addendum (steps: 1 = seeds / SD not required; 2 = + 2024; 3 = + any peer-reviewed journal or main-track conference;
+X-ray, peer review, artifact (not demographic) shortcut, TABLE number, open data that fits, ≤ 3 unstated details never loosened).
+The search stops at the first step with an eligible paper.
+
+### Step 1 (seeds / SD not required)
+
+**Re-screen of rows rejected only for the seeds / SD rule:**
+
+| # | paper | verdict (step 1) | reason (one line) |
+|---|---|---|---|
+| 32 | Pahde, Dreyer, Weber, Weckbecker, Anders, Wiegand, Samek, Lapuschkin, "Navigating Neural Space: Revisiting Concept Activation Vectors to Overcome Directional Divergence" (pattern-CAV), ICLR 2025 (arXiv 2202.03482v3, read in full; code github.com/frederikpahde/pattern-cav @ 4b6ac06, read, not run) | **ELIGIBLE (step 1) → chosen** | Row 32's only failed eligibility rule was "one model per setting" (seeds / SD), loosened at step 1. Its other notes are not eligibility rules: (i) "ISIC real columns barely move" holds for the *real* (band-aid) column, but the *controlled* ISIC column (timestamp shortcut) separates methods well beyond 0.05 (biased accuracy VGG-16 0.28 → 0.69, EfficientNet-B0 0.55 → 0.72); (ii) "same RR-ClArC family as P2 / P7" — A63 excludes those papers, not the method family; (iii) the Bone Age column is X-ray and is not used. **Decision recorded for the author** (can be overruled). |
+| 15 | BIIGMA-Net, MICCAI 2025 | rejected (step 1) | also rejected for an unreleased random split, no validation split (test-chosen configuration) and no shortcut test set |
+| 57 | Yang et al., CVPR 2026 | rejected (step 1) | also hand-made cleansed images and a non-rebuildable data setting |
+| 59 | APDG, MICCAI 2026 | rejected (step 1) | also > 3 unstated details |
+
+**New search at step 1:** the P12b search (above) covers the same window and venues; it found no further paper rejected only for
+seeds / SD. Steps 2 and 3 are not opened (A65: stop at the first step with an eligible paper).
+
+### Scorecard — #32 pattern-CAV, ISIC 2019 controlled ("timestamp" Clever-Hans artifact), RR-ClArC with pattern-CAV
+- **Target cells:** Table 1 / Table 8 (controlled ISIC 2019, 8 classes, test = 10 % of the 25,331 images, accuracy on the
+  **biased** test set where the timestamp is inserted into every test image): RR-ClArC (Pattern) **VGG-16 0.69, EfficientNet-B0
+  0.72** (Table 1 and 8), **ResNet-18 0.66** (Table 8); Vanilla (benchmark check) 0.28 / 0.55 / 0.43, clean 0.82 / 0.87 / 0.84.
+  One model per cell; the ± of Table 8 (0.01) are test-sample standard errors, not seeds.
+- **Relevance 4:** a localized artifact (a date-time string drawn near one of the four image corners, `insert_artifact_ch_time`,
+  20-px padding, ±3° rotation) in 1 % of MEL training images — the outside-ROI case of the thesis; RR-ClArC uses the artifact
+  labels (which training images carry it) → arms a, b, d are information-matched (A45); arm c reported.
+- **Reproducibility risk 4 (low-moderate):** training + correction + evaluation code released; **the trained Vanilla models for
+  this benchmark are released** (Google Drive folder in the README: `checkpoint_{vgg16,resnet18,efficientnet_b0}_isic_attacked_ch_time.pth`,
+  2024-02-02), so only the 10-epoch correction is re-run, as in P7 (same code lineage, reproduced on all three architectures; P7's
+  `signal` CAV is the pattern-CAV). Code ≠ paper: training generator `p_artifact 0.0` and 150 epochs vs the paper's 1 % and 300
+  (irrelevant: released checkpoints); correction lr in code (ResNet-18 SGD 5e-4, EfficientNet-B0 Adam 1e-4) vs the paper's
+  "initial training LR / 10" (5e-5 for both; paper wins); λ generator grid {1e5} vs Table 7's selected λ (paper wins); layer
+  "one of the last three Conv layers" (unstated). No issues, no forks, no reproduction found.
+- **Venue 5** (ICLR 2025). **Benchmark fit 4:** ISIC 2019 (CC BY-NC, S3 links in the README, ≈ 9.1 GB) fits 31 GB; lesion ROIs by
+  the A39 recipe need HAM10000 and ISIC 2018 Task 1 masks (small). **Compute 5:** corrections only (10 epochs × 3 architectures ×
+  5 runs) + arms. **Labels:** artifact labels (no oracle information beyond what arms a, b, d use; A65 ranking addition satisfied).
