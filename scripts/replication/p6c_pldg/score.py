@@ -18,12 +18,15 @@ def score(ckpt, csv, imfolder):
     alg = algorithms.get_algorithm_class(c["args"]["algorithm"])(c["model_input_shape"], c["model_num_classes"], 5, c["model_hparams"])
     alg.load_state_dict(c["model_dict"]); alg.to("cuda").eval()
     df = pd.read_csv(csv)
-    ld = FastDataLoader(dataset=datasets.MelanomaDataset(df=df, imfolder=imfolder), batch_size=128, num_workers=16)
-    ps = []
+    # a SEQUENTIAL loader: their FastDataLoader samples in random order (their eval_indomain stays correct because it collects the
+    # labels from the same batches, but per-image scores must follow the CSV's row order; P6b's scorer did the same)
+    ld = torch.utils.data.DataLoader(datasets.MelanomaDataset(df=df, imfolder=imfolder), batch_size=128, shuffle=False, num_workers=16)
+    ps, ys = [], []
     with torch.no_grad():
-        for x, _ in ld:
-            ps.append(torch.softmax(alg.predict(x.cuda()), 1)[:, 1].cpu())
+        for x, y in ld:
+            ps.append(torch.softmax(alg.predict(x.cuda()), 1)[:, 1].cpu()); ys.append(y)
     p = torch.cat(ps).numpy()
+    assert (torch.cat(ys).numpy() == df.label.values).all(), "scores not aligned with the CSV rows"
     return df, p, float(roc_auc_score(df.label.values, p))
 
 

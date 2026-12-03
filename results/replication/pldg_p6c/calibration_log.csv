@@ -1,0 +1,2 @@
+n,utc,c1_prompt,c2_cluster,c3_unit,seed,calib_auroc,published,abs_gap,best_val_auroc,validations,steps,hours,spend_usd_after,rule
+1,2026-12-03 23:26:38,own,global,pooled,0,0.7153,0.714,0.0013,0.9663,51,4300,1.432,0.708,"1: plain paper version (own prompt, global clustering, pooled unit) | re-scored ~23:50 UTC: the first score (0.5080) came from a scorer bug (random-order loader vs CSV row order; fixed; validated on val': 0.9663 = the trainer's logged value)"

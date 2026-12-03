@@ -2831,3 +2831,20 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   best clean-val, 15 ep.; calibration 0.131), pnu_spectral cfg 7 (same + A52 reference; 0.772), pnu_both uncalibrated (registered
   cfg 1). None reached (closest gaps 0.80, 0.20). P9c finals run after P6c.
 - **P6c spend clock starts 22:00:19 UTC** (US$15 cap). P9c spend at the switch ≈ US$1.4 (2.78 h).
+
+### 2026-12-03 23:55 UTC — P6c: scorer bug found and fixed; calibration REACHED at configuration 1; FROZEN before any test score
+- Configuration 1 (plain paper version: own-domain prompts, every image mixed, one-time clustering at epoch 5, global K-means,
+  pooled unit; seed 0) trained 51 validations (best val' ROC-AUC 0.9663 at epoch 29; 1.43 h). Its first calibration score, **0.5080,
+  was a scorer bug**: `score.py` used PLDG's `FastDataLoader`, which samples in random order, while the scores were paired with
+  the CSV's row order (P6b's scorer used a sequential loader for exactly this reason). Found because the same scorer gave 0.505 on
+  val', where the trainer logged 0.966. Fixed (sequential loader + an assertion that the batch labels equal the CSV labels), the fix
+  reproduces the trainer's val' AUROC exactly (0.9663), and configuration 1 was re-scored on the calibration set: **0.7153 vs 0.714
+  (gap 0.0013)**. The invalid score file is kept as `calib_scores_INVALID_misaligned.csv.gz` (machine only); the log row says so.
+- Because of the bug the driver had started configuration 2 (C1 = mixture prompt); it was stopped **unscored** (≈ 25 min of GPU) when
+  the corrected score was known. **Registered rule: stop at the first configuration within 0.02 → calibration ends at configuration
+  1, "reached" (within 0.05).** Frozen (`results/replication/pldg_p6c/frozen.json`): C1 own prompt, C2 global clustering, C3 pooled
+  unit — i.e. the paper version with no knob moved.
+- **Caveat for the test (stated with the result):** the calibration set's artifact–label correlations are about half as strong as
+  `test_bias_1_1`'s, so the calibration AUROC is likely optimistic for the test.
+- Next: final seeds 0–4 on split 1 (train_bias_1_1, val_bias_1_1), each scored once on test_bias_1_1 and test_bias_0_1; futility
+  (A59) if seed 0 < 0.464. ≈ 1.5 h per seed → ≈ 7.5 h, ≈ US$3.7. P6c spend so far US$0.73.

@@ -1,0 +1,12 @@
+{
+ "cfg": {
+  "c1": "own",
+  "c2": "global",
+  "c3": "pooled"
+ },
+ "config_n": 1,
+ "calib_auroc": 0.7153,
+ "abs_gap": 0.0013000000000000789,
+ "reached": true,
+ "n_configurations": 1
+}
