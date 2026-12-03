@@ -1,0 +1,113 @@
+{
+ "annotated": 9083,
+ "of": 10015,
+ "annotated_by_class": {
+  "akiec": 130,
+  "bcc": 0,
+  "bkl": 1099,
+  "df": 115,
+  "mel": 892,
+  "nv": 6705,
+  "vasc": 142
+ },
+ "n_by_class": {
+  "akiec": 327,
+  "bcc": 514,
+  "bkl": 1099,
+  "df": 115,
+  "mel": 1113,
+  "nv": 6705,
+  "vasc": 142
+ },
+ "dark_corner": {
+  "train_fit_with": {
+   "akiec": 11,
+   "bcc": 0,
+   "bkl": 266,
+   "df": 21,
+   "mel": 160,
+   "nv": 674,
+   "vasc": 41
+  },
+  "test_with": 324,
+  "test_without": 1484
+ },
+ "hair": {
+  "train_fit_with": {
+   "akiec": 30,
+   "bcc": 0,
+   "bkl": 330,
+   "df": 39,
+   "mel": 265,
+   "nv": 2576,
+   "vasc": 39
+  },
+  "test_with": 917,
+  "test_without": 891
+ },
+ "gel_border": {
+  "train_fit_with": {
+   "akiec": 2,
+   "bcc": 0,
+   "bkl": 2,
+   "df": 0,
+   "mel": 1,
+   "nv": 23,
+   "vasc": 1
+  },
+  "test_with": 8,
+  "test_without": 1800
+ },
+ "gel_bubble": {
+  "train_fit_with": {
+   "akiec": 35,
+   "bcc": 0,
+   "bkl": 228,
+   "df": 32,
+   "mel": 201,
+   "nv": 905,
+   "vasc": 17
+  },
+  "test_with": 369,
+  "test_without": 1439
+ },
+ "ruler": {
+  "train_fit_with": {
+   "akiec": 4,
+   "bcc": 0,
+   "bkl": 84,
+   "df": 14,
+   "mel": 128,
+   "nv": 287,
+   "vasc": 7
+  },
+  "test_with": 128,
+  "test_without": 1680
+ },
+ "ink": {
+  "train_fit_with": {
+   "akiec": 0,
+   "bcc": 0,
+   "bkl": 1,
+   "df": 0,
+   "mel": 1,
+   "nv": 12,
+   "vasc": 1
+  },
+  "test_with": 2,
+  "test_without": 1806
+ },
+ "patches": {
+  "train_fit_with": {
+   "akiec": 0,
+   "bcc": 0,
+   "bkl": 0,
+   "df": 0,
+   "mel": 0,
+   "nv": 0,
+   "vasc": 0
+  },
+  "test_with": 0,
+  "test_without": 1808
+ }
+}

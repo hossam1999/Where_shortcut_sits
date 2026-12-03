@@ -2688,3 +2688,14 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   if > 0.05 from 0.8220, re-open batch × select for the method in A's order, then batch 8; stop at the first within 0.02 or at 20
   configurations in total; freeze the closest. Log: `results/replication/biigma/calibration_log.csv`.
 - Spend: **US$.086** so far (P13 clock).
+
+### 2026-12-03 19:03 UTC — P13 machine: artifact flags (factual specification of A41 for HAM10000; before any arm result)
+- Bissoto's `isic_inferred_wocarcinoma.csv` covers **9,083 / 10,015** HAM10000 images: **bcc 0 / 514** (the file excludes
+  carcinoma), akiec 130 / 327, all other classes fully. Unannotated images are excluded from the δ estimates (never relabelled).
+- A41's rule ("≥ 3 fit images with and without the flag in every class") would admit no flag at all, because bcc has no annotated
+  image; it is applied over the classes that have annotated fit images (bcc cannot contribute a δ in any case). Flags used:
+  **dark corner, hair, gel bubble, ruler**; not used (too rare): gel border, ink, patches. The registered artifact-stratified test
+  analysis uses the same four (test with / without: dark corner 324 / 1,484; hair 917 / 891; gel bubble 369 / 1,439; ruler 128 / 1,680;
+  annotated test images 1,808 of 2,003). Summary: `results/replication/biigma/flags_summary.json`.
+- Arms b, c, ERM, "ROI masking alone" (DINOv2 features) and arm d (EfficientNet-B0, A20, seed 1234) are computed now, alongside
+  calibration; their heads are selected on `train_val` only. Arm a waits for the final BIIGMA-Net runs.
