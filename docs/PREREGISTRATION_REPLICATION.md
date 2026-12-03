@@ -1974,3 +1974,80 @@ Disclosed with every P9c result.
   - pnu_both (≤ 7): as pnu_spectral.
   This replaces the addendum-1 order (the released block first, following the toy check). The freeze rule (closest per setting),
   "reached" (within 0.05), final runs, futility, gate and comparison are unchanged.
+
+**A63-P6c (2026-12-03 ~20:50 UTC by the P9c/P6c machine's clock; P6c = PLDG (IEEE TMI 2025), calibrated paper-version
+re-implementation under A69 / A68; registered BEFORE any P6c download, environment build, calibration run or score; author's
+decision of 2026-12-03 (STATUS): CPU-side preparation may overlap the P9c GPU runs, no P6c GPU run before P9c is pushed).** Seen
+before this registration: every registered P6 / P6b result (`docs/REPLICATION_RESULTS.md` P6, P6b; `results/replication/pldg/`,
+including the gap investigation, diagnostics, A58), the PLDG paper (arXiv 2401.03002 v1, Sec. III and IV-A / IV-E) and the code
+@ `1dd9999` as described in `third_party/pldg/SOURCE.md` (not run on this machine). No P6c number exists. **Label everywhere:
+"calibrated paper-version re-implementation".** **Disclosure (A69), stated with every P6c result:** decided after PLDG failed to
+reproduce from its released code (A56; bias-1 mean 0.595 vs 0.714) and after our arms' scores on `test_bias_1_1` were known; the
+arms are not re-run or re-tuned (committed per-image scores); calibration can only move PLDG toward its published value.
+- **Target (as A44):** PLDG Fig. 8, bias 1: **0.714** (ERM 65.3 digitised + 6.13; ±≈0.005 digitisation). Only bias 1 (A69 names
+  `test_bias_1_1`). Benchmark check: the committed P6 / P6b ERM (0.668 vs Fig. 8's 0.653) — not re-run.
+- **Implementation route (A69 / A64: "the released code used only to settle details the paper leaves open"):** PLDG's method is
+  large (ViT-B/16, prompt generator, adapter, Eq. 7 losses); the **released method code @ `1dd9999` is used for every detail the
+  paper describes and the code implements as described** (P6b's port, `third_party/pldg/paths_port.patch`), and **every paper-code
+  difference is changed to the paper** in a separate patch (`third_party/pldg/p6c_paper_version.patch`, scripts and tests in
+  `scripts/replication/p6c_pldg/`), each change unit-tested against the paper's text / equation. Paper-version items (fixed):
+  (P1, A55 (a)) **each domain prompt sees its own pseudo-domain's images** (Eq. 2–3: "each prompt P^m becomes a domain expert only
+  responsible for the images from its own domain"): the prompt of a row is chosen from that row's own pseudo-domain, never by loader
+  order; (P2, A55 (b)) **every image in the batch is mixed** with an image of a different pseudo-domain (p. 4: "a mixing operation is
+  applied to every image in each batch … randomly selecting two images from different domains"): each image x_i^k is paired with a
+  uniformly drawn image of another pseudo-domain of the same batch (drawn with replacement, so no image is mixed with itself), λ as
+  the code (Beta as their `mixup` hparam); (P3) **one-time clustering at epoch 5** (p. 4 "one-time … in the early epochs"; p. 9 "we
+  chose to cluster the CLS token from the layer 1 in epoch 5"), not the code's epochs 0 and 10; before epoch 5 training uses the
+  code's initial assignment (the clustering pass at the start, which the released trainer needs to build its loader) — i.e. the
+  epoch-0 clustering is kept only as the start-up assignment and the epoch-10 re-clustering is removed; (P4) CLS token of encoder
+  block 1, K-means, 4 pseudo-domains (p. 4, Fig. 4b; = code). Everything else as P6b (A44 / A49 / A53 / A54): ViT-B/16 ImageNet,
+  AdamW lr 5e-6 / lr_classifier 5e-5 / wd 1e-2 / wd_classifier 1e-2 / lr_prompt 1e-3 / lr_project 1e-4, batch 130, prompt length
+  4, 100 epochs, patience 22 on `val_bias_1_1` ROC-AUC, best-validation checkpoint (`>=`), EPVT's training transform, fp32 without
+  mixed precision or TF32 changes (A54), Bissoto split 1.
+- **Calibration knobs (≤ 6 configurations; A69: details neither paper nor code fixes, plus listed paper-code items):**
+  (C1) **prompt of a mixed image** — the paper says each prompt serves its own domain's images but not which prompt a mixed image
+  x_mix = λx_i^k + (1 − λ)x_j^q receives (A55: ambiguous): {P^k of x_i (the λ-image's domain); the λ-mixture λP^k + (1 − λ)P^q};
+  (C2) **"within each class" clustering** (p. 3; the code clusters all images together; how per-class clusters become the 4
+  pseudo-domains is not stated): {one K-means over all images, K = 4 (code); K-means with K = 2 within each class (2 classes → 4
+  pseudo-domains)}; (C3) **epoch unit / sampler** — a listed paper-code item (the paper does not define an epoch; the released
+  trainer uses one pass over the pooled set, 95 steps at batch 130; the authors' trap-set trainer, recovered from their bytecode
+  (A58), uses EPVT's unit int(min |artifact domain| / 26) = 13 steps with class-balanced sampling and a 105-epoch cap): {pooled
+  (A44); trap-bytecode (A58 protocol)}. Not calibrated: every other setting.
+- **Calibration set (A69; no test image of split 1):** Bissoto split 2's bias-1 test set `test_bias_1_2` (built like
+  `test_bias_1_1`: the artifact–label correlation opposite to training), **minus every image in `test_bias_1_1` (checked by ISIC
+  image id)**; from the remainder, a stratified (label × artifact-flag pattern) random subset of size min(remainder, 1,854 = 15 % of
+  `train_bias_1_1`), seed 0. **Calibration runs** train on `train_bias_1_1` minus the calibration images and select on
+  `val_bias_1_1` minus the calibration images (both by image id), so no calibration image is seen in training or selection; the
+  final runs use split 1 unchanged. **Checks before any calibration run (reported):** (i) calibration ∩ `test_bias_1_1` = ∅ by id;
+  (ii) the calibration set's artifact–label correlation (per flag, phi coefficient) has the sign of `test_bias_1_1`'s and the
+  opposite sign of `train_bias_1_1`'s for every trap flag; if (ii) fails for any flag, the calibration set is not "built like
+  `test_bias_1_1`" and P6c stops before any calibration run ("calibration set not constructible"; reported). **Calibration score =
+  ROC-AUC on the calibration set** (one seed, 0).
+- **Calibration order (fixed; greedy one knob at a time; stop at the first within 0.02 of 0.714; ≤ 6):** 1 (C1 own prompt, C2
+  global, C3 pooled) = the plain paper version; 2 = best so far with C1 = mixture; 3 = best so far with C2 = per class; 4 = best so
+  far with C3 = trap-bytecode; 5 = best so far with the knob changed in the step that came closest flipped back and the next-closest
+  step's knob applied (i.e. the best two single changes combined); 6 = all three non-default values. A step that would repeat an
+  earlier configuration is skipped (no re-run). **Freeze** the configuration closest to 0.714 on the calibration set; recorded in
+  STATUS with its score before any test score. "Reached" = within 0.05.
+- **Final runs:** the frozen configuration, split 1 unchanged, **seeds 0–4**, each best-validation checkpoint scored **once** on
+  `test_bias_1_1` (6,181 images) and once on `test_bias_0_1` (clean check, reported, not gated); per-image scores saved.
+  **Futility (A59):** seed 0 < 0.464 (0.25 below 0.714) → seeds 1–4 skipped.
+- **Gate distance:** |5-seed mean − 0.714| against 0.05 and 0.03.
+- **Comparison (A69: formal only if calibration reached within 0.05; else descriptive):** the committed P6b arm scores
+  (`results/replication/pldg/scores_test.csv.gz`, bias 1: a = mask_cmc on P6b's PLDG networks, seeds 0–4; b, c, d = the committed
+  P6 scores), unchanged, vs P6c's 5 seeds on identical images; crossed seed × image bootstrap (`paired_bootstrap`, AUROC, 10,000),
+  arm a paired seed by seed, b, c, d with every seed; **Holm over 4 (A53)**; "beaten" = section 2; **arm c (U-MtE, label-free) is
+  the information-matched comparison (A45)**; a, b, d use artifact labels. The A50 published-value comparison stays beside.
+- **Unit tests (before any calibration run; `tests/test_p6c_pldg.py`):** P1 every row's prompt index = its own pseudo-domain (C1 =
+  own) or the λ-mixture of the two images' prompts (C1 = mixture); P2 every image is mixed with an image of a different pseudo-domain
+  (0 self-pairs, 0 same-domain pairs) and the mixup labels follow the pairs; P3 clustering runs exactly once after start-up, at
+  epoch 5 in the configured unit; C2 per-class clustering gives 2 clusters per class and 4 pseudo-domains in total; C3 epoch length
+  (95 / 13 steps) and class-balanced sampling (empirical class ratio ≈ 0.5 over 2,000 draws); calibration-set checks (i) and (ii);
+  the port + patch leave the EPVT-shared components unchanged (transform outputs equal on fixed images). No toy check is registered
+  for PLDG (it has no localisation step whose answer a toy could fix); the unit tests stand for it.
+- **Not done:** bias 0.9, other splits, OOD datasets; no re-run of ERM, EPVT or any arm; no other knob.
+- **Budget: US$15** (A69), spend clock from the moment P9c is pushed (P6c CPU-side preparation before that is counted in P9c's
+  clock, conservatively). Step time is measured on this machine (RTX 4090) before the first calibration run; projection in STATUS.
+  If the projected cost of the remaining planned runs would exceed the cap: calibration configurations are cut first (the order
+  above is kept, later steps dropped; reported as "skipped (budget)"), never the five final seeds or the single scoring of each; if
+  even 1 calibration configuration + 5 final seeds cannot fit, P6c stops before any final run and reports why.
