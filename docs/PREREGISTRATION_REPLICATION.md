@@ -1515,3 +1515,33 @@ stopped before its first epoch ended (no validation or test value was computed o
 2022 Workshops) is a 2022 paper, so it no longer meets the author's added restriction; it is withdrawn, not changed. The screen
 continues with papers published in 2025 or 2026 on non-X-ray medical images; a new target, if any, is registered as A63-P12b
 before any download, build, run or score. The 512-px image copy and the port of A63-P12 stay on disk unused (rebuildable).
+
+**A64 (2026-12-03; P12b: eligibility widened to papers WITHOUT released code, re-implemented from the paper; author's decision;
+recorded after the A63 screen found no eligible target and before any P12b registration, download, run or score).** No P12 or
+P12b number exists. **Disclosure:** the eligibility rule was widened after a screen found no target; it changes which paper may
+be chosen, never how a chosen paper is judged.
+- **Eligible (replaces A63's first bullet for P12b):** published **2025 or later** at a **strong venue** = MICCAI (main track),
+  IPMI, Medical Image Analysis, IEEE TMI, Nature / Nature Communications / Nature Machine Intelligence / npj Digital Medicine,
+  Lancet Digital Health, NeurIPS, ICML, ICLR, CVPR, ICCV, ECCV, AAAI (no workshops, no preprints); a mitigation method for
+  shortcuts / spurious correlations / artifacts on **non-X-ray** medical images (author's restriction of 2026-12-01); a TABLE
+  number with seeds or SD; data under an open licence or already on the machine, fitting its disk; not excluded by A63.
+  **Released code is no longer required.**
+- **Re-implementation (when no training code is released):** eligible only if the paper (main text + supplement) specifies the
+  method fully: loss / algorithm equations, architecture and initialisation, optimiser, learning rate, batch size, epochs or
+  steps, model selection, data splits (or a reproducible rule) and preprocessing. Every detail the paper does not state is listed
+  in the registration with the value chosen **before any run** (rule: the value of the code base the paper says it builds on,
+  else the most common default, never a value chosen by trying); more than 3 unstated details that could plausibly move the
+  target → not eligible. Released partial code (e.g. a model file) is used where it exists.
+- **Implementation checks before the gate:** unit tests of the loss / algorithm against the paper's equations (and a toy case
+  with a known answer where possible); the paper's own baseline row (ERM or equivalent) is re-run with the same pipeline as a
+  **benchmark check**: if it misses its published value by more than 0.05, the pipeline does not match the paper → P12b is
+  reported as "not reproducible from the paper (benchmark check failed)", second-tier, and the comparison is descriptive.
+- **Wording of outcomes:** gate passed → "reproduced from the paper (our re-implementation)", formal comparison exactly as
+  A63; gate failed with the benchmark check passed → "our re-implementation did not reach the published value" (never "the
+  paper does not reproduce"), second-tier. Our re-implementation is released with the code.
+- **Preference order:** released training code > partial code > paper only, at equal relevance.
+- **Unchanged from A63:** registration (as A63-P12b) committed and pushed before any download, build, run or score; gate 0.05
+  (also 0.03); seeds as the paper states, else 5; futility (A59); information-matched arms; label-independent ROI (A51); crossed
+  bootstrap; Holm; "beaten"; "no target" is a valid outcome.
+- **Budget:** US$8 for P12b including search, implementation and idle time (re-implementation takes machine time). Screening
+  ≤ 3 h; implementation and checks ≤ 8 h, else stop and report.
