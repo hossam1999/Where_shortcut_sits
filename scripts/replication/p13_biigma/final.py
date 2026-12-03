@@ -15,10 +15,15 @@ FUTILITY = 0.8220 - 0.25
 
 
 def run(arch, cfg, seed, save):
+    import time
     tag = f"final_{arch}_seed{seed}"
     rj = RUNS / tag / "result.json"
+    lock = RUNS / f"{tag}.lock"
+    while lock.exists() and not rj.exists():          # another process is training this run (engineering-only parallelism)
+        time.sleep(60)
     if rj.exists():
         return json.load(open(rj))["result"]
+    RUNS.mkdir(parents=True, exist_ok=True); lock.write_text("running")
     cmd = [sys.executable, str(HERE / "train.py"), "--arch", arch, "--mode", "final", "--batch", str(cfg["batch"]),
            "--select", cfg["select"], "--cw", cfg["cw"], "--seed", str(seed), "--tag", tag]
     if arch == "biigma":
@@ -29,8 +34,15 @@ def run(arch, cfg, seed, save):
     out = subprocess.run(cmd, capture_output=True, text=True)
     Path(f"/workspace/logs/p13_{tag}.log").write_text(out.stdout + out.stderr)
     res = json.loads([l for l in out.stdout.splitlines() if l.startswith("RESULT ")][-1][7:])
+    lock.unlink(missing_ok=True)
     print("FINAL", json.dumps(res), flush=True)
     return res
+
+
+def baseline_only():
+    fr = json.load(open(RES / "calibration_frozen.json"))
+    for s in (0, 1, 2, 3, 4):
+        run("baseline", fr["frozen_pipeline"], s, False)
 
 
 def main():
@@ -53,4 +65,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    baseline_only() if sys.argv[1:] == ["baseline"] else main()
