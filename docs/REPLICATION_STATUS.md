@@ -2735,3 +2735,12 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - **Correction:** the registration entries say "~19:30 UTC"; by this machine's clock A63-P13 (`e5fbefe`) was pushed before 19:05.
   Order unchanged (registration before any download).
 - Spend: **US$.260** (P13 clock).
+
+### 2026-12-03 19:47 UTC — P13 machine: session usage limit reached; calibration left running unattended
+- The agent session hit its usage limit. **`calibrate.py` keeps running on the machine** (PID in `ps`; log
+  `/workspace/logs/p13_calibrate.log`; results appended to `results/replication/biigma/calibration_log.csv` on the machine, not yet
+  pushed beyond A1). It runs stage A then stage B under the fixed rules and stops by itself, writing `calibration_frozen.json`.
+- **Not yet done:** freeze record in STATUS; final runs (frozen BIIGMA-Net and Baseline, seeds 0–4, test scored once; `train.py
+  --mode final --save_model`); arm a features (`arms.py a`) and all arm heads (`arms.py heads`); gate, comparison, artifact-stratified
+  analysis; section P13 in `docs/REPLICATION_RESULTS.md`. No test score exists yet.
+- **Not** "P13 MACHINE DONE": do not destroy the machine if P13 is to be finished (data, caches and calibration runs live on it).
