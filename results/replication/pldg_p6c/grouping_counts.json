@@ -1,0 +1,36 @@
+{
+ "final": {
+  "train_csv": "/workspace/ext/bissoto/trap_sets/train_bias_1_1.csv",
+  "n_train_csv": 12359,
+  "n_grouped": 12359,
+  "counts": {
+   "clean/ben": 2921,
+   "clean/mel": 276,
+   "dark_corner/ben": 558,
+   "dark_corner/mel": 861,
+   "gel_bubble/ben": 925,
+   "gel_bubble/mel": 526,
+   "hair/ben": 5586,
+   "hair/mel": 356,
+   "ruler/ben": 119,
+   "ruler/mel": 231
+  }
+ },
+ "calib": {
+  "train_csv": "/workspace/data/p6c/train_prime_bias_1_1.csv",
+  "n_train_csv": 11279,
+  "n_grouped": 11279,
+  "counts": {
+   "clean/ben": 2759,
+   "clean/mel": 203,
+   "dark_corner/ben": 312,
+   "dark_corner/mel": 856,
+   "gel_bubble/ben": 683,
+   "gel_bubble/mel": 496,
+   "hair/ben": 5394,
+   "hair/mel": 269,
+   "ruler/ben": 77,
+   "ruler/mel": 230
+  }
+ }
+}

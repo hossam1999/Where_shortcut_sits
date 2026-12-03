@@ -1,0 +1,59 @@
+{
+ "n_test_bias_1_2": 6181,
+ "n_remainder": 1255,
+ "n_calibration": 1255,
+ "check_i_overlap_with_test_bias_1_1": 0,
+ "n_in_train_bias_1_1": 1080,
+ "n_in_val_bias_1_1": 175,
+ "phi": {
+  "dark_corner": {
+   "train_bias_1_1": 0.42712977913912487,
+   "test_bias_1_1": -0.4566075236473024,
+   "calibration": -0.2632647148585577
+  },
+  "hair": {
+   "train_bias_1_1": -0.288440970055144,
+   "test_bias_1_1": 0.3443585199775625,
+   "calibration": 0.16975745997983818
+  },
+  "gel_border": {
+   "train_bias_1_1": 0.10618541161955723,
+   "test_bias_1_1": -0.15166018433608744,
+   "calibration": -0.08815081571180021
+  },
+  "gel_bubble": {
+   "train_bias_1_1": 0.14693079291003255,
+   "test_bias_1_1": -0.08305549674344066,
+   "calibration": -0.017264492157612492
+  },
+  "ruler": {
+   "train_bias_1_1": 0.4861038883943554,
+   "test_bias_1_1": -0.3944657371015296,
+   "calibration": -0.19878150625200763
+  },
+  "ink": {
+   "train_bias_1_1": 0.11793622977099169,
+   "test_bias_1_1": -0.12139916431979819,
+   "calibration": 0.018987151047034218
+  },
+  "patches": {
+   "train_bias_1_1": -0.030825243080840437,
+   "test_bias_1_1": -0.06601854982445211,
+   "calibration": -0.0802335654822082
+  }
+ },
+ "check_ii_trap_flags": [
+  "dark_corner",
+  "hair",
+  "gel_bubble",
+  "ruler"
+ ],
+ "checks_pass": true,
+ "label_rate": {
+  "train_bias_1_1": 0.18205356420422364,
+  "test_bias_1_1": 0.18168581135738554,
+  "calibration": 0.18326693227091634
+ },
+ "n_train_prime": 11279,
+ "n_val_prime": 1884
+}

@@ -2773,3 +2773,24 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - P9c calibration continues on the GPU (ERM check pnu_spatial 0.0001 vs Table 1 0.02; config 1 union [0, 34, 45, 104] touches the
   "R" (34) and the "L" (45)). P6c: downloads (ISIC 2019 training images from the ISIC S3 bucket, Bissoto trap sets @ 54b20fb, PLDG @
   1dd9999), environment, calibration set + checks, patch and unit tests — CPU only; no P6c GPU run before P9c is pushed.
+
+### 2026-12-03 20:50 UTC — P9c/P6c machine heartbeat; P6c CPU-side preparation complete
+- **P9c calibration (pnu_spatial, calibration pool, seed 0):** ERM check 0.0001 (Table 1 0.02); config 1 (released block, D_y all,
+  best clean-val, 15 ep.) **0.131**, union [0, 34, 45, 104]; config 2 (… lowest clean-val) **0.003**, union [6, 34, 45, 248]; config 3
+  (last epoch) running. Target 0.93.
+- **P6c preparation (CPU only; no P6c GPU training, calibration or score):** ISIC 2019 training images (25,331 + metadata) from
+  `isic-archive.s3.amazonaws.com/challenges/2019/` (the old bucket address now redirects); Bissoto @ 54b20fb; PLDG @ 1dd9999 with
+  `paths_port.patch` + `p6c_sampler_weights.patch` (A58's sampler-weights argument); env `/workspace/envs/pldg` (Python 3.10.12,
+  torch 2.3.0+cu121, timm 0.4.12, numpy 1.26.4, scikit-learn 1.2.1, pandas 1.5.3, imbalanced-learn 0.10.1, wilds 2.0.0, OpenCV
+  4.10 headless, setuptools < 70 for TorchSnooper's `pkg_resources`).
+- **Calibration set (A63-P6c):** `test_bias_1_2` minus `test_bias_1_1` = **1,255 images** (< 1,854 → all used); check (i) overlap 0;
+  check (ii) PASS for the four trap flags (phi calibration / test_bias_1_1 / train_bias_1_1: dark corner −0.263 / −0.457 / +0.427,
+  hair +0.170 / +0.344 / −0.288, gel bubble −0.017 / −0.083 / +0.147, ruler −0.199 / −0.394 / +0.486). **Noted:** the calibration
+  set's correlations are about half as strong as the test's (an easier set), and 1,080 of its images are split-1 training images,
+  so train' (11,279) is more biased than the full split-1 training set (e.g. dark corner benign 558 → 312) and val' has 1,884
+  images. Ids and checks: `results/replication/pldg_p6c/calibration_set_{ids.csv,checks.json}`, `grouping_counts.json`.
+- **Unit tests 9/9 pass** (`tests/test_p6c_pldg.py`): P2 every image mixed with another pseudo-domain (0 self / same-domain pairs);
+  P1 / C1 prompts = own domain's (or λ-mixture) on the real algorithm, logits and Eq. 4 loss reproduced; C2 2 clusters per class;
+  P3 clustering at start-up + epoch 5 only; trainer differs from the ported released trainer only in marked P6c lines; balanced
+  sampling ≈ 0.5; calibration checks; epoch units 95 / 13. Two unit tests ran briefly on the GPU (ViT forward of 8 images).
+- Spend: ≈ US$0.80 (1.6 h × US$0.492/h).
