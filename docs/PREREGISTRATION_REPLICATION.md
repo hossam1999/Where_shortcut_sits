@@ -1674,3 +1674,25 @@ far duplicated earlier targets (A63-P12 = Bissoto 2022 benchmark; A63-P12c = P7'
   gate 0.05 (also 0.03); futility (A59); information-matched arms; label-independent ROI; crossed bootstrap; Holm; "beaten";
   "no eligible target" is a valid outcome.
 - **Budget:** US$8 for P12d (search, implementation, checks, runs, idle). Screening <= 3 h; implementation and checks <= 8 h.
+
+**A67 (2026-12-03; P12e: exploratory tier for re-implementation targets with up to 6 unstated details; author's decision;
+recorded AFTER the P12d screen reported no eligible target (A66) and BEFORE any P12e registration, download, run or score).**
+No P12-series number exists. **Disclosure:** this tier was added after the A66 screen came back empty; everything it yields is
+labelled EXPLORATORY in every table and sentence.
+- **Eligible:** exactly A66 (no released training code for the targeted table; 2024 or later; any peer-reviewed journal or
+  main-track conference; non-X-ray; artifact / acquisition shortcut; a TABLE number; open data that fit the disk; no
+  near-duplicates), except that **up to 6 unstated details** are allowed. Each must be fixable before any run by the A64 rule
+  (the default of the code base the paper says it builds on, else the most common default; never by trying values). A detail
+  with no such default (e.g. an unlisted LLM-chosen concept list, hand-edited images, an unreleased split that cannot be rebuilt)
+  makes the paper ineligible whatever the count.
+- **Ranking:** fewest unstated details first; then the A63 scorecard; strong venue (A64 list) breaks ties; methods using
+  information our arms cannot use rank lower (A65).
+- **Status: exploratory, descriptive only.** The gate is computed and reported (0.05, also 0.03) with the A64 benchmark check and
+  unit tests, but no outcome is a verdict: the wording is "our exploratory re-implementation (N unstated details) reached / did not
+  reach the published value"; the comparison of arms a-d is descriptive, no Holm verdict, and the word "beaten" is never used.
+  The number of unstated details and the value fixed for each are stated with every P12e result.
+- **Everything else as A63 / A64 / A66:** registration "A63-P12e" listing every unstated detail and the rule that fixed it, pushed
+  before any download, build, run or score; futility (A59); information-matched arms; label-independent ROI; crossed bootstrap;
+  "no eligible target" is a valid outcome.
+- **Budget:** what is left of the A66 US$8 (screening ≤ 1 h: re-rank the existing P12d screen first, new search only if nothing
+  qualifies; implementation and checks ≤ 8 h).
