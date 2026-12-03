@@ -2620,3 +2620,20 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   fitting the disk; ≤ 3 unstated details (counted per paper); near-duplicates of P1–P11, A63-P12, A63-P12c excluded.
 - **P12d spend clock from 16:21:57 UTC** (US$0.221/h conservative; billed US$0.105/h), budget US$8; screening ≤ 3 h (ends 19:22).
 - Machine unchanged: RTX 5060 Ti 16 GB, ≈ 31 GB free, no datasets; no PyTorch in /venv/main yet (the P12c install failed on a pin).
+
+### 2026-12-03 17:22 UTC — P12d machine: **P12d: no eligible target (A66)**; MACHINE DONE
+- Screen in `docs/CANDIDATE_SCREEN.md` "2026-12-03, P12d (A66)": re-screen of APDG, CBDebug, ASM, Yang, Boland, AIRL, BIIGMA-Net,
+  Pewton, R4, TDA, PruSC, Jin, MaskMedPaint, GRASP-PsONet and the workshop / preprint rows, each with its unstated-detail count; new
+  search over OpenAlex (84 queries, 3,398 works), Semantic Scholar (33 of 50 queries; HTTP 429), the CVPR 2026 index and targeted
+  web searches (rows 76–87). Every code-free candidate has > 3 unstated details or inaccessible / non-open data; every other
+  candidate releases its training code (excluded by A66), is a preprint / workshop, demographic, an analysis, or does not fit.
+- **Correction to row 37 (Pewton et al., CMPB 2024):** its code and split CSVs *are* released (mmu-dermatology-research/
+  dca_artifact_removal); the 2026-12-01 row said "code … none found".
+- Nothing registered, downloaded, built or run for P12d. Background search scripts stopped; only scratch files outside the repo.
+- **P12d spend: US$.223** (1.01 h × US$0.221/h, conservative; billed US$0.105/h) of US$8; bandwidth ≈ 0.
+- Open questions for the author: (1) **AIRL** (Hao et al., Pattern Recognition Letters 2026, doi 10.1016/j.patrec.2026.10.034): the
+  only lead that might pass A66 (venue admissible, NCT-CRC-HE-100K open, localized synthetic artifacts, no code found), but its full
+  text is unreachable from this machine (SSRN refuses, ScienceDirect bot wall). Supply the PDF to have it re-screened? (2) Accept
+  "no eligible target" for P12 overall (P12, P12b, P12d none; P12c withdrawn)?
+
+**MACHINE DONE - safe to destroy**

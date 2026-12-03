@@ -305,3 +305,58 @@ seeds / SD. Steps 2 and 3 are not opened (A65: stop at the first step with an el
 - **Venue 5** (ICLR 2025). **Benchmark fit 4:** ISIC 2019 (CC BY-NC, S3 links in the README, ≈ 9.1 GB) fits 31 GB; lesion ROIs by
   the A39 recipe need HAM10000 and ISIC 2018 Task 1 masks (small). **Compute 5:** corrections only (10 epochs × 3 architectures ×
   5 runs) + arms. **Labels:** artifact labels (no oracle information beyond what arms a, b, d use; A65 ranking addition satisfied).
+
+## 2026-12-03, P12d (A66)
+
+Screen by the P12d machine under A66: **no released training code for the targeted table** (re-implementation from the paper;
+a model file or partial code may be used); seeds / SD not required; 2024+; any peer-reviewed journal or main-track conference
+(no workshops, no preprints); **never loosened:** non-X-ray, artifact / acquisition shortcut (not demographic), a TABLE number,
+open data that fit (≈ 31 GB free), **≤ 3 unstated details that could move the target (counted below, "U = n")**; near-duplicates
+of P1–P11, A63-P12 and A63-P12c excluded. ≈ 1.1 h of machine time (16:22–17:30 UTC). Sources: the re-screen below; OpenAlex,
+84 queries (6 shortcut / spurious / artifact / Clever-Hans / confounding terms × 14 modalities: dermoscopy, skin lesion,
+ultrasound, endoscopy, colonoscopy, histopathology, whole-slide image, OCT, fundus, retina, MRI, CT, echocardiography), 2024+,
+3,398 works (1 query failed), titles filtered to non-preprint, non-X-ray shortcut / artifact / debiasing works (85 kept, read);
+Semantic Scholar bulk search (33 of 50 queries completed under HTTP 429; 11 further titles not in OpenAlex); the CVPR 2026
+open-access index; targeted web searches per modality (dermoscopy rulers / ink, ultrasound calipers / markers, histopathology pen
+marks, fundus / OCT / endoscopy overlays).
+
+**Re-screen of rows rejected only for missing code or for a rule A65 loosened:**
+
+| # | paper | code | U | verdict (A66) | reason (one line) |
+|---|---|---|---|---|---|
+| 59 | APDG, Jia et al., MICCAI 2026 | none | **≥ 8** | rejected | unstated: λ (Eq. 9), β (Eq. 7), τ (Eq. 10), validation split, "standard" augmentation, mask-MLP width, how the invariant and domain branches combine at inference, assignment of multi-artifact images to the 5 domains; Derm7pt (2 of 4 test columns) has no open licence |
+| 58 | CBDebug, Enouen & Galhotra, ICLR 2026 (ISIC row) | non-medical only | **≥ 4** | rejected | unstated: the ISIC concepts removed by GPT-3.5-turbo (and its ISIC task prompt), the 3 seeds ↔ 5 trap splits mapping, CAV vs BioMedCLIP text concept vectors, the ISIC concept images used for Mixup; the LLM step is not deterministic |
+| 13r | ASM, Kuhn et al., ICCV 2025 | notebook only (no training) | **≥ 5** | rejected | unstated: the 2 × 2,000 ISIC images, the 10 synthetic malignant-with-bandage training images, the hand-made GIMP test set (no rule), Optuna-chosen fine-tuning settings, KNN k / M / λ1–3 |
+| 57 | Yang et al., CVPR 2026 (Table 6, ISIC) | none | **≥ 3 + data** | rejected | hand-made cleansed images (not released), Rieger ISIC setting not rebuildable (row 41), class/sample counts of the edit set; data not obtainable as specified |
+| 17 | Boland, Tsaftaris, Dahdouh, MELBA 2025 (ISIC 2017, Table 3, ResNet-18) | none | **≥ 6** | rejected | unstated: synthetic square size / colour / coordinates, the benign down-sampling draw, the 5-fold assignment and seed, ImageNet pre-training, batch size, KD temperature and per-layer α_i (probe schedule also unclear); CheXpert columns are X-ray |
+| 72 | AIRL, Hao, Cai, Yang, Zhao, Liu, "Artifact-invariant representation learning for shortcut-robust histopathology image classification", Pattern Recognition Letters 2026 (doi 10.1016/j.patrec.2026.10.034; SSRN 6985085) | none found | **not countable** | rejected (UNVERIFIED) | venue now admissible; NCT-CRC-HE-100K (open) with synthetic multi-severity artifacts; reported severe-artifact balanced accuracy ERM 0.657 ± 0.047 → AIRL 0.934 ± 0.009 (from a citing page). **Full text unreachable from this machine** (SSRN closes the connection; ScienceDirect serves a bot wall; closed access), so the unstated details cannot be counted. Closest lead: re-screen if the author supplies the PDF |
+| 15 | BIIGMA-Net, MICCAI 2025 | released | – | excluded | A66: training code released |
+| 37 | Pewton et al., "Dermoscopic dark corner artifacts removal: Friend or foe?", Computer Methods and Programs in Biomedicine 244:107986 (2024) | released (mmu-dermatology-research/dca_artifact_removal: modules, notebooks, split CSVs) | – | excluded | A66: training code released (row 37's "code not found" is corrected) |
+| 41, 42, 35, 38 | R4 (TMLR 2025), TDA (AMCS 2025), PruSC (TMLR 2025), Jin & Ghassemi (CHIL 2025) | released | – | excluded | A66: training code released |
+| 16b | MaskMedPaint, ML4H 2024 Findings | partial notebooks | **≥ 3** | rejected | Findings = non-archival track (not main track); ISIC splits unreleased, Stable-Diffusion fine-tuning settings and mask sources unstated |
+| 27 | GRASP-PsONet, MICCAI 2025 | none | – | rejected | psoriasis data not public |
+| 56, 50 | Asaad et al. (EurIPS-W 2025); LCRReg (ICCVW 2025) | – | – | rejected | workshops |
+| 74, 19 | SCORE (arXiv 2605.13340v2); Müller & Berens (arXiv 2602.18502) | – | – | rejected | preprints |
+| 52 | CGP, "Causally Guided Gaussian Perturbations …" (arXiv 2509.26027) | – | – | rejected | preprint; Camelyon17 hospital shift |
+
+**New papers (2024+, any peer-reviewed venue):**
+
+| # | paper | code | U | verdict (A66) | reason (one line) |
+|---|---|---|---|---|---|
+| 76 | CUDE, "Causal Uncertainty-Decomposed Ensemble Learning for Confounding-Aware Skin Cancer Detection in Dermoscopic Images", Diagnostics 16 (2026) | released (drfaheem-007/CUDE_Git_Package: train_experts / train_fusion / train_svae) | – | excluded | A66: training code released |
+| 77 | BMR-Restormer, ultrasound marker removal, Computer Methods and Programs in Biomedicine (2026) | – | – | rejected | internal (non-public) data; target is restoration quality, classification is a side demonstration |
+| 78 | "Causal debiasing for unknown bias in histopathology — a colon cancer use case", PLoS ONE 2024 | released | – | excluded | survival prediction on private multi-site data; code released |
+| 79 | "Debiasing Ultrasound Video Learning via Motion-Aware State-Space Modeling" (listed as CVPR 2026 by OpenAlex) | – | – | rejected (UNVERIFIED) | not in the CVPR 2026 main-track open-access index (workshop / Findings likely); no DOI |
+| 80 | Elisha et al., "Concept-Guided Fine-Tuning: Steering ViTs away from Spurious Correlations …", CVPR 2026 | – | – | rejected | no medical experiment |
+| 81 | "Shift happens: a fairness-oriented framework for medical classification under hidden bias", IJCARS 2026 | – | – | rejected (UNVERIFIED) | closed access, no abstract available; fairness framing |
+| 82 | "Towards Bias-Free Teledermatology …" (ICCSIT 2025) | – | – | rejected | skin-tone (demographic) target; ISIC 2020 does not fit; federated partitions unstated |
+| 83 | BackMix, MICCAI 2024 (echocardiography) | – | – | rejected | TMED needs an access agreement; WASE proprietary |
+| 84 | Hospital-bias adversarial disentanglement for pathology FMs (MIDL 2026); language-mediated batch-effect embeddings (CVPR 2026 Findings); IAIC-MIL (JBHI 2026) | – | – | rejected | site / batch confounding in TCGA-scale WSI (does not fit; no artifact location; Findings track) |
+| 85 | BOUND-U, "Boundary-Based Debiasing for Dermatological Diagnosis with Curvature-Aware Unlearning", CCIS 2026 | – | – | rejected (UNVERIFIED) | not opened; framing suggests demographic debiasing; venue is a CCIS conference volume |
+| 86 | Analyses / audits, not mitigation methods: skull-stripping shortcuts (Insights into Imaging 2025), "risk of shortcutting" (Sci Rep 2024), shortcut estimation without external data (npj Digit Med 2024), deceptive bias in TCGA (PLOS Digit Health 2026), DermArtifactDB (Front Big Data 2026), visual-concept ranking of LMMs (PMLR 2026), thyroid case-level audit (BMC Med Imaging 2026), ISMRM 2025 abstracts | – | – | rejected | not a mitigation method with a target table (or conference abstract) |
+| 87 | Demographic: "Drop the shortcuts" (EBioMedicine 2024), photoacoustic sex bias (IJCARS 2025), skin-colour confounding in photoacoustics (Nat Commun 2026), fairness-aware melanoma (IJISRT 2026) | – | – | rejected | demographic, not artifact / acquisition |
+
+**P12d: no eligible target (A66).** No paper without released code is specified to ≤ 3 unstated details; the code-free
+candidates that are specified best still leave ≥ 6 (Boland) or ≥ 8 (APDG) open. **Closest lead: AIRL (Pattern Recognition Letters
+2026)** — admissible venue, open data, localized synthetic artifacts, no code found — whose full text could not be read from this
+machine; it can be re-screened if the author supplies the PDF. Nothing is registered, downloaded or run for P12d.
