@@ -1,0 +1,79 @@
+{
+ "label": "calibrated re-implementation",
+ "calibration_configurations": 6,
+ "calibration_reached_0.05": true,
+ "frozen_method": {
+  "tag": "B1",
+  "stage": "B",
+  "arch": "biigma",
+  "batch": 32,
+  "select": "last",
+  "cw": "dataset",
+  "aw": 256,
+  "seed": 0,
+  "epochs": 100,
+  "selected_epoch": 100,
+  "macro_f1": 0.7998,
+  "accuracy": 0.8827,
+  "macro_recall": 0.788,
+  "macro_precision": 0.8195,
+  "target": 0.822,
+  "abs_gap": 0.0222,
+  "minutes": 45.4
+ },
+ "frozen_pipeline": {
+  "tag": "A1",
+  "stage": "A",
+  "arch": "baseline",
+  "batch": "32",
+  "select": "last",
+  "cw": "dataset",
+  "aw": "",
+  "seed": "0",
+  "epochs": "100",
+  "selected_epoch": "100",
+  "macro_f1": "0.7834",
+  "accuracy": "0.871",
+  "macro_recall": "0.7613",
+  "macro_precision": "0.8164",
+  "target": "0.7256",
+  "abs_gap": "0.0578",
+  "minutes": "47.0"
+ },
+ "biigma": {
+  "n_seeds": 5,
+  "macro_f1_mean": 0.7862628500085428,
+  "macro_f1_sd": 0.016212434668387458,
+  "accuracy_mean": 0.8738891662506241,
+  "per_seed_macro_f1": [
+   0.7942,
+   0.8097,
+   0.7763,
+   0.7681,
+   0.7831
+  ],
+  "published_macro_f1": 0.822,
+  "published_accuracy": 0.8833,
+  "gap_macro_f1": -0.03573714999145716,
+  "within_0.05": true,
+  "within_0.03": false
+ },
+ "baseline": {
+  "n_seeds": 5,
+  "macro_f1_mean": 0.7999380785131751,
+  "macro_f1_sd": 0.020280819579684167,
+  "accuracy_mean": 0.8802795806290564,
+  "per_seed_macro_f1": [
+   0.8243,
+   0.7975,
+   0.7731,
+   0.7899,
+   0.8149
+  ],
+  "published_macro_f1": 0.7256,
+  "published_accuracy": 0.8431,
+  "gap_macro_f1": 0.07433807851317509,
+  "within_0.05": false,
+  "within_0.03": false
+ }
+}
