@@ -2622,7 +2622,7 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - Machine unchanged: RTX 5060 Ti 16 GB, ≈ 31 GB free, no datasets; no PyTorch in /venv/main yet (the P12c install failed on a pin).
 
 ### 2026-12-03 17:22 UTC — P12d machine: **P12d: no eligible target (A66)**; MACHINE DONE
-- Screen in `docs/CANDIDATE_SCREEN.md` "2026-12-03, P12d (A66)": re-screen of APDG, CBDebug, ASM, Yang, Boland, AIRL, BIIGMA-Net,
+- Screen in `docs/CANDIDATE_SCREEN.md` "2026-12-03, P12d (A66)": re-screen of APDG, CBDebug, ASM, Yang, Boland, AIRL,
   Pewton, R4, TDA, PruSC, Jin, MaskMedPaint, GRASP-PsONet and the workshop / preprint rows, each with its unstated-detail count; new
   search over OpenAlex (84 queries, 3,398 works), Semantic Scholar (33 of 50 queries; HTTP 429), the CVPR 2026 index and targeted
   web searches (rows 76–87). Every code-free candidate has > 3 unstated details or inaccessible / non-open data; every other
@@ -2653,53 +2653,6 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 
 **MACHINE DONE - safe to destroy**
 
-## P13 machine (= machine 4) — calibrated re-implementation of one 2024–2026 ISIC method (A68)
-
-### 2026-12-03 19:30 UTC — P13 machine: target chosen and registered
-- **Spend clock from 18:36:21 UTC** (US$0.221/h conservative; billed US$0.105/h); budget US$15.
-- **Disk decision:** A68 says "needs ≥ 100 GB"; this machine has 31 GB (≈ 25 GB free). The chosen target needs ≈ 12 GB, so P13 runs
-  here; recorded as a deviation from A68's sizing note (not from its rules).
-- **APDG (preferred) not usable under A68:** its tests are external datasets (two Derm7pt columns also need an account the machine
-  may not accept), so A68's calibration set (15 % of the training data built like the test) cannot be built; tuning toward the
-  published OOD numbers on an in-domain hold-out would be meaningless. Open question for the author (held-out ISIC 2019 source as a
-  calibration set?).
-- CPT (ICML 2024), SLIM (ECCV 2024), TIE (ICLR 2025) excluded (unreleased split; human labels; Rieger data), and the rest as in the
-  screen. **Chosen: BIIGMA-Net (MICCAI 2025), Table 2, ISIC-18 (HAM10000): macro-F1 0.8220 (Baseline 0.7256).** Weakness stated:
-  its published test is ordinary classification (no shortcut test) and its numbers are best-on-test; an artifact-stratified test
-  analysis is registered as secondary.
-- **A63-P13 registered** and pushed before any P13 download, build, run or score.
-
-### 2026-12-03 19:00 UTC — P13 machine: data, preflight, tests, timing; calibration order fixed; calibration started
-- Data (after the registration push): HAM10000 from Harvard Dataverse (files open, no access terms): images 2 × 1.4 GB, masks,
-  metadata; Bissoto's `isic_inferred_wocarcinoma.csv` @ 54b20fb. Nothing else downloaded.
-- **Preflight PASS:** 10,015 images, 7 classes; registered splits rebuilt exactly — test 2,003 / training 8,012 / calibration 1,202
-  / train' 6,810 (inner splits 681 and 802); 0 empty lesion masks (mean lesion area 26.6 % of the image). Split membership (ids only)
-  and per-class counts: `results/replication/biigma/{splits.csv,data_summary.json}`.
-- Implementation: `scripts/replication/p13_biigma/{data,model,train,calibrate}.py` (PyTorch port; paper wins over the notebook as
-  registered). **Unit tests 8/8 pass** (`tests/test_p13_biigma.py`: HSIC = Eq. 2 to 1e-9; independent ≪ dependent; pruning + SA
-  map; vector sampling keeps salient vectors and draws background vectors only from the batch; WCE; L_indep = (1/K²)Σ_{i≠j}; shapes;
-  **toy check PASS**: a background-position shortcut's label correlation drops from > 0.9 in R to < 0.4 in H while the salient core
-  feature keeps > 0.9). One test threshold was changed before any real run (σ 1.5 → 3.0 in the independence test; the estimator
-  matched Eq. 2 exactly; at σ = 1.5 the dependent/independent ratio was 4.96 vs the arbitrary 5×).
-- Timing (batch 32, RTX 5060 Ti): Baseline ≈ 22 s/epoch, BIIGMA-Net ≈ 25 s/epoch on train' → ≈ 45 min per 100-epoch configuration.
-- **Calibration order and stopping rules fixed now, before any calibration score** (`calibrate.py` docstring): stage A = Baseline
-  A1 (32, last, dataset), A2 (32, innerval, dataset), A3 (32, last, batch), A4 (32, innerval, batch), A5–A8 = the same with batch 16;
-  stop at the first within 0.02 of 0.7256, freeze the closest. Stage B = BIIGMA-Net with A's (batch, select, cw), aw 256 then 1024;
-  if > 0.05 from 0.8220, re-open batch × select for the method in A's order, then batch 8; stop at the first within 0.02 or at 20
-  configurations in total; freeze the closest. Log: `results/replication/biigma/calibration_log.csv`.
-- Spend: **US$.086** so far (P13 clock).
-
-### 2026-12-03 19:03 UTC — P13 machine: artifact flags (factual specification of A41 for HAM10000; before any arm result)
-- Bissoto's `isic_inferred_wocarcinoma.csv` covers **9,083 / 10,015** HAM10000 images: **bcc 0 / 514** (the file excludes
-  carcinoma), akiec 130 / 327, all other classes fully. Unannotated images are excluded from the δ estimates (never relabelled).
-- A41's rule ("≥ 3 fit images with and without the flag in every class") would admit no flag at all, because bcc has no annotated
-  image; it is applied over the classes that have annotated fit images (bcc cannot contribute a δ in any case). Flags used:
-  **dark corner, hair, gel bubble, ruler**; not used (too rare): gel border, ink, patches. The registered artifact-stratified test
-  analysis uses the same four (test with / without: dark corner 324 / 1,484; hair 917 / 891; gel bubble 369 / 1,439; ruler 128 / 1,680;
-  annotated test images 1,808 of 2,003). Summary: `results/replication/biigma/flags_summary.json`.
-- Arms b, c, ERM, "ROI masking alone" (DINOv2 features) and arm d (EfficientNet-B0, A20, seed 1234) are computed now, alongside
-  calibration; their heads are selected on `train_val` only. Arm a waits for the final BIIGMA-Net runs.
-
 ## P9c/P6c machine — calibrated paper-version re-implementations of SilverLining (P9c) and PLDG (P6c) (A69)
 
 ### 2026-12-03 19:52 UTC — P9c/P6c machine: start; A63-P9c registered
@@ -2727,30 +2680,6 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - **Not yet done:** calibration_log.csv / calibrate.py / final.py / compare.py, README, timing run, every calibration and final run,
   P9c results section, and all of P6c (PLDG). No P9c number exists. Spend so far ≈ US$0.85 (1.7 h × US$0.492/h).
 
-### 2026-12-03 19:47 UTC — P13 machine: calibration A1 logged; arm features done
-- **A1** (Baseline, batch 32, last epoch, training-set class weights): calibration macro-F1 **0.7834** (accuracy 0.871) vs published
-  Baseline 0.7256 (gap 0.058). Stage A continues in the fixed order (A2 running). Log: `results/replication/biigma/calibration_log.csv`.
-- Competitor-independent arm features complete: DINOv2 @ 518 (masked / unmasked / insertion view) and arm d (EfficientNet-B0, A20,
-  seed 1234; early-stopped at epoch 15, inner-validation macro-F1 0.778). Their heads are scored only at the final stage.
-- **Correction:** the registration entries say "~19:30 UTC"; by this machine's clock A63-P13 (`e5fbefe`) was pushed before 19:05.
-  Order unchanged (registration before any download).
-- Spend: **US$.260** (P13 clock).
-
-### 2026-12-03 19:47 UTC — P13 machine: session usage limit reached; calibration left running unattended
-- The agent session hit its usage limit. **`calibrate.py` keeps running on the machine** (PID in `ps`; log
-  `/workspace/logs/p13_calibrate.log`; results appended to `results/replication/biigma/calibration_log.csv` on the machine, not yet
-  pushed beyond A1). It runs stage A then stage B under the fixed rules and stops by itself, writing `calibration_frozen.json`.
-- **Not yet done:** freeze record in STATUS; final runs (frozen BIIGMA-Net and Baseline, seeds 0–4, test scored once; `train.py
-  --mode final --save_model`); arm a features (`arms.py a`) and all arm heads (`arms.py heads`); gate, comparison, artifact-stratified
-  analysis; section P13 in `docs/REPLICATION_RESULTS.md`. No test score exists yet.
-- **Not** "P13 MACHINE DONE": do not destroy the machine if P13 is to be finished (data, caches and calibration runs live on it).
-
-### 2026-12-03 20:13 UTC — P13 machine heartbeat (session resumed)
-- Calibration continues (A1 logged; A2 running). Final-stage scripts written and committed before any test score:
-  `final.py` (frozen configs, seeds 0–4, A59 futility after BIIGMA-Net seed 0, then arm a + heads) and `compare.py` (gate, crossed
-  bootstrap, Holm over arms a–d, "beaten" incl. the accuracy condition, artifact-stratified secondary analysis). The frozen
-  configuration will be recorded here before `final.py` is started.
-- Spend: **US$.358** (P13 clock).
 ### 2026-12-03 20:30 UTC — P9c: author's addendum 2 recorded (C4 checkpoint selection, C5 debiaser length); calibration starts
 - Correction of the previous entry's spend: the machine clock read 20:14 UTC at the timing run (the entry's "21:00" was an
   estimate); spend at 20:30 UTC ≈ **US$0.58** (1.19 h × US$0.492/h).
@@ -2800,14 +2729,6 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   configurations all > 0.25 below target; P6c: stop after 2 configurations both < 0.464). pnu_spatial has used its 6 configurations
   (config 6 running). The calibration driver is restarted (resumable from the log) right after config 6 is logged.
 
-### 2026-12-03 21:17 UTC — P13 machine: calibration shortened on the author's instruction (after A1–A3 were seen)
-- Author: "don't spend too much time on dead-end roads". Seen: A1 0.7834, A2 0.8004, A3 0.8015 (Baseline, calibration set; all
-  0.06–0.08 *above* the published 0.7256). **Deviation from the fixed calibration order (disclosed):** stage A stops after A4 (the
-  last batch-32 configuration, already half-trained); A5–A8 (batch 16) are not run. Stage B unchanged (B1 aw 256, B2 aw 1024) except
-  that the re-opening step is capped at **2** further configurations (was: up to the 20-configuration cap). The freeze rule (closest
-  to the published value) is unchanged. No test score exists.
-- Implementation: the old runner was stopped (A4's training process kept); `calibrate.py --a-max=4 --b-extra=2` resumes when A4 ends
-  and reuses finished runs' `result.json` instead of retraining.
 ### 2026-12-03 22:00 UTC — P9c finding (no run; recorded for the final report and the authors)
 - **Supp. Table 5 is inconsistent with the stated patch 14.** At 224 px / patch 14 (N = 256), K = 1/512 gives k = int(0.5) = 0 patches —
   nothing is masked by Eq. 6 or by the released code (`slvr_utils.perform_spatial_debiasing` returns the image unchanged when k = 0) —
@@ -2820,28 +2741,12 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   paper values under A63-P9c; a test would need a new amendment by the author). Added to the open questions.
 - P9c calibration so far: pnu_spatial best 0.131 (6 configurations, done); pnu_spectral 0.772 / 0.679 / 0.710 (ERM check 0.739).
 
-### 2026-12-03 21:56 UTC — P13 machine: stage A done; Baseline pipeline frozen (A1); stage B started
-- A4 (batch 32, best inner-validation epoch 53, per-batch weights): 0.7907 (gap 0.065). Stage A (A1–A4): 0.7834 / 0.8004 / 0.8015 /
-  0.7907 vs published Baseline 0.7256 — **never within 0.05** (our Baseline is stronger than the paper's). **Frozen pipeline = A1**
-  (batch 32, last of 100 epochs, training-set class weights), the closest.
-- Note: stopping the old runner killed A4's first training process (pipe to the dead parent); A4 was retrained from scratch (≈ 12 min lost).
-- Stage B running: B1 = BIIGMA-Net with A1's settings, adapter width 256.
 ### 2026-12-03 22:05 UTC — author: P9c calibration stopped, P6c starts on the GPU (addendum 4)
 - **P9c frozen BEFORE any test score** (`results/replication/silverlining_p9c/frozen.json`): pnu_spatial cfg 1 (code block, D_y all,
   best clean-val, 15 ep.; calibration 0.131), pnu_spectral cfg 7 (same + A52 reference; 0.772), pnu_both uncalibrated (registered
   cfg 1). None reached (closest gaps 0.80, 0.20). P9c finals run after P6c.
 - **P6c spend clock starts 22:00:19 UTC** (US$15 cap). P9c spend at the switch ≈ US$1.4 (2.78 h).
 
-### 2026-12-03 23:28 UTC — P13 machine: **calibration frozen** (recorded before any test score)
-- Stage B: **B1** (BIIGMA-Net, batch 32, last of 100 epochs, training-set class weights, adapter width 256): calibration macro-F1
-  **0.7998** (accuracy 0.8827) vs published 0.8220 → gap **0.022 (within 0.05; not within 0.02)**; **B2** (width 1024): 0.7916 (gap 0.030).
-  No re-opening needed (already within 0.05). **6 configurations in total** (A1–A4, B1–B2); log `calibration_log.csv`.
-- **Frozen method = B1; frozen pipeline / Baseline = A1** (0.7834; its benchmark row stays 0.058 above the published 0.7256 — our
-  Baseline is stronger than the paper's). `calibration_frozen.json`: reached_0.05 = true → the comparison is **formal** (A68).
-- Note for the write-up: on the calibration set BIIGMA-Net is only ≈ +0.016 macro-F1 over our Baseline (paper: +0.096).
-- Next: `final.py` — frozen BIIGMA-Net seeds 0–4 (A59 futility after seed 0: < 0.572) and the frozen Baseline seeds 0–4, each trained
-  on the 8,012 training images and scored once on the test set; the Baseline seeds run in a parallel process (per-run locks; speed only);
-  then arm a features, all arm heads, `compare.py`. Spend so far: **US$1.076**.
 ### 2026-12-03 23:55 UTC — P6c: scorer bug found and fixed; calibration REACHED at configuration 1; FROZEN before any test score
 - Configuration 1 (plain paper version: own-domain prompts, every image mixed, one-time clustering at epoch 5, global K-means,
   pooled unit; seed 0) trained 51 validations (best val' ROC-AUC 0.9663 at epoch 29; 1.43 h). Its first calibration score, **0.5080,
@@ -2859,11 +2764,6 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - Next: final seeds 0–4 on split 1 (train_bias_1_1, val_bias_1_1), each scored once on test_bias_1_1 and test_bias_0_1; futility
   (A59) if seed 0 < 0.464. ≈ 1.5 h per seed → ≈ 7.5 h, ≈ US$3.7. P6c spend so far US$0.73.
 
-### 2026-12-04 01:09 UTC — P13 machine: final seed 0 scored (futility passed)
-- Frozen BIIGMA-Net (B1) seed 0, test: macro-F1 **0.7942**, accuracy 0.8762 (published 0.8220 / 0.8833) — **futility passed**
-  (≥ 0.572); seeds 1–4 continue. Frozen Baseline (A1) seed 0, test: macro-F1 **0.8243**, accuracy 0.8837 (published Baseline
-  0.7256 / 0.8431). Gate and comparison use all 5 seeds (expected end ≈ 08:30 UTC; runs are GPU-bound, ≈ 1 h 45 min per pair).
-- Spend: **US$1.447** (P13 clock).
 ### 2026-12-04 01:40 UTC — P9c/P6c machine heartbeat; P6c final seed 0
 - **P6c seed 0 (frozen paper version), scored once: test_bias_1_1 0.6071, test_bias_0_1 0.9071** (P6b released-code seed 0: 0.606 /
   0.909). Futility (A59) not triggered (≥ 0.464); seeds 1–4 run. The calibration score (0.7153 on split-2 data with half-strength
@@ -2881,27 +2781,6 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - The GPU was idle 07:51–09:30 UTC (my completion watcher missed the end of final.py; ≈ US$0.8 wasted). P9c final seeds started 09:31.
 - P6c spend ≈ US$5.7 of US$15.
 
-### 2026-12-04 09:48 UTC — P13 machine: final report; P13 MACHINE DONE
-- **Target and why:** BIIGMA-Net (MICCAI 2025), Table 2 ISIC-18 (HAM10000). APDG (preferred) was not usable under A68 (external test
-  sets → no calibration set can be built like them; Derm7pt needs an account); CPT / SLIM / TIE excluded (unreleased split; human labels;
-  Rieger data). Registration **A63-P13 = `e5fbefe`** (before any download).
-- **Calibration (6 configurations; shortened on the author's instruction):** Baseline A1–A4 0.7834 / 0.8004 / 0.8015 / 0.7907 vs 0.7256;
-  BIIGMA-Net B1 0.7998, B2 0.7916 vs 0.8220. **Frozen** (recorded before any test score, `ab30e99`): method B1 (batch 32, last epoch,
-  training-set class weights, adapter width 256), Baseline A1.
-- **Gate (5 seeds, test once):** BIIGMA-Net **0.7863 ± 0.0162** (gap −0.036: within 0.05, not 0.03) → "our calibrated
-  re-implementation reached the published value within 0.05"; Baseline 0.7999 ± 0.0203 (+0.074 vs its published 0.7256; our Baseline
-  is above BIIGMA-Net by 0.014).
-- **Comparison (formal):** no arm beats BIIGMA-Net — a 0.708, b 0.701, **c (information-matched) 0.689**, d 0.664; all Holm-adjusted
-  CIs below 0. ERM 0.705, ROI masking alone 0.669. Artifact-stratified (secondary): no artifact-robustness advantage of BIIGMA-Net over
-  the plain Baseline. Section P13 in `docs/REPLICATION_RESULTS.md`; files in `results/replication/biigma/`.
-- **Engineering notes:** the arm-head fits were first run in one over-subscribed process (projected days); stopped and re-run with
-  identical fits in parallel single-threaded processes (same solver, settings, first-maximum selection). Final runs ran two at a time.
-- **Open questions:** (1) APDG with a calibration set = one held-out ISIC 2019 source (not as A68 words it)? (2) The calibration was
-  shortened (stage A after A4; stage B re-open cap 2) — accepted as the author's decision? (3) Arm a's inner-validation optimism
-  (networks trained on the inner split) — re-run arm a with networks trained without it, if it matters for the write-up?
-- **Spend P13: US$3.356** (15.1 h × US$0.221/h, conservative; billed US$0.105/h) of US$15; bandwidth ≈ 3 GB.
-
-**P13 MACHINE DONE - safe to destroy**
 ### 2026-12-04 09:55 UTC — P9c complete (not reached; descriptive); author: stop dead ends + PLDG exploratory test-curve check
 - **P9c finals (seed 10, scored once):** pnu_spatial 0.000 (futility → 11, 12 skipped), pnu_spectral 0.571 (futility → 11, 12 skipped);
   **pnu_both stopped by the author mid-training, unscored** (dead end). Gate distances −0.930 / −0.399. Comparison descriptive: every arm

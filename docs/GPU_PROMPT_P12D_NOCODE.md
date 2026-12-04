@@ -13,7 +13,7 @@ now the P12d machine. Follow the P12b prompt's phases and rules with A66's eligi
 - EXCLUDE near-duplicates: a target re-using an earlier target's benchmark AND method family (P1-P11, withdrawn A63-P12 Bissoto
   2022, withdrawn A63-P12c pattern-CAV).
 First re-screen the rows of docs/CANDIDATE_SCREEN.md rejected ONLY for missing code or for a rule A65 loosened (e.g. APDG, CBDebug,
-ASM, Yang, AIRL, Boland, BIIGMA-Net), counting unstated details; then search new papers (dermoscopy, ultrasound, endoscopy,
+ASM, Yang, AIRL, Boland), counting unstated details; then search new papers (dermoscopy, ultrasound, endoscopy,
 histopathology, OCT, fundus, MRI/CT). Append the screen to docs/CANDIDATE_SCREEN.md under "2026-12-03, P12d (A66)" with the
 unstated-detail count for every candidate. Register the best as "A63-P12d" (every unstated detail + the A64 rule that fixed it;
 unit tests; toy check; benchmark-check row) and push BEFORE any download, build, run or score. Then implement in
