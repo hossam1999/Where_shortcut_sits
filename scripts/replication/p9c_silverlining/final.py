@@ -75,8 +75,9 @@ def gate():
          "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         c = r["cfg"]; sd = f" ± {r['sd']:.3f}" if r["sd"] is not None else ""
-        L.append(f"| {r['setting']} | {c['block']}, {c['d_y']}, {c['ref']}, {c['db_select']}, {c['db_epochs']} | {r['calib_score']:.3f} "
-                 f"({'yes' if r['calibration_reached'] else 'no'}) | {', '.join(map(str, r['per_seed']))} | {r['mean']:.3f}{sd} | "
+        cs = f"{r['calib_score']:.3f} ({'yes' if r['calibration_reached'] else 'no'})" if r["calib_score"] is not None else "uncalibrated (stopped by the author)"
+        L.append(f"| {r['setting']} | {c['block']}, {c['d_y']}, {c['ref']}, {c['db_select']}, {c['db_epochs']} | {cs} "
+                 f"| {', '.join(map(str, r['per_seed']))} | {r['mean']:.3f}{sd} | "
                  f"{r['clean_mean']:.3f} | {r['published']} | {r['gap']:+.3f} | {'pass' if r['within_0.05'] else 'fail'} | "
                  f"{'pass' if r['within_0.03'] else 'fail'} |" + ("" if r["status"] in ("pass", "fail") else f" {r['status']}"))
     (RES / "gate.md").write_text("\n".join(L) + "\n"); print("\n".join(L))

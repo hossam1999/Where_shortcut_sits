@@ -2868,3 +2868,15 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - **P6c seed 0 (frozen paper version), scored once: test_bias_1_1 0.6071, test_bias_0_1 0.9071** (P6b released-code seed 0: 0.606 /
   0.909). Futility (A59) not triggered (≥ 0.464); seeds 1–4 run. The calibration score (0.7153 on split-2 data with half-strength
   artifact correlations) did not carry over to the test set, as the caveat anticipated. ≈ 2.1 h per seed; P6c spend ≈ US$1.9.
+
+### 2026-12-04 09:35 UTC — P6c complete: gate FAILED (0.593 vs 0.714); formal comparison (A69): all four arms beat P6c; P9c finals started
+- **Final seeds 0–4 (frozen paper version), each scored once:** test_bias_1_1 0.6071, 0.5910, 0.5945, 0.5853, 0.5877 → **mean 0.5931
+  (SD 0.0085), gap −0.121 vs 0.714: fail at 0.05 and 0.03**; clean test_bias_0_1 mean 0.902. Same level as the released code (P6b
+  0.595 ± 0.026). `results/replication/pldg_p6c/gate.md`.
+- **Comparison (formal: calibration reached within 0.05, A69; Holm over 4; committed P6b arm scores, unchanged):** a +0.162 [Holm CI
+  +0.130, +0.196], b +0.189 [+0.168, +0.210], **c (U-MtE, label-free, information-matched) +0.032 [+0.015, +0.048]**, d +0.125 [+0.106,
+  +0.144] → all four **beaten** (Holm p 0.0004 each, the bootstrap floor). Stated with it: the competitor reached its published value
+  only on the (easier) calibration set; on the test it is 0.121 below its published value, so this is a win over our calibrated
+  paper-version re-implementation, not over PLDG's published 0.714 (the A50 published-value table is unchanged: arm c 0.625 < 0.714).
+- The GPU was idle 07:51–09:30 UTC (my completion watcher missed the end of final.py; ≈ US$0.8 wasted). P9c final seeds started 09:31.
+- P6c spend ≈ US$5.7 of US$15.

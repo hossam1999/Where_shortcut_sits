@@ -1,0 +1,5 @@
+arm,label,seeds,n_images,ours_mean,theirs_mean,delta,ci95_lo,ci95_hi,p_boot_two_sided,p_holm,rank,holm_ci_lo,holm_ci_hi,verdict
+a_pldg_mask_cmc,a: mask_cmc on P6b's PLDG features (labelled),"0,1,2,3,4",6181,0.754880,0.593134,0.161746,0.136075,0.188692,0.000100,0.000400,1,0.130250,0.196258,beaten
+b_dino518_mask_cmc,b: DINOv2 + mask_cmc (labelled),"0,1,2,3,4",6181,0.781905,0.593134,0.188771,0.172118,0.206138,0.000100,0.000400,2,0.168053,0.209977,beaten
+c_umte,"c: U-MtE (label-free; information-matched, A45)","0,1,2,3,4",6181,0.624713,0.593134,0.031579,0.014855,0.048361,0.000400,0.000400,4,0.014855,0.048361,beaten
+d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc (labelled),"0,1,2,3,4",6181,0.718208,0.593134,0.125074,0.108145,0.142008,0.000100,0.000400,3,0.105649,0.144253,beaten
