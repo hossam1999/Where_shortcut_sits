@@ -406,6 +406,42 @@ Arms a, b and d use artifact labels at training time, which PLDG does not use (A
 published values at both bias levels. The CIs cover test-image sampling only (not the digitisation uncertainty, PLDG's seed
 spread, or the training-seed variance of arms b–d).
 
+## P6c — PLDG, calibrated paper-version re-implementation (A69, A63-P6c + addenda 3–4) — gate **FAILED** (0.593 vs 0.714); formal comparison: all four arms beat P6c
+**Label: calibrated paper-version re-implementation. Disclosure (A69, stated with every P6c result):** decided after PLDG failed to
+reproduce from its released code (P6b) and after our arms' scores on `test_bias_1_1` were known; our arms are not re-run or re-tuned
+(committed P6b scores); calibration can only favour PLDG, so a win is conservative.
+
+**Method (paper version, `scripts/replication/p6c_pldg/`).** PLDG's released method code @ 1dd9999 (P6b port) with every paper–code
+difference changed to the paper: each domain prompt sees its own pseudo-domain's images (A55 a), every image is mixed with an image of
+another pseudo-domain (A55 b), one-time clustering at epoch 5 (code: epochs 0 and 10). Everything else as P6b (ViT-B/16, batch 130 fp32,
+100 epochs, patience 22, best `val_bias_1_1` checkpoint, split 1). Unit tests 9/9 (`tests/test_p6c_pldg.py`).
+
+**Calibration (≤ 6 configurations; set = the 1,255 images of Bissoto split 2's `test_bias_1_2` not in `test_bias_1_1`, all trap-flag
+correlations opposite to training but about half as strong as the test's; training / selection on split 1 minus those images).**
+Configuration 1 — the plain paper version, no knob moved — scored **0.7153 vs 0.714** and was frozen (registered stop rule: within 0.02).
+A scorer bug (random-order loader paired with CSV order) first gave 0.508; it was found because the same scorer gave 0.505 on val' where
+the trainer logged 0.966, fixed and validated (0.9663 = the trainer's value) before re-scoring; configuration 2, started because of the
+bug, was stopped unscored. `results/replication/pldg_p6c/calibration_log.csv`, `frozen.json`.
+
+**Gate (seeds 0–4, each scored once on `test_bias_1_1`):** 0.607, 0.591, 0.595, 0.585, 0.588 → **0.593 ± 0.009 vs 0.714, gap −0.121:
+fails at 0.05 and 0.03**; clean `test_bias_0_1` 0.902 (P6b released code: 0.595 ± 0.026 / 0.905). The calibration result did not
+carry over to the test set: the paper-version fixes leave the trap-set performance where the released code had it.
+
+**Comparison (formal under A69 because calibration reached within 0.05; Holm over 4; crossed seed × image bootstrap, 10,000; arm a
+paired seed by seed with its committed P6b heads, b–d with every seed)** (`results/replication/pldg_p6c/comparison.md`):
+
+| arm | AUROC | P6c | Δ [Holm-adjusted 95 % CI] | verdict |
+|---|---|---|---|---|
+| a mask_cmc on P6b's PLDG features (labelled) | 0.755 | 0.593 | +0.162 [+0.130, +0.196] | beaten |
+| b DINOv2 + mask_cmc (labelled) | 0.782 | 0.593 | +0.189 [+0.168, +0.210] | beaten |
+| **c U-MtE (label-free; information-matched, A45)** | **0.625** | 0.593 | **+0.032 [+0.015, +0.048]** | **beaten** |
+| d EfficientNet-B0 + mask_cmc (labelled) | 0.718 | 0.593 | +0.125 [+0.106, +0.144] | beaten |
+
+**Read with the gate:** the formal status comes from the calibration set, on which P6c matched the published value; on the test set
+P6c is 0.121 below PLDG's published 0.714. The wins are therefore over our calibrated paper-version PLDG, not over the published
+number; against the published value (A50 table above) the label-free arm c (0.625) stays below 0.714. Arms a, b, d use artifact labels
+at training time, which PLDG does not.
+
 ## P7 — Dreyer et al., AAAI 2024 (RR-ClArC; tier 1; secondary: invisible whole-image trigger; A28, A38)
 **Reproduced** (biased-test accuracy): ResNet-18 0.713 vs 0.712, EfficientNet-B0 0.728 vs 0.756, VGG-16 0.531 vs 0.570 (passes at
 0.05). Our arms vs our RR-ClArC, Holm over 9; a clean drop > 0.01 = not beaten (`results/replication/rrclarc/p7/arms_comparison.md`):
