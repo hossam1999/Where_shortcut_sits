@@ -2880,3 +2880,25 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   paper-version re-implementation, not over PLDG's published 0.714 (the A50 published-value table is unchanged: arm c 0.625 < 0.714).
 - The GPU was idle 07:51–09:30 UTC (my completion watcher missed the end of final.py; ≈ US$0.8 wasted). P9c final seeds started 09:31.
 - P6c spend ≈ US$5.7 of US$15.
+
+### 2026-12-04 09:48 UTC — P13 machine: final report; P13 MACHINE DONE
+- **Target and why:** BIIGMA-Net (MICCAI 2025), Table 2 ISIC-18 (HAM10000). APDG (preferred) was not usable under A68 (external test
+  sets → no calibration set can be built like them; Derm7pt needs an account); CPT / SLIM / TIE excluded (unreleased split; human labels;
+  Rieger data). Registration **A63-P13 = `e5fbefe`** (before any download).
+- **Calibration (6 configurations; shortened on the author's instruction):** Baseline A1–A4 0.7834 / 0.8004 / 0.8015 / 0.7907 vs 0.7256;
+  BIIGMA-Net B1 0.7998, B2 0.7916 vs 0.8220. **Frozen** (recorded before any test score, `ab30e99`): method B1 (batch 32, last epoch,
+  training-set class weights, adapter width 256), Baseline A1.
+- **Gate (5 seeds, test once):** BIIGMA-Net **0.7863 ± 0.0162** (gap −0.036: within 0.05, not 0.03) → "our calibrated
+  re-implementation reached the published value within 0.05"; Baseline 0.7999 ± 0.0203 (+0.074 vs its published 0.7256; our Baseline
+  is above BIIGMA-Net by 0.014).
+- **Comparison (formal):** no arm beats BIIGMA-Net — a 0.708, b 0.701, **c (information-matched) 0.689**, d 0.664; all Holm-adjusted
+  CIs below 0. ERM 0.705, ROI masking alone 0.669. Artifact-stratified (secondary): no artifact-robustness advantage of BIIGMA-Net over
+  the plain Baseline. Section P13 in `docs/REPLICATION_RESULTS.md`; files in `results/replication/biigma/`.
+- **Engineering notes:** the arm-head fits were first run in one over-subscribed process (projected days); stopped and re-run with
+  identical fits in parallel single-threaded processes (same solver, settings, first-maximum selection). Final runs ran two at a time.
+- **Open questions:** (1) APDG with a calibration set = one held-out ISIC 2019 source (not as A68 words it)? (2) The calibration was
+  shortened (stage A after A4; stage B re-open cap 2) — accepted as the author's decision? (3) Arm a's inner-validation optimism
+  (networks trained on the inner split) — re-run arm a with networks trained without it, if it matters for the write-up?
+- **Spend P13: US$3.356** (15.1 h × US$0.221/h, conservative; billed US$0.105/h) of US$15; bandwidth ≈ 3 GB.
+
+**P13 MACHINE DONE - safe to destroy**

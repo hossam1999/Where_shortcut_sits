@@ -623,3 +623,47 @@ b 0.648, d 0.389, c 0.330, masking alone 0.309.
 Caveats: arms a, b, c, ERM and masking alone are deterministic (fixed features, liblinear heads) — one fit, paired with every DCSM
 run; arm d's selected C is at the grid's lowest edge in 8 of 10 seeds (validation fairness 0.57–0.67); arm a's C at the highest edge
 (10). Per-image scores of every method: `results/replication/kina/{scores/,arms_scores*.csv.gz}`.
+
+## P13 — Roy et al., MICCAI 2025 (BIIGMA-Net; HAM10000 / ISIC-18; A68, A63-P13) — calibrated re-implementation: reached within 0.05; no arm beats BIIGMA-Net
+
+**Label: calibrated re-implementation** (A68). Target: Table 2, ISIC-18 column, "Best Configuration" (3 heads, σ = 1.0), macro-F1
+0.8220 (accuracy 0.8833); Baseline row 0.7256 (0.8431). Published values are best-on-test (best ablation row; the released notebook
+validates on the test set). Test = the paper's 80:20 rule rebuilt (stratified, image level, seed 0; **not the paper's identical images**),
+2,003 images. Code: `scripts/replication/p13_biigma/`; results: `results/replication/biigma/`.
+
+**Calibration** (calibration set = 15 % of the training images, built like the test; 6 configurations; log `calibration_log.csv`;
+shortened on the author's instruction after A1–A3, see STATUS): Baseline A1–A4 0.7834 / 0.8004 / 0.8015 / 0.7907 (never within 0.05
+of 0.7256 — our Baseline is stronger); BIIGMA-Net B1 (width 256) **0.7998**, B2 (width 1024) 0.7916. Frozen: Baseline = A1, method = B1
+(batch 32, last of 100 epochs, training-set class weights, adapter width 256).
+
+**Gate (5 seeds, test, scored once):**
+
+| model | test macro-F1 | accuracy | published | gap | within 0.05 / 0.03 |
+|---|---|---|---|---|---|
+| BIIGMA-Net (frozen B1) | **0.7863 ± 0.0162** | 0.8739 | 0.8220 / 0.8833 | −0.036 | yes / no |
+| Baseline (frozen A1) | 0.7999 ± 0.0203 | 0.8803 | 0.7256 / 0.8431 | +0.074 | no / no |
+
+Wording: **our calibrated re-implementation reached the published value within 0.05 (not within 0.03)**; the benchmark row did not match
+(our Baseline is 0.074 above the paper's), and on the rebuilt test our plain DenseNet-121 Baseline is 0.014 macro-F1 *above*
+BIIGMA-Net (the paper reports +0.096 for the method over its Baseline).
+
+**Comparison (formal: calibration reached 0.05; crossed seed × image bootstrap, 10,000; Holm over arms a–d):**
+
+| arm | information | macro-F1 | Δ vs BIIGMA-Net [95 % CI] | Holm p | accuracy | beaten |
+|---|---|---|---|---|---|---|
+| a mask_cmc on BIIGMA-Net features (5 heads) | artifact labels | 0.7078 | −0.0785 [−0.1051, −0.0524] | 0.0004 | 0.8154 | no |
+| b DINOv2 @ 518, lesion-masked + mask_cmc | artifact labels | 0.7014 | −0.0849 [−0.1245, −0.0457] | 0.0004 | 0.7918 | no |
+| **c U-MtE (information-matched)** | label-free | 0.6889 | −0.0974 [−0.1365, −0.0595] | 0.0004 | 0.7923 | **no** |
+| d EfficientNet-B0 lesion-masked + mask_cmc | artifact labels | 0.6638 | −0.1224 [−0.1619, −0.0852] | 0.0004 | 0.8293 | no |
+| ERM (DINOv2 unmasked, descriptive) | label-free | 0.7053 | −0.0809 [−0.1222, −0.0426] | – | 0.8078 | – |
+| "ROI masking alone" (descriptive) | label-free | 0.6691 | −0.1171 [−0.1604, −0.0759] | – | 0.7953 | – |
+
+BIIGMA-Net beats every arm significantly on this ordinary 7-class task (no shortcut test): frozen-encoder + linear-head arms cannot match
+a fine-tuned DenseNet-121 on in-distribution HAM10000. Arm a's inner-validation scores are optimistic (≈ 0.92) because its BIIGMA-Net
+networks were trained on all 8,012 training images including the inner split; this affects only arm a's C choice, never test scoring.
+
+**Artifact-stratified test analysis (secondary, descriptive; annotated test images, Bissoto's inferred artifacts > 0.6; bcc has no
+annotations):** every method loses accuracy on images with dark corners, gel bubbles or rulers (e.g. ruler, with / without: BIIGMA-Net
+0.847 / 0.890, Baseline 0.872 / 0.890, ROI masking alone 0.703 / 0.812); **BIIGMA-Net shows no artifact-robustness advantage over the
+plain Baseline** in any artifact group (`artifact_stratified.csv`, `arms.md`). HAM10000 contains no controlled shortcut, so P13 is not
+evidence for or against the inside/outside-ROI claim.

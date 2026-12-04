@@ -159,11 +159,21 @@ def a_features():
         np.savez(f, **out); print("a seed", s, {k: v.shape for k, v in out.items()}, flush=True)
 
 
-def _select(Xs, y, A, have_fit, modes, grid):
-    import candidates as CA
+def _fit_one(Ztr, ytr, Zva, yva, Zte, C):
+    """One head: class-balanced multinomial logistic regression (lbfgs, max_iter 5000), single-threaded (engineering only)."""
+    from threadpoolctl import threadpool_limits
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import f1_score
-    best, sel = None, []
+    with threadpool_limits(1):
+        clf = LogisticRegression(C=C, class_weight="balanced", max_iter=5000, random_state=0).fit(Ztr, ytr)
+        return float(f1_score(yva, clf.predict(Zva), average="macro")), clf.decision_function(Zte)
+
+
+def _select(Xs, y, A, have_fit, modes, grid):
+    """Same fits and the same first-maximum selection as a sequential loop over (mode, C); fits run in parallel processes."""
+    import candidates as CA
+    from joblib import Parallel, delayed
+    Zs = []
     for mode in modes:
         if mode is None or A.shape[1] == 0:
             Z, mname = Xs, "none"
@@ -172,15 +182,18 @@ def _select(Xs, y, A, have_fit, modes, grid):
                                 for j in range(A.shape[1])], 1)
             q, rr = np.linalg.qr(Q); Q = q[:, np.abs(np.diag(rr)) > 1e-10 * max(1.0, np.abs(rr).max())]
             Pj = CA.Projector(Q); Z = {s: Pj(v) for s, v in Xs.items()}; mname = mode
-        for C in grid:
-            clf = LogisticRegression(C=C, class_weight="balanced", max_iter=5000, random_state=0).fit(Z["train_fit"], y["train_fit"])
-            v = float(f1_score(y["train_val"], clf.predict(Z["train_val"]), average="macro"))
-            sel.append({"mode": mname, "C": C, "val_macro_f1": v})
-            if best is None or v > best[1]:
-                best = (clf, v, mname, C, Z)
-    clf, v, mname, C, Z = best
-    return clf.decision_function(Z["test"]), {"mode": mname, "C": C, "val_macro_f1": v,
-                                              "C_edge": "lowest" if C == grid[0] else "highest" if C == grid[-1] else ""}, sel
+        Zs.append((mname, Z))
+    jobs = [(mname, Z, C) for mname, Z in Zs for C in grid]
+    out = Parallel(n_jobs=min(len(jobs), 40))(delayed(_fit_one)(Z["train_fit"], y["train_fit"], Z["train_val"], y["train_val"],
+                                                                 Z["test"], C) for _, Z, C in jobs)
+    best, sel = None, []
+    for (mname, _, C), (v, dec) in zip(jobs, out):
+        sel.append({"mode": mname, "C": C, "val_macro_f1": v})
+        if best is None or v > best[0]:
+            best = (v, mname, C, dec)
+    v, mname, C, dec = best
+    return dec, {"mode": mname, "C": C, "val_macro_f1": v,
+                 "C_edge": "lowest" if C == grid[0] else "highest" if C == grid[-1] else ""}, sel
 
 
 def heads():

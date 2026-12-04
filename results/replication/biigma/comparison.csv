@@ -1,0 +1,7 @@
+arm,family,information,ours_macro_f1,biigma_macro_f1,delta,ci95_lo,ci95_hi,p_boot,ours_accuracy,biigma_accuracy,p_holm,beaten,status
+a_biigma_mask_cmc,holm,uses artifact labels BIIGMA-Net does not use,0.707798,0.786263,-0.078464,-0.105115,-0.052419,0.000100,0.815377,0.873889,0.000400,False,formal
+b_dino518_mask_cmc,holm,uses artifact labels BIIGMA-Net does not use,0.701360,0.786263,-0.084903,-0.124457,-0.045711,0.000100,0.791812,0.873889,0.000400,False,formal
+c_umte,holm,label-free (information-matched),0.688896,0.786263,-0.097367,-0.136453,-0.059544,0.000100,0.792312,0.873889,0.000400,False,formal
+d_effb0_mask_cmc,holm,uses artifact labels BIIGMA-Net does not use,0.663820,0.786263,-0.122443,-0.161921,-0.085230,0.000100,0.829256,0.873889,0.000400,False,formal
+erm_dino518,descriptive,label-free (information-matched),0.705332,0.786263,-0.080931,-0.122200,-0.042635,0.000100,0.807788,0.873889,,False,descriptive
+mask_alone_dino518,descriptive,label-free (information-matched),0.669149,0.786263,-0.117114,-0.160407,-0.075873,0.000100,0.795307,0.873889,,False,descriptive
