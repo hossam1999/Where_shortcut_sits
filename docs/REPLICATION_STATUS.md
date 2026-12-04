@@ -2858,3 +2858,8 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   `test_bias_1_1`'s, so the calibration AUROC is likely optimistic for the test.
 - Next: final seeds 0–4 on split 1 (train_bias_1_1, val_bias_1_1), each scored once on test_bias_1_1 and test_bias_0_1; futility
   (A59) if seed 0 < 0.464. ≈ 1.5 h per seed → ≈ 7.5 h, ≈ US$3.7. P6c spend so far US$0.73.
+
+### 2026-12-04 01:40 UTC — P9c/P6c machine heartbeat; P6c final seed 0
+- **P6c seed 0 (frozen paper version), scored once: test_bias_1_1 0.6071, test_bias_0_1 0.9071** (P6b released-code seed 0: 0.606 /
+  0.909). Futility (A59) not triggered (≥ 0.464); seeds 1–4 run. The calibration score (0.7153 on split-2 data with half-strength
+  artifact correlations) did not carry over to the test set, as the caveat anticipated. ≈ 2.1 h per seed; P6c spend ≈ US$1.9.
