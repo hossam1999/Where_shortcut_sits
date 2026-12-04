@@ -2859,6 +2859,11 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
 - Next: final seeds 0–4 on split 1 (train_bias_1_1, val_bias_1_1), each scored once on test_bias_1_1 and test_bias_0_1; futility
   (A59) if seed 0 < 0.464. ≈ 1.5 h per seed → ≈ 7.5 h, ≈ US$3.7. P6c spend so far US$0.73.
 
+### 2026-12-04 01:09 UTC — P13 machine: final seed 0 scored (futility passed)
+- Frozen BIIGMA-Net (B1) seed 0, test: macro-F1 **0.7942**, accuracy 0.8762 (published 0.8220 / 0.8833) — **futility passed**
+  (≥ 0.572); seeds 1–4 continue. Frozen Baseline (A1) seed 0, test: macro-F1 **0.8243**, accuracy 0.8837 (published Baseline
+  0.7256 / 0.8431). Gate and comparison use all 5 seeds (expected end ≈ 08:30 UTC; runs are GPU-bound, ≈ 1 h 45 min per pair).
+- Spend: **US$1.447** (P13 clock).
 ### 2026-12-04 01:40 UTC — P9c/P6c machine heartbeat; P6c final seed 0
 - **P6c seed 0 (frozen paper version), scored once: test_bias_1_1 0.6071, test_bias_0_1 0.9071** (P6b released-code seed 0: 0.606 /
   0.909). Futility (A59) not triggered (≥ 0.464); seeds 1–4 run. The calibration score (0.7153 on split-2 data with half-strength
