@@ -654,3 +654,47 @@ b 0.648, d 0.389, c 0.330, masking alone 0.309.
 Caveats: arms a, b, c, ERM and masking alone are deterministic (fixed features, liblinear heads) — one fit, paired with every DCSM
 run; arm d's selected C is at the grid's lowest edge in 8 of 10 seeds (validation fairness 0.57–0.67); arm a's C at the highest edge
 (10). Per-image scores of every method: `results/replication/kina/{scores/,arms_scores*.csv.gz}`.
+
+## P16 — Enouen & Galhotra, ICLR 2026 (CBDebug; Post-hoc CBM on frozen BioMedCLIP; ISIC trap sets) — reproduced within the paper's SD; all arms beat it on its own test; thesis location test
+
+Code `scripts/replication/p16_cbdebug/` (README maps every setting to the paper / released code @ 3808f71); results
+`results/replication/cbdebug/`. Setting = the paper's own: Bissoto trap sets 1–5 with DISC's split rule (1,822 / 154 / 618),
+2,594 ISIC 2018 images, frozen BioMedCLIP, 53 DISC texture + 8 ISIC concepts, PCBM elastic net (λ 0.02), permutation weighting +
+concept Mixup (γ 5), 5 splits × 3 seeds. The ISIC LLM feedback list is unpublished; it was replaced by a fixed rule from the
+paper's prompt, decided before any run.
+
+**Reproduction (test AUROC, 15 runs):** Original 0.408 ± 0.037 (paper 0.393 ± 0.037), Retrain 0.406 (0.377), Reweight only
+0.545 (0.526), **CBDebug 0.498 ± 0.110 — reproduced within the paper's reported SD (paper 0.580 ± 0.116)**.
+
+**Our arms on CBDebug's own test** (selection on validation only; lesion ROI = shared U-Net trained on HAM10000 manual masks,
+held-out Dice 0.945; crossed (split × seed) × image bootstrap, 10,000; Holm over a–d):
+
+| arm | AUROC | Δ vs CBDebug [95 % CI] | Holm p | beaten |
+|---|---|---|---|---|
+| b DINOv2 @518 lesion-masked + mask_cmc | **0.766** | +0.269 [+0.198, +0.343] | 0.0004 | yes |
+| a mask_cmc on CBDebug's BioMedCLIP (lesion-masked) | 0.654 | +0.157 [+0.080, +0.235] | 0.0004 | yes |
+| d EfficientNet-B0 lesion-masked + mask_cmc | 0.644 | +0.147 [+0.069, +0.227] | 0.0004 | yes |
+| c U-MtE (label-free) | 0.611 | +0.114 [+0.038, +0.191] | 0.0034 | yes |
+| ROI masking alone (descriptive) | 0.603 | +0.105 [+0.030, +0.181] | – | – |
+| ERM, DINOv2 unmasked (descriptive) | 0.460 | −0.038 [−0.115, +0.043] | – | – |
+
+Arm b also exceeds CBDebug's published 0.580 by +0.186. Arms a, b, d use the trap sets' artifact labels at training; c is label-free.
+
+**Thesis location test in CBDebug's own environment** (`location.py`): a black disc (27 px) placed fully outside (overlap ≤ 0.02)
+or fully inside (≥ 0.95) the lesion on the same 2,508 images; disc on 90 % of malignant / 10 % of benign training images,
+reversed (10 / 90) at validation and test. Reversed-test AUROC:
+
+| method | disc outside | disc inside |
+|---|---|---|
+| ROI masking alone | 0.577 | **0.227** |
+| c U-MtE | 0.588 | 0.231 |
+| d EfficientNet-B0 masked + mask_cmc | 0.605 | 0.357 |
+| b DINOv2 masked + mask_cmc | 0.571 | **0.505** |
+| a BioMedCLIP masked + mask_cmc | 0.547 | **0.489** |
+| CBDebug (15 runs) | 0.348 ± 0.196 | 0.367 ± 0.243 |
+| ERM | 0.277 | 0.256 |
+
+Lesion masking removes the shortcut only when it lies outside the lesion; inside, masking alone falls to the ERM level, while the
+class-conditional constraint (mask_cmc, arms a, b) keeps most of its effect. CBDebug is location-independent but weak and
+unstable. Versus CBDebug: outside, all four arms beat it (Δ +0.200 … +0.257, Holm CIs above 0); inside, none after Holm
+(b +0.139, Holm p 0.130; a +0.123, Holm p 0.158) — descriptive.

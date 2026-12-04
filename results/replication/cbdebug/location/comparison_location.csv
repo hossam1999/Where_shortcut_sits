@@ -1,0 +1,13 @@
+variant,arm,ours,cbdebug,delta,lo,hi,p,p_holm,beaten
+outside,a_biomedclip_mask_cmc,0.5474,0.3479,0.1995,0.0845,0.3034,0.0006,0.0006,True
+outside,b_dino518_mask_cmc,0.5708,0.3479,0.2230,0.1121,0.3229,0.0001,0.0004,True
+outside,c_umte,0.5881,0.3479,0.2402,0.1288,0.3407,0.0001,0.0004,True
+outside,d_effb0_mask_cmc,0.6045,0.3479,0.2566,0.1424,0.3598,0.0001,0.0004,True
+outside,mask_alone_dino518,0.5765,0.3479,0.2286,0.1175,0.3290,0.0001,,False
+outside,erm_dino518,0.2773,0.3479,-0.0706,-0.1836,0.0310,0.1984,,False
+inside,a_biomedclip_mask_cmc,0.4893,0.3665,0.1228,-0.0158,0.2421,0.0792,0.1584,False
+inside,b_dino518_mask_cmc,0.5050,0.3665,0.1385,0.0050,0.2552,0.0434,0.1302,False
+inside,c_umte,0.2314,0.3665,-0.1351,-0.2659,-0.0249,0.0134,0.0536,False
+inside,d_effb0_mask_cmc,0.3571,0.3665,-0.0094,-0.1388,0.1002,0.9120,0.9120,False
+inside,mask_alone_dino518,0.2273,0.3665,-0.1392,-0.2711,-0.0281,0.0108,,False
+inside,erm_dino518,0.2557,0.3665,-0.1108,-0.2471,0.0051,0.0622,,False

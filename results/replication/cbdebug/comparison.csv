@@ -1,0 +1,7 @@
+arm,information,family,ours_auroc,cbdebug_auroc,delta,ci95_lo,ci95_hi,p_boot,minus_published_0.580,p_holm,beaten
+a_biomedclip_mask_cmc,artifact labels (training),holm,0.6541,0.4976,0.1565,0.0803,0.2346,0.0001,0.0741,0.0004,True
+b_dino518_mask_cmc,artifact labels (training),holm,0.7663,0.4976,0.2687,0.1984,0.3425,0.0001,0.1863,0.0004,True
+c_umte,label-free,holm,0.6113,0.4976,0.1138,0.0381,0.1912,0.0034,0.0313,0.0034,True
+d_effb0_mask_cmc,artifact labels (training),holm,0.6444,0.4976,0.1468,0.0685,0.2273,0.0002,0.0644,0.0004,True
+mask_alone_dino518,label-free,descriptive,0.6026,0.4976,0.1050,0.0301,0.1813,0.0066,0.0226,,False
+erm_dino518,label-free,descriptive,0.4601,0.4976,-0.0375,-0.1152,0.0433,0.3574,-0.1199,,False
