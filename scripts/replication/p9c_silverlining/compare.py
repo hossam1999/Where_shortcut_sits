@@ -29,6 +29,8 @@ def main(sx=""):
     S = pd.read_csv(RES / "scores_test_counter.csv.gz"); S = S[S.bias_label != 0]
     rows, reps, notes = [], {}, []
     for st, g in G.items():
+        if g["mean"] is None:
+            notes.append(f"{st}: no P9c final run (stopped by the author) -> no comparison"); continue
         T = {int(k): v.set_index("img_idx").sort_index() for k, v in S[S.setting == st].groupby("seed")}
         ar = pd.read_csv(ARMS_DIR / f"scores_{st}{sx}.csv.gz"); ar = ar[ar.bias_label != 0]
         for arm, label in ARMS:

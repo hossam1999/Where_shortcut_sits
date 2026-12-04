@@ -1,0 +1,9 @@
+setting,formal,arm,label,p9c_seeds,n_images,ours_mean,theirs_mean,delta,ci95_lo,ci95_hi,p_boot_two_sided,p_holm,holm_ci_lo,holm_ci_hi,verdict
+pnu_spatial,False,a_slvr_mask_cmc,a: mask_cmc on the (earlier) target's classifier,10,312,0.866329,0.000000,0.866329,0.817712,0.909256,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spatial,False,b_dino518_mask_cmc,b: DINOv2 + mask_cmc,10,312,0.986371,0.000000,0.986371,0.972779,0.996174,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spatial,False,c_umte,c: U-MtE (label-free; information-matched),10,312,0.989341,0.000000,0.989341,0.977853,0.997418,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spatial,False,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,10,312,0.983313,0.000000,0.983313,0.970284,0.993501,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spectral,False,a_slvr_mask_cmc,a: mask_cmc on the (earlier) target's classifier,10,312,0.776996,0.571248,0.205749,0.136675,0.275254,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spectral,False,b_dino518_mask_cmc,b: DINOv2 + mask_cmc,10,312,0.972086,0.571248,0.400839,0.334431,0.464564,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spectral,False,c_umte,c: U-MtE (label-free; information-matched),10,312,0.970776,0.571248,0.399528,0.334220,0.463284,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"
+pnu_spectral,False,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,10,312,0.824786,0.571248,0.253538,0.190990,0.316959,0.000100,,,,"secondary, per-image PSPNet masks, no verdict"

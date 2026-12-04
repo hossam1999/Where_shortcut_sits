@@ -2880,3 +2880,10 @@ or score. P12 spend about US$0.33 (1.49 h × US$0.2211/h since 21:07:05 UTC), we
   paper-version re-implementation, not over PLDG's published 0.714 (the A50 published-value table is unchanged: arm c 0.625 < 0.714).
 - The GPU was idle 07:51–09:30 UTC (my completion watcher missed the end of final.py; ≈ US$0.8 wasted). P9c final seeds started 09:31.
 - P6c spend ≈ US$5.7 of US$15.
+
+### 2026-12-04 09:55 UTC — P9c complete (not reached; descriptive); author: stop dead ends + PLDG exploratory test-curve check
+- **P9c finals (seed 10, scored once):** pnu_spatial 0.000 (futility → 11, 12 skipped), pnu_spectral 0.571 (futility → 11, 12 skipped);
+  **pnu_both stopped by the author mid-training, unscored** (dead end). Gate distances −0.930 / −0.399. Comparison descriptive: every arm
+  above P9c (Δ +0.24 to +0.99). Section P9c in REPLICATION_RESULTS.
+- **Author:** "make this check also stop any deadend experiments" → A63-P6c addendum 5 (exploratory per-epoch test curve, one seed,
+  descriptive only) registered and pushed before the run. Nothing else is queued.

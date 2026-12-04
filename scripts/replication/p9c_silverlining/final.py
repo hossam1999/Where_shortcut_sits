@@ -54,6 +54,11 @@ def gate():
     rows, sc = [], []
     for st, fz in F["settings"].items():
         runs = {s: json.loads((OUT / f"{st}_s{s}" / "run.json").read_text()) for s in SEEDS if (OUT / f"{st}_s{s}" / "run.json").exists()}
+        if not runs:   # author's decision 2026-12-04: final runs of a dead-end setting stopped before any test score
+            rows.append({"setting": st, "cfg": fz["cfg"], "calibration_reached": fz["reached"], "calib_score": fz["calib_counter_auroc"],
+                         "seeds": [], "per_seed": [], "mean": None, "sd": None, "clean_mean": None, "published": TARGET[st], "gap": None,
+                         "within_0.05": False, "within_0.03": False, "status": "not run (final runs stopped by the author before any test score)"})
+            continue
         for s in runs:
             sc.append(pd.read_csv(OUT / f"{st}_s{s}" / "scores.csv.gz"))
         v = np.array([r["counter_auroc"] for r in runs.values()]); c = np.array([r["clean_auroc"] for r in runs.values()])
@@ -74,6 +79,10 @@ def gate():
          "| setting | frozen cfg (block, D_y, ref, db select, db epochs) | calibration (reached?) | seeds | mean ± SD | clean half | published | gap | 0.05 | 0.03 |",
          "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
+        if r["mean"] is None:
+            c = r["cfg"]
+            L.append(f"| {r['setting']} | {c['block']}, {c['d_y']}, {c['ref']}, {c['db_select']}, {c['db_epochs']} | uncalibrated | — | — | — | "
+                     f"{r['published']} | — | — | — | {r['status']}"); continue
         c = r["cfg"]; sd = f" ± {r['sd']:.3f}" if r["sd"] is not None else ""
         cs = f"{r['calib_score']:.3f} ({'yes' if r['calibration_reached'] else 'no'})" if r["calib_score"] is not None else "uncalibrated (stopped by the author)"
         L.append(f"| {r['setting']} | {c['block']}, {c['d_y']}, {c['ref']}, {c['db_select']}, {c['db_epochs']} | {cs} "

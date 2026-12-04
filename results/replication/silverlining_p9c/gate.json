@@ -1,0 +1,76 @@
+[
+ {
+  "setting": "pnu_spatial",
+  "cfg": {
+   "block": "code",
+   "d_y": "all",
+   "ref": "-",
+   "db_select": "best",
+   "db_epochs": "15"
+  },
+  "calibration_reached": false,
+  "calib_score": 0.1313,
+  "seeds": [
+   10
+  ],
+  "per_seed": [
+   0.0
+  ],
+  "mean": 0.0,
+  "sd": null,
+  "clean_mean": 0.9189611189303307,
+  "published": 0.93,
+  "gap": -0.93,
+  "within_0.05": false,
+  "within_0.03": false,
+  "status": "failed by futility after 1 seed (A59)"
+ },
+ {
+  "setting": "pnu_spectral",
+  "cfg": {
+   "block": "code",
+   "d_y": "all",
+   "ref": "a52",
+   "db_select": "best",
+   "db_epochs": "15"
+  },
+  "calibration_reached": false,
+  "calib_score": 0.7715,
+  "seeds": [
+   10
+  ],
+  "per_seed": [
+   0.5712
+  ],
+  "mean": 0.5712475974139437,
+  "sd": null,
+  "clean_mean": 0.9149366643209008,
+  "published": 0.97,
+  "gap": -0.39875240258605626,
+  "within_0.05": false,
+  "within_0.03": false,
+  "status": "failed by futility after 1 seed (A59)"
+ },
+ {
+  "setting": "pnu_both",
+  "cfg": {
+   "block": "code",
+   "d_y": "all",
+   "ref": "a52",
+   "db_select": "best",
+   "db_epochs": "15"
+  },
+  "calibration_reached": false,
+  "calib_score": null,
+  "seeds": [],
+  "per_seed": [],
+  "mean": null,
+  "sd": null,
+  "clean_mean": null,
+  "published": 0.94,
+  "gap": null,
+  "within_0.05": false,
+  "within_0.03": false,
+  "status": "not run (final runs stopped by the author before any test score)"
+ }
+]

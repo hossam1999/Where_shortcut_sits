@@ -2071,3 +2071,14 @@ hope"; recorded after P9c calibration configurations 1–10 were seen and before
 - **Order changed:** P6c starts on the GPU now (spend clock from 22:00:19 UTC); the **P9c final seeds (10–12, A59
   futility), gate distance and descriptive comparison run after P6c** (within the P9c budget), before the final report. Everything
   else in A63-P9c / A63-P6c is unchanged.
+
+**A63-P6c addendum 5 — EXPLORATORY test-curve check (2026-12-04 ~10:00 UTC; author's decision; recorded after every P6c result and
+before this run).** Question: did a PLDG epoch ever reach the published 0.714 on `test_bias_1_1` (which would make test-informed
+epoch selection or reporting a plausible cause of the gap)? **One run:** the frozen P6c configuration, seed 0, split 1, trained exactly
+as final seed 0, with `test_bias_1_1` additionally scored after every epoch's validation by a sequential loader with its own random
+generator (so the training trajectory is not perturbed). **Descriptive only:** never used for selection, never replaces or adds to the
+registered P6c result (0.593, fail), no verdict. Reported: the per-epoch test curve, its maximum and that epoch, and the selected
+(best-validation) epoch's test AUROC vs final seed 0's 0.6071 (a neutrality check). Reading fixed now: a maximum ≥ 0.70 → "an epoch
+exists near the published value: test-informed selection is plausible"; a maximum < 0.66 → "no epoch comes close: points to unreleased
+code / settings"; in between → inconclusive. Also: **P9c pnu_both final runs stopped by the author before any test score** (dead end;
+seed 10 was mid-training, unscored).

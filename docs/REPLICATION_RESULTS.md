@@ -564,6 +564,37 @@ registered: the corner ERM runs at the released defaults (pnu_spatial, seeds 10�
 the targets' networks trained on machine 5 (machine 3's A49 networks were not kept and no target needed them). The A51 secondary
 per-image-mask arms were run after the author's decision of 2026-12-01 (below). Spend (machine 5): see STATUS.
 
+## P9c — SilverLining, calibrated paper-version re-implementation (A69, A63-P9c + addenda 1–4) — **not reached even with calibration**; descriptive only
+**Label: calibrated paper-version re-implementation. Disclosure (A69, with every P9c result):** decided after SilverLining failed to
+reproduce from its released code (P9) and after our arms' test scores were known; our arms are not re-run or re-tuned; calibration
+(including addenda 1–2: the released attention block, the debiaser checkpoint rule and length) can only favour SilverLining.
+
+**Method (`scripts/replication/p9c_silverlining/`, README maps every equation).** Eqs. 1–14 as written (class-mean top-k union masked
+identically on every image, no test-time labels; log-magnitude spectral attention and Eq. 14 blending with β 0.95; patch 14, K 1/128 /
+1/256, 20 classifier epochs); code values for unstated details. Unit tests 14 pass; the toy check showed that the as-written single
+attention (Eqs. 2–5) gives the shortcut patch the *lowest* attention, while the released attention block localises it exactly
+(addendum 1: block made a calibration knob).
+
+**Calibration (calibration pool = 707 training images rendered with the counter-test protocol; 10 configurations, then stopped by the
+author, addendum 4; `results/replication/silverlining_p9c/calibration_log.csv`):** pnu_spatial (target 0.93): 0.131, 0.003, 0.0003,
+0.058, 0.131, 0.0003 — best 0.131 (ERM check 0.0001 vs 0.02); pnu_spectral (0.97): 0.772, 0.679, 0.710, 0.664 (ERM check 0.739 vs 0.70);
+pnu_both: none (uncalibrated). No setting reached within 0.05.
+
+**Final (frozen configurations, seed 10 scored once; A59 futility skipped seeds 11–12):** pnu_spatial **0.000** (clean half 0.919) vs
+0.93; pnu_spectral **0.571** (0.915) vs 0.97; pnu_both: final runs stopped by the author before any test score (dead end). Verdict:
+**not reached even with a calibrated paper-version re-implementation (10 configurations; stopped by the author).**
+
+**Comparison (descriptive; committed arm scores, template ROI; crossed bootstrap):** pnu_spatial — a 0.932, b 0.989, c 0.990, d 0.986 vs
+0.000 (Δ +0.93 to +0.99); pnu_spectral — a 0.815, b 0.980, **c 0.979**, d 0.830 vs 0.571 (Δ +0.24 to +0.41). Per-image-mask arms
+(secondary) likewise above. `results/replication/silverlining_p9c/{gate,comparison,comparison_pi}.md`.
+
+**Why it fails (finding, not tested further):** at the paper's settings the method removes too little. K = 1/128 at patch 14 masks 2
+patches per class, while each letter spans ≈ 4–6 (even when both masked patches lie on the letters, pnu_spatial calibration 0.131), and
+Eq. 14 with β 0.95 changes 5 % of one or two frequency patches, which cannot undo a ±10 % brightness change (pnu_spectral ≈ ERM). Supp.
+Table 5 reports 0.879 at K = 1/512, where patch 14 gives k = int(0.5) = 0 masked patches (= ERM, 0.02): the published numbers are
+arithmetically consistent with the code's default patch 7 and the released per-batch union (which uses test-time bias labels), not
+with the stated patch 14 / Eq. 6.
+
 ## Phase 5 — thyroid TN3K calipers (confirmatory; `docs/PREREGISTRATION_PHASE5.md`, approved 2026-11-20)
 72 networks (ERM ResNet-50d bases, arm d, RR-ClArC 3 λ × 3 layers chosen on val_clean, ISNet ImageNet init), folds 0–2, one
 selection criterion (val_clean AUROC) (`results/replication/phase5/analysis/results.md`). test_rev AUROC (mean ± SD):

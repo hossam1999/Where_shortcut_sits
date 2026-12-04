@@ -1,0 +1,38 @@
+{
+ "rule": "closest calibration counter-shortcut AUROC to the published value per setting (A63-P9c); reached = within 0.05",
+ "n_configurations": 10,
+ "settings": {
+  "pnu_spatial": {
+   "cfg": {
+    "block": "code",
+    "d_y": "all",
+    "ref": "-",
+    "db_select": "best",
+    "db_epochs": "15"
+   },
+   "config_n": 1,
+   "calib_counter_auroc": 0.1313,
+   "published": 0.93,
+   "abs_gap": 0.7987,
+   "reached": false,
+   "n_tried": 6
+  },
+  "pnu_spectral": {
+   "cfg": {
+    "block": "code",
+    "d_y": "all",
+    "ref": "a52",
+    "db_select": "best",
+    "db_epochs": "15"
+   },
+   "config_n": 7,
+   "calib_counter_auroc": 0.7715,
+   "published": 0.97,
+   "abs_gap": 0.1985,
+   "reached": false,
+   "n_tried": 4
+  }
+ },
+ "stopped_by_author": "2026-12-03 ~22:00 UTC after 10 configurations (pnu_spatial 6, pnu_spectral 4, pnu_both 0)",
+ "pnu_both_not_run": "final runs stopped by the author (2026-12-04 ~09:51 UTC; dead end: uncalibrated, earlier Both runs 0.00-0.01)"
+}

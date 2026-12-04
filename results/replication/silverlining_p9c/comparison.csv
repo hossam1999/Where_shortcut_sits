@@ -1,0 +1,9 @@
+setting,formal,arm,label,p9c_seeds,n_images,ours_mean,theirs_mean,delta,ci95_lo,ci95_hi,p_boot_two_sided,p_holm,holm_ci_lo,holm_ci_hi,verdict
+pnu_spatial,False,a_slvr_mask_cmc,a: mask_cmc on the (earlier) target's classifier,10,312,0.932465,0.000000,0.932465,0.900555,0.959672,0.000100,,,,descriptive (calibration not reached)
+pnu_spatial,False,b_dino518_mask_cmc,b: DINOv2 + mask_cmc,10,312,0.989429,0.000000,0.989429,0.980119,0.996246,0.000100,,,,descriptive (calibration not reached)
+pnu_spatial,False,c_umte,c: U-MtE (label-free; information-matched),10,312,0.989909,0.000000,0.989909,0.980390,0.996941,0.000100,,,,descriptive (calibration not reached)
+pnu_spatial,False,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,10,312,0.986458,0.000000,0.986458,0.974384,0.995599,0.000100,,,,descriptive (calibration not reached)
+pnu_spectral,False,a_slvr_mask_cmc,a: mask_cmc on the (earlier) target's classifier,10,312,0.815263,0.571248,0.244015,0.180709,0.307174,0.000100,,,,descriptive (calibration not reached)
+pnu_spectral,False,b_dino518_mask_cmc,b: DINOv2 + mask_cmc,10,312,0.980342,0.571248,0.409095,0.346452,0.470314,0.000100,,,,descriptive (calibration not reached)
+pnu_spectral,False,c_umte,c: U-MtE (label-free; information-matched),10,312,0.978857,0.571248,0.407610,0.344800,0.468206,0.000100,,,,descriptive (calibration not reached)
+pnu_spectral,False,d_effb0_mask_cmc,d: EfficientNet-B0 + mask_cmc,10,312,0.830115,0.571248,0.258868,0.195909,0.322097,0.000100,,,,descriptive (calibration not reached)

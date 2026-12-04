@@ -1,0 +1,6 @@
+{"setting": "pnu_spatial", "seed": 10, "cfg": {"block": "code", "d_y": "all", "ref": "-", "db_select": "best", "db_epochs": "15"}, "counter_auroc": 0.0, "clean_auroc": 0.9189611189303307, "minutes": 11.45, "unions": [[34, 134, 247, 248]], "debiaser_selected_epochs": [0], "classifier_selected": [11, 0.979694], "utc": "2026-12-04 09:36:54"}
+{"setting": "pnu_spatial", "seed": 11, "event": "skipped (futility after seed 10, A59)", "seed10": 0.0, "utc": "2026-12-04 09:36:54"}
+{"setting": "pnu_spatial", "seed": 12, "event": "skipped (futility after seed 10, A59)", "seed10": 0.0, "utc": "2026-12-04 09:36:54"}
+{"setting": "pnu_spectral", "seed": 10, "cfg": {"block": "code", "d_y": "all", "ref": "a52", "db_select": "best", "db_epochs": "15"}, "counter_auroc": 0.5712475974139437, "clean_auroc": 0.9149366643209008, "minutes": 11.48, "unions": [[136]], "debiaser_selected_epochs": [9], "classifier_selected": [11, 0.960031], "utc": "2026-12-04 09:48:28"}
+{"setting": "pnu_spectral", "seed": 11, "event": "skipped (futility after seed 10, A59)", "seed10": 0.5712475974139437, "utc": "2026-12-04 09:48:28"}
+{"setting": "pnu_spectral", "seed": 12, "event": "skipped (futility after seed 10, A59)", "seed10": 0.5712475974139437, "utc": "2026-12-04 09:48:28"}
