@@ -698,3 +698,40 @@ Lesion masking removes the shortcut only when it lies outside the lesion; inside
 class-conditional constraint (mask_cmc, arms a, b) keeps most of its effect. CBDebug is location-independent but weak and
 unstable. Versus CBDebug: outside, all four arms beat it (Δ +0.200 … +0.257, Holm CIs above 0); inside, none after Holm
 (b +0.139, Holm p 0.130; a +0.123, Holm p 0.158) — descriptive.
+
+## P23 — Pewton, Cassidy, Kendrick & Yap, CMPB 2024 (dark-corner artifacts, DCA; ISIC + Fitzpatrick17k) — reproduced (documented micro-AUC variant); beaten on its own test; thesis location test
+
+Code `scripts/replication/p23_pewton/` (README: every paper / code choice, the pre-registered gate, deviations); results
+`results/replication/pewton/`. Setting = the paper's own: the released DCA split-balanced CSVs (train 2,756 + 2,756, val
+307 + 307, real-DCA test sets small / medium / large / other, 4,124 images), their `res_crop` 224 preprocessing, their
+synthetic DCA operators and the group's released 2022 DCA masks (realistic DCA = `augment_dca(…, 'erode')`), InceptionResNetV2
+from scratch (their training code is not released: paper Sec. 3.3 + Keras defaults). Data rebuilt completely (10,025 ISIC
+images; all 220 Fitzpatrick17k images from a Kaggle mirror, the source URLs being dead). Admitted under the author's relaxed
+venue rule (solid journals) and approximate-rebuild rule.
+
+**Reproduction (5 seeds per model; the paper reports single runs, so the gate — registered before any run — is "paper value
+inside our 5-seed 95% interval" for accuracy and AUC of the clean and the realistic-DCA model on the full DCA test set):**
+faithful run: clean acc 0.550 ± 0.016 (paper 0.57), clean AUC 0.684 ± 0.020 (0.61, outside), realistic acc 0.624 ± 0.049
+(0.61), realistic AUC 0.700 ± 0.028 (0.66) → miss on one check. **One documented variant:** their README reports every metric
+as "Micro-Average" (AUC over the flattened one-hot softmax outputs); with that AUC: clean 0.610 ± 0.012 (paper 0.61),
+realistic 0.682 ± 0.043 (0.66) → **all four checks inside → reproduced (variant)**. Large-DCA set: clean acc 0.501 ± 0.002
+(paper 0.51), TNR ≈ 0, as in the paper.
+
+**Our arms on Pewton's own test** (vs the realistic-DCA model, 5 seeds; paired image bootstrap × seeds, 10,000; Holm over b, c):
+AUROC b (DINOv2 @518 lesion-masked + mask_cmc) 0.802 vs 0.700 (+0.102, CI low 0.077), c (U-MtE) 0.804 (+0.104, 0.079); on the
+large-DCA set b 0.816 vs 0.679 (+0.137), c 0.822 (+0.143); accuracy and macro-F1 likewise, all Holm p ≤ 0.006 → **beaten**.
+Caveat: unmasked DINOv2 ERM also beats their from-scratch CNN (+0.088 AUROC), so most of this margin is the pretrained backbone;
+the thesis-specific gain is on large DCA (masking / U-MtE +0.03 to +0.05 accuracy over ERM).
+
+**Thesis location test inside Pewton's environment** (black disc, 27 px, outside ≤ 0.02 / inside ≥ 0.95 lesion overlap;
+train_corr → reversed test; competitor = their realistic-DCA recipe, 5 seeds per variant; reversed-test AUROC):
+
+| arm | disc outside the lesion | disc inside the lesion |
+|---|---|---|
+| b DINOv2 masked + mask_cmc | **0.801** vs 0.526 (+0.274, CI low 0.177, Holm p < 0.001) | **0.716** vs 0.462 (+0.254, CI low 0.162, Holm p < 0.001) |
+| c U-MtE | 0.803 (+0.277, p < 0.001) | 0.370 (−0.092, Holm p 0.057) |
+| ROI masking alone | 0.799 | 0.379 |
+| ERM (unmasked DINOv2) | 0.544 | 0.512 |
+
+Outside the lesion, ROI masking alone removes the shortcut; inside, masking keeps it and collapses, U-MtE also fails, and only
+mask_cmc keeps the reversed-test AUROC — the thesis' in-ROI result, now inside a second paper's own environment.
