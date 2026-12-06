@@ -1,0 +1,8 @@
+{
+ "view": "plain_masked",
+ "eraser": "cmc",
+ "eligible": true,
+ "worst_margin": 0.012944513131191826,
+ "devloc_outside": 0.8234108764411794,
+ "devloc_inside": 0.7973080978131482
+}

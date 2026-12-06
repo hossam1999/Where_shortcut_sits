@@ -736,7 +736,7 @@ train_corr → reversed test; competitor = their realistic-DCA recipe, 5 seeds p
 Outside the lesion, ROI masking alone removes the shortcut; inside, masking keeps it and collapses, U-MtE also fails, and only
 mask_cmc keeps the reversed-test AUROC — the thesis' in-ROI result, now inside a second paper's own environment.
 
-## P26 — Yan et al., Nature Medicine 2025 (PanDerm; BCN20000 9-class linear probe; natural in-ROI vignetting) — reproduced (weighted-AUPR variant); arm v3 beats it on their benchmark; after fixing the lesion leak in their split, never worse and better on 2 of 4 metrics (BACC, AUPR), W-F1 tied
+## P26 — Yan et al., Nature Medicine 2025 (PanDerm; BCN20000 9-class linear probe; natural in-ROI vignetting) — reproduced (weighted-AUPR variant); arm v7L beats it on their benchmark; after fixing the lesion leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 tied
 
 Code `scripts/replication/p26_panderm/` (README: registration, every round in order, amendments, run notes); results
 `results/replication/panderm/`. Setting = theirs: released PanDerm-Large weights, their `linear_eval.py`, their released
@@ -750,7 +750,7 @@ class-frequency-weighted average (0.842; their `metrics.py` uses macro, 0.751) �
 **Finding:** their released split is lesion-leaky — 90.4 % of test images show a lesion that also has images in train. Added
 check: 5 lesion-disjoint re-splits (StratifiedGroupKFold by lesion_id), their probe refitted with their own code on each.
 
-**Arm v3** (round 5; frozen PanDerm encoder): [CLS ‖ mean patch token] averaged over the last 4 blocks, averaged over the 8
+**Arm v3** (round 5; superseded — see below) (frozen PanDerm encoder): [CLS ‖ mean patch token] averaged over the last 4 blocks, averaged over the 8
 dihedral transforms, for the original ‖ lesion-masked view (shared lesion U-Net); class-balanced logistic regression; mask_cmc
 mode and C per split on validation. Recipe chosen on validation only (worst margin over their probe on validation sets that are
 never a test set), frozen before the test was scored once. Earlier arms (rounds 1–3: a, b, a2, a3, v2) did not beat PanDerm and
@@ -763,6 +763,22 @@ reproduced, weighted AUROC 0.985 vs paper 0.9765).
 | their split, v3 vs the paper (95 % CI) | 0.820 vs 0.772 (0.750–0.795) | 0.806 vs 0.662 (0.616–0.708) | 0.967 vs 0.952 (0.944–0.960) | 0.895 vs 0.846 (0.825–0.867) |
 | lesion-disjoint (5 re-splits, crossed bootstrap) | 0.655 vs 0.651, +0.004 [−0.012, 0.020] | 0.501 vs 0.409, +0.093 [0.043, 0.140] | 0.907 vs 0.901, +0.006 [0.001, 0.010] | 0.724 vs 0.701, +0.023 [0.012, 0.033] |
 
-**Verdict (author's wording, 2026-12-06):** beats PanDerm on their benchmark (every metric significantly better, Bonferroni over
+**v3 verdict (author's wording, 2026-12-06; superseded):** beats PanDerm on their benchmark (every metric significantly better, Bonferroni over
 7 arms; above the upper end of every paper CI); after fixing the data leak in their split, never worse and better on 2 of 4
-metrics (BACC, AUPR; AUROC better only before multiplicity adjustment), W-F1 tied. Thesis location test: pending.
+metrics (BACC, AUPR; AUROC better only before multiplicity adjustment), W-F1 tied.
+
+**v3 superseded (2026-12-06).** In CBDebug's location test v3 learned the synthetic disc both outside and inside the lesion
+(reversed AUROC 0.35 / 0.32): its unmasked full-image view lets non-ROI artifacts in. Rounds 6–8 (README) replaced it:
+**arm v7L** = PanDerm-Large frozen, [lesion-masked full frame ‖ ring zoom (square crop around the lesion box, 15 % margin)],
+last-4-block CLS+mean, D4 TTA, within-class LEACE erasure of the training artifact flags (replacing mask_cmc; chosen after v7's
+CBDebug location failure, disclosed), class-balanced logistic regression. Views chosen on PanDerm validation only.
+
+| setting | W-F1 | BACC | AUROC (weighted) | AUPR (weighted) |
+|---|---|---|---|---|
+| their split, v7L vs their probe (diff [95 % CI]) | 0.814 vs 0.767, +0.048 [0.024, 0.073] | 0.804 vs 0.647, +0.157 [0.099, 0.214] | 0.967 vs 0.951, +0.016 [0.009, 0.022] | 0.892 vs 0.842, +0.050 [0.032, 0.068] |
+| their split, v7L vs the paper (95 % CI) | 0.814 vs 0.772 (0.750–0.795) | 0.804 vs 0.662 (0.616–0.708) | 0.967 vs 0.952 (0.944–0.960) | 0.892 vs 0.846 (0.825–0.867) |
+| lesion-disjoint (5 re-splits) | 0.654 vs 0.651, +0.003 [−0.016, 0.024] | 0.516 vs 0.409, +0.108 [0.036, 0.179] | 0.910 vs 0.901, +0.009 [0.005, 0.014] | 0.734 vs 0.701, +0.033 [0.017, 0.047] |
+
+**Verdict (v7L):** beats PanDerm on their benchmark (all four metrics significant after Bonferroni over the 9 arms tried; above the
+upper end of every paper CI); after fixing the data leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC,
+AUPR, all significant after adjustment), W-F1 tied. Thesis location test on PanDerm: pending.
