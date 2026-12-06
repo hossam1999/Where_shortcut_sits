@@ -340,6 +340,12 @@ images. A36 fixed only the mixup labels (paper Eq. 3), not the prompts, so **our
 mismatch**, as the released code does. It was found by the P6b fidelity check of PLDG (same pattern), after the P6 verdict;
 nothing was rerun (`docs/P6_EPVT_AUDIT.md` section 5).
 
+**New arm v7L on P6 EPVT (branch `claude/arm-v3`, 2026-12-06; `scripts/replication/p6_v7l.py`).** Recipe frozen on PanDerm
+validation (PanDerm-Large frozen, [lesion-masked ‖ ring zoom], D4, within-class LEACE on Bissoto's flags); same trap sets, split
+and comparison as A39 (crossed seed × image bootstrap vs our 5 EPVT seeds; Holm over the 8 A39 comparisons + v7L's 2): bias 1
+**0.780 vs 0.696, +0.083 [0.070, 0.097], Holm 0.001 (beaten)**; bias 0.9 **0.818 vs 0.775, +0.043 [0.028, 0.059], Holm 0.001
+(beaten)**. Images: the local ISIC 2019 224 cache (their Resize((224, 224)) input); lesion ROI: shared U-Net. Location test: pending.
+
 ## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50, A53–A58) — **not reproduced** at bias 1 (machine 4)
 **Gate (A44, bias 1, 5 seeds): failed.** Our runs of PLDG's released skin trainer (`Latent_EPVT`, 4 pseudo-domains, clustering at
 epochs 0 and 10, prompt 4, batch 130 fp32 without checkpointing, ≤ 9,501 steps, patience 22 on `val_bias_1_1`), best-validation

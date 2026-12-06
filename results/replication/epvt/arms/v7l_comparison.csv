@@ -1,0 +1,3 @@
+bias,arm,C,eraser,flags_used,test_auroc,metric,n_seeds,ours_mean,theirs_mean,delta,ci95_lo,ci95_hi,p_boot_two_sided,seed_variance_included,n_boot_valid,p_holm_over_A39_8_plus_v7L,beaten
+1.0,v7L,0.01,leace,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.7794948147350045,auroc,5,0.7794948147350045,0.6962879044754932,0.08320691025951148,0.06990199033122427,0.09662028491965824,0.0001,True,10000,0.001,True
+0.9,v7L,0.01,leace,"dark_corner,hair,gel_border,gel_bubble,ruler,ink,vasc",0.8182695172824791,auroc,5,0.8182695172824792,0.7749561552869062,0.04331336199557292,0.027852596188677695,0.05930628911498231,0.0001,True,10000,0.001,True
