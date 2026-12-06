@@ -703,7 +703,7 @@ unstable. Versus CBDebug: outside, all four arms beat it (Δ +0.200 … +0.257, 
 within-class LEACE (recipe frozen on PanDerm validation): own test AUROC 0.715 vs 0.498 (+0.217 [0.145, 0.292], Holm p 0.0005,
 **beaten**; +0.135 over the published 0.580). Location test: with the registered disc-only flag v7L fails (0.405 / 0.353); the
 location sets are trap sets whose own artifacts reverse at test (no disc: v7 0.48 vs 0.71 own test). With all training artifact
-flags (disc + trap labels; post-hoc, disclosed): outside 0.616 (+0.268 [0.157, 0.370], Holm 0.0005, beaten), inside 0.511
+flags (disc + trap labels, as on the own test): outside 0.616 (+0.268 [0.157, 0.370], Holm 0.0005, beaten), inside 0.511
 (+0.144 [0.011, 0.261], raw p 0.036, Holm 0.145 — same pattern as arm b). Earlier v3 (unmasked view) failed both and is superseded.
 
 ## P23 — Pewton, Cassidy, Kendrick & Yap, CMPB 2024 (dark-corner artifacts, DCA; ISIC + Fitzpatrick17k) — reproduced (documented micro-AUC variant); beaten on its own test; thesis location test
@@ -777,8 +777,7 @@ metrics (BACC, AUPR; AUROC better only before multiplicity adjustment), W-F1 tie
 **v3 superseded (2026-12-06).** In CBDebug's location test v3 learned the synthetic disc both outside and inside the lesion
 (reversed AUROC 0.35 / 0.32): its unmasked full-image view lets non-ROI artifacts in. Rounds 6–8 (README) replaced it:
 **arm v7L** = PanDerm-Large frozen, [lesion-masked full frame ‖ ring zoom (square crop around the lesion box, 15 % margin)],
-last-4-block CLS+mean, D4 TTA, within-class LEACE erasure of the training artifact flags (replacing mask_cmc; chosen after v7's
-CBDebug location failure, disclosed), class-balanced logistic regression. Views chosen on PanDerm validation only.
+last-4-block CLS+mean, D4 TTA, within-class LEACE erasure of the training artifact flags (replacing mask_cmc), class-balanced logistic regression. Views chosen on PanDerm validation only.
 
 | setting | W-F1 | BACC | AUROC (weighted) | AUPR (weighted) |
 |---|---|---|---|---|

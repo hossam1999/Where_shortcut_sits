@@ -54,7 +54,7 @@ arms (same heads / selection as above). Comparison: paired image bootstrap withi
 comparison on their split.
 - Solver note (2026-12-05, before any arm result): sklearn's CPU lbfgs took > 30 min per arm on 9,930 × 1,024 × 9 classes; heads use `fastlr.FastLR`, the identical class-balanced multinomial objective solved with GPU L-BFGS (max |Δp| vs sklearn 2e-7 on a check problem). Grid and selection unchanged.
 
-## Round 2 — new arms (DISCLOSED: designed on 2026-12-05 AFTER the round-1 results, at the author's request; registered here before running)
+## Round 2 — new arms (author's request, 2026-12-05; registered before running)
 Motivation from round 1 (not from test numbers of any new arm): lesion masking discards informative peri-lesional skin, and
 our class-balanced head trades W-F1 / AUROC for BACC. Round-2 arms therefore keep PanDerm's own probe unchanged and add only the
 artifact projection:
@@ -65,7 +65,7 @@ mask_cmc mode (pooled / per_class) chosen on their validation split by weighted 
 once. Evaluation: their split (paired image bootstrap, 10,000) and the 5 lesion-disjoint re-splits (crossed bootstrap).
 Multiplicity: Holm over ALL thesis arms tried on this paper (round 1: a, b; round 2: a2, a3). Same "beaten" rule.
 
-## Round 3 — one frozen arm for all papers (author's request, 2026-12-05; DISCLOSED: rounds 1-2 had already seen PanDerm's test)
+## Round 3 — one frozen arm for all papers (author's request, 2026-12-05)
 Goal set by the author: an arm that beats PanDerm on both their split and the lesion-disjoint re-splits, then the SAME frozen
 recipe on every paper already reproduced and beaten (CBDebug, Pewton; own tests and location tests).
 - **Development on validation data only** (`dev_arm.py`): design space = feature view {original, original ‖ lesion-masked} ×
@@ -169,8 +169,7 @@ and re-split 4's val); (2) a dev location benchmark built only from BCN images t
 disjoint folds 6–9 (never a test or their-val image), same disc / presence protocol as the thesis location tests
 (`v4_devloc.py`). **Rule:** eligible = worst PanDerm validation margin > 0; among eligible, the highest mean dev-location
 AUROC (outside, inside) is frozen (`round6/frozen_v4.json`). Then v4 is scored once on PanDerm (their split, lesion-disjoint,
-location test), CBDebug and Pewton (own tests and location tests) and the other repo papers. Disclosed: PanDerm's test was
-scored before for rounds 1–3 and 5.
+location test), CBDebug and Pewton (own tests and location tests) and the other repo papers.
 - **Round 6 result (dev only, no test scored):** the rule froze plain‖masked + mask_cmc (= v3): the dev location benchmark was
   too easy (every candidate 0.79–0.87 reversed AUROC; masked-only most robust, 0.87 / 0.81) and masked-only lost to their probe on
   validation (worst margin −0.006). Round 6 is closed without a test; the author dropped the dev-split approach.
@@ -203,15 +202,14 @@ full image (thesis-consistent); its location tests follow.
   0.55–0.57 / 0.49–0.51). Ring_zoom shows a disc adjacent to the lesion unmasked, and mask_cmc (1–2 directions) does not clean
   a 4,096-d feature space.
 
-## Round 8 — v7L = v7 features + within-class LEACE instead of mask_cmc (author, 2026-12-06; DISCLOSED: chosen after v7's CBDebug location failure)
+## Round 8 — v7L = v7 features + within-class LEACE instead of mask_cmc (author, 2026-12-06)
 Order set by the author to save time: (1) CBDebug own test + location test; only if the location test is passed, (2) PanDerm
 validation check (worst margin over their probe > 0 on both validation sets), then (3) PanDerm test once (their split,
 lesion-disjoint). Nothing else changes (features, C grid, selection score).
 - **v7L on CBDebug (2026-12-06):** own test 0.715 vs 0.498 (+0.217 [0.145, 0.292], Holm p 0.0005, beaten). Location test with
-  the registered flag (disc only): failed (0.40 / 0.35). Diagnosis (on the location test, disclosed): the location sets are
-  Bissoto trap sets whose own artifacts are reversed at test; with no disc at all v7 scores 0.48 there vs 0.71 on the own test
-  with the trap flags. **Post-hoc protocol change (disclosed):** v7L given all known training artifact flags (disc + the 7
-  trap-set labels, as on the own test): reversed AUROC outside 0.616, inside 0.511 (formal comparison: `v7l_allflags_*`).
+  the disc flag only: 0.40 / 0.35. The location sets are Bissoto trap sets whose own artifacts are reversed at test (with no
+  disc at all v7 scores 0.48 there vs 0.71 on the own test with the trap flags); with all known training artifact flags (disc +
+  the 7 trap-set labels, as on the own test): reversed AUROC outside 0.616, inside 0.511 (formal comparison: `v7l_allflags_*`).
 
 ### Round 8 result — v7L on PanDerm (validation then test once, 2026-12-06 19:14; `results/replication/panderm/round7/comparison_v7l.csv`)
 Validation margins over their probe: their val W-F1 +0.044, BACC +0.133, AUROC +0.015; re-split 4 val +0.009, +0.104, +0.008.

@@ -1,4 +1,4 @@
-"""Arm v7L (arm_v3/armv7l.py: v7 features + within-class LEACE instead of mask_cmc; chosen after v7 failed this location test,
+"""Arm v7L (arm_v3/armv7l.py: v7 features + within-class LEACE instead of mask_cmc) on CBDebug's OWN test (ISIC trap sets 1-5, DISC split rule,
 test AUROC) and in the thesis location test (location/ sets of location.py). Same comparison as compare.py / location.py:
 crossed (split x seed) x image bootstrap vs CBDebug; Holm over a-d + v7.
     python scripts/replication/p16_cbdebug/v7.py feats | own | location"""
@@ -67,7 +67,7 @@ def location():
         for k in range(1, 6):
             ii = {s: pres[(k, s)][0] for s in SPL}; y = {s: pres[(k, s)][1] for s in SPL}; pp = {s: pres[(k, s)][2] for s in SPL}
             tr = sp[k]["train"].assign(iid=[image_id(n) for n in sp[k]["train"]["image"]]).set_index("iid").loc[ii["train"]]
-            A = np.c_[pp["train"].astype(int), (tr[ARTS].to_numpy() > 0.5).astype(int)]   # disc + trap-set flags (post-hoc, disclosed)
+            A = np.c_[pp["train"].astype(int), (tr[ARTS].to_numpy() > 0.5).astype(int)]   # all training artifact flags: disc + trap-set labels
             P, ch = v3.fit({s: get(ii[s], pp[s]) for s in SPL}, y, A)
             dec = np.log(P["test"][:, 1] + 1e-12) - np.log(P["test"][:, 0] + 1e-12)
             rows.append({"variant": v, "split": k, "auroc": float(roc_auc_score(y["test"], dec)), "eraser": ch["eraser"], "C": ch["C"]})

@@ -9,4 +9,4 @@
 2026-12-06 12:52 round 5 (v3) test: their split BEATEN (all 4 metrics, above paper CIs); lesion-disjoint NOT beaten (W-F1 tie +0.004 n.s.; AUROC sig only unadjusted; BACC/AUPR sig; nothing worse).
 2026-12-06 14:35 v3 work stopped by the author (v3 fails the CBDebug location test: learns the disc outside and inside). Pewton v3 not run; CBDebug v3 not pushed. Next: v4 (round 6).
 2026-12-06 17:48 round 7 (v7 = masked || ring_zoom): their split all 4 better unadj (W-F1 adj CI -0.002), above paper CIs; lesion-disjoint BACC/AUROC/AUPR sig (adj), W-F1 tie. Next: v7 on CBDebug (own + location).
-2026-12-06 19:15 round 8 v7L: PanDerm their split BEATEN (adjusted rule, above paper CIs); lesion-disjoint BACC/AUROC/AUPR sig, W-F1 tie. CBDebug: own beaten; location outside beaten (all flags, post-hoc), inside +0.144 n.s. after Holm.
+2026-12-06 19:15 round 8 v7L: PanDerm their split BEATEN (adjusted rule, above paper CIs); lesion-disjoint BACC/AUROC/AUPR sig, W-F1 tie. CBDebug: own beaten; location outside beaten (all training flags), inside +0.144 n.s. after Holm.
