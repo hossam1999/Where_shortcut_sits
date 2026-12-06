@@ -1,0 +1,89 @@
+"""Arm v7 (scripts/replication/arm_v3/armv7.py, frozen on PanDerm validation) on CBDebug's OWN test (ISIC trap sets 1-5, DISC split rule,
+test AUROC) and in the thesis location test (location/ sets of location.py). Same comparison as compare.py / location.py:
+crossed (split x seed) x image bootstrap vs CBDebug; Holm over a-d + v7.
+    python scripts/replication/p16_cbdebug/v7.py feats | own | location"""
+import json, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
+sys.path[:0] = [str(HERE), str(ROOT / "src"), str(ROOT / "scripts/replication/arm_v3")]
+from data import W, load, image_id, ARTS
+RES = ROOT / "results/replication/cbdebug"; SPL = ("train", "val", "test")
+
+
+def feats():
+    import armv7 as v3
+    X, pos, sp = load(); M = np.load(W / "masks224.npy")
+    np.save(W / "v7_feats.npy", v3.features(X, M)); print("V3_FEATS_DONE", flush=True)
+
+
+def own():
+    import armv7 as v3
+    from sklearn.metrics import roc_auc_score
+    from wtss.replication_stats import paired_bootstrap, holm
+    X, pos, sp = load(); F = np.load(W / "v7_feats.npy"); rows, scores = [], []
+    for k in range(1, 6):
+        idx = {s: np.array([pos[image_id(i)] for i in sp[k][s]["image"]]) for s in SPL}
+        y = {s: sp[k][s]["label"].to_numpy().astype(int) for s in SPL}
+        A = (sp[k]["train"][ARTS].to_numpy() > 0.5).astype(int)
+        P, ch = v3.fit({s: F[idx[s]] for s in SPL}, y, A)
+        dec = np.log(P["test"][:, 1] + 1e-12) - np.log(P["test"][:, 0] + 1e-12)
+        rows.append({"split": k, "arm": "v7", "test_auroc": float(roc_auc_score(y["test"], dec)), **{a: b for a, b in ch.items() if a != "flags_used"},
+                     "flags_used": ",".join(ARTS[j] for j in ch["flags_used"])})
+        scores.append(pd.DataFrame({"split": k, "method": "v7", "image": sp[k]["test"]["image"].to_numpy(), "label": y["test"], "score": dec}))
+        print(rows[-1], flush=True)
+    pd.DataFrame(rows).to_csv(RES / "v7_heads.csv", index=False); S = pd.concat(scores); S.to_csv(RES / "v7_scores.csv.gz", index=False)
+    C = pd.read_csv(RES / "cbdebug_scores.csv.gz"); theirs = C[C.method == "CBDebug"]; old = pd.read_csv(RES / "comparison.csv")
+    seeds = {}
+    for (k, s), t in theirs.groupby(["split", "seed"]):
+        o = S[S.split == k].set_index("image").loc[t.image]; seeds[(k, s)] = (t.image.to_numpy(), t.label.to_numpy(), o.score.to_numpy(), t.score.to_numpy())
+    r = paired_bootstrap(seeds, "auroc", n_boot=10000)
+    fam = old[old.family == "holm"][["arm", "p_boot"]].to_dict("records") + [{"arm": "v7", "p_boot": r["p_boot_two_sided"]}]
+    ph = dict(zip([f["arm"] for f in fam], holm([f["p_boot"] for f in fam])))
+    out = {"ours_auroc": r["ours_mean"], "cbdebug_auroc": r["theirs_mean"], "delta": r["delta"], "ci95_lo": r["ci95_lo"], "ci95_hi": r["ci95_hi"],
+           "p_boot": r["p_boot_two_sided"], "p_holm_over_abcd_v7": ph["v7"], "minus_published_0.580": r["ours_mean"] - 0.580,
+           "beaten": bool(r["delta"] > 0 and r["ci95_lo"] > 0 and ph["v7"] < 0.05), "holm_family": ph}
+    json.dump(out, open(RES / "v7_comparison.json", "w"), indent=1); print(json.dumps(out, indent=1))
+
+
+def location():
+    """v7 in the thesis location test (location.py data: disc outside / inside the lesion; presence train_corr, test test_rev;
+    artifact flag for mask_cmc = disc present, training only). Compared with CBDebug's location runs (crossed (split x seed) x
+    image bootstrap, Holm over a-d + v7 per variant, as comparison_location.csv)."""
+    import armv7 as v3
+    from sklearn.metrics import roc_auc_score
+    from wtss.replication_stats import paired_bootstrap, holm
+    L = W / "location"; R = RES / "location"
+    z = np.load(L / "disc_images.npz"); X, pos, sp = load(); M = np.load(W / "masks224.npy")
+    feas = list(z["ids"]); fpos = {i: j for j, i in enumerate(feas)}; Mf = M[[pos[i] for i in feas]]
+    Fd = {}
+    for v in ("outside", "inside"):
+        f = W / f"v7_feats_disc_{v}.npy"
+        if not f.exists(): np.save(f, v3.features(z[v], Mf))
+        Fd[v] = np.load(f)
+    Fc = np.load(W / "v7_feats.npy"); pres = pd.read_pickle(L / "presence.pkl"); rows, scores = [], []
+    for v in ("outside", "inside"):
+        get = lambda ids, pr: np.stack([Fd[v][fpos[i]] if p else Fc[pos[i]] for i, p in zip(ids, pr)])
+        for k in range(1, 6):
+            ii = {s: pres[(k, s)][0] for s in SPL}; y = {s: pres[(k, s)][1] for s in SPL}; pp = {s: pres[(k, s)][2] for s in SPL}
+            P, ch = v3.fit({s: get(ii[s], pp[s]) for s in SPL}, y, pp["train"].astype(int)[:, None])
+            dec = np.log(P["test"][:, 1] + 1e-12) - np.log(P["test"][:, 0] + 1e-12)
+            rows.append({"variant": v, "split": k, "auroc": float(roc_auc_score(y["test"], dec)), "cmc": ch["cmc"], "C": ch["C"]})
+            scores.append(pd.DataFrame({"variant": v, "split": k, "image": ii["test"], "label": y["test"], "score": dec})); print(rows[-1], flush=True)
+    pd.DataFrame(rows).to_csv(R / "v7_location_heads.csv", index=False); S = pd.concat(scores); S.to_csv(R / "v7_location_scores.csv.gz", index=False)
+    C = pd.read_csv(R / "cbdebug_location_scores.csv.gz"); C = C[(C.method == "CBDebug") & (C.test == "test")]
+    old = pd.read_csv(R / "comparison_location.csv"); out = []
+    for v in ("outside", "inside"):
+        seeds = {}
+        for (k, sd), t in C[C.variant == v].groupby(["split", "seed"]):
+            o = S[(S.variant == v) & (S.split == k)].set_index("image").loc[t.image]
+            seeds[(k, sd)] = (t.image.to_numpy(), t.label.to_numpy(), o.score.to_numpy(), t.score.to_numpy())
+        r = paired_bootstrap(seeds, "auroc", n_boot=10000)
+        fam = old[(old.variant == v) & old.p_holm.notna()]; ph = holm(fam.p.tolist() + [r["p_boot_two_sided"]])[-1]
+        out.append({"variant": v, "arm": "v7", "ours": r["ours_mean"], "cbdebug": r["theirs_mean"], "delta": r["delta"], "lo": r["ci95_lo"],
+                    "hi": r["ci95_hi"], "p": r["p_boot_two_sided"], "p_holm_over_abcd_v7": ph, "beaten": bool(r["delta"] > 0 and r["ci95_lo"] > 0 and ph < 0.05)})
+    O = pd.DataFrame(out); O.to_csv(R / "v7_comparison_location.csv", index=False); print(O.round(4).to_string(), flush=True)
+
+
+if __name__ == "__main__":
+    {"feats": feats, "own": own, "location": location}[sys.argv[1]]()

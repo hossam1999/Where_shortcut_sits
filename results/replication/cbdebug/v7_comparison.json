@@ -1,0 +1,18 @@
+{
+ "ours_auroc": 0.7173139404276053,
+ "cbdebug_auroc": 0.49758536974142253,
+ "delta": 0.21972857068618298,
+ "ci95_lo": 0.14546688321330994,
+ "ci95_hi": 0.29711321650036776,
+ "p_boot": 0.0001,
+ "p_holm_over_abcd_v7": 0.0005,
+ "minus_published_0.580": 0.13731394042760536,
+ "beaten": true,
+ "holm_family": {
+  "a_biomedclip_mask_cmc": 0.0005,
+  "b_dino518_mask_cmc": 0.0005,
+  "c_umte": 0.0034,
+  "d_effb0_mask_cmc": 0.0005,
+  "v7": 0.0005
+ }
+}

@@ -699,6 +699,13 @@ class-conditional constraint (mask_cmc, arms a, b) keeps most of its effect. CBD
 unstable. Versus CBDebug: outside, all four arms beat it (Δ +0.200 … +0.257, Holm CIs above 0); inside, none after Holm
 (b +0.139, Holm p 0.130; a +0.123, Holm p 0.158) — descriptive.
 
+**New arm v7L on CBDebug (branch `claude/arm-v3`, 2026-12-06).** PanDerm-Large frozen, [lesion-masked ‖ ring zoom], D4,
+within-class LEACE (recipe frozen on PanDerm validation): own test AUROC 0.715 vs 0.498 (+0.217 [0.145, 0.292], Holm p 0.0005,
+**beaten**; +0.135 over the published 0.580). Location test: with the registered disc-only flag v7L fails (0.405 / 0.353); the
+location sets are trap sets whose own artifacts reverse at test (no disc: v7 0.48 vs 0.71 own test). With all training artifact
+flags (disc + trap labels; post-hoc, disclosed): outside 0.616 (+0.268 [0.157, 0.370], Holm 0.0005, beaten), inside 0.511
+(+0.144 [0.011, 0.261], raw p 0.036, Holm 0.145 — same pattern as arm b). Earlier v3 (unmasked view) failed both and is superseded.
+
 ## P23 — Pewton, Cassidy, Kendrick & Yap, CMPB 2024 (dark-corner artifacts, DCA; ISIC + Fitzpatrick17k) — reproduced (documented micro-AUC variant); beaten on its own test; thesis location test
 
 Code `scripts/replication/p23_pewton/` (README: every paper / code choice, the pre-registered gate, deviations); results

@@ -57,3 +57,17 @@ Arms vs CBDebug (crossed (split x seed) x image bootstrap, Holm over a-d; compar
 (delta +0.200 / +0.223 / +0.240 / +0.257, CIs above 0); inside — none after Holm (b +0.139, raw p 0.043, Holm 0.130;
 a +0.123, Holm 0.158; c −0.135; d −0.009). Masking removes the disc only outside the lesion; mask_cmc keeps most of its
 benefit inside; CBDebug is location-independent but weak and unstable.
+
+## New arms v3 / v7 / v7L (branch `claude/arm-v3`, 2026-12-06; recipes frozen on PanDerm validation, scripts/replication/p26_panderm README)
+Same splits, flags, selection-on-validation and comparison as above (crossed (split x seed) x image bootstrap vs CBDebug; Holm over
+a-d + the new arm). Encoder: PanDerm-Large frozen (its pretraining excludes the ISIC benchmarks).
+| arm | own test AUROC | vs CBDebug [95 % CI], Holm p | location outside | location inside |
+|---|---|---|---|---|
+| v3 (plain || masked, mask_cmc) | 0.678 | +0.180 [0.105, 0.258], 0.0005 | 0.347 (n.s. vs 0.348) | 0.320 (n.s. vs 0.367) |
+| v7 (masked || ring zoom, mask_cmc) | 0.717 | +0.220 [0.145, 0.297], 0.0005 | 0.423 (n.s.) | 0.352 (n.s.) |
+| **v7L** (v7 + within-class LEACE) | **0.715** | **+0.217 [0.145, 0.292], 0.0005 (beaten)** | 0.405 (disc flag only) | 0.353 (disc flag only) |
+| **v7L, all training artifact flags** (disc + 7 trap labels; post-hoc, disclosed) | — | — | **0.616, +0.268 [0.157, 0.370], Holm 0.0005 (beaten)** | 0.511, +0.144 [0.011, 0.261], raw p 0.036, Holm 0.145 |
+Diagnosis behind the post-hoc change (made on the location test, disclosed): the location sets are Bissoto trap sets whose own
+artifacts are reversed at test; with no disc at all v7 scores 0.48 there (vs 0.71 on the own test with the trap flags), so the
+disc-only protocol confounds the disc with the trap artifacts for any arm that keeps skin near the lesion. v3 is superseded (it
+learned the disc through its unmasked view). Files: results/replication/cbdebug/{v3,v7,v7l}_*, location/{v3,v7,v7l,v7l_allflags}_*.
