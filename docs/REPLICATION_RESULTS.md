@@ -743,6 +743,12 @@ train_corr → reversed test; competitor = their realistic-DCA recipe, 5 seeds p
 Outside the lesion, ROI masking alone removes the shortcut; inside, masking keeps it and collapses, U-MtE also fails, and only
 mask_cmc keeps the reversed-test AUROC — the thesis' in-ROI result, now inside a second paper's own environment.
 
+**New arm v7L on Pewton (branch `claude/arm-v3`, 2026-12-06).** Recipe frozen on PanDerm validation (PanDerm-Large frozen,
+[lesion-masked ‖ ring zoom], D4, within-class LEACE). Own test: AUROC 0.807 vs 0.700 (+0.107 [0.082, 0.134]), accuracy 0.718 vs
+0.624, macro-F1 0.716 vs 0.611, all Holm p ≤ 0.0003; large DCA +0.098 / +0.082 / +0.090 (Holm ≤ 0.0024) → **beaten**. Location
+test: outside 0.777 vs 0.526 (+0.251 [0.153, 0.347]), **inside 0.693 vs 0.462 (+0.231 [0.140, 0.326])**, both Holm 0.0003 →
+**beaten in both positions**; inside the lesion ROI masking alone (0.379) and U-MtE (0.370) collapse, v7L does not.
+
 ## P26 — Yan et al., Nature Medicine 2025 (PanDerm; BCN20000 9-class linear probe; natural in-ROI vignetting) — reproduced (weighted-AUPR variant); arm v7L beats it on their benchmark; after fixing the lesion leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 tied
 
 Code `scripts/replication/p26_panderm/` (README: registration, every round in order, amendments, run notes); results

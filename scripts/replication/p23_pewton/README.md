@@ -83,3 +83,16 @@ Accuracy: b +0.189 (outside) / +0.152 (inside), both Holm p < 0.001. Clean-test 
 **Reading:** with the disc outside the lesion, ROI masking alone removes the shortcut; with the disc inside, masking keeps it
 and collapses (0.38), U-MtE also fails, and only mask_cmc keeps the reversed-test AUROC (0.716) — the thesis' in-ROI claim,
 reproduced inside a second paper's own environment.
+
+## Arm v7L (branch `claude/arm-v3`, 2026-12-06; recipe frozen on PanDerm validation: scripts/replication/arm_v3/armv7l.py)
+PanDerm-Large frozen, [lesion-masked ‖ ring zoom], last-4-block CLS+mean, D4 TTA, within-class LEACE, class-balanced logistic
+regression (C on validation by mean(W-F1, BACC, AUROC)). Same information and comparison as arms.py / location.py (`v7l.py`).
+**Own test** (vs the realistic-DCA model, 5 seeds; Holm over b, c, v7L):
+| subset | AUROC | accuracy | macro-F1 |
+|---|---|---|---|
+| all (4,124) | 0.807 vs 0.700, +0.107 [0.082, 0.134], Holm 0.0003 | 0.718 vs 0.624, +0.094 [0.055, 0.137], 0.0003 | 0.716 vs 0.611, +0.106 [0.054, 0.172], 0.0003 |
+| large DCA | 0.777 vs 0.679, +0.098 [0.044, 0.151], 0.0003 | 0.707 vs 0.625, +0.082 [0.031, 0.133], 0.0024 | 0.706 vs 0.616, +0.090 [0.034, 0.144], 0.0018 |
+**Location test** (disc; flag = disc present; vs their realistic-DCA pipeline, 5 seeds per variant; reversed-test AUROC):
+outside 0.777 vs 0.526, +0.251 [0.153, 0.347], Holm 0.0003; inside 0.693 vs 0.462, +0.231 [0.140, 0.326], Holm 0.0003 (accuracy
+and macro-F1 also significant). Clean test AUROC 0.821 / 0.812. Inside the lesion v7L keeps 0.693 where ROI masking alone (0.379)
+and U-MtE (0.370) collapse. Files: results/replication/pewton/v7l_*, location/v7l_*.
