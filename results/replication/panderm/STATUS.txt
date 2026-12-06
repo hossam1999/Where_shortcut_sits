@@ -1,0 +1,9 @@
+PanDerm (Nature Medicine 2025), BCN20000 linear probe: REPRODUCED (variant: weighted AUPR), NOT BEATEN (2026-12-05). Not pushed;
+no location test (strict order). Their split (registered comparison, 10,000 paired image bootstrap, Holm over a, b):
+  arm a (PanDerm features, lesion-masked + mask_cmc): W-F1 -0.063 [-0.088, -0.036], AUROC -0.019 [-0.027, -0.012],
+  AUPR -0.046, BACC +0.069 [0.007, 0.126] (Holm p 0.05) -> significantly worse on W-F1 / AUROC / AUPR.
+  Our class-balanced head alone on their unmasked features: BACC +0.100 [0.057, 0.144], W-F1 -0.012 (n.s.), AUROC -0.003.
+  In-ROI vignetting subgroup (n = 64): accuracy theirs 0.844, arm a 0.750 (descriptive).
+Finding: their released split is lesion-leaky (90.4 % of test images share a lesion with train). Lesion-disjoint re-splits
+(5, StratifiedGroupKFold): their probe W-F1 0.651, BACC 0.409, AUROC 0.901 (vs 0.767 / 0.647 / 0.956 on their split); arms show
+the same trade-off (BACC +~0.09, W-F1 -0.05, AUROC -0.02). Files: comparison.csv, lesion_split/, README in scripts/replication/p26_panderm.

@@ -1,0 +1,7 @@
+{
+ "view": "plain+masked",
+ "cmc": "off",
+ "wpow": 1.0,
+ "C": "per split/paper, chosen on validation",
+ "val_score": 0.7126145941793286
+}

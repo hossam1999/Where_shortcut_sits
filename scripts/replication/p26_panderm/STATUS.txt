@@ -1,0 +1,9 @@
+2026-12-06 round 3 (arm v2 = [original||masked] PanDerm features, balanced head, mask_cmc/C on validation): NOT beaten.
+  their split: W-F1 +0.012 [-0.007,0.034] n.s.; BACC/AUROC/AUPR sig. better. Lesion-disjoint: W-F1 -0.017 [-0.034,-0.002] sig. worse.
+2026-12-06 round 4 (fine-tuned arm vs THEIR fine-tuning; registered in README before running): queue ft_queue.sh launched.
+  gate = their FT recipe on their split, weighted AUROC 0.9765 +- 0.01; then ROI arm + 3 lesion-disjoint re-splits (~20 h). Logs /workspace/logs/p26_ft_*.log
+2026-12-06 round 4 gate PASSED: their FT weighted AUROC 0.985 (0.9765+-0.01), W-F1 0.894, BACC 0.865.
+2026-12-06 06:10 their_roi crashed at final TTA test (shm); fixed (uint8 test views), rerun queued after re-splits (ft_after.sh).
+2026-12-06 ~07:45 round 4 STOPPED by the author (time). No fine-tuned arm result. Back to frozen arm v2.
+2026-12-06 12:16 round 5 recipe frozen (v3 = clsmean4 + D4 TTA + balanced LR); test5.py launched (one shot).
+2026-12-06 12:52 round 5 (v3) test: their split BEATEN (all 4 metrics, above paper CIs); lesion-disjoint NOT beaten (W-F1 tie +0.004 n.s.; AUROC sig only unadjusted; BACC/AUPR sig; nothing worse).

@@ -735,3 +735,34 @@ train_corr → reversed test; competitor = their realistic-DCA recipe, 5 seeds p
 
 Outside the lesion, ROI masking alone removes the shortcut; inside, masking keeps it and collapses, U-MtE also fails, and only
 mask_cmc keeps the reversed-test AUROC — the thesis' in-ROI result, now inside a second paper's own environment.
+
+## P26 — Yan et al., Nature Medicine 2025 (PanDerm; BCN20000 9-class linear probe; natural in-ROI vignetting) — reproduced (weighted-AUPR variant); arm v3 beats it on their benchmark; after fixing the lesion leak in their split, never worse and better on 2 of 4 metrics (BACC, AUPR), W-F1 tied
+
+Code `scripts/replication/p26_panderm/` (README: registration, every round in order, amendments, run notes); results
+`results/replication/panderm/`. Setting = theirs: released PanDerm-Large weights, their `linear_eval.py`, their released
+BCN20000 split (9,930 / 1,241 / 1,242). Chosen by the author as a paper with metrics on ISIC 2019 data; BCN20000 carries the
+natural in-ROI vignetting shortcut found by our audit of the ISIC 2019 artifact masks (Wegley et al. 2026, CC BY-NC;
+`scripts/replication/isic2019_artifacts/audit.py`, `results/replication/isic2019_artifacts/`: vignetting touching the lesion in
+8.1 % of malignant vs 2.5 % of benign BCN images).
+
+**Reproduction:** their code unmodified: W-F1 0.767, AUROC 0.956, BACC 0.647 inside the paper's CIs; AUPR inside with the
+class-frequency-weighted average (0.842; their `metrics.py` uses macro, 0.751) → reproduced (documented variant).
+**Finding:** their released split is lesion-leaky — 90.4 % of test images show a lesion that also has images in train. Added
+check: 5 lesion-disjoint re-splits (StratifiedGroupKFold by lesion_id), their probe refitted with their own code on each.
+
+**Arm v3** (round 5; frozen PanDerm encoder): [CLS ‖ mean patch token] averaged over the last 4 blocks, averaged over the 8
+dihedral transforms, for the original ‖ lesion-masked view (shared lesion U-Net); class-balanced logistic regression; mask_cmc
+mode and C per split on validation. Recipe chosen on validation only (worst margin over their probe on validation sets that are
+never a test set), frozen before the test was scored once. Earlier arms (rounds 1–3: a, b, a2, a3, v2) did not beat PanDerm and
+are reported in the README; a fine-tuning comparison (round 4) was stopped by the author after its gate (their fine-tuning
+reproduced, weighted AUROC 0.985 vs paper 0.9765).
+
+| setting | W-F1 | BACC | AUROC (weighted) | AUPR (weighted) |
+|---|---|---|---|---|
+| their split, v3 vs their probe (diff [95 % CI]) | 0.820 vs 0.767, +0.053 [0.030, 0.077] | 0.806 vs 0.647, +0.159 [0.111, 0.209] | 0.967 vs 0.951, +0.016 [0.010, 0.022] | 0.895 vs 0.842, +0.053 [0.037, 0.069] |
+| their split, v3 vs the paper (95 % CI) | 0.820 vs 0.772 (0.750–0.795) | 0.806 vs 0.662 (0.616–0.708) | 0.967 vs 0.952 (0.944–0.960) | 0.895 vs 0.846 (0.825–0.867) |
+| lesion-disjoint (5 re-splits, crossed bootstrap) | 0.655 vs 0.651, +0.004 [−0.012, 0.020] | 0.501 vs 0.409, +0.093 [0.043, 0.140] | 0.907 vs 0.901, +0.006 [0.001, 0.010] | 0.724 vs 0.701, +0.023 [0.012, 0.033] |
+
+**Verdict (author's wording, 2026-12-06):** beats PanDerm on their benchmark (every metric significantly better, Bonferroni over
+7 arms; above the upper end of every paper CI); after fixing the data leak in their split, never worse and better on 2 of 4
+metrics (BACC, AUPR; AUROC better only before multiplicity adjustment), W-F1 tied. Thesis location test: pending.
