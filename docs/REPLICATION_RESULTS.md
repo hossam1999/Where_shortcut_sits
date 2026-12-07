@@ -800,3 +800,11 @@ last-4-block CLS+mean, D4 TTA, within-class LEACE erasure of the training artifa
 **Verdict (v7L):** beats PanDerm on their benchmark (all four metrics significant after Bonferroni over the 9 arms tried; above the
 upper end of every paper CI); after fixing the data leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC,
 AUPR, all significant after adjustment), W-F1 tied. Thesis location test on PanDerm: pending.
+
+## P27 — Confirmatory test of arm v7L on PAD-UFES-20 (smartphone clinical images, CC BY 4.0; registered before download)
+`scripts/replication/p27_padufes/` (README: registration and results); `results/replication/padufes/`. Frozen v7L vs PanDerm-Large's
+linear probe (their code), patient-disjoint 70/15/15 split (seed 0), test scored once on all 2,298 images. An earlier run on 1,505
+images (incomplete download) is kept for reference in `partial_1505/`; nothing was changed between runs.
+**Own test (6 classes): tied** — W-F1 0.710 vs 0.683 (+0.027 [−0.019, 0.073]), BACC 0.613 vs 0.579, AUROC 0.900 vs 0.900, AUPR
+0.765 vs 0.762; no metric worse. **Location test: beaten in both positions** (Holm p < 0.001): reversed AUROC outside 0.832 vs
+0.567 (+0.265 [0.223, 0.309]), inside 0.828 vs 0.546 (+0.282 [0.238, 0.327]); clean AUROC equal (~0.89).
