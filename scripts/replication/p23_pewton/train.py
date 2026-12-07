@@ -7,7 +7,7 @@ val accuracy, best-val-accuracy weights kept. Scores every test set once with th
 
     python scripts/replication/p23_pewton/train.py <clean|binary|realistic> <seed>
 """
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd, torch, torch.nn as nn, timm
 from PIL import Image
@@ -76,6 +76,10 @@ if __name__ == "__main__":
             wait += 1
             if wait >= 10: break
     model.load_state_dict(state)
+    if folder := os.environ.get("WTSS_P23_REBUILT"):
+        from same_encoder import store_checkpoint
+        RES = Path(folder)
+        store_checkpoint(model, RES, f"{kind}_seed{seed}")
     out = {"kind": kind, "seed": seed, "best_epoch": best_ep + 1, "best_val_acc": best, "tests": {}}; rows = []
     te = D[D.csv.str.startswith("test")]
     p = predict(model, te, W / "img224"); te = te.assign(p_mel=p)

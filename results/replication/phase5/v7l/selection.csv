@@ -1,0 +1,7 @@
+trap,fold,C,val_clean_auroc,leace_used
+trapA,0,0.001,0.768,True
+trapA,1,0.01,0.7744749322493226,True
+trapA,2,0.001,0.7536078717201167,True
+trapB,0,0.001,0.8045045045045045,True
+trapB,1,0.001,0.7809959349593496,True
+trapB,2,0.001,0.8475,True

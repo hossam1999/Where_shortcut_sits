@@ -11,7 +11,7 @@ Discs are drawn on the fly (no image copies on disk).
 
     python scripts/replication/p23_pewton/location.py build | competitor <variant> <seed> | feats | heads
 """
-import json, random, sys
+import json, os, random, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from PIL import Image, ImageDraw
@@ -97,10 +97,16 @@ def competitor(v, seed):
         else:
             wait += 1
             if wait >= 10: break
-    model.load_state_dict(state); RES.mkdir(parents=True, exist_ok=True)
+    model.load_state_dict(state)
+    result_dir = RES
+    if folder := os.environ.get("WTSS_P23_REBUILT"):
+        from same_encoder import store_checkpoint
+        result_dir = Path(folder)
+        store_checkpoint(model, result_dir, f"{v}_seed{seed}")
+    result_dir.mkdir(parents=True, exist_ok=True)
     p = predict(model, DS(te, False)); pc = predict(model, DS(te, False, present=False))
     pd.DataFrame({"img_name": te.img_name, "csv": te.csv, "y": te.y, "present": te.present, "p_mel": p, "p_mel_clean": pc,
-                  "variant": v, "seed": seed}).to_csv(RES / f"competitor_{v}_seed{seed}.csv.gz", index=False)
+                  "variant": v, "seed": seed}).to_csv(result_dir / f"competitor_{v}_seed{seed}.csv.gz", index=False)
     print("LOC_TEST", v, seed, json.dumps({k: round(x, 4) for k, x in metrics(te.y.to_numpy(), p).items()}), flush=True)
 
 
