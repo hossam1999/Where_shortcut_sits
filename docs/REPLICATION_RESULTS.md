@@ -344,7 +344,10 @@ nothing was rerun (`docs/P6_EPVT_AUDIT.md` section 5).
 validation (PanDerm-Large frozen, [lesion-masked ‖ ring zoom], D4, within-class LEACE on Bissoto's flags); same trap sets, split
 and comparison as A39 (crossed seed × image bootstrap vs our 5 EPVT seeds; Holm over the 8 A39 comparisons + v7L's 2): bias 1
 **0.780 vs 0.696, +0.083 [0.070, 0.097], Holm 0.001 (beaten)**; bias 0.9 **0.818 vs 0.775, +0.043 [0.028, 0.059], Holm 0.001
-(beaten)**. Images: the local ISIC 2019 224 cache (their Resize((224, 224)) input); lesion ROI: shared U-Net. Location test: pending.
+(beaten)**. Images: the local ISIC 2019 224 cache (their Resize((224, 224)) input); lesion ROI: shared U-Net. **Location test** (`p6_location.py`;
+bias 1 trap set, disc 27 px, train_corr → test_rev; EPVT retrained with its own code on the disc data, 5 seeds per variant; v7L with
+the disc + Bissoto flags): outside **0.725 vs 0.422, +0.303 [0.197, 0.405], Holm 0.0002 (beaten)**; inside **0.577 vs 0.367, +0.210
+[0.119, 0.296], Holm 0.0002 (beaten)**; clean AUROC v7L 0.763 / 0.786 vs EPVT 0.566 / 0.597.
 
 ## P6b — PLDG (Yan et al., IEEE TMI 2025; A44, A45, A49, A50, A53–A58) — **not reproduced** at bias 1 (machine 4)
 **Gate (A44, bias 1, 5 seeds): failed.** Our runs of PLDG's released skin trainer (`Latent_EPVT`, 4 pseudo-domains, clustering at
