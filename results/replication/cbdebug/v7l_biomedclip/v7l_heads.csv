@@ -1,0 +1,6 @@
+split,arm,test_auroc,eraser,C,val_score,flags_used
+1,v7L,0.7160278745644599,leace,0.001,0.7177678141963856,"dark_corner,hair,gel_border,gel_bubble,ruler,ink"
+2,v7L,0.7166644900091421,leace,0.001,0.6855909721286794,"dark_corner,hair,gel_border,gel_bubble,ruler,ink"
+3,v7L,0.7166297117516629,leace,0.001,0.6623990673863202,"dark_corner,hair,gel_border,gel_bubble,ruler,ink"
+4,v7L,0.7325255102040816,leace,0.001,0.7113273728512088,"dark_corner,hair,gel_border,gel_bubble,ruler,ink"
+5,v7L,0.723819202477739,leace,0.001,0.6713107465208306,"dark_corner,hair,gel_border,gel_bubble,ruler,ink"
