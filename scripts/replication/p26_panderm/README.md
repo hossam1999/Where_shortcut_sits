@@ -12,7 +12,7 @@ Nothing is pushed without the author's OK.
 **Status (2026-12-06, branch `claude/arm-v3`, author's OK):** reproduced (weighted-AUPR variant). **Arm v7L** (round 8;
 lesion-masked ‖ ring-zoom PanDerm features, within-class LEACE) beats PanDerm on their benchmark; after fixing the lesion leak in
 their split, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 tied. Arm v3 (round 5) is superseded: it learned
-CBDebug's synthetic disc through its unmasked view. PanDerm's own location test pending.
+CBDebug's synthetic disc through its unmasked view. Location test: beaten with the disc outside and inside the lesion.
 
 ## Reproduction (gate: our value inside the paper's 95 % CI for each reported metric)
 Their `linear_eval.py` run unmodified (only missing pip packages installed: pycm, mlxtend, torchsnooper, tensorboardX; timm 1.0.30
@@ -223,3 +223,8 @@ Bonferroni over 9 arms: their split all four CIs above 0 (W-F1 [0.014, 0.082]); 
 [0.002, 0.016], AUPR [0.012, 0.054], W-F1 [−0.023, 0.032]. **Verdict:** beats PanDerm on their benchmark (registered rule met,
 above every paper CI); after fixing the lesion leak, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 tied.
 v7L uses no unmasked full image. PanDerm's own location test: pending.
+
+## Location test (v7L vs their linear probe; `location.py`; results/replication/panderm/location/)
+Their released split, 12,236 feasible images (9,790 / 1,218 / 1,228), malignant vs benign, disc 12 % of width, train_corr → test_rev.
+Reversed-test AUROC: outside **0.892 vs 0.520 (+0.372 [0.340, 0.404])**, inside **0.854 vs 0.377 (+0.478 [0.443, 0.510])**; BACC and
+W-F1 +0.19 to +0.31; all Holm p < 0.001 → **beaten in both positions**. Clean AUROC v7L 0.932 / 0.919 vs probe 0.870 / 0.854.
