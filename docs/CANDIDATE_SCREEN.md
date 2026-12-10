@@ -41,7 +41,7 @@ Screened from the released code at the commits below and the papers supplied by 
 - **Possibly useful:** the released CSVs (`csv_data/`, `Drain` column for 2,984 CheXpert images) as a drain-inside-lung
   cohort, provided the label provenance (pseudo-labels) and the licence (none in the repository) are acceptable.
 - **Update (same day, mining agent's report, checked):** the agent reports acceptance at the MICCAI 2026 MLMI workshop
-  (LNCS 17272; not verified here: the proceedings site is not reachable from this session). If confirmed, requirement 1 is
+  (arXiv 2609.07922 comments, checked 2026-12-10: "Accepted at the 17th International Workshop on Machine Learning in Medical Imaging (MLMI 2026), held in conjunction with MICCAI 2026"; no LNCS volume or DOI listed yet, Springer search has no hit). If confirmed, requirement 1 is
   met and the paper becomes a **conditional candidate**. Checked against the code and arXiv v1: Table 1 values for
   MedImageInsight (DCSM, no recalibration: aligned 0.773 ± 0.003, misaligned 0.890 ± 0.017, fairness 0.828 ± 0.007;
   ERM* 0.898 / 0.642 / 0.749; N = 10) match; `dataset.py:192-218` rebuilds pure 50-image aligned / misaligned test sets from
