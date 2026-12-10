@@ -865,7 +865,7 @@ svg text.on { fill: var(--surface); }
 
   <section class="slide" id="final-results" data-chapter="5 · Newer papers" data-name="Final arm results">
     <p class="eyebrow">Chapter 5 · the final arm against every competitor</p>
-    <h2>It beats four recent methods, ties on an unseen dataset, and does not beat DCSM or a trigger with no location</h2>
+    <h2>It beats four recent methods, shows no significant difference on an unseen dataset, and does not beat DCSM or a trigger with no location</h2>
     <div class="seg" id="fView" role="group" aria-label="Test"><button type="button" data-v="own" aria-pressed="true">Their own test</button><button type="button" data-v="out" aria-pressed="false">Disc outside</button><button type="button" data-v="in" aria-pressed="false">Disc inside</button></div>
     <div class="panel"><div id="fRows" class="frows"></div></div>
     <p class="small muted">Each row: the competitor (orange) and the final arm (blue) on the same test images. Its in-lesion strength depended on the PanDerm encoder: with each competitor's own encoder it held inside the lesion only on CBDebug.</p>
@@ -904,7 +904,7 @@ svg text.on { fill: var(--surface); }
         <tr><td data-l="Question"><b>Does it hold in other papers' settings?</b></td><td data-l="Answer">Yes. Masking collapses inside the lesion in CBDebug's, Pewton et al.'s and SilverLining's settings, and on a real chest drain.</td><td data-l="Evidence">Chapter 5 location explorer</td></tr>
         <tr><td data-l="Question"><b>Do published methods reproduce?</b></td><td data-l="Answer">Half do not: 7 of 14, including PLDG and SilverLining even when rebuilt from their papers.</td><td data-l="Evidence">Scoreboard</td></tr>
         <tr><td data-l="Question"><b>What works instead?</b></td><td data-l="Answer">Methods that act within each class: our constraint, the final arm, and DCSM.</td><td data-l="Evidence">Chapters 3 to 5</td></tr>
-        <tr><td data-l="Question"><b>Exceptions</b></td><td data-l="Answer">DCSM not beaten (variants or final arm); whole-image trigger; the final arm only ties on the unseen dataset.</td><td data-l="Evidence">Limits</td></tr>
+        <tr><td data-l="Question"><b>Exceptions</b></td><td data-l="Answer">DCSM not beaten (variants or final arm); whole-image trigger; the final arm shows no significant difference from PanDerm's probe on the unseen dataset.</td><td data-l="Evidence">Limits</td></tr>
         </tbody>
       </table>
     </div>
@@ -932,7 +932,7 @@ svg text.on { fill: var(--surface); }
     <h2>Where we would like your view</h2>
     <ol class="cards" style="list-style:none;padding:0">
       <li class="panel"><h3>1. One paper or two</h3><p>The paper now carries the location law, a fourteen-paper audit and a final arm. Keep it as one BMC paper, or move the audit into a second paper?</p></li>
-      <li class="panel"><h3>2. The final arm</h3><p>It beats four recent methods but ties on the unseen dataset and depends on a strong encoder. Headline result or secondary?</p></li>
+      <li class="panel"><h3>2. The final arm</h3><p>It beats four recent methods but shows no significant difference on the unseen dataset and depends on a strong encoder. Headline result or secondary?</p></li>
       <li class="panel"><h3>3. The loss to DCSM</h3><p>A within-class rival won on chest drains. We present it as support for the within-class idea. Does that reading convince you?</p></li>
       <li class="panel"><h3>4. Reproducibility findings</h3><p>A lesion leak in PanDerm's split and SilverLining's numbers not matching its settings: report in the paper, or tell the authors first?</p></li>
     </ol>
@@ -2471,7 +2471,7 @@ svg text.on { fill: var(--surface); }
       { label: "Final arm", dur: 5600, draw: () => bars([{ head: "Their split" }, { label: "PanDerm probe", v: 0.767, cls: "f-art" }, { label: "Final arm", v: 0.814, cls: "f-roi", bold: true },
           { head: "Lesion-disjoint" }, { label: "PanDerm probe", v: 0.651, cls: "f-art" }, { label: "Final arm", v: 0.654, cls: "f-roi", bold: true }],
           0.5, 0.9, { top: 20, rh: 42, L: 230, ticks: [0.5, 0.6, 0.7, 0.8, 0.9], axis: "Weighted F1 (9 classes)" }),
-        what: "On their split the final arm was better on all four metrics. Without the leak it was better on balanced accuracy, AUROC and AUPR, and tied on weighted F1.", result: "Our four registered variants did not beat PanDerm; the final arm did.", tag: ["win", "beaten*"] },
+        what: "On their split the final arm was better on all four metrics. Without the leak it was better on balanced accuracy, AUROC and AUPR, with no significant difference on weighted F1.", result: "Our four registered variants did not beat PanDerm; the final arm did.", tag: ["win", "beaten*"] },
       { label: "Location test", dur: 5200, draw: () => bars([{ head: "Disc outside" }, { label: "PanDerm probe", v: 0.520, cls: "f-art" }, { label: "Final arm", v: 0.892, cls: "f-roi", bold: true },
           { head: "Disc inside" }, { label: "PanDerm probe", v: 0.377, cls: "f-art" }, { label: "Final arm", v: 0.854, cls: "f-roi", bold: true }],
           0.2, 1, { top: 20, rh: 42, L: 230, ticks: [0.2, 0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Reversed-test AUROC (malignant vs benign)" }),
@@ -2499,7 +2499,7 @@ svg text.on { fill: var(--surface); }
       { label: "Fixed once", dur: 5200, draw: () => { let s = t(320, 40, "Recipe fixed on PanDerm validation data, then used unchanged", "ink b", "middle");
           ["CBDebug", "Pewton et al.", "EPVT", "PanDerm", "PAD-UFES-20"].forEach((n, i) => { const x = 30 + i * 122; s += fin(300 + i * 200, `<rect x="${x}" y="110" width="110" height="70" rx="8" class="f-surface s-line"/>` + t(x + 55, 150, n, "ink b t-s", "middle")); });
           return s + fin(1600, t(320, 240, "PAD-UFES-20: an unseen dataset, registered as the confirmatory test", "t-s", "middle")); },
-        what: "The recipe was frozen once and applied to every paper; PAD-UFES-20, a smartphone dataset none of our choices had touched, served as the confirmatory test.", result: "On PAD-UFES-20 it tied PanDerm's probe on the ordinary task and beat it in both disc positions." },
+        what: "The recipe was frozen once and applied to every paper; PAD-UFES-20, a smartphone dataset none of our choices had touched, served as the confirmatory test.", result: "On PAD-UFES-20 it showed no significant difference from PanDerm's probe on the ordinary task and beat it in both disc positions." },
     ],
   };
 
@@ -2580,7 +2580,7 @@ svg text.on { fill: var(--surface); }
 
   const F = {
     own: [["EPVT, bias 1 (AUROC)", 0.696, 0.780, "win", "beaten*"], ["CBDebug (AUROC)", 0.498, 0.715, "win", "beaten*"], ["Pewton et al. (AUROC)", 0.700, 0.807, "win", "beaten*"],
-      ["PanDerm, their split (weighted F1)", 0.767, 0.814, "win", "beaten*"], ["PanDerm, lesion-disjoint (weighted F1)", 0.651, 0.654, "tie", "tied"], ["PAD-UFES-20, unseen (weighted F1)", 0.683, 0.710, "tie", "tied"],
+      ["PanDerm, their split (weighted F1)", 0.767, 0.814, "win", "beaten*"], ["PanDerm, lesion-disjoint (weighted F1)", 0.651, 0.654, "tie", "n.s."], ["PAD-UFES-20, unseen (weighted F1)", 0.683, 0.710, "tie", "n.s."],
       ["DCSM, chest drains (misaligned AUROC)", 0.885, 0.858, "loss", "not beaten"], ["RR-ClArC, whole-image trigger (accuracy)", 0.713, 0.649, "loss", "lost"]],
     out: [["CBDebug", 0.348, 0.616, "win", "beaten*"], ["Pewton et al.", 0.526, 0.777, "win", "beaten*"], ["EPVT", 0.422, 0.725, "win", "beaten*"], ["PanDerm", 0.520, 0.892, "win", "beaten*"], ["PAD-UFES-20", 0.567, 0.832, "win", "beaten*"]],
     in: [["CBDebug", 0.367, 0.511, "tie", "n.s."], ["Pewton et al.", 0.462, 0.693, "win", "beaten*"], ["EPVT", 0.367, 0.577, "win", "beaten*"], ["PanDerm", 0.377, 0.854, "win", "beaten*"], ["PAD-UFES-20", 0.546, 0.828, "win", "beaten*"]],
@@ -2611,7 +2611,7 @@ svg text.on { fill: var(--surface); }
     ["<b>DISC</b>, ICML 2023", "no", "desc", "above, descriptive", "released code reuses one image cache for all trap sets", ["norep"]],
     ["<b>RR-ClArC</b>, Machine Learning 2025", "no", "desc", "above, descriptive", "above its official code and its published number", ["norep"]],
     ["<b>ISNet</b>, Nature Communications 2024", "no", "desc", "shows the problem", "ignores marks outside the lungs, follows them inside", ["norep"]],
-    ["<b>Saab et al.</b>, MLHC 2022", "no", "tie", "tie", "their method trains with lesion outlines; ours does not", ["norep"]],
+    ["<b>Saab et al.</b>, MLHC 2022", "no", "tie", "n.s.", "their method trains with lesion outlines; ours does not", ["norep"]],
     ["<b>Viviano et al.</b>, ICLR 2021", "1 seed only", "tie", "partly", "masking fails inside (3 seeds); our gain not significant", []],
     ["<b>Reveal to Revise</b>, MICCAI 2023", "no", "tie", "not compared", "failed its reproduction check", ["norep"]],
   ];

@@ -91,7 +91,7 @@ model that had not learned the tube.
 \emph{Papers that did not reproduce (first eight).} Under identical conditions, the constraint scored higher than our runs
 of the official code of DISC \cite{wu2023disc} (0.736 vs 0.489 mean AUROC over five trap sets; cause found: an image cache
 shared across trap sets) and of RR-ClArC on an inserted vignette \cite{pahde2025ensuring} (0.785 vs 0.524 biased-test
-accuracy), and tied with segmentation-supervised ERM \cite{saab2022spatial} ($+0.023$ [$-0.029, +0.076$]; cause found: an early
+accuracy), and did not differ significantly from segmentation-supervised ERM \cite{saab2022spatial} ($+0.023$ [$-0.029, +0.076$]; cause found: an early
 checkpoint selected in the evaluation notebook). In ISNet's pipeline, moving its class marks from the image corner into the
 lungs changed ISNet from ignoring them (macro-F1 0.84/0.83/0.83 with own-class, no and swapped marks) to relying on them
 alone (0.998/0.167/0.000); our variants also followed these class-specific marks, although less than ISNet did. Reveal to

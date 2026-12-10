@@ -31,33 +31,32 @@ Nagia Ghanem: \href{mailto:nagia.ghanem@alexu.edu.eg}{nagia.ghanem@alexu.edu.eg}
 \end{center}
 
 \section*{Abstract}
-\paragraph{Background} Medical image classifiers can exploit artifacts, such as hair, sonographer calipers and intestinal
-debris, that correlate with the diagnosis. A common defence restricts the classifier to the region of interest (ROI). We
-asked whether this defence depends on where the artifact lies relative to the ROI.
+\paragraph{Background} Medical image classifiers can exploit artifacts, such as hair or sonographer calipers, that
+correlate with the diagnosis. A common defence restricts the classifier to the region of interest (ROI). We asked whether
+this defence depends on where the artifact lies.
 
 \paragraph{Methods} In four diseases and three modalities (dermoscopy, thyroid and ovarian ultrasound, capsule
-endoscopy), we built pre-registered traps from real artifacts (artifact on 90\% of positive and 10\% of negative
-training images, association reversed at test) and transplanted the same artifacts inside or outside the ROI of the same
-images. We measured consequences on unaltered clinical test data, evaluated a class-conditional constraint on masked
-frozen features, and audited fourteen published mitigation papers, repeating our location test in five of their own
-settings and on an unseen dataset.
+endoscopy), we built pre-registered traps from real artifacts (on 90\% of positive and 10\% of negative training images,
+reversed at test), transplanted the same artifacts inside or outside the ROI, measured consequences on unaltered test
+data, evaluated a class-conditional constraint on masked features, and audited fourteen published mitigation papers,
+repeating our location test in five of their settings and on an unseen dataset.
 
-\paragraph{Results} Masking removed out-of-ROI shortcuts but left in-ROI shortcuts largely intact (location crossover in
-reversed-test AUROC $+0.15$ to $+0.38$); transplants reproduced the effect. On an unaltered thyroid test set, masking left
-overall AUROC unchanged but lowered sensitivity among 78 malignant nodules with an in-nodule caliper from 0.744 to 0.223
-(validation-fixed specificity 0.80). The constraint improved on masking in
-every in-ROI trap but did not dominate it, and outperformed ISNet and RR-ClArC on in-nodule calipers in a registered
-comparison. Of the fourteen papers, six reproduced$^{*}$, one only on a single seed, and seven did not, including two
-2025--2026 methods whose calibrated re-implementations from the paper also failed. Our registered variants beat$^{*}$
-three reproduced methods and did not beat three. Inside competitors' settings, masking alone collapsed when the artifact lay
-inside the lesion (AUROC 0.23 and 0.38), whereas a final frozen-encoder arm with within-class concept
-erasure kept 0.51--0.85 and beat$^{*}$ every competitor outside the lesion and four of five inside it; on the unseen
-dataset it tied a foundation-model probe.
+\paragraph{Results} In all four cohorts, ROI masking gave less protection when the artifact lay inside the ROI than when
+it lay outside: the outside-minus-inside difference in its benefit was 0.15 to 0.38 reversed-test AUROC, although masking
+still helped in three in-ROI cohorts. Transplants reproduced the difference, although a neutral-paste control could not
+separate it from the paste edge in two cohorts. On the official thyroid test split, masking left overall AUROC
+unchanged but lowered sensitivity among 78 malignant nodules with an in-nodule caliper from 0.744 to 0.223
+(validation-fixed specificity 0.80). The constraint improved on masking in every in-ROI trap but did not dominate it. Of the
+fourteen audited papers, six reproduced$^{*}$, one was preliminary (one training seed) and seven did not reproduce,
+two of them also as calibrated re-implementations. On their own tests, our registered
+variants outperformed$^{*}$ three reproduced methods and not three others. In competitors' settings, masking alone collapsed
+with the artifact inside the lesion (AUROC 0.23 and 0.38), whereas a final frozen-encoder arm with within-class concept
+erasure kept 0.51--0.85. In a confirmatory test on an unseen dataset, the final arm showed no statistically significant
+difference from a foundation-model probe on the original task and outperformed$^{*}$ it in both artifact positions.
 
-\paragraph{Conclusions} ROI masking is unreliable when artifacts lie inside the ROI, including in published methods'
-own settings, and its harm concentrates in shortcut-conflicting patients that overall metrics hide. Constraints that act
-within each class, rather than by masking, were more robust. Evaluations should report artifact location and performance
-on shortcut-conflicting cases.
+\paragraph{Conclusions} ROI masking protects far less when artifacts lie inside the ROI, also in published methods'
+settings, and its harm concentrates in shortcut-conflicting patients whom overall metrics hide. Within-class constraints
+were more robust. Evaluations should report artifact location and shortcut-conflicting performance.
 
 \paragraph{Keywords} Shortcut learning; Spurious correlation; Region of interest; Masking; Artifacts; Thyroid
 ultrasound; Dermoscopy; Capsule endoscopy; Reproducibility
@@ -83,7 +82,7 @@ We asked three questions. First, does the protection given by ROI restriction de
 relative to the ROI, and does this matter for patients on unaltered clinical data? Second, does the answer hold outside
 our own experiments, inside the settings of published mitigation methods, and do those methods reproduce? Third, what
 protects a classifier when the artifact lies inside the ROI? Our contributions are: (i) a controlled demonstration, with
-real artifacts in four diseases and three modalities, that masking fails when the artifact lies inside the ROI, and that
+real artifacts in four diseases and three modalities, that masking protects far less when the artifact lies inside the ROI, and that
 the failure is concentrated in shortcut-conflicting patients whom overall metrics hide; (ii) an audit of fourteen
 published mitigation papers, with the location test repeated inside five of their own settings; and (iii) evidence that
 constraints acting within each class, rather than masking, are the more reliable remedy, with their limits.
@@ -108,7 +107,8 @@ otherwise predicted by a U-Net trained on ISIC 2018 Task~1). \emph{New patients:
 lesion mask, we removed 7,657 near-duplicates of ISIC 2019 images by perceptual hash, leaving 25,340 images of 2,044
 patients (483 melanomas); hair masks for ISIC 2020 came from a segmenter trained on ISIC 2019 only.
 \emph{Thyroid ultrasound.} TN3K \cite{gong2021tn3k} comprises 3,493 images (1,210 malignant, confirmed by cytology) with
-manual nodule masks and an official patient-disjoint split (2,879 training and 614 test images). Calipers were segmented
+manual nodule masks and an official training/test split (2,879 training and 614 test images); patient identifiers are not
+released, so patient separation between the two could not be verified. Calipers were segmented
 by a frozen rule-based detector; in a visual audit of 40 flagged images it lay on a real caliper or measurement mark in 38.
 \emph{Ovarian ultrasound.} MMOTU OTU\_2d \cite{zhao2022mmotu} comprises 1,202 images with tumour masks (benign cystic lesions
 versus lesions with solid components); the thyroid detector was applied unchanged. In an audit of 40 flagged images, all
@@ -211,8 +211,8 @@ not release patient identifiers; as a sensitivity analysis we recomputed the hea
 weight per lesion, near-duplicate group or frame block. Each family of tests was Holm-corrected.
 
 \section*{Results}
-\subsection*{Masking fails when the artifact lies inside the ROI}
-In the real traps, masking removed out-of-ROI shortcuts but left in-ROI shortcuts largely intact. The location crossover
+\subsection*{Masking protects less when the artifact lies inside the ROI}
+In the real traps, masking removed most of the out-of-ROI shortcut but much less of the in-ROI shortcut. The location crossover
 was $+0.147$ (hair), $+0.239$ (thyroid), $+0.170$ (ovary) and $+0.377$ (capsule), all Holm-significant
 (Table~\ref{tab:law}), and the gain from masking decreased continuously with the real overlap $r$. Propensity-matched traps
 gave the same result in the three cohorts where matching was feasible; four alternative masking implementations produced a
@@ -257,7 +257,7 @@ design but are not the registered placements. Ovarian ultrasound (MMOTU) and cap
 
 \subsection*{The harm concentrates in shortcut-conflicting patients}
 Without any resampling, in-ROI artifacts remain associated with the label: calipers appear on 37.6\% of benign and 24.1\%
-of malignant thyroid nodules, and in-lesion hair on 31\% of melanomas and 20\% of benign lesions. On the patient-disjoint
+of malignant thyroid nodules, and in-lesion hair on 31\% of melanomas and 20\% of benign lesions. On the official
 thyroid test split, masking changed overall AUROC by only $-0.004$ [$-0.048, +0.041$] but lowered AUROC on
 shortcut-conflicting pairs by $-0.095$ [$-0.167, -0.023$] (frozen model) and $-0.102$ [$-0.178, -0.026$] (fine-tuned
 model). The loss was concentrated in the 78 malignant nodules carrying an in-nodule caliper (Table~\ref{tab:clinical}): at
@@ -270,7 +270,7 @@ ISIC 2019 sources the conflicting-pair effect varied in sign, and in capsule end
 
 \begin{table}[t]\centering\small
 \setlength{\tabcolsep}{4pt}
-\caption{Sensitivity among the 78 malignant thyroid nodules with an in-nodule caliper (official patient-disjoint test
+\caption{Sensitivity among the 78 malignant thyroid nodules with an in-nodule caliper (official test
 split; five seeds; crossed 95\% CIs). The subgroup was registered before any result of the fine-tuned model and defined
 after the first analysis of the frozen model. Validation: threshold fixed on validation data; oracle (test): threshold
 re-tuned on the test set, a sensitivity analysis, not a deployable procedure.}\label{tab:clinical}
@@ -333,7 +333,7 @@ Viviano et al., ICLR 2021 \cite{viviano2021saliency} (hospital or view; tube in 
 DISC, ICML 2023 \cite{wu2023disc} (hair) & not reproduced & descriptive: above our run of the official code\\
 RR-ClArC, Mach.\ Learn.\ 2025 \cite{pahde2025ensuring} (vignette) & not reproduced & descriptive: above our run of the official code\\
 ISNet, Nat.\ Commun.\ 2024 \cite{bassi2024isnet} (class marks) & not reproduced & descriptive: ISNet relies on marks moved inside the ROI\\
-Saab et al., MLHC 2022 \cite{saab2022spatial} (trap sets) & not reproduced & descriptive: tie\\
+Saab et al., MLHC 2022 \cite{saab2022spatial} (trap sets) & not reproduced & descriptive: no significant difference\\
 Reveal to Revise, MICCAI 2023 \cite{pahde2023r2r} & not reproduced & not compared\\
 PLDG, IEEE TMI 2025 \cite{yan2025pldg} (hair, rulers, gel) & not reproduced (released code; calibrated re-implementation) & variants above both runs; outperformed$^{*}$ the calibrated version\\
 SilverLining, WACV 2026 \cite{unnikrishnan2026silverlining} (letters, brightness; chest radiographs) & not reproduced (four configurations, incl.\ calibrated) & descriptive: all variants above\\
@@ -369,8 +369,8 @@ also did not outperform it (0.858 vs 0.885, $-0.027$ [$-0.080, +0.019$]).
 (AUROC 0.807 vs 0.700, and on accuracy and macro-F1), EPVT (0.780 vs 0.696 at bias~1; 0.818 vs 0.775 at bias~0.9) and
 PanDerm on its released split (weighted F1 0.814 vs 0.767, balanced accuracy 0.804 vs 0.647, AUROC 0.967 vs 0.951, AUPR
 0.892 vs 0.842; each above the upper end of the published confidence interval). On five lesion-disjoint re-splits it was
-better on balanced accuracy, AUROC and AUPR and tied on weighted F1 (0.654 vs 0.651). On PAD-UFES-20, the confirmatory
-dataset, it tied PanDerm's probe (weighted F1 0.710 vs 0.683, $+0.027$ [$-0.019, +0.073$]; AUROC 0.900 vs 0.900). Its
+better on balanced accuracy, AUROC and AUPR, with no significant difference on weighted F1 (0.654 vs 0.651). On PAD-UFES-20, the confirmatory
+dataset, it showed no statistically significant difference from PanDerm's probe (weighted F1 0.710 vs 0.683, $+0.027$ [$-0.019, +0.073$]; AUROC 0.900 vs 0.900). Its
 in-lesion robustness depended on the encoder: with each competitor's own encoder it still won the own tests and the
 outside position, but inside the lesion only with BioMedCLIP on CBDebug; it lost to RR-ClArC on the whole-image trigger
 (0.649 vs 0.713) and was not significantly better than ISNet on thyroid calipers (Additional file~1).
@@ -383,8 +383,8 @@ moved within the same images, on unaltered patient data, and inside the settings
 marks in the image corner but relied on them entirely once they were moved into the lungs. Masking is not always harmful:
 with in-ROI artifacts it still helped in three of four cohorts, only far less than with out-of-ROI artifacts.
 
-\paragraph{Clinical implications} The harm of in-ROI masking is hidden in overall metrics. On a patient-disjoint thyroid
-test set, overall AUROC did not change, but malignant nodules carrying a caliper lost most of their sensitivity, and a
+\paragraph{Clinical implications} The harm of in-ROI masking is hidden in overall metrics. On the official thyroid
+test split, overall AUROC did not change, but malignant nodules carrying a caliper lost most of their sensitivity, and a
 deficit persisted when specificity was matched on the test data. These are the patients for whom a shortcut is most
 dangerous, because the artifact points to the benign diagnosis. Evaluations of masked models should therefore report where
 artifacts lie relative to the ROI and how the model performs on shortcut-conflicting cases.
@@ -396,7 +396,7 @@ outperformed. A within-class constraint is indifferent to where
 the artifact lies, which is why its benefit over masking grows as the artifact moves into the ROI. The price is that it
 needs image-level artifact labels during training, and that on artifact-free images and on new patients it can cost some
 accuracy. The final arm, which adds a strong dermatology encoder and a lesion-centred view, outperformed$^{*}$ four recent
-methods on their own tests, but tied a foundation-model probe on an unseen dataset; its gains are therefore largest where
+methods on their own tests, but showed no significant difference from a foundation-model probe on an unseen dataset; its gains are therefore largest where
 the shortcut is strong and smallest on an ordinary classification task.
 
 \paragraph{Reproducibility} Half of the audited papers did not reproduce from their authors' code, including two of the
