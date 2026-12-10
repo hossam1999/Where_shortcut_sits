@@ -1,0 +1,149 @@
+% Additional file 1 for the BMC Medical Imaging manuscript "Masking cannot remove what is inside the region of interest".
+% Holds the detail moved out of the main text on 2026-12-10; every number comes from the same sources as the manuscript
+% (paper/tables, results/, docs/REPLICATION_RESULTS.md). Full per-paper records: docs/REPLICATION_RESULTS.md.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,array,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+\begin{center}
+{\large\bfseries Additional file 1}\par\medskip
+Masking cannot remove what is inside the region of interest: location-dependent shortcut learning in medical image
+classification\par\smallskip
+{\small Supplementary methods and results}
+\end{center}
+
+\section*{A1. Robustness of the location crossover}
+\emph{Alternative masking implementations.} Black fill, blurred background, a crop to the lesion box and a crop of the
+masked image each produced a positive crossover in all four cohorts (16/16, Holm $p\le0.010$).
+\emph{Propensity matching.} In-ROI and out-of-ROI artifact images were matched 1:1 on propensity scores (caliper 0.2
+standard deviations); matched crossovers are in Table~1 of the main text (hair, thyroid, ovary; capsule infeasible,
+19 pairs).
+\emph{Grouped resampling.} With one bootstrap weight per lesion, near-duplicate group or frame block instead of per image,
+all four crossovers remained significant (Holm-adjusted $p=0.0008$ each); interval widths changed by a factor of
+0.97--1.16, except for capsule endoscopy (1.50; 129 frame blocks).
+\emph{Encoders.} The crossover replicated with MedSigLIP, ConvNeXt-Base, DINOv2 at three model sizes and end-to-end
+fine-tuning; for the dermatology encoder DermLIP it vanished.
+\emph{Masking with in-ROI artifacts.} Masking still raised reversed-test AUROC in three cohorts (thyroid 0.29 to 0.40, ovary
+0.41 to 0.55, capsule 0.58 to 0.67 with DINOv2) and lowered it for hair (0.51 to 0.46).
+
+\section*{A2. Transplant and paste-edge control}
+Pasting neutral tissue through the same masks, positions and blending also produced a crossover: hair $+0.204$, thyroid
+$+0.145$, ovary $+0.052$, capsule $+0.459$. The real artifact exceeded this control in hair ($+0.049$) and thyroid
+($+0.132$); in ovary and capsule the difference was not significant, so the transplant alone does not separate the
+artifact from the paste edge there. The location evidence for ovary rests on the real and matched traps; capsule matching
+was infeasible, so its real-trap crossover is descriptive (capsule lesions carrying debris are much larger than those with
+debris beside them).
+
+\section*{A3. Unaltered clinical data: secondary results}
+\emph{Oracle threshold analysis.} With each model's threshold re-tuned on the test set to a specificity of 0.80 (overall
+specificity 0.806 vs 0.804), overall sensitivity was similar (0.557 vs 0.540), while the deficit in the 78 malignant
+nodules with an in-nodule caliper persisted (0.544 vs 0.390; Holm-adjusted $p=0.019$).
+\emph{ISIC 2020.} Near-duplicates of ISIC 2019 images were removed by perceptual hash under a registered rule; the
+conflicting-pair result ($-0.026$ [$-0.052, -0.000$]) uses that rule.
+\emph{Held-out ISIC 2019 sources.} The conflicting-pair effect was negative for two sources and positive for one.
+\emph{Capsule endoscopy.} On held-out frame blocks, masking improved overall AUROC ($+0.077$).
+
+\section*{A4. The registered criterion for dominating masking}
+The constraint was registered to dominate masking only if it was not worse than masking (margin 0.01 AUROC) on the
+unaltered and out-of-ROI tests and better on every in-ROI trap and on every set of shortcut-conflicting cases: 42
+components in all. It was assessed on trap resamples generated after registration and on one cohort (ovary) held out from
+all design choices. The constraint met 40 components and failed two (main text).
+
+\section*{A5. Registered comparison on thyroid calipers}
+ISNet \cite{bassi2024isnet} (initialised from ImageNet weights) and RR-ClArC \cite{pahde2025ensuring} (on a ResNet-50d base,
+with $\lambda$ and layer chosen on clean validation data) were trained with their published recipes under one selection
+rule shared by all methods (three folds, registered before any result). ISNet performed better with calipers outside the
+nodule (0.673) than inside it (0.561), as expected for a method that acts only outside the ROI; its in-ROI result varied
+strongly across folds (0.681, 0.637 and 0.365).
+
+\begin{table}[h]\centering\small
+\caption{Registered comparison on thyroid calipers. Reversed-test AUROC, mean $\pm$ standard deviation over three folds;
+differences with 95\% CIs, Holm over four comparisons.}\label{tab:phase5}
+\begin{tabular}{lccc}\toprule
+Method & Trap A (inside) & Trap B (outside) & Clean (Trap A)\\\midrule
+Constraint, frozen DINOv2 & \textbf{0.716} $\pm$ 0.027 & 0.789 & 0.797\\
+Constraint, EfficientNet-B0 & 0.690 $\pm$ 0.076 & 0.746 & 0.733\\
+ISNet \cite{bassi2024isnet} & 0.561 $\pm$ 0.172 & 0.673 & 0.633\\
+RR-ClArC \cite{pahde2025ensuring} & 0.467 $\pm$ 0.049 & 0.595 & 0.643\\
+ERM (ResNet-50d) & 0.440 & 0.546 & 0.625\\\midrule
+\multicolumn{4}{l}{DINOv2 vs ISNet $+0.155$ [$+0.019, +0.316$]; vs RR-ClArC $+0.249$ [$+0.192, +0.304$]}\\
+\multicolumn{4}{l}{EfficientNet-B0 vs ISNet $+0.129$ [$+0.035, +0.239$]; vs RR-ClArC $+0.224$ [$+0.159, +0.292$]}\\
+\bottomrule\end{tabular}\end{table}
+
+\section*{A6. Audit: details per paper}
+\emph{EPVT} \cite{yan2023epvt} reproduced on Bissoto's dermoscopy trap sets \cite{bissoto2022artifact} after an audit of
+its code (five seeds): at bias~1, 0.696 vs 0.746 read from the published figure (gap 0.0497); at bias~0.9, 0.775 vs 0.792.
+The released mixup pairs labels differently from the paper; we followed the paper. Applying the constraint to EPVT's own
+features also improved on EPVT.
+\emph{RR-ClArC (AAAI 2024)} \cite{dreyer2024hope} reproduced on ResNet-18 and EfficientNet-B0 within 0.03 and on VGG-16 within
+0.05 only; the trigger is written into every pixel and has no location.
+\emph{Viviano et al.} \cite{viviano2021saliency}: in their chest radiograph pipeline, a tube moved inside the
+lungs-and-heart ROI lowered their masked model to 0.615 reversed-test AUROC (0.896 with the tube outside). The constraint
+scored 0.856--0.880 across three seeds (means 0.867 on their network and 0.876 on DINOv2), but its registered gain over
+their standard model was not significant (CIs reaching $-0.006$), because at one seed their checkpoint rule retained a
+model that had not learned the tube.
+\emph{Papers that did not reproduce (first eight).} Under identical conditions, the constraint scored higher than our runs
+of the official code of DISC \cite{wu2023disc} (0.736 vs 0.489 mean AUROC over five trap sets; cause found: an image cache
+shared across trap sets) and of RR-ClArC on an inserted vignette \cite{pahde2025ensuring} (0.785 vs 0.524 biased-test
+accuracy), and tied with segmentation-supervised ERM \cite{saab2022spatial} ($+0.023$ [$-0.029, +0.076$]; cause found: an early
+checkpoint selected in the evaluation notebook). In ISNet's pipeline, moving its class marks from the image corner into the
+lungs changed ISNet from ignoring them (macro-F1 0.84/0.83/0.83 with own-class, no and swapped marks) to relying on them
+alone (0.998/0.167/0.000); our variants also followed these class-specific marks, although less than ISNet did. Reveal to
+Revise \cite{pahde2023r2r} did not reproduce from its released checkpoints and was not compared further.
+\emph{DCSM} \cite{kina2026prevalence}: CheXpert drain benchmark (2,307 / 577 training / validation images; 50 aligned and 50
+misaligned test images), frozen MedImageInsight, 50 search trials and 10 runs as in the paper: misaligned AUROC 0.885 vs
+0.890, aligned 0.772 vs 0.773. The masked-image variants scored 0.34--0.58 on the misaligned test.
+\emph{CBDebug} \cite{enouen2026cbdebug}: 0.498 vs the published $0.580\pm0.116$ (15 runs)$^{*}$.
+\emph{Pewton et al.} \cite{pewton2024dca}: the gate (paper value inside our five-seed interval) was met for all four checks
+with micro-averaged AUC, as their released README reports it$^{*}$.
+\emph{PanDerm} \cite{yan2025panderm}: their code unmodified on their released BCN20000 split \cite{combalia2019bcn20000}:
+weighted F1 0.767, AUROC 0.956 and balanced accuracy 0.647 inside the published intervals; AUPR inside only with
+class-frequency weighting (0.842; their metric code averages by class, 0.751)$^{*}$. In the released split, 90.4\% of test
+images show a lesion that also has images in training; we therefore added five lesion-disjoint re-splits.
+\emph{PLDG} \cite{yan2025pldg}: released code 0.595 $\pm$ 0.026 (five seeds) vs 0.714; see A7 for the calibrated
+re-implementation.
+\emph{SilverLining} \cite{unnikrishnan2026silverlining}: released code at its defaults (three-seed means 0.276, 0.706 and a
+first seed of 0.001 against 0.93, 0.97 and 0.94), the released code with the paper's settings, and the paper's cleaning
+all failed; see A7. As printed, the attention equations give the shortcut patch the lowest attention, while the released
+attention block localises it exactly. The published values are consistent with the code's default patch size and a
+per-batch cleaning that uses test-time bias labels, not with the stated patch size.
+
+\section*{A7. Calibrated re-implementations}
+When the released code of a 2025--2026 paper did not reproduce, we re-implemented the method from the paper (equations and
+stated settings; the released code only for details the paper leaves open), adjusted only unstated details and listed
+paper--code differences on a calibration set built like the test set but containing no test image, with a fixed maximum
+number of configurations, froze the configuration closest to the published value, and scored it once on the test set.
+Calibration can only favour the competitor.
+\emph{PLDG.} Calibration set: 1,255 images of Bissoto split~2 not in the split-1 test set. The plain paper version (own-domain
+prompts, every image mixed, one-time clustering) scored 0.715 on the calibration set and was frozen; on the test set it
+scored 0.593 $\pm$ 0.009 (five seeds) vs 0.714. Because calibration reached the target, the registered comparison with our
+variants is formal: all four scored above it (for example DINOv2 0.782, $+0.189$ [$+0.168, +0.210$]; label-free U-MtE
+$+0.032$ [$+0.015, +0.048$])$^{*}$.
+\emph{SilverLining.} Calibration pool: 707 training images rendered with the counter-test protocol. Ten configurations
+(stopped by the author): best 0.131 (spatial setting, target 0.93) and 0.772 (spectral, target 0.97). Final seeds: 0.000 and
+0.571; not reached even with calibration. At the paper's settings the method removes too little: two masked patches per
+class while each letter spans about four to six, and a 5\% spectral change that cannot undo a $\pm10\%$ brightness shift.
+
+\section*{A8. Final arm: further results}
+\emph{Lesion-disjoint PanDerm re-splits} (five, crossed bootstrap): weighted F1 0.654 vs 0.651 ($+0.003$ [$-0.016, +0.024$]),
+balanced accuracy 0.516 vs 0.409, AUROC 0.910 vs 0.901, AUPR 0.734 vs 0.701.
+\emph{PAD-UFES-20} (2,298 images; patient-disjoint split 1,608 / 345 / 345): weighted F1 0.710 vs 0.683, balanced accuracy
+0.613 vs 0.579, AUROC 0.900 vs 0.900, AUPR 0.765 vs 0.762; no metric significantly different. PanDerm's published PAD
+values use another split (0.758 / 0.710 / 0.931 / 0.844).
+\emph{Competitors' own encoders.} With the encoder of each competitor in place of PanDerm-Large, the arm won the own tests
+(CBDebug, BioMedCLIP: 0.721 vs 0.498; Pewton et al., InceptionResNetV2: 0.756 vs 0.700; EPVT, ViT-B/16: 0.756 and 0.815 vs
+0.697 and 0.779) and the outside position in all three; inside the lesion only with BioMedCLIP on CBDebug (0.554 vs 0.367,
+Holm 0.048), not with Pewton et al.'s encoder (0.437 vs 0.462) or EPVT's (0.443 vs 0.367).
+\emph{Thyroid calipers.} With DINOv2, inside 0.600 vs ISNet 0.561 and outside 0.751 vs 0.673, neither significant after Holm.
+\emph{Invisible whole-image trigger (RR-ClArC, AAAI 2024).} Attacked accuracy 0.649 (ResNet-18 encoder) and 0.373 (PanDerm)
+vs 0.713: the arm does not address an artifact without a location.
+
+\bibliographystyle{vancouver}
+\bibliography{../paper/refs}
+\end{document}
