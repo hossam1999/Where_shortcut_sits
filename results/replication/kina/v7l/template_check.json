@@ -1,0 +1,10 @@
+{
+ "template_area_fraction": 0.3895606994628906,
+ "committed": 0.38956451416015625,
+ "diff": -3.814697265625e-06,
+ "n_template_images": 866,
+ "committed_n_template_images": 866,
+ "core_area_fraction": 0.2988166809082031,
+ "committed_core": 0.298828125,
+ "within_0.005": true
+}

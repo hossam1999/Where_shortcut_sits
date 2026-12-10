@@ -1,0 +1,155 @@
+{
+ "contract": "A70",
+ "frozen_C": 0.001,
+ "C_edge": "lowest",
+ "val_fairness": 0.8282077550203417,
+ "v7L": {
+  "aligned": {
+   "mean": 0.7456,
+   "ci95": [
+    0.5928505291005292,
+    0.8750067204301074
+   ]
+  },
+  "misaligned": {
+   "mean": 0.8576,
+   "ci95": [
+    0.7368421052631579,
+    0.951304347826087
+   ]
+  },
+  "fairness": {
+   "mean": 0.7976878243512974,
+   "ci95": [
+    0.691550771896562,
+    0.8822219929784033
+   ]
+  }
+ },
+ "DCSM_10_runs": {
+  "aligned": {
+   "mean": 0.77232,
+   "ci95": [
+    0.6259352449223418,
+    0.9007835258435944
+   ]
+  },
+  "misaligned": {
+   "mean": 0.8846399999999999,
+   "ci95": [
+    0.778395612244898,
+    0.9633340080971659
+   ]
+  },
+  "fairness": {
+   "mean": 0.8243173370142903,
+   "ci95": [
+    0.7244559515521201,
+    0.9049393774048309
+   ]
+  }
+ },
+ "dcsm_per_run": {
+  "0": {
+   "aligned": 0.76,
+   "misaligned": 0.8944,
+   "fairness": 0.8217408123791102
+  },
+  "1": {
+   "aligned": 0.7808,
+   "misaligned": 0.8768,
+   "fairness": 0.8260200772200773
+  },
+  "2": {
+   "aligned": 0.784,
+   "misaligned": 0.8736,
+   "fairness": 0.8263783783783785
+  },
+  "3": {
+   "aligned": 0.776,
+   "misaligned": 0.8768,
+   "fairness": 0.8233262342691191
+  },
+  "4": {
+   "aligned": 0.7968,
+   "misaligned": 0.8576,
+   "fairness": 0.8260827852998065
+  },
+  "5": {
+   "aligned": 0.784,
+   "misaligned": 0.8784,
+   "fairness": 0.8285197305101057
+  },
+  "6": {
+   "aligned": 0.7824,
+   "misaligned": 0.8816,
+   "fairness": 0.8290430769230769
+  },
+  "7": {
+   "aligned": 0.7632,
+   "misaligned": 0.9008,
+   "fairness": 0.8263107692307692
+  },
+  "8": {
+   "aligned": 0.7248,
+   "misaligned": 0.9168,
+   "fairness": 0.8095719298245614
+  },
+  "9": {
+   "aligned": 0.7712,
+   "misaligned": 0.8896,
+   "fairness": 0.8261795761078997
+  }
+ },
+ "n_pairs": 10,
+ "delta_misaligned": {
+  "delta": -0.027039999999999974,
+  "ci95": [
+   -0.08004451140964296,
+   0.01872826798473344
+  ],
+  "p_boot": 0.258
+ },
+ "delta_aligned": {
+  "delta": -0.026719999999999966,
+  "ci95": [
+   -0.11519778704751124,
+   0.051432539682539614
+  ]
+ },
+ "delta_fairness": {
+  "delta": -0.02662951266299308,
+  "ci95": [
+   -0.08143730024754466,
+   0.02424628303054679
+  ]
+ },
+ "fairness_v7L_ge_dcsm_mean": false,
+ "fairness_v7L_ge_0.824": false,
+ "beaten_A70": false,
+ "holm_over_4_reference": {
+  "family": {
+   "a_mii_mask_cmc": 0.1208,
+   "b_dino518_mask_cmc": 0.0002,
+   "d_effb0_mask_cmc": 0.0001,
+   "v7L": 0.258
+  },
+  "p_holm": {
+   "a_mii_mask_cmc": 0.2416,
+   "b_dino518_mask_cmc": 0.0006000000000000001,
+   "d_effb0_mask_cmc": 0.0004,
+   "v7L": 0.258
+  },
+  "v7L_holm_adjusted_ci95": [
+   -0.08004451140964296,
+   0.01872826798473344
+  ],
+  "beaten_with_holm": false
+ },
+ "bootstrap": {
+  "n_boot": 10000,
+  "seed": 20260918,
+  "scheme": "crossed run x image (p11_gate_compare.crossed)"
+ },
+ "disclosure": "A70 was decided after DCSM's reproduced result (A62) and the registered arms' scores on the same test sets were known; v7L's recipe was fixed on PanDerm validation data (skin) and had never seen this benchmark. 50-image test sets."
+}

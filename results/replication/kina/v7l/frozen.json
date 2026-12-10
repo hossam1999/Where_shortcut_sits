@@ -1,0 +1,62 @@
+{
+ "C": 0.001,
+ "val_fairness": 0.8282077550203417,
+ "C_edge": "lowest",
+ "eraser": "leace",
+ "flags_used": [
+  "Drain"
+ ],
+ "grid": [
+  0.001,
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  1.0,
+  10.0
+ ],
+ "selection": [
+  {
+   "C": 0.001,
+   "val_fairness": 0.8282077550203417,
+   "val_auroc_pos_d1_neg_d0": 0.8995349035671617,
+   "val_auroc_pos_d0_neg_d1": 0.767361111111111
+  },
+  {
+   "C": 0.003,
+   "val_fairness": 0.8238079500472208,
+   "val_auroc_pos_d1_neg_d0": 0.9033538146441372,
+   "val_auroc_pos_d0_neg_d1": 0.7571373456790124
+  },
+  {
+   "C": 0.01,
+   "val_fairness": 0.8194010288954648,
+   "val_auroc_pos_d1_neg_d0": 0.9015616999487968,
+   "val_auroc_pos_d0_neg_d1": 0.7509645061728395
+  },
+  {
+   "C": 0.03,
+   "val_fairness": 0.8069675226643355,
+   "val_auroc_pos_d1_neg_d0": 0.8920677590032429,
+   "val_auroc_pos_d0_neg_d1": 0.7366898148148148
+  },
+  {
+   "C": 0.1,
+   "val_fairness": 0.7887590629650767,
+   "val_auroc_pos_d1_neg_d0": 0.8716077828981056,
+   "val_auroc_pos_d0_neg_d1": 0.7202932098765431
+  },
+  {
+   "C": 1.0,
+   "val_fairness": 0.7704522671297355,
+   "val_auroc_pos_d1_neg_d0": 0.8420592251237413,
+   "val_auroc_pos_d0_neg_d1": 0.7100694444444445
+  },
+  {
+   "C": 10.0,
+   "val_fairness": 0.7615309383790135,
+   "val_auroc_pos_d1_neg_d0": 0.8313278716504523,
+   "val_auroc_pos_d0_neg_d1": 0.7025462962962963
+  }
+ ]
+}

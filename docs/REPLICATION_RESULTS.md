@@ -691,6 +691,24 @@ Caveats: arms a, b, c, ERM and masking alone are deterministic (fixed features, 
 run; arm d's selected C is at the grid's lowest edge in 8 of 10 seeds (validation fairness 0.57–0.67); arm a's C at the highest edge
 (10). Per-image scores of every method: `results/replication/kina/{scores/,arms_scores*.csv.gz}`.
 
+**P11-v7L (A70; 2026-12-10) — the final arm v7L vs DCSM, on DCSM's own frozen MedImageInsight: not beaten.** v7L recipe unchanged except
+the encoder: [lung-template-masked frame ‖ `armv7.ring_zoom` around the template box] through DCSM's MedImageInsight (same weights,
+SHA-256 `5eeda63b…`), D4-averaged, within-class LEACE of Drain on the training images, class-balanced logistic regression; C chosen on
+the validation fairness score over the A21 grid = **0.001 (lowest edge)**. One deterministic fit, paired with each of DCSM's 10 committed
+final runs (not re-run); crossed run × image bootstrap (10,000). Checks passed before any fit: the 100 test paths equal DCSM's, all
+2,984 paths resolve, template area 0.38956 vs 0.38957 (`results/replication/kina/v7l/`).
+
+| method | aligned AUROC | **misaligned AUROC** | fairness score |
+|---|---|---|---|
+| v7L (MedImageInsight) | 0.746 [0.593, 0.875] | **0.858 [0.737, 0.951]** | 0.798 [0.692, 0.882] |
+| DCSM (10 committed runs) | 0.772 [0.626, 0.901] | **0.885 [0.778, 0.963]** | 0.824 [0.724, 0.905] |
+
+Δ misaligned (v7L − DCSM) **−0.027 [−0.080, +0.019]** (p 0.258); Δ aligned −0.027 [−0.115, +0.051]; Δ fairness −0.027 [−0.081, +0.024].
+**Not beaten** (CI includes 0 and fairness 0.798 < 0.824); with Holm over A62's arms a, b, d + v7L, p_Holm 0.258, also not beaten.
+v7L is not significantly worse either, and lies between arm a (0.837) and DCSM. **Disclosure (A70):** this comparison was decided after
+DCSM's reproduced result and our registered arms' scores on the same test sets were known; v7L's recipe was fixed on PanDerm validation
+data (skin) and had never seen this benchmark. Read with the 50-image test sets.
+
 ## P16 — Enouen & Galhotra, ICLR 2026 (CBDebug; Post-hoc CBM on frozen BioMedCLIP; ISIC trap sets) — reproduced within the paper's SD; all arms beat it on its own test; thesis location test
 
 Code `scripts/replication/p16_cbdebug/` (README maps every setting to the paper / released code @ 3808f71); results

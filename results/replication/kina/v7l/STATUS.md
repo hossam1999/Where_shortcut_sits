@@ -32,7 +32,34 @@ Machine: Vast.ai RTX 5060 Ti 16 GB, 48 CPU, US$0.134/h; started 2026-12-10 ~11:4
      DCSM's 10-run mean recomputed the same way (0.8243 committed; A70 quotes 0.824).
 
 ## Checks
-(filled in as they run)
+- 11:56 UTC Kaggle `ashery/chexpert` downloaded (11.5 GB archive; 223,414 train + 234 valid JPEGs); `p11_extract_needed.py`
+  extracted the 4,700 paths referenced by `csv_data/` (+ train.csv, valid.csv) to `/workspace/data/chexpert`; 0 missing; archive
+  deleted. (Same archive layout as the A62 preflight.)
+- `p11_v7l.py check` (`checks.json`): splits fit 2,307 / val 577 / test 50 aligned + 50 misaligned (pure: aligned = y0d0 25 +
+  y1d1 25; misaligned = y0d1 25 + y1d0 25); 2,984 unique paths, all resolve; the 100 test paths, labels and Drain flags equal those
+  of all 10 committed DCSM score files; DCSM's logged aligned / misaligned AUROCs re-computed from the committed logits (< 1e-5).
+  SHA-256 of the four files listed in SOURCE.md (vision weights `5eeda63b…`, config, vocab, merges): all match.
+  **PASS.**
+- `p11_v7l.py rois` (`template_check.json`): template rebuilt with `p11_arms.rois` (unchanged) from 866 fit images: area
+  fraction 0.389561 vs committed 0.389565 (Δ −4e−6, tolerance 0.005); core 0.298817 vs 0.298828. **PASS.**
+- Encoder smoke test (constant grey image, no data): 480 × 480 input → 1,024-d, norm 1.0 (as SOURCE.md). torch 2.11.0+cu128 on
+  the RTX 5060 Ti (cc 12.0).
+
+- 11:59–12:59 UTC `p11_v7l.py feats`: 2,984 images × 2 views × 8 D4, fp32 (no half precision: would change the features, not an
+  engineering-only change); 60.5 min wall time, GPU at 100 %. Features kept off the repository (`/workspace/data/p11_v7l`).
+- 13:00 UTC `p11_v7l.py fit` (`frozen.json`): LEACE flag = Drain (support rule met); validation fairness by C: 0.001 → 0.828,
+  0.003 → 0.824, 0.01 → 0.819, 0.03 → 0.807, 0.1 → 0.789, 1 → 0.770, 10 → 0.762. **Frozen C = 0.001 (lowest grid edge).** Test sets
+  then scored once: aligned AUROC 0.746, misaligned 0.858 (`scores.csv.gz`).
+- 13:00 UTC `p11_v7l.py compare` (`comparison.{json,md}`): Δ misaligned −0.027 [−0.080, +0.019], p 0.258; fairness 0.798 vs
+  DCSM 0.824. **A70 verdict: not beaten.** Holm over 4 (reference): p_Holm 0.258, not beaten.
+- Spend: ~1.4 h × US$0.134/h + ~11.5 GB download ≈ **US$0.21** (budget US$3).
 
 ## Questions for the report
-(filled in as they arise)
+1. Frozen C = 0.001 is at the lowest edge of the A21 grid (validation fairness falls monotonically with C), as arm d's choice in
+   8 of 10 seeds was. A wider grid would be post hoc (A21); reported, not acted on.
+2. Library versions differ from the A62 `kina` env (torch 2.11.0+cu128 vs 2.14.1+cu130, transformers 5.17.0 vs 5.20.2, timm 1.0.30
+   vs 1.0.31) because the encoder was run in our env; weights and loader code are identical, but bit-level feature equality with
+   DCSM's own features was not checked (DCSM is not re-run). Acceptable as engineering, or should this be verified?
+3. Only the four files hashed in SOURCE.md were checked (all match); SOURCE.md records no hashes for other files of the clone.
+4. Extraction had very high system CPU time (46 min sys vs 17 min user), probably thread oversubscription on 48 cores; it did
+   not affect results, only speed.

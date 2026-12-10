@@ -1,0 +1,51 @@
+{
+ "n": {
+  "fit": 2307,
+  "val": 577,
+  "test_aligned": 50,
+  "test_misaligned": 50
+ },
+ "unique_paths": 2984,
+ "missing": 0,
+ "test_paths_equal_dcsm_all_10_runs": true,
+ "cells": {
+  "fit": {
+   "y0_d0": 866,
+   "y0_d1": 288,
+   "y1_d0": 288,
+   "y1_d1": 865
+  },
+  "val": {
+   "y0_d0": 216,
+   "y0_d1": 72,
+   "y1_d0": 72,
+   "y1_d1": 217
+  },
+  "test_aligned": {
+   "y0_d0": 25,
+   "y1_d1": 25
+  },
+  "test_misaligned": {
+   "y0_d1": 25,
+   "y1_d0": 25
+  }
+ },
+ "weights_sha256": {
+  "2024.09.27/vision_model/medimageinsigt-v1.0.0.pt": {
+   "sha256": "5eeda63bf616a61664bc95b2c09d3b3d7125209e635678bd3f5f324e9bdb1414",
+   "match": true
+  },
+  "2024.09.27/config.yaml": {
+   "sha256": "fb1ef53988b0128b4ef5ad829862cc80347cc8f4b009cdc70d8534f797c2851c",
+   "match": true
+  },
+  "2024.09.27/language_model/clip_tokenizer_4.16.2/vocab.json": {
+   "sha256": "1cd0c84552bb5ac2d4ba3bc02da0a7c76da4b8cd4764e56a95b8ba6ef86b7a6c",
+   "match": true
+  },
+  "2024.09.27/language_model/clip_tokenizer_4.16.2/merges.txt": {
+   "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+   "match": true
+  }
+ }
+}
