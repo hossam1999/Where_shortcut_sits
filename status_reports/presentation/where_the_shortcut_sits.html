@@ -1,5 +1,6 @@
 <title>Where the Shortcut Sits</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An interactive slide deck for an MSc thesis on shortcut learning in medical image classification: where an artifact sits relative to the region of interest decides whether masking helps. Viewers step through chapters with animated walkthroughs of each audited paper, a location explorer with toggles, and a filterable scoreboard of fourteen published methods. Similar to a conference talk or thesis defence deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -225,6 +226,41 @@ svg .s-art { stroke: var(--artifact); } svg .s-roi { stroke: var(--roi); stroke-
 svg .s-muted { stroke: var(--muted); } svg .s-line { stroke: var(--line); fill-opacity: 1; }
 svg line.s-line { stroke-width: 1; }
 svg text.on { fill: var(--surface); }
+
+/* chapter 5: location explorer, final-arm dumbbells, scoreboard filter */
+.xctl { display: flex; flex-wrap: wrap; gap: 10px; }
+.xbars { display: flex; flex-direction: column; gap: 10px; }
+.xrow { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 4.2em; gap: 10px; align-items: center; }
+.xl { font-size: 15px; }
+.xt { position: relative; height: 18px; background: var(--paper); border-radius: 4px; }
+.xt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; transition: width 0.9s cubic-bezier(0.45, 0, 0.2, 1); }
+.xt .xhalf { position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink); opacity: 0.5; }
+.xrow.xlow .xv { color: var(--artifact); font-weight: 700; }
+.xv { font-family: var(--mono); font-size: 15px; text-align: right; }
+.xticks { padding-left: calc(11em + 10px); padding-right: calc(4.2em + 10px); margin-top: 6px; font-size: 12.5px; }
+.frows { display: flex; flex-direction: column; gap: 12px; }
+.frow { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 9.5em 6.5em; gap: 12px; align-items: center; }
+.fl { font-size: 15px; }
+.ft { position: relative; height: 22px; }
+.ft::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line); }
+.ft s { position: absolute; top: 8px; height: 6px; background: var(--roi-soft); }
+.ft i { position: absolute; top: 3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; }
+.ft .fc { background: var(--artifact); } .ft .fa { background: var(--roi); }
+.fv { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+.frow.fax .ticks { font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .xt i { transition: none; } }
+@media (max-width: 760px) {
+  .xrow { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 3.8em; }
+  .xticks { padding-left: calc(8em + 10px); padding-right: calc(3.8em + 10px); }
+  .frow { grid-template-columns: minmax(0, 1fr) auto; }
+  .frow .ft { grid-column: 1 / -1; order: 3; }
+  .frow .fv { display: none; }
+  .frow.fax { display: none; }
+  .stack thead { display: none; } .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .stack td { display: flex; justify-content: space-between; gap: 12px; border: 0; text-align: right; } .stack td::before { content: attr(data-l); color: var(--muted); font-size: 13px; }
+}
+.road { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 900px) { .road { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <div class="deck">
@@ -232,7 +268,7 @@ svg text.on { fill: var(--surface); }
   <main class="slides" id="slides" tabindex="-1">
 
   <section class="slide title-slide" id="start" data-chapter="1 · The problem" data-name="Start">
-    <p class="eyebrow">MSc thesis · progress, November 2026</p>
+    <p class="eyebrow">MSc thesis · progress, December 2026</p>
     <h1>Where the Shortcut Sits</h1>
     <p class="lead">Does masking the region of interest remove artifact shortcuts from medical image classifiers? It depends on where the artifact sits.</p>
     <div class="cols">
@@ -242,14 +278,15 @@ svg text.on { fill: var(--surface); }
   </section>
 
   <section class="slide" id="roadmap" data-chapter="1 · The problem" data-name="Roadmap">
-    <p class="eyebrow">The talk in five chapters</p>
+    <p class="eyebrow">The talk in six chapters</p>
     <h2>From a cheating model to a tested fix</h2>
     <div class="road" id="road">
       <button class="stop" data-go="problem"><span class="pin">1</span><h3>The problem</h3><p>Models learn the artifact, and the usual fix is masking.</p><span class="ans">Masking assumes the artifact is outside the lesion.</span></button>
       <button class="stop" data-go="data"><span class="pin">2</span><h3>The evidence</h3><p>Does masking still work when the artifact is inside?</p><span class="ans">No. In 4 diseases and 3 modalities, it fails inside.</span></button>
       <button class="stop" data-go="our-fix"><span class="pin">3</span><h3>The fix</h3><p>What should be used instead?</p><span class="ans">A class-conditional constraint on masked features.</span></button>
       <button class="stop v" data-go="repl-how"><span class="pin">4</span><h3>Tested against others</h3><p>Does it beat published methods?</p><span class="ans">Yes: ISNet, RR-ClArC and EPVT, under registered rules.</span></button>
-      <button class="stop" data-go="limits"><span class="pin">5</span><h3>Limits and next</h3><p>Where does it stop working, and what comes next?</p><span class="ans">Class-specific marks, whole-image triggers; a BMC submission.</span></button>
+      <button class="stop v" data-go="newer-how"><span class="pin">5</span><h3>Newer papers</h3><p>Does it hold for 2024–2026 methods, in their own settings?</p><span class="ans">Masking fails inside everywhere; a final arm beats four of them.</span></button>
+      <button class="stop" data-go="limits"><span class="pin">6</span><h3>Limits and next</h3><p>Where does it stop working, and what comes next?</p><span class="ans">No-location triggers, encoder dependence, one loss to DCSM.</span></button>
     </div>
     <p class="small muted">Click a chapter to jump to it. The bar at the bottom marks each chapter with a tall tick.</p>
   </section>
@@ -760,78 +797,144 @@ svg text.on { fill: var(--surface); }
     <p class="small muted">DISC did not reproduce: its released code reuses one image cache for all five trap sets. We told the authors.</p>
   </section>
 
-  <section class="slide" id="scoreboard" data-chapter="4 · Tested against others" data-name="Scoreboard">
-    <p class="eyebrow">Chapter 4 · all eight papers</p>
-    <h2>Two formal wins, two descriptive wins, one tie, one loss</h2>
-    <div class="tablewrap">
-      <table>
-        <tr><th>Paper</th><th>Reproduced?</th><th>Result</th><th style="width:34%">In one line</th></tr>
-        <tr><td><b>ISNet + RR-ClArC on real calipers</b> (our test)</td><td>—</td><td><span class="tag win">formal win</span></td><td class="small">4 of 4 registered comparisons, registered before any result</td></tr>
-        <tr><td><b>EPVT</b>, MICCAI 2023 (extended as PLDG, IEEE TMI 2025)</td><td>yes</td><td><span class="tag win">formal win</span></td><td class="small">both bias levels; slightly lower on artifact-free images</td></tr>
-        <tr><td><b>DISC</b>, ICML 2023</td><td>no</td><td><span class="tag desc">descriptive win</span></td><td class="small">above its official code and its published number</td></tr>
-        <tr><td><b>RR-ClArC</b>, Machine Learning 2025</td><td>no</td><td><span class="tag desc">descriptive win</span></td><td class="small">above its official code and its published number</td></tr>
-        <tr><td><b>ISNet</b>, Nature Communications 2024</td><td>no</td><td><span class="tag desc">shows the problem</span></td><td class="small">ignores marks outside the lungs, follows them inside</td></tr>
-        <tr><td><b>Viviano et al.</b>, ICLR 2021</td><td>1 seed only</td><td><span class="tag tie">partly</span></td><td class="small">masking fails inside (3 seeds); our gain not significant</td></tr>
-        <tr><td><b>Saab et al.</b>, MLHC 2022</td><td>no</td><td><span class="tag tie">tie</span></td><td class="small">their method uses lesion outlines for training; ours does not</td></tr>
-        <tr><td><b>RR-ClArC</b>, AAAI 2024</td><td>yes</td><td><span class="tag loss">not beaten</span></td><td class="small">invisible trigger spread over the whole image: no location</td></tr>
-      </table>
-    </div>
-    <p class="small muted">Reveal to Revise (MICCAI 2023) failed its reproduction check and was not compared. Five of the eight published results did not reproduce from the authors' code.</p>
-  </section>
-
-  <section class="slide" id="limits" data-chapter="5 · Limits and next" data-name="Limits">
-    <p class="eyebrow">Chapter 5 · limits</p>
-    <h2>Where the fix stops working</h2>
+  <section class="slide" id="newer-how" data-chapter="5 · Newer papers" data-name="Two stricter tests">
+    <p class="eyebrow">Chapter 5 · six newer papers, 2024 to 2026</p>
+    <h2>Two stricter tests for the newest methods</h2>
     <div class="cards">
-      <div class="panel"><h3>Class-specific marks inside the ROI</h3><p class="small">When each class has its own mark shape inside the lungs (ISNet's design), our fix resists more than ISNet (0.20–0.36 vs 0.03 with swapped marks) but still mostly follows the marks.</p></div>
-      <div class="panel"><h3>Artifacts without a location</h3><p class="small">An invisible trigger written into every pixel (RR-ClArC, AAAI 2024) is outside the question: there is no inside or outside.</p></div>
-      <div class="panel"><h3>Frozen encoders cost some clean accuracy</h3><p class="small">0.02–0.04 below EPVT on artifact-free images. A small trained encoder keeps clean accuracy but learns strong shortcuts; that is why the frozen encoder is the default.</p></div>
-      <div class="panel"><h3>Needs artifact labels for training</h3><p class="small">The label-free version (U-MtE) did not beat the published methods inside the ROI. A method trained with lesion outlines (Saab et al.) tied with us.</p></div>
+      <div class="panel"><h3>1. Their code, then their paper</h3><p class="small">Each method is first run with the authors' released code. If it misses the published number, we rebuild it from the paper and tune only what the paper leaves unstated, on a calibration set that never contains a test image. Calibration can only help them.</p></div>
+      <div class="panel"><h3>2. Our location test, inside their setting</h3><p class="small">The same disc, placed outside or inside the lesion, in their data, with their code. If the thesis is right, masking should fail inside the lesion wherever we look.</p></div>
+    </div>
+    <div class="story" data-story="loctest"></div>
+  </section>
+
+  <section class="slide" id="paper-pldg" data-chapter="5 · Newer papers" data-name="PLDG">
+    <p class="eyebrow">Chapter 5 · PLDG, IEEE TMI 2025 · EPVT's successor</p>
+    <h2>PLDG: missed from its code, and again when rebuilt from its paper</h2>
+    <div class="story" data-story="pldg"></div>
+  </section>
+
+  <section class="slide" id="paper-silver" data-chapter="5 · Newer papers" data-name="SilverLining">
+    <p class="eyebrow">Chapter 5 · SilverLining, WACV 2026</p>
+    <h2>SilverLining: four attempts fail, and its own letters confirm the location effect</h2>
+    <div class="story" data-story="silver"></div>
+  </section>
+
+  <section class="slide" id="paper-dcsm" data-chapter="5 · Newer papers" data-name="DCSM">
+    <p class="eyebrow">Chapter 5 · Kina &amp; Petersen, MICCAI 2026 workshop · the honest loss</p>
+    <h2>DCSM: reproduced, not beaten, and a drain inside the lungs that masking cannot touch</h2>
+    <div class="story" data-story="dcsm"></div>
+  </section>
+
+  <section class="slide" id="paper-cbdebug" data-chapter="5 · Newer papers" data-name="CBDebug">
+    <p class="eyebrow">Chapter 5 · CBDebug, ICLR 2026</p>
+    <h2>CBDebug: beaten on its own test; inside the lesion, everyone struggles</h2>
+    <div class="story" data-story="cbdebug"></div>
+  </section>
+
+  <section class="slide" id="paper-pewton" data-chapter="5 · Newer papers" data-name="Pewton et al.">
+    <p class="eyebrow">Chapter 5 · Pewton et al., CMPB 2024 · dark corners</p>
+    <h2>Pewton et al.: beaten on its own test and in both disc positions</h2>
+    <div class="story" data-story="pewton"></div>
+  </section>
+
+  <section class="slide" id="paper-panderm" data-chapter="5 · Newer papers" data-name="PanDerm">
+    <p class="eyebrow">Chapter 5 · PanDerm, Nature Medicine 2025</p>
+    <h2>PanDerm: a leaky split, and a final arm that beats it with and without the leak</h2>
+    <div class="story" data-story="panderm"></div>
+  </section>
+
+  <section class="slide" id="loc-explorer" data-chapter="5 · Newer papers" data-name="Location explorer">
+    <p class="eyebrow">Chapter 5 · the location test everywhere</p>
+    <h2>Move the artifact inside, and masking collapses in every setting</h2>
+    <div class="xctl">
+      <div class="seg" id="xSet" role="group" aria-label="Setting"></div>
+      <div class="seg" id="xPos" role="group" aria-label="Artifact position"><button type="button" data-p="0" aria-pressed="true">Outside the lesion</button><button type="button" data-p="1" aria-pressed="false">Inside the lesion</button></div>
+    </div>
+    <div class="cols">
+      <div class="panel"><div id="xBars" class="xbars" aria-live="polite"></div><div class="ticks xticks"><span>0</span><span>0.25</span><span>0.5 chance</span><span>0.75</span><span>1</span></div></div>
+      <div class="panel"><h3 id="xHead"></h3><p class="small" id="xNote"></p><p class="small muted" id="xMeta"></p></div>
+    </div>
+    <p class="small muted">Reversed-test AUROC: above 0.5 the model ignores the artifact, below 0.5 it follows it. Flip the position to watch each method move. *: a formal win with a condition stated in the manuscript.</p>
+  </section>
+
+  <section class="slide" id="final-arm" data-chapter="5 · Newer papers" data-name="The final arm">
+    <p class="eyebrow">Chapter 5 · what the audit taught us</p>
+    <h2>The final arm: keep the lesion, use a strong encoder, erase the artifact within each class</h2>
+    <div class="story" data-story="v7l"></div>
+  </section>
+
+  <section class="slide" id="final-results" data-chapter="5 · Newer papers" data-name="Final arm results">
+    <p class="eyebrow">Chapter 5 · the final arm against every competitor</p>
+    <h2>It beats four recent methods, ties on an unseen dataset, and loses where there is no location</h2>
+    <div class="seg" id="fView" role="group" aria-label="Test"><button type="button" data-v="own" aria-pressed="true">Their own test</button><button type="button" data-v="out" aria-pressed="false">Disc outside</button><button type="button" data-v="in" aria-pressed="false">Disc inside</button></div>
+    <div class="panel"><div id="fRows" class="frows"></div></div>
+    <p class="small muted">Each row: the competitor (orange) and the final arm (blue) on the same test images. Its in-lesion strength depended on the PanDerm encoder: with each competitor's own encoder it held inside the lesion only on CBDebug.</p>
+  </section>
+
+  <section class="slide" id="scoreboard" data-chapter="5 · Newer papers" data-name="Scoreboard">
+    <p class="eyebrow">Chapter 5 · all fourteen papers</p>
+    <h2>Half did not reproduce; of the six that did, we beat four and lost to two</h2>
+    <div class="seg" id="sbFilter" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true">All 14</button><button type="button" data-f="rep" aria-pressed="false">Reproduced</button><button type="button" data-f="norep" aria-pressed="false">Not reproduced</button><button type="button" data-f="win" aria-pressed="false">Beaten</button><button type="button" data-f="loss" aria-pressed="false">Not beaten</button></div>
+    <div class="tablewrap"><table class="stack" id="sbTable"><thead><tr><th>Paper</th><th>Reproduced?</th><th>Result</th><th style="width:38%">In one line</th></tr></thead><tbody></tbody></table></div>
+    <p class="small muted">*: a formal win with a condition stated in the manuscript (a metric variant, the paper's reported spread, or information the competitor does not use).</p>
+  </section>
+
+  <section class="slide" id="limits" data-chapter="6 · Limits and next" data-name="Limits">
+    <p class="eyebrow">Chapter 6 · limits</p>
+    <h2>Where our methods stop working</h2>
+    <div class="cards three">
+      <div class="panel"><h3>A within-class rival can win</h3><p class="small">DCSM (MICCAI 2026 workshop) was reproduced and not beaten on chest drains: 0.885 vs our best 0.837, not significant. It is the same family of idea as ours.</p></div>
+      <div class="panel"><h3>The final arm needs a strong encoder</h3><p class="small">With each competitor's own encoder it still won the own tests and the outside position, but inside the lesion only on CBDebug. On the unseen PAD-UFES-20 it tied PanDerm's probe.</p></div>
+      <div class="panel"><h3>Artifacts without a location</h3><p class="small">An invisible trigger written into every pixel (RR-ClArC, AAAI 2024) has no inside or outside; neither our variants nor the final arm beat it.</p></div>
+      <div class="panel"><h3>Class-specific marks inside the ROI</h3><p class="small">When each class has its own mark shape inside the lungs (ISNet's design), our methods resist more than ISNet but still mostly follow the marks.</p></div>
+      <div class="panel"><h3>Needs artifact labels for training</h3><p class="small">The label-free U-MtE held on synthetic letters (0.946) but collapsed with masking on real skin artifacts inside the lesion (0.23 and 0.37).</p></div>
+      <div class="panel"><h3>Small tests in two settings</h3><p class="small">CheXpert's misaligned test has 50 images and PAD-UFES-20's 345, so close comparisons there are underpowered.</p></div>
     </div>
   </section>
 
-  <section class="slide" id="status" data-chapter="5 · Limits and next" data-name="Where we are">
+  <section class="slide" id="status" data-chapter="6 · Limits and next" data-name="Where we are">
     <p class="eyebrow">Where we are</p>
     <h2>What the work shows</h2>
     <div class="tablewrap">
-      <table>
-        <tr><th style="width:24%">Question</th><th>Answer</th><th style="width:28%">Evidence</th></tr>
-        <tr><td><b>Does masking depend on where the artifact sits?</b></td><td>Yes. It helps when the artifact is outside the ROI and loses its benefit (often turns harmful) when it is inside.</td><td>Steps 1 and 3: 10 of 11 experiments; both ruler sizes</td></tr>
-        <tr><td><b>Why?</b></td><td>The artifact inside survives, its competitors are deleted, and the model relies on it more.</td><td>Step 2: four checks</td></tr>
-        <tr><td><b>Does it hold for real artifacts?</b></td><td>Yes, in all four cohorts with DINOv2, and in every cohort tested with MedSigLIP (3) and ConvNeXt (2).</td><td>Step 4: four planned tests, all significant, also with grouped intervals</td></tr>
-        <tr><td><b>Does our fix work?</b></td><td>Yes. It beats masking in every Trap A and meets 40 of 42 parts of a strict registered rule.</td><td>Chapter 3</td></tr>
-        <tr><td><b>Does it beat published methods?</b></td><td>Yes: ISNet and RR-ClArC on real calipers (4/4), EPVT on its own tests; above DISC and RR-ClArC's official code.</td><td>Chapter 4: eight papers, rules registered first</td></tr>
-        <tr><td><b>Exceptions</b></td><td>DermLIP (likely needs the skin around the lesion); RAD-DINO (does not use a tube outside the lungs).</td><td>Steps 3 and 4</td></tr>
+      <table class="stack">
+        <thead><tr><th style="width:24%">Question</th><th>Answer</th><th style="width:28%">Evidence</th></tr></thead>
+        <tbody>
+        <tr><td data-l="Question"><b>Does masking depend on where the artifact sits?</b></td><td data-l="Answer">Yes. It removes artifacts outside the ROI and keeps those inside; transplanting the same artifact reproduces it.</td><td data-l="Evidence">Four diseases, three modalities; crossover +0.15 to +0.38</td></tr>
+        <tr><td data-l="Question"><b>Does it matter for patients?</b></td><td data-l="Answer">Yes. Overall AUROC is unchanged, but malignant nodules with a caliper lose sensitivity, 0.744 to 0.223.</td><td data-l="Evidence">Unaltered thyroid test set</td></tr>
+        <tr><td data-l="Question"><b>Does it hold in other papers' settings?</b></td><td data-l="Answer">Yes. Masking collapses inside the lesion in CBDebug's, Pewton et al.'s and SilverLining's settings, and on a real chest drain.</td><td data-l="Evidence">Chapter 5 location explorer</td></tr>
+        <tr><td data-l="Question"><b>Do published methods reproduce?</b></td><td data-l="Answer">Half do not: 7 of 14, including PLDG and SilverLining even when rebuilt from their papers.</td><td data-l="Evidence">Scoreboard</td></tr>
+        <tr><td data-l="Question"><b>What works instead?</b></td><td data-l="Answer">Methods that act within each class: our constraint, the final arm, and DCSM.</td><td data-l="Evidence">Chapters 3 to 5</td></tr>
+        <tr><td data-l="Question"><b>Exceptions</b></td><td data-l="Answer">DCSM not beaten; whole-image trigger; the final arm only ties on the unseen dataset.</td><td data-l="Evidence">Limits</td></tr>
+        </tbody>
       </table>
     </div>
   </section>
 
-  <section class="slide" id="next-steps" data-chapter="5 · Limits and next" data-name="Next steps">
+  <section class="slide" id="next-steps" data-chapter="6 · Limits and next" data-name="Next steps">
     <p class="eyebrow">Next steps</p>
     <h2>Six questions a sceptical reader would ask</h2>
     <p class="muted">Click a card to see the worry behind each question and how it can be tested.</p>
     <div class="cards three" id="nextCards"></div>
   </section>
 
-  <section class="slide" id="whats-next" data-chapter="5 · Limits and next" data-name="What comes next">
-    <p class="eyebrow">Chapter 5 · what comes next</p>
-    <h2>Three documents are ready; the experiments are finished</h2>
+  <section class="slide" id="whats-next" data-chapter="6 · Limits and next" data-name="What comes next">
+    <p class="eyebrow">Chapter 6 · what comes next</p>
+    <h2>The experiments are finished; the paper is restructured</h2>
     <div class="cards three">
-      <div class="panel"><h3>BMC Medical Imaging</h3><p class="small">Manuscript drafted: structured abstract, the location effect, the fix, and the validation against eight papers. Needs affiliation, funding and supervisor details.</p></div>
-      <div class="panel"><h3>Journal paper and thesis report</h3><p class="small">Both updated with an external-validation section and the full replication tables.</p></div>
-      <div class="panel"><h3>Waiting on authors</h3><p class="small">Questions sent to the authors of RR-ClArC, ISNet, Saab et al., EPVT and DISC. Any answer is recorded and, where it gives exact settings, rerun once.</p></div>
+      <div class="panel"><h3>BMC Medical Imaging</h3><p class="small">Rewritten around three questions: does location decide, does it hold in others' settings, what works instead. Supporting detail moved to Additional file 1; no result removed.</p></div>
+      <div class="panel"><h3>Before submission</h3><p class="small">Ethics determination, funding, contributions and approvals from all authors; the author's statements on the starred results; the public code release URL.</p></div>
+      <div class="panel"><h3>Open questions to authors</h3><p class="small">Questions are with the authors of PLDG, SilverLining and DISC. Any answer that gives exact settings is recorded and rerun once.</p></div>
     </div>
-    <p class="statement">Optional: two more training seeds for Viviano's original test would turn that comparison from preliminary into formal (about one GPU-day).</p>
   </section>
 
-  <section class="slide" id="discuss" data-chapter="5 · Limits and next" data-name="Questions">
+  <section class="slide" id="discuss" data-chapter="6 · Limits and next" data-name="Questions">
     <p class="eyebrow">Questions for discussion</p>
     <h2>Where we would like your view</h2>
     <ol class="cards" style="list-style:none;padding:0">
-      <li class="panel"><h3>1. The journal</h3><p>Is BMC Medical Imaging the right first target, or should the full version go to a more selective journal first?</p></li>
-      <li class="panel"><h3>2. Descriptive wins</h3><p>How should comparisons against papers that did not reproduce (DISC, RR-ClArC 2025) be presented: main text or supplement?</p></li>
-      <li class="panel"><h3>3. The widened tolerance</h3><p>We widened the reproduction limit from 0.03 to 0.05 after the first checks, for every paper. Is reporting it openly enough?</p></li>
-      <li class="panel"><h3>4. Viviano seeds</h3><p>Is it worth one more GPU-day to make the Viviano original-test comparison formal?</p></li>
+      <li class="panel"><h3>1. One paper or two</h3><p>The paper now carries the location law, a fourteen-paper audit and a final arm. Keep it as one BMC paper, or move the audit into a second paper?</p></li>
+      <li class="panel"><h3>2. The final arm</h3><p>It beats four recent methods but ties on the unseen dataset and depends on a strong encoder. Headline result or secondary?</p></li>
+      <li class="panel"><h3>3. The loss to DCSM</h3><p>A within-class rival won on chest drains. We present it as support for the within-class idea. Does that reading convince you?</p></li>
+      <li class="panel"><h3>4. Reproducibility findings</h3><p>A lesion leak in PanDerm's split and SilverLining's numbers not matching its settings: report in the paper, or tell the authors first?</p></li>
     </ol>
   </section>
 
@@ -2215,6 +2318,189 @@ svg text.on { fill: var(--surface); }
         what: "Ours 0.785 [0.769, 0.801] against 0.524 for RR-ClArC run from its official code, at 0.807 clean accuracy (0.86 published for RR-ClArC).", tag: ["desc", "descriptive win"],
         result: "RR-ClArC did not reproduce, so this comparison is descriptive. The vignette sits outside the lesion, so masking does most of the work here." },
     ],
+    /* ---- chapter 5: newer papers (2024-2026), the location test in their settings, the final arm ----
+       Numbers: docs/REPLICATION_RESULTS.md sections P6b, P6c, P9, P9c, P11, P16, P23, P26, P27 and the v7L summary. */
+    loctest: [
+      { label: "Same images", dur: 5200, draw: () => { const L = derm(40, 40, 250), R = derm(350, 40, 250);
+          const disc = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="15" class="f-dark"/>`;
+          let s = draw(L) + draw(R) + L.roi + R.roi;
+          s += fin(500, disc(L.x + 40, L.y + 40)) + fin(900, disc(R.x + R.w / 2 + 12, R.y + R.h / 2 + 6));
+          s += fin(1200, t(165, 255, "Disc fully outside the lesion", "ink b", "middle") + t(165, 278, "overlap with the lesion at most 2%", "t-s", "middle"));
+          s += fin(1500, t(475, 255, "Disc fully inside the lesion", "art b", "middle") + t(475, 278, "overlap with the lesion at least 95%", "t-s", "middle"));
+          return s + fin(2200, t(320, 24, "The same photos, the same disc; only its position changes", "ink b", "middle")); },
+        what: "We added one black disc to the same dermoscopy images, either fully outside or fully inside the lesion, inside each competitor's own setting and code.",
+        result: "Nothing else changes between the two versions, so any difference is caused by where the disc sits." },
+      { label: "Train", dur: 5200, draw: () => { let s = t(20, 26, "Training: the disc goes with the diagnosis", "ink b");
+          const row = (y, lab, n, cls) => { let r = t(20, y + 34, lab, "ink b"); for (let i = 0; i < 10; i++) r += fin(200 + i * 80, `<circle cx="${190 + i * 42}" cy="${y + 28}" r="15" class="${i < n ? "f-dark" : "f-skin"}"/>`); return r + t(625, y + 34, `${n * 10}% with disc`, cls + " b", "end"); };
+          s += row(50, "Malignant", 9, "art") + row(130, "Benign", 1, "ink");
+          return s + fin(1600, t(20, 240, "A model can score well by looking only at the disc.", "ink") + t(20, 266, "That is the shortcut.", "art b")); },
+        what: "In training, 90% of malignant and 10% of benign images carry the disc.", result: "The disc is an easy, wrong cue for malignancy." },
+      { label: "Test reversed", dur: 5200, draw: () => { let s = t(20, 26, "Test: the association is reversed", "ink b");
+          const row = (y, lab, n, cls) => { let r = t(20, y + 34, lab, "ink b"); for (let i = 0; i < 10; i++) r += fin(200 + i * 80, `<circle cx="${190 + i * 42}" cy="${y + 28}" r="15" class="${i < n ? "f-dark" : "f-skin"}"/>`); return r + t(625, y + 34, `${n * 10}% with disc`, cls + " b", "end"); };
+          s += row(50, "Malignant", 1, "ink") + row(130, "Benign", 9, "art");
+          return s + fin(1600, t(20, 240, "A model that learned the disc now ranks benign above malignant:", "ink") + t(20, 266, "its reversed-test AUROC falls below 0.5 (chance).", "art b")); },
+        what: "At test the rates are swapped: 10% of malignant and 90% of benign images carry the disc.", result: "Reversed-test AUROC above 0.5 means the model ignores the disc; below 0.5 means it follows it." },
+      { label: "Masking", dur: 6000, draw: () => { const L = derm(40, 40, 250), R = derm(350, 40, 250);
+          const disc = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="15" class="f-dark"/>`;
+          let s = draw(L) + draw(R) + disc(L.x + 40, L.y + 40) + disc(R.x + R.w / 2 + 12, R.y + R.h / 2 + 6);
+          s += fin(600, maskPath(L.x, L.y, L.w, L.h, L.holes)) + fin(900, maskPath(R.x, R.y, R.w, R.h, R.holes)) + L.roi + R.roi;
+          s += fin(1400, t(165, 255, "Masked away: shortcut gone", "roi b", "middle")) + fin(1800, t(475, 255, "Kept by the mask: shortcut stays", "art b", "middle"));
+          return s + fin(2400, t(320, 290, "Masking keeps everything inside the lesion, including the disc", "ink", "middle")); },
+        what: "Masking keeps only the lesion. Outside, it removes the disc. Inside, it keeps the disc and removes everything that could compete with it.",
+        result: "This is the paper's main claim, now tested in other people's settings.", tag: ["win", "the thesis prediction"] },
+    ],
+    pldg: [
+      { label: "Their method", dur: 5600, draw: () => { let s = t(20, 26, "PLDG: invent domains, give each a prompt, mix them", "ink b");
+          const pts = [[90, 90], [120, 120], [80, 135], [140, 80], [200, 200], [230, 175], [190, 235], [250, 215]];
+          pts.forEach(([x, y], i) => { s += fin(i * 90, `<circle cx="${x}" cy="${y}" r="9" class="${i < 4 ? "f-std" : "f-third"}"/>`); });
+          s += fin(900, `<ellipse cx="110" cy="108" rx="55" ry="45" class="s-muted" style="fill:none;stroke-dasharray:4 4"/><ellipse cx="220" cy="208" rx="55" ry="45" class="s-muted" style="fill:none;stroke-dasharray:4 4"/>`);
+          s += fin(1200, t(110, 170, "pseudo-domain 1", "t-s", "middle") + t(220, 275, "pseudo-domain 2", "t-s", "middle"));
+          s += fin(1700, arrow(290, 150, 350, 150) + `<rect x="355" y="100" width="120" height="44" rx="6" class="f-roisoft s-line"/>` + t(415, 127, "prompt 1", "ink t-s", "middle") + `<rect x="355" y="160" width="120" height="44" rx="6" class="f-roisoft s-line"/>` + t(415, 187, "prompt 2", "ink t-s", "middle"));
+          s += fin(2400, arrow(480, 150, 520, 150) + `<rect x="524" y="110" width="100" height="80" rx="8" class="f-surface s-line"/>` + t(574, 145, "ViT +", "ink b t-s", "middle") + t(574, 165, "mixup", "ink b t-s", "middle"));
+          return s; },
+        what: "PLDG (IEEE TMI 2025) clusters training images into pseudo-domains, learns a prompt per domain and mixes images across domains, on the ISIC trap sets.", result: "Published: 0.714 AUROC on the hardest trap set (bias 1)." },
+      { label: "Their code", dur: 5000, draw: () => bars([{ label: "Published", v: 0.714, cls: "f-artsoft s-art" }, { label: "Their code, 5 seeds", v: 0.595, cls: "f-art" }, { label: "ERM (our run)", v: 0.668, cls: "f-maskgrey" }],
+          0.4, 0.8, { top: 50, rh: 56, ticks: [0.4, 0.5, 0.6, 0.7, 0.8], chance: 0.5, axis: "AUROC, bias-1 trap set" }),
+        what: "We ran the released code exactly: five seeds, 0.562 to 0.619, mean 0.595, below even plain ERM.", result: "Not reproduced (gap 0.119). A code audit found no error of ours.", tag: ["loss", "not reproduced"] },
+      { label: "Rebuilt from the paper", dur: 5600, draw: () => bars([{ head: "Calibration set" }, { label: "Paper version", v: 0.715, cls: "f-third" }, { head: "Real test" }, { label: "Paper version", v: 0.593, cls: "f-art", ref: 0.714, refLabel: "published 0.714" }],
+          0.4, 0.8, { top: 30, rh: 48, ticks: [0.4, 0.5, 0.6, 0.7, 0.8], chance: 0.5, axis: "AUROC" }),
+        what: "We then rebuilt PLDG as the paper describes it and tuned only unstated details on a calibration set with no test image. It matched 0.714 there (0.715), then scored 0.593 on the real test.",
+        result: "Not reproduced even when rebuilt from the paper and calibrated toward its own number.", tag: ["loss", "not reproduced"] },
+      { label: "Result", dur: 5200, draw: () => bars([{ label: "PLDG, calibrated", v: 0.593, cls: "f-art", ref: 0.714, refLabel: "published" }, { label: "U-MtE (label-free)", v: 0.625, cls: "f-third" },
+          { label: "EfficientNet-B0 + constraint", v: 0.718, cls: "f-std" }, { label: "Constraint on PLDG's network", v: 0.755, cls: "f-std" }, { label: "DINOv2 + constraint", v: 0.782, cls: "f-roi", bold: true }],
+          0.4, 0.85, { top: 30, rh: 46, L: 250, ticks: [0.4, 0.5, 0.6, 0.7, 0.8], chance: 0.5, axis: "AUROC, bias-1 trap set" }),
+        what: "All four registered variants scored above both PLDG runs. Against PLDG's published 0.714, the label-free U-MtE stays below.", tag: ["win", "beaten*"],
+        result: "The comparison is formal against the calibrated version because calibration reached the published number." },
+    ],
+    silver: [
+      { label: "Their benchmark", dur: 5200, draw: () => { const a = cxr(40, 30, 220), b = cxr(360, 30, 220);
+          let s = a.s + b.s + fin(500, t(a.x + 26, a.y + 34, "R", "art b big-s") + t(b.x + 26, b.y + 34, "L", "art b big-s"));
+          s += fin(900, t(150, 235, "Normal: letter \"R\"", "ink b", "middle") + t(470, 235, "Pneumonia: letter \"L\"", "ink b", "middle"));
+          return s + fin(1400, t(320, 280, "In training, the letter almost always matches the class", "ink", "middle")); },
+        what: "SilverLining (WACV 2026) uses PneumoniaMNIST with a letter shortcut in the corner, and a brightness shortcut in another setting.", result: "Published: 0.93 (letters), 0.97 (brightness), 0.94 (both), on test images where the shortcut is reversed." },
+      { label: "Their method", dur: 5400, draw: () => { const o = cxr(30, 40, 200);
+          let s = draw(o) + t(o.x + 22, o.y + 30, "R", "art b big-s");
+          s += fin(600, `<rect x="${o.x + 6}" y="${o.y + 6}" width="36" height="36" class="s-art" style="fill:none;stroke-width:3"/>`) + fin(700, t(130, 230, "1. a debiaser finds the shortcut patch", "t-s", "middle"));
+          s += fin(1400, arrow(240, 130, 300, 130)) + fin(1600, `<rect x="305" y="60" width="140" height="140" rx="6" class="f-xrbg"/><rect x="311" y="66" width="30" height="30" class="f-maskgrey"/>` + t(375, 230, "2. clean it away", "t-s", "middle"));
+          s += fin(2300, arrow(450, 130, 500, 130) + `<rect x="505" y="90" width="120" height="80" rx="8" class="f-surface s-line"/>` + t(565, 135, "retrain", "ink b t-s", "middle") + t(565, 230, "3. train on cleaned data", "t-s", "middle"));
+          return s; },
+        what: "A first network learns the shortcut on purpose; its attention points to the shortcut patches or frequencies; those are cleaned away and the classifier is retrained.", result: "The idea needs no labels for the shortcut." },
+      { label: "Four attempts", dur: 5600, draw: () => bars([{ label: "Published", v: 0.93, cls: "f-artsoft s-art" }, { label: "Their code, defaults", v: 0.276, cls: "f-art" }, { label: "Their code, paper settings", v: 0.031, cls: "f-art" },
+          { label: "Rebuilt and calibrated", v: 0.000, cls: "f-art", txt: "0.000" }, { label: "DINOv2 + constraint", v: 0.989, cls: "f-roi", bold: true }],
+          0, 1, { top: 30, rh: 46, L: 250, ticks: [0, 0.25, 0.5, 0.75, 1], dp: 2, chance: 0.5, axis: "Letters setting: AUROC on the reversed half" }),
+        what: "Released code at its defaults, at the paper's settings, with the paper's cleaning, and rebuilt from the paper with calibration: none came close in any of the three settings.",
+        result: "As printed, the paper's attention equations give the shortcut patch the lowest attention; the published numbers fit the code's defaults and a cleaning step that uses test-time labels.", tag: ["loss", "not reproduced"] },
+      { label: "Letters into the lungs", dur: 6000, draw: () => { const a = cxr(20, 40, 150), b = cxr(190, 40, 150);
+          let s = a.s + b.s + t(a.x + 16, a.y + 24, "R", "art b") + fin(400, t(b.lx - 5, b.ly + 6, "R", "art b")) + t(95, 200, "corner", "t-s", "middle") + t(265, 200, "inside the lungs", "art t-s", "middle");
+          const rows = [["Masking alone", 0.990, 0.511], ["U-MtE (label-free)", 0.990, 0.946], ["DINOv2 + constraint", 0.989, 0.786], ["SilverLining", 0.082, 0.060]];
+          rows.forEach(([n, o, i], k) => { const y = 60 + k * 50; s += t(372, y, n, "ink t-s");
+            s += G("transform:scaleX(0)", "transform:scaleX(1)", 800 + k * 200, `<rect x="372" y="${y + 6}" width="${o * 230}" height="10" rx="2" class="f-maskgrey"/>`, ` class="o-left"`);
+            s += G("transform:scaleX(0)", "transform:scaleX(1)", 1600 + k * 200, `<rect x="372" y="${y + 19}" width="${Math.max(i * 230, 2)}" height="10" rx="2" class="${k === 3 ? "f-art" : "f-roi"}"/>`, ` class="o-left"`);
+            s += fin(2400 + k * 200, t(612, y + 28, i.toFixed(3), "ink num t-s", "start")); });
+          return s + fin(3400, t(372, 262, "grey: letters in the corner; colour: inside the lungs", "t-s")); },
+        what: "We moved SilverLining's own letters from the corner onto the lungs. Masking alone fell from 0.990 to 0.511; the label-free U-MtE held at 0.946.",
+        result: "The location effect, inside another paper's own benchmark.", tag: ["win", "thesis confirmed"] },
+    ],
+    dcsm: [
+      { label: "Their data", dur: 5200, draw: () => { const a = cxr(40, 30, 220), b = cxr(360, 30, 220);
+          const tube = o => `<path d="M${o.x + o.w * 0.08},${o.y + o.h * 0.9} C${o.x + o.w * 0.2},${o.y + o.h * 0.6} ${o.lx - 10},${o.ly + 30} ${o.lx},${o.ly - 25}" class="s-art" style="fill:none;stroke-width:5"/>`;
+          let s = a.s + b.s + fin(500, tube(a)) + a.roi + b.roi;
+          s += fin(900, t(150, 238, "drain on a healthy patient", "ink b", "middle") + t(470, 238, "pneumothorax, no drain", "ink b", "middle"));
+          return s + fin(1500, t(320, 280, "Misaligned test: the drain points the wrong way. The drain lies inside the lungs.", "ink", "middle")); },
+        what: "Kina & Petersen (MICCAI 2026 workshop) study chest drains on CheXpert: in training, 75% of pneumothorax images carry a drain, so models detect the drain instead of the disease.",
+        result: "The test that matters is the misaligned one: drains on healthy lungs, pneumothorax without a drain (50 images)." },
+      { label: "Their method", dur: 5200, draw: () => { let s = t(20, 26, "DCSM: within each class, drain and no-drain must get the same scores", "ink b");
+          [["Pneumothorax", 70], ["Healthy", 190]].forEach(([n, y], k) => { s += t(20, y + 10, n, "ink b");
+            s += fin(300 + k * 300, `<rect x="180" y="${y - 20}" width="170" height="40" rx="6" class="f-art" style="opacity:0.85"/>` + t(265, y + 6, "with drain", "on b t-s", "middle"));
+            s += fin(500 + k * 300, `<rect x="380" y="${y - 20}" width="170" height="40" rx="6" class="f-std"/>` + t(465, y + 6, "without drain", "on b t-s", "middle"));
+            s += fin(1300 + k * 200, t(365, y + 44, "= same score distribution", "roi b t-s", "middle")); });
+          return s; },
+        what: "DCSM adds a penalty during training that makes the classifier score images with and without a drain alike within each class, on a frozen MedImageInsight encoder.", result: "Like our constraint, it works within each class, not by masking." },
+      { label: "Reproduced", dur: 4800, draw: () => bars([{ label: "Published", v: 0.890, cls: "f-artsoft s-art" }, { label: "Our run, 10 runs", v: 0.885, cls: "f-art" }, { label: "ERM (their code)", v: 0.694, cls: "f-maskgrey" }],
+          0.4, 1, { top: 50, rh: 56, ticks: [0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Misaligned-test AUROC" }),
+        what: "With the authors' code: 0.885 against the published 0.890.", result: "Reproduced: the cleanest reproduction of the programme.", tag: ["win", "reproduced"] },
+      { label: "Result", dur: 5400, draw: () => bars([{ label: "DCSM", v: 0.885, cls: "f-art", bold: true }, { label: "Constraint on its encoder", v: 0.837, cls: "f-roi" }, { label: "DINOv2 + constraint", v: 0.581, cls: "f-std" },
+          { label: "EfficientNet-B0 + constraint", v: 0.423, cls: "f-std" }, { label: "ERM, unmasked", v: 0.387, cls: "f-maskgrey" }, { label: "Lung masking alone", v: 0.301, cls: "f-maskgrey" }],
+          0.2, 1, { top: 26, rh: 40, L: 250, ticks: [0.2, 0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Misaligned-test AUROC" }),
+        what: "Our best variant scored 0.837 (−0.048, not significant). Because the drain is inside the lungs, lung masking alone scored below the unmasked model.",
+        result: "Not beaten. It supports the thesis: inside the ROI, masking fails and a within-class method wins.", tag: ["loss", "not beaten"] },
+    ],
+    cbdebug: [
+      { label: "Their method", dur: 5200, draw: () => { let s = t(20, 26, "CBDebug: a concept bottleneck, debugged", "ink b");
+          const o = derm(20, 60, 150, "hair"); s += draw(o);
+          s += fin(500, arrow(180, 120, 220, 120) + `<rect x="225" y="60" width="150" height="120" rx="8" class="f-surface s-line"/>` + t(300, 95, "concepts", "ink b t-s", "middle"));
+          ["hair", "ruler", "dark corner", "pigment net"].forEach((c, i) => { s += fin(800 + i * 150, t(300, 120 + i * 16, c, i < 3 ? "art t-s" : "roi t-s", "middle")); });
+          s += fin(1700, arrow(380, 120, 420, 120) + t(520, 110, "remove spurious concepts", "ink t-s", "middle") + t(520, 132, "chosen by an LLM, then retrain", "t-s", "middle"));
+          return s + fin(2200, t(320, 260, "Frozen BioMedCLIP; ISIC trap sets; 5 splits x 3 seeds", "t-s", "middle")); },
+        what: "CBDebug (ICLR 2026) predicts through named concepts on a frozen BioMedCLIP and removes the concepts an LLM flags as spurious.", result: "Published: 0.580 ± 0.116 AUROC on the trap sets." },
+      { label: "Own test", dur: 5400, draw: () => bars([{ label: "CBDebug (our run)", v: 0.498, cls: "f-art", ref: 0.580, refLabel: "published" }, { label: "U-MtE (label-free)", v: 0.611, cls: "f-third" },
+          { label: "Constraint on BioMedCLIP", v: 0.654, cls: "f-std" }, { label: "Final arm", v: 0.715, cls: "f-roi" }, { label: "DINOv2 + constraint", v: 0.766, cls: "f-roi", bold: true }],
+          0.3, 0.85, { top: 30, rh: 46, L: 250, ticks: [0.3, 0.5, 0.7], chance: 0.5, axis: "AUROC on CBDebug's own test" }),
+        what: "Our run of CBDebug: 0.498, within the paper's reported spread. All four registered variants and the final arm scored higher.", result: "Beaten on its own test.", tag: ["win", "beaten*"] },
+      { label: "Location test", dur: 5600, draw: () => bars([{ head: "Disc inside" }, { label: "Masking alone", v: 0.227, cls: "f-maskgrey" }, { label: "U-MtE", v: 0.231, cls: "f-third" }, { label: "CBDebug", v: 0.367, cls: "f-art" },
+          { label: "Constraint, BioMedCLIP", v: 0.489, cls: "f-std" }, { label: "DINOv2 + constraint", v: 0.505, cls: "f-roi", bold: true }],
+          0, 0.8, { top: 20, rh: 42, L: 250, ticks: [0, 0.2, 0.4, 0.6, 0.8], dp: 1, chance: 0.5, axis: "Reversed-test AUROC, disc inside the lesion" }),
+        what: "Outside the lesion, masking alone held (0.577). Inside, it collapsed to 0.227 and U-MtE with it; the class-conditional constraint kept about 0.5.",
+        result: "Inside, no method beat CBDebug after correction for multiple tests; CBDebug itself was weak in both positions." },
+    ],
+    pewton: [
+      { label: "Their method", dur: 5200, draw: () => { const a = derm(30, 40, 230, "corner"), b = derm(380, 40, 230);
+          let s = draw(a) + draw(b) + fin(600, `<path d="M${b.x},${b.y} h${b.w * 0.3} q${-b.w * 0.22},${b.h * 0.05} ${-b.w * 0.3},${b.h * 0.34} Z" class="f-dark" style="opacity:0.85"/><path d="M${b.x + b.w},${b.y + b.h} h${-b.w * 0.3} q${b.w * 0.22},${-b.h * 0.05} ${b.w * 0.3},${-b.h * 0.34} Z" class="f-dark" style="opacity:0.85"/>`);
+          s += fin(300, t(145, 230, "real dark corner", "ink b", "middle")) + fin(900, arrow(270, 125, 370, 125) + t(495, 230, "realistic synthetic corners", "ink b", "middle"));
+          return s + fin(1500, t(320, 275, "Train with synthetic dark corners so they stop predicting the class", "ink", "middle")); },
+        what: "Pewton et al. (CMPB 2024) study dark-corner artifacts of dermoscopes and train an InceptionResNetV2 with realistic synthetic dark corners.", result: "Published single runs; we used five seeds." },
+      { label: "Own test", dur: 5200, draw: () => bars([{ label: "Their model, 5 seeds", v: 0.700, cls: "f-art" }, { label: "ERM, DINOv2 unmasked", v: 0.788, cls: "f-maskgrey" }, { label: "DINOv2 + constraint", v: 0.802, cls: "f-roi" },
+          { label: "Final arm", v: 0.807, cls: "f-roi", bold: true }], 0.5, 0.9, { top: 40, rh: 50, L: 250, ticks: [0.5, 0.6, 0.7, 0.8, 0.9], axis: "AUROC on their dark-corner test" }),
+        what: "Reproduced with micro-averaged AUC, as their README reports it. Our methods scored higher, though most of the margin comes from the pretrained encoder.", result: "Beaten on its own test.", tag: ["win", "beaten*"] },
+      { label: "Location test", dur: 5600, draw: () => bars([{ head: "Disc inside" }, { label: "U-MtE", v: 0.370, cls: "f-third" }, { label: "Masking alone", v: 0.379, cls: "f-maskgrey" }, { label: "Pewton et al.", v: 0.462, cls: "f-art" },
+          { label: "Final arm", v: 0.693, cls: "f-roi" }, { label: "DINOv2 + constraint", v: 0.716, cls: "f-roi", bold: true }],
+          0.2, 0.85, { top: 20, rh: 42, L: 250, ticks: [0.2, 0.4, 0.6, 0.8], chance: 0.5, axis: "Reversed-test AUROC, disc inside the lesion" }),
+        what: "Outside the lesion, masking alone removed the disc (0.799). Inside, masking and U-MtE collapsed, while the constraint (0.716) and the final arm (0.693) held.", result: "Beaten in both positions: the clearest in-ROI result of the programme.", tag: ["win", "beaten*"] },
+    ],
+    panderm: [
+      { label: "Their method", dur: 5000, draw: () => { let s = t(20, 26, "PanDerm: a dermatology foundation model, then a linear probe", "ink b");
+          const o = derm(30, 60, 170, "vignette"); s += draw(o);
+          s += fin(500, arrow(210, 125, 260, 125) + `<rect x="265" y="75" width="170" height="100" rx="10" class="f-roisoft s-line"/>` + t(350, 120, "PanDerm-Large", "ink b", "middle") + t(350, 142, "frozen, 2 million images", "t-s", "middle"));
+          s += fin(1100, arrow(440, 125, 480, 125) + `<rect x="485" y="95" width="130" height="60" rx="8" class="f-surface s-line"/>` + t(550, 130, "linear probe", "ink b t-s", "middle"));
+          return s + fin(1700, t(320, 260, "BCN20000, 9 diagnoses; vignetting often touches the lesion", "t-s", "middle")); },
+        what: "PanDerm (Nature Medicine 2025) reports a linear probe on BCN20000 with its released split and code.", result: "Reproduced with their code (AUPR only with weighted averaging)." },
+      { label: "A leak in their split", dur: 5200, draw: () => { let s = t(20, 26, "Images of the same lesion in training and test", "ink b");
+          for (let i = 0; i < 20; i++) { const x = 40 + (i % 10) * 58, y = 70 + Math.floor(i / 10) * 70; s += fin(i * 60, `<rect x="${x}" y="${y}" width="46" height="46" rx="6" class="${i < 18 ? "f-art" : "f-std"}"/>`); }
+          return s + fin(1600, t(20, 250, "90.4% of test images show a lesion that also has images in training.", "art b") + t(20, 276, "We added five lesion-disjoint re-splits.", "ink")); },
+        what: "In the released split, most test images have a twin of the same lesion in training, which inflates every score.", result: "We report their split and lesion-disjoint re-splits side by side." },
+      { label: "Final arm", dur: 5600, draw: () => bars([{ head: "Their split" }, { label: "PanDerm probe", v: 0.767, cls: "f-art" }, { label: "Final arm", v: 0.814, cls: "f-roi", bold: true },
+          { head: "Lesion-disjoint" }, { label: "PanDerm probe", v: 0.651, cls: "f-art" }, { label: "Final arm", v: 0.654, cls: "f-roi", bold: true }],
+          0.5, 0.9, { top: 20, rh: 42, L: 230, ticks: [0.5, 0.6, 0.7, 0.8, 0.9], axis: "Weighted F1 (9 classes)" }),
+        what: "On their split the final arm was better on all four metrics. Without the leak it was better on balanced accuracy, AUROC and AUPR, and tied on weighted F1.", result: "Our four registered variants did not beat PanDerm; the final arm did.", tag: ["win", "beaten*"] },
+      { label: "Location test", dur: 5200, draw: () => bars([{ head: "Disc outside" }, { label: "PanDerm probe", v: 0.520, cls: "f-art" }, { label: "Final arm", v: 0.892, cls: "f-roi", bold: true },
+          { head: "Disc inside" }, { label: "PanDerm probe", v: 0.377, cls: "f-art" }, { label: "Final arm", v: 0.854, cls: "f-roi", bold: true }],
+          0.2, 1, { top: 20, rh: 42, L: 230, ticks: [0.2, 0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Reversed-test AUROC (malignant vs benign)" }),
+        what: "With the disc in either position, PanDerm's probe followed it; the final arm did not.", result: "Beaten in both positions.", tag: ["win", "beaten*"] },
+    ],
+    v7l: [
+      { label: "Two views", dur: 5400, draw: () => { const o = derm(20, 60, 200, "gel", false);
+          let s = draw(o) + t(120, 240, "the photo", "t-s", "middle");
+          const m = derm(250, 30, 160, "gel", false); s += fin(500, draw(m) + maskPath(m.x, m.y, m.w, m.h, m.holes) + m.roi + t(330, 175, "view 1: lesion only", "ink b t-s", "middle"));
+          const z = derm(440, 30, 180, null); s += fin(1100, `<rect x="440" y="30" width="180" height="135" rx="4" class="f-skin"/><ellipse cx="530" cy="97" rx="72" ry="52" class="f-lesion"/><ellipse cx="514" cy="88" rx="32" ry="23" class="f-lesion2"/>` + t(530, 190, "view 2: lesion box, 15% margin", "ink b t-s", "middle"));
+          return s + fin(1700, t(450, 250, "The lesion and its immediate rim; no background", "t-s", "middle")); },
+        what: "Two views of each image: the lesion alone (background masked) and a zoomed crop around the lesion with a thin rim of skin.", result: "Most artifacts far from the lesion never reach the model." },
+      { label: "Strong encoder", dur: 5000, draw: () => { let s = `<rect x="40" y="90" width="120" height="90" rx="8" class="f-surface s-line"/>` + t(100, 140, "2 views", "ink b", "middle");
+          s += fin(400, arrow(165, 135, 215, 135) + `<rect x="220" y="70" width="200" height="130" rx="10" class="f-roisoft s-line"/>` + t(320, 125, "PanDerm-Large", "ink b", "middle") + t(320, 150, "frozen; last 4 blocks", "t-s", "middle"));
+          s += fin(1000, arrow(425, 135, 475, 135) + `<rect x="480" y="90" width="140" height="90" rx="8" class="f-surface s-line"/>` + t(550, 130, "features", "ink b", "middle") + t(550, 152, "x 8 flips/rotations", "t-s", "middle"));
+          return s + fin(1600, t(320, 250, "Nothing is trained in the encoder", "t-s", "middle")); },
+        what: "A frozen dermatology foundation model reads both views; the class and patch tokens of the last four blocks are averaged over eight flips and rotations.", result: "The encoder is never fine-tuned, so it cannot learn the shortcut." },
+      { label: "Erase within class", dur: 6400, draw: () => { let s = t(20, 26, "Remove the artifact direction inside each class (LEACE)", "ink b");
+          const cl = (cx, cy, cls) => { let r = ""; [[-20, -8], [8, 10], [18, -16], [-6, 20], [24, 6]].forEach(([dx, dy]) => { r += `<circle cx="${cx + dx}" cy="${cy + dy}" r="8" class="${cls}"/>`; }); return r; };
+          s += cl(150, 120, "f-std") + mv(90, 0, 1200, cl(150, 200, "f-std s-art")) + cl(430, 110, "f-third") + mv(-90, 0, 1200, cl(430, 190, "f-third s-art"));
+          s += fout(900, arrow(150, 150, 150, 185, "s-art", "f-art") + arrow(430, 140, 430, 175, "s-art", "f-art"));
+          s += t(80, 270, "orange outline: with artifact", "art t-s") + fin(2200, t(560, 270, "the artifact no longer moves a class", "roi b t-s", "end"));
+          return s; },
+        what: "Within each class, images with and without the artifact are made linearly indistinguishable, the same idea as our constraint, with LEACE as the eraser.", result: "Needs the artifact flags of the training images, not at test." },
+      { label: "Fixed once", dur: 5200, draw: () => { let s = t(320, 40, "Recipe fixed on PanDerm validation data, then used unchanged", "ink b", "middle");
+          ["CBDebug", "Pewton et al.", "EPVT", "PanDerm", "PAD-UFES-20"].forEach((n, i) => { const x = 30 + i * 122; s += fin(300 + i * 200, `<rect x="${x}" y="110" width="110" height="70" rx="8" class="f-surface s-line"/>` + t(x + 55, 150, n, "ink b t-s", "middle")); });
+          return s + fin(1600, t(320, 240, "PAD-UFES-20: an unseen dataset, registered as the confirmatory test", "t-s", "middle")); },
+        what: "The recipe was frozen once and applied to every paper; PAD-UFES-20, a smartphone dataset none of our choices had touched, served as the confirmatory test.", result: "On PAD-UFES-20 it tied PanDerm's probe on the ordinary task and beat it in both disc positions." },
+    ],
   };
 
   /* ---------------- story player ---------------- */
@@ -2245,4 +2531,96 @@ svg text.on { fill: var(--surface); }
   });
   document.addEventListener("slidechange", e => { players.forEach(p => { p.stop(); if (e.detail && e.detail.contains(p.el)) p.render(); }); });
 })();
+</script>
+<script>
+/* ---------------- chapter 5: location explorer, final-arm results, fourteen-paper scoreboard ----------------
+   Numbers: docs/REPLICATION_RESULTS.md (P6, P6b, P6c, P9, P9c, P11, P16, P23, P26, P27, v7L summary). */
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KIND = { mask: "var(--maskgrey)", umte: "var(--third)", cmc: "var(--std)", fin: "var(--roi)", comp: "var(--artifact)", erm: "var(--line)" };
+  const SETS = [
+    { n: "CBDebug", sub: "ICLR 2026 · ISIC trap sets", rows: [["Masking alone", "mask", 0.577, 0.227], ["U-MtE (label-free)", "umte", 0.588, 0.231], ["DINOv2 + constraint", "cmc", 0.571, 0.505], ["Final arm*", "fin", 0.616, 0.511], ["CBDebug", "comp", 0.348, 0.367], ["ERM, unmasked", "erm", 0.277, 0.256]],
+      note: ["Outside the lesion every masked method removes the disc; CBDebug follows it.", "Inside, masking alone and U-MtE fall to 0.23; the within-class constraint keeps about 0.5. No method beats CBDebug here after correction for multiple tests."] },
+    { n: "Pewton et al.", sub: "CMPB 2024 · dark corners", rows: [["Masking alone", "mask", 0.799, 0.379], ["U-MtE (label-free)", "umte", 0.803, 0.370], ["DINOv2 + constraint", "cmc", 0.801, 0.716], ["Final arm", "fin", 0.777, 0.693], ["Pewton et al.", "comp", 0.526, 0.462], ["ERM, unmasked", "erm", 0.544, 0.512]],
+      note: ["Outside, masking alone is enough: 0.80.", "Inside, masking collapses from 0.80 to 0.38, while the constraint (0.72) and the final arm (0.69) hold: the clearest in-ROI result."] },
+    { n: "EPVT", sub: "MICCAI 2023 · ISIC trap sets, bias 1", rows: [["Final arm", "fin", 0.725, 0.577], ["EPVT", "comp", 0.422, 0.367]],
+      note: ["EPVT, retrained with its own code on the disc data, follows the disc.", "Inside the lesion the final arm drops but stays above chance; EPVT stays below."] },
+    { n: "PanDerm", sub: "Nature Medicine 2025 · BCN20000", rows: [["Final arm", "fin", 0.892, 0.854], ["PanDerm probe", "comp", 0.520, 0.377]],
+      note: ["PanDerm's own linear probe follows the disc.", "Inside, the probe falls to 0.38; the final arm barely moves."] },
+    { n: "PAD-UFES-20", sub: "unseen dataset · confirmatory", rows: [["Final arm", "fin", 0.832, 0.828], ["PanDerm probe", "comp", 0.567, 0.546]],
+      note: ["A smartphone dataset none of our choices had used.", "Both positions: the final arm holds; the probe follows the disc."] },
+    { n: "SilverLining", sub: "WACV 2026 · its own letters", pos: ["Letters in the corner", "Letters on the lungs"], rows: [["Masking alone", "mask", 0.990, 0.511], ["U-MtE (label-free)", "umte", 0.990, 0.946], ["DINOv2 + constraint", "cmc", 0.989, 0.786], ["Constraint on its network", "cmc", 0.931, 0.231], ["EfficientNet-B0 + constraint", "cmc", 0.986, 0.005], ["SilverLining", "comp", 0.082, 0.060], ["ERM", "erm", 0.009, 0.000]],
+      note: ["With the letters in the corner, lung masking removes them.", "On the lungs, masking falls to 0.51 and a network trained on masked images learns the letters (0.005); the label-free U-MtE holds at 0.95."] },
+    { n: "Chest drain", sub: "CheXpert · DCSM, MICCAI 2026 workshop", only: 1, rows: [["DCSM", "comp", null, 0.885], ["Constraint on its encoder", "cmc", null, 0.837], ["DINOv2 + constraint", "cmc", null, 0.581], ["EfficientNet-B0 + constraint", "cmc", null, 0.423], ["ERM, unmasked", "erm", null, 0.387], ["U-MtE (label-free)", "umte", null, 0.339], ["Lung masking alone", "mask", null, 0.301]],
+      note: ["", "A real drain lies inside the lungs by nature, so there is no outside version. Lung masking scores below the unmasked model; DCSM, a within-class method, wins."] },
+  ];
+  let si = 1, pos = 0;
+  const xSet = document.getElementById("xSet"), xPos = document.getElementById("xPos"), xBars = document.getElementById("xBars");
+  if (xSet) {
+    xSet.innerHTML = SETS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === si}">${esc(s.n)}</button>`).join("");
+    const draw = () => {
+      const S = SETS[si], p = S.only ? 1 : pos;
+      [...xSet.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === si)));
+      [...xPos.children].forEach((b, i) => { b.setAttribute("aria-pressed", String(i === p)); b.disabled = !!S.only && i === 0; b.textContent = (S.pos || ["Outside the lesion", "Inside the lesion"])[i]; });
+      if (!xBars.children.length || xBars.dataset.set !== String(si)) {
+        xBars.dataset.set = String(si);
+        xBars.innerHTML = S.rows.map(r => `<div class="xrow"><span class="xl">${esc(r[0])}</span><span class="xt"><i style="width:0;background:${KIND[r[1]]}"></i><b class="xhalf"></b></span><span class="xv num"></span></div>`).join("");
+      }
+      requestAnimationFrame(() => S.rows.forEach((r, i) => { const v = r[2 + p], row = xBars.children[i];
+        row.querySelector("i").style.width = `${Math.max(v * 100, 0.6)}%`; row.querySelector(".xv").textContent = v == null ? "–" : v.toFixed(3);
+        row.classList.toggle("xlow", v < 0.5); }));
+      document.getElementById("xHead").textContent = `${S.n}: ${S.only ? "inside only" : (S.pos || ["outside the lesion", "inside the lesion"])[p].toLowerCase()}`;
+      document.getElementById("xNote").textContent = S.note[p];
+      document.getElementById("xMeta").textContent = S.sub;
+    };
+    xSet.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; si = +b.dataset.i; draw(); });
+    xPos.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; pos = +b.dataset.p; draw(); });
+    draw();
+  }
+
+  const F = {
+    own: [["EPVT, bias 1 (AUROC)", 0.696, 0.780, "win", "beaten*"], ["CBDebug (AUROC)", 0.498, 0.715, "win", "beaten*"], ["Pewton et al. (AUROC)", 0.700, 0.807, "win", "beaten*"],
+      ["PanDerm, their split (weighted F1)", 0.767, 0.814, "win", "beaten*"], ["PanDerm, lesion-disjoint (weighted F1)", 0.651, 0.654, "tie", "tied"], ["PAD-UFES-20, unseen (weighted F1)", 0.683, 0.710, "tie", "tied"],
+      ["RR-ClArC, whole-image trigger (accuracy)", 0.713, 0.649, "loss", "lost"]],
+    out: [["CBDebug", 0.348, 0.616, "win", "beaten*"], ["Pewton et al.", 0.526, 0.777, "win", "beaten*"], ["EPVT", 0.422, 0.725, "win", "beaten*"], ["PanDerm", 0.520, 0.892, "win", "beaten*"], ["PAD-UFES-20", 0.567, 0.832, "win", "beaten*"]],
+    in: [["CBDebug", 0.367, 0.511, "tie", "n.s."], ["Pewton et al.", 0.462, 0.693, "win", "beaten*"], ["EPVT", 0.367, 0.577, "win", "beaten*"], ["PanDerm", 0.377, 0.854, "win", "beaten*"], ["PAD-UFES-20", 0.546, 0.828, "win", "beaten*"]],
+  };
+  const fView = document.getElementById("fView"), fRows = document.getElementById("fRows");
+  if (fView) {
+    const drawF = v => {
+      [...fView.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+      const lo = v === "own" ? 0.4 : 0.2, hi = v === "own" ? 0.9 : 1, X = a => ((a - lo) / (hi - lo) * 100).toFixed(1);
+      fRows.innerHTML = F[v].map(r => { const a = X(r[1]), b = X(r[2]), l = Math.min(a, b), w = Math.abs(b - a);
+        return `<div class="frow"><span class="fl">${esc(r[0])}</span><span class="ft"><s style="left:${l}%;width:${w}%"></s><i class="fc" style="left:${a}%" title="competitor ${r[1]}"></i><i class="fa" style="left:${b}%" title="final arm ${r[2]}"></i></span><span class="fv num">${r[1].toFixed(3)} → ${r[2].toFixed(3)}</span><span class="tag ${r[3]}">${esc(r[4])}</span></div>`; }).join("")
+        + `<div class="frow fax"><span></span><span class="ticks"><span>${lo}</span><span>${((lo + hi) / 2).toFixed(2)}</span><span>${hi}</span></span><span></span><span></span></div>`;
+    };
+    fView.addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawF(b.dataset.v); });
+    drawF("own");
+  }
+
+  const SB = [
+    ["<b>ISNet + RR-ClArC on real calipers</b> (our registered test)", "—", "win", "formal win", "4 of 4 registered comparisons, registered before any result", ["win"]],
+    ["<b>EPVT</b>, MICCAI 2023", "yes (0.05 tolerance)", "win", "beaten", "both bias levels; final arm also*", ["rep", "win"]],
+    ["<b>CBDebug</b>, ICLR 2026", "yes*", "win", "beaten*", "all four variants and the final arm, on its own test", ["rep", "win"]],
+    ["<b>Pewton et al.</b>, CMPB 2024", "yes*", "win", "beaten*", "own test and both disc positions", ["rep", "win"]],
+    ["<b>PanDerm</b>, Nature Medicine 2025", "yes*", "win", "beaten*", "final arm only; we found a lesion leak in its split", ["rep", "win"]],
+    ["<b>DCSM</b>, MICCAI 2026 workshop", "yes", "loss", "not beaten", "0.837 vs 0.885, not significant; the drain is inside the lungs", ["rep", "loss"]],
+    ["<b>RR-ClArC</b>, AAAI 2024", "yes", "loss", "not beaten", "invisible trigger over the whole image: no location", ["rep", "loss"]],
+    ["<b>PLDG</b>, IEEE TMI 2025", "no (code and paper)", "win", "beaten*", "above its code and its calibrated rebuild", ["norep", "win"]],
+    ["<b>SilverLining</b>, WACV 2026", "no (4 attempts)", "desc", "above, descriptive", "its own letters on the lungs: masking 0.990 → 0.511", ["norep"]],
+    ["<b>DISC</b>, ICML 2023", "no", "desc", "above, descriptive", "released code reuses one image cache for all trap sets", ["norep"]],
+    ["<b>RR-ClArC</b>, Machine Learning 2025", "no", "desc", "above, descriptive", "above its official code and its published number", ["norep"]],
+    ["<b>ISNet</b>, Nature Communications 2024", "no", "desc", "shows the problem", "ignores marks outside the lungs, follows them inside", ["norep"]],
+    ["<b>Saab et al.</b>, MLHC 2022", "no", "tie", "tie", "their method trains with lesion outlines; ours does not", ["norep"]],
+    ["<b>Viviano et al.</b>, ICLR 2021", "1 seed only", "tie", "partly", "masking fails inside (3 seeds); our gain not significant", []],
+    ["<b>Reveal to Revise</b>, MICCAI 2023", "no", "tie", "not compared", "failed its reproduction check", ["norep"]],
+  ];
+  const sbF = document.getElementById("sbFilter"), sbBody = document.querySelector("#sbTable tbody");
+  if (sbF) {
+    const drawSB = f => { [...sbF.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+      sbBody.innerHTML = SB.filter(r => f === "all" || r[5].includes(f)).map(r => `<tr><td data-l="Paper"><span>${r[0]}</span></td><td data-l="Reproduced?">${esc(r[1])}</td><td data-l="Result"><span class="tag ${r[2]}">${esc(r[3])}</span></td><td data-l="In one line" class="small"><span>${esc(r[4])}</span></td></tr>`).join(""); };
+    sbF.addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawSB(b.dataset.f); });
+    drawSB("all");
+  }
+}
 </script>
