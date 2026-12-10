@@ -31,7 +31,7 @@ Nagia Ghanem: \href{mailto:nagia.ghanem@alexu.edu.eg}{nagia.ghanem@alexu.edu.eg}
 \end{center}
 
 \section*{Abstract}
-\paragraph{Background} Medical image classifiers can exploit artifacts, such as hair or sonographer calipers, that
+\paragraph{Background} Medical image classifiers can exploit artifacts, such as hair or calipers, that
 correlate with the diagnosis. A common defence restricts the classifier to the region of interest (ROI). We asked whether
 this defence depends on where the artifact lies.
 
@@ -44,15 +44,15 @@ repeating our location test in five of their settings and on an unseen dataset.
 \paragraph{Results} In all four cohorts, ROI masking gave less protection when the artifact lay inside the ROI than when
 it lay outside: the outside-minus-inside difference in its benefit was 0.15 to 0.38 reversed-test AUROC, although masking
 still helped in three in-ROI cohorts. Transplants reproduced the difference, although a neutral-paste control could not
-separate it from the paste edge in two cohorts. On the official thyroid test split, masking left overall AUROC
-unchanged but lowered sensitivity among 78 malignant nodules with an in-nodule caliper from 0.744 to 0.223
+separate it from the paste edge in two cohorts. On the official thyroid test split, masking changed overall AUROC
+by only $-0.004$ but lowered sensitivity among 78 malignant nodules with an in-nodule caliper from 0.744 to 0.223
 (validation-fixed specificity 0.80). The constraint improved on masking in every in-ROI trap but did not dominate it. Of the
-fourteen audited papers, six reproduced$^{*}$, one was preliminary (one training seed) and seven did not reproduce,
+fourteen audited papers, six reproduced$^{*}$, one was preliminary (one seed) and seven did not reproduce,
 two of them also as calibrated re-implementations. On their own tests, our registered
-variants outperformed$^{*}$ three reproduced methods and not three others. In competitors' settings, masking alone collapsed
-with the artifact inside the lesion (AUROC 0.23 and 0.38), whereas a final frozen-encoder arm with within-class concept
-erasure kept 0.51--0.85. In a confirmatory test on an unseen dataset, the final arm showed no statistically significant
-difference from a foundation-model probe on the original task and outperformed$^{*}$ it in both artifact positions.
+variants outperformed$^{*}$ three reproduced methods and not three others. In competitors' settings, masking collapsed
+with the artifact inside the lesion (AUROC 0.23 and 0.38), whereas a final arm with within-class concept erasure kept
+0.51--0.85. On an unseen dataset (confirmatory test), the final arm did not differ significantly from a
+foundation-model probe on the original task and outperformed$^{*}$ it in both artifact positions.
 
 \paragraph{Conclusions} ROI masking protects far less when artifacts lie inside the ROI, also in published methods'
 settings, and its harm concentrates in shortcut-conflicting patients whom overall metrics hide. Within-class constraints
@@ -85,7 +85,8 @@ protects a classifier when the artifact lies inside the ROI? Our contributions a
 real artifacts in four diseases and three modalities, that masking protects far less when the artifact lies inside the ROI, and that
 the failure is concentrated in shortcut-conflicting patients whom overall metrics hide; (ii) an audit of fourteen
 published mitigation papers, with the location test repeated inside five of their own settings; and (iii) evidence that
-constraints acting within each class, rather than masking, are the more reliable remedy, with their limits.
+constraints acting within each class improved on masking alone in every tested in-ROI trap, with the limits we
+report.
 
 \section*{Methods}
 \subsection*{Study overview}
@@ -420,11 +421,11 @@ detectors and checked visually by a non-clinician, and the ovarian detector also
 audited images).
 
 \section*{Conclusions}
-Where an artifact lies relative to the ROI decides whether ROI masking protects a classifier against it. When the
-artifact lies inside the ROI, masking can leave the shortcut intact and harm shortcut-conflicting patients while overall
-metrics appear unchanged, and this holds inside the settings of published mitigation methods as well as our own. Methods
-that constrain the classifier within each class, rather than by masking, are the more reliable remedy when in-ROI
-artifacts are expected and image-level artifact labels are available. Evaluations of masked models should report
+Across all four cohorts, ROI masking provided less protection when the artifact lay inside the ROI than when it lay
+outside. When the artifact lies inside the ROI, masking can leave much of the shortcut intact and harm shortcut-conflicting patients while overall
+metrics appear unchanged, and this holds inside the settings of published mitigation methods as well as our own. The within-class
+constraint improved on masking alone in every tested in-ROI trap, and within-class methods were the strongest we tested
+when in-ROI artifacts are expected and image-level artifact labels are available. Evaluations of masked models should report
 artifact location and performance on shortcut-conflicting cases, and comparisons with published methods should state
 whether the comparator was reproduced.
 
