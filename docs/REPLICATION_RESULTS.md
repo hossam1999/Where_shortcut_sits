@@ -33,6 +33,33 @@ P8: the published numbers may carry a shared-cache bug of DISC's released code (
 differs from the paper (A36; we follow the paper). Several heads chose the lowest C of their registered grid (reported in each
 section). New-method track: **cancelled** (author's rule after A39).
 
+## Arm v7L summary (branch `claude/arm-v3`, 2026-12-10)
+v7L = frozen encoder, [lesion-masked full frame ‖ ring zoom around the lesion box], last-4-block CLS + mean patch token, 8-way
+flip/rotation averaging, within-class LEACE erasure of the training artifact flags, class-balanced logistic regression (C on
+validation). Recipe frozen on PanDerm validation data (`scripts/replication/arm_v3/armv7l.py`; tests `tests/test_arm_v7l.py`).
+Location test = the thesis disc (12 % of width) outside / inside the lesion, correlated in training, reversed at test.
+
+**Main arm (PanDerm-Large encoder) vs each paper's method** — per-paper sections below give CIs and files:
+| paper | own test | location: disc outside | location: disc inside |
+|---|---|---|---|
+| P26 PanDerm (BCN20000) | their split: all 4 metrics better (W-F1 0.814 vs 0.767), above every paper CI; lesion-disjoint: BACC / AUROC / AUPR better, W-F1 tied | 0.892 vs 0.520, beaten | 0.854 vs 0.377, beaten |
+| P16 CBDebug | 0.715 vs 0.498, beaten | 0.616 vs 0.348, beaten | 0.511 vs 0.367 (raw p 0.036, Holm 0.145) |
+| P23 Pewton | AUROC 0.807 vs 0.700, accuracy and macro-F1 also, all and large DCA, beaten | 0.777 vs 0.526, beaten | 0.693 vs 0.462, beaten |
+| P6 EPVT | bias 1 0.780 vs 0.696, bias 0.9 0.818 vs 0.775, beaten | 0.725 vs 0.422, beaten | 0.577 vs 0.367, beaten |
+| P27 PAD-UFES-20 (confirmatory, registered before download) | tied (W-F1 0.710 vs 0.683, AUROC 0.900 vs 0.900), no metric worse | 0.832 vs 0.567, beaten | 0.828 vs 0.546, beaten |
+
+**Comparator-encoder follow-up** (`docs/V7L_ENCODER_FOLLOWUP.md`; v7L on each competitor's own frozen encoder): own tests beaten for
+CBDebug (BioMedCLIP 0.721 vs 0.498), Pewton (InceptionResNetV2 0.756 vs 0.700) and EPVT (ViT-B/16 0.756 / 0.815 vs 0.697 / 0.779);
+disc outside beaten for all three; **disc inside beaten only with BioMedCLIP on CBDebug (0.554 vs 0.367, Holm 0.048)** — Pewton
+0.437 vs 0.462 and EPVT 0.443 vs 0.367 are not. Phase 5 TN3K (thyroid, non-skin): DINOv2 adaptation inside 0.600 vs ISNet 0.561,
+outside 0.751 vs 0.673, neither significant after Holm. P7 RR-ClArC (invisible whole-image trigger, not localised): v7L loses on
+attacked accuracy (ResNet-18 0.649, PanDerm 0.373 vs 0.713).
+
+**Reading.** With the PanDerm encoder v7L beats every skin competitor on its own test except PAD-UFES-20 (tie) and resists the disc
+outside the lesion everywhere and inside the lesion on 4 of 5 skin benchmarks. The inside-the-lesion robustness depends on the encoder:
+with the competitors' weaker encoders it holds only for BioMedCLIP. It does not help against a whole-image trigger (P7), which no ROI
+method targets.
+
 ## How to read this report
 
 | comparison | role | why |

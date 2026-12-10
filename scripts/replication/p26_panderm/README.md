@@ -222,7 +222,7 @@ Validation margins over their probe: their val W-F1 +0.044, BACC +0.133, AUROC +
 Bonferroni over 9 arms: their split all four CIs above 0 (W-F1 [0.014, 0.082]); lesion-disjoint BACC [0.020, 0.209], AUROC
 [0.002, 0.016], AUPR [0.012, 0.054], W-F1 [−0.023, 0.032]. **Verdict:** beats PanDerm on their benchmark (registered rule met,
 above every paper CI); after fixing the lesion leak, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 tied.
-v7L uses no unmasked full image. PanDerm's own location test: pending.
+v7L uses no unmasked full image. Location test: see below (beaten in both positions).
 
 ## Location test (v7L vs their linear probe; `location.py`; results/replication/panderm/location/)
 Their released split, 12,236 feasible images (9,790 / 1,218 / 1,228), malignant vs benign, disc 12 % of width, train_corr → test_rev.
