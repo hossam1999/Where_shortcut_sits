@@ -865,7 +865,7 @@ svg text.on { fill: var(--surface); }
 
   <section class="slide" id="final-results" data-chapter="5 · Newer papers" data-name="Final arm results">
     <p class="eyebrow">Chapter 5 · the final arm against every competitor</p>
-    <h2>It beats four recent methods, ties on an unseen dataset, and loses where there is no location</h2>
+    <h2>It beats four recent methods, ties on an unseen dataset, and does not beat DCSM or a trigger with no location</h2>
     <div class="seg" id="fView" role="group" aria-label="Test"><button type="button" data-v="own" aria-pressed="true">Their own test</button><button type="button" data-v="out" aria-pressed="false">Disc outside</button><button type="button" data-v="in" aria-pressed="false">Disc inside</button></div>
     <div class="panel"><div id="fRows" class="frows"></div></div>
     <p class="small muted">Each row: the competitor (orange) and the final arm (blue) on the same test images. Its in-lesion strength depended on the PanDerm encoder: with each competitor's own encoder it held inside the lesion only on CBDebug.</p>
@@ -883,7 +883,7 @@ svg text.on { fill: var(--surface); }
     <p class="eyebrow">Chapter 6 · limits</p>
     <h2>Where our methods stop working</h2>
     <div class="cards three">
-      <div class="panel"><h3>A within-class rival can win</h3><p class="small">DCSM (MICCAI 2026 workshop) was reproduced and not beaten by our four registered variants on chest drains: 0.885 vs our best 0.837, not significant. The final arm was not run on it. It is the same family of idea as ours.</p></div>
+      <div class="panel"><h3>A within-class rival can win</h3><p class="small">DCSM (MICCAI 2026 workshop) was reproduced and not beaten on chest drains, by our four registered variants (best 0.837) or by the final arm (0.858), against 0.885; neither difference significant. It is the same family of idea as ours.</p></div>
       <div class="panel"><h3>The final arm needs a strong encoder</h3><p class="small">With each competitor's own encoder it still won the own tests and the outside position, but inside the lesion only on CBDebug. On the unseen PAD-UFES-20 it tied PanDerm's probe.</p></div>
       <div class="panel"><h3>Artifacts without a location</h3><p class="small">An invisible trigger written into every pixel (RR-ClArC, AAAI 2024) has no inside or outside; neither our variants nor the final arm beat it.</p></div>
       <div class="panel"><h3>Class-specific marks inside the ROI</h3><p class="small">When each class has its own mark shape inside the lungs (ISNet's design), our methods resist more than ISNet but still mostly follow the marks.</p></div>
@@ -904,7 +904,7 @@ svg text.on { fill: var(--surface); }
         <tr><td data-l="Question"><b>Does it hold in other papers' settings?</b></td><td data-l="Answer">Yes. Masking collapses inside the lesion in CBDebug's, Pewton et al.'s and SilverLining's settings, and on a real chest drain.</td><td data-l="Evidence">Chapter 5 location explorer</td></tr>
         <tr><td data-l="Question"><b>Do published methods reproduce?</b></td><td data-l="Answer">Half do not: 7 of 14, including PLDG and SilverLining even when rebuilt from their papers.</td><td data-l="Evidence">Scoreboard</td></tr>
         <tr><td data-l="Question"><b>What works instead?</b></td><td data-l="Answer">Methods that act within each class: our constraint, the final arm, and DCSM.</td><td data-l="Evidence">Chapters 3 to 5</td></tr>
-        <tr><td data-l="Question"><b>Exceptions</b></td><td data-l="Answer">DCSM not beaten by our variants (final arm not run on it); whole-image trigger; the final arm only ties on the unseen dataset.</td><td data-l="Evidence">Limits</td></tr>
+        <tr><td data-l="Question"><b>Exceptions</b></td><td data-l="Answer">DCSM not beaten (variants or final arm); whole-image trigger; the final arm only ties on the unseen dataset.</td><td data-l="Evidence">Limits</td></tr>
         </tbody>
       </table>
     </div>
@@ -2419,11 +2419,11 @@ svg text.on { fill: var(--surface); }
       { label: "Reproduced", dur: 4800, draw: () => bars([{ label: "Published", v: 0.890, cls: "f-artsoft s-art" }, { label: "Our run, 10 runs", v: 0.885, cls: "f-art" }, { label: "ERM (their code)", v: 0.694, cls: "f-maskgrey" }],
           0.4, 1, { top: 50, rh: 56, ticks: [0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Misaligned-test AUROC" }),
         what: "With the authors' code: 0.885 against the published 0.890.", result: "Reproduced: the cleanest reproduction of the programme.", tag: ["win", "reproduced"] },
-      { label: "Result", dur: 5400, draw: () => bars([{ label: "DCSM", v: 0.885, cls: "f-art", bold: true }, { label: "Constraint on its encoder", v: 0.837, cls: "f-roi" }, { label: "DINOv2 + constraint", v: 0.581, cls: "f-std" },
+      { label: "Result", dur: 5400, draw: () => bars([{ label: "DCSM", v: 0.885, cls: "f-art", bold: true }, { label: "Final arm, its encoder", v: 0.858, cls: "f-roi" }, { label: "Constraint on its encoder", v: 0.837, cls: "f-roi" }, { label: "DINOv2 + constraint", v: 0.581, cls: "f-std" },
           { label: "EfficientNet-B0 + constraint", v: 0.423, cls: "f-std" }, { label: "ERM, unmasked", v: 0.387, cls: "f-maskgrey" }, { label: "Lung masking alone", v: 0.301, cls: "f-maskgrey" }],
-          0.2, 1, { top: 26, rh: 40, L: 250, ticks: [0.2, 0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Misaligned-test AUROC" }),
-        what: "Our best variant scored 0.837 (−0.048, not significant). Because the drain is inside the lungs, lung masking alone scored below the unmasked model.",
-        result: "Not beaten by our four registered variants; the final arm, built for skin images, was not run on this X-ray benchmark. It supports the thesis: inside the ROI, masking fails and a within-class method wins.", tag: ["loss", "not beaten by our variants"] },
+          0.2, 1, { top: 20, rh: 36, L: 250, ticks: [0.2, 0.4, 0.6, 0.8, 1], chance: 0.5, axis: "Misaligned-test AUROC" }),
+        what: "Our best variant scored 0.837 (−0.048) and the final arm, tested later with DCSM's own encoder, 0.858 (−0.027); neither difference is significant. Because the drain is inside the lungs, lung masking alone scored below the unmasked model.",
+        result: "Not beaten, by our four registered variants or by the final arm (0.858 with DCSM's own encoder; neither difference significant). It supports the thesis: inside the ROI, masking fails and a within-class method wins.", tag: ["loss", "not beaten"] },
     ],
     cbdebug: [
       { label: "Their method", dur: 5200, draw: () => { let s = t(20, 26, "CBDebug: a concept bottleneck, debugged", "ink b");
@@ -2551,8 +2551,8 @@ svg text.on { fill: var(--surface); }
       note: ["A smartphone dataset none of our choices had used.", "Both positions: the final arm holds; the probe follows the disc."] },
     { n: "SilverLining", sub: "WACV 2026 · its own letters", pos: ["Letters in the corner", "Letters on the lungs"], rows: [["Masking alone", "mask", 0.990, 0.511], ["U-MtE (label-free)", "umte", 0.990, 0.946], ["DINOv2 + constraint", "cmc", 0.989, 0.786], ["Constraint on its network", "cmc", 0.931, 0.231], ["EfficientNet-B0 + constraint", "cmc", 0.986, 0.005], ["SilverLining", "comp", 0.082, 0.060], ["ERM", "erm", 0.009, 0.000]],
       note: ["With the letters in the corner, lung masking removes them.", "On the lungs, masking falls to 0.51 and a network trained on masked images learns the letters (0.005); the label-free U-MtE holds at 0.95."] },
-    { n: "Chest drain", sub: "CheXpert · DCSM, MICCAI 2026 workshop", only: 1, rows: [["DCSM", "comp", null, 0.885], ["Constraint on its encoder", "cmc", null, 0.837], ["DINOv2 + constraint", "cmc", null, 0.581], ["EfficientNet-B0 + constraint", "cmc", null, 0.423], ["ERM, unmasked", "erm", null, 0.387], ["U-MtE (label-free)", "umte", null, 0.339], ["Lung masking alone", "mask", null, 0.301]],
-      note: ["", "A real drain lies inside the lungs by nature, so there is no outside version. Lung masking scores below the unmasked model; DCSM, a within-class method, scores highest. The final arm was not run here."] },
+    { n: "Chest drain", sub: "CheXpert · DCSM, MICCAI 2026 workshop", only: 1, rows: [["DCSM", "comp", null, 0.885], ["Final arm, its encoder", "fin", null, 0.858], ["Constraint on its encoder", "cmc", null, 0.837], ["DINOv2 + constraint", "cmc", null, 0.581], ["EfficientNet-B0 + constraint", "cmc", null, 0.423], ["ERM, unmasked", "erm", null, 0.387], ["U-MtE (label-free)", "umte", null, 0.339], ["Lung masking alone", "mask", null, 0.301]],
+      note: ["", "A real drain lies inside the lungs by nature, so there is no outside version. Lung masking scores below the unmasked model; DCSM, a within-class method, scores highest, and the final arm comes close (0.858, not significantly lower)."] },
   ];
   let si = 1, pos = 0;
   const xSet = document.getElementById("xSet"), xPos = document.getElementById("xPos"), xBars = document.getElementById("xBars");
@@ -2581,7 +2581,7 @@ svg text.on { fill: var(--surface); }
   const F = {
     own: [["EPVT, bias 1 (AUROC)", 0.696, 0.780, "win", "beaten*"], ["CBDebug (AUROC)", 0.498, 0.715, "win", "beaten*"], ["Pewton et al. (AUROC)", 0.700, 0.807, "win", "beaten*"],
       ["PanDerm, their split (weighted F1)", 0.767, 0.814, "win", "beaten*"], ["PanDerm, lesion-disjoint (weighted F1)", 0.651, 0.654, "tie", "tied"], ["PAD-UFES-20, unseen (weighted F1)", 0.683, 0.710, "tie", "tied"],
-      ["RR-ClArC, whole-image trigger (accuracy)", 0.713, 0.649, "loss", "lost"]],
+      ["DCSM, chest drains (misaligned AUROC)", 0.885, 0.858, "loss", "not beaten"], ["RR-ClArC, whole-image trigger (accuracy)", 0.713, 0.649, "loss", "lost"]],
     out: [["CBDebug", 0.348, 0.616, "win", "beaten*"], ["Pewton et al.", 0.526, 0.777, "win", "beaten*"], ["EPVT", 0.422, 0.725, "win", "beaten*"], ["PanDerm", 0.520, 0.892, "win", "beaten*"], ["PAD-UFES-20", 0.567, 0.832, "win", "beaten*"]],
     in: [["CBDebug", 0.367, 0.511, "tie", "n.s."], ["Pewton et al.", 0.462, 0.693, "win", "beaten*"], ["EPVT", 0.367, 0.577, "win", "beaten*"], ["PanDerm", 0.377, 0.854, "win", "beaten*"], ["PAD-UFES-20", 0.546, 0.828, "win", "beaten*"]],
   };
@@ -2604,7 +2604,7 @@ svg text.on { fill: var(--surface); }
     ["<b>CBDebug</b>, ICLR 2026", "yes*", "win", "beaten*", "all four variants and the final arm, on its own test", ["rep", "win"]],
     ["<b>Pewton et al.</b>, CMPB 2024", "yes*", "win", "beaten*", "own test and both disc positions", ["rep", "win"]],
     ["<b>PanDerm</b>, Nature Medicine 2025", "yes*", "win", "beaten*", "final arm only; we found a lesion leak in its split", ["rep", "win"]],
-    ["<b>DCSM</b>, MICCAI 2026 workshop", "yes", "loss", "not beaten", "variants: 0.837 vs 0.885, not significant; final arm not run (X-ray)", ["rep", "loss"]],
+    ["<b>DCSM</b>, MICCAI 2026 workshop", "yes", "loss", "not beaten", "variants 0.837 and final arm 0.858 vs 0.885; neither significant", ["rep", "loss"]],
     ["<b>RR-ClArC</b>, AAAI 2024", "yes", "loss", "not beaten", "invisible trigger over the whole image: no location", ["rep", "loss"]],
     ["<b>PLDG</b>, IEEE TMI 2025", "no (code and paper)", "win", "beaten*", "above its code and its calibrated rebuild", ["norep", "win"]],
     ["<b>SilverLining</b>, WACV 2026", "no (4 attempts)", "desc", "above, descriptive", "its own letters on the lungs: masking 0.990 → 0.511", ["norep"]],

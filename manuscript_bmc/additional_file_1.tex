@@ -140,6 +140,11 @@ values use another split (0.758 / 0.710 / 0.931 / 0.844).
 (CBDebug, BioMedCLIP: 0.721 vs 0.498; Pewton et al., InceptionResNetV2: 0.756 vs 0.700; EPVT, ViT-B/16: 0.756 and 0.815 vs
 0.697 and 0.779) and the outside position in all three; inside the lesion only with BioMedCLIP on CBDebug (0.554 vs 0.367,
 Holm 0.048), not with Pewton et al.'s encoder (0.437 vs 0.462) or EPVT's (0.443 vs 0.367).
+\emph{DCSM benchmark (chest drains).} Registered after DCSM's and our variants' results were known; DCSM not re-run (its ten
+committed runs are the comparator). With DCSM's own frozen MedImageInsight encoder and the lung template: aligned 0.746,
+misaligned 0.858 and fairness score 0.798, against 0.772, 0.885 and 0.824 for DCSM; misaligned difference $-0.027$
+[$-0.080, +0.019$]. The regularisation chosen on validation was the lowest value of the grid (0.001); the encoder ran with a
+slightly different PyTorch version from DCSM's environment, with identical weights and loader code.
 \emph{Thyroid calipers.} With DINOv2, inside 0.600 vs ISNet 0.561 and outside 0.751 vs 0.673, neither significant after Holm.
 \emph{Invisible whole-image trigger (RR-ClArC, AAAI 2024).} Attacked accuracy 0.649 (ResNet-18 encoder) and 0.373 (PanDerm)
 vs 0.713: the arm does not address an artifact without a location.
