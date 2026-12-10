@@ -409,3 +409,36 @@ inputs specifiable, not a near-duplicate; released code not required.
 | 2024 strong-venue citers of the ISIC shortcut benchmarks (MAVias, RaVL, ConBias, multi-objective spurious, concept-based ECCV 2024, GIC, ExMap, Decompose-and-Compose, CoBalT, Common-sense bias; full texts grepped) | rejected | no ISIC experiment |
 | MICCAI 2024 skin titles (skin-tone fairness, XTranPrune, federated debiasing) | rejected | demographic / not artifact |
 
+
+### Screen 2026-12-04 (after TIE was refused; rules: 2024+, strong venue, non-X-ray, reproduce -> beat -> location)
+Sources: 2024+ citers of DISC / CPT / Bissoto 2020 (Semantic Scholar, 246 works) plus web search.
+| paper | verdict | reason |
+|---|---|---|
+| SCORE, Le et al., AAAI-27 (arXiv 2605.13340, "Accepted at AAAI-27" 2026-12-02) | closest; not eligible as is | ISIC = Rieger CDEP colour-patch set (5 runs; SCORE WGA 79.9 +- 2.5, ERM 34.4 +- 0.8). No code. Rieger's patch masks (Google Drive) now 404; the image list can't be pinned (today's archive with Rieger's rule = 19,759 benign / 4,494 malignant vs the paper's 17,881 / 2,513; SONIC = 9,251 vs 8,349 patched); the malignant-with-patch insertion rule is unstated |
+| PruSC, TMLR 2025 | rejected | same Rieger data; the repo's `raw_val_4groups.csv` is unreleased |
+| SLIM, ECCV 2024 | rejected | same Rieger data; no ISIC code; expert attention labels unreleased |
+| Yang et al., CVPR 2026 | rejected | single numbers (no SD), hand-cleansed images unreleased, no code, Rieger data |
+| LVLM-VA, CVPR 2026 | rejected | ISIC bandage set of ASM (baseline not reproduced in P14); ISIC results only as figure deltas; needs paid GPT-4o |
+| DKT, IJCAI 2025 | rejected | no medical experiment |
+| SAGE (arXiv 2609.01051) | watch list | DISC ISIC splits (AUROC 57.8 +- 3.3), but a preprint with no venue; code repo not public |
+| BackMix, MICCAI 2024 | rejected | out-of-distribution test = proprietary WASE Normals; sector masks from proprietary software |
+| Adaptive CBM (arXiv 2412.14097) | rejected | ICML 2024 workshop; Camelyon17 domain shift, not an artifact shortcut |
+ISIC archive metadata (ordered by upload date) and the SONIC ID list are kept at /workspace/data/shared/isic_meta/.
+
+### Dataset-anchored screen 2026-12-04 (author's suggestion)
+2024+ citers of ISIC 2017 / 2018 (Codella), BCN20000, DDI, Bissoto 2019 / 2020, Bevan 2022, Nauta 2022, Rieger 2020, Cassidy 2022,
+Winkler 2019, Pewton 2024 (Semantic Scholar; HAM10000 citation list failed to download): 3,418 works -> 230 on shortcut /
+artifact mitigation -> about 40 in strong venues. No new eligible target. New rows: SWiFT (MELBA 2025), KnoBo (NeurIPS 2024),
+the skin-tone channel-pruning paper (MICCAI 2024) and "Incorporating rather than eliminating" (MICCAI 2025) = fairness /
+demographic confounds, not artifacts; SemanticLens (NMI 2025) and Clever Hans unsupervised (NMI 2024) = audits, not methods;
+Lin et al. (MICCAI 2024) = segmentation centre-crop shortcut; Let Samples Speak (CVPR 2025), Key Patches (CVPR 2024), GD-ViG
+(MICCAI 2024), CIPHER (MICCAI 2026) = no dermatology artifact experiment. All others were already screened.
+| LVLM-VA, CVPR 2026 (re-check 2026-12-04) | skipped by the author | ISIC numbers exist (supp. Table 5: original 0.740 / 0.230; LVLM-VA 0.749 +- 0.020 / 0.446 +- 0.089, 7 seeds) and the P14 bandage builder could be reused, but it needs paid GPT-4o calls (~US$50-100); the author declined. Its limitation ('not always clear or spatially separable') stays citable. |
+
+### Deeper artifact screen 2026-12-05 (author: artifacts natural or synthetic; outside the ROI is fine if it affects the ROI)
+2024+ citers of MedMNIST-C, Bissoto 2022 DG, hair-mask dataset, DCA 2022/2024, Winkler 2021, Bevan 2022, ImageNet-C, AugMix
+(4,627 works) + extended web search. SLIM (ECCV 2024) rejected by the author (simulated annotator). R4 (TMLR 2025): ERM SD 0.05
+on unrebuildable Rieger data. KnoBo, SWiFT: demographic (not artifacts). CUDE (Diagnostics 2026): MDPI with 0 citations.
+Hu et al. Skin-TTA (ISIC2019-C): preprint. Bender et al. (Information Fusion 2025): no ISIC. Remaining (workshop rule):
+MedMNIST-C (MICCAI 2024 ADSMI workshop; dermatology artifacts on the lesion; public data/code) and Reactive Model Correction
+(CVPR 2024 workshop; ISIC band-aids / rulers).
