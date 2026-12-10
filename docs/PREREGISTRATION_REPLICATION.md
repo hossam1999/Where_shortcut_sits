@@ -2002,3 +2002,27 @@ registered P6c result (0.593, fail), no verdict. Reported: the per-epoch test cu
 exists near the published value: test-informed selection is plausible"; a maximum < 0.66 → "no epoch comes close: points to unreleased
 code / settings"; in between → inconclusive. Also: **P9c pnu_both final runs stopped by the author before any test score** (dead end;
 seed 10 was mid-training, unscored).
+
+**A70 (2026-12-10; P11-v7L: the final arm (v7L) against DCSM on the CheXpert drain benchmark, with DCSM's own frozen encoder;
+author's decision; recorded before any P11-v7L download, feature, fit or score).** **Disclosure:** decided after DCSM's
+reproduced result (A62) and our registered variants' scores on the same test sets were known; v7L's recipe was fixed on PanDerm
+validation data (skin) and has never seen this benchmark. DCSM is **not re-run or re-reproduced**: its 10 committed final runs
+(`results/replication/kina/scores/dcsm_final_run_{0..9}.csv.gz`, per-image logits) are the comparator.
+- **Data:** exactly A62: CheXpert-v1.0-small (Kaggle mirror `ashery/chexpert`), the repository `csv_data/` splits (train 2,307,
+  val 577; `balance_val=false`), pure 50 + 50 aligned / misaligned test sets rebuilt by their `dataset.py:192-218`. The 100 test
+  paths must equal the paths in the committed DCSM score files; any mismatch stops the run before any fit.
+- **Lung ROI:** the A62 template rebuilt exactly (mean torchxrayvision PSPNet lung mask over training images with Pneumothorax = 0
+  and Drain = 0, > 0.5, dilated by 3 % of the side); its area fraction must equal the committed
+  `results/replication/kina/lung_template_summary.json` (0.3896) within 0.005, else stop.
+- **Arm (v7L recipe unchanged except the encoder, as the comparator-encoder follow-ups, `docs/V7L_ENCODER_FOLLOWUP.md`):** views =
+  [template-masked full frame ‖ `armv7.ring_zoom` around the template's bounding box (unchanged code)]; encoder = DCSM's frozen
+  MedImageInsight (the `lion-ai` clone and weights recorded in `third_party/kina_calibration/SOURCE.md`, same hashes), its image
+  embedding as DCSM's `model.py` produces it; features averaged over the 8 flips / rotations (D4, unchanged); within-class LEACE
+  (`armv4.leace`) of the `Drain` flag, training images only; class-balanced logistic regression, C on the A21 grid chosen on the
+  validation split by the fairness score (A62's selection criterion for every head). Deterministic: one run.
+- **Test:** scored once on the aligned and misaligned sets; per-image scores saved.
+- **Comparison:** primary = misaligned AUROC; v7L paired with each of DCSM's 10 runs; crossed run × image bootstrap (10,000).
+  **"Beaten"** (A62 rule) = 95 % CI of the misaligned-AUROC difference above 0 **and** v7L's fairness score not below DCSM's 0.824.
+  One comparison (no Holm); also reported with Holm over A62's three registered comparisons plus this one. Aligned AUROC and the
+  fairness score reported beside. Read with the 50-image test (A62).
+- **Budget:** US$3 including download and idle time.

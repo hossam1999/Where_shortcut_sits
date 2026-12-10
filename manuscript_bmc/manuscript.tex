@@ -337,7 +337,7 @@ Saab et al., MLHC 2022 \cite{saab2022spatial} (trap sets) & not reproduced & des
 Reveal to Revise, MICCAI 2023 \cite{pahde2023r2r} & not reproduced & not compared\\
 PLDG, IEEE TMI 2025 \cite{yan2025pldg} (hair, rulers, gel) & not reproduced (released code; calibrated re-implementation) & variants above both runs; outperformed$^{*}$ the calibrated version\\
 SilverLining, WACV 2026 \cite{unnikrishnan2026silverlining} (letters, brightness; chest radiographs) & not reproduced (four configurations, incl.\ calibrated) & descriptive: all variants above\\
-DCSM, MICCAI 2026 MLMI workshop \cite{kina2026prevalence} (chest drains) & reproduced & not outperformed (best variant $-0.048$, n.s.)\\
+DCSM, MICCAI 2026 MLMI workshop \cite{kina2026prevalence} (chest drains) & reproduced & not outperformed by the variants (best $-0.048$, n.s.); final arm not run\\
 CBDebug, ICLR 2026 \cite{enouen2026cbdebug} (ISIC trap sets) & reproduced$^{*}$ & outperformed$^{*}$ by all four variants and the final arm\\
 Pewton et al., CMPB 2024 \cite{pewton2024dca} (dark corners) & reproduced$^{*}$ & outperformed$^{*}$ (DINOv2 variant, U-MtE, final arm)\\
 PanDerm, Nat.\ Med.\ 2025 \cite{yan2025panderm} (BCN20000 probe) & reproduced$^{*}$ & variants: not outperformed; final arm: outperformed$^{*}$ on the released split, lesion-disjoint 3 of 4 metrics\\
@@ -359,10 +359,10 @@ artifact-free images; under the original 0.03 tolerance this comparison would be
 outperformed$^{*}$ CBDebug on its own test (best: DINOv2, 0.766 vs 0.498, $+0.269$ [$+0.198, +0.343$]; label-free U-MtE
 $+0.114$ [$+0.038, +0.191$]), and the DINOv2 variant and U-MtE outperformed$^{*}$ Pewton et al.'s dark-corner model (AUROC
 0.802 and 0.804 vs 0.700), most of this margin coming from the pretrained encoder (unmasked DINOv2: $+0.088$). Three
-reproduced methods were not outperformed: RR-ClArC on an invisible whole-image trigger, which has no location; PanDerm's
+reproduced methods were not outperformed by the registered variants: RR-ClArC on an invisible whole-image trigger, which has no location; PanDerm's
 linear probe; and DCSM \cite{kina2026prevalence} on CheXpert chest drains (best variant, on DCSM's own MedImageInsight
 features, 0.837 vs 0.885, $-0.048$ [$-0.112, +0.013$]; 50 images per test set). DCSM also constrains predictions within
-each class rather than masking.
+each class rather than masking. The final arm, built for dermoscopy, was not run on the chest radiograph benchmarks.
 
 \emph{The final arm.} With its recipe fixed, the final arm outperformed$^{*}$ CBDebug (0.715 vs 0.498), Pewton et al.\
 (AUROC 0.807 vs 0.700, and on accuracy and macro-F1), EPVT (0.780 vs 0.696 at bias~1; 0.818 vs 0.775 at bias~0.9) and
@@ -390,7 +390,8 @@ artifacts lie relative to the ROI and how the model performs on shortcut-conflic
 
 \paragraph{What protects when the artifact is inside} The methods that held up inside the ROI share one property: they
 remove the artifact's influence within each class instead of removing pixels. This applies to our constraint, to the final
-arm, and to DCSM, the one recent reproduced method that none of our methods outperformed. A within-class constraint is indifferent to where
+arm, and to DCSM, the one recent reproduced method that none of our registered variants outperformed (the final arm
+was not run on it). A within-class constraint is indifferent to where
 the artifact lies, which is why its benefit over masking grows as the artifact moves into the ROI. The price is that it
 needs image-level artifact labels during training, and that on artifact-free images and on new patients it can cost some
 accuracy. The final arm, which adds a strong dermatology encoder and a lesion-centred view, outperformed$^{*}$ four recent
