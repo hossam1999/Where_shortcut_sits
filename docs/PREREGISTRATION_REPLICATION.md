@@ -2038,3 +2038,7 @@ the BMC manuscript (2026-12-15).
   location re-run with shift-blind validation), E6 (HAM10000 vs PanDerm's linear probe, first-time benchmark), E7 (DermLIP,
   ICCV 2025, first-time competitor), E8 (MONET label-free flags, exploratory) and E9 (annotation budget, mask quality,
   calibration and cost); budget for P1 raised to US$12.
+- **A71 amendment (2026-12-15, P1 machine, before any P1 feature, fit or score; no P1 score seen):** P26's `masks224` and the
+  shared lesion U-Net weights were never archived, so the U-Net is retrained with the unchanged `scripts/data/train_lesion_unet.py`
+  (same recipe, data, held-out groups and seed) and `masks224` is rebuilt with P26's / P16's unchanged code (author's OK). R2–R7
+  features and the E2 / E3 disc placements use these masks; details and the new held-out Dice in `results/v7l_p1/STATUS.md`.
