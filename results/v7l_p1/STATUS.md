@@ -25,3 +25,16 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 ## Log
 - 2026-12-15 13:55 UTC — setup: repo cloned, PanDerm @ fd7a807, weights hashed, BCN20000 unpacked; ISIC 2018 / 2019
   and HAM10000 masks downloading for the U-Net; CBDebug trap-set images being fetched (p16_cbdebug/data.py).
+- 2026-12-15 13:59 UTC — environment: torch 2.11.0+cu128 (repo pin) has no kernels for the V100 (sm_70); replaced by the same torch
+  2.11.0 built for CUDA 12.6 (engineering only; before any feature). Unit tests `tests/test_v7l_p1.py`: 5 passed.
+- 2026-12-15 14:03 UTC — LP features (whole image, their forward_features): 12,413 images, 134 s. Validation check against P26's
+  recorded probe validation metrics (re-split 4): ΔW-F1 −0.0001, ΔBACC 0.0000, ΔAUROC 0.0000 (no test image used).
+- 2026-12-15 14:49 UTC — lesion U-Net retrained (unchanged script, 25 epochs): held-out Dice mean 0.941 (median 0.965; HAM10000
+  0.951, ISIC 2018 0.902; n = 1,253 held-out images). Earlier machine-2 run: 0.939 at epoch 19 (REPLICATION_STATUS.md).
+  masks224 rebuilt for BCN20000 with `p26_panderm/arms.masks`: mean lesion area 0.359 of the frame, 0 empty masks.
+- 2026-12-15 15:28 UTC — v7 features (masked ‖ ring_zoom, D4) for all 12,413 images (~38 min, GPU-bound, fp32).
+- 2026-12-15 15:30 UTC — **E0 passed** (e0_checks.md): re-splits lesion-disjoint (0 shared lesions), released split 1,123 test
+  images with a training lesion; only `mvig_any` passes the ≥ 3 rule in every split (`mvig_in_roi`, `inkmark_in_roi` fail for
+  some class); R0 refitted here reproduces P26's released-split probe to 4 decimals (max |Δp| 0.006). No P1 test score had
+  been seen before E0 (R0's released-split score, already known from P26, is its one P1 scoring).
+- Spend: 1.98 h × US$0.1865 = **US$0.37** (15:30 UTC).
