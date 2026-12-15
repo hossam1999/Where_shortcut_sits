@@ -9,7 +9,7 @@ from fastlr import FastLR
 
 def global_leace(Xtr, A, shrink=0.1):
     """LEACE eraser fitted on training data with global (not within-class) centring; returns f(Z) -> erased Z."""
-    dev = os.environ.get("FIT_DEVICE", "cuda")
+    from cpufit import dev as _d; dev = _d()
     X = torch.as_tensor(Xtr, dtype=torch.float64, device=dev); A = torch.as_tensor(A, dtype=torch.float64, device=dev)
     mu = X.mean(0); Xr = X - mu; Ar = A - A.mean(0); n, d = Xr.shape
     S = Xr.T @ Xr / n; S = (1 - shrink) * S + shrink * torch.trace(S) / d * torch.eye(d, device=dev, dtype=torch.float64)

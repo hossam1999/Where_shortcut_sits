@@ -5,7 +5,14 @@ selection are unchanged. Frozen files are not edited; the module attributes are 
 import os
 import numpy as np, torch
 
-DEV = os.environ.get("FIT_DEVICE", "cuda")
+DEV = os.environ.get("FIT_DEVICE", "cuda")   # cuda | cpu | auto (auto: read the device file before every fit)
+DEVFILE = os.environ.get("FIT_DEVICE_FILE", "/workspace/fit_device")
+
+
+def dev():
+    if DEV != "auto": return DEV
+    try: return "cuda" if open(DEVFILE).read().strip() == "cuda" else "cpu"
+    except OSError: return "cpu"
 
 
 class FastLR:
@@ -13,6 +20,7 @@ class FastLR:
         self.C, self.max_iter, self.wpow = C, max_iter, wpow
 
     def fit(self, X, y):
+        DEV = self.dev = dev()
         X = torch.as_tensor(X, dtype=torch.float64, device=DEV); y = torch.as_tensor(y, dtype=torch.long, device=DEV)
         K = int(y.max()) + 1; n = len(y); cnt = torch.bincount(y, minlength=K).double()
         w = ((n / (K * cnt.clamp(min=1))) ** self.wpow)[y]
@@ -28,7 +36,7 @@ class FastLR:
         self.W, self.b = W.detach(), b.detach(); return self
 
     def predict_proba(self, X):
-        X = torch.as_tensor(X, dtype=torch.float64, device=DEV)
+        X = torch.as_tensor(X, dtype=torch.float64, device=self.dev)
         return torch.softmax(X @ self.W + self.b, 1).cpu().numpy()
 
     def predict(self, X):
@@ -37,6 +45,7 @@ class FastLR:
 
 def leace(Xtr, y, A, shrink=0.1):
     """armv4.leace with the device as a parameter."""
+    DEV = dev()
     X = torch.as_tensor(Xtr, dtype=torch.float64, device=DEV); A = torch.as_tensor(A, dtype=torch.float64, device=DEV)
     yy = torch.as_tensor(y, device=DEV); Xr = X.clone(); Ar = A.clone()
     for c in torch.unique(yy):

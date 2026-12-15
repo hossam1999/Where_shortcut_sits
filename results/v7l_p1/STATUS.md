@@ -59,3 +59,11 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - E7: the DermLIP weights on Hugging Face are gated (HTTP 401 without a token); HF_TOKEN is not set on this machine. The author must
   accept the gate and set HF_TOKEN; the machine does not accept licences. The Derm1M benchmark archive (Google Drive) refused the
   download at 17:39 (quota / permission); retried later.
+- 2026-12-15 18:00 UTC — the author's A71 amendment 2 (commit 592aa91: Part 2 beside E2–E4, **E1–E4 keep GPU priority**) records
+  the same decision as the 17:50 amendment line above (that line is a duplicate; append-only, so it stays). Scheduling to honour the
+  priority (`/workspace/chain3.sh`, machine-only): Part 2 fits use `FIT_DEVICE=auto` — the device is read from a file before each
+  fit; it says `cpu` (nice 19, 2 threads) while E2 / E3 or any feature extraction uses the GPU, `cuda` afterwards; CPU and GPU fits
+  give the same probabilities (checked). Part 2 feature extractions (E5, E6 gate + features, E8 MONET scores, E9 mask features) run
+  one at a time only after E2 / E3 finish. Started: E9 annotation budget on E1 (CPU). Scripts added: e6.py (gate with PanDerm's
+  unmodified linear_eval.py on HAM_clean.csv; arms on their split and five lesion-disjoint re-splits), e8.py (MONET concept scores
+  with the tutorial's prompts, reference prompts and temperature; prevalence-matched flags; R7 refits on E1 / E2 folds).

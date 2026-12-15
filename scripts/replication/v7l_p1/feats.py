@@ -20,8 +20,8 @@ def encoder():
 
 
 class DS(torch.utils.data.Dataset):
-    def __init__(self, names, kind, tf, M=None, place=None):
-        self.n, self.kind, self.tf, self.M, self.place = list(names), kind, tf, M, place
+    def __init__(self, names, kind, tf, M=None, place=None, root=None):
+        self.n, self.kind, self.tf, self.M, self.place, self.root = list(names), kind, tf, M, place, root or C.IMG
 
     def __len__(self): return len(self.n)
 
@@ -31,7 +31,7 @@ class DS(torch.utils.data.Dataset):
             import location as LOC
             a = LOC.render(n, self.place[n])
         else:
-            a = np.asarray(Image.open(C.IMG / n).convert("RGB"))
+            a = np.asarray(Image.open(self.root / n).convert("RGB"))
         if self.kind == "lp": return self.tf(Image.fromarray(a))
         m = self.M[n]
         out = [self.tf(Image.fromarray(armv3.mask_image(a, m))), self.tf(armv7.ring_zoom(a, m))]
@@ -39,9 +39,9 @@ class DS(torch.utils.data.Dataset):
         return torch.stack(out)
 
 
-def run(names, kind, M=None, place=None, tag=""):
+def run(names, kind, M=None, place=None, tag="", root=None):
     """Returns (lp (N x 1024) or None, v7 (N x 4096) or None)."""
-    m, tf = encoder(); dl = torch.utils.data.DataLoader(DS(names, kind, tf, M, place), batch_size=BS, num_workers=NW, pin_memory=True, prefetch_factor=4)
+    m, tf = encoder(); dl = torch.utils.data.DataLoader(DS(names, kind, tf, M, place, root), batch_size=BS, num_workers=NW, pin_memory=True, prefetch_factor=4)
     LP, V7 = [], []; t0 = time.time(); torch.cuda.reset_peak_memory_stats()
     with torch.inference_mode():
         for b, x in enumerate(dl):
