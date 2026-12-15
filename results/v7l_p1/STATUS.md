@@ -120,3 +120,8 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   PanDerm-B ×4 views, DINOv2-L ×4 views) → v8 development (55 configurations, train / val folds only) → selection → freeze and push
   → confirmation extractions (HAM, PAD, location renders; competitor gates) → one scoring of T1–T5 for v8 / v8L and the location
   tests → docs/V8_RESULTS.md → report before resuming Part 2. Spend US$1.49.
+- 2026-12-15 21:53 UTC — **v9 registered** (docs/PREREGISTRATION_V9.md; A72 amendment 2) on the author's delegation in chat
+  ("If this failed I have no problem to search for other solutions from papers or repos or novelties" — "No go by yourself"), before
+  v8 is frozen and before any confirmation score of any arm (none exists). v9 = LoRA fine-tuning of PanDerm-Large on v7's views,
+  developed on BCN validation folds only, run whatever v8's outcome, after the v8 / v8L confirmation. v8 BCN extraction running
+  (PanDerm whole / wide). Spend US$1.56.

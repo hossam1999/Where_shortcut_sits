@@ -2061,3 +2061,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 1 (2026-12-15, author; v8 not frozen, no confirmation score):** v8L = frozen v8 + within-class LEACE always on,
   confirmed beside v8 (one Holm family); E5 PAD location added as a robustness confirmation for v8 / v8L; all other Part 2 work
   paused until the v8 / v8L confirmation is pushed (`docs/PREREGISTRATION_V8.md`, Amendment 1).
+- **A72 amendment 2 (2026-12-15 ~22:00 UTC, P1 machine on the author's delegation; v8 not frozen, no confirmation score of v8 / v8L /
+  v9 exists):** a fallback method v9 (LoRA fine-tuning of PanDerm-Large on v7's two views, 2-configuration development on BCN20000
+  validation folds only) is registered in `docs/PREREGISTRATION_V9.md`; it is run whatever v8's outcome, after the v8 / v8L
+  confirmation, on the same tests and comparators, with its own Holm family. Same US$20 cap. Nothing in v8 / v8L changes.
