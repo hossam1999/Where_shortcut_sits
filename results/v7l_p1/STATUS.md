@@ -90,3 +90,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   re-splits (descriptive). HAM images are byte-identical to E6's (10,015 / 10,015 MD5), so R7 / R5 reuse E6's features; PAD uses P27
   prep's features of the same images; PAD has no artifact flags (R7 / R5 erase nothing there). Fitzpatrick17k and Daffodil are not
   in this benchmark's linear-probe set → skipped and listed. Matching line appended to A71.
+- 2026-12-15 20:55 UTC — **E3 done** (finished 20:01; descriptive, P16 stands): e3_scores.csv.gz, e3_chosen.csv, e3_comparison.csv,
+  e3_summary.md. Original task: R7 − R5 (seven flags) AUROC +0.0021 [−0.0064, +0.0109]. Location (train_env validation, primary):
+  outside R7 − R5 disc + 7 flags +0.0123 [−0.0112, +0.0443]; inside +0.3096 [+0.1652, +0.4148]; under P16's reversed validation both
+  ≈ 0 (−0.0036, −0.0025). E2 at 124 log lines (rs4, last re-split). Part 2 bg budget fits on CPU (nice 19). Spend US$1.37.
