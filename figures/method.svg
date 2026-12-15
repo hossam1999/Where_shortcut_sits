@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 555" width="1100" height="555" role="img"><title>Two views, shared PanDerm encoder and matched controls</title><rect width="1100" height="555" fill="white"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="35" font-size="16" font-weight="700" fill="#006e70" text-anchor="start">01   /   METHOD</text>
+<text x="32" y="76" font-size="29" font-weight="700" fill="#142f45" text-anchor="start">What does erasure add to the two lesion views?</text>
+<text x="32" y="109" font-size="18" font-weight="400" fill="#426175" text-anchor="start">The comparison holds image features fixed. Each head is fit on training data and selected on clean validation.</text>
+<rect x="32" y="145" width="316" height="135" rx="12" fill="#f3f7f9"/>
+<rect x="46" y="161" width="105" height="103" rx="7" fill="#bfd0d6"/>
+<g transform="translate(98 213) scale(1)"><path d="M-29 -6Q-26 -28 -4 -25 Q23 -31 29 -9Q39 13 9 20Q-24 32 -29 -6" fill="#946647"/><circle cx="10" cy="-4" r="6.8" fill="#172c40"/></g>
+<text x="164" y="204" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">Masked frame</text>
+<text x="164" y="230" font-size="15" font-weight="400" fill="#426175" text-anchor="start">Background removed</text>
+<path d="M348 212 L388 212" stroke="#426175" stroke-width="2.6" fill="none"/>
+<path d="M378 206 l10 6 -10 6Z" fill="#426175"/>
+<rect x="32" y="303" width="316" height="135" rx="12" fill="#f3f7f9"/>
+<rect x="46" y="319" width="105" height="103" rx="7" fill="#f2d1b1"/>
+<g transform="translate(98 371) scale(1.43)"><path d="M-29 -6Q-26 -28 -4 -25 Q23 -31 29 -9Q39 13 9 20Q-24 32 -29 -6" fill="#946647"/><circle cx="10" cy="-4" r="6.8" fill="#172c40"/></g>
+<text x="164" y="362" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">Lesion crop</text>
+<text x="164" y="388" font-size="15" font-weight="400" fill="#426175" text-anchor="start">Context retained</text>
+<path d="M348 370 L388 370" stroke="#426175" stroke-width="2.6" fill="none"/>
+<path d="M378 364 l10 6 -10 6Z" fill="#426175"/>
+<rect x="388" y="145" width="271" height="293" rx="12" fill="#e2f4ef"/>
+<text x="523" y="185" font-size="23" font-weight="700" fill="#006e70" text-anchor="middle">Frozen PanDerm</text>
+<text x="523" y="217" font-size="18" font-weight="400" fill="#006e70" text-anchor="middle">Shared encoder</text>
+<text x="523" y="263" font-size="18" font-weight="400" fill="#142f45" text-anchor="middle">8 transforms per view</text>
+<text x="523" y="292" font-size="18" font-weight="400" fill="#142f45" text-anchor="middle">Last 4 blocks</text>
+<text x="523" y="321" font-size="18" font-weight="400" fill="#142f45" text-anchor="middle">CLS + mean patches</text>
+<text x="523" y="375" font-size="19" font-weight="700" fill="#006e70" text-anchor="middle">Concatenate views</text>
+<text x="523" y="405" font-size="18" font-weight="400" fill="#006e70" text-anchor="middle">4,096 features</text>
+<path d="M659 172 L706 172" stroke="#426175" stroke-width="2.6" fill="none"/>
+<path d="M696 166 l10 6 -10 6Z" fill="#426175"/>
+<rect x="706" y="139" width="362" height="67" rx="12" fill="#f3f7f9"/>
+<text x="723" y="166" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">No erasure</text>
+<text x="723" y="191" font-size="17" font-weight="400" fill="#426175" text-anchor="start">Two-view control</text>
+<path d="M659 250 L706 250" stroke="#426175" stroke-width="2.6" fill="none"/>
+<path d="M696 244 l10 6 -10 6Z" fill="#426175"/>
+<rect x="706" y="217" width="362" height="67" rx="12" fill="#f3f7f9"/>
+<text x="723" y="244" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">v7  /  CMC</text>
+<text x="723" y="269" font-size="17" font-weight="400" fill="#426175" text-anchor="start">Off, pooled or per class</text>
+<path d="M659 328 L706 328" stroke="#426175" stroke-width="2.6" fill="none"/>
+<path d="M696 322 l10 6 -10 6Z" fill="#426175"/>
+<rect x="706" y="295" width="362" height="67" rx="12" fill="#f3f7f9"/>
+<text x="723" y="322" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">Global erasure</text>
+<text x="723" y="347" font-size="17" font-weight="400" fill="#426175" text-anchor="start">Unconditional control</text>
+<path d="M659 406 L706 406" stroke="#426175" stroke-width="2.6" fill="none"/>
+<path d="M696 400 l10 6 -10 6Z" fill="#426175"/>
+<rect x="706" y="373" width="362" height="67" rx="12" fill="#142f45"/>
+<text x="723" y="400" font-size="19" font-weight="700" fill="white" text-anchor="start">v7L  /  LEACE</text>
+<text x="723" y="425" font-size="17" font-weight="400" fill="white" text-anchor="start">Within-class centering</text>
+<circle cx="43" cy="477" r="7" fill="#142f45"/>
+<text x="61" y="483" font-size="18" font-weight="400" fill="#426175" text-anchor="start">The dark disc stays visible inside both views. Artifact flags guide training only.</text>
+<text x="32" y="522" font-size="20" font-weight="700" fill="#006e70" text-anchor="start">Check each fold. If no artifact flag has enough examples, v7L skips erasure.</text>
+</g></svg>

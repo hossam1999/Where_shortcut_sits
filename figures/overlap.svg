@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img"><title>Reversed AUROC benefit of masking by artifact overlap</title><rect width="1100" height="550" fill="white"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="35" font-size="16" font-weight="700" fill="#006e70" text-anchor="start">03   /   MASKING</text>
+<text x="32" y="76" font-size="29" font-weight="700" fill="#142f45" text-anchor="start">Masking helped less as artifact overlap increased</text>
+<text x="32" y="109" font-size="18" font-weight="400" fill="#426175" text-anchor="start">Reversed-test AUROC difference, masked minus whole image. Positive values favor masking.</text>
+<text x="173" y="156" font-size="17" font-weight="700" fill="#142f45" text-anchor="middle">Dermoscopy</text>
+<path d="M70 430.5 L276 430.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="61" y="435.5" font-size="15" font-weight="400" fill="#426175" text-anchor="end">−0.1</text>
+<path d="M70 390 L276 390" stroke="#426175" stroke-width="1.7" fill="none"/>
+<text x="61" y="395" font-size="15" font-weight="400" fill="#426175" text-anchor="end">0.0</text>
+<path d="M70 349.5 L276 349.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="61" y="354.5" font-size="15" font-weight="400" fill="#426175" text-anchor="end">0.1</text>
+<path d="M70 309.0 L276 309.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="61" y="314.0" font-size="15" font-weight="400" fill="#426175" text-anchor="end">0.2</text>
+<path d="M70 268.5 L276 268.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="61" y="273.5" font-size="15" font-weight="400" fill="#426175" text-anchor="end">0.3</text>
+<path d="M70 228.0 L276 228.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="61" y="233.0" font-size="15" font-weight="400" fill="#426175" text-anchor="end">0.4</text>
+<path d="M70 187.5 L276 187.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="61" y="192.5" font-size="15" font-weight="400" fill="#426175" text-anchor="end">0.5</text>
+<text x="70" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">0</text>
+<text x="173" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">50</text>
+<text x="276" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">100</text>
+<path d="M75.39022939265884 355.4581586553772 L75.39022939265884 324.2135861503048" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M71.39022939265884 355.4581586553772 L79.39022939265884 355.4581586553772" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M71.39022939265884 324.2135861503048 L79.39022939265884 324.2135861503048" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="75.39022939265884" cy="339.86481935088796" r="5" fill="#006e70"/>
+<path d="M75.39022939265884 339.86481935088796 L109.9677015487113 363.79969924938007" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M109.9677015487113 378.1277470988776 L109.9677015487113 350.1861715576428" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M105.9677015487113 378.1277470988776 L113.9677015487113 378.1277470988776" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M105.9677015487113 350.1861715576428 L113.9677015487113 350.1861715576428" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="109.9677015487113" cy="363.79969924938007" r="5" fill="#006e70"/>
+<path d="M109.9677015487113 363.79969924938007 L151.04713802863952 389.64006981859103" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M151.04713802863952 403.63279294381147 L151.04713802863952 376.01253663123225" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M147.04713802863952 403.63279294381147 L155.04713802863952 403.63279294381147" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M147.04713802863952 376.01253663123225 L155.04713802863952 376.01253663123225" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="151.04713802863952" cy="389.64006981859103" r="5" fill="#006e70"/>
+<path d="M151.04713802863952 389.64006981859103 L196.43728252555832 399.96954469518175" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M196.43728252555832 413.01154982286465 L196.43728252555832 387.57231038606386" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M192.43728252555832 413.01154982286465 L200.43728252555832 413.01154982286465" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M192.43728252555832 387.57231038606386 L200.43728252555832 387.57231038606386" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="196.43728252555832" cy="399.96954469518175" r="5" fill="#ad4620"/>
+<path d="M196.43728252555832 399.96954469518175 L252.8465928669026 424.9965722612318" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M252.8465928669026 438.0458809907755 L252.8465928669026 412.5042121552807" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M248.8465928669026 438.0458809907755 L256.8465928669026 438.0458809907755" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M248.8465928669026 412.5042121552807 L256.8465928669026 412.5042121552807" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="252.8465928669026" cy="424.9965722612318" r="5" fill="#ad4620"/>
+<text x="438" y="156" font-size="17" font-weight="700" fill="#142f45" text-anchor="middle">Thyroid ultrasound</text>
+<path d="M335 430.5 L541 430.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M335 390 L541 390" stroke="#426175" stroke-width="1.7" fill="none"/>
+<path d="M335 349.5 L541 349.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M335 309.0 L541 309.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M335 268.5 L541 268.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M335 228.0 L541 228.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M335 187.5 L541 187.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="335" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">0</text>
+<text x="438" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">50</text>
+<text x="541" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">100</text>
+<path d="M336.57010469503655 270.6571212296528 L336.57010469503655 237.34488497021692" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M332.57010469503655 270.6571212296528 L340.57010469503655 270.6571212296528" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M332.57010469503655 237.34488497021692 L340.57010469503655 237.34488497021692" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="336.57010469503655" cy="253.86123556780976" r="5" fill="#006e70"/>
+<path d="M336.57010469503655 253.86123556780976 L377.0164907038538 283.245375" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M377.0164907038538 316.91031102879697 L377.0164907038538 248.58273724628833" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M373.0164907038538 316.91031102879697 L381.0164907038538 316.91031102879697" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M373.0164907038538 248.58273724628833 L381.0164907038538 248.58273724628833" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="377.0164907038538" cy="283.245375" r="5" fill="#006e70"/>
+<path d="M377.0164907038538 283.245375 L419.20491437727713 305.5926" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M419.20491437727713 335.0615659641514 L419.20491437727713 275.5781482317116" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M415.20491437727713 335.0615659641514 L423.20491437727713 335.0615659641514" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M415.20491437727713 275.5781482317116 L423.20491437727713 275.5781482317116" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="419.20491437727713" cy="305.5926" r="5" fill="#006e70"/>
+<path d="M419.20491437727713 305.5926 L466.1261935636187 334.85169939200637" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M466.1261935636187 349.75394806553436 L466.1261935636187 320.20705068216" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M462.1261935636187 349.75394806553436 L470.1261935636187 349.75394806553436" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M462.1261935636187 320.20705068216 L470.1261935636187 320.20705068216" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="466.1261935636187" cy="334.85169939200637" r="5" fill="#006e70"/>
+<path d="M466.1261935636187 334.85169939200637 L523.0325624480341 343.14141559029594" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M523.0325624480341 353.07171897183395 L523.0325624480341 332.84652214451455" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M519.0325624480341 353.07171897183395 L527.0325624480341 353.07171897183395" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M519.0325624480341 332.84652214451455 L527.0325624480341 332.84652214451455" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="523.0325624480341" cy="343.14141559029594" r="5" fill="#006e70"/>
+<text x="703" y="156" font-size="17" font-weight="700" fill="#142f45" text-anchor="middle">Ovarian ultrasound</text>
+<path d="M600 430.5 L806 430.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M600 390 L806 390" stroke="#426175" stroke-width="1.7" fill="none"/>
+<path d="M600 349.5 L806 349.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M600 309.0 L806 309.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M600 268.5 L806 268.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M600 228.0 L806 228.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M600 187.5 L806 187.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="600" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">0</text>
+<text x="703" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">50</text>
+<text x="806" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">100</text>
+<path d="M600.8775908554144 302.6291313493136 L600.8775908554144 240.3594112432738" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M596.8775908554144 302.6291313493136 L604.8775908554144 302.6291313493136" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M596.8775908554144 240.3594112432738 L604.8775908554144 240.3594112432738" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="600.8775908554144" cy="271.32329763588604" r="5" fill="#006e70"/>
+<path d="M600.8775908554144 271.32329763588604 L709.3919313303279 317.4331951530612" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M709.3919313303279 353.1949729706573 L709.3919313303279 282.2120364206728" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M705.3919313303279 353.1949729706573 L713.3919313303279 353.1949729706573" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M705.3919313303279 282.2120364206728 L713.3919313303279 282.2120364206728" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="709.3919313303279" cy="317.4331951530612" r="5" fill="#006e70"/>
+<path d="M709.3919313303279 317.4331951530612 L787.170209757258 345.9381066450971" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M787.170209757258 370.25063652911234 L787.170209757258 321.0151675504146" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M783.170209757258 370.25063652911234 L791.170209757258 370.25063652911234" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M783.170209757258 321.0151675504146 L791.170209757258 321.0151675504146" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="787.170209757258" cy="345.9381066450971" r="5" fill="#006e70"/>
+<text x="968" y="156" font-size="17" font-weight="700" fill="#142f45" text-anchor="middle">Capsule endoscopy</text>
+<path d="M865 430.5 L1071 430.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M865 390 L1071 390" stroke="#426175" stroke-width="1.7" fill="none"/>
+<path d="M865 349.5 L1071 349.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M865 309.0 L1071 309.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M865 268.5 L1071 268.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M865 228.0 L1071 228.0" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<path d="M865 187.5 L1071 187.5" stroke="#dce7eb" stroke-width="1" fill="none"/>
+<text x="865" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">0</text>
+<text x="968" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">50</text>
+<text x="1071" y="457" font-size="15" font-weight="400" fill="#426175" text-anchor="middle">100</text>
+<path d="M873.3648663952165 219.28678563127764 L873.3648663952165 184.42504166863702" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M869.3648663952165 219.28678563127764 L877.3648663952165 219.28678563127764" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M869.3648663952165 184.42504166863702 L877.3648663952165 184.42504166863702" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="873.3648663952165" cy="201.7223772321429" r="5" fill="#006e70"/>
+<path d="M873.3648663952165 201.7223772321429 L903.62873052083 268.45724229366925" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M903.62873052083 285.2022833581558 L903.62873052083 251.22702563147018" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M899.62873052083 285.2022833581558 L907.62873052083 285.2022833581558" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M899.62873052083 251.22702563147018 L907.62873052083 251.22702563147018" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="903.62873052083" cy="268.45724229366925" r="5" fill="#006e70"/>
+<path d="M903.62873052083 268.45724229366925 L945.4054049899987 330.63384188626907" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M945.4054049899987 344.9256747943126 L945.4054049899987 316.29656549759585" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M941.4054049899987 344.9256747943126 L949.4054049899987 344.9256747943126" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M941.4054049899987 316.29656549759585 L949.4054049899987 316.29656549759585" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="945.4054049899987" cy="330.63384188626907" r="5" fill="#006e70"/>
+<path d="M945.4054049899987 330.63384188626907 L992.8330496061039 351.2429116684842" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M992.8330496061039 365.1803679652004 L992.8330496061039 337.5346916705979" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M988.8330496061039 365.1803679652004 L996.8330496061039 365.1803679652004" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M988.8330496061039 337.5346916705979 L996.8330496061039 337.5346916705979" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="992.8330496061039" cy="351.2429116684842" r="5" fill="#006e70"/>
+<path d="M992.8330496061039 351.2429116684842 L1046.4618136781492 377.009689373858" stroke="#006e70" stroke-width="3" fill="none"/>
+<path d="M1046.4618136781492 391.52081777483346 L1046.4618136781492 362.2496240465283" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M1042.4618136781492 391.52081777483346 L1050.4618136781492 391.52081777483346" stroke="#006e70" stroke-width="2" fill="none"/>
+<path d="M1042.4618136781492 362.2496240465283 L1050.4618136781492 362.2496240465283" stroke="#006e70" stroke-width="2" fill="none"/>
+<circle cx="1046.4618136781492" cy="377.009689373858" r="5" fill="#006e70"/>
+<text x="550" y="496" font-size="19" font-weight="700" fill="#142f45" text-anchor="middle">Mean percentage of artifact area inside the ROI</text>
+<text x="550" y="531" font-size="17" font-weight="400" fill="#426175" text-anchor="middle">Bins contain different images. Bars show 95% intervals. Treat capsule results as descriptive.</text>
+</g></svg>

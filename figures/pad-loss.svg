@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 493" width="1100" height="493" role="img"><title>PAD-UFES-20 loss of AUROC on reversed test relative to clean test</title><rect width="1100" height="493" fill="white"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="35" font-size="16" font-weight="700" fill="#006e70" text-anchor="start">02   /   EXTERNAL DATASET</text>
+<text x="32" y="76" font-size="29" font-weight="700" fill="#142f45" text-anchor="start">How much AUROC is lost when the shortcut reverses?</text>
+<text x="32" y="109" font-size="18" font-weight="400" fill="#426175" text-anchor="start">PAD-UFES-20  ·  Binary synthetic-disc experiment  ·  Smaller losses indicate better preservation of ranking.</text>
+<path d="M224 158 L224 395" stroke="#dce7eb" stroke-width="2" fill="none"/>
+<text x="224" y="146" font-size="16" font-weight="400" fill="#426175" text-anchor="middle">0.0</text>
+<path d="M369 158 L369 395" stroke="#dce7eb" stroke-width="2" fill="none"/>
+<text x="369" y="146" font-size="16" font-weight="400" fill="#426175" text-anchor="middle">0.1</text>
+<path d="M514 158 L514 395" stroke="#dce7eb" stroke-width="2" fill="none"/>
+<text x="514" y="146" font-size="16" font-weight="400" fill="#426175" text-anchor="middle">0.2</text>
+<path d="M659 158 L659 395" stroke="#dce7eb" stroke-width="2" fill="none"/>
+<text x="659" y="146" font-size="16" font-weight="400" fill="#426175" text-anchor="middle">0.3</text>
+<path d="M804 158 L804 395" stroke="#dce7eb" stroke-width="2" fill="none"/>
+<text x="804" y="146" font-size="16" font-weight="400" fill="#426175" text-anchor="middle">0.4</text>
+<text x="951" y="146" font-size="16" font-weight="700" fill="#426175" text-anchor="middle">Loss reduction</text>
+<text x="30" y="223" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">Inside</text>
+<text x="207" y="197" font-size="18" font-weight="700" fill="#426175" text-anchor="end">Probe</text>
+<rect x="224" y="179" width="498.62890000000004" height="24" rx="3" fill="#426175"/>
+<text x="735.6289" y="197" font-size="18" font-weight="700" fill="#426175" text-anchor="start">0.344</text>
+<text x="207" y="243" font-size="18" font-weight="700" fill="#006e70" text-anchor="end">v7L</text>
+<rect x="224" y="225" width="86.43305000000001" height="24" rx="3" fill="#006e70"/>
+<text x="323.43305" y="243" font-size="18" font-weight="700" fill="#006e70" text-anchor="start">0.060</text>
+<rect x="840" y="174" width="222" height="85" rx="12" fill="#e2f4ef"/>
+<text x="951" y="210" font-size="25" font-weight="700" fill="#006e70" text-anchor="middle">+0.284</text>
+<text x="951" y="239" font-size="17" font-weight="400" fill="#426175" text-anchor="middle">[0.240, 0.330]</text>
+<text x="30" y="357" font-size="19" font-weight="700" fill="#142f45" text-anchor="start">Outside</text>
+<text x="207" y="331" font-size="18" font-weight="700" fill="#426175" text-anchor="end">Probe</text>
+<rect x="224" y="313" width="473.98904999999996" height="24" rx="3" fill="#426175"/>
+<text x="710.9890499999999" y="331" font-size="18" font-weight="700" fill="#426175" text-anchor="start">0.327</text>
+<text x="207" y="377" font-size="18" font-weight="700" fill="#006e70" text-anchor="end">v7L</text>
+<rect x="224" y="359" width="88.32385000000001" height="24" rx="3" fill="#006e70"/>
+<text x="325.32385" y="377" font-size="18" font-weight="700" fill="#006e70" text-anchor="start">0.061</text>
+<rect x="840" y="308" width="222" height="85" rx="12" fill="#e2f4ef"/>
+<text x="951" y="344" font-size="25" font-weight="700" fill="#006e70" text-anchor="middle">+0.266</text>
+<text x="951" y="373" font-size="17" font-weight="400" fill="#426175" text-anchor="middle">[0.223, 0.312]</text>
+<path d="M32 417 L1068 417" stroke="#dce7eb" stroke-width="2" fill="none"/>
+<text x="32" y="448" font-size="18" font-weight="700" fill="#142f45" text-anchor="start">Loss = clean AUROC − reversed AUROC. Reduction = probe loss − v7L loss.</text>
+<text x="32" y="476" font-size="17" font-weight="400" fill="#426175" text-anchor="start">Nominal 95% intervals use inferred patient groups. Models received different training information.</text>
+</g></svg>
