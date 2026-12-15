@@ -126,3 +126,61 @@ and flags used are saved (`results/v7l_p1/`).
 One GPU machine (≥ 24 GB), cap **US$6** for P1. Each test fold is scored once per arm; nothing is re-run after a test score is
 seen except an engineering crash before scoring (logged). No change to arms, grids, flags, splits or endpoints after this
 commit; any deviation is a dated amendment stating whether any P1 score had been seen.
+
+---
+
+## Part 2 (registered 2026-12-15, before any P1 run): first-time benchmarks and add-ons, so one machine rental covers P1
+
+Same fixed elements, arms, heads, eligibility rule, shift-blind validation and lesion-level bootstrap as Part 1 unless stated.
+Budget for Parts 1 and 2 together: **US$12** (replaces the US$6 of Part 1). Order on the machine: E0–E4 first; Part 2 only
+after E0–E4 are pushed.
+
+### E5 — PAD-UFES-20 location test with shift-blind validation (re-run of P27's location test)
+P27's own split, masks, disc placements and presence (seed 0), but validation in the **training environment** (90 / 10)
+instead of the reversed one; PanDerm's probe refitted with fixed settings as in P27. Arms R0, R2, R4, R5, R7 (disc only;
+PAD-UFES-20 has no other artifact flags). Primary: inside reversed AUROC, R7 − R0; **patient-level** paired bootstrap
+(PAD-UFES-20 `patient_id`), 10,000, seed 20261215. P27's earlier numbers stay as recorded; E5 is reported beside them.
+
+### E6 — HAM10000, a first-time benchmark for v7 / v7L (PanDerm, *Nature Medicine* 2025, HAM10000 linear probe)
+Target: PanDerm's HAM10000 linear-probe row (Supplementary Data Table 3: weighted F1 0.8252, accuracy 0.8306, as extracted by
+search; **the machine reads the value from the supplementary PDF before any run and records it; if it differs, the PDF value is
+the target and the difference is logged**). Data: HAM10000 with PanDerm's released split for it (if their repository ships one;
+otherwise STOP E6 and report - no split is invented), images from the ISIC archive / Harvard Dataverse, official HAM10000 lesion
+segmentations as lesion masks, `lesion_id` from the HAM10000 metadata, artifact flags from
+`results/replication/isic2019_artifacts/isic2019_artifact_flags.csv` (HAM10000 images are part of ISIC 2019; missing = 0).
+1. **Gate:** their code, their split, PanDerm-Large: weighted F1 within 0.05 of the target → reproduced (also reported at 0.03).
+2. If reproduced: R0, R5, R7 on their split (reported) and R0–R7 on five lesion-disjoint re-splits built exactly as
+   `lesion_split.py` (groups = HAM10000 `lesion_id`); primary H1 = R7 − R0 on weighted F1, lesion-disjoint, Bonferroni over 2 with
+   H2 = R7 − R5; 97.5 % lesion-level intervals. If not reproduced: the same runs, descriptive only (no "improved").
+3. Lesion overlap of their split is reported (as for BCN20000).
+
+### E7 — DermLIP (Derm1M, ICCV 2025), a first-time competitor for v7 / v7L
+Their repository (github.com/SiyuanYan1/Derm1M) and `script/linear_prob_benchmark.sh` define the full-shot (100 %) linear-probe
+protocol, datasets and splits; the DermLIP weights are the released ones on Hugging Face (`HF_TOKEN` from the environment only).
+1. The machine records the benchmark's dataset list and the published full-shot linear-probe values (paper or supplement table,
+   page cited) **before any run**. Only datasets already prepared in P1 (HAM10000, PAD-UFES-20) or downloadable without an
+   account are used; others are listed and skipped.
+2. **Gate per dataset:** their script, their split, their metric, full-shot: within 0.05 of the published value → reproduced.
+3. Comparison on each reproduced dataset: DermLIP's probe vs R7 (and R5) on their split; for HAM10000 also on the E6
+   lesion-disjoint re-splits. Primary per dataset: R7 − DermLIP probe on the paper's headline metric, Holm over datasets;
+   lesion- or patient-level bootstrap where ids exist, otherwise image-level (stated). Not reproduced → descriptive.
+
+### E8 — label-free flags from MONET (*Nature Medicine* 2024) (exploratory)
+MONET (github.com/suinleelab/MONET, released weights) scores every BCN20000 training image for the concepts that match our flags:
+vignetting / dark corner (↔ `mvig_any`) and purple pen / ink (↔ `inkmark_in_roi`; MONET gives no location, so this is an
+image-level stand-in). Rule fixed now: a MONET flag is 1 for the top-scoring training images, with the threshold set so that its
+training prevalence equals the matching human flag's. R7 is re-fitted on the E1 and E2 folds with MONET flags instead of human
+flags; reported R7(MONET) − R7(human) and R7(MONET) − R0 with lesion-level intervals; no verdict.
+
+### E9 — annotation budget and practical metrics (descriptive, from cached features)
+1. **Annotation budget:** R7 and R5 on E1 and E2 with artifact flags kept for nested random 5, 10, 25, 50 and 100 % of training
+   images (flags of the rest set to 0 = unknown), three draws per fraction (seeds 0–2), same draws for both arms.
+2. **Mask quality at inference:** E2 test images re-encoded with the lesion mask eroded and dilated by 10 % of the lesion's
+   equivalent diameter; R7 and R2 trained as in E2, scored on the perturbed test masks; reported change in inside / outside
+   reversed AUROC.
+3. **Calibration and cost:** Brier score and ECE (15 bins) for R0, R5, R7 on E1 and E2; feature-extraction and inference time
+   per image; peak GPU memory.
+
+### Decision use
+E5–E9 inform the paper's scope and limitations; only E6-H1 and E7 (where reproduced) can add "improved" claims, under their
+own families. The decision table of Part 1 is unchanged and is applied to E1 / E2 only.

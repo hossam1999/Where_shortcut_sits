@@ -2034,3 +2034,7 @@ validation fold; training-environment validation for the location test), lesion-
 natural vignetting strata, with decision rules for the paper fixed in advance. Earlier results and verdicts are unchanged; the
 reversed-environment validation used in the earlier location tests (P16, P23, P26, P27 and the EPVT location test) is disclosed in
 the BMC manuscript (2026-12-15).
+- **A71 addendum (2026-12-15, before any P1 run):** Part 2 of `docs/PREREGISTRATION_V7L_P1.md` adds E5 (PAD-UFES-20
+  location re-run with shift-blind validation), E6 (HAM10000 vs PanDerm's linear probe, first-time benchmark), E7 (DermLIP,
+  ICCV 2025, first-time competitor), E8 (MONET label-free flags, exploratory) and E9 (annotation budget, mask quality,
+  calibration and cost); budget for P1 raised to US$12.
