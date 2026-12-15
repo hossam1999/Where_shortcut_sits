@@ -134,7 +134,7 @@ def op_tables():
     n = int(q.n_conflicting_positives.iloc[0])
     per = pd.read_csv(R2 / "operating_points_per_seed.csv")
     L = ["\\begin{table}[t]\\centering\\scriptsize",
-         "\\caption{Masking versus ERM on the unaltered, patient-disjoint official thyroid test split (614 images, 236 "
+         "\\caption{Masking versus ERM on the unaltered official thyroid test split (614 images, 236 "
          "malignant) at five operating points fixed on validation data (mean over five seeds; $\\Delta$ = mask $-$ ERM with "
          "95\\% crossed seed$\\times$image bootstrap CI, thresholds re-estimated in every replicate). \\emph{Conflicting}: the "
          f"{n} malignant nodules with an in-ROI caliper (the caliper marks benign nodules in this dataset). The subgroup was "

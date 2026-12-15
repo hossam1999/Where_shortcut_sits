@@ -89,7 +89,7 @@ analysis scripts fall back to it when a historical per-ablation folder is absent
   specificity on the unaltered test sets.
 - `paper/main.pdf`, `paper_neurips/main.pdf` — earlier versions (journal draft of November 2026; U-MtE-centred NeurIPS
   format), archived; `manuscript_bmc/` is the current manuscript.
-- `report/full/full_report.pdf` — standalone research record up to November 2026 (no audit papers after P8, no final arm): every stage's design,
+- `report/full/full_report.pdf` — **complete standalone research record** (pilot → submitted manuscript, Stages 0–17, updated December 2026): every stage's design,
   data, seeds, leakage assessment, results, figures, real images, conclusions, the external review, and every
   pre-registration/audit document verbatim (`make report_full`).
 - `report/report.pdf` — plain-language project report with real example images of every dataset and all plots; its

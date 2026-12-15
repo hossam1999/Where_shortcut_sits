@@ -38,7 +38,7 @@ def natural():
     hard_ft = next(x for x in ft["contrasts"] if x["subset"] == "hard" and x["contrast"] == "mask-erm")
     arrow = lambda a, b: f"{a:.3f} $\\to$ {b:.3f}"
     reg, sub, sens = "registered", "registered test, post hoc subgroup", "sensitivity analysis"
-    rows = [("\\emph{Thyroid, official patient-disjoint split: frozen DINOv2}", None, None, None),
+    rows = [("\\emph{Thyroid, official split: frozen DINOv2}", None, None, None),
             ("AUROC, all pairs", "", ci(*nat("all pairs", "Thyroid (official split)")[["estimate", "crossed_lo", "crossed_hi"]]), reg),
             ("AUROC, conflicting pairs", "", ci(*nat("hard pairs", "Thyroid (official split)")[["estimate", "crossed_lo", "crossed_hi"]]), reg),
             ("Sensitivity at validation specificity 0.80", arrow(op.loc["sens", "erm_value"], op.loc["sens", "mask_value"]),

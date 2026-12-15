@@ -16,10 +16,12 @@
 \newcommand{\mixed}{\textcolor{orange!80!black}{\textbf{[partial]}}}
 \newcommand{\rev}{\textsc{rev}}
 \newif\ifdupfloats\dupfloatstrue
+\providecommand{\plain}[1]{\par\noindent\colorbox{blue!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{In plain words.} #1}}\par\medskip}
+\newcommand{\stageprefix}{Stage 16 --- }
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \title{\textbf{Where the Shortcut Sits}\\[4pt]\large Complete research record, from the pilot to the submission-ready state\\
 (standalone input for writing the paper)}
-\author{Repository: github.com/hossam1999/Where\_shortcut\_sits \quad Record date: 2026-09-27}
+\author{Repository: github.com/hossam1999/Where\_shortcut\_sits \quad Record date: 2026-09-27; Stages 16--17 added 2026-12-15}
 \date{}
 \begin{document}
 \maketitle
@@ -30,15 +32,18 @@ heads, statistics), every result with 95\% confidence intervals, the figures (in
 the observations and conclusions drawn at each stage, what failed and why, the external review and the responses, and a
 plan for the paper. Part~I is the narrative; the appendices reproduce every pre-registration and audit document
 verbatim (converted from the repository), every generated result table, and the pilot-replication ledger. All numbers
-are produced by scripts in the repository; none are typed from memory. Two paper drafts exist in the repository:
-\texttt{paper/main.tex} (Medical Image Analysis format) and \texttt{paper\_neurips/main.tex} (NeurIPS 2025 format).
+are produced by scripts in the repository; none are typed from memory. Stages 16--17 (December 2026) add the audit of
+fourteen published mitigation methods, the location tests inside their settings, the final arm and the submitted
+manuscript. The current manuscript is \texttt{manuscript\_bmc/manuscript.tex} (BMC Medical Imaging); the earlier drafts
+\texttt{paper/main.tex} and \texttt{paper\_neurips/main.tex} are archived. An asterisk ($^{*}$) marks a claim that needs the
+author's statement in the manuscript.
 \end{abstract}
 \setcounter{tocdepth}{2}\tableofcontents
 \clearpage
 
 \part{Narrative record}
 
-\section{How to use this record}
+\section{How to use this record}\label{sec:setup}
 \begin{itemize}[leftmargin=*]
 \item \textbf{Scope.} The project asks whether the value of region-of-interest (ROI) masking as a shortcut defence depends on
 \emph{where} the shortcut-carrying artifact sits, explains the answer, and develops remedies for artifacts inside the ROI.
@@ -56,6 +61,14 @@ paired test images resampled within clusters; AUROC differences computed within 
 
 \section{Executive summary}
 \begin{enumerate}[leftmargin=*]
+\item \mixed\ \textbf{Audit of published methods and the final arm (Stages 16--17).} Fourteen papers audited: six
+reproduced (three under documented variants$^{*}$), one preliminary, seven did not (including PLDG, IEEE TMI 2025, and
+SilverLining, WACV 2026, also when rebuilt from the paper). Masking collapsed inside the lesion in every competitor's
+setting tested (CBDebug 0.577$\to$0.227; Pewton et al.\ 0.799$\to$0.379; SilverLining 0.990$\to$0.511; CheXpert drain:
+lung masking 0.301 below the unmasked 0.387). Our constraint beat EPVT and, on thyroid calipers, ISNet and RR-ClArC; the
+final arm beat$^{*}$ CBDebug, Pewton et al.\ and PanDerm, showed no significant difference from PanDerm's probe on unseen
+PAD-UFES-20, and did not beat DCSM (0.858 vs 0.885, n.s.) or a whole-image trigger (\S\ref{sec:replication},
+\S\ref{sec:manuscript}).
 \item \ok\ \textbf{Second review (Stage 14).} Real-artifact transplant: the law holds on the same images with the same
 real artifact in 4/4 cohorts; covariate-matched traps agree (3/3 feasible); masking lowers thyroid sensitivity at 5/5
 operating points; U-MtE demoted to a tool (\S\ref{sec:review2}).
@@ -112,7 +125,11 @@ Stage & Topic & Outcome \\\midrule
 10 & Remedies (fine-tuned) & mte\_ft invariance; post-hoc erase (null); erase-while-fine-tuning; prediction consistency. \\
 11 & Robustness & Label definitions, mask audit, random-vs-grouped leakage, embedding groups, rank ablation, integrity checks. \\
 12 & Rejected datasets & CANDID-PTX, CLiP devices, breast US, colonoscopy, pathology pen, ISIC ink, cardiomegaly lines. \\
-13 & External review & Seven points; six valid; all addressed (Sec.~\ref{sec:review}). \\\bottomrule
+13 & External review & Seven points; six valid; all addressed (Sec.~\ref{sec:review}). \\
+14 & Second review & Real-artifact transplant, matched traps, operating points (Sec.~\ref{sec:review2}). \\
+15 & Third review & Paste-edge control, crossed bootstrap, full matching report (Sec.~\ref{sec:review3}). \\
+16 & Published methods & Audit of fourteen papers; location tests in their settings; calibrated re-implementations; final arm (Sec.~\ref{sec:replication}). \\
+17 & Manuscript & BMC Medical Imaging manuscript restructured; reviewer edits; open author items (Sec.~\ref{sec:manuscript}). \\\bottomrule
 \end{tabular}\end{table}
 
 \section{Data}\label{sec:data}
@@ -402,7 +419,7 @@ thresholds; at validation specificity 0.80, sensitivity for malignant nodules wi
 tool in the supplement and the remedies become a decision guide (author decision).
 \item \mixed\ \textbf{Fine-tuned models and absolute performance (point 5).} Fine-tuned crossover per cohort: see
 \S\ref{sec:review2ft}. Thyroid frozen linear probe 0.735--0.736 AUROC versus 0.773--0.799 for published fine-tuned CNNs
-on the same patient-disjoint split (Gong et al., MICCAI 2022).
+on the same official split (Gong et al., MICCAI 2022).
 \item \no\ \textbf{Not addressable by computation.} Expert audit with inter-rater agreement (kit and scoring script
 ready), a clinical co-author, OSF/Zenodo deposit, and external validation with patient identifiers (ThyUS2Path is the
 only open candidate; it lacks nodule masks and needs a re-validated caliper detector).
@@ -429,6 +446,26 @@ imbalance up to 0.19 remains. Capsule's real-trap crossover is descriptive. The 
 tabulated in the paper supplement (S1, S4).
 \end{itemize}
 \input{../../paper/tables/review3_paste_edge}
+
+\input{../replication.tex}
+
+\section{Stage 17 --- the submitted manuscript}\label{sec:manuscript}
+\textbf{Where it is.} \texttt{manuscript\_bmc/manuscript.tex} (main text, about 5{,}000 words) and
+\texttt{manuscript\_bmc/additional\_file\_1.tex}. It replaces \texttt{paper/main.tex} as the paper.
+\textbf{Structure.} Background ending with three questions and three contributions; Methods; Results in five sections, each
+titled by its finding: masking protects less when the artifact lies inside the ROI (Table~1); the harm concentrates in
+shortcut-conflicting patients (Table~2); the failure holds inside published methods' own settings (Table~3); half of the
+audited papers did not reproduce (Table~4); within-class constraints protect where masking cannot. Discussion interprets
+only; robustness checks, transplant detail, secondary unaltered-data results, the 42-component criterion, per-paper audit
+details, the calibrated re-implementations and the final arm's follow-ups are in Additional file~1.
+\textbf{Reviewer edits (December 2026).} The abstract states that masking gave less protection inside the ROI in all four
+cohorts (0.15--0.38) while still helping in three; the neutral-paste caveat for ovary and capsule; TN3K described as the
+official split (patient separation not verifiable); the thyroid overall AUROC change ($-0.004$) beside the sensitivity drop
+(0.744$\to$0.223); plain audit counts; ``no statistically significant difference'' instead of ``tied''; Conclusions aligned
+with the evidence (``provided less protection''; the constraint ``improved on masking alone in every tested in-ROI trap'').
+\textbf{Open author items} (\texttt{manuscript\_bmc/FINAL\_SUBMISSION\_CHECK.md}): the asterisk statements; the
+Declarations (names and affiliation, ethics determination, code release URL, competing interests, funding, contributions,
+approval, acknowledgements); the public code release; the CheXpert cloud-processing clause; optionally the title.
 
 \section{External review and responses}\label{sec:review}
 \begin{enumerate}[leftmargin=*]\itemsep1pt
@@ -470,7 +507,12 @@ modalities'' (chest radiography is a boundary case); any claim of patient-level 
 \textbf{Limitations.} Detector-based artifact labels (audited); no patient IDs for three cohorts; reversed environments are
 constructed by subsampling; disease protection needs diagnosis labels of artifact-free images; balanced variants need
 image-level artifact labels; the theory is fitted per model and blind to correlate-carried shortcuts.
-\textbf{Paper structure after the second review} (\texttt{paper/main.tex}): one story---location law (real traps,
+\textbf{Added in Stage 16.} Masking's failure inside the lesion holds inside published methods' own settings;
+within-class methods (our constraint, the final arm, DCSM) are what protect there; half of the audited papers did not
+reproduce. Avoid: ``our method beats every recent method'' (DCSM and RR-ClArC 2024 were not beaten; PAD-UFES-20 own test
+showed no significant difference), and any final-arm or variant-based reproduction claim without its asterisk statement.
+\textbf{Paper structure after the second review} (\texttt{paper/main.tex}, now archived; the current structure is in
+\S\ref{sec:manuscript}): one story---location law (real traps,
 real-artifact transplant, matched traps, replication) $\to$ mechanism $\to$ theory $\to$ consequences on unaltered data
 (operating points) $\to$ decision guide (``what carries the shortcut decides the fix''); U-MtE, remedies and ablations in
 the supplement with the registry, operating points for every cohort, literature comparison, covariate balance and the

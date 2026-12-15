@@ -66,3 +66,8 @@ manuscript_bmc/*.out
 manuscript_bmc/*.blg
 report/*.fdb_latexmk
 report/*.fls
+report/full/*.aux
+report/full/*.out
+report/full/*.toc
+report/full/*.xdv
+report/full/*.log

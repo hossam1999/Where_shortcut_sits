@@ -55,14 +55,25 @@ DOCS = [("Replication specification of the pilot (author protocol)", "REPLICATIO
         ("Pre-registration: second-review analyses (transplant, matched traps, operating points, fine-tuned hair)", "PREREGISTRATION_REVIEW2.md"),
         ("Third review round: verification and responses", "REVIEW3_RESPONSE.md"),
         ("Pre-registration: paste-edge control, crossed bootstrap, stricter matching", "PREREGISTRATION_REVIEW3.md"),
+        ("Pre-registration: phase 5 (thyroid calipers, ISNet and RR-ClArC)", "PREREGISTRATION_PHASE5.md"),
+        ("Code audit of EPVT", "P6_EPVT_AUDIT.md"),
+        ("Pre-registration: audit of published methods (amendments A1--A70)", "PREREGISTRATION_REPLICATION.md"),
+        ("Audit results: every paper, the calibrated re-implementations and the final arm", "REPLICATION_RESULTS.md"),
+        ("Final arm on the competitors' own encoders", "V7L_ENCODER_FOLLOWUP.md"),
+        ("Screen of candidate papers", "CANDIDATE_SCREEN.md"),
         ("Findings overview (living document)", "FINDINGS_OVERVIEW.md")]
 RESULT_MD = [("Pilot replication: all 88 numbers", "SUMMARY.md"), ("Holm-corrected primary claims", "PRIMARY_CLAIMS.md"),
-             ("Every arm × cohort × backbone", "CROSS_COHORT.md")]
+             ("Every arm × cohort × backbone", "CROSS_COHORT.md"),
+             ("Reproduction gates of the audited papers at 0.03 and 0.05", "replication/GATES_TOLERANCE.md")]
+
+
+_PV = tuple(int(x) for x in pypandoc.get_pandoc_version().split(".")[:2])
+_HL = "--syntax-highlighting=none" if _PV >= (3, 8) else "--no-highlight"
 
 
 def md2tex(md: str) -> str:
     md = re.sub(r"^# .*\n", "", md, count=1)  # the section title comes from the registry
-    tex = pypandoc.convert_text(md, "latex", format="gfm", extra_args=["--wrap=preserve", "--shift-heading-level-by=1", "--syntax-highlighting=none"])
+    tex = pypandoc.convert_text(md, "latex", format="gfm", extra_args=["--wrap=preserve", "--shift-heading-level-by=1", _HL])
     tex = tex.replace("\\tightlist", "").replace("\\def\\LTcaptype{none}", "")
     return "{\\small\n" + tex + "\n}\n"
 

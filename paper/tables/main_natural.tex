@@ -3,7 +3,7 @@
 \caption{Masking on the unaltered test data: mask $-$ ERM with crossed 95\% CIs (mean over five seeds). \emph{Conflicting pairs}: positive--negative pairs in which the in-ROI artifact points to the wrong diagnosis. Sensitivities at thresholds fixed on validation data, except where re-tuned on the test set so that both arms reach specificity 0.80. The 78 conflicting nodules are the malignant nodules of the test split that carry an in-ROI caliper; for the frozen model they were defined after its first unaltered-data analysis, for the fine-tuned model before any of its results. All five operating points: Supplement~S9.}\label{tab:natural}
 \resizebox{\linewidth}{!}{\begin{tabular}{lccl}\toprule
 Measure & ERM $\to$ mask & mask $-$ ERM [95\% CI] & Status \\\midrule
-\multicolumn{4}{l}{\emph{Thyroid, official patient-disjoint split: frozen DINOv2}} \\
+\multicolumn{4}{l}{\emph{Thyroid, official split: frozen DINOv2}} \\
 AUROC, all pairs &  & $-0.004$ [$-0.048, +0.041$] & registered \\
 AUROC, conflicting pairs &  & $-0.095$ [$-0.167, -0.023$] & registered \\
 Sensitivity at validation specificity 0.80 & 0.557 $\to$ 0.355 & $-0.202$ [$-0.300, -0.100$] & registered \\
