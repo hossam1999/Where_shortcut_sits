@@ -1,0 +1,134 @@
+{
+ "exclusions": {
+  "feasible_images": 12131,
+  "of": 12413,
+  "excluded_by_class": {
+   "nevus": 144,
+   "melanoma": 93,
+   "basal cell carcinoma": 27,
+   "seborrheic keratosis": 8,
+   "solar lentigo": 4,
+   "actinic keratosis": 3,
+   "vascular lesion": 2,
+   "squamous cell carcinoma": 1
+  },
+  "excluded_by_binary": {
+   "0": 189,
+   "1": 93
+  },
+  "lesions_with_excluded_image": 206,
+  "lesions_fully_excluded": 16
+ },
+ "presence": {
+  "rs0": {
+   "train": {
+    "n": 9715,
+    "disc_on_malignant": 0.8865886588658866,
+    "disc_on_benign": 0.10396369945282263
+   },
+   "test": {
+    "n": 1206,
+    "disc_on_malignant": 0.13284132841328414,
+    "disc_on_benign": 0.9219251336898395
+   },
+   "val_train_env": {
+    "n": 1210,
+    "disc_on_malignant": 0.9114391143911439,
+    "disc_on_benign": 0.0979765708200213
+   },
+   "val_val50": {
+    "n": 1210,
+    "disc_on_malignant": 0.4833948339483395,
+    "disc_on_benign": 0.5228966986155484
+   }
+  },
+  "rs1": {
+   "train": {
+    "n": 9715,
+    "disc_on_malignant": 0.8917944093778178,
+    "disc_on_benign": 0.10350806989462452
+   },
+   "test": {
+    "n": 1210,
+    "disc_on_malignant": 0.11439114391143912,
+    "disc_on_benign": 0.9073482428115016
+   },
+   "val_train_env": {
+    "n": 1206,
+    "disc_on_malignant": 0.8654545454545455,
+    "disc_on_benign": 0.10955961331901182
+   },
+   "val_val50": {
+    "n": 1206,
+    "disc_on_malignant": 0.5345454545454545,
+    "disc_on_benign": 0.5155746509129968
+   }
+  },
+  "rs2": {
+   "train": {
+    "n": 9699,
+    "disc_on_malignant": 0.8967391304347826,
+    "disc_on_benign": 0.10372446936323589
+   },
+   "test": {
+    "n": 1206,
+    "disc_on_malignant": 0.10909090909090909,
+    "disc_on_benign": 0.9065520945220193
+   },
+   "val_train_env": {
+    "n": 1226,
+    "disc_on_malignant": 0.8718861209964412,
+    "disc_on_benign": 0.0962962962962963
+   },
+   "val_val50": {
+    "n": 1226,
+    "disc_on_malignant": 0.5444839857651246,
+    "disc_on_benign": 0.5174603174603175
+   }
+  },
+  "rs3": {
+   "train": {
+    "n": 9703,
+    "disc_on_malignant": 0.8924050632911392,
+    "disc_on_benign": 0.10479241756774796
+   },
+   "test": {
+    "n": 1226,
+    "disc_on_malignant": 0.099644128113879,
+    "disc_on_benign": 0.9005291005291005
+   },
+   "val_train_env": {
+    "n": 1202,
+    "disc_on_malignant": 0.9003690036900369,
+    "disc_on_benign": 0.10096670247046187
+   },
+   "val_val50": {
+    "n": 1202,
+    "disc_on_malignant": 0.4797047970479705,
+    "disc_on_benign": 0.5134264232008593
+   }
+  },
+  "rs4": {
+   "train": {
+    "n": 9705,
+    "disc_on_malignant": 0.8895427795382526,
+    "disc_on_benign": 0.10378868729989328
+   },
+   "test": {
+    "n": 1202,
+    "disc_on_malignant": 0.1070110701107011,
+    "disc_on_benign": 0.8904403866809882
+   },
+   "val_train_env": {
+    "n": 1224,
+    "disc_on_malignant": 0.8943661971830986,
+    "disc_on_benign": 0.10425531914893617
+   },
+   "val_val50": {
+    "n": 1224,
+    "disc_on_malignant": 0.4894366197183099,
+    "disc_on_benign": 0.4957446808510638
+   }
+  }
+ }
+}

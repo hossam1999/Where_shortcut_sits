@@ -107,3 +107,8 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   configurations (48 = 4 view sets × 4 encoder sets × LR τ ∈ {0, 0.5, 1}; 3 MLP on the top-3 view × encoder sets; 4 within-class
   LEACE on the top-4), the head choices (C, MLP epochs) on each validation fold, tie rule as registered; test rows never used.
   Order: Part 2 extractions → v8 BCN extractions (Part 2 fits on CPU meanwhile) → v8 development fits. Spend US$1.42 (cap US$20).
+- 2026-12-15 21:25 UTC — **E2 done (21:21) — Part 1 (E0–E4) complete.** Inside reversed-test AUROC, training-environment validation
+  (primary, Bonferroni over 2, 97.5 % lesion-level): **L1** R7_df − R0 +0.3691 [+0.3368, +0.4048] → improved; **L2** R7_df − R5_df
+  +0.2528 [+0.2266, +0.2838] → improved. Clean-test AUROC beside: R7_df 0.8390, R0 0.8495, R5_df 0.8707 (R5's validation chose
+  mask_cmc off in every fold, so R5_d = R5_df = R4). Outputs: e2_scores.csv.gz, e2_comparison.csv, e2_arms.csv, e2_data.json,
+  e2_summary.md; chosen.csv / flags_used.csv updated with E2 rows. Part 2 extractions now running (GPU); spend US$1.46.
