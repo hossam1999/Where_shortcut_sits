@@ -78,3 +78,15 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   DermLIP_PanDerm-base-w-PubMed-256 @ b455d4c, SHA-256 c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf. **E7 stays stopped**: their benchmark splits
   (`data/meta/*-LP.csv`) are still unavailable (Google Drive archive 404; not in the model repos; the gated Derm1M dataset repo is the
   pretraining corpus and lists no LP split files). E7 runs only if the author supplies the split files.
+- **2026-12-15 18:35 UTC — deviation (E7 splits; author's suggestion; no E7 run or score exists):** E7 is re-opened with the HAM10000
+  and PAD-UFES-20 linear-probe splits of the same group's later DermFM-Zero benchmark (github.com/SiyuanYan1/DermFM-Zero @ c9f3d6a,
+  README → Google Drive folder 1lH53xfkdkBLSMDn6WShjCRV9gi7xQTvM, `linear_probe.zip` SHA-256 7cd4b5f95501d93d2352dae3a4b8496a7a66e641e803ed7a11f7405a7ba1b8e6; HAM-official-7-lp/meta.csv
+  SHA-256 c68a878c755302ca52da7fec24378572bbff151c2816819972408e486fe77c35, 8,012 / 500 / 1,503; pad-lp/meta.csv SHA-256 dc636c1908c052e15b6a08d60f1ec009e3010f38ca6944e2d52e7a7b926d159d, 1,493 / 344 / 461), because Derm1M's
+  own archive is gone. Evidence they are Derm1M's benchmark splits: DermFM-Zero's released 100 % linear-probe outputs for both
+  DermLIP models (statistic_reproduce/reference_outputs) give HAM .8507 / .8836 and PAD .7592 / .7412 vs Derm1M Table 3 .852 / .881
+  and .761 / .740. Everything else as registered: Derm1M's linear_eval.py unmodified (script/linear_prob_benchmark.sh settings),
+  released DermLIP weights, accuracy, full-shot, gate 0.05 per dataset × model. Interpretation fixed now: the comparator is each
+  DermLIP model; primary R7 − DermLIP probe on accuracy for each reproduced dataset × model, Holm over those pairs; HAM also on the E6
+  re-splits (descriptive). HAM images are byte-identical to E6's (10,015 / 10,015 MD5), so R7 / R5 reuse E6's features; PAD uses P27
+  prep's features of the same images; PAD has no artifact flags (R7 / R5 erase nothing there). Fitzpatrick17k and Daffodil are not
+  in this benchmark's linear-probe set → skipped and listed. Matching line appended to A71.

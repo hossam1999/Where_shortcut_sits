@@ -44,3 +44,8 @@
   needing an account / licence acceptance). Daffodil: used only if its data come with the public benchmark archive without an
   account or licence acceptance; otherwise listed and skipped (decided when the archive is opened, before any run).
 - Gate per dataset: their script, their split, their metric (accuracy), full-shot; within 0.05 of the published value → reproduced.
+
+### E7 addendum — 2026-12-15 18:35 UTC, before any E7 run
+Derm1M's benchmark archive returns 404; E7 uses the same group's DermFM-Zero linear-probe splits for HAM10000 and PAD-UFES-20 (STATUS.md
+deviation, A71 amendment). Targets unchanged (Derm1M Table 3, PDF page 6, accuracy, 100 %): HAM .852 / .881, PAD .761 / .740 for
+DermLIP ViT-B16 / PanDerm-B. Fitzpatrick17k and Daffodil are not in that benchmark's linear-probe set → skipped and listed.

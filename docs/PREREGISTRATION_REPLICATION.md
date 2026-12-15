@@ -2050,3 +2050,6 @@ the BMC manuscript (2026-12-15).
   targets in `targets.md`) and Part 2 runs may proceed in parallel with E2–E4. Unchanged: every arm, split, endpoint, validation
   rule and decision rule; E6 / E7 targets are recorded before their runs; E1–E4 keep GPU priority; the US\$12 cap applies to both
   parts, and if projected spend threatens the completion of E2–E4, Part 2 pauses. The decision table still uses E1 / E2 only.
+- **A71 amendment (2026-12-15 18:35 UTC, P1 machine; author's suggestion; no E7 run or score exists):** E7 uses the HAM10000 /
+  PAD-UFES-20 linear-probe splits of the same group's DermFM-Zero benchmark (Derm1M's archive returns 404); details, checksums and the
+  evidence that they reproduce Derm1M Table 3 in `results/v7l_p1/STATUS.md`. Nothing else in E7 changes.
