@@ -73,3 +73,8 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   csv. (b) DermLIP weights `redlessone/DermLIP_ViT-B-16` and `redlessone/DermLIP_PanDerm-base-w-PubMed-256` are gated on Hugging Face
   (HTTP 401 without a token; HF_TOKEN not set; the machine accepts no licence). The published targets stay recorded in targets.md.
   E7 becomes possible only if the author supplies both their split files and access to the weights.
+- 2026-12-15 18:10 UTC — DermLIP weights: the author obtained gate access on Hugging Face (the machine accepted nothing); downloaded
+  over SSH to /workspace/data/p1_dermlip/hf (not committed): DermLIP_ViT-B-16 @ 2509ca1, open_clip_model.safetensors SHA-256 727b22532b30d027447563d775cbc9b46188ad952c79b0e117eb970efa6bfbfb;
+  DermLIP_PanDerm-base-w-PubMed-256 @ b455d4c, SHA-256 c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf. **E7 stays stopped**: their benchmark splits
+  (`data/meta/*-LP.csv`) are still unavailable (Google Drive archive 404; not in the model repos; the gated Derm1M dataset repo is the
+  pretraining corpus and lists no LP split files). E7 runs only if the author supplies the split files.
