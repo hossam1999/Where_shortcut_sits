@@ -42,7 +42,8 @@ def load_e2():
     return df, fo, Aall, feas, fpos, Lp, V7, D
 
 
-def budget():
+def budget1():
+    """E1 part of the annotation budget -> e9_budget_runs_e1.csv."""
     import armv7, armv7l
     df = C.load_df(); fo = C.fold_ids(df); Aall, _ = C.flags(df); Y = df.label.to_numpy(); V7 = np.load(C.FE / "v7.npy").astype(np.float32); rows = []; sc = []
     for k in range(5):
@@ -55,6 +56,12 @@ def budget():
                     rows.append({"experiment": "E1", "split": f"rs{k}", "seed": seed, "frac": f, "arm": arm, "C": ch["C"], "mode": ch.get("cmc", ch.get("eraser")),
                                  "flags_used": len(ch["flags_used"]), **{x: m[x] for x in ("wf1", "bacc", "auroc_w", "aupr_w")}})
                 print("E1", k, seed, f, flush=True)
+    pd.DataFrame(rows).to_csv(C.RES / "e9_budget_runs_e1.csv", index=False)
+
+
+def budget2():
+    """E2 part of the annotation budget -> e9_budget_runs_e2.csv."""
+    rows = []
     df_, fo_, Aall_, feas, fpos, Lp, V7_, D = load_e2()
     for v in ("inside", "outside"):
         for k in range(5):
@@ -67,7 +74,11 @@ def budget():
                         rows.append({"experiment": f"E2_{v}", "split": f"rs{k}", "seed": seed, "frac": f, "arm": arm, "C": ch["C"], "mode": ch["mode"],
                                      "flags_used": len(ch["flags_used"]), **{x: m[x] for x in ("auroc", "bacc", "wf1")}})
                     print("E2", v, k, seed, f, flush=True)
-    R = pd.DataFrame(rows); R.to_csv(C.RES / "e9_budget_runs.csv", index=False)
+    pd.DataFrame(rows).to_csv(C.RES / "e9_budget_runs_e2.csv", index=False)
+
+
+def budget_summary():
+    R = pd.concat([pd.read_csv(C.RES / "e9_budget_runs_e1.csv"), pd.read_csv(C.RES / "e9_budget_runs_e2.csv")]); R.to_csv(C.RES / "e9_budget_runs.csv", index=False)
     # 100 % rows from E1 / E2 (same deterministic fits)
     e1 = pd.read_csv(C.RES / "e1_per_fold.csv"); e1 = e1[e1.arm.isin(["R5", "R7"]) & (e1.split != "released")]
     e2 = pd.read_csv(C.RES / "e2_scores.csv.gz"); e2 = e2[(e2.validation == "train_env") & e2.arm.isin(["R5_df", "R7_df"])]
@@ -148,4 +159,4 @@ def calib():
 
 
 if __name__ == "__main__":
-    {"budget": budget, "maskfeat": maskfeat, "mask": mask, "calib": calib}[sys.argv[1]]()
+    {"budget1": budget1, "budget2": budget2, "budget_summary": budget_summary, "maskfeat": maskfeat, "mask": mask, "calib": calib}[sys.argv[1]]()

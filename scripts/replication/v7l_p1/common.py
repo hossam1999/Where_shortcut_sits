@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
 PD = "/workspace/third_party/PanDerm/classification"
 sys.path[:0] = [str(HERE), str(ROOT / "src"), str(ROOT / "scripts/replication/arm_v3"), str(ROOT / "scripts/round8"),
                 str(ROOT / "scripts/replication/p26_panderm")]
+import cpufit; cpufit.install()
 W = Path("/workspace/data/p26_panderm"); IMG = W / "bcn/BCN20000/images"; FE = Path("/workspace/data/v7l_p1"); FE.mkdir(parents=True, exist_ok=True)
 RES = ROOT / "results/v7l_p1"; RES.mkdir(parents=True, exist_ok=True)
 FLAGS = ["mvig_in_roi", "mvig_any", "inkmark_in_roi"]; K = 9

@@ -2042,6 +2042,9 @@ the BMC manuscript (2026-12-15).
   shared lesion U-Net weights were never archived, so the U-Net is retrained with the unchanged `scripts/data/train_lesion_unet.py`
   (same recipe, data, held-out groups and seed) and `masks224` is rebuilt with P26's / P16's unchanged code (author's OK). R2–R7
   features and the E2 / E3 disc placements use these masks; details and the new held-out Dice in `results/v7l_p1/STATUS.md`.
+- **A71 amendment (2026-12-15 17:50 UTC, P1 machine; author's decision; E0, E1, E4 scored, E2 / E3 not yet):** the order rule
+  "Part 2 only after E0–E4 are pushed" is relaxed: Part 2 runs may proceed in parallel with the remaining Part 1 experiments. Nothing
+  else changes; the E6 / E7 targets were recorded (`results/v7l_p1/targets.md`) before any E6 / E7 run.
 - **A71 amendment 2 (2026-12-15, author's decision; no Part 2 score exists yet):** the order rule "Part 2 only after E0–E4 are
   pushed" is relaxed. Part 2 preparation (downloads, environments, masks, feature extraction, recording the E6 / E7 published
   targets in `targets.md`) and Part 2 runs may proceed in parallel with E2–E4. Unchanged: every arm, split, endpoint, validation

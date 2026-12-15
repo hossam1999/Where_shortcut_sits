@@ -45,3 +45,17 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   N2 (R7 − R5, W-F1) +0.0009 [−0.0057, +0.0072] → not improved (97.5 % lesion-level intervals). Every R5 / R6 / R7 eraser used
   `mvig_any` only (the other two flags fail the ≥ 3 rule). Disc extraction for E2 resumed 17:06.
 - Spend: 3.58 h × US$0.1865 = **US$0.67** (17:05 UTC).
+- **2026-12-15 17:50 UTC — deviation (order only; author's decision): Part 2 runs may proceed in parallel with the remaining Part 1
+  experiments** (E2, E3) instead of after E0–E4 are pushed. P1 scores seen at this point: E0, E1, E4 (E2, E3 not yet scored). No Part 2
+  element (arms, grid, flags, splits, endpoints, validation, targets) is changed; the E6 / E7 targets were recorded in targets.md
+  before any E6 / E7 run. Matching line appended to A71.
+- 2026-12-15 17:50 UTC — engineering: GPU work is scheduled in phases so that no job starves: head fits (latency-bound, ~20 % GPU
+  each) run several at a time, feature extractions (GPU-bound) one at a time and never beside fits. Optional `FIT_DEVICE=cpu`
+  (`cpufit.py`): the same FastLR / LEACE code with the device as a parameter, for small fit jobs on idle CPU cores; check on re-split
+  0 validation: identical choice and validation score (R7: C 0.001, LEACE on mvig_any, 0.725753 on both devices).
+- E4 done (17:30; e4_summary.md). E5 data: the PAD-UFES-20 split rebuilt from the Kaggle mirror's metadata.csv (SHA-256 e5c17821…,
+  differs from P27's Mendeley file 14d14523…, whose Cloudflare-protected download was not reachable) reproduces P27 exactly: 1,608 /
+  345 / 345 images, 964 / 204 / 205 patients, the same 345 test images as P27's committed scores.
+- E7: the DermLIP weights on Hugging Face are gated (HTTP 401 without a token); HF_TOKEN is not set on this machine. The author must
+  accept the gate and set HF_TOKEN; the machine does not accept licences. The Derm1M benchmark archive (Google Drive) refused the
+  download at 17:39 (quota / permission); retried later.

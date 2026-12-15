@@ -1,6 +1,7 @@
 """Arm R6 (PREREGISTRATION_V7L_P1.md): global LEACE = armv4.leace without the per-class centring, same shrinkage 0.1.
 Everything else (flag eligibility, standardisation, head, C grid, selection score) is armv4.fit with eraser='leace', copied
 line for line so that R6 and R7 differ only in the centring."""
+import os
 import numpy as np, torch
 import armv3
 from fastlr import FastLR
@@ -8,15 +9,16 @@ from fastlr import FastLR
 
 def global_leace(Xtr, A, shrink=0.1):
     """LEACE eraser fitted on training data with global (not within-class) centring; returns f(Z) -> erased Z."""
-    X = torch.as_tensor(Xtr, dtype=torch.float64, device="cuda"); A = torch.as_tensor(A, dtype=torch.float64, device="cuda")
+    dev = os.environ.get("FIT_DEVICE", "cuda")
+    X = torch.as_tensor(Xtr, dtype=torch.float64, device=dev); A = torch.as_tensor(A, dtype=torch.float64, device=dev)
     mu = X.mean(0); Xr = X - mu; Ar = A - A.mean(0); n, d = Xr.shape
-    S = Xr.T @ Xr / n; S = (1 - shrink) * S + shrink * torch.trace(S) / d * torch.eye(d, device="cuda", dtype=torch.float64)
+    S = Xr.T @ Xr / n; S = (1 - shrink) * S + shrink * torch.trace(S) / d * torch.eye(d, device=dev, dtype=torch.float64)
     l, V = torch.linalg.eigh(S); l = l.clamp(min=1e-12)
     Wh = (V * l.rsqrt()) @ V.T; Wi = (V * l.sqrt()) @ V.T
     U, s, _ = torch.linalg.svd(Wh @ (Xr.T @ Ar / n), full_matrices=False); U = U[:, s > 1e-10 * s.max().clamp(min=1e-30)]
     Pm = Wh @ U @ U.T @ Wi
     def f(Z):
-        Zt = torch.as_tensor(Z, dtype=torch.float64, device="cuda"); return (Zt - (Zt - mu) @ Pm).float().cpu().numpy()
+        Zt = torch.as_tensor(Z, dtype=torch.float64, device=dev); return (Zt - (Zt - mu) @ Pm).float().cpu().numpy()
     return f
 
 
