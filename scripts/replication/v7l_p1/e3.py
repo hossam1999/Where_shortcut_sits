@@ -19,9 +19,11 @@ SPL = ("train", "val", "test")
 
 def feats():
     import armv7l
-    X, pos, sp = load(); M = np.load(W16 / "masks224.npy"); np.save(C.FE / "e3_v7.npy", armv7l.features(X, M).astype(np.float32))
+    X, pos, sp = load(); M = np.load(W16 / "masks224.npy")
+    if not (C.FE / "e3_v7.npy").exists(): np.save(C.FE / "e3_v7.npy", armv7l.features(X, M).astype(np.float32))
     z = np.load(W16 / "location/disc_images.npz"); feas = list(z["ids"]); Mf = M[[pos[i] for i in feas]]
-    for v in ("outside", "inside"): np.save(C.FE / f"e3_v7_disc_{v}.npy", armv7l.features(z[v], Mf).astype(np.float32))
+    for v in ("outside", "inside"):
+        if not (C.FE / f"e3_v7_disc_{v}.npy").exists(): np.save(C.FE / f"e3_v7_disc_{v}.npy", armv7l.features(z[v], Mf).astype(np.float32))
     print("E3_FEATS_DONE", flush=True)
 
 

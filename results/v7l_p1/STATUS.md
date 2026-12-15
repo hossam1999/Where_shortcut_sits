@@ -38,3 +38,10 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   some class); R0 refitted here reproduces P26's released-split probe to 4 decimals (max |Δp| 0.006). No P1 test score had
   been seen before E0 (R0's released-split score, already known from P26, is its one P1 scoring).
 - Spend: 1.98 h × US$0.1865 = **US$0.37** (15:30 UTC).
+- 2026-12-15 16:20 UTC — engineering: E1's GPU head fits were starved by two concurrent feature extractions (2 fits in ~50 min);
+  the extractions were paused (SIGSTOP) while E1 ran. The paused E3 extraction was terminated by its shell; its finished files
+  (clean, disc outside) were kept and only the missing disc-inside set is recomputed (e3.py feats now skips existing files).
+- 2026-12-15 17:04 UTC — **E1 done** (e1_summary.md): N1 (R7 − R0, W-F1) +0.0096 [−0.0063, +0.0281] → not improved;
+  N2 (R7 − R5, W-F1) +0.0009 [−0.0057, +0.0072] → not improved (97.5 % lesion-level intervals). Every R5 / R6 / R7 eraser used
+  `mvig_any` only (the other two flags fail the ≥ 3 rule). Disc extraction for E2 resumed 17:06.
+- Spend: 3.58 h × US$0.1865 = **US$0.67** (17:05 UTC).
