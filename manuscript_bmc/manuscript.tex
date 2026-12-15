@@ -146,8 +146,8 @@ are not examples of the transplant experiment, in which one artifact is moved wi
 images were encoded by a frozen DINOv2 ViT-B/14 at 518\,px \cite{oquab2024dinov2} and a logistic head was fitted; for the
 unaltered thyroid analyses we additionally fine-tuned a ConvNeXt-T pretrained on ImageNet-22k (five seeds; test AUROC
 0.769, close to the published cross-entropy baseline of 0.773 \cite{gong2022acl}). Regularisation and decision thresholds
-(maximising balanced accuracy) were chosen on clean validation data; test results were not used to choose models or
-operating thresholds.
+(maximising balanced accuracy) were chosen on clean validation data (for the location tests in competitors' settings, see
+below); test results were not used to choose models or operating thresholds.
 
 The \emph{class-conditional constraint} uses the image-level artifact label $a$, from the automatic detectors above,
 during training only. With $x$ the frozen features of the masked image, we compute on the training images the
@@ -199,7 +199,10 @@ To test whether the location effect holds beyond our own design, we repeated it 
 \cite{enouen2026cbdebug}, Pewton et al.\ \cite{pewton2024dca}, EPVT \cite{yan2023epvt} and PanDerm \cite{yan2025panderm},
 and on PAD-UFES-20: a black disc placed fully outside (lesion overlap $\le0.02$) or fully inside ($\ge0.95$) the lesion of
 the same images, present on 90\% of malignant and 10\% of benign training images and reversed at test. Each competitor
-was retrained with its own code on these data. In SilverLining's benchmark \cite{unnikrishnan2026silverlining} we moved its
+was retrained with its own code on these data. Validation images in these tests followed the reversed environment (as in
+CBDebug's trap-set protocol), so every method that selects on validation data, including masking alone, our variants, the
+final arm and EPVT's checkpoint selection, did so with knowledge of the reversal; PanDerm's probe was refitted with its
+fixed published settings and used no validation data, so in the PanDerm and PAD-UFES-20 settings this favours the final arm. In SilverLining's benchmark \cite{unnikrishnan2026silverlining} we moved its
 own letter shortcut from the image corner onto the lungs.
 
 \subsection*{Statistics}

@@ -2026,3 +2026,11 @@ validation data (skin) and has never seen this benchmark. DCSM is **not re-run o
   One comparison (no Holm); also reported with Holm over A62's three registered comparisons plus this one. Aligned AUROC and the
   fairness score reported beside. Read with the 50-image test (A62).
 - **Budget:** US$3 including download and idle time.
+
+**A71 (2026-12-15; author's decision; v7L method paper, phase P1).** Registered before any P1 run in
+`docs/PREREGISTRATION_V7L_P1.md`: matched controls for v7L (probe, balanced head, mask only, zoom only, two views, v7, global
+LEACE, v7L with equal flags), five lesion-disjoint BCN20000 re-splits, validation without knowledge of the test shift (natural
+validation fold; training-environment validation for the location test), lesion-level bootstrap, a matched CBDebug comparison and
+natural vignetting strata, with decision rules for the paper fixed in advance. Earlier results and verdicts are unchanged; the
+reversed-environment validation used in the earlier location tests (P16, P23, P26, P27 and the EPVT location test) is disclosed in
+the BMC manuscript (2026-12-15).
