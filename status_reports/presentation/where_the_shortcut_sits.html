@@ -1,6 +1,6 @@
 <title>Where the Shortcut Sits</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="An interactive slide deck for an MSc thesis on shortcut learning in medical image classification: where an artifact sits relative to the region of interest decides whether masking helps. Viewers step through chapters with animated walkthroughs of each audited paper, a location explorer with toggles, and a filterable scoreboard of fourteen published methods. Similar to a conference talk or thesis defence deck.">
+<meta name="claude:search" content="An interactive slide deck for an MSc thesis on shortcut learning in medical image classification: masking the region of interest protects much less when the artifact lies inside it. Viewers step through chapters with animated walkthroughs of each audited paper, a location explorer with toggles, and a filterable scoreboard of fourteen published methods. Similar to a conference talk or thesis defence deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -272,7 +272,7 @@ svg text.on { fill: var(--surface); }
     <h1>Where the Shortcut Sits</h1>
     <p class="lead">Does masking the region of interest remove artifact shortcuts from medical image classifiers? It depends on where the artifact sits.</p>
     <div class="cols">
-      <div><p class="statement">Masking helps when the artifact is outside the region of interest. When the artifact is inside, masking loses its benefit and often makes the shortcut worse.</p></div>
+      <div><p class="statement">Masking helps when the artifact is outside the region of interest. When the artifact is inside, masking protects much less, by 0.15 to 0.38 AUROC in four cohorts, and with real hair on the lesion it made things worse.</p></div>
       <div class="panel small"><span class="muted">Move with the arrow keys, the buttons below, or by clicking the ruler at the bottom. Most slides are interactive: click the papers, flip the toggles, drag the slider.</span></div>
     </div>
   </section>
@@ -282,10 +282,10 @@ svg text.on { fill: var(--surface); }
     <h2>From a cheating model to a tested fix</h2>
     <div class="road" id="road">
       <button class="stop" data-go="problem"><span class="pin">1</span><h3>The problem</h3><p>Models learn the artifact, and the usual fix is masking.</p><span class="ans">Masking assumes the artifact is outside the lesion.</span></button>
-      <button class="stop" data-go="data"><span class="pin">2</span><h3>The evidence</h3><p>Does masking still work when the artifact is inside?</p><span class="ans">No. In 4 diseases and 3 modalities, it fails inside.</span></button>
+      <button class="stop" data-go="data"><span class="pin">2</span><h3>The evidence</h3><p>Does masking still work when the artifact is inside?</p><span class="ans">Much less. In 4 cohorts it protects 0.15–0.38 less inside; it still helps a little in three.</span></button>
       <button class="stop" data-go="our-fix"><span class="pin">3</span><h3>The fix</h3><p>What should be used instead?</p><span class="ans">A class-conditional constraint on masked features.</span></button>
-      <button class="stop v" data-go="repl-how"><span class="pin">4</span><h3>Tested against others</h3><p>Does it beat published methods?</p><span class="ans">Yes: ISNet, RR-ClArC and EPVT, under registered rules.</span></button>
-      <button class="stop v" data-go="newer-how"><span class="pin">5</span><h3>Newer papers</h3><p>Does it hold for 2024–2026 methods, in their own settings?</p><span class="ans">Masking fails inside everywhere; a final arm beats four of them.</span></button>
+      <button class="stop v" data-go="repl-how"><span class="pin">4</span><h3>Tested against others</h3><p>Does it beat published methods?</p><span class="ans">Partly: ISNet and RR-ClArC on thyroid calipers, and EPVT; not an invisible trigger.</span></button>
+      <button class="stop v" data-go="newer-how"><span class="pin">5</span><h3>Newer papers</h3><p>Does it hold for 2024–2026 methods, in their own settings?</p><span class="ans">Masking collapses inside everywhere; a final arm beats* several, but not DCSM.</span></button>
       <button class="stop" data-go="limits"><span class="pin">6</span><h3>Limits and next</h3><p>Where does it stop working, and what comes next?</p><span class="ans">No-location triggers, encoder dependence, one loss to DCSM.</span></button>
     </div>
     <p class="small muted">Click a chapter to jump to it. The bar at the bottom marks each chapter with a tall tick.</p>
@@ -899,8 +899,8 @@ svg text.on { fill: var(--surface); }
       <table class="stack">
         <thead><tr><th style="width:24%">Question</th><th>Answer</th><th style="width:28%">Evidence</th></tr></thead>
         <tbody>
-        <tr><td data-l="Question"><b>Does masking depend on where the artifact sits?</b></td><td data-l="Answer">Yes. It removes artifacts outside the ROI and keeps those inside; transplanting the same artifact reproduces it.</td><td data-l="Evidence">Four diseases, three modalities; crossover +0.15 to +0.38</td></tr>
-        <tr><td data-l="Question"><b>Does it matter for patients?</b></td><td data-l="Answer">Yes. Overall AUROC is unchanged, but malignant nodules with a caliper lose sensitivity, 0.744 to 0.223.</td><td data-l="Evidence">Unaltered thyroid test set</td></tr>
+        <tr><td data-l="Question"><b>Does masking depend on where the artifact sits?</b></td><td data-l="Answer">Yes. Masking provides less protection when the artifact is inside the ROI, though it still helps a little in three of four cohorts; transplanting the same artifact reproduces it.</td><td data-l="Evidence">Four cohorts, three modalities; difference in masking's benefit +0.15 to +0.38</td></tr>
+        <tr><td data-l="Question"><b>Does it matter for patients?</b></td><td data-l="Answer">Yes. Overall AUROC barely moves (−0.004), but malignant nodules with a caliper lose sensitivity, 0.744 to 0.223.</td><td data-l="Evidence">Unaltered official TN3K test split (no patient IDs released)</td></tr>
         <tr><td data-l="Question"><b>Does it hold in other papers' settings?</b></td><td data-l="Answer">Yes. Masking collapses inside the lesion in CBDebug's, Pewton et al.'s and SilverLining's settings, and on a real chest drain.</td><td data-l="Evidence">Chapter 5 location explorer</td></tr>
         <tr><td data-l="Question"><b>Do published methods reproduce?</b></td><td data-l="Answer">Half do not: 7 of 14, including PLDG and SilverLining even when rebuilt from their papers.</td><td data-l="Evidence">Scoreboard</td></tr>
         <tr><td data-l="Question"><b>What works instead?</b></td><td data-l="Answer">Methods that act within each class: our constraint, the final arm, and DCSM.</td><td data-l="Evidence">Chapters 3 to 5</td></tr>
@@ -910,10 +910,10 @@ svg text.on { fill: var(--surface); }
     </div>
   </section>
 
-  <section class="slide" id="next-steps" data-chapter="6 · Limits and next" data-name="Next steps">
-    <p class="eyebrow">Next steps</p>
-    <h2>Six questions a sceptical reader would ask</h2>
-    <p class="muted">Click a card to see the worry behind each question and how it can be tested.</p>
+  <section class="slide" id="next-steps" data-chapter="6 · Limits and next" data-name="Sceptical questions">
+    <p class="eyebrow">Chapter 6 · sceptical questions</p>
+    <h2>Six questions a sceptical reader would ask, and what we found</h2>
+    <p class="muted">Click a card to see the worry behind each question and the answer from our results.</p>
     <div class="cards three" id="nextCards"></div>
   </section>
 
@@ -921,9 +921,9 @@ svg text.on { fill: var(--surface); }
     <p class="eyebrow">Chapter 6 · what comes next</p>
     <h2>The experiments are finished; the paper is restructured</h2>
     <div class="cards three">
-      <div class="panel"><h3>BMC Medical Imaging</h3><p class="small">Rewritten around three questions: does location decide, does it hold in others' settings, what works instead. Supporting detail moved to Additional file 1; no result removed.</p></div>
+      <div class="panel"><h3>BMC Medical Imaging</h3><p class="small">Rewritten around three questions: does masking protect less inside the ROI, does it hold in others' settings, what works instead. Reviewer edits applied: precise abstract, plain audit counts, “no significant difference” instead of “tied”. Supporting detail moved to Additional file 1; no result removed.</p></div>
       <div class="panel"><h3>Before submission</h3><p class="small">Ethics determination, funding, contributions and approvals from all authors; the author's statements on the starred results; the public code release URL.</p></div>
-      <div class="panel"><h3>Open questions to authors</h3><p class="small">Questions are with the authors of PLDG, SilverLining and DISC. Any answer that gives exact settings is recorded and rerun once.</p></div>
+      <div class="panel"><h3>Authors of the papers</h3><p class="small">Earlier questions to the authors of PLDG, SilverLining and DISC are unanswered, and no further emails are planned. Every paper is reported as we found it.</p></div>
     </div>
   </section>
 
@@ -931,7 +931,7 @@ svg text.on { fill: var(--surface); }
     <p class="eyebrow">Questions for discussion</p>
     <h2>Where we would like your view</h2>
     <ol class="cards" style="list-style:none;padding:0">
-      <li class="panel"><h3>1. One paper or two</h3><p>The paper now carries the location law, a fourteen-paper audit and a final arm. Keep it as one BMC paper, or move the audit into a second paper?</p></li>
+      <li class="panel"><h3>1. The title</h3><p>The title says masking “cannot remove” what is inside the ROI; the abstract now says it “provided less protection”, still helping a little in three cohorts. Keep the strong title, or soften it?</p></li>
       <li class="panel"><h3>2. The final arm</h3><p>It beats four recent methods but shows no significant difference on the unseen dataset and depends on a strong encoder. Headline result or secondary?</p></li>
       <li class="panel"><h3>3. The loss to DCSM</h3><p>A within-class rival won on chest drains. We present it as support for the within-class idea. Does that reading convince you?</p></li>
       <li class="panel"><h3>4. Reproducibility findings</h3><p>A lesion leak in PanDerm's split and SilverLining's numbers not matching its settings: report in the paper, or tell the authors first?</p></li>
@@ -1816,17 +1816,17 @@ svg text.on { fill: var(--surface); }
   /* ---------------- next steps ---------------- */
   expandable($("nextCards"), [
     { h: "1. Is it really where the artifact sits?", r: "Or is it the kind of lesion?",
-      m: "The worry: rulers on the lesion may appear mostly on big lesions, and rulers off the lesion on small ones. Then the difference could come from lesion size, not from position. First answer (Step 5): the same real artifact pasted inside vs outside the same images, plus matched images, both confirm location. Still open: capsule could not be matched (too few pairs), and no clinician has checked the pasted images look realistic." },
+      m: "The worry: lesions with the artifact on them may differ in other ways, e.g. size. Answer: the same real artifact pasted inside vs outside the same images gives the location effect in 4 of 4 cohorts (Holm), and covariate-matched images agree. Limits: in ovary and capsule a neutral paste cannot separate the artifact from the paste edge, and no clinician has rated the pasted images." },
     { h: "2. Does it matter for real patients?", r: "Our trap is artificial",
-      m: "The worry: we made the ruler appear on 90% of melanomas to force a shortcut; real data is not that extreme. The test: use normal, untouched test images and new patients, and ask a clinical question: of the real cancers, how many does the model still catch?" },
+      m: "The worry: real data is not 90/10. Answer: on the unaltered official TN3K test split, masking changes overall AUROC by only −0.004, but for malignant nodules carrying a caliper sensitivity falls from 0.744 to 0.223. Limit: TN3K releases no patient IDs, so patient separation could not be verified." },
     { h: "3. Can we predict it in advance?", r: "Before running the experiment",
-      m: "The worry: today we only know the answer after the experiment. The test: build a simple formula from a few things we can measure (how strongly the artifact points to the label, how much useful information masking removes) and check whether it predicts results it has not seen." },
-    { h: "4. Does it hold if we change the details?", r: "Other masking styles, other data",
-      m: "The worry: we masked by filling the background with one colour. What if we blur it, crop it, or use another dataset? The test: repeat with other masking styles and on a new dataset and see whether the same pattern appears." },
-    { h: "5. What should be used instead?", r: "Without labelling every artifact",
-      m: "The worry: reweighting and DFR work, but someone must label which images have the artifact, and hospitals rarely have that. The test: try methods that need no such labels and compare them fairly with masking, with the rules of the comparison fixed before seeing results." },
+      m: "Answer: a two-parameter linear-Gaussian model fitted only on clean and correlated AUROC predicts held-out reversed-test AUROC with error 0.039 (a simple heuristic: 0.108) and gets the signs right. It is a qualitative account, not a magnitude predictor, and it fails for chest drains." },
+    { h: "4. Does it hold if we change the details?", r: "Other masking styles, encoders, other people's data",
+      m: "Answer: yes in 16 of 16 alternative masking implementations, under grouped resampling and with five encoders, and inside other papers' own settings (CBDebug, Pewton et al., SilverLining, CheXpert drains). Exception: the dermatology encoder DermLIP shows no gap, because masking costs it disease information." },
+    { h: "5. What should be used instead?", r: "Ideally without labelling every artifact",
+      m: "Answer: methods that act within each class. Our constraint improved on masking in every in-ROI trap but needs artifact labels and did not dominate masking (40 of 42 criteria). The label-free U-MtE works for distinct overlays (thyroid calipers) but not for a real chest drain. The final arm and DCSM, both within-class, were the strongest; neither beat the other significantly." },
     { h: "6. Are our artifact masks correct?", r: "The computer found the artifacts",
-      m: "The worry: rulers, hair and calipers were found automatically and the computer can make mistakes, which could bias our results. The test: compare our masks with masks made by other people or tools, and ideally have a doctor check a sample." },
+      m: "Answer: every detector was audited on samples (e.g. ovarian calipers 31 of 40; other hits were overlays), and the results were rerun under alternative label definitions without changing the conclusions. Still open: a clinician check of a sample, which computation cannot replace." },
   ]);
 
 
