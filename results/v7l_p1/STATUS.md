@@ -94,3 +94,16 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   e3_summary.md. Original task: R7 − R5 (seven flags) AUROC +0.0021 [−0.0064, +0.0109]. Location (train_env validation, primary):
   outside R7 − R5 disc + 7 flags +0.0123 [−0.0112, +0.0443]; inside +0.3096 [+0.1652, +0.4148]; under P16's reversed validation both
   ≈ 0 (−0.0036, −0.0025). E2 at 124 log lines (rs4, last re-split). Part 2 bg budget fits on CPU (nice 19). Spend US$1.37.
+- 2026-12-15 21:10 UTC — **A72 received** (author's decision, 114dcdc; no E6 / E7 score of our arms exists — none has been computed
+  on this machine either). Hold applied at 20:59: the Part 2 chain was replaced (chain3b → chain3c) without `e6.py run`,
+  `e7.py resplit` and `e7.py run`; the competitors' gate runs (`e6.py gate`: PanDerm's linear_eval on HAM_clean.csv; `e7.py gate`:
+  Derm1M's linear_eval with both DermLIP models on the DermFM-Zero LP splits) and the HAM feature extraction (`e6.py feats`, no
+  scoring) stay. E2 keeps GPU priority. E5, E8, E9 unchanged.
+  **v8 implementation, fixed before any v8 fit** (scripts/replication/v8): `v8feats.py` — every encoder pooled as v7 (last-4-block
+  CLS+mean, D4): PanDerm-Large (masked / ring from P1's v7.npy; whole, wide new), DermLIP PanDerm-B image tower (same CAE ViT class,
+  same pooling, DermLIP's own transform), DINOv2-L/14 (torch hub; get_intermediate_layers n=4, norm; PanDerm's LP transform); wide =
+  ring_zoom with side 1.5 × bbox. v8-aug overlay = wtss.synthetic.draw_generic_artifact line for line with every element centred
+  inside the lesion (the registration's "inside the lesion"; the library has no disc), key = image name. `v8dev.py` — 55
+  configurations (48 = 4 view sets × 4 encoder sets × LR τ ∈ {0, 0.5, 1}; 3 MLP on the top-3 view × encoder sets; 4 within-class
+  LEACE on the top-4), the head choices (C, MLP epochs) on each validation fold, tie rule as registered; test rows never used.
+  Order: Part 2 extractions → v8 BCN extractions (Part 2 fits on CPU meanwhile) → v8 development fits. Spend US$1.42 (cap US$20).
