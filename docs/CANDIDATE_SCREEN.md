@@ -442,3 +442,14 @@ on unrebuildable Rieger data. KnoBo, SWiFT: demographic (not artifacts). CUDE (D
 Hu et al. Skin-TTA (ISIC2019-C): preprint. Bender et al. (Information Fusion 2025): no ISIC. Remaining (workshop rule):
 MedMNIST-C (MICCAI 2024 ADSMI workshop; dermatology artifacts on the lesion; public data/code) and Reactive Model Correction
 (CVPR 2024 workshop; ISIC band-aids / rulers).
+
+## 2026-12-15 — DermFM-Zero ("PanDerm-2"; arXiv 2602.10624, Feb 2026; weights redlessone/DermFM-Zero, CC BY-NC 4.0)
+
+Vision-language model on a PanDerm ViT-L/16 image encoder + PubMedBERT text encoder; zero-shot results on 20 benchmarks; claims
+sparse-autoencoder concepts reduce artifact-driven bias without retraining. **Not a target:** preprint (fails the strong-venue
+rule); its published table is zero-shot (HAM 0.796 ACC, PAD 0.694 / Open 0.759 ACC, ISIC 2020, PH2, SNU, SD-128, Daffodil), not
+comparable with a trained head. Only overlap with our runs: PAD-UFES-20, where v7L reached accuracy 0.704 on our patient-disjoint
+split (345 images) — different split and setting, no claim. **Planned after P1 (author, 2026-12-15), to be registered before any
+run:** exploratory E10 — v7L with DermFM-Zero's image encoder vs DermFM-Zero's linear probe (and its zero-shot score as a reference)
+on the P1 BCN20000 lesion-disjoint folds and location test, PAD-UFES-20 and HAM10000; descriptive only unless the paper is
+published in a strong venue first. Cite as related work in both papers.
