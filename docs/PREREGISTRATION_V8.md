@@ -54,3 +54,19 @@ A comparison whose gate failed is descriptive. Locations tests for v8 and v8-aug
 
 The P1 machine; cap for P1 + v8 together **US$20**. No change after a confirmation score exists; deviations are dated lines in
 A72 stating whether any confirmation score had been seen.
+
+## Amendment 1 (2026-12-15, author; before v8 is frozen and before any confirmation score; no `results/v8/` file exists)
+
+1. **v8L (new arm, fixed now, not selected):** the frozen v8 configuration with within-class LEACE on the eligible artifact flags
+   **always on** (the v7L eraser, `armv4.leace`, shrinkage 0.1; on E2-style location tests the disc flag is offered as in E2).
+   If v8 itself already uses within-class LEACE, v8L = v8. Rationale (E2): selection on natural validation data cannot see the
+   value of erasure, which E2 showed is large under artifact shift.
+2. **v8L is a confirmation candidate beside v8:** T1–T3 are run for both; "beaten" claims for both are in one Holm family
+   (T1–T3 × {v8, v8L}). T4, T5 and the location tests are reported for both.
+3. **Robustness confirmation for v8 / v8L:** the E2 location protocol on the BCN20000 lesion-disjoint folds (training-environment
+   validation; test folds already scored for other arms in E2, so reported, no verdict) and the E5 PAD-UFES-20 location re-run
+   (training-environment validation, patient-level bootstrap): **beaten** if v8L − PanDerm probe on inside reversed AUROC has a
+   95 % interval above 0, Holm over {v8, v8L}.
+4. **Priority:** all other P1 Part 2 work (E5 for R-arms, E6 / E7 scoring of R0–R7, E8, E9) is paused until the v8 / v8L
+   confirmation (T1–T3 and the E5 location test) is pushed; then it resumes unchanged. Each confirmation test set is scored once.
+

@@ -2058,3 +2058,6 @@ the BMC manuscript (2026-12-15).
 BCN20000 validation folds only and frozen before confirmation on HAM10000 (PanDerm's linear probe, Nature Medicine 2025) and on
 DermLIP's HAM10000 / PAD-UFES-20 splits (ICCV 2025): `docs/PREREGISTRATION_V8.md`. The E6 / E7 scoring of our arms is held until v8
 is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
+- **A72 amendment 1 (2026-12-15, author; v8 not frozen, no confirmation score):** v8L = frozen v8 + within-class LEACE always on,
+  confirmed beside v8 (one Holm family); E5 PAD location added as a robustness confirmation for v8 / v8L; all other Part 2 work
+  paused until the v8 / v8L confirmation is pushed (`docs/PREREGISTRATION_V8.md`, Amendment 1).
