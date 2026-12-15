@@ -67,3 +67,9 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   one at a time only after E2 / E3 finish. Started: E9 annotation budget on E1 (CPU). Scripts added: e6.py (gate with PanDerm's
   unmodified linear_eval.py on HAM_clean.csv; arms on their split and five lesion-disjoint re-splits), e8.py (MONET concept scores
   with the tutorial's prompts, reference prompts and temperature; prevalence-matched flags; R7 refits on E1 / E2 folds).
+- 2026-12-15 18:05 UTC — **E7 cannot be done as written → stopped, not run (registration: STOP and report, no improvising).**
+  (a) DermLIP's splits: the benchmark archive linked in Derm1M's README (Google Drive id 1w8Tf74YrHusMqbk72WQjtnninKWTCapu, holding
+  `data/meta/{HAM,PAD,F17K,Daffodil}-LP.csv`) returns HTTP 404 (retried 17:39 and 18:05); the repository @ 92d8fa9 ships no split
+  csv. (b) DermLIP weights `redlessone/DermLIP_ViT-B-16` and `redlessone/DermLIP_PanDerm-base-w-PubMed-256` are gated on Hugging Face
+  (HTTP 401 without a token; HF_TOKEN not set; the machine accepts no licence). The published targets stay recorded in targets.md.
+  E7 becomes possible only if the author supplies both their split files and access to the weights.
