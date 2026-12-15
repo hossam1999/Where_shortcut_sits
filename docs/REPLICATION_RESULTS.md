@@ -1,37 +1,55 @@
-# Replication results: P1 Viviano 2021, P2 Pahde 2025, P3 Bassi/ISNet 2024, P4 Saab 2022, P5 R2R, P6 Yan/EPVT 2023, P7 Dreyer/RR-ClArC 2024, P8 Wu/DISC 2023, and phase 5
+# Replication results: audit of fourteen published mitigation papers (P1–P11, P16, P23, P26), calibrated re-implementations (P6c, P9c), phase 5, and the final arm (v7L, P27)
 
-Status: **final** (machine 2, 2026-11-21; machine 1 released 2026-11-20). Every number traces to a file under
-`results/replication/`. Rules: `docs/PREREGISTRATION_REPLICATION.md` (amendments A1–A42) and `docs/PREREGISTRATION_PHASE5.md`.
-Phase-0 checks, deviations and engineering notes: `docs/REPLICATION_STATUS.md`.
+Status: **final** (2026-12-15). Every number traces to a file under `results/replication/`. Rules:
+`docs/PREREGISTRATION_REPLICATION.md` (amendments A1–A70) and `docs/PREREGISTRATION_PHASE5.md`. Phase-0 checks, deviations and
+engineering notes: `docs/REPLICATION_STATUS.md`. Screens of candidate papers: `docs/CANDIDATE_SCREEN.md`. The manuscript
+(`manuscript_bmc/`) reports these results; where a claim there carries an asterisk, the author's statement governs.
 
-## Final summary (2026-11-21)
+## Final summary (2026-12-15)
 
 **Tiers.** **Tier 1** = the paper's best method was reproduced (gate passed), so "beaten / not beaten" verdicts apply
-(section 2: higher mean, 95 % CI of the paired difference above 0, Holm-adjusted p < 0.05). **Tier 2** = not reproduced:
-descriptive comparisons against **our run of their official code** under identical conditions; no claim against the published
-number. **Confirmatory** = phase 5: our test design, their methods run by us under one pre-registered rule.
-**Tolerance:** the reproduction tolerance was widened from 0.03 to 0.05 for every paper (P2–P8) on 2026-11-20, **after the first
-gate results were known** (A38); unrounded gaps at both tolerances: `results/replication/GATES_TOLERANCE.md`.
+(higher mean, 95 % CI of the paired difference above 0, Holm-adjusted p < 0.05, plus any secondary condition registered for that
+paper). **Tier 2** = not reproduced: descriptive comparisons against **our run of their official code** (or our calibrated
+re-implementation) under identical conditions; no claim against the published number. **Confirmatory** = our test design, their
+methods run by us under one pre-registered rule (phase 5) or a dataset unseen during development (P27).
+**Tolerance:** widened from 0.03 to 0.05 for every paper on 2026-11-20, **after the first gate results were known** (A38);
+unrounded gaps at both tolerances: `results/replication/GATES_TOLERANCE.md`.
+**Asterisk (\*)** = a claim that needs the author's accompanying statement in the manuscript (a metric variant, a
+post-hoc choice, or an adaptively developed arm); this file does not replace that statement.
 
-| paper (artifact) | reproduced? (gap; tolerance 0.05) | tier | our best arm vs their method (our run) | verdict / reading |
-|---|---|---|---|---|
-| P1 Viviano, ICLR 2021 (global hospital / view shortcut) | gate passed on kept runs; 1 seed (A14) | preliminary | arm b: cardiomegaly +0.040 vs Masked, RSNA +0.059 vs ActDiff | **no verdict** (1 seed); secondary (not localized) |
-| P1 location test (tube inside / outside the lungs + heart; A15–A17, A43) | — (our test in their pipeline) | **formal** (3 seeds; crossed bootstrap; Holm over 5) | arms a / b gain inside +0.195 / +0.204 (CIs reach −0.006) | **E-L1 supported (by the letter); E-L2 (a, b, d) and E-L3 not supported**; none contradicted |
-| P2 Pahde, ML 2025 (inserted microscope) | **no** (RR-ClArC 0.524 vs 0.76; gap 0.236) | 2 | arm a′ 0.667 vs RR-ClArC 0.524 (+0.143) | descriptive |
-| P3 Bassi, Nat. Commun. 2024 (marks) | **no** (A9: 0.223 / 0.260 vs 0.773) | 2 | see P3 section (inside-the-lungs controlled comparison) | descriptive |
-| P4 Saab, MLHC 2022 (ISIC 2018 trap sets) | **no** (Seg-ERM 0.647 vs 0.727; gap 0.080) | 2 | arm b 0.670 vs Seg-ERM 0.647 (+0.023, n.s.) | descriptive: **no arm above Seg-ERM** |
-| P5 R2R (LSB / attacked ISIC) | **no** (step-1 checkpoints: 0.838 / 0.552 vs 0.895 / 0.356) | — | not run (dropped) | — |
-| **P6 Yan, MICCAI 2023 (EPVT; ISIC 2019 trap sets)** | **yes** at 0.05 (bias 1: EPVT gap 0.0497, within the ±0.005 digitisation uncertainty; bias 0.9: 0.017) | **1** | **arm b +0.086 (bias 1) / +0.031 (bias 0.9)**, Holm p 0.0008 | **beaten** at both levels (arm b; also arm a); arm d beaten at bias 1 only |
-| P7 Dreyer, AAAI 2024 (RR-ClArC; invisible LSB trigger) | **yes** (ResNet-18 0.713 vs 0.712; EffNet-B0 0.728 vs 0.756; VGG-16 0.531 vs 0.570) | 1 | arm a 0.709 vs 0.713 (ResNet-18) | **not beaten** (secondary: whole-image artifact) |
-| P8 Wu, ICML 2023 (DISC; ISIC 2018 trap sets) | **no** (ERM 0.507 vs 0.364; DISC 0.489 vs 0.551) | 2 | arm b 0.736 vs DISC 0.489 (+0.247 [+0.204, +0.290]) | descriptive: all four arms above our DISC run |
-| **Phase 5 (thyroid TN3K calipers; Trap A inside the ROI)** | — | **confirmatory** | **DINOv2 + mask_cmc 0.716, arm d 0.690 vs ISNet 0.561, RR-ClArC 0.467** | **beaten: 4 / 4 registered comparisons** (clean condition met) |
+**Counts.** Reproduced: 6 (EPVT, RR-ClArC 2024, DCSM; CBDebug\*, Pewton et al.\*, PanDerm\*). Preliminary: 1 (Viviano et al.,
+one seed). Not reproduced: 7 (RR-ClArC 2025, ISNet, Saab et al., R2R, DISC, PLDG, SilverLining; PLDG and SilverLining also as
+calibrated re-implementations from their papers).
 
-**Caveats that travel with these labels.** P6's bias-1 pass is inside 0.05 by less than the digitisation uncertainty; P6
-had **no registered clean condition** — the reported clean check (A42, `test_bias_0_1`) shows arm b 0.02–0.04 AUROC below
-EPVT, arm d within 0.01. Phase 5's comparisons against ISNet have wide CIs (ISNet's Trap A fold 2 collapsed to 0.365).
-P8: the published numbers may carry a shared-cache bug of DISC's released code (A37); P6: the released EPVT mixup pairing
-differs from the paper (A36; we follow the paper). Several heads chose the lowest C of their registered grid (reported in each
-section). New-method track: **cancelled** (author's rule after A39).
+| paper (artifact) | reproduced? (gap; tolerance 0.05) | tier | our registered variants vs their method | final arm (v7L) | verdict / reading |
+|---|---|---|---|---|---|
+| P1 Viviano, ICLR 2021 (hospital / view; tube in the location test) | gate passed on kept runs; 1 seed (A14) | preliminary + formal location test | arm b: cardiomegaly +0.040, RSNA +0.059; location: arms a / b gain inside +0.195 / +0.204 (CIs reach −0.006) | — | no verdict on the original tests; location: masking's effect supported, gain not significant |
+| P2 Pahde, ML 2025 (inserted microscope) | **no** (0.524 vs 0.76) | 2 | arm a′ 0.667 vs 0.524 | — | descriptive |
+| P3 Bassi, Nat. Commun. 2024 (class marks) | **no** (0.223 / 0.260 vs 0.773) | 2 | marks moved inside the lungs: ISNet relies on them (0.998 / 0.167 / 0.000) | — | descriptive |
+| P4 Saab, MLHC 2022 (ISIC 2018 trap sets) | **no** (Seg-ERM 0.647 vs 0.727) | 2 | arm b 0.670 vs 0.647 (+0.023, n.s.) | — | descriptive: no significant difference |
+| P5 R2R, MICCAI 2023 | **no** (released checkpoints) | — | not compared | — | — |
+| **P6 Yan, MICCAI 2023 (EPVT; ISIC 2019 trap sets)** | **yes** (bias 1 gap 0.0497; bias 0.9 0.017) | **1** | **arm b +0.086 (bias 1) / +0.031 (bias 0.9)**, Holm p 0.0008 | 0.780 / 0.818 vs 0.696 / 0.775\*; location 0.725 / 0.577 vs 0.422 / 0.367\* | **beaten** (variants); final arm beaten\* |
+| P6b Yan, IEEE TMI 2025 (PLDG; same trap sets) | **no** (0.595 ± 0.026 vs 0.714; A56 checklist clean); A58 recovered protocol stopped after 2 of 5 seeds (A61; 0.571) | 2 | a 0.755, b 0.782, c 0.625, d 0.718 vs 0.595 (Holm over 4) | — | descriptive |
+| P6c PLDG, calibrated re-implementation from the paper (A69) | **no** (0.593 vs 0.714) | 2 (formal vs P6c) | all four arms beat P6c | — | beaten\* (the calibrated version, not the published number) |
+| P7 Dreyer, AAAI 2024 (RR-ClArC; invisible whole-image trigger) | **yes** (ResNet-18 0.713 vs 0.712; EffNet-B0 0.728 vs 0.756; VGG-16 0.531 vs 0.570) | 1 | arm a 0.709 vs 0.713 (ResNet-18) | loses (0.649 / 0.373 vs 0.713) | **not beaten** (the artifact has no location) |
+| P8 Wu, ICML 2023 (DISC; ISIC 2018 trap sets) | **no** (DISC 0.489 vs 0.551; shared-cache bug, A37) | 2 | arm b 0.736 vs 0.489 | — | descriptive: all four arms above |
+| P9 Unnikrishnan, WACV 2026 (SilverLining; PneumoniaMNIST letters / brightness) | **no** (best 3-seed means 0.276 / 0.706 / 0.001 vs 0.93 / 0.97 / 0.94; three configurations) | 2 | every arm above SilverLining's best configuration in every setting (e.g. U-MtE 0.990 / 0.979 / 0.986) | — | descriptive; location: masking 0.990 → 0.511 with the letters on the lungs |
+| P9c SilverLining, calibrated re-implementation (A69) | **no** (not reached in any setting) | 2 | — | — | descriptive |
+| **P11 Kina & Petersen, MICCAI 2026 MLMI (DCSM; CheXpert chest drain inside the lungs)** | **yes** (misaligned 0.885 vs 0.890) | **1** | best arm a 0.837 (−0.048 [−0.112, +0.013]); b 0.581, d 0.423 | 0.858 (−0.027 [−0.080, +0.019]; fairness 0.798 vs 0.824; A70) | **not beaten** (variants or final arm); lung masking 0.301 < ERM 0.387 |
+| P16 Enouen & Galhotra, ICLR 2026 (CBDebug; ISIC trap sets) | yes\* (0.498 ± 0.110 vs 0.580 ± 0.116; within the paper's SD) | 1 | all four arms beat it on its own test | 0.715 vs 0.498\*; location 0.616\* / 0.511\* vs 0.348 / 0.367 | beaten\*; location inside not significant after Holm (0.145) |
+| P23 Pewton, CMPB 2024 (dark corners; ISIC + Fitzpatrick17k) | yes\* (micro-AUC variant; 5 seeds vs single published runs) | 1 | DINOv2 variant and U-MtE beat it | AUROC 0.807 vs 0.700\*; location 0.777 / 0.693 vs 0.526 / 0.462\* | beaten\* |
+| P26 Yan, Nat. Med. 2025 (PanDerm; BCN20000 9-class probe) | yes\* (W-F1 0.767, AUROC 0.956, BACC 0.647 inside the CIs; AUPR only with weighted averaging, 0.842 vs 0.846; their code gives 0.751) | 1 | variants: not beaten | W-F1 0.814 vs 0.767\*; lesion-disjoint split: 3 of 4 metrics better, W-F1 not significant; location 0.892 / 0.854 vs 0.520 / 0.377\* | final arm beaten\*; **released split leaks lesions (90.4 % of test images)** |
+| P27 PAD-UFES-20 (PanDerm probe; dataset unseen in development) | — | confirmatory\* | — | W-F1 0.710 vs 0.683, AUROC 0.900 vs 0.900: no significant difference; location 0.832 / 0.828 vs 0.567 / 0.546\* | own test: no significant difference; location: beaten\* |
+| **Phase 5 (thyroid TN3K calipers; Trap A inside the ROI)** | — | **confirmatory** | **DINOv2 + mask_cmc 0.716, arm d 0.690 vs ISNet 0.561, RR-ClArC 0.467** | DINOv2 adaptation 0.600 vs ISNet 0.561 (n.s.) | **beaten: 4 / 4 registered comparisons** |
+
+**Caveats that travel with these labels.** P6's bias-1 pass is inside 0.05 by less than the ±0.005 digitisation uncertainty
+and would not pass 0.03; P6 had no registered clean condition (arm b 0.02–0.04 AUROC below EPVT on `test_bias_0_1`). P8: the
+published numbers may carry DISC's shared-cache bug (A37); P6: the released EPVT mixup pairing differs from the paper (A36).
+P11: 50-image test sets per group, so only large differences can be significant. v7L was developed adaptively on PanDerm,
+CBDebug and earlier test results (9 arms over 8 rounds; Bonferroni over 9); Pewton, EPVT, PAD-UFES-20 and DCSM are
+out-of-sample for it. With the competitors' own (weaker) encoders, v7L's inside-the-lesion robustness held only for BioMedCLIP
+(`docs/V7L_ENCODER_FOLLOWUP.md`). Several heads chose a C at the edge of their registered grid (reported per section).
+Screens P12–P12e (A63–A67) found no further eligible target; P12c (pattern-CAV) was withdrawn before any number.
 
 ## Arm v7L summary (branch `claude/arm-v3`, 2026-12-10)
 v7L = frozen encoder, [lesion-masked full frame ‖ ring zoom around the lesion box], last-4-block CLS + mean patch token, 8-way
@@ -42,11 +60,11 @@ Location test = the thesis disc (12 % of width) outside / inside the lesion, cor
 **Main arm (PanDerm-Large encoder) vs each paper's method** — per-paper sections below give CIs and files:
 | paper | own test | location: disc outside | location: disc inside |
 |---|---|---|---|
-| P26 PanDerm (BCN20000) | their split: all 4 metrics better (W-F1 0.814 vs 0.767), above every paper CI; lesion-disjoint: BACC / AUROC / AUPR better, W-F1 tied | 0.892 vs 0.520, beaten | 0.854 vs 0.377, beaten |
+| P26 PanDerm (BCN20000) | their split: all 4 metrics better (W-F1 0.814 vs 0.767), above every paper CI; lesion-disjoint: BACC / AUROC / AUPR better, W-F1 no significant difference | 0.892 vs 0.520, beaten | 0.854 vs 0.377, beaten |
 | P16 CBDebug | 0.715 vs 0.498, beaten | 0.616 vs 0.348, beaten | 0.511 vs 0.367 (raw p 0.036, Holm 0.145) |
 | P23 Pewton | AUROC 0.807 vs 0.700, accuracy and macro-F1 also, all and large DCA, beaten | 0.777 vs 0.526, beaten | 0.693 vs 0.462, beaten |
 | P6 EPVT | bias 1 0.780 vs 0.696, bias 0.9 0.818 vs 0.775, beaten | 0.725 vs 0.422, beaten | 0.577 vs 0.367, beaten |
-| P27 PAD-UFES-20 (confirmatory, registered before download) | tied (W-F1 0.710 vs 0.683, AUROC 0.900 vs 0.900), no metric worse | 0.832 vs 0.567, beaten | 0.828 vs 0.546, beaten |
+| P27 PAD-UFES-20 (confirmatory, registered before download) | no significant difference (W-F1 0.710 vs 0.683, AUROC 0.900 vs 0.900), no metric worse | 0.832 vs 0.567, beaten | 0.828 vs 0.546, beaten |
 
 **Comparator-encoder follow-up** (`docs/V7L_ENCODER_FOLLOWUP.md`; v7L on each competitor's own frozen encoder): own tests beaten for
 CBDebug (BioMedCLIP 0.721 vs 0.498), Pewton (InceptionResNetV2 0.756 vs 0.700) and EPVT (ViT-B/16 0.756 / 0.815 vs 0.697 / 0.779);
@@ -55,7 +73,7 @@ disc outside beaten for all three; **disc inside beaten only with BioMedCLIP on 
 outside 0.751 vs 0.673, neither significant after Holm. P7 RR-ClArC (invisible whole-image trigger, not localised): v7L loses on
 attacked accuracy (ResNet-18 0.649, PanDerm 0.373 vs 0.713).
 
-**Reading.** With the PanDerm encoder v7L beats every skin competitor on its own test except PAD-UFES-20 (tie) and resists the disc
+**Reading.** With the PanDerm encoder v7L beats every skin competitor on its own test except PAD-UFES-20 (no significant difference) and resists the disc
 outside the lesion everywhere and inside the lesion on 4 of 5 skin benchmarks. The inside-the-lesion robustness depends on the encoder:
 with the competitors' weaker encoders it holds only for BioMedCLIP. It does not help against a whole-image trigger (P7), which no ROI
 method targets.
@@ -803,7 +821,7 @@ mask_cmc keeps the reversed-test AUROC — the thesis' in-ROI result, now inside
 test: outside 0.777 vs 0.526 (+0.251 [0.153, 0.347]), **inside 0.693 vs 0.462 (+0.231 [0.140, 0.326])**, both Holm 0.0003 →
 **beaten in both positions**; inside the lesion ROI masking alone (0.379) and U-MtE (0.370) collapse, v7L does not.
 
-## P26 — Yan et al., Nature Medicine 2025 (PanDerm; BCN20000 9-class linear probe; natural in-ROI vignetting) — reproduced (weighted-AUPR variant); arm v7L beats it on their benchmark; after fixing the lesion leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 tied
+## P26 — Yan et al., Nature Medicine 2025 (PanDerm; BCN20000 9-class linear probe; natural in-ROI vignetting) — reproduced (weighted-AUPR variant); arm v7L beats it on their benchmark; after fixing the lesion leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC, AUPR), W-F1 no significant difference
 
 Code `scripts/replication/p26_panderm/` (README: registration, every round in order, amendments, run notes); results
 `results/replication/panderm/`. Setting = theirs: released PanDerm-Large weights, their `linear_eval.py`, their released
@@ -847,7 +865,7 @@ last-4-block CLS+mean, D4 TTA, within-class LEACE erasure of the training artifa
 
 **Verdict (v7L):** beats PanDerm on their benchmark (all four metrics significant after Bonferroni over the 9 arms tried; above the
 upper end of every paper CI); after fixing the data leak in their split, never worse and better on 3 of 4 metrics (BACC, AUROC,
-AUPR, all significant after adjustment), W-F1 tied. **Location test** (their split, malignant vs benign, disc; v7L vs their probe refitted on
+AUPR, all significant after adjustment), W-F1 no significant difference. **Location test** (their split, malignant vs benign, disc; v7L vs their probe refitted on
 the disc data): reversed AUROC outside 0.892 vs 0.520 (+0.372 [0.340, 0.404]), inside 0.854 vs 0.377 (+0.478 [0.443, 0.510]); BACC
 and W-F1 also significant (Holm p < 0.001) → **beaten in both positions**; clean AUROC 0.932 / 0.919 vs 0.870 / 0.854.
 
@@ -855,6 +873,6 @@ and W-F1 also significant (Holm p < 0.001) → **beaten in both positions**; cle
 `scripts/replication/p27_padufes/` (README: registration and results); `results/replication/padufes/`. Frozen v7L vs PanDerm-Large's
 linear probe (their code), patient-disjoint 70/15/15 split (seed 0), test scored once on all 2,298 images. An earlier run on 1,505
 images (incomplete download) is kept for reference in `partial_1505/`; nothing was changed between runs.
-**Own test (6 classes): tied** — W-F1 0.710 vs 0.683 (+0.027 [−0.019, 0.073]), BACC 0.613 vs 0.579, AUROC 0.900 vs 0.900, AUPR
+**Own test (6 classes): no significant difference** — W-F1 0.710 vs 0.683 (+0.027 [−0.019, 0.073]), BACC 0.613 vs 0.579, AUROC 0.900 vs 0.900, AUPR
 0.765 vs 0.762; no metric worse. **Location test: beaten in both positions** (Holm p < 0.001): reversed AUROC outside 0.832 vs
 0.567 (+0.265 [0.223, 0.309]), inside 0.828 vs 0.546 (+0.282 [0.238, 0.327]); clean AUROC equal (~0.89).

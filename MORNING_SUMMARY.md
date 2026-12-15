@@ -1,3 +1,6 @@
+> **Archived log (28 September 2026).** One unattended run's report, kept as a record. Current results: `manuscript_bmc/`
+> and `docs/REPLICATION_RESULTS.md`; overview `docs/FINDINGS_OVERVIEW.md`.
+
 # Morning summary — unattended run of 2026-09-28
 
 **Push: succeeded.** Everything is on branch `stages-and-final-runs` (not `main`); no force-push, no history rewritten.

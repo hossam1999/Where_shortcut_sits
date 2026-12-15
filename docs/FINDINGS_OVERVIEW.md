@@ -1,4 +1,44 @@
-# Findings overview (living document; updated 2026-09-27)
+# Findings overview (updated 2026-12-15)
+
+The current, complete account is the manuscript (`manuscript_bmc/manuscript.pdf`, Additional file 1) and the audit
+results (`docs/REPLICATION_RESULTS.md`). This page summarises them; sections 1 onward are the September 2026 record of the
+earlier rounds, kept unchanged.
+
+## Current summary
+
+**1. Location law (four cohorts).** ROI masking provided less protection when the artifact lay inside the ROI than when it
+lay outside: the outside-versus-inside difference in its benefit was +0.15 to +0.38 reversed-test AUROC (dermoscopic hair,
+thyroid and ovarian calipers, capsule debris; all Holm-significant). Inside the ROI masking still helped in three cohorts,
+much less, and harmed with real hair. Real-artifact transplants and covariate-matched traps agree; the neutral-paste
+control cannot separate the artifact from the paste edge in ovary and capsule.
+
+**2. Patient-level harm.** On the unaltered official TN3K test split, masking changed overall AUROC by −0.004 but lowered
+sensitivity for malignant nodules carrying a caliper from 0.744 to 0.223 (patient identifiers are not released, so patient
+separation could not be verified).
+
+**3. The failure holds inside published methods' own settings.** Masking alone, artifact outside → inside: CBDebug trap
+sets 0.577 → 0.227; Pewton et al. 0.799 → 0.379; SilverLining's letters moved onto the lungs 0.990 → 0.511; CheXpert
+drain (inside the lungs by nature): lung masking 0.301 below the unmasked model 0.387.
+
+**4. Audit of fourteen published methods.** Reproduced: EPVT, RR-ClArC (AAAI 2024), DCSM (MICCAI 2026 MLMI), and CBDebug,
+Pewton et al. and PanDerm under documented variants (\*). Preliminary: Viviano et al. (one seed). Not reproduced: RR-ClArC
+(2025), ISNet, Saab et al., R2R, DISC, PLDG and SilverLining (the last two also as calibrated re-implementations from their
+papers). Concrete causes found in released code for several failures; PanDerm's released BCN20000 split leaks lesions
+(90.4 % of test images).
+
+**5. What protects inside the ROI: within-class methods.** The class-conditional constraint improved on masking alone in
+every in-ROI trap but did not dominate masking (40 of 42 registered components). Our registered variants outperformed EPVT
+(and phase 5's ISNet and RR-ClArC on thyroid calipers) and did not beat RR-ClArC (2024), PanDerm's probe or DCSM. The final
+arm (frozen PanDerm encoder, lesion-masked and lesion-zoom views, within-class LEACE erasure of artifact flags)
+outperformed\* EPVT, CBDebug, Pewton et al. and PanDerm on their own tests and in location tests, showed no significant
+difference from PanDerm's probe on the unseen PAD-UFES-20 own test, and did not beat DCSM (0.858 vs 0.885, n.s.) or a
+whole-image trigger. Its inside-the-lesion robustness depends on the encoder.
+
+\* = needs the author's statement in the manuscript (metric variant, post-hoc choice or adaptive development).
+
+---
+
+# September 2026 record (earlier rounds; unchanged)
 
 Every number below is from a pre-registered analysis (docs/PREREGISTRATION_*.md) with 95 % hierarchical paired
 bootstrap CIs; full tables in results/CROSS_COHORT.md and results/SUMMARY.md. "Hard test" = shortcut-reversed

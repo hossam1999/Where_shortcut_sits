@@ -1,27 +1,32 @@
 # Where the Shortcut Sits
 
 **Masking cannot remove what is inside the region of interest.** This repository contains everything behind the
-paper (`paper/main.pdf`, supplement `paper/supplement.pdf`): data preparation, pre-registered experiments,
-statistics, figures and a backbone-agnostic tool.
+manuscript submitted to BMC Medical Imaging (`manuscript_bmc/manuscript.pdf`, Additional file 1
+`manuscript_bmc/additional_file_1.pdf`): data preparation, pre-registered experiments, the audit of fourteen published
+mitigation methods, statistics, figures and a backbone-agnostic tool. Earlier versions (`paper/`, `paper_neurips/`,
+`report/`) are kept as archives and do not contain the audit or the final arm.
 
-Main findings (details: `docs/FINDINGS_OVERVIEW.md`, second review: `docs/REVIEW2_RESPONSE.md`; all numbers are 95 %
-hierarchical-bootstrap CIs):
-- **Location law.** ROI masking removes an out-of-ROI shortcut but leaves an in-ROI one largely intact, in four
-  diseases / three modalities (dermoscopic hair, thyroid and ovarian sonographer calipers, capsule-endoscopy debris):
-  crossover +0.15 to +0.37 reversed-test AUROC, all Holm-significant.
-- **Causal, not population differences.** Pasting the *same* real artifact inside or outside the ROI of the *same*
-  images (real-artifact transplant) gives location interactions of +0.25 (hair), +0.28 (thyroid), +0.07 (ovary) and
-  +0.50 (capsule), all Holm-significant; with real hair and debris inside the ROI masking harms (−0.075, −0.175).
-  Covariate-matched traps agree. The law replicates across encoder families, sizes, fine-tuning and zero-shot VLM scores.
+Main findings (numbers: 95 % hierarchical / crossed bootstrap CIs; full results `docs/REPLICATION_RESULTS.md`; overview
+`docs/FINDINGS_OVERVIEW.md`):
+- **Location law.** In four cohorts (dermoscopic hair, thyroid and ovarian sonographer calipers, capsule-endoscopy debris)
+  ROI masking provided less protection when the artifact lay inside the ROI than outside it: the outside-versus-inside
+  difference in its benefit was +0.15 to +0.38 reversed-test AUROC, all Holm-significant. Inside the ROI masking still
+  helped in three cohorts, much less, and harmed with real hair.
+- **Patient-level harm.** On the unaltered official TN3K test split masking changed overall AUROC by −0.004 but lowered
+  sensitivity for malignant nodules carrying a caliper from 0.744 to 0.223.
+- **Inside other papers' settings.** Moving the artifact into the lesion (or lungs) made masking collapse in CBDebug's
+  trap sets (0.577 → 0.227), Pewton et al.'s setting (0.799 → 0.379) and SilverLining's benchmark (0.990 → 0.511); on
+  CheXpert, where the drain lies inside the lungs, lung masking scored below the unmasked model (0.301 vs 0.387).
+- **Audit of fourteen papers.** Six reproduced (three under documented metric variants), one only preliminarily, seven
+  did not, including PLDG (IEEE TMI 2025) and SilverLining (WACV 2026) also as calibrated re-implementations; PanDerm's
+  released BCN20000 split leaks lesions (90.4 % of test images).
+- **What protects inside the ROI.** Within-class constraints: our class-conditional constraint improved on masking in
+  every in-ROI trap (it did not dominate masking overall); the final arm (frozen encoder, lesion-masked and lesion-zoom
+  views, within-class LEACE erasure) outperformed several recent methods on their own tests and location tests, showed no
+  significant difference from PanDerm's probe on unseen PAD-UFES-20, and did not beat DCSM (MICCAI 2026 MLMI) or a
+  whole-image trigger. Claims marked with an asterisk in the manuscript carry the author's statement there.
 - **Theory.** A linear-Gaussian model fitted only to each model's clean and correlated AUROC matches held-out
-  reversed-test AUROC (MAE 0.039 vs 0.108 for a symmetry heuristic) and explains when in-ROI masking harms
-  (`docs/THEORY.md`, pre-registered test `docs/PREREGISTRATION_THEORY_PREDICTION.md`).
-- **Clinical consequence.** On the unaltered, patient-disjoint thyroid test split masking lowers AUROC on
-  shortcut-conflicting cases and lowers sensitivity at all five pre-registered operating points, most for malignant
-  nodules carrying a caliper.
-- **What carries the shortcut decides the fix** (distinct overlay / pathology-like / correlate-carried); no remedy
-  transfers uniformly to unaltered data. The annotation-free mask-then-erase tool (U-MtE) is kept as a tool
-  (paper supplement S8).
+  reversed-test AUROC (MAE 0.039) and explains when in-ROI masking harms (`docs/THEORY.md`).
 
 ## Install
 ```bash
@@ -62,6 +67,13 @@ Every method is deterministic given seed and features: the per-dataset `*_univer
 analysis scripts fall back to it when a historical per-ablation folder is absent (identical predictions, verified).
 
 ## Results you will get
+- `manuscript_bmc/` — the submitted manuscript and Additional file 1 (current); `FINAL_SUBMISSION_CHECK.md` lists the
+  open author items.
+- `docs/REPLICATION_RESULTS.md` — the audit: summary table for all fourteen papers, then one section per paper (gate,
+  comparison, location test, files); `results/replication/<paper>/` holds the per-image scores and tables;
+  `results/replication/GATES_TOLERANCE.md` the unrounded reproduction gaps.
+- `docs/PREREGISTRATION_REPLICATION.md` — audit registrations and amendments A1–A70; `docs/CANDIDATE_SCREEN.md` — every
+  paper screened and why it was or was not audited; `docs/V7L_ENCODER_FOLLOWUP.md` — the final arm on competitors' encoders.
 - `results/SUMMARY.md` — pilot replication (73/88 numbers matched; 12 same sign and significance; 3 differ).
 - `results/PRIMARY_CLAIMS.md` — Holm-corrected primary family (12/16 supported).
 - `results/CROSS_COHORT.md`, `paper/tables/main_inroi.tex` — every arm × cohort × backbone.
@@ -75,12 +87,13 @@ analysis scripts fall back to it when a historical per-ablation folder is absent
   (11/12 unchanged).
 - `results/natural/clinical_metrics.csv`, `paper/tables/natural_clinical.tex` — AUPRC, Brier, ECE, sensitivity /
   specificity on the unaltered test sets.
-- `paper_neurips/main.pdf` — earlier U-MtE-centred version in NeurIPS 2025 format (not revised after the second review;
-  `paper/` is the current manuscript).
-- `report/full/full_report.pdf` — **complete standalone research record** (pilot → submission): every stage's design,
+- `paper/main.pdf`, `paper_neurips/main.pdf` — earlier versions (journal draft of November 2026; U-MtE-centred NeurIPS
+  format), archived; `manuscript_bmc/` is the current manuscript.
+- `report/full/full_report.pdf` — standalone research record up to November 2026 (no audit papers after P8, no final arm): every stage's design,
   data, seeds, leakage assessment, results, figures, real images, conclusions, the external review, and every
   pre-registration/audit document verbatim (`make report_full`).
-- `report/report.pdf` — full plain-language project report with real example images of every dataset and all plots.
+- `report/report.pdf` — plain-language project report with real example images of every dataset and all plots; its
+  replication chapter is updated to December 2026.
 
 ## Use the methods on your own data (any backbone, any artifact)
 **U-MtE** (images + ROI masks only):

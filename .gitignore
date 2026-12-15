@@ -64,3 +64,5 @@ manuscript_bmc/*.fdb_latexmk
 manuscript_bmc/*.fls
 manuscript_bmc/*.out
 manuscript_bmc/*.blg
+report/*.fdb_latexmk
+report/*.fls

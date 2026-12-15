@@ -1,7 +1,55 @@
 # Final submission check: BMC Medical Imaging (Research article)
 
-Manuscript: `manuscript_bmc/manuscript.tex` → `manuscript_bmc/manuscript.pdf` (21 pages, double-spaced, line-numbered).
-Branch: `claude/festive-bohr-95evo5`. Editorial pass: 2026-11-22.
+Manuscript: `manuscript_bmc/manuscript.tex` → `manuscript_bmc/manuscript.pdf` (24 pages, double-spaced, line-numbered) and
+`manuscript_bmc/additional_file_1.tex` → `additional_file_1.pdf` (5 pages). Branch: `claude/festive-bohr-95evo5`.
+**Current status: 2026-12-15.** Sections 1–8 below are the history of the November passes (superseded where they differ).
+
+## 0. Current status (2026-12-15)
+
+**Scientific content: complete.** The manuscript reports the location law (four cohorts), the thyroid patient-level harm,
+the location tests inside five competitors' settings, the fourteen-paper audit, the calibrated re-implementations of PLDG and
+SilverLining, and the final arm (v7L) including its PAD-UFES-20 confirmatory test and the DCSM comparison (A70). No further
+experiment is needed for the central finding. Both PDFs build with no errors, no undefined references and no overfull boxes.
+
+**Structure (restructure of 2026-12-08, reviewer edits 2026-12-12/13):** Background ends with three questions and three
+contributions; Results has five sections, each titled by its finding (Tables 1–4: location law, thyroid harm, location in
+competitors' settings, audit); Discussion interprets only; robustness checks, transplant detail, secondary unaltered-data
+results, the 42-component criterion, the thyroid comparison table, per-paper audit details, calibrated re-implementations and
+the final arm's follow-ups are in Additional file 1.
+
+**Reviewer comments applied:** abstract states that masking gave less protection inside the ROI in all four cohorts
+(0.15–0.38) while still helping in three; neutral-paste caveat for ovary and capsule; TN3K described as the official split
+(patient separation not verifiable); thyroid overall AUROC change −0.004 beside the 0.744 → 0.223 sensitivity drop; audit
+counts stated plainly (six reproduced, one preliminary, seven not reproduced); "tied" replaced by "no statistically significant
+difference"; Conclusions aligned ("provided less protection", "improved on masking alone in every tested in-ROI trap").
+
+### Open items before submission (author)
+
+1. **Asterisk statements (author writes; not drafted here).** 21 asterisks in `manuscript.tex`, at lines 50, 52, 55 (abstract),
+   166, 172 (final arm in Methods), 294, 304 (location results and Table 3), 314 (reproduction counts), 331, 339, 342–344
+   (Table 4), 360, 361, 369, 399 (final-arm results and Discussion). Points they cover:
+   - CBDebug location test with all training flags, chosen after the registered disc-only version failed;
+   - the final arm's information advantage (artifact flags and lesion masks the competitors do not use);
+   - the final arm's adaptive development on PanDerm, CBDebug and earlier test results (9 arms, 8 rounds);
+   - PAD-UFES-20 registration committed together with its results;
+   - PanDerm reproduced only with weighted AUPR (their code: macro 0.751 vs 0.846);
+   - Pewton et al. reproduced only with the micro-AUC variant; CBDebug within the paper's SD;
+   - PLDG "outperformed" refers to the calibrated re-implementation, not the published number.
+2. **Declarations (8 red placeholders):** line 30 author names and affiliation; 444 ethics determination (only a determination
+   actually received); 453 public code and preregistration release URL; 455 competing interests; 457 funding; 459 authors'
+   contributions; 460 final approval by all authors; 461 acknowledgements.
+3. **Public code release:** run `scripts/release/make_code_release.py`, publish, put the URL at line 453; fill the licence
+   placeholder in `scripts/release/PUBLIC_README.md`.
+4. **CheXpert data-use agreement:** confirm that processing on rented cloud GPUs is allowed (A62 placeholder).
+5. **Optional:** the title ("Masking cannot remove what is inside the region of interest") is stronger than the abstract
+   ("provided less protection"); consider "…masking protects less against artifacts inside the region of interest".
+
+### Known weaknesses a reviewer may raise (all disclosed in the manuscript)
+
+EPVT's bias-1 pass is inside 0.05 by less than the figure-reading uncertainty and fails 0.03; the tolerance was widened after
+the first gates; DCSM is not beaten (variants or final arm) on a 50-image test; the final arm's inside-the-lesion robustness
+depends on its encoder and it loses on a whole-image trigger; PAD-UFES-20 shows no significant difference on its own test;
+small CheXpert and PAD test sets; TN3K has no patient IDs.
 
 ## 1. Summary of changes
 
