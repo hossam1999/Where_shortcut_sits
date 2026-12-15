@@ -184,3 +184,7 @@ flags; reported R7(MONET) − R7(human) and R7(MONET) − R0 with lesion-level i
 ### Decision use
 E5–E9 inform the paper's scope and limitations; only E6-H1 and E7 (where reproduced) can add "improved" claims, under their
 own families. The decision table of Part 1 is unchanged and is applied to E1 / E2 only.
+
+### Amendment 2026-12-15 (author; before any Part 2 score)
+The order rule of Part 2 ("only after E0–E4 are pushed") is relaxed as recorded in A71 amendment 2: preparation and runs of
+E5–E9 may run in parallel with E2–E4; E1–E4 keep GPU priority; nothing else changes.
