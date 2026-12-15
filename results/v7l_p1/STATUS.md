@@ -132,3 +132,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 23:49 UTC — **v10 registered** (docs/PREREGISTRATION_V10.md; A72 amendment 3) at the author's request, before any
   confirmation score of any arm (none computed or seen). v10 = lesion-gated attentive probe on frozen PanDerm-Large tokens. Running:
   v8 DINOv2 extraction (last v8 encoder), v9 development (run 2 of 10). Spend US$1.92.
+- 2026-12-16 23:53 UTC — Author: "Start this solution only if V8 and v9 failed." The v10 BCN token extraction (started 23:50)
+  was stopped before writing any output (partial temp file deleted); v10 development not started. v10 is now conditional
+  (PREREGISTRATION_V10.md Amendment 1; A72 amendment 4). Running: v8 DINOv2 extraction, v9 development. Spend US$1.93.

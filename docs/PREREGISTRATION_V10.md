@@ -46,3 +46,13 @@ above 0). v10 uses frozen features like the comparators' linear probes (a probe-
 v10 token extraction and development run in parallel with v8 / v9 where the GPU allows; confirmations in the order v8 / v8L, v9, v10,
 each after its own freeze. Same US$20 cap (P1 + v8 + v9 + v10). No change after a v10 confirmation score exists; deviations are dated
 STATUS lines and appended amendment lines stating whether any confirmation score had been seen.
+
+## Amendment 1 (2026-12-16, author; no v10 token, fit or score exists; no confirmation score of any arm exists or has been seen)
+
+**v10 becomes conditional.** It is developed and confirmed **only if v8 / v8L and v9 have failed**, where an arm has failed unless it
+is "beaten" against **every** reproduced comparator of T1–T3 (PanDerm's probe on T1; both DermLIP probes on T2 and T3) in its own
+confirmation. If v8, v8L or v9 succeeds by that rule, v10 is not run and this is reported. Because v10 would then be developed after
+v8 / v9 confirmation scores exist, everything about v10 stays exactly as fixed above (features, probe, 4-configuration grid, BCN
+validation-only selection, tests, comparators, Holm family); nothing may be adapted to those scores. The gatekeeping order
+(v8 / v8L → v9 → v10) is disclosed with every v10 result. The v10 token extraction that had been started was stopped before it
+wrote any output.

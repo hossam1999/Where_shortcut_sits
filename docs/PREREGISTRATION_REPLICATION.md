@@ -2069,3 +2069,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   lesion-gated attentive probe (EP-style multi-query cross-attention; Psomas et al., ICLR 2026) on frozen PanDerm-Large patch tokens
   of v7's two views, 4-configuration development on BCN20000 validation folds only, is registered in `docs/PREREGISTRATION_V10.md`;
   run whatever the other arms' outcomes, same tests and comparators, own Holm family, same US$20 cap. No ensembling.
+- **A72 amendment 4 (2026-12-16, author; no v10 output and no confirmation score of any arm exists or has been seen):** v10 is run
+  only if v8 / v8L and v9 fail (fail = not "beaten" against every reproduced T1–T3 comparator); its design stays as registered
+  (`docs/PREREGISTRATION_V10.md`, Amendment 1).
