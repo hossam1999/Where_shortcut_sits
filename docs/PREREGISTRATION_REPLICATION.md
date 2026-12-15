@@ -2065,3 +2065,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   v9 exists):** a fallback method v9 (LoRA fine-tuning of PanDerm-Large on v7's two views, 2-configuration development on BCN20000
   validation folds only) is registered in `docs/PREREGISTRATION_V9.md`; it is run whatever v8's outcome, after the v8 / v8L
   confirmation, on the same tests and comparators, with its own Holm family. Same US$20 cap. Nothing in v8 / v8L changes.
+- **A72 amendment 3 (2026-12-16, author's request; no confirmation score of v8 / v8L / v9 / v10 exists or has been seen):** v10, a
+  lesion-gated attentive probe (EP-style multi-query cross-attention; Psomas et al., ICLR 2026) on frozen PanDerm-Large patch tokens
+  of v7's two views, 4-configuration development on BCN20000 validation folds only, is registered in `docs/PREREGISTRATION_V10.md`;
+  run whatever the other arms' outcomes, same tests and comparators, own Holm family, same US$20 cap. No ensembling.

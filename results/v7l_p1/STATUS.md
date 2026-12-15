@@ -129,3 +129,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   logged as development, no selection use; peak GPU 15.4 GB). On the author's instruction in chat ("If it can be run in parallel go
   for it"), **v9 development (2 learning rates × rs0–rs4, train / val folds only) now runs in parallel with the v8 BCN extraction** on
   the same GPU (time-shared; both slow down; neither reads a test fold). Order of confirmations unchanged: v8 / v8L first. Spend US$1.59.
+- 2026-12-16 23:49 UTC — **v10 registered** (docs/PREREGISTRATION_V10.md; A72 amendment 3) at the author's request, before any
+  confirmation score of any arm (none computed or seen). v10 = lesion-gated attentive probe on frozen PanDerm-Large tokens. Running:
+  v8 DINOv2 extraction (last v8 encoder), v9 development (run 2 of 10). Spend US$1.92.
