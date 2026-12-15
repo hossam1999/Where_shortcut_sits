@@ -112,3 +112,11 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   +0.2528 [+0.2266, +0.2838] → improved. Clean-test AUROC beside: R7_df 0.8390, R0 0.8495, R5_df 0.8707 (R5's validation chose
   mask_cmc off in every fold, so R5_d = R5_df = R4). Outputs: e2_scores.csv.gz, e2_comparison.csv, e2_arms.csv, e2_data.json,
   e2_summary.md; chosen.csv / flags_used.csv updated with E2 rows. Part 2 extractions now running (GPU); spend US$1.46.
+- 2026-12-15 21:32 UTC — **A72 amendment 1 received** (2b03cb3; no v8 fit, no confirmation score, no results/v8 file exists).
+  Paused at 21:30: the E9 budget jobs (budget1 at 3 of 75 iterations, budget2 at 4) are suspended with SIGSTOP (resumable, state kept);
+  the Part 2 chain (chain3c) and the queued v8 chain (chain4) are stopped. Not yet run and now paused: e5 feats / run, e6 feats, e8,
+  e9 maskfeat / mask / budget_summary / calib. Still running: `evaluate.py prep` of P27 (PAD-UFES-20 masks and disc placements),
+  because the v8 / v8L PAD location re-run needs it; no scoring. New order (chain5): v8 BCN extraction (PanDerm whole / wide, DermLIP
+  PanDerm-B ×4 views, DINOv2-L ×4 views) → v8 development (55 configurations, train / val folds only) → selection → freeze and push
+  → confirmation extractions (HAM, PAD, location renders; competitor gates) → one scoring of T1–T5 for v8 / v8L and the location
+  tests → docs/V8_RESULTS.md → report before resuming Part 2. Spend US$1.49.
