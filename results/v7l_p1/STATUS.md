@@ -125,3 +125,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   v8 is frozen and before any confirmation score of any arm (none exists). v9 = LoRA fine-tuning of PanDerm-Large on v7's views,
   developed on BCN validation folds only, run whatever v8's outcome, after the v8 / v8L confirmation. v8 BCN extraction running
   (PanDerm whole / wide). Spend US$1.56.
+- 2026-12-15 22:01 UTC — v9 code (scripts/replication/v8/v9.py) smoke-tested on 320 BCN training images for 2 epochs (code / speed check only; not
+  logged as development, no selection use; peak GPU 15.4 GB). On the author's instruction in chat ("If it can be run in parallel go
+  for it"), **v9 development (2 learning rates × rs0–rs4, train / val folds only) now runs in parallel with the v8 BCN extraction** on
+  the same GPU (time-shared; both slow down; neither reads a test fold). Order of confirmations unchanged: v8 / v8L first. Spend US$1.59.
