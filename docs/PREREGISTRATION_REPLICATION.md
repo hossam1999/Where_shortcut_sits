@@ -2053,3 +2053,8 @@ the BMC manuscript (2026-12-15).
 - **A71 amendment (2026-12-15 18:35 UTC, P1 machine; author's suggestion; no E7 run or score exists):** E7 uses the HAM10000 /
   PAD-UFES-20 linear-probe splits of the same group's DermFM-Zero benchmark (Derm1M's archive returns 404); details, checksums and the
   evidence that they reproduce Derm1M Table 3 in `results/v7l_p1/STATUS.md`. Nothing else in E7 changes.
+
+**A72 (2026-12-15; author's decision; no E6 / E7 score of our arms exists, checked at aecc108).** A new method, v8, is developed on
+BCN20000 validation folds only and frozen before confirmation on HAM10000 (PanDerm's linear probe, Nature Medicine 2025) and on
+DermLIP's HAM10000 / PAD-UFES-20 splits (ICCV 2025): `docs/PREREGISTRATION_V8.md`. The E6 / E7 scoring of our arms is held until v8
+is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
