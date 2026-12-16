@@ -2095,3 +2095,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   score):** v11 registered (`docs/PREREGISTRATION_V11.md`, sha256 prefix 7085f7ad4c65) before any v11 fit: whole-image DermLIP ViT-B/16 block +
   v8 local block, one fused L-BFGS softmax head (arm A primary; controls G, L, P+L, A-small, view ablations; B mask stability and
   C location consistency secondary). Runs in parallel with v10 / v12 (am. 8).
+- **Correction (2026-12-16 11:35 UTC):** the clock times written in A72 amendments 6–9 ("~12:00", "~12:40", "~13:00", "~13:45") were
+  estimates and are wrong; those four entries were made between 11:15 and 11:35 UTC (git commit times are authoritative). Their order
+  and content are unchanged.

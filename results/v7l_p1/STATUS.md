@@ -176,3 +176,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 
 - 2026-12-16 13:00 UTC — Author decision (A72 am. 8): run everything in parallel, no waiting. v10 continues (development); v11
   (author's design) and v12 (per-task multi-encoder probe) start now, each frozen before its own confirmation scores.
+
+- 2026-12-16 11:35 UTC — Correction: the times written in the preceding entries "12:00", "12:40", "13:00", "13:45" were estimates and
+  are wrong; those entries were made between 11:15 and 11:35 UTC (see git commit times). Content and order unchanged.
