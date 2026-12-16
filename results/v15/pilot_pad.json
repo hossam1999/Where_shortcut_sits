@@ -1,0 +1,24 @@
+{
+ "base_val": {
+  "correct": 275,
+  "acc": 0.7994186046511628,
+  "nll": 0.5441362506701368,
+  "macro_f1": 0.7391223265624616
+ },
+ "selected": {
+  "test": "T3",
+  "gamma": 0.5,
+  "C": 1.0,
+  "correct": 277,
+  "acc": 0.8052325581395349,
+  "nll": 0.5372021596170253,
+  "macro_f1": 0.7616305107901747,
+  "converged": true,
+  "n_iter": 63,
+  "seconds": 6,
+  "rank": 1
+ },
+ "screen1_pass": false,
+ "need_correct": 279,
+ "pass": false
+}
