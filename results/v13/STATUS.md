@@ -23,3 +23,6 @@
     NaN metrics. It was fixed (K from the labels) and re-run on the same saved predictions, with no new fit. The first marker is
     kept as overlap.started.bugged_run_1.
   - PAD patient-disjoint assessment and T1/T4/T5 not yet run. Spend US$4.83.
+
+- 2026-12-16 15:57 UTC — author's decision: the PAD patient-disjoint check (v13 §6.5(a), v14 §5) runs only once a winning
+  solution exists; it stays unrun until then.
