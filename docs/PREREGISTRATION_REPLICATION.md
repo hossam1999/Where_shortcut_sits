@@ -2117,3 +2117,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 14 (2026-12-16 17:00 UTC, author):** v16 primary criterion = beat the published probes (Open, DermLIP ViT-B/16, PanDerm-B) on HAM
   T2, PAD T3 and PAD patient-disjoint. Holm over 9 cells. The 57-cell family is secondary. Recorded during v16 scoring, before any
   v16 test or held-out result was seen. Analysis-only change; no refit.
+- **A72 amendment 15 (2026-12-16 17:01 UTC, author):** the same "beat the papers" rule (Open, DermLIP ViT-B/16, PanDerm-B × HAM T2, PAD T3, PAD
+  patient-disjoint; Holm-9 per solution) applies to v16 and to every previous solution. Solutions without a patient-disjoint run
+  cannot qualify. Recorded before any v16 result was seen.

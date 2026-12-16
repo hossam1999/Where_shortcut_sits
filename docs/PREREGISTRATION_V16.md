@@ -152,3 +152,19 @@ cell's verdict reported.
 
 Timing: scoring started 16:53 UTC. When this amendment was written, the score log held only fit diagnostics (no accuracy, no
 comparison), and no results file existed.
+
+## Amendment 2 (2026-12-16 17:01 UTC, author instruction; still no v16 test or held-out result seen)
+
+The author wrote: "treat v16 and the previous solution same rules".
+
+**Same rule for every solution.** Amendment 1's rule is applied to each solution separately: beat DermFM-Zero-Open, DermLIP ViT-B/16
+and DermLIP PanDerm-B on HAM T2, PAD T3 and PAD patient-disjoint. Each solution has its own Holm family over its 9 cells.
+
+**Solutions with all three evaluations in this run** (each refitted on the same grouped folds): V16, V14, V13-A, G+L tuned, G+L @A
+and G. v16's ablations and the shuffled control are also computed and labelled descriptive.
+
+**Older versions** (v8, v8L, v9, v11 arms, other v13 / v14 controls) have E7 predictions only and no patient-disjoint run, so they
+cannot qualify. Their 6 E7 cells are reported.
+
+v14's and v13's earlier E7 families keep their original scope; this is the new common rule. It is an analysis-only change: no
+refit, and no change to predictions, folds or settings.

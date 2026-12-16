@@ -25,3 +25,7 @@
     A72 am. 14).
   - No v16 test or held-out score had been seen: scoring is running and its log held only fit diagnostics.
   - Analysis only; predictions, folds and settings are unchanged.
+- 2026-12-16 17:01 UTC — **deviation note 2 (author: "treat v16 and the previous solution same rules").**
+  - The paper rule (Holm-9 per solution) is applied to V16, V14, V13-A, G+L, G+L @A and G, all refitted in this run's grouped folds.
+  - Older E7-only versions cannot qualify.
+  - No v16 test or held-out score seen. Analysis only.

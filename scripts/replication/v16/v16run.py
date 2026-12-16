@@ -230,29 +230,46 @@ def analyse(preds, R):
 
 
 PAPERS = ("Open", "DermLIP_ViT", "DermLIP_PanDerm")
+SOLUTIONS = ("V16", "V14", "V13_A", "GL", "GL_at_A", "G")
 
 
 def papers():
-    """Author amendment (2026-12-16 17:00 UTC, before any v16 test or held-out result was seen): success = v16 beats the published
-    probes (DermFM-Zero-Open, DermLIP ViT-B/16, DermLIP PanDerm-B) on all three evaluations; Holm over these 9 cells. Analysis of the
-    saved one-time predictions only; no refit."""
+    """Author amendments 1-2 (2026-12-16 ~17:00 UTC, before any v16 test or held-out result was seen): a solution succeeds if it beats
+    the published probes (DermFM-Zero-Open, DermLIP ViT-B/16, DermLIP PanDerm-B) on all three evaluations, Holm over its own 9 cells.
+    The same rule is applied to v16 and to every previous solution that has all three evaluations in this run (each refitted on the
+    same grouped folds).  Older versions with E7 predictions only cannot qualify (no patient-disjoint run); their 6 E7 cells are
+    reported.  Analysis of the saved one-time predictions only; no refit."""
     out = RES / "papers.csv"
     if out.exists(): sys.exit("refusing: papers.csv exists")
     assert (MARK / "all.predictions_saved").exists()
-    S = pd.read_csv(RES / "scores.csv.gz"); rows = []
+    S = pd.read_csv(RES / "scores.csv.gz"); rows = []; arms = sorted(set(S.arm) - set(PAPERS))
     for pr_ in ("HAM", "PAD", "PAD_grouped"):
-        s = S[S.protocol == pr_]; K = 7 if pr_ == "HAM" else 6; base = s[s.arm == "V16"].set_index("image")
-        y = base.label.to_numpy(); P_ = {}
-        for a in ("V16",) + PAPERS:
+        s = S[S.protocol == pr_]; K = 7 if pr_ == "HAM" else 6; base = s[s.arm == "V16"].set_index("image"); y = base.label.to_numpy()
+        def P_of(a):
             t = s[s.arm == a].set_index("image").loc[base.index]; assert (t.label.to_numpy() == y).all() and (t.fold.to_numpy() == base.fold.to_numpy()).all()
-            P_[a] = t[[f"p{c}" for c in range(K)]].to_numpy()
-        for r in CV.compare(y, base.group.astype(str).to_numpy(), P_, folds=base.fold.to_numpy().astype(int) if pr_ == "PAD_grouped" else None):
-            rows.append(dict(r, protocol=pr_))
-    J = pd.DataFrame(rows); o = np.argsort(J.p.to_numpy(), kind="stable"); adj = np.empty(len(J)); run = 0.0
-    for i, ix in enumerate(o): run = max(run, min(1.0, J.p.iloc[ix] * (len(J) - i))); adj[ix] = run
-    J["p_holm"] = adj; J["beaten"] = (J.delta > 0) & (J.p_holm < 0.05); J.to_csv(out, index=False)
-    print(J[["protocol", "comparator", "v16_acc", "reference_acc", "fixes", "breaks", "delta", "low", "high", "p", "p_holm", "beaten"]].round(4).to_string(), flush=True)
-    print("V16_PAPERS_ALL_BEATEN" if J.beaten.all() else "V16_PAPERS_NOT_ALL_BEATEN", {p: f"{int(J[J.protocol == p].beaten.sum())}/3" for p in ("HAM", "PAD", "PAD_grouped")}, flush=True)
+            return t[[f"p{c}" for c in range(K)]].to_numpy()
+        ref = {a: P_of(a) for a in PAPERS}
+        for cand in arms:
+            if cand not in set(s.arm): continue
+            for r in CV.compare(y, base.group.astype(str).to_numpy(), {"V16": P_of(cand), **ref},
+                                folds=base.fold.to_numpy().astype(int) if pr_ == "PAD_grouped" else None):
+                r = dict(r, protocol=pr_, solution=cand); r["solution_acc"] = r.pop("v16_acc"); rows.append(r)
+    J = pd.DataFrame(rows); J["p_holm"] = np.nan
+    for cand, g in J.groupby("solution"):
+        o = g.index[np.argsort(g.p.to_numpy(), kind="stable")]; run = 0.0
+        for i, ix in enumerate(o): run = max(run, min(1.0, J.p[ix] * (len(g) - i))); J.loc[ix, "p_holm"] = run
+    J["beaten"] = (J.delta > 0) & (J.p_holm < 0.05); J.to_csv(out, index=False)
+    summ = []
+    for cand, g in J.groupby("solution"):
+        full = set(g.protocol) == {"HAM", "PAD", "PAD_grouped"}
+        summ.append({"solution": cand, "cells": len(g), "beaten": int(g.beaten.sum()), "has_all_three_evaluations": full,
+                     "verdict": "ALL_BEATEN" if full and g.beaten.all() else ("NOT_ALL_BEATEN" if full else "CANNOT_QUALIFY (no patient-disjoint run)"),
+                     **{f"{p}_beaten": f"{int(g[g.protocol == p].beaten.sum())}/{int((g.protocol == p).sum())}" for p in ("HAM", "PAD", "PAD_grouped")}})
+    Sm = pd.DataFrame(summ); Sm.to_csv(RES / "papers_summary.csv", index=False)
+    print(J[J.solution.isin(SOLUTIONS)][["solution", "protocol", "comparator", "solution_acc", "reference_acc", "fixes", "breaks", "delta", "low", "high", "p", "p_holm", "beaten"]].round(4).to_string(), flush=True)
+    print(Sm.to_string(), flush=True)
+    v = Sm.set_index("solution").verdict
+    print("V16_PAPERS_ALL_BEATEN" if v["V16"] == "ALL_BEATEN" else "V16_PAPERS_NOT_ALL_BEATEN", "| solutions meeting the rule:", list(v[v == "ALL_BEATEN"].index), flush=True)
 
 
 if __name__ == "__main__":
