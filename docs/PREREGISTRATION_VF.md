@@ -62,3 +62,12 @@ lists every version v8–v23 and vF with all its test results, the order in whic
 
 Same machine; cap for everything since P1 **US$25**. Each Step 3 test set is scored once. No change after a Step 3 score exists;
 deviations are dated lines in A73 stating what had been seen.
+
+## Amendment 1 (2026-12-16, author; before any Step 3 dataset is chosen or scored; no `results/final/` file exists)
+
+**Primary claim = image only.** In Step 3, the confirmation model for every dataset is **vF-img** (vF without the metadata block M),
+compared with the papers' image-only probes; the "beaten" verdicts and the Holm family of Step 3 use vF-img only. **vF (image +
+metadata)** is secondary: run only on Step 3 datasets that provide metadata, compared with probe + M (Step 1a design), Holm over its
+own family, and always labelled "image + metadata vs probe + metadata". Step 1 and Step 2 are unchanged; vF-img is frozen together
+with vF before any Step 3 score.
+

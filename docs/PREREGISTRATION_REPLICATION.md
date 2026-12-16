@@ -2135,3 +2135,5 @@ T2 / PAD-UFES-20 T3 (and PAD patient-disjoint folds) are development results bec
 Step 1 adds metadata-matched baselines (probe + metadata) and location tests for v19 / v23; Step 2 fixes the final method vF
 (v23 + lesion block + within-class LEACE always on); Step 3 confirms vF once on untouched datasets from PanDerm's benchmark archive,
 chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap since P1: US$25.
+- **A73 amendment 1 (2026-12-16, author; no Step 3 dataset chosen or scored):** Step 3's primary claim is image only (vF-img vs the
+  papers' image-only probes); vF (image + metadata) is secondary, only vs probe + metadata, in its own Holm family.
