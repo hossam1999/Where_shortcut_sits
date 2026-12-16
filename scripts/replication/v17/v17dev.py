@@ -75,7 +75,16 @@ def blocks_for(spec, D, rows, view):
     if spec.get("P"): out.append(D["P"][rows])
     if spec.get("M"): out.append(meta(D)[rows])
     for c in spec.get("pdl", []): out.append(pdl(D)[rows, c].astype(np.float64))
+    for sc_, l_ in spec.get("hires", []): out.append(scale(D, sc_)[rows][:, li(l_)].astype(np.float64))
+    for r_, b_ in spec.get("les", []): out.append(les(D)[rows, r_, b_].astype(np.float64))   # (region 0 lesion / 1 surroundings, block idx 0..3 = 15,18,21,24n)
     return out
+
+
+def les(D):
+    if "LES" not in D:
+        z = np.load(Path("/workspace/data/v21") / f"{D['tag']}.npz"); pos = {k: i for i, k in enumerate(z["keys"])}
+        D["LES"] = z["F"][[pos[k] for k in D["d"].image]].astype(np.float32)
+    return D["LES"]
 
 
 def pdl(D):
@@ -91,6 +100,8 @@ def weights(spec):
     if spec.get("P"): w.append(spec.get("pw", 1.0))
     if spec.get("M"): w.append(spec.get("mw", 1.0))
     w += [spec.get("pdlw", 1.0)] * len(spec.get("pdl", []))
+    w += [spec.get("lesw", 1.0)] * len(spec.get("les", []))
+    w += [spec.get("hiw", 1.0)] * len(spec.get("hires", []))
     return w
 
 
@@ -156,6 +167,17 @@ SPECS["PDL"] = dict(layers=[], pdl=[0, 3])
 SPECS["V17_PDL"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, pdl=[0, 3])
 SPECS["V17_PDL05"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, pdl=[0, 3], pdlw=0.5)
 SPECS["V17_PDLall"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, pdl=[0, 1, 2, 3])
+SPECS["V21_les"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, les=[(0, 1), (0, 2), (0, 3)])
+SPECS["V21_les_bg"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, les=[(0, 1), (0, 2), (0, 3), (1, 3)])
+SPECS["V21_les05"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, les=[(0, 1), (0, 2), (0, 3)], lesw=0.5)
+SPECS["V21_lesonly"] = dict(layers=[], les=[(0, 0), (0, 1), (0, 2), (0, 3)])
+SPECS["V21_les_noL"] = dict(layers=[15, 18, 21, "G"], train_view="mean", tta="feat", les=[(0, 1), (0, 2), (0, 3)])
+SPECS["SPEC_all"] = dict(layers=[12, 15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, les=[(0, 1), (0, 2), (0, 3), (1, 3)], pdl=[0, 3], pdlw=0.5)
+SPECS["SPEC_v17les"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, les=[(0, 1), (0, 2), (0, 3)])
+SPECS["HI448"] = dict(layers=[], hires=[("512_448", 15), ("512_448", 18), ("512_448", 21), ("512_448", "G")])
+SPECS["HI448_L"] = dict(layers=[], L=True, alpha=0.5, hires=[("512_448", 15), ("512_448", 18), ("512_448", 21), ("512_448", "G")])
+SPECS["V17_HI448"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, hires=[("512_448", 18), ("512_448", 21), ("512_448", "G")])
+SPECS["V17_HI448_05"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, hires=[("512_448", 18), ("512_448", 21), ("512_448", "G")], hiw=0.5)
 SPECS["V17"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5)
 CS = tuple(float(c) for c in __import__("os").environ.get("V17_CS", "0.1,1,10").split(","))
 

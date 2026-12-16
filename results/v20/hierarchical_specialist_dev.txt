@@ -1,0 +1,8 @@
+image base V17 1 1483 | hierarchical with V17 1 1490 fixes 10 breaks 3
+grouped base V17 1 1489 | hierarchical with V17 1 1488 fixes 7 breaks 8
+grouped base V17 1 1489 | hierarchical with SPEC_v17les 1 1473 fixes 11 breaks 27
+image base V17 1 1483 | hierarchical with SPEC_all 1 1493 fixes 40 breaks 30
+image base V17 1 1483 | hierarchical with SPEC_v17les 1 1488 fixes 30 breaks 25
+grouped base V17 1 1489 | hierarchical with SPEC_all 1 1465 fixes 11 breaks 35
+grouped base V17 1 1489 | hierarchical with SPEC_all 3 1457 fixes 19 breaks 51
+image base V17 1 1483 | hierarchical with SPEC_all 3 1483 fixes 44 breaks 44

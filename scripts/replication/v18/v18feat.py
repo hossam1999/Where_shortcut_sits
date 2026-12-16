@@ -37,7 +37,7 @@ def run(name, rs, cr):
     cap = {}
     hooks = [m.visual.trunk.blocks[l - 1].register_forward_hook(lambda mod, i, o, l=l: cap.__setitem__(l, o[:, 1:, :].mean(1))) for l in LAYERS]
     n = len(keys); F = np.zeros((n, len(LAYERS) + 1, 1024), np.float16)
-    dl = torch.utils.data.DataLoader(DS(files, tf), batch_size=16, num_workers=3, pin_memory=True); t0 = time.time()
+    dl = torch.utils.data.DataLoader(DS(files, tf), batch_size=int(os.environ.get("V18_BS", "16")), num_workers=3, pin_memory=True); t0 = time.time()
     with torch.inference_mode():
         for b, (x, ix) in enumerate(dl):
             v = views(x.cuda(non_blocking=True)); bs = v.shape[0]; g, _ = m.visual(v.flatten(0, 1))

@@ -230,3 +230,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 19:34 UTC — v18 (image only) 5 / 6: PAD 379 vs Open 370 (p 0.23). Image-only search continues (fine-tuning next).
 
 - 2026-12-16 19:57 UTC — image-only search after v18 (fine-tuning, ensembles, PanDerm-L, multi-scale, k-NN): no development gain over v17; nothing test-scored (results/v20/STATUS.md).
+
+- 2026-12-16 21:12 UTC — image-only search round 2 (lesion-pooled DermFM-Zero tokens, 448 px, hierarchical specialist, ensembles): no development gain; ceiling ~81–82 % on PAD traced to SCC / BCC / ACK; nothing test-scored.
