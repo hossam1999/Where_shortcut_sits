@@ -7,11 +7,16 @@ import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent / "v13"), str(HERE.parent / "v7l_p1")]
 L = Path("/workspace/data/final/loc")
 probe, pos, which = sys.argv[1:4]; csv = L / f"{pos}_{which}.csv"; tag = f"final_loc_{probe}_{pos}_{which}"
-if probe == "Open":
-    import v13open; res, pred = v13open.their(str(csv), tag)
+import v13open, e7
+od = (v13open.OUT if probe == "Open" else e7.OUT) / tag; done = od / f"{csv.stem}.csv"
+if done.exists() and (od / f"{tag}_results.csv").exists():                 # their run already completed: read its outputs
+    res, pred = pd.read_csv(od / f"{tag}_results.csv").iloc[-1].to_dict(), pd.read_csv(done)
+elif probe == "Open":
+    res, pred = v13open.their(str(csv), tag)
 else:
-    import e7; res, pred = e7.their(probe, str(csv), tag)
-import e7
-t = pd.read_csv(csv); t = t[t.split == "test"]; P = e7.probs_of(pred, [Path(p).name for p in t.image_path])
-pd.DataFrame({"image": [Path(p).stem + ".png" for p in t.image_path], "p1": P[:, 1]}).to_csv(L / f"probe_{probe}_{pos}_{which}.csv", index=False)
+    res, pred = e7.their(probe, str(csv), tag)
+t = pd.read_csv(csv); t = t[t.split == "test"]; names = [Path(p).name for p in t.image_path]
+p = pred.assign(image=pred.filename.astype(str).str.split("/").str[-1]).set_index("image").loc[names]
+p1 = p["probability"].to_numpy() if "probability" in p else p["probability_class_1"].to_numpy()     # binary: their 'probability' = P(class 1)
+pd.DataFrame({"image": names, "p1": p1}).to_csv(L / f"probe_{probe}_{pos}_{which}.csv", index=False)
 print("LOCPROBE_DONE", probe, pos, which, res, flush=True)

@@ -22,7 +22,7 @@ SETS = ("train", "val", "test", "clean")
 
 
 def _npz(f):
-    z = np.load(f); return {k: i for i, k in enumerate(z["keys"])}, z
+    z = np.load(f); z = {k: z[k] for k in z.files}; return {k: i for i, k in enumerate(z["keys"])}, z      # load once (npz members re-read on access)
 
 
 def inputs(v):
@@ -44,7 +44,7 @@ def inputs(v):
     def blk(b):
         if b in cache: return cache[b]
         if b in USE:
-            j = LAYERS.index(b); f = lambda k, n: dfz[k][1]["F"][dfz[k][0][n], :, j].astype(np.float32).mean(0)
+            j = LAYERS.index(b); f = lambda k, n, j=j: dfz[k][1]["F"][dfz[k][0][n], :, j].astype(np.float32).mean(0)
         elif b == "OpenG":
             f = lambda k, n: dfz[k][1]["F"][dfz[k][0][n], 0, -1].astype(np.float32)
         elif b == "L":
