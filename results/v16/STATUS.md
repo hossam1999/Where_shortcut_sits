@@ -8,3 +8,15 @@
   - G+L: 1,169 / 1,493 (78.30 %), macro-F1 0.727, log loss 0.603.
   - 9 fixed, 5 broken. Fold accuracies: V16 vs G+L, see pilot.json.
   - Hyperparameters unchanged.
+- 2026-12-16 16:52 UTC — **one-fold profile** (engineering, non-test rows only):
+  - Setup: trained on the pilot's fold-0 training rows, selected on its held rows, predicted the 344 E7 validation rows.
+  - Timing per grouped fold: official probes 338 s, v13 heads 72 s, v14 inner cross-fit 9 s, v16 + ablations 22 s. So about 7.5 min
+    per fold and about 40 min for the 5 grouped folds.
+  - All plumbing ran: official refits on a custom fold CSV, v13-A selection, v14 inner cross-fit, v16 ablations and shuffle.
+  - Development correct counts on those 344 validation rows:
+    - DermLIP ViT 251, PanDerm 239, Open 263;
+    - G / GL / GL@A 263, V13-A 265, V14 266;
+    - V16 265, consistency only 267, ranking only 263, shuffled 264.
+  - Nothing is changed as a result.
+- Roster check before freeze: 57 locked cells (HAM 24, PAD 25, PAD grouped 8). Every saved E7 prediction loads and aligns.
+  - v10 and v12 have no T2 / T3 predictions at freeze, so they are outside the roster. Any v16 claim over them is blocked.
