@@ -4,7 +4,7 @@ import sys
 import numpy as np
 import v17dev as D
 W = D.W
-f = np.load(W / "dev_folds.npy"); po = np.load(W / "open_dev_oof.npy"); DD = D.data("PAD"); y = DD["y"]
+import os; SFX = os.environ.get("V17_FOLDS", ""); f = np.load(W / f"dev_folds{SFX}.npy"); po = np.load(W / f"open_dev_oof{SFX}.npy"); DD = D.data("PAD"); y = DD["y"]
 print("Open", int((po.argmax(1) == y).sum()), "/", len(y))
 for a in sys.argv[1:]:
     n, C = a.split(":"); p = np.zeros_like(po)

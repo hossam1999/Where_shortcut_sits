@@ -8,3 +8,12 @@
     - v17 1,835 / 2,298 (79.85 %) vs Open 1,775 (+2.6 pt, 138 / 78, p 0.0002); also beats both DermLIP probes.
     - This is the best unseen-patient result of any version (v16 1,801; G 1,810).
   - Spend US$5.43.
+- 2026-12-16 19:12 UTC — further development (non-test rows only; results/v17/dev_log_full.csv):
+  - **E7-like image-level CV** (patients may cross folds, like E7). Open's official probe on these folds: 1,410 / 1,837; on grouped
+    folds: 1,392.
+  - **Image-only levers** add at most about 1 point over v17: k-NN exemplar blend, multi-scale views (224 / 224, 320 / 288),
+    PanDerm whole-image block. Not test-scored.
+  - **Clinical metadata** (PAD-UFES fields; HAM age, sex, site): v17 + M scores 1,554 / 1,551 vs Open 1,392 / 1,410 on identical
+    training rows, and PAD val 297 vs 282.
+  - Drafted as v19 (docs/PREREGISTRATION_V19.md). **Test use is held for the author**, because it changes the comparison class.
+  - Spend US$5.54.
