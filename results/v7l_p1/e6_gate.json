@@ -1,0 +1,19 @@
+{
+ "target_wf1": 0.8252,
+ "target_acc": 0.8306,
+ "their_code_wf1": 0.9225,
+ "their_code_acc": 0.9237,
+ "diff": 0.09729999999999994,
+ "reproduced_0.05": false,
+ "reproduced_0.03": false,
+ "results_csv": [
+  {
+   "Dataset": "HAM_clean",
+   "W_F1": 0.9225,
+   "AUROC": 0.9773,
+   "BACC": 0.7966,
+   "ACC": 0.9237,
+   "AUPR": 0.8782
+  }
+ ]
+}
