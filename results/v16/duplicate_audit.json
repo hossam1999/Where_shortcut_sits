@@ -1,0 +1,7 @@
+{
+ "pad_exact_hash_groups": 16,
+ "pad_near_duplicate_pairs_across_patients_cos098": 0,
+ "pad_suspect_images": 32,
+ "pad_suspect_fraction_of_patients": 0.009468317552804079,
+ "overlap_flagged": 19
+}

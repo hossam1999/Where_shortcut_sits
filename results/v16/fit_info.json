@@ -1,0 +1,164 @@
+{
+ "HAM|GL (v16 solver)": {
+  "repeated": 1380,
+  "informative": 0,
+  "pairs": 0,
+  "iterations": 278
+ },
+ "HAM|consistency only": {
+  "repeated": 1380,
+  "informative": 0,
+  "pairs": 0,
+  "iterations": 294
+ },
+ "HAM|V16": {
+  "repeated": 1380,
+  "informative": 0,
+  "pairs": 0,
+  "iterations": 294
+ },
+ "PAD|GL (v16 solver)": {
+  "repeated": 165,
+  "informative": 98,
+  "pairs": 155,
+  "iterations": 66
+ },
+ "PAD|consistency only": {
+  "repeated": 165,
+  "informative": 98,
+  "pairs": 155,
+  "iterations": 72
+ },
+ "PAD|ranking only": {
+  "repeated": 165,
+  "informative": 98,
+  "pairs": 155,
+  "iterations": 63
+ },
+ "PAD|V16": {
+  "repeated": 165,
+  "informative": 98,
+  "pairs": 155,
+  "iterations": 64
+ },
+ "fold0|GL (v16 solver)": {
+  "repeated": 222,
+  "informative": 107,
+  "pairs": 192,
+  "iterations": 59
+ },
+ "fold0|consistency only": {
+  "repeated": 222,
+  "informative": 107,
+  "pairs": 192,
+  "iterations": 63
+ },
+ "fold0|ranking only": {
+  "repeated": 222,
+  "informative": 107,
+  "pairs": 192,
+  "iterations": 61
+ },
+ "fold0|V16": {
+  "repeated": 222,
+  "informative": 107,
+  "pairs": 192,
+  "iterations": 59
+ },
+ "fold1|GL (v16 solver)": {
+  "repeated": 211,
+  "informative": 104,
+  "pairs": 194,
+  "iterations": 69
+ },
+ "fold1|consistency only": {
+  "repeated": 211,
+  "informative": 104,
+  "pairs": 194,
+  "iterations": 62
+ },
+ "fold1|ranking only": {
+  "repeated": 211,
+  "informative": 104,
+  "pairs": 194,
+  "iterations": 60
+ },
+ "fold1|V16": {
+  "repeated": 211,
+  "informative": 104,
+  "pairs": 194,
+  "iterations": 64
+ },
+ "fold2|GL (v16 solver)": {
+  "repeated": 212,
+  "informative": 106,
+  "pairs": 198,
+  "iterations": 132
+ },
+ "fold2|consistency only": {
+  "repeated": 212,
+  "informative": 106,
+  "pairs": 198,
+  "iterations": 137
+ },
+ "fold2|ranking only": {
+  "repeated": 212,
+  "informative": 106,
+  "pairs": 198,
+  "iterations": 128
+ },
+ "fold2|V16": {
+  "repeated": 212,
+  "informative": 106,
+  "pairs": 198,
+  "iterations": 136
+ },
+ "fold3|GL (v16 solver)": {
+  "repeated": 218,
+  "informative": 111,
+  "pairs": 193,
+  "iterations": 66
+ },
+ "fold3|consistency only": {
+  "repeated": 218,
+  "informative": 111,
+  "pairs": 193,
+  "iterations": 67
+ },
+ "fold3|ranking only": {
+  "repeated": 218,
+  "informative": 111,
+  "pairs": 193,
+  "iterations": 66
+ },
+ "fold3|V16": {
+  "repeated": 218,
+  "informative": 111,
+  "pairs": 193,
+  "iterations": 68
+ },
+ "fold4|GL (v16 solver)": {
+  "repeated": 220,
+  "informative": 109,
+  "pairs": 201,
+  "iterations": 70
+ },
+ "fold4|consistency only": {
+  "repeated": 220,
+  "informative": 109,
+  "pairs": 201,
+  "iterations": 71
+ },
+ "fold4|ranking only": {
+  "repeated": 220,
+  "informative": 109,
+  "pairs": 201,
+  "iterations": 64
+ },
+ "fold4|V16": {
+  "repeated": 220,
+  "informative": 109,
+  "pairs": 201,
+  "iterations": 69
+ }
+}
