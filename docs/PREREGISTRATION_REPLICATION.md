@@ -2130,7 +2130,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 19 (2026-12-16 19:31 UTC, author):** v18 (v17 + exemplar k-NN vote; image only) registered in docs/PREREGISTRATION_V18.md before any v18 test prediction. Same v14 rule.
 - **A72 amendment 20 (2026-12-16 21:16 UTC, author: keep searching for better solutions):** v23 (mask-free image + clinical metadata; v19 without L) registered in docs/PREREGISTRATION_V23.md before any v23 test prediction. Same v14 rule.
 
-**A73 (2026-12-16; author's go-ahead; before any run of this plan).** `docs/PREREGISTRATION_FINAL.md`: the v8–v23 results on HAM10000
+**A73 (2026-12-16; author's go-ahead; before any run of this plan).** `docs/PREREGISTRATION_VF.md`: the v8–v23 results on HAM10000
 T2 / PAD-UFES-20 T3 (and PAD patient-disjoint folds) are development results because those test sets were reused across versions;
 Step 1 adds metadata-matched baselines (probe + metadata) and location tests for v19 / v23; Step 2 fixes the final method vF
 (v23 + lesion block + within-class LEACE always on); Step 3 confirms vF once on untouched datasets from PanDerm's benchmark archive,
