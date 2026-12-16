@@ -135,3 +135,20 @@ v15 (development only) appears in the validation table.
 
 The 15 official grouped refits reload features (about 2 min each). The cumulative US$20 cap stands (about US$5.5 spent at
 registration).
+
+## Amendment 1 (2026-12-16 17:00 UTC, author instruction; no v16 test or held-out result seen)
+
+The author wrote: "it has to beat the papers, not our past solutions".
+
+**Primary success criterion.** v16 must beat the three published probes on all three evaluations: HAM T2, PAD T3, and PAD
+patient-disjoint.
+- The probes are DermFM-Zero-Open (official linear probe), DermLIP ViT-B/16 and DermLIP PanDerm-B.
+- The test is a positive difference and two-sided Holm p < 0.05 over these 9 cells.
+- It uses the same paired cluster bootstrap (10,000 draws, seed 20261215; patients resampled within folds on grouped PAD).
+- The analysis is `v16run.py papers`, run on the saved one-time predictions. Nothing is refitted and no setting changes.
+
+**The 57-cell joint family (§4)** is still computed and reported, now as secondary: v16 against our own earlier solutions, with each
+cell's verdict reported.
+
+Timing: scoring started 16:53 UTC. When this amendment was written, the score log held only fit diagnostics (no accuracy, no
+comparison), and no results file existed.

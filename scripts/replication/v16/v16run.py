@@ -229,5 +229,31 @@ def analyse(preds, R):
     (MARK / "all.done").write_text(time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()))
 
 
+PAPERS = ("Open", "DermLIP_ViT", "DermLIP_PanDerm")
+
+
+def papers():
+    """Author amendment (2026-12-16 17:00 UTC, before any v16 test or held-out result was seen): success = v16 beats the published
+    probes (DermFM-Zero-Open, DermLIP ViT-B/16, DermLIP PanDerm-B) on all three evaluations; Holm over these 9 cells. Analysis of the
+    saved one-time predictions only; no refit."""
+    out = RES / "papers.csv"
+    if out.exists(): sys.exit("refusing: papers.csv exists")
+    assert (MARK / "all.predictions_saved").exists()
+    S = pd.read_csv(RES / "scores.csv.gz"); rows = []
+    for pr_ in ("HAM", "PAD", "PAD_grouped"):
+        s = S[S.protocol == pr_]; K = 7 if pr_ == "HAM" else 6; base = s[s.arm == "V16"].set_index("image")
+        y = base.label.to_numpy(); P_ = {}
+        for a in ("V16",) + PAPERS:
+            t = s[s.arm == a].set_index("image").loc[base.index]; assert (t.label.to_numpy() == y).all() and (t.fold.to_numpy() == base.fold.to_numpy()).all()
+            P_[a] = t[[f"p{c}" for c in range(K)]].to_numpy()
+        for r in CV.compare(y, base.group.astype(str).to_numpy(), P_, folds=base.fold.to_numpy().astype(int) if pr_ == "PAD_grouped" else None):
+            rows.append(dict(r, protocol=pr_))
+    J = pd.DataFrame(rows); o = np.argsort(J.p.to_numpy(), kind="stable"); adj = np.empty(len(J)); run = 0.0
+    for i, ix in enumerate(o): run = max(run, min(1.0, J.p.iloc[ix] * (len(J) - i))); adj[ix] = run
+    J["p_holm"] = adj; J["beaten"] = (J.delta > 0) & (J.p_holm < 0.05); J.to_csv(out, index=False)
+    print(J[["protocol", "comparator", "v16_acc", "reference_acc", "fixes", "breaks", "delta", "low", "high", "p", "p_holm", "beaten"]].round(4).to_string(), flush=True)
+    print("V16_PAPERS_ALL_BEATEN" if J.beaten.all() else "V16_PAPERS_NOT_ALL_BEATEN", {p: f"{int(J[J.protocol == p].beaten.sum())}/3" for p in ("HAM", "PAD", "PAD_grouped")}, flush=True)
+
+
 if __name__ == "__main__":
-    {"freeze": freeze, "score": score, "profile": profile}[sys.argv[1]]()
+    {"freeze": freeze, "score": score, "profile": profile, "papers": papers}[sys.argv[1]]()

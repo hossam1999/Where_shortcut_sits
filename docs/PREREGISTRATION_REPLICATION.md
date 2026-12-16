@@ -2114,3 +2114,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   The author's new success definition makes unseen-patient PAD performance required. v16 therefore runs its own patient-disjoint
   comparison after freezing; the held v13 / v14 grouped runs stay held. Joint Holm over every registered cell (3 evaluations × core
   roster + E7-only references). Adaptive (designed after v8–v15); disclosed.
+- **A72 amendment 14 (2026-12-16 17:00 UTC, author):** v16 primary criterion = beat the published probes (Open, DermLIP ViT-B/16, PanDerm-B) on HAM
+  T2, PAD T3 and PAD patient-disjoint. Holm over 9 cells. The 57-cell family is secondary. Recorded during v16 scoring, before any
+  v16 test or held-out result was seen. Analysis-only change; no refit.

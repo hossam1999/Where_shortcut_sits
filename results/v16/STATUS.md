@@ -20,3 +20,8 @@
   - Nothing is changed as a result.
 - Roster check before freeze: 57 locked cells (HAM 24, PAD 25, PAD grouped 8). Every saved E7 prediction loads and aligns.
   - v10 and v12 have no T2 / T3 predictions at freeze, so they are outside the roster. Any v16 claim over them is blocked.
+- 2026-12-16 17:00 UTC — **deviation note (author instruction: "it has to beat the papers, not our past solutions").**
+  - The primary criterion is now the 9 paper cells (Holm-9); the 57-cell family is secondary (PREREGISTRATION_V16 Amendment 1;
+    A72 am. 14).
+  - No v16 test or held-out score had been seen: scoring is running and its log held only fit diagnostics.
+  - Analysis only; predictions, folds and settings are unchanged.
