@@ -141,3 +141,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   the v10 condition (A72 am. 4), then the location tests. Engineering change before any v8 fit: within-class LEACE in v8dev / v8conf is
   armv4.leace computed with thin factors instead of dense d × d products (identical outputs on test data, max |diff| 0.0; avoids GPU
   memory exhaustion beside v9; CPU fallback). v9 confirmation code added (v9.py score / loc). Spend US$2.0.
+
+- 2026-12-16 01:25 UTC — v8 BCN extraction complete (pd whole/wide 0.27 s/img, DermLIP ×4 views 0.14 s/img, DINOv2-L ×4 views
+  0.67 s/img shared with v9). v8 development stage A (LR, τ ∈ {0, 0.5, 1}, folds rs0–4 train/val only) running since 01:19.
+  v9 development at lr 1e-4 rs2. No confirmation score of any method exists. Spend US$2.2.
