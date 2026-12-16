@@ -218,3 +218,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 
 - 2026-12-16 16:10 UTC — author: v14 is the winning solution so far; keep trying further versions. The PAD patient-disjoint check
   runs later (if later versions all fail, on v14).
+
+- 2026-12-16 16:22 UTC — v15 stopped in development: PAD validation pilot 277 / 344 vs the required 279 (base 275). No test set used.
