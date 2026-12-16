@@ -141,6 +141,8 @@ SPECS["V17_M"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="
 SPECS["V17_M2"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, M=True, mw=2.0)
 SPECS["V17H"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0)
 SPECS["V17H_M"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0, M=True)
+SPECS["V17H_knn20_w0.4"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0, knn=20, kw=0.4)
+SPECS["V17H_knn20_w0.2"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0, knn=20, kw=0.2)
 SPECS["V17"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5)
 CS = tuple(float(c) for c in __import__("os").environ.get("V17_CS", "0.1,1,10").split(","))
 
