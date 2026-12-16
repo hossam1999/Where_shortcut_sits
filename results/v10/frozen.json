@@ -1,0 +1,22 @@
+{
+ "method": "v10",
+ "config": {
+  "config_id": "M4_gate0"
+ },
+ "selection": {
+  "selected": "M4_gate0",
+  "mean_val_wf1": {
+   "M16_gate0": 0.6684134,
+   "M16_gate1": 0.6680942,
+   "M4_gate0": 0.6702707999999999,
+   "M4_gate1": 0.6713585999999999
+  },
+  "ties_within_0.002": [
+   "M4_gate0",
+   "M4_gate1"
+  ]
+ },
+ "code_commit": "7b2f1f6fbc30acbfce5844f065e25e2262c43180",
+ "frozen_utc": "2026-12-16 14:30",
+ "confirmation_scores_existing_at_freeze": "none"
+}
