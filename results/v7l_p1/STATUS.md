@@ -225,4 +225,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 
 - 2026-12-16 18:39 UTC — v17 (agent-designed) scored: 5 / 6; PAD vs Open 376 vs 370 not beaten. Best unseen-patient PAD so far (+2.6 pt vs Open, p 0.0002).
 
-- 2026-12-16 19:29 UTC — **v19 (v17 + clinical metadata) SUCCESS 6 / 6**: PAD 405 vs Open 370 / 461; HAM 93.55 %%; unseen patients 85.0 %% vs 77.2 %%. Labelled image + metadata vs image-only probes.
+- 2026-12-16 19:29 UTC — **v19 (v17 + clinical metadata) SUCCESS 6 / 6**: PAD 405 vs Open 370 / 461; HAM 93.55 %; unseen patients 85.0 % vs 77.2 %. Labelled image + metadata vs image-only probes.
+
+- 2026-12-16 19:34 UTC — v18 (image only) 5 / 6: PAD 379 vs Open 370 (p 0.23). Image-only search continues (fine-tuning next).
