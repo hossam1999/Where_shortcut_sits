@@ -1,0 +1,34 @@
+{
+ "frozen_utc": "2026-12-16 18:38",
+ "registration_commit": "b6ff2e3dc7cfa3c36954d108d63ea5be1d83a9c2",
+ "settings": {
+  "HAM": {
+   "alpha": 1.0,
+   "C": 10.0
+  },
+  "PAD": {
+   "alpha": 0.5,
+   "C": 1.0
+  }
+ },
+ "blocks": [
+  "15",
+  "18",
+  "21",
+  "G",
+  "L"
+ ],
+ "code_sha256": {
+  "v17.py": "cb5fd03321448293ebff1d17e6e25d1794d36cfc83b796cef8099f1452ba3670",
+  "v17cmpopen.py": "bda0dded6180e7dc076550eeac8a006728f9749a4ce11eaa45d86b425c93e2a5",
+  "v17dev.py": "f1a40a4b8c14634189e82e484e720556d979d570082f9daf4775b3dceb3d2293",
+  "v17feat.py": "6d95421be2c5255c253688f8b6a6e2b26319a082a98055ce207445a2d4d92240",
+  "v17opendev.py": "71bfd90303078fa5df354df1dec34e208bc550463d7b0a9e15637002870b7df9"
+ },
+ "features_sha256": {
+  "pad": "5e829404cd5755a70db40cdd6b897fe0f2351ffc3a2c686937f52396918f60d4",
+  "ham": "826dd802eddd2620735ac0eaa66ce5405130e726be30e08f8b316d6fff2a4b0d"
+ },
+ "paper_predictions_sha256": "41fc7e7268ff7b0c9cfaffaaaa0e401ed686865fed1abddee018af58850d5f73",
+ "dev_log_sha256": "e2168e4101159d7695edb1139b1d915524d77d5928cf5921991046f2d40f38bd"
+}
