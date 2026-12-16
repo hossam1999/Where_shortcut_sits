@@ -2103,3 +2103,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   test scores and the E7 gates. Not seen: any v10 or v12 test score. Primary: Holm over A's four T2 / T3 comparisons vs the reproduced
   DermLIP probes. Separate attribution family vs the DermFM-Zero-Open probe and tuned G+L. PAD patient-disjoint assessment,
   overlap sensitivity and T1 / T4 / T5 are secondary. Location runs only if the primary succeeds.
+- **A72 amendment 11 (2026-12-16 15:46 UTC, author's v14 brief + prototype):** v14 registered in docs/PREREGISTRATION_V14.md before any v14 fit.
+  Designed after v13 test results, including the base's own test accuracy (strongly adaptive; disclosed). Not seen: any v10 or v12
+  test score. Primary: v14 vs the DermFM-Zero-Open probe on HAM and PAD (Holm over 2). The thesis rule vs both DermLIP probes is its
+  own family (Holm over 4); attribution is vs G+L tuned. A validation screen gates test scoring.
