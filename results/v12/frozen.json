@@ -1,0 +1,210 @@
+{
+ "method": "v12",
+ "config": {
+  "menu": [
+   [
+    "pd",
+    "W",
+    0.0
+   ],
+   [
+    "pd",
+    "W",
+    0.5
+   ],
+   [
+    "pd",
+    "V2",
+    0.0
+   ],
+   [
+    "pd",
+    "V2",
+    0.5
+   ],
+   [
+    "pd",
+    "V3",
+    0.0
+   ],
+   [
+    "pd",
+    "V3",
+    0.5
+   ],
+   [
+    "dlv",
+    "W",
+    0.0
+   ],
+   [
+    "dlv",
+    "W",
+    0.5
+   ],
+   [
+    "dlv",
+    "V2",
+    0.0
+   ],
+   [
+    "dlv",
+    "V2",
+    0.5
+   ],
+   [
+    "dlv",
+    "V3",
+    0.0
+   ],
+   [
+    "dlv",
+    "V3",
+    0.5
+   ],
+   [
+    "pd+dl",
+    "W",
+    0.0
+   ],
+   [
+    "pd+dl",
+    "W",
+    0.5
+   ],
+   [
+    "pd+dl",
+    "V2",
+    0.0
+   ],
+   [
+    "pd+dl",
+    "V2",
+    0.5
+   ],
+   [
+    "pd+dl",
+    "V3",
+    0.0
+   ],
+   [
+    "pd+dl",
+    "V3",
+    0.5
+   ],
+   [
+    "pd+dlv",
+    "W",
+    0.0
+   ],
+   [
+    "pd+dlv",
+    "W",
+    0.5
+   ],
+   [
+    "pd+dlv",
+    "V2",
+    0.0
+   ],
+   [
+    "pd+dlv",
+    "V2",
+    0.5
+   ],
+   [
+    "pd+dlv",
+    "V3",
+    0.0
+   ],
+   [
+    "pd+dlv",
+    "V3",
+    0.5
+   ],
+   [
+    "pd+dl+dlv",
+    "W",
+    0.0
+   ],
+   [
+    "pd+dl+dlv",
+    "W",
+    0.5
+   ],
+   [
+    "pd+dl+dlv",
+    "V2",
+    0.0
+   ],
+   [
+    "pd+dl+dlv",
+    "V2",
+    0.5
+   ],
+   [
+    "pd+dl+dlv",
+    "V3",
+    0.0
+   ],
+   [
+    "pd+dl+dlv",
+    "V3",
+    0.5
+   ]
+  ],
+  "encoders": {
+   "pd": [
+    "pd"
+   ],
+   "dlv": [
+    "dlv"
+   ],
+   "pd+dl": [
+    "pd",
+    "dl"
+   ],
+   "pd+dlv": [
+    "pd",
+    "dlv"
+   ],
+   "pd+dl+dlv": [
+    "pd",
+    "dl",
+    "dlv"
+   ]
+  },
+  "views": {
+   "W": [
+    "whole"
+   ],
+   "V2": [
+    "masked",
+    "ring"
+   ],
+   "V3": [
+    "masked",
+    "ring",
+    "whole"
+   ]
+  },
+  "taus": [
+   0.0,
+   0.5
+  ],
+  "C_grid": [
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1,
+   1.0,
+   10.0
+  ],
+  "selection": "per split on its validation set: accuracy (T2, T3), weighted F1 otherwise; best C per option (first max in CS order); ties within 0.002 -> fewer encoders, smaller tau, fewer views, menu order",
+  "eraser": "none"
+ },
+ "code_commit": "e91cde2afa646fb61f0ee8d5da8d5689d21a1f82",
+ "frozen_utc": "2026-12-16 13:31 UTC",
+ "confirmation_scores_existing_at_freeze": "none for v12"
+}
