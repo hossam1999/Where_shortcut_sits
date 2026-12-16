@@ -2123,3 +2123,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 16 (2026-12-16 17:05 UTC, author clarification; supersedes am. 14–15):** v16 succeeds if it beats DermFM-Zero-Open on HAM T2
   and PAD T3 (Holm-2; v14 failed on PAD) while keeping v14's thesis-rule result (both DermLIP probes on HAM and PAD, Holm-4). Same
   rule per earlier solution. Patient-disjoint PAD is reported, not required. Before any v16 result was seen.
+- **A72 amendment 17 (2026-12-16 18:37 UTC, author: "make the v17 solution based on science"):** v17 registered in docs/PREREGISTRATION_V17.md
+  before any v17 test prediction. Multi-layer DermFM-Zero features averaged over 8 views, plus L. Developed on non-test rows only.
+  Judged by the author's v16 Amendment 3 rule. Adaptive; disclosed.
