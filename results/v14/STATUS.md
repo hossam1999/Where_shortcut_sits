@@ -19,3 +19,6 @@
     was designed (adaptive; disclosed in the registration).
   - Controls: unmatched retrieval PAD 0.818; views averaged 0.811.
   - Location not run (registered rule: needs primary and thesis rule both). Spend US$4.94.
+
+- 2026-12-16 16:10 UTC — author: v14 is the winning solution so far; keep trying further versions. The PAD patient-disjoint check
+  runs later (if later versions all fail, on v14).

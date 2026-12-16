@@ -215,3 +215,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 16:00 UTC — v14 scored: the thesis rule is met for the first time (beats both DermLIP probes on HAM and PAD, Holm over 4; PAD 0.811
   vs 0.761, Holm p 0.003). v14's own primary (vs DermFM-Zero-Open) is not met, and the correction adds nothing over its G+L base
   (PAD −0.011). Strongly adaptive: v14 was designed after v13's test scores of that base. Spend US$4.94.
+
+- 2026-12-16 16:10 UTC — author: v14 is the winning solution so far; keep trying further versions. The PAD patient-disjoint check
+  runs later (if later versions all fail, on v14).
