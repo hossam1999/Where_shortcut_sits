@@ -153,3 +153,10 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   checked against armv4.leace: max |diff| ≤ 2.4e-7 on synthetic data (n < d, n > d, n = d; GPU and CPU paths) and 6.0e-8 on real BCN
   features (V2|pd, rs0, eligible flags; erasure changes values by up to 1.33); peak 6.5 GB at d = 22,528. Configurations, folds, flags
   and selection rule unchanged. Stage C and selection re-run; v8 freeze follows. No P1 / v8 / v9 / v10 confirmation score exists.
+
+- 2026-12-16 07:25 UTC — v8 frozen 04:26 (65762d4: V2|pd+dl|lr τ 0.5|no eraser, mean val W-F1 0.6973; tie rule over 8 configurations within
+  0.002). Gates pushed (f23f1d0): E6 PanDerm probe their code W-F1 0.9225 vs paper 0.8252 → gate not reproduced (T1 descriptive); E7 DermLIP
+  gates reproduced. v8 / v8L T1–T5 scored once (439f026): T2 v8 beats both DermLIP probes (Holm), v8L beats ViT-B-16 only; T3 (PAD) not
+  beaten by either (v8 351/461 correct = DermLIP ViT-B-16 351/461, predictions agree on 79.8%; no PAD flag eligible, so v8L = v8 on T3).
+  T4 v8 +0.018 W-F1 vs R0, T5 +0.041 vs R0 (reported). Under A72 am. 4, v8/v8L do not beat every reproduced T1–T3 comparator. v8 location
+  tests running; v9 development continuing (lr 3e-4 grid). Spend US$3.31.
