@@ -185,3 +185,9 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   location renders); smoke test on BCN rs0 train / val slices, then freeze (results/v12/frozen.json) before any v12 score. Clock note: the
   machine clock reads ~11:45 UTC now; the timestamps "~12:00", "~12:40", "~13:00" in A72 am. 6–8 and the matching STATUS lines are
   ~1–1.5 h ahead of the actual UTC time (ordering of events is unaffected).
+
+- 2026-12-16 11:47 UTC — Author: "if v10 can run in parallel with any other experiment go for it". Engineering only: v10
+  development (one serial process, 1 of 20 fits logged: M4_gate0 rs0) stopped mid-fit (rs1, nothing logged) and restarted as four
+  processes, one per configuration (/workspace/orch/v10_devpar.py: same v10.fit, splits, logging; the logged rs0 fit is kept), and v10
+  confirmation token extraction (v10.py ext, features only, no scoring) started now; select → freeze (+push) → score → loc follow
+  automatically (chain10). Design, grid, selection rule unchanged. v11 G-block extraction and v12 extraction running in parallel.
