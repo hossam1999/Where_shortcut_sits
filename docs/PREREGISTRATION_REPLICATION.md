@@ -2107,3 +2107,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   Designed after v13 test results, including the base's own test accuracy (strongly adaptive; disclosed). Not seen: any v10 or v12
   test score. Primary: v14 vs the DermFM-Zero-Open probe on HAM and PAD (Holm over 2). The thesis rule vs both DermLIP probes is its
   own family (Holm over 4); attribution is vs G+L tuned. A validation screen gates test scoring.
+- **A72 amendment 12 (2026-12-16 16:13 UTC, author's v15 brief + prototype; the author names v14 the current winner and asks to keep trying):**
+  v15 registered in docs/PREREGISTRATION_V15.md before any v15 fit. Designed after v13 and v14 test results (adaptive; disclosed).
+  The development pilot (PAD validation ≥ 279 / 344, a PAD training-only 3-fold check, HAM validation ≥ 465 / 500) gates any test use.
