@@ -71,11 +71,33 @@ def mlp_fit(Z, y, seed=0, dev="cuda"):
     net.load_state_dict(best[2]); net.eval(); return best[0], best[1], net
 
 
+def leace(Xtr, y, A, shrink=0.1, dev="cuda"):
+    """armv4.leace (within-class LEACE, shrinkage 0.1), the same map computed without dense d x d products (engineering only): with
+    S = V diag(l) V' (shrunk), Wh = V diag(l^-1/2) V', Wi = V diag(l^1/2) V' and U the left singular vectors of Wh Xr'Ar / n,
+    Pm = Wh U U' Wi is applied as the thin factors (Wh U)(U' Wi); only S and V are dense. Falls back to the CPU if the GPU is full."""
+    try:
+        X = torch.as_tensor(np.asarray(Xtr), dtype=torch.float64, device=dev); A = torch.as_tensor(np.asarray(A), dtype=torch.float64, device=dev)
+        yy = torch.as_tensor(np.asarray(y), device=dev); Xr = X.clone(); Ar = A.clone()
+        for c in torch.unique(yy):
+            m = yy == c; Xr[m] -= X[m].mean(0); Ar[m] -= A[m].mean(0)
+        mu = X.mean(0); n, d = Xr.shape; del X
+        S = Xr.T @ Xr / n; t = torch.trace(S); S.mul_(1 - shrink); S.diagonal().add_(shrink * t / d)
+        l, V = torch.linalg.eigh(S); del S; l = l.clamp(min=1e-12); M = Xr.T @ Ar / n; del Xr
+        U, s, _ = torch.linalg.svd(V @ (l.rsqrt()[:, None] * (V.T @ M)), full_matrices=False); U = U[:, s > 1e-10 * s.max().clamp(min=1e-30)]
+        Lf = V @ (l.rsqrt()[:, None] * (V.T @ U)); Rf = ((U.T @ V) * l.sqrt()[None, :]) @ V.T; del V
+    except torch.OutOfMemoryError:
+        if dev == "cpu": raise
+        torch.cuda.empty_cache(); print("leace: GPU full -> CPU", flush=True); return leace(Xtr, y, A, shrink, "cpu")
+    def f(Z):
+        Zt = torch.as_tensor(np.asarray(Z), dtype=torch.float64, device=dev); return (Zt - ((Zt - mu) @ Lf) @ Rf).float().cpu().numpy()
+    return f
+
+
 def prep(X, y, A, tr, va, eraser):
     Z = {"train": X[tr], "val": X[va]}
     used = C.eligible(A[tr], y["train"]) if eraser == "leace" else []
     if used:
-        f = armv4.leace(Z["train"], y["train"], A[tr][:, used]); Z = {s: f(v) for s, v in Z.items()}
+        f = leace(Z["train"], y["train"], A[tr][:, used]); Z = {s: f(v) for s, v in Z.items()}
     mu, sd = Z["train"].mean(0), Z["train"].std(0) + 1e-6
     return {s: ((v - mu) / sd).astype(np.float32) for s, v in Z.items()}, used
 

@@ -135,3 +135,9 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 23:53 UTC — Author: "Start this solution only if V8 and v9 failed." The v10 BCN token extraction (started 23:50)
   was stopped before writing any output (partial temp file deleted); v10 development not started. v10 is now conditional
   (PREREGISTRATION_V10.md Amendment 1; A72 amendment 4). Running: v8 DINOv2 extraction, v9 development. Spend US$1.93.
+- 2026-12-16 00:14 UTC — Overnight automation (author asleep): v8 is frozen automatically by its registered rule when selection
+  ends (freeze.py: selection.json + code commit → frozen.json, pushed), then competitor gates (E6 / E7), HAM features, v8 confirmation
+  extraction, T1–T5 and location scoring (each once, pushed). v9: selection + freeze when development ends, then T1–T3 → T5 → T4,
+  the v10 condition (A72 am. 4), then the location tests. Engineering change before any v8 fit: within-class LEACE in v8dev / v8conf is
+  armv4.leace computed with thin factors instead of dense d × d products (identical outputs on test data, max |diff| 0.0; avoids GPU
+  memory exhaustion beside v9; CPU fallback). v9 confirmation code added (v9.py score / loc). Spend US$2.0.

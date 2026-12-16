@@ -174,5 +174,151 @@ def select():
     print("V9_SELECTED", pick, m.to_dict(), flush=True)
 
 
+# ------------------------------------------------------------------ confirmation (after freezing; each test set scored once)
+def _conf_common():
+    import v8conf as V8, e6, e7
+    sys.path.insert(0, str(C.ROOT / "scripts/replication/p27_padufes")); import evaluate as P27
+    return V8, e6, e7, P27
+
+
+def frozen_lr():
+    return float(json.load(open(RES / "frozen.json"))["config"]["lr"])
+
+
+def _once(name):
+    m = RES / "scored"; m.mkdir(exist_ok=True); f = m / f"{name}.done"
+    if f.exists(): print("REFUSED: already scored", name, flush=True); sys.exit(2)
+    f.write_text(time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()))
+
+
+def _append(path, rows):
+    pd.DataFrame(rows).to_csv(path, mode="a", header=not path.exists(), index=False)
+
+
+def ham_io():
+    V8, e6, e7, P27 = _conf_common()
+    h = pd.read_csv(e6.CSV); Mh = e6.masks(h); Mh = {n: (m if m.sum() else np.ones_like(m)) for n, m in Mh.items()}
+    return h, Mh, (lambda n: np.asarray(Image.open(e6.IMG / n).convert("RGB")))
+
+
+def score():
+    """T1, T2, T3 (primary, own Holm family), then T5 (dev adapters on the BCN test folds) and T4 (HAM re-splits)."""
+    _once("T1-T5"); V8, e6, e7, P27 = _conf_common(); lr = frozen_lr(); rows, sc, log = [], [], []
+    h, Mh, loadh = ham_io(); Y = h.label.to_numpy(); les = h.lesion_id.to_numpy()
+    def run(tag, names, load, M, y, idx):
+        sets = {s: (names[i], load, [M[n] for n in names[i]]) for s, i in idx.items()}
+        P, ch = fit(sets, {s: y[i] for s, i in idx.items()}, lr, f"conf_{tag}"); log.append({"test": tag, **{k: v for k, v in ch.items() if k != "history"}, "history": json.dumps(ch["history"])}); return P
+    # T1
+    i = {s: np.flatnonzero((h.split == s).to_numpy()) for s in ("train", "val", "test")}; P = run("T1", h.image.to_numpy(), loadh, Mh, Y, i)
+    gp = [p for p in sorted(e6.OUT.rglob("*.csv")) if "probability_class_0" in open(p).readline()]; assert len(gp) == 1, gp
+    g = pd.read_csv(gp[0]); g["image"] = g.filename.astype(str).str.split("/").str[-1]; g = g.set_index("image").loc[h.image.to_numpy()[i["test"]]]
+    Pg = g[[f"probability_class_{c}" for c in range(7)]].to_numpy(); yt = Y[i["test"]]; assert (g.true_label.to_numpy() == yt).all()
+    r = boot.FoldBoot([(yt, les[i["test"]])]).contrast([P["test"]], [Pg], alpha=0.05)
+    g6 = json.load(open(C.RES / "e6_gate.json"))
+    rows.append({"test": "T1", "dataset": "HAM10000", "comparator": "PanDerm-L linear probe (their code)", "arm": "v9", "metric": "wf1", "gate_reproduced": bool(g6["reproduced_0.05"]), **r["wf1"]})
+    sc.append(pd.DataFrame({"test": "T1", "arm": "v9", "image": h.image.to_numpy()[i["test"]], "label": yt, **{f"p{c}": P["test"][:, c] for c in range(7)}}))
+    # T2 / T3
+    G = pd.read_csv(C.RES / "e7_gate.csv"); md = pd.read_csv(P27.W / "table.csv"); Mp_all = np.load(P27.W / "masks224.npy"); Mp = {n: Mp_all[j] for j, n in enumerate(md.img_id)}
+    for test, ds in (("T2", "HAM"), ("T3", "PAD")):
+        if ds == "HAM": d, _ = e7.ham_frame(); load, M = loadh, Mh; clus = d.lesion_id.to_numpy()
+        else:
+            d = pd.read_csv(e7.DATA["PAD"]); d["image"] = d.image_path.str.split("/").str[-1]; load, M = P27.load, Mp; clus = d.image.str.split("_").str[1].to_numpy()
+        i = {s: np.flatnonzero((d.split == s).to_numpy()) for s in ("train", "val", "test")}; P = run(test, d.image.to_numpy(), load, M, d.label.to_numpy(), i)
+        names = d.image.to_numpy()[i["test"]]; yt = d.label.to_numpy()[i["test"]]; FB = boot.FoldBoot([(yt, clus[i["test"]])])
+        for mo in e7.MODELS:
+            Pd = e7.probs_of(pd.read_csv(e7.OUT / f"gate_{ds}_{mo}_pred.csv"), names); rep = bool(G[(G.dataset == ds) & (G.model == mo)]["reproduced_0.05"].iloc[0])
+            r = FB.contrast([P["test"]], [Pd], alpha=0.05)["err"]
+            rows.append({"test": test, "dataset": ds, "comparator": f"{mo} linear probe (their code)", "arm": "v9", "metric": "accuracy", "gate_reproduced": rep,
+                         "val_a": 1 - r["val_a"], "val_b": 1 - r["val_b"], "diff": -r["diff"], "lo": -r["hi"], "hi": -r["lo"], "lo95": -r["hi95"], "hi95": -r["lo95"], "p": r["p"]})
+        sc.append(pd.DataFrame({"test": test, "arm": "v9", "image": names, "label": yt, **{f"p{c}": P["test"][:, c] for c in range(P["test"].shape[1])}}))
+    R = pd.DataFrame(rows); fam = R.gate_reproduced.astype(bool); R["p_holm"] = np.nan
+    if fam.any(): R.loc[fam, "p_holm"] = V8.holm(R.loc[fam, "p"])
+    R["verdict"] = np.where(~fam, "descriptive (gate not reproduced)", np.where((R["diff"] > 0) & (R.p_holm < 0.05), "beaten", "not beaten"))
+    R.to_csv(RES / "confirmation_T1-T3.csv", index=False); pd.concat(sc).to_csv(RES / "confirmation_T1-T3_scores.csv.gz", index=False)
+    pd.DataFrame(log).to_csv(RES / "confirmation_choices.csv", index=False); print(R.to_string(), flush=True); print("V9_T123_DONE", flush=True)
+    # T5: development adapters of the frozen lr on the BCN test folds (never read before) vs R0 (E1)
+    df, M, load = bcn(); fo = C.fold_ids(df); Yb = df.label.to_numpy(); names = df.image.to_numpy(); E1 = pd.read_csv(C.ROOT / "results/v7l_p1/e1_scores.csv.gz")
+    pa, pb, folds, sc5 = [], [], [], []; K = int(Yb.max()) + 1
+    for k in range(5):
+        ix = C.split_idx(df, fo, f"rs{k}"); t = ix["test"]
+        p = predict_saved(f"dev_lr{lr:g}_rs{k}", {"test": (names[t], load, [M[n] for n in names[t]])}, K)["test"]
+        e = E1[(E1.arm == "R0") & (E1.split == f"rs{k}")].set_index("image").loc[names[t]]; pa.append(p); pb.append(e[[f"p{c}" for c in range(K)]].to_numpy()); folds.append((Yb[t], df.lesion_id.to_numpy()[t]))
+        sc5.append(pd.DataFrame({"test": "T5", "split": f"rs{k}", "arm": "v9", "image": names[t], "label": Yb[t], **{f"p{c}": p[:, c] for c in range(K)}}))
+    r = boot.FoldBoot(folds).contrast(pa, pb, alpha=0.05)
+    _append(RES / "confirmation_T4-T5.csv", [{"test": "T5", "dataset": "BCN20000", "comparator": "R0 (E1)", "arm": "v9", "metric": "wf1", **r["wf1"], "verdict": "reported"}])
+    pd.concat(sc5).to_csv(RES / "confirmation_T5_scores.csv.gz", index=False); print("V9_T5_DONE", r["wf1"], flush=True)
+    # T4: HAM re-splits vs PanDerm's probe refitted
+    from sklearn.model_selection import StratifiedGroupKFold
+    fo = np.empty(len(h), int)
+    for f, (_, te) in enumerate(StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=0).split(np.zeros(len(h)), Y, les)): fo[te] = f
+    Lp = np.load(C.FE / "e6_lp.npy").astype(np.float32); pa, pb, folds, sc4 = [], [], [], []
+    for k in range(5):
+        i = {"test": np.flatnonzero(fo == k), "val": np.flatnonzero(fo == (k + 1) % 10), "train": np.flatnonzero((fo != k) & (fo != (k + 1) % 10))}
+        P = run(f"T4_rs{k}", h.image.to_numpy(), loadh, Mh, Y, i); pa.append(P["test"]); pb.append(C.probe(Lp[i["train"]], Y[i["train"]], {"test": Lp[i["test"]]})["test"])
+        folds.append((Y[i["test"]], les[i["test"]])); sc4.append(pd.DataFrame({"test": "T4", "split": f"rs{k}", "arm": "v9", "image": h.image.to_numpy()[i["test"]], "label": Y[i["test"]], **{f"p{c}": P["test"][:, c] for c in range(7)}}))
+    r = boot.FoldBoot(folds).contrast(pa, pb, alpha=0.05)
+    _append(RES / "confirmation_T4-T5.csv", [{"test": "T4", "dataset": "HAM10000", "comparator": "PanDerm probe refitted (R0)", "arm": "v9", "metric": "wf1", **r["wf1"], "verdict": "reported"}])
+    pd.concat(sc4).to_csv(RES / "confirmation_T4_scores.csv.gz", index=False); pd.DataFrame(log).to_csv(RES / "confirmation_choices.csv", index=False); print("V9_T4_DONE", r["wf1"], flush=True)
+
+
+def loc():
+    """PAD E5 location re-run (beaten rule), then the BCN E2 protocol (reported)."""
+    _once("location"); V8, e6, e7, P27 = _conf_common(); lr = frozen_lr(); rows, sc, log = [], [], []
+    need, d = V8.pad_loc_needed(); md = pd.read_csv(P27.W / "table.csv"); Mp_all = np.load(P27.W / "masks224.npy"); Mp = {n: Mp_all[j] for j, n in enumerate(md.img_id)}
+    place = pd.read_pickle(P27.W / "place.pkl"); gi = {n: i for i, n in enumerate(md.img_id)}; pi = np.load(P27.W / "present_idx.npy"); ppos = {md.img_id[i]: j for j, i in enumerate(pi)}
+    L0 = np.load(P27.W / "lp.npy").astype(np.float32); idx = {s: np.flatnonzero((d.split == s).to_numpy()) for s in ("train", "val", "test")}; y = {s: d.mal.to_numpy()[i] for s, i in idx.items()}
+    nm = d.img_id.to_numpy(); pres = {s: (d.present_e5 if s == "val" else d.present).to_numpy()[idx[s]] for s in idx}; pt = d.patient_id.to_numpy(); out = {}
+    for v in ("outside", "inside"):
+        load = lambda key, v=v: (P27.render(P27.load(key[:-2]), place[key[:-2]][v]) if key.endswith("|1") else P27.load(key[:-2]))
+        keys = lambda s, disc=True: np.array([f"{n}|{int(bool(p) and disc)}" for n, p in zip(nm[idx[s]], pres[s])])
+        sets = {s: (keys(s), load, [Mp[n] for n in nm[idx[s]]]) for s in idx}; sets["clean"] = (keys("test", False), load, [Mp[n] for n in nm[idx["test"]]])
+        P, ch = fit(sets, {**y, "clean": y["test"]}, lr, f"conf_PAD_E5_{v}"); log.append({"test": f"PAD_E5_{v}", **{k: v_ for k, v_ in ch.items() if k != "history"}})
+        Ld = np.load(P27.W / f"loc_lp_{v}.npy").astype(np.float32)
+        lp = lambda s, disc=True: np.stack([Ld[ppos[n]] if disc and p else L0[gi[n]] for n, p in zip(nm[idx[s]], pres[s])]).astype(np.float32)
+        Q = C.probe(lp("train"), y["train"], {"test": lp("test"), "clean": lp("test", False)}); out[(v, "v9")] = P; out[(v, "probe")] = Q
+        for a, X in (("v9", P), ("probe", Q)):
+            sc.append(pd.DataFrame({"test": "PAD_E5", "position": v, "arm": a, "image": nm[idx["test"]], "label": y["test"], "present": pres["test"], "p_reversed": X["test"][:, 1], "p_clean": X["clean"][:, 1]}))
+    FB = boot.FoldBoot([(y["test"], pt[idx["test"]])])
+    for v in ("inside", "outside"):
+        for w in ("test", "clean"):
+            r = FB.contrast([out[(v, "v9")][w]], [out[(v, "probe")][w]], alpha=0.05)
+            for m in ("auroc", "bacc", "wf1"):
+                pr = v == "inside" and w == "test" and m == "auroc"
+                rows.append({"test": "PAD-UFES-20 E5 location (train-env validation)", "position": v, "which": "reversed" if w == "test" else "clean", "arm": "v9",
+                             "comparator": "PanDerm probe refitted", "metric": m, **r[m], "primary": pr,
+                             "verdict": ("beaten" if r[m]["lo"] > 0 and r[m]["diff"] > 0 else "not beaten") if pr else "reported"})
+    _append(RES / "location.csv", rows); pd.concat(sc).to_csv(RES / "location_PAD_scores.csv.gz", index=False); print("V9_PAD_LOC_DONE", flush=True); rows = []; sc = []
+    # BCN, E2 protocol (training-environment validation), reported
+    import location as LOC
+    from wtss.synthetic import presence_vector
+    df, M, _ = bcn(); fo = C.fold_ids(df); Yb = df.binary_label.to_numpy().astype(int); les = df.lesion_id.to_numpy(); names = df.image.to_numpy()
+    tab = pd.read_csv(C.FE / "disc_table.csv").set_index("image"); feas = pd.read_csv(C.FE / "disc_table.csv").feasible.to_numpy()
+    E2 = pd.read_csv(C.ROOT / "results/v7l_p1/e2_scores.csv.gz"); E2 = E2[E2.validation == "train_env"]; pr = {}; folds = []
+    for k in range(5):
+        sp = f"rs{k}"; idx = {s: i[feas[i]] for s, i in C.split_idx(df, fo, sp).items()}; yy = {s: Yb[i] for s, i in idx.items()}
+        pres = {"train": presence_vector(names[idx["train"]], yy["train"], 0, "train_corr"), "val": presence_vector(names[idx["val"]], yy["val"], 0, "train_corr"),
+                "test": presence_vector(names[idx["test"]], yy["test"], 0, "test_rev")}; folds.append((yy["test"], les[idx["test"]]))
+        for v, (cx, cy) in (("outside", ("ox", "oy")), ("inside", ("ix", "iy"))):
+            load = lambda key, cx=cx, cy=cy: (LOC.render(key[:-2], (int(tab.at[key[:-2], cx]), int(tab.at[key[:-2], cy]))) if key.endswith("|1") else np.asarray(Image.open(C.IMG / key[:-2]).convert("RGB")))
+            keys = lambda s, disc=True: np.array([f"{n}|{int(bool(p) and disc)}" for n, p in zip(names[idx[s]], pres[s])])
+            sets = {s: (keys(s), load, [M[n] for n in names[idx[s]]]) for s in idx}; sets["clean"] = (keys("test", False), load, [M[n] for n in names[idx["test"]]])
+            P, ch = fit(sets, {**yy, "clean": yy["test"]}, lr, f"conf_BCN_E2_{sp}_{v}"); log.append({"test": f"BCN_E2_{sp}_{v}", **{k_: v_ for k_, v_ in ch.items() if k_ != "history"}})
+            e = E2[(E2.split == sp) & (E2.position == v)]
+            for a in ("R0", "R7_df"):
+                ea = e[e.arm == a].set_index("image").loc[names[idx["test"]]]; pr.setdefault((v, a, "test"), []).append(np.c_[1 - ea.p_reversed, ea.p_reversed]); pr.setdefault((v, a, "clean"), []).append(np.c_[1 - ea.p_clean, ea.p_clean])
+            for w in ("test", "clean"): pr.setdefault((v, "v9", w), []).append(P[w])
+            sc.append(pd.DataFrame({"test": "BCN_E2", "split": sp, "position": v, "arm": "v9", "image": names[idx["test"]], "label": yy["test"], "present": pres["test"], "p_reversed": P["test"][:, 1], "p_clean": P["clean"][:, 1]}))
+    FB = boot.FoldBoot(folds)
+    for v in ("inside", "outside"):
+        for w in ("test", "clean"):
+            for b in ("R0", "R7_df"):
+                r = FB.contrast(pr[(v, "v9", w)], pr[(v, b, w)], alpha=0.05)
+                for m in ("auroc", "bacc", "wf1"):
+                    rows.append({"test": "BCN E2 protocol (train-env validation)", "position": v, "which": "reversed" if w == "test" else "clean", "arm": "v9", "comparator": b,
+                                 "metric": m, **r[m], "primary": False, "verdict": "reported"})
+    _append(RES / "location.csv", rows); pd.concat(sc).to_csv(RES / "location_BCN_scores.csv.gz", index=False); pd.DataFrame(log).to_csv(RES / "location_choices.csv", index=False)
+    print("V9_LOC_DONE", flush=True)
+
+
 if __name__ == "__main__":
-    {"dev": dev, "select": select}[sys.argv[1]]()
+    {"dev": dev, "select": select, "score": score, "loc": loc}[sys.argv[1]]()

@@ -69,7 +69,7 @@ def fit8(cfg, Xs, y, A=None, leace=False):
     """Xs, y: {set: ...} with 'train' and 'val'. A: training flags (n_train x j) or None. Returns ({set: probs}, choice)."""
     used = C.eligible(A, y["train"]) if (leace and A is not None and A.shape[1]) else []
     if used:
-        f = armv4.leace(Xs["train"], y["train"], np.asarray(A)[:, used]); Xs = {s: f(v) for s, v in Xs.items()}
+        f = D.leace(Xs["train"], y["train"], np.asarray(A)[:, used]); Xs = {s: f(v) for s, v in Xs.items()}
     mu, sd = Xs["train"].mean(0), Xs["train"].std(0) + 1e-6; Z = {s: ((v - mu) / sd).astype(np.float32) for s, v in Xs.items()}
     if cfg["head"] == "lr":
         tau = float(cfg["tau"]); K = int(y["train"].max()) + 1; lpr = np.log(np.bincount(y["train"], minlength=K) / len(y["train"]))
