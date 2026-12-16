@@ -222,3 +222,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 16:22 UTC — v15 stopped in development: PAD validation pilot 277 / 344 vs the required 279 (base 275). No test set used.
 
 - 2026-12-16 17:59 UTC — v16 scored: 5 / 6 under the author's rule; fails PAD vs DermFM-Zero-Open (377 vs 370 / 461, Holm p 0.35), like v14. v10 scored (17:56): T3 not beaten (0.748). Spend US$5.31.
+
+- 2026-12-16 18:39 UTC — v17 (agent-designed) scored: 5 / 6; PAD vs Open 376 vs 370 not beaten. Best unseen-patient PAD so far (+2.6 pt vs Open, p 0.0002).
