@@ -71,3 +71,16 @@ metadata)** is secondary: run only on Step 3 datasets that provide metadata, com
 own family, and always labelled "image + metadata vs probe + metadata". Step 1 and Step 2 are unchanged; vF-img is frozen together
 with vF before any Step 3 score.
 
+## Amendment 2 (2026-12-17, author; before any Step 3 choice, gate or score; no `results/final/step3_*` file exists)
+
+**Dermnet is added to Step 3.** Criterion (c) is met by the author's own access: the author accepts the terms of the Kaggle Dermnet
+dataset with their own account (as for CheXpert); the machine accepts nothing and uses the author's Kaggle token only from
+`~/.kaggle/kaggle.json`. Everything else follows the Step 3 protocol in `results/final/datasets.md`:
+- Data and split: PanDerm's released benchmark archive file for Dermnet (split unchanged); if the archive's split has fewer than 300
+  test images, Dermnet is dropped and reported.
+- Target: PanDerm-L linear probe, weighted F1 0.619 (Suppl. Data Table 11, PDF p. 10); gate with their `linear_eval.py`, within 0.05.
+- Primary: vF-img vs the PanDerm-L probe on weighted F1; no metadata, so no secondary vF run. No patient or lesion ids are
+  available: image-level paired bootstrap (stated).
+- The Step 3 Holm family becomes four datasets (HIBA, MSKCC, PATCH16, Dermnet).
+- Licence note for any publication: DermNet NZ owns the images; use is non-commercial academic research, with attribution.
+
