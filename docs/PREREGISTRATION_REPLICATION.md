@@ -2075,3 +2075,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 5 (2026-12-16 11:20 UTC, author; scores seen at this point: v8 / v8L T1–T5 and location tests, v9 T1–T3 and T5):**
   v9 failed the A72 am. 4 criterion (T3 not beaten), so its remaining reported analyses are not run: v9 T4 (stopped during re-split
   rs2; no T4 score was computed or seen) and the v9 location tests (PAD E5, BCN E2). v10 starts immediately under A72 am. 4.
+- **A72 amendment 6 (2026-12-16 ~12:00 UTC, author; seen at this point: v8 / v8L T1–T5 and location tests, v9 T1–T3 and T5; no v10
+  confirmation score exists):** v11 (`docs/PREREGISTRATION_V11.md`), a per-task selected multi-encoder linear probe, is registered and
+  run only if v10 fails the A72 am. 4 criterion. Its design was made after seeing that v8 / v8L and v9 failed at T3; disclosed with
+  every v11 result. Feature extraction may start before v10's result; no v11 score before v10's T1–T3 verdict.

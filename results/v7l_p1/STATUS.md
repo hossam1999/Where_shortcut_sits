@@ -165,3 +165,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   (descriptive, gate not reproduced); T2 beats both DermLIP probes (Holm); T3 (PAD) not beaten (−0.011 vs DermLIP ViT-B-16, +0.011 vs
   PanDerm-B). T5 +0.054 W-F1 vs R0 (reported). Author decision (A72 am. 5, appended to the registration): v9 failed, so v9 T4 (stopped
   mid-run, no T4 score computed) and the v9 location tests are not run. A72 am. 4 condition met (v8 / v8L and v9 both fail): v10 starts now.
+
+- 2026-12-16 12:00 UTC — v11 registered (A72 am. 6, docs/PREREGISTRATION_V11.md): per-task selected multi-encoder probe (PanDerm-L,
+  DermLIP PanDerm-B, DermLIP ViT-B/16 × views, chosen on each task's validation split), run only if v10 fails. Designed after v8 / v8L /
+  v9 T3 failures were seen (stated in the registration); no v10 confirmation score exists. v10: BCN token extraction running.
