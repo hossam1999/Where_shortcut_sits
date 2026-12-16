@@ -1,0 +1,248 @@
+{
+ "frozen_utc": "2026-12-16 16:53",
+ "registration_commit": "5b0a78418eb67a21e2f1c78fa3af2ed2392f514a",
+ "settings": {
+  "consistency": 0.25,
+  "ranking": 0.05,
+  "e7_alpha_C": {
+   "HAM": [
+    1.0,
+    10.0
+   ],
+   "PAD": [
+    1.0,
+    1.0
+   ]
+  },
+  "grouped": "G+L selection per fold (v13 grid, accuracy)"
+ },
+ "roster": {
+  "HAM": {
+   "Open": [
+    "v13",
+    "DermFM-Zero-Open"
+   ],
+   "DermLIP_ViT": [
+    "v13",
+    "DermLIP_ViT-B-16"
+   ],
+   "DermLIP_PanDerm": [
+    "v13",
+    "DermLIP_PanDerm-B"
+   ],
+   "G": [
+    "v13",
+    "G"
+   ],
+   "GL": [
+    "v13",
+    "G+L tuned"
+   ],
+   "GL_at_A": [
+    "v13",
+    "G+L @A"
+   ],
+   "V13_A": [
+    "v13",
+    "A"
+   ],
+   "V14": [
+    "v14",
+    "v14"
+   ],
+   "v8": [
+    "v8",
+    "v8"
+   ],
+   "v8L": [
+    "v8",
+    "v8L"
+   ],
+   "v9": [
+    "v9",
+    "v9"
+   ],
+   "v11_A": [
+    "v11",
+    "A"
+   ],
+   "v11_A-small": [
+    "v11",
+    "A-small"
+   ],
+   "v11_A|wf1-selection": [
+    "v11",
+    "A|wf1-selection"
+   ],
+   "v11_G": [
+    "v11",
+    "G"
+   ],
+   "v11_G+Lm": [
+    "v11",
+    "G+Lm"
+   ],
+   "v11_G+Lz": [
+    "v11",
+    "G+Lz"
+   ],
+   "v11_L": [
+    "v11",
+    "L"
+   ],
+   "v11_P+L": [
+    "v11",
+    "P+L"
+   ],
+   "v13_A-shuffled": [
+    "v13",
+    "A-shuffled"
+   ],
+   "v13_G+R": [
+    "v13",
+    "G+R"
+   ],
+   "v13_L": [
+    "v13",
+    "L"
+   ],
+   "v14_unmatched": [
+    "v14",
+    "v14 control: unmatched retrieval"
+   ],
+   "v14_views_averaged": [
+    "v14",
+    "v14 control: matched, views averaged"
+   ]
+  },
+  "PAD": {
+   "Open": [
+    "v13",
+    "DermFM-Zero-Open"
+   ],
+   "DermLIP_ViT": [
+    "v13",
+    "DermLIP_ViT-B-16"
+   ],
+   "DermLIP_PanDerm": [
+    "v13",
+    "DermLIP_PanDerm-B"
+   ],
+   "G": [
+    "v13",
+    "G"
+   ],
+   "GL": [
+    "v13",
+    "G+L tuned"
+   ],
+   "GL_at_A": [
+    "v13",
+    "G+L @A"
+   ],
+   "V13_A": [
+    "v13",
+    "A"
+   ],
+   "V14": [
+    "v14",
+    "v14"
+   ],
+   "v8": [
+    "v8",
+    "v8"
+   ],
+   "v8L": [
+    "v8",
+    "v8L"
+   ],
+   "v9": [
+    "v9",
+    "v9"
+   ],
+   "v11_A": [
+    "v11",
+    "A"
+   ],
+   "v11_A-small": [
+    "v11",
+    "A-small"
+   ],
+   "v11_A|wf1-selection": [
+    "v11",
+    "A|wf1-selection"
+   ],
+   "v11_G": [
+    "v11",
+    "G"
+   ],
+   "v11_G+Lm": [
+    "v11",
+    "G+Lm"
+   ],
+   "v11_G+Lz": [
+    "v11",
+    "G+Lz"
+   ],
+   "v11_L": [
+    "v11",
+    "L"
+   ],
+   "v11_P+L": [
+    "v11",
+    "P+L"
+   ],
+   "v13_A-shuffled": [
+    "v13",
+    "A-shuffled"
+   ],
+   "v13_G+R": [
+    "v13",
+    "G+R"
+   ],
+   "v13_L": [
+    "v13",
+    "L"
+   ],
+   "v14_unmatched": [
+    "v14",
+    "v14 control: unmatched retrieval"
+   ],
+   "v14_views_averaged": [
+    "v14",
+    "v14 control: matched, views averaged"
+   ],
+   "v11_A|G from P27 copies": [
+    "v11",
+    "A|G from P27 copies"
+   ]
+  },
+  "PAD_grouped": {
+   "Open": "refit in fold",
+   "DermLIP_ViT": "refit in fold",
+   "DermLIP_PanDerm": "refit in fold",
+   "G": "refit in fold",
+   "GL": "refit in fold",
+   "GL_at_A": "refit in fold",
+   "V13_A": "refit in fold",
+   "V14": "refit in fold"
+  }
+ },
+ "n_cells": 57,
+ "fold_assignment_sha1": "9cc2d81c00abdcb0ba3b222ba397b18bcc610cc9",
+ "code_sha256": {
+  "compare_v16.py": "fc6ef0b522e612f6854780526c9f438b6d9c71b83a2f70f5e25cdbdf8b81dd1d",
+  "pilot.py": "0dddfbaa38cb266da9affaa0a1dadd3f9cc97923eb582c4f75721abcf18ea3bd",
+  "test_v16.py": "0999f52e6cf0d77e83cb1ae424c6962dada30e04d67d81e3ff845596f92c6759",
+  "v16.py": "fd845216ca1b854df31142861eedbeeec4524b6e7fa31a2de8c3d5b4eb0e0f7c",
+  "v16run.py": "f7866afcf06a326c34f47f3c90a52d80afb9d86c8afffd774032636b2d846b7c"
+ },
+ "pilot_log_sha256": "511c79442525c596a02eee8af50d518a078c4c0b9f36730c81043a41fe1be470",
+ "scores_sha256": {
+  "v8": "580a73d30ab8e84786676da76c8a8a220b90adeefa2de11fd594f32a63f9631c",
+  "v9": "ac67c496be14a99b4f633892a2a4a78e2efdcec2ad07a36f3c39b536d341c9dc",
+  "v11": "7f4ce52ff4058e186595e86b7654ae6fe0bf08bc5e4b84f2b36eaa7ba6668f69",
+  "v13": "b617d2e7ccbff9b4ebbce077a9b4e8cdfd20877a0f93176822728eef5c81462d",
+  "v14": "00b04183f871929f5d88137a149a83246149b39aaa5562b15aedebbf5077c29c"
+ }
+}
