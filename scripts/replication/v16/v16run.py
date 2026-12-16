@@ -234,11 +234,12 @@ SOLUTIONS = ("V16", "V14", "V13_A", "GL", "GL_at_A", "G")
 
 
 def papers():
-    """Author amendments 1-2 (2026-12-16 ~17:00 UTC, before any v16 test or held-out result was seen): a solution succeeds if it beats
-    the published probes (DermFM-Zero-Open, DermLIP ViT-B/16, DermLIP PanDerm-B) on all three evaluations, Holm over its own 9 cells.
-    The same rule is applied to v16 and to every previous solution that has all three evaluations in this run (each refitted on the
-    same grouped folds).  Older versions with E7 predictions only cannot qualify (no patient-disjoint run); their 6 E7 cells are
-    reported.  Analysis of the saved one-time predictions only; no refit."""
+    """Amendment 3 (author, 2026-12-16 ~17:05 UTC, before any v16 test or held-out result was seen; supersedes amendments 1-2):
+    "v16 must succeed in what v14 failed in while maintaining its successes" - v14's own rules on HAM T2 and PAD T3:
+      primary   : beat DermFM-Zero-Open on HAM and PAD, Holm-2   (v14 failed on PAD: 0.811 vs 0.803, Holm p 0.60)
+      thesis    : beat DermLIP ViT-B/16 and PanDerm-B on HAM and PAD, Holm-4   (v14 passed)
+    success = all 6 cells beaten.  Same rule for each previous solution.  PAD patient-disjoint vs the three probes: reported
+    (Holm-3 within, descriptive), not required - as for v14.  Analysis of the saved one-time predictions only; no refit."""
     out = RES / "papers.csv"
     if out.exists(): sys.exit("refusing: papers.csv exists")
     assert (MARK / "all.predictions_saved").exists()
@@ -253,23 +254,28 @@ def papers():
             if cand not in set(s.arm): continue
             for r in CV.compare(y, base.group.astype(str).to_numpy(), {"V16": P_of(cand), **ref},
                                 folds=base.fold.to_numpy().astype(int) if pr_ == "PAD_grouped" else None):
-                r = dict(r, protocol=pr_, solution=cand); r["solution_acc"] = r.pop("v16_acc"); rows.append(r)
+                r = dict(r, protocol=pr_, solution=cand); r["solution_acc"] = r.pop("v16_acc")
+                r["family"] = "unseen patients (descriptive)" if pr_ == "PAD_grouped" else ("primary: Open" if r["comparator"] == "Open" else "thesis: DermLIP")
+                rows.append(r)
     J = pd.DataFrame(rows); J["p_holm"] = np.nan
-    for cand, g in J.groupby("solution"):
+    for _, g in J.groupby(["solution", "family"]):
         o = g.index[np.argsort(g.p.to_numpy(), kind="stable")]; run = 0.0
         for i, ix in enumerate(o): run = max(run, min(1.0, J.p[ix] * (len(g) - i))); J.loc[ix, "p_holm"] = run
     J["beaten"] = (J.delta > 0) & (J.p_holm < 0.05); J.to_csv(out, index=False)
     summ = []
     for cand, g in J.groupby("solution"):
-        full = set(g.protocol) == {"HAM", "PAD", "PAD_grouped"}
-        summ.append({"solution": cand, "cells": len(g), "beaten": int(g.beaten.sum()), "has_all_three_evaluations": full,
-                     "verdict": "ALL_BEATEN" if full and g.beaten.all() else ("NOT_ALL_BEATEN" if full else "CANNOT_QUALIFY (no patient-disjoint run)"),
-                     **{f"{p}_beaten": f"{int(g[g.protocol == p].beaten.sum())}/{int((g.protocol == p).sum())}" for p in ("HAM", "PAD", "PAD_grouped")}})
+        req = g[g.family != "unseen patients (descriptive)"]
+        cell = lambda fam, pr: "beaten" if g[(g.family == fam) & (g.protocol == pr)].beaten.all() else "not beaten"
+        summ.append({"solution": cand, "required_beaten": f"{int(req.beaten.sum())}/{len(req)}",
+                     "verdict": "SUCCESS" if len(req) == 6 and req.beaten.all() else "NOT_MET",
+                     "HAM_vs_Open": cell("primary: Open", "HAM"), "PAD_vs_Open": cell("primary: Open", "PAD"),
+                     "HAM_vs_DermLIP": cell("thesis: DermLIP", "HAM"), "PAD_vs_DermLIP": cell("thesis: DermLIP", "PAD"),
+                     "unseen_patients_vs_papers": (f"{int(g[g.protocol == 'PAD_grouped'].beaten.sum())}/3" if (g.protocol == "PAD_grouped").any() else "not run")})
     Sm = pd.DataFrame(summ); Sm.to_csv(RES / "papers_summary.csv", index=False)
-    print(J[J.solution.isin(SOLUTIONS)][["solution", "protocol", "comparator", "solution_acc", "reference_acc", "fixes", "breaks", "delta", "low", "high", "p", "p_holm", "beaten"]].round(4).to_string(), flush=True)
+    print(J[J.solution.isin(SOLUTIONS)][["solution", "family", "protocol", "comparator", "solution_acc", "reference_acc", "fixes", "breaks", "delta", "low", "high", "p", "p_holm", "beaten"]].round(4).to_string(), flush=True)
     print(Sm.to_string(), flush=True)
     v = Sm.set_index("solution").verdict
-    print("V16_PAPERS_ALL_BEATEN" if v["V16"] == "ALL_BEATEN" else "V16_PAPERS_NOT_ALL_BEATEN", "| solutions meeting the rule:", list(v[v == "ALL_BEATEN"].index), flush=True)
+    print("V16_PAPERS_SUCCESS" if v["V16"] == "SUCCESS" else "V16_PAPERS_NOT_MET", "| solutions meeting the rule:", list(v[v == "SUCCESS"].index), flush=True)
 
 
 if __name__ == "__main__":

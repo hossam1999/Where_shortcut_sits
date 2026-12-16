@@ -168,3 +168,22 @@ cannot qualify. Their 6 E7 cells are reported.
 
 v14's and v13's earlier E7 families keep their original scope; this is the new common rule. It is an analysis-only change: no
 refit, and no change to predictions, folds or settings.
+
+## Amendment 3 (2026-12-16 17:05 UTC, author clarification; supersedes Amendments 1–2; still no v16 test or held-out result seen)
+
+The author wrote: "v16 must succeed in what v14 failed in, while maintaining its successes".
+
+v14 was judged by its own rules on HAM T2 and PAD T3:
+- **Primary** (Holm-2): DermFM-Zero-Open. v14 beat it on HAM; on PAD it did not (0.811 vs 0.803, Holm p 0.60).
+- **Thesis rule** (Holm-4): both DermLIP probes on HAM and PAD. v14 passed.
+
+**v16 succeeds** only if, under the same families, it beats Open on HAM and PAD (Holm-2) and beats DermLIP ViT-B/16 and PanDerm-B on
+HAM and PAD (Holm-4). All 6 cells must be beaten.
+
+**Each previous solution** in this run (V14, V13-A, G+L tuned, G+L @A, G) gets the same rule.
+
+**Not required, reported:**
+- PAD patient-disjoint vs the three probes (Holm-3 within, descriptive). v14 was not judged on it.
+- The §4 57-cell family vs our own solutions.
+
+Analysis only (`v16run.py papers` on the saved one-time predictions).

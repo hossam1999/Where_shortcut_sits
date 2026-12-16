@@ -2120,3 +2120,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 15 (2026-12-16 17:01 UTC, author):** the same "beat the papers" rule (Open, DermLIP ViT-B/16, PanDerm-B × HAM T2, PAD T3, PAD
   patient-disjoint; Holm-9 per solution) applies to v16 and to every previous solution. Solutions without a patient-disjoint run
   cannot qualify. Recorded before any v16 result was seen.
+- **A72 amendment 16 (2026-12-16 17:05 UTC, author clarification; supersedes am. 14–15):** v16 succeeds if it beats DermFM-Zero-Open on HAM T2
+  and PAD T3 (Holm-2; v14 failed on PAD) while keeping v14's thesis-rule result (both DermLIP probes on HAM and PAD, Holm-4). Same
+  rule per earlier solution. Patient-disjoint PAD is reported, not required. Before any v16 result was seen.

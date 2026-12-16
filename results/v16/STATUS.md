@@ -29,3 +29,8 @@
   - The paper rule (Holm-9 per solution) is applied to V16, V14, V13-A, G+L, G+L @A and G, all refitted in this run's grouped folds.
   - Older E7-only versions cannot qualify.
   - No v16 test or held-out score seen. Analysis only.
+- 2026-12-16 17:05 UTC — **deviation note 3 (author clarification: "v16 must succeed in what v14 failed in while maintaining its successes").**
+  - The success rule is now Open on HAM + PAD (Holm-2) plus both DermLIP probes on HAM + PAD (Holm-4); all 6 cells required.
+    It supersedes notes 1–2.
+  - Patient-disjoint PAD is reported, not required.
+  - No v16 test or held-out score seen; the score log shows only E7 HAM fit diagnostics.
