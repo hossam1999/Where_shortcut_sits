@@ -118,6 +118,27 @@ def encoder(name):
         import open_clip
         m, _, tf = open_clip.create_model_and_transforms("hf-hub:redlessone/DermLIP_PanDerm-base-w-PubMed-256"); os.chdir(cwd)
         v = m.visual.cuda().eval(); return (lambda x: armv3._clsmean4(v, x)), tf
+    if name == "dlv":
+        os.environ.setdefault("HF_HOME", "/workspace/.hf_home"); os.environ["HF_HUB_OFFLINE"] = "1"
+        for k in [k for k in sys.modules if k == "open_clip" or k.startswith("open_clip.")]: del sys.modules[k]
+        sys.path.insert(0, DLSRC); cwd = os.getcwd(); os.chdir(DLCWD)
+        import open_clip
+        m, _, tf = open_clip.create_model_and_transforms("hf-hub:redlessone/DermLIP_ViT-B-16"); os.chdir(cwd)
+        v = m.visual.cuda().eval()
+        def pool(x):
+            """v12: last-4 resblocks through ln_post, averaged, [CLS || mean patch] (1536-d)."""
+            x = v.conv1(x); x = x.reshape(x.shape[0], x.shape[1], -1).permute(0, 2, 1)
+            x = torch.cat([v.class_embedding.to(x.dtype) + torch.zeros(x.shape[0], 1, x.shape[-1], dtype=x.dtype, device=x.device), x], 1)
+            x = v.ln_pre(v.patch_dropout(x + v.positional_embedding.to(x.dtype)))
+            bf = getattr(v.transformer, "batch_first", True); hs = []
+            if not bf: x = x.permute(1, 0, 2)
+            n = len(v.transformer.resblocks)
+            for i, b in enumerate(v.transformer.resblocks):
+                x = b(x)
+                if i >= n - 4: hs.append(v.ln_post(x if bf else x.permute(1, 0, 2)))
+            a = torch.stack(hs).mean(0); return torch.cat([a[:, 0], a[:, 1:].mean(1)], 1)
+        pool.visual = v
+        return pool, tf
     if name == "dino":
         import torchvision.transforms as T
         torch.hub.set_dir("/workspace/data/torch_hub")
