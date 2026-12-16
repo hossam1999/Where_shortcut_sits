@@ -1,8 +1,8 @@
-# v19 — v17 image features + clinical metadata (registration draft; not frozen, no test use)
+# v19 — v17 image features + clinical metadata (registration)
 
-Drafted 2026-12-16 by the agent. The design and development were done on non-test rows only. **Test scoring is held for the author's
-decision**, because v19 changes the comparison class: an image + clinical-metadata model against the papers' image-only linear
-probes.
+Drafted 2026-12-16 by the agent. The design and development were done on non-test rows only. **Registered 2026-12-16 19:27 UTC after the author's go-ahead** ("Do all of them and also search for better image only solution"): score v19
+once, score the best image-only candidate separately (v18), and keep searching image-only. v19 changes the comparison class: an
+image + clinical-metadata model against the papers' image-only linear probes.
 
 ## 0. Disclosure
 
@@ -20,7 +20,7 @@ classification (Pacheco & Krohling 2020, *Data in Brief* / *Computers in Biology
 (grew, changed, bled, itched, hurt, elevation), size, age and body region carry diagnostic information that a photograph does not.
 HAM10000 carries only age, sex and body site, for which smaller gains are expected and found.
 
-## 2. Method (frozen at the author's go-ahead)
+## 2. Method (frozen)
 
 - **Image blocks:** exactly v17 (blocks 15 / 18 / 21 + G, 8-view mean, + E7 L), with v17's settings.
   - PAD: α 0.5, C 1.

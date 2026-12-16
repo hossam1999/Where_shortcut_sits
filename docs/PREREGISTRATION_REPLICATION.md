@@ -2126,3 +2126,4 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 17 (2026-12-16 18:37 UTC, author: "make the v17 solution based on science"):** v17 registered in docs/PREREGISTRATION_V17.md
   before any v17 test prediction. Multi-layer DermFM-Zero features averaged over 8 views, plus L. Developed on non-test rows only.
   Judged by the author's v16 Amendment 3 rule. Adaptive; disclosed.
+- **A72 amendment 18 (2026-12-16 19:27 UTC, author go-ahead):** v19 (v17 image features + clinical metadata; labelled image + metadata vs image-only probes) registered in docs/PREREGISTRATION_V19.md before any v19 test prediction. Same v14 rule as v16 Amendment 3.
