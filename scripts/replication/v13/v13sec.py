@@ -33,7 +33,7 @@ def overlap():
     once("overlap"); fl = flagged(); S = pd.read_csv(V.RES / "confirmation_scores.csv.gz"); rows = []
     S["stem"] = S.image.str.rsplit(".", n=1).str[0]
     for test in V.TASKS:
-        s = S[(S.test == test) & ~S.stem.isin(fl)]; arms = list(s.arm.unique()); K = len([c for c in s.columns if c.startswith("p") and c[1:].isdigit()])
+        s = S[(S.test == test) & ~S.stem.isin(fl)]; arms = list(s.arm.unique()); K = int(s.label.max()) + 1
         base = s[s.arm == "A"].set_index("image"); y = base.label.to_numpy(); cl = base.cluster.to_numpy(); FB = boot.FoldBoot([(y, cl)])
         P = {a: s[s.arm == a].set_index("image").loc[base.index][[f"p{c}" for c in range(K)]].to_numpy() for a in arms}
         n_ex = int(S[(S.test == test) & (S.arm == "A")].stem.isin(fl).sum())

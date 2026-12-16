@@ -204,3 +204,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 
 - 2026-12-16 14:04 UTC — v11 failed the primary criterion at T3 (A 0.764 vs DermLIP ViT-B/16 0.761, not beaten; T2 beaten twice); location tests
   not run (author: no dead-end runs). v12 scoring; v10 developing (4 processes). Spend US$4.58.
+
+- 2026-12-16 15:25 UTC — v13 (DermFM-Zero-Open + v8 local + contrast) failed the primary at T3 by a narrow margin: A 0.798 vs DermLIP ViT-B/16
+  0.761, Holm p 0.054. HAM beaten twice. Open probe reproduced exactly (HAM 0.8955, PAD 0.8026). Location not run. Spend US$4.83.
