@@ -211,3 +211,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 15:27 UTC — v12 location workers (BCN E2) paused with SIGSTOP (engineering only, no result changes; pids recorded in
   logs) so that v12 T1–T3 and v10 scoring get the CPU; they resume after v12's T3 verdict, or are reported unrun if T3 fails. v12 agent
   estimates 12–24 h for all v12 selections at the current load.
+
+- 2026-12-16 16:00 UTC — v14 scored: the thesis rule is met for the first time (beats both DermLIP probes on HAM and PAD, Holm over 4; PAD 0.811
+  vs 0.761, Holm p 0.003). v14's own primary (vs DermFM-Zero-Open) is not met, and the correction adds nothing over its G+L base
+  (PAD −0.011). Strongly adaptive: v14 was designed after v13's test scores of that base. Spend US$4.94.
