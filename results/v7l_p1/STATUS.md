@@ -191,3 +191,13 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   processes, one per configuration (/workspace/orch/v10_devpar.py: same v10.fit, splits, logging; the logged rs0 fit is kept), and v10
   confirmation token extraction (v10.py ext, features only, no scoring) started now; select → freeze (+push) → score → loc follow
   automatically (chain10). Design, grid, selection rule unchanged. v11 G-block extraction and v12 extraction running in parallel.
+
+- 2026-12-16 13:36 UTC — v12 frozen (f27c254; code e91cde2) after a smoke test on BCN rs0 train / val slices (no test data). Engineering
+  changes, none affecting the registered menu, head, C grid or selection rule: (1) features: BCN / HAM / PAD dlv and the missing pd / dl
+  "whole" files extracted with v8feats (D4, fp16); the first extraction run died on the container's thread limit (no output lost),
+  relaunched with OMP/MKL/OPENBLAS threads 4 and 3 loader workers; (2) scoring is split into one worker per split (13 for T1-T5, 12 for the
+  location tests; 3 in parallel per phase) that save predictions once (/workspace/data/v12/preds, refusing re-runs), then one analysis
+  step computes the bootstrap contrasts, Holm and verdicts; the once-markers (results/v12/scored) are written before any worker starts;
+  (3) a joint (all options x C in one L-BFGS) solver was tried on a BCN train / val slice and rejected (slower, looser convergence than
+  separate FastLR fits; max |dP| up to 0.08); the registered per-option FastLR fits are used. Cost note: under the current load (v10 / v11
+  jobs in parallel) one 105-fit selection on 1,500 training rows took 40 min, so v12's 25 selections may take many hours.
