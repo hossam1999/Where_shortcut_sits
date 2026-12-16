@@ -169,3 +169,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 12:00 UTC — v11 registered (A72 am. 6, docs/PREREGISTRATION_V11.md): per-task selected multi-encoder probe (PanDerm-L,
   DermLIP PanDerm-B, DermLIP ViT-B/16 × views, chosen on each task's validation split), run only if v10 fails. Designed after v8 / v8L /
   v9 T3 failures were seen (stated in the registration); no v10 confirmation score exists. v10: BCN token extraction running.
+
+- 2026-12-16 12:40 UTC — Author decision (A72 am. 7): previously registered v11 renamed v12 (docs/PREREGISTRATION_V12.md), runs only on
+  the author's go-ahead. New v11 = the author's design (V11_AGENT_PROMPT, kept outside Git): code prepared and tested on synthetic data
+  now; registration, extraction, fits and scoring only after v10's T1–T3 verdict shows a failure. v10 running (BCN tokens).

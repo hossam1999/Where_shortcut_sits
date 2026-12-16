@@ -2079,3 +2079,9 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   confirmation score exists):** v11 (`docs/PREREGISTRATION_V11.md`), a per-task selected multi-encoder linear probe, is registered and
   run only if v10 fails the A72 am. 4 criterion. Its design was made after seeing that v8 / v8L and v9 failed at T3; disclosed with
   every v11 result. Feature extraction may start before v10's result; no v11 score before v10's T1–T3 verdict.
+- **A72 amendment 7 (2026-12-16 ~12:40 UTC, author; nothing of this design has been coded, extracted or scored; no v10 confirmation
+  score exists):** the design registered as v11 in A72 am. 6 is renamed **v12** (`docs/PREREGISTRATION_V12.md`, method unchanged) and
+  runs only on the author's explicit go-ahead after v11's result. The name v11 goes to the author's design (whole-image DermLIP
+  ViT-B/16 block + v8 local block, single fused head, mask-reliability and location-consistency variants), which per the author's
+  instructions is registered only after a complete v10 T1–T3 result shows v10 failing; its code may be written and tested on
+  synthetic data before that, with no registration, feature extraction, fit or score.

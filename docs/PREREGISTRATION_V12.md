@@ -1,4 +1,9 @@
-# Pre-registration: v11 — per-task selected multi-encoder linear probe
+# Pre-registration: v12 — per-task selected multi-encoder linear probe
+
+> **Renamed (A72 amendment 7, 2026-12-16, author):** registered as "v11" in A72 amendment 6; renamed v12 before any of its code,
+> features or scores existed. The name v11 now belongs to the author's design (`docs/PREREGISTRATION_V11.md`, registered only if v10
+> fails). **v12 runs only on the author's explicit go-ahead after v11's result**, replacing the "Condition" below. Every "v11" in the
+> text below means this design (v12); the method is unchanged.
 
 Registered 2026-12-16 (about 12:00 UTC) on the P1 machine at the author's request ("Register v11"). Amendment line: A72 amendment 6 in
 `docs/PREREGISTRATION_REPLICATION.md`.
