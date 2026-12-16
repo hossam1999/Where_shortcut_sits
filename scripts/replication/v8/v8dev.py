@@ -72,24 +72,33 @@ def mlp_fit(Z, y, seed=0, dev="cuda"):
 
 
 def leace(Xtr, y, A, shrink=0.1, dev="cuda"):
-    """armv4.leace (within-class LEACE, shrinkage 0.1), the same map computed without dense d x d products (engineering only): with
-    S = V diag(l) V' (shrunk), Wh = V diag(l^-1/2) V', Wi = V diag(l^1/2) V' and U the left singular vectors of Wh Xr'Ar / n,
-    Pm = Wh U U' Wi is applied as the thin factors (Wh U)(U' Wi); only S and V are dense. Falls back to the CPU if the GPU is full."""
+    """armv4.leace (within-class LEACE, shrinkage 0.1), the same map computed without any d x d matrix (engineering only). With Xr the
+    within-class-centred training features (n x d), Xr = P diag(sqrt(e)) Q' (from the n x n Gram matrix), the shrunk covariance is
+    S = Q diag(lam) Q' + c (I - QQ'), lam = (1 - shrink) e / n + c, c = shrink tr(S0) / d, so S^p = c^p I + Q diag(lam^p - c^p) Q'.
+    Wh = S^-1/2, Wi = S^1/2, U = left singular vectors of Wh Xr'Ar / n, and Pm = Wh U U' Wi is applied as (Wh U)(U' Wi).
+    Falls back to the CPU if the GPU is full."""
+    cpu = lambda v: v.detach().cpu().numpy() if torch.is_tensor(v) else np.asarray(v)
+    Xtr, y, A = cpu(Xtr), cpu(y), cpu(A)
     try:
-        X = torch.as_tensor(np.asarray(Xtr), dtype=torch.float64, device=dev); A = torch.as_tensor(np.asarray(A), dtype=torch.float64, device=dev)
-        yy = torch.as_tensor(np.asarray(y), device=dev); Xr = X.clone(); Ar = A.clone()
-        for c in torch.unique(yy):
-            m = yy == c; Xr[m] -= X[m].mean(0); Ar[m] -= A[m].mean(0)
+        X = torch.as_tensor(Xtr, dtype=torch.float64, device=dev); Am = torch.as_tensor(A, dtype=torch.float64, device=dev)
+        yy = torch.as_tensor(y, device=dev); Xr = X.clone(); Ar = Am.clone()
+        for k in torch.unique(yy):
+            m = yy == k; Xr[m] -= X[m].mean(0); Ar[m] -= Am[m].mean(0)
         mu = X.mean(0); n, d = Xr.shape; del X
-        S = Xr.T @ Xr / n; t = torch.trace(S); S.mul_(1 - shrink); S.diagonal().add_(shrink * t / d)
-        l, V = torch.linalg.eigh(S); del S; l = l.clamp(min=1e-12); M = Xr.T @ Ar / n; del Xr
-        U, s, _ = torch.linalg.svd(V @ (l.rsqrt()[:, None] * (V.T @ M)), full_matrices=False); U = U[:, s > 1e-10 * s.max().clamp(min=1e-30)]
-        Lf = V @ (l.rsqrt()[:, None] * (V.T @ U)); Rf = ((U.T @ V) * l.sqrt()[None, :]) @ V.T; del V
+        G = Xr @ Xr.T; c = shrink * torch.trace(G) / n / d
+        e, P = torch.linalg.eigh(G); del G
+        keep = e > 1e-9 * e.max(); e, P = e[keep], P[:, keep]
+        Q = Xr.T @ (P * e.rsqrt()[None, :]); del P
+        lam = (1 - shrink) * e / n + c
+        M = Xr.T @ Ar / n; del Xr
+        def Sp(B, p): return Q @ ((lam ** p - c ** p)[:, None] * (Q.T @ B)) + c ** p * B
+        U, s, _ = torch.linalg.svd(Sp(M, -0.5), full_matrices=False); U = U[:, s > 1e-10 * s.max().clamp(min=1e-30)]
+        Lf = Sp(U, -0.5); Rf = Sp(U, 0.5).T; del Q
     except torch.OutOfMemoryError:
         if dev == "cpu": raise
         torch.cuda.empty_cache(); print("leace: GPU full -> CPU", flush=True); return leace(Xtr, y, A, shrink, "cpu")
     def f(Z):
-        Zt = torch.as_tensor(np.asarray(Z), dtype=torch.float64, device=dev); return (Zt - ((Zt - mu) @ Lf) @ Rf).float().cpu().numpy()
+        Zt = torch.as_tensor(cpu(Z), dtype=torch.float64, device=dev); return (Zt - ((Zt - mu) @ Lf) @ Rf).float().cpu().numpy()
     return f
 
 

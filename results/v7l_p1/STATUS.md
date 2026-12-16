@@ -145,3 +145,11 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 01:25 UTC — v8 BCN extraction complete (pd whole/wide 0.27 s/img, DermLIP ×4 views 0.14 s/img, DINOv2-L ×4 views
   0.67 s/img shared with v9). v8 development stage A (LR, τ ∈ {0, 0.5, 1}, folds rs0–4 train/val only) running since 01:19.
   v9 development at lr 1e-4 rs2. No confirmation score of any method exists. Spend US$2.2.
+
+- 2026-12-16 03:55 UTC — v8 development stage C (within-class LEACE on the top-4 A/B configurations) failed on its first fit: GPU memory
+  (dense d × d eigendecomposition at d = 22,528 beside v9) and a bug in the CPU fallback (the retry passed GPU tensors). Stage C had
+  logged no row; the select step started by the chain was killed before writing selection.json; nothing was frozen or scored. Engineering
+  fix only: v8dev.leace now computes the same map from the n × n Gram matrix (S^p = c^p I + Q diag(lam^p − c^p) Q'), no d × d matrix;
+  checked against armv4.leace: max |diff| ≤ 2.4e-7 on synthetic data (n < d, n > d, n = d; GPU and CPU paths) and 6.0e-8 on real BCN
+  features (V2|pd, rs0, eligible flags; erasure changes values by up to 1.33); peak 6.5 GB at d = 22,528. Configurations, folds, flags
+  and selection rule unchanged. Stage C and selection re-run; v8 freeze follows. No P1 / v8 / v9 / v10 confirmation score exists.
