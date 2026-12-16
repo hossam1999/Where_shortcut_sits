@@ -201,3 +201,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   (3) a joint (all options x C in one L-BFGS) solver was tried on a BCN train / val slice and rejected (slower, looser convergence than
   separate FastLR fits; max |dP| up to 0.08); the registered per-option FastLR fits are used. Cost note: under the current load (v10 / v11
   jobs in parallel) one 105-fit selection on 1,500 training rows took 40 min, so v12's 25 selections may take many hours.
+
+- 2026-12-16 14:04 UTC — v11 failed the primary criterion at T3 (A 0.764 vs DermLIP ViT-B/16 0.761, not beaten; T2 beaten twice); location tests
+  not run (author: no dead-end runs). v12 scoring; v10 developing (4 processes). Spend US$4.58.
