@@ -2140,3 +2140,7 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 note (2026-12-16 22:48 UTC; no Step 3 dataset scored, no Step 3 gate run; Step 1a seen, Step 1b not yet scored):** vF / vF-img frozen in results/final/frozen.json. Readings fixed with it: (i) v19's selection rule on Step 3 datasets = the archive's validation split, scored by the paper's headline metric (AUROC binary / W-F1 multi-class) in place of accuracy; (ii) rule (c) read as 'the dataset's own source needs no account or licence', per the P1 rule on mirrors, so DDI, Derm7pt and Dermnet are excluded and listed; (iii) qualifying datasets HIBA, MSKCC, PATCH16 (results/final/datasets.md); (iv) LEACE computed by v8dev.leace (equal to armv4.leace, max relative difference 5e-13).
 - **A73 amendment 2 (2026-12-17, author; no Step 3 choice, gate or score exists):** Dermnet added to Step 3 through the author's own
   Kaggle access (PanDerm archive split; target W-F1 0.619; vF-img only; image-level bootstrap); the Step 3 Holm family is now four datasets.
+- **A73 amendment 3 (2026-12-17, author; no Step 3 score, no vF-img score on these benchmarks):** vF-img is the paper's single model;
+  after Step 3 it is scored once on every reproduced paper's own benchmark (PanDerm, DermLIP, DermFM-Zero-Open, CBDebug, EPVT, Pewton)
+  against the published and the reproduced numbers, and on our location tests and new datasets; rows labelled confirmatory (untouched
+  test set) or reported (used in development); no row dropped (`docs/PREREGISTRATION_VF.md`, Amendment 3).

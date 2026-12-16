@@ -84,3 +84,39 @@ dataset with their own account (as for CheXpert); the machine accepts nothing an
 - The Step 3 Holm family becomes four datasets (HIBA, MSKCC, PATCH16, Dermnet).
 - Licence note for any publication: DermNet NZ owns the images; use is non-commercial academic research, with attribution.
 
+## Amendment 3 (2026-12-17, author; before any Step 3 score; no vF-img score exists on any benchmark below)
+
+**One model, complete numbers.** vF-img (frozen in `results/final/frozen.json`; nothing re-tuned except α / C chosen on each
+benchmark's own training / validation data by the frozen rule) is the paper's single model. After Step 3, it is scored **once** on
+every benchmark below, against (i) the paper's **published** number and (ii) the paper's method **reproduced** with its own code on
+the same split (paired bootstrap at the lesion / patient level where ids exist).
+
+**A. The papers' own benchmarks (their split, their metric).**
+
+| Paper | Benchmark | Published | Reproduced comparator |
+|---|---|---|---|
+| PanDerm (Nat. Med. 2025) | HIBA, MSKCC, PATCH16, Dermnet (Step 3) | 0.948 / 0.761 / 0.903 / 0.619 | PanDerm-L probe |
+| PanDerm | HAM10000 (`HAM_clean`), W-F1 | 0.8252 | PanDerm-L probe (their code: 0.922) |
+| PanDerm | BCN20000, released split, W-F1 (+ the five lesion-disjoint re-splits, reported) | 0.772 | PanDerm-L probe |
+| PanDerm | PAD-UFES-20, PanDerm's archive split, W-F1 | 0.768 | PanDerm-L probe |
+| DermLIP (ICCV 2025) | HAM10000 and PAD-UFES-20, DermLIP's splits, accuracy | 0.852 / 0.881; 0.761 / 0.740 | both DermLIP probes |
+| DermFM-Zero-Open (preprint, reference) | same two splits | 0.8955 / 0.8026 | Open probe |
+| CBDebug (ICLR 2026) | Bissoto trap sets 1–5, AUROC | 0.580 ± 0.116 | CBDebug (P16 run) |
+| EPVT (MICCAI 2023) | ISIC 2019 trap sets, bias 1 / 0.9, AUROC | 0.746 / 0.786 (fig.) | EPVT (P6 runs) |
+| Pewton et al. (CMPB 2024) | real-DCA test, AUROC | 0.66 | P23 run |
+
+**B. Our tests, where the papers were never tested.**
+- Artifact location (disc 0.12 × width inside / outside the lesion; training-environment validation; reversed and clean tests):
+  BCN20000 lesion-disjoint folds (E2 protocol; vs PanDerm probe), PAD-UFES-20 (E5; done in Step 2, vs PanDerm probe added),
+  CBDebug trap sets (E3 protocol; vs CBDebug), HAM10000 DermLIP split (E5 protocol; vs both DermLIP probes).
+- New datasets: Step 3 (PanDerm); DermLIP and CBDebug were never evaluated on HIBA, MSKCC or Dermnet — their probes / method are
+  run there with their own code and compared (reported).
+
+**How each number is labelled (fixed now).** "Confirmatory" = the test set had never been scored by any of our models before
+vF-img (Step 3 datasets; any other benchmark the machine verifies as untouched, listed before scoring in
+`results/final/complete_untouched.md`). All others are "reported": those test sets were used during development (v7L–v23). The
+paper's table shows every row, with this label. No row is dropped after scoring.
+
+Budget: within the US$25 cap; if the cap would be exceeded, the order is A (PanDerm, DermLIP rows first), then B, and the remainder
+is reported as not run.
+
