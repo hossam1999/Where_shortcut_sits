@@ -1,0 +1,29 @@
+{
+ "frozen_utc": "2026-12-16 21:16",
+ "registration_commit": "03df60719e41b28cc462bdc0b3d7ef5111351f6b",
+ "settings": {
+  "HAM": {
+   "C": 30.0
+  },
+  "PAD": {
+   "C": 1.0
+  }
+ },
+ "blocks": [
+  "15",
+  "18",
+  "21",
+  "G",
+  "M (clinical metadata)"
+ ],
+ "code_sha256": {
+  "v17dev.py": "92627dc66c200d08ca4cc6c458218a80f9ca6408349dd871a977044e65ea392a",
+  "v23.py": "38915b9ca7fd3c7a75bd0d27b1181ddb41aa09dc351207703988f44c816da3f6"
+ },
+ "features_sha256": {
+  "pad": "5e829404cd5755a70db40cdd6b897fe0f2351ffc3a2c686937f52396918f60d4",
+  "ham": "826dd802eddd2620735ac0eaa66ce5405130e726be30e08f8b316d6fff2a4b0d"
+ },
+ "paper_predictions_sha256": "41fc7e7268ff7b0c9cfaffaaaa0e401ed686865fed1abddee018af58850d5f73",
+ "dev_log_sha256": "a42d84c6ab1c8ebd4129d5cf40876458accf3059e2246282dac1ea9ce99a30ee"
+}
