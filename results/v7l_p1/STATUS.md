@@ -234,3 +234,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 21:12 UTC — image-only search round 2 (lesion-pooled DermFM-Zero tokens, 448 px, hierarchical specialist, ensembles): no development gain; ceiling ~81–82 % on PAD traced to SCC / BCC / ACK; nothing test-scored.
 
 - 2026-12-16 21:19 UTC — **v23 (mask-free image + metadata) SUCCESS 6 / 6**: PAD 407 vs Open 370 / 461; HAM 92.42 %; unseen patients 85.0 %. Write-up addendum in docs/V19_RESULTS.md.
+
+- 2026-12-16 21:19 UTC — v12 scored (18:05): T3 not beaten vs DermLIP ViT (0.794 vs 0.761, Holm p 0.068). The paused v12 location workers (held for a T3 pass) were terminated; v12 location is reported as unrun.
