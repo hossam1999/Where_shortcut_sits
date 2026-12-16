@@ -21,29 +21,31 @@ studies, short-term change detection, segmentation, ISIC2024 and TBP risk strati
 | PAD-UFES | W-F1 0.768, Suppl. Data Table 4, PDF p. 3 | — | — | — | excluded | **excluded (e)** |
 | DDI | AUROC 0.843, Suppl. Data Table 4, PDF p. 3 | not opened | source (Stanford AIMI) needs an account and a data-use agreement | 647 images in all | — | **excluded (c)** |
 | Derm7pt | accuracy 84.94 (Derm7pt c), Suppl. Data Table 2, PDF p. 2 | not opened | source needs registration; named by the P1 rule | 839 images in all | — | **excluded (c)** |
-| Dermnet | W-F1 0.619, Suppl. Data Table 11, PDF p. 10 | not opened | source (Kaggle) needs an account | 19,559 in all | — | **excluded (c)** (see note) |
+| **Dermnet** (A73 am. 2) | **W-F1 0.619** (AUROC 0.944, BACC 0.586), Suppl. Data Table 11, PDF p. 10 | yes: `dermnet.csv` train 12,484 / val 3,073 / test 4,002, 23 classes | (c) met by the author's own acceptance of the Kaggle terms (A73 am. 2); the machine accepted nothing and used PanDerm's archive file (public Drive link), not Kaggle | **4,002** | not excluded | **qualifies (am. 2)** |
 | **HIBA** | **AUROC 0.948** (W-F1 0.928, BACC 0.810), Suppl. Data Table 4, PDF p. 3 | yes: `hiba.csv` train 1,063 / val 238 / test 334 | ISIC archive, CC-BY, no account | **334** | not excluded | **qualifies** |
 | **MSKCC** | **AUROC 0.761** (W-F1 0.737, BACC 0.653), Suppl. Data Table 4, PDF p. 3 | yes: `mskcc.csv` train 6,189 / val 1,131 / test 1,664 | ISIC archive, CC-0, no account | **1,664** | not excluded (see overlap) | **qualifies** |
 | **PATCH16** | **W-F1 0.903** (AUROC 0.994, BACC 0.879), Suppl. Data Table 4, PDF p. 3 | yes: `patch.csv` train 22,373 / val 5,666 / test 12,354 | heiDATA doi:10.11588/data/7QCR8S, CC BY 4.0, unrestricted files, no account | **12,354** | not excluded | **qualifies** |
 
 **Note on (c).** The archive's Drive copies download without an account. The binding P1 rule, however, says datasets needing an
 account or a licence acceptance are skipped, "mirrors" included (its examples: Derm7pt and Fitzpatrick17k mirrors). (c) is therefore
-read as: the dataset's own source needs no account and no licence acceptance. On that reading DDI, Derm7pt and Dermnet are excluded
-and listed, and their archive files were not downloaded. Including Dermnet would need an amendment by the author before any Step 3
-score.
+read as: the dataset's own source needs no account and no licence acceptance. On that reading DDI and Derm7pt are excluded and listed, and their
+archive files were not downloaded. **Dermnet was added by A73 amendment 2** (2026-12-17, the author's decision, before any Step 3 choice,
+gate or score): the author accepted the Kaggle Dermnet terms with their own account. Licence note: DermNet NZ owns the images; use is
+non-commercial academic research, with attribution.
 
 ## Qualifying datasets: protocol (fixed now)
 
 **Data.** The archive's CSV, images and split, unchanged.
 - Binary label: `binary_label` (melanoma vs other) for HIBA and MSKCC.
 - PATCH16: `label`, 16 classes.
+- Dermnet: `label`, 23 classes. No patient or lesion ids: **image-level** paired bootstrap (each CSV row is a unit).
 - Bootstrap clusters:
   - HIBA and MSKCC: `patient_id`.
   - PATCH16: the slide number `ws_<n>` in the file name (117 groups). It is not known whether numbers repeat across classes, so
     grouping by the number alone is the conservative choice.
 
 **Gate.** PanDerm's `linear_eval.py`, unmodified, with PanDerm_Large_LP and the released checkpoint, run as in their
-`script/lp_reproduce.sh` for each dataset: `nb_classes` 2 / 2 / 16, `percent_data` 1.0, their CSV and image root. The batch size
+`script/lp_reproduce.sh` for each dataset: `nb_classes` 2 / 2 / 16 / 23 (HIBA / MSKCC / PATCH16 / Dermnet), `percent_data` 1.0, their CSV and image root. The batch size
 is 256, as in E6; it is engineering only, since features are extracted in eval mode. The gate passes when the result is within 0.05
 of the published value on the headline metric.
 
@@ -58,10 +60,10 @@ predictions from the gate run.
 - No dataset ships artifact flags, so LEACE erases nothing here.
 - The chosen settings are written to `results/final/step3_choices.json` and pushed before any test score.
 - Paired bootstrap at the cluster level: 10,000 draws, seed 20261215.
-- **Beaten** = gate passed, Δ > 0 and Holm-adjusted p < 0.05. The Holm family is 3 datasets × 1 strong-venue comparator (PanDerm-L)
-  among the datasets whose gate passed. Bonferroni-width 95 % intervals are reported beside.
+- **Beaten** = gate passed, Δ > 0 and Holm-adjusted p < 0.05. The Holm family is 4 datasets (HIBA, MSKCC, PATCH16, Dermnet;
+  A73 am. 2) × 1 strong-venue comparator (PanDerm-L) among the datasets whose gate passed. Bonferroni-width 95 % intervals are reported beside.
 
-**Secondary (Amendment 1).** HIBA and MSKCC have metadata; PATCH16 has none.
+**Secondary (Amendment 1).** HIBA and MSKCC have metadata; PATCH16 and Dermnet have none.
 - vF vs PanDerm-L + M, labelled "image + metadata vs probe + metadata". PanDerm-L + M uses the PanDerm-L LP feature (their LP
   encoder) plus M, the BlockProbe head, and C chosen on validation by the headline metric over {0.3, 1, 3, 10, 30}.
 - Holm over its own family of 2. DermFM-Zero-Open + M is reported beside.
@@ -90,3 +92,11 @@ empty mask falls back to the full frame, as in P27.
   - Reported (not a verdict): the vF-img vs PanDerm-L contrast on MSKCC test images outside both sets.
 - **Pretraining overlap:** DermFM-Zero, PanDerm and DermLIP were pretrained on large public collections that may include ISIC-archive
   images (MSKCC, HIBA). This affects both sides of each comparison.
+
+- **Dermnet archive quirk (recorded 2026-12-17, before any Step 3 choice, gate or score).**
+  - The archive flattened the class folders into one `images/` folder. 698 file names occur on two CSV rows (1,401 rows); 433 of
+    them carry two different labels. Both rows read the single file of that name, in PanDerm's own evaluation as here.
+  - 449 test rows have a duplicated name. 397 test rows read a file that also labels a training or validation row.
+  - The split and rows are used as published (A73 am. 2). Each CSV row is one unit. Predictions from their code are aligned to rows
+    by position, with the file-name sequence checked.
+  - Reported (not a verdict): the vF-img vs PanDerm-L contrast on test rows whose file name occurs once in the CSV.
