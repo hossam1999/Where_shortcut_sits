@@ -1,0 +1,27 @@
+{
+ "method": "v9",
+ "config": {
+  "lr": 0.0001,
+  "config_id": "lr0.0001"
+ },
+ "selection": {
+  "selected": "lr0.0001",
+  "lr": 0.0001,
+  "mean_val_wf1": {
+   "mean": {
+    "lr0.0001": 0.7124816,
+    "lr0.0003": 0.7100684
+   },
+   "count": {
+    "lr0.0001": 5,
+    "lr0.0003": 5
+   }
+  },
+  "ties_within_0.002": [
+   "lr0.0001"
+  ]
+ },
+ "code_commit": "753ba78abc198f5a463871763e8142c45c11e634",
+ "frozen_utc": "2026-12-16 09:14",
+ "confirmation_scores_existing_at_freeze": "none"
+}
