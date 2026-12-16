@@ -2110,3 +2110,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 12 (2026-12-16 16:13 UTC, author's v15 brief + prototype; the author names v14 the current winner and asks to keep trying):**
   v15 registered in docs/PREREGISTRATION_V15.md before any v15 fit. Designed after v13 and v14 test results (adaptive; disclosed).
   The development pilot (PAD validation ≥ 279 / 344, a PAD training-only 3-fold check, HAM validation ≥ 465 / 500) gates any test use.
+- **A72 amendment 13 (2026-12-16 16:37 UTC, author's v16 brief + prototype):** v16 registered in docs/PREREGISTRATION_V16.md before any v16 fit.
+  The author's new success definition makes unseen-patient PAD performance required. v16 therefore runs its own patient-disjoint
+  comparison after freezing; the held v13 / v14 grouped runs stay held. Joint Holm over every registered cell (3 evaluations × core
+  roster + E7-only references). Adaptive (designed after v8–v15); disclosed.
