@@ -179,3 +179,9 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 
 - 2026-12-16 11:35 UTC — Correction: the times written in the preceding entries "12:00", "12:40", "13:00", "13:45" were estimates and
   are wrong; those entries were made between 11:15 and 11:35 UTC (see git commit times). Content and order unchanged.
+
+- 2026-12-16 11:45 UTC — v12 (A72 am. 8) code pushed (164cefb): v12.py and the DermLIP ViT-B/16 "dlv" pooling in v8feats (check: last-block
+  CLS through ln_post @ proj equals the model's own image embedding, max |diff| 0.0). Feature extraction running (BCN dlv first, then HAM, PAD,
+  location renders); smoke test on BCN rs0 train / val slices, then freeze (results/v12/frozen.json) before any v12 score. Clock note: the
+  machine clock reads ~11:45 UTC now; the timestamps "~12:00", "~12:40", "~13:00" in A72 am. 6–8 and the matching STATUS lines are
+  ~1–1.5 h ahead of the actual UTC time (ordering of events is unaffected).
