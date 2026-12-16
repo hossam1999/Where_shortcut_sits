@@ -207,3 +207,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 
 - 2026-12-16 15:25 UTC — v13 (DermFM-Zero-Open + v8 local + contrast) failed the primary at T3 by a narrow margin: A 0.798 vs DermLIP ViT-B/16
   0.761, Holm p 0.054. HAM beaten twice. Open probe reproduced exactly (HAM 0.8955, PAD 0.8026). Location not run. Spend US$4.83.
+
+- 2026-12-16 15:27 UTC — v12 location workers (BCN E2) paused with SIGSTOP (engineering only, no result changes; pids recorded in
+  logs) so that v12 T1–T3 and v10 scoring get the CPU; they resume after v12's T3 verdict, or are reported unrun if T3 fails. v12 agent
+  estimates 12–24 h for all v12 selections at the current load.
