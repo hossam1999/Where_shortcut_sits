@@ -1,0 +1,36 @@
+{
+ "frozen_utc": "2026-12-16 19:32",
+ "registration_commit": "d18605280eba18ba275c62d3859aedda059d438c",
+ "settings": {
+  "HAM": {
+   "alpha": 1.0,
+   "C": 10.0
+  },
+  "PAD": {
+   "alpha": 0.5,
+   "C": 3.0
+  }
+ },
+ "blocks": [
+  "15",
+  "18",
+  "21",
+  "G",
+  "L"
+ ],
+ "knn": {
+  "k": 20,
+  "tau": 0.07,
+  "weight": 0.4
+ },
+ "code_sha256": {
+  "v18.py": "3cf4eff02590233659d23cee9aa2145e552963193ef6764416874141f7332703",
+  "v18feat.py": "2cf5497984b4d190c14e583edcff3f0435d26c4bc2cb91d484cfae328567f74a"
+ },
+ "features_sha256": {
+  "pad": "5e829404cd5755a70db40cdd6b897fe0f2351ffc3a2c686937f52396918f60d4",
+  "ham": "826dd802eddd2620735ac0eaa66ce5405130e726be30e08f8b316d6fff2a4b0d"
+ },
+ "paper_predictions_sha256": "41fc7e7268ff7b0c9cfaffaaaa0e401ed686865fed1abddee018af58850d5f73",
+ "dev_log_sha256": "6040268ffdc627e50d88ac4e7ba52027d25206a69375bdf25831bd485a4d2f2d"
+}
