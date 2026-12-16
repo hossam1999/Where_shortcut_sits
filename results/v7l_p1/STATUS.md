@@ -224,3 +224,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 17:59 UTC — v16 scored: 5 / 6 under the author's rule; fails PAD vs DermFM-Zero-Open (377 vs 370 / 461, Holm p 0.35), like v14. v10 scored (17:56): T3 not beaten (0.748). Spend US$5.31.
 
 - 2026-12-16 18:39 UTC — v17 (agent-designed) scored: 5 / 6; PAD vs Open 376 vs 370 not beaten. Best unseen-patient PAD so far (+2.6 pt vs Open, p 0.0002).
+
+- 2026-12-16 19:29 UTC — **v19 (v17 + clinical metadata) SUCCESS 6 / 6**: PAD 405 vs Open 370 / 461; HAM 93.55 %%; unseen patients 85.0 %% vs 77.2 %%. Labelled image + metadata vs image-only probes.
