@@ -2091,3 +2091,7 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   after a failed v10) are lifted. v10, v11 and v12 run now, in parallel, each frozen before its own confirmation scores and each with
   its own Holm family; every report lists all arms tried (v7L … v12) and gives the cross-version multiplicity context. v11 is still
   registered (`docs/PREREGISTRATION_V11.md`) before any v11 fit.
+- **A72 amendment 9 (2026-12-16 ~13:45 UTC, author's design brief; seen: v8 / v8L T1–T5 + location, v9 T1–T3 + T5; no v10 / v11 / v12
+  score):** v11 registered (`docs/PREREGISTRATION_V11.md`, sha256 prefix 7085f7ad4c65) before any v11 fit: whole-image DermLIP ViT-B/16 block +
+  v8 local block, one fused L-BFGS softmax head (arm A primary; controls G, L, P+L, A-small, view ablations; B mask stability and
+  C location consistency secondary). Runs in parallel with v10 / v12 (am. 8).
