@@ -173,3 +173,6 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 12:40 UTC — Author decision (A72 am. 7): previously registered v11 renamed v12 (docs/PREREGISTRATION_V12.md), runs only on
   the author's go-ahead. New v11 = the author's design (V11_AGENT_PROMPT, kept outside Git): code prepared and tested on synthetic data
   now; registration, extraction, fits and scoring only after v10's T1–T3 verdict shows a failure. v10 running (BCN tokens).
+
+- 2026-12-16 13:00 UTC — Author decision (A72 am. 8): run everything in parallel, no waiting. v10 continues (development); v11
+  (author's design) and v12 (per-task multi-encoder probe) start now, each frozen before its own confirmation scores.

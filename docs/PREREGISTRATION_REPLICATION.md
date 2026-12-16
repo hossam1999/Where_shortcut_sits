@@ -2085,3 +2085,9 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   ViT-B/16 block + v8 local block, single fused head, mask-reliability and location-consistency variants), which per the author's
   instructions is registered only after a complete v10 T1–T3 result shows v10 failing; its code may be written and tested on
   synthetic data before that, with no registration, feature extraction, fit or score.
+- **A72 amendment 8 (2026-12-16 ~13:00 UTC, author: "anything can be run in parallel go for it don't wait for anything to finish …
+  having more than one solution is also good"; seen at this point: v8 / v8L T1–T5 and location, v9 T1–T3 and T5; no v10, v11 or v12
+  score exists):** the conditions of A72 am. 4 (v10 after v8 / v9), am. 6 / 7 (v12 on go-ahead) and the author's v11 prompt (v11 only
+  after a failed v10) are lifted. v10, v11 and v12 run now, in parallel, each frozen before its own confirmation scores and each with
+  its own Holm family; every report lists all arms tried (v7L … v12) and gives the cross-version multiplicity context. v11 is still
+  registered (`docs/PREREGISTRATION_V11.md`) before any v11 fit.
