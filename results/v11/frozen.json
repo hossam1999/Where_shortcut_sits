@@ -1,0 +1,130 @@
+{
+ "method": "v11",
+ "alpha": 2.0,
+ "selection": {
+  "alpha": 2.0,
+  "mean_val_wf1": {
+   "0.5": 0.6845216000000001,
+   "1.0": 0.6954802,
+   "2.0": 0.7002792
+  },
+  "top": 0.7002792,
+  "rule": "first of (1, 0.5, 2) within 0.002 of the best mean",
+  "per_split_C": {
+   "rs0": {
+    "0.5": 10.0,
+    "1.0": 10.0,
+    "2.0": 1.0
+   },
+   "rs1": {
+    "0.5": 10.0,
+    "1.0": 10.0,
+    "2.0": 1.0
+   },
+   "rs2": {
+    "0.5": 10.0,
+    "1.0": 10.0,
+    "2.0": 1.0
+   },
+   "rs3": {
+    "0.5": 10.0,
+    "1.0": 10.0,
+    "2.0": 10.0
+   },
+   "rs4": {
+    "0.5": 100.0,
+    "1.0": 1.0,
+    "2.0": 1.0
+   }
+  }
+ },
+ "C_grid": [
+  0.1,
+  1.0,
+  10.0,
+  100.0
+ ],
+ "C_rule": "per task, designated validation partition; W-F1 (T1, T4, T5), accuracy (T2, T3; W-F1-selection sensitivity reported), AUROC on training-environment validation (E2, E5); exact ties -> smaller C",
+ "head": "probe.BlockProbe: per-block training mean / population SD (floor 1e-6), per-block L2 normalisation (floor 1e-12), weights [1, alpha], softmax CE + ||W||^2 / (2C), unpenalised intercept, zero init, L-BFGS-B maxiter 500 ftol 1e-10, float64",
+ "seed": 0,
+ "blocks": {
+  "G": "DermLIP ViT-B/16 encode_image (Derm1M reference pipeline), 512-d",
+  "L": "v8 frozen V2|pd+dl features, 7168-d [pd_masked 2048 | pd_ring 2048 | dl_masked 1536 | dl_ring 1536]",
+  "P": "v8feats pd whole, 2048-d (P+L control)"
+ },
+ "G_sources": {
+  "pad_e7": {
+   "n": 2298,
+   "keys_sha1": "e96bc2880239f138130c6f1d963038e4f0c90b6a",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  },
+  "pad_p27": {
+   "n": 2298,
+   "keys_sha1": "2040c52b4f4c93c2ff61fb07f58b65bd4a3eb7fd",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  },
+  "ham": {
+   "n": 10015,
+   "keys_sha1": "ad2eb40d88b35f365ac6b6c1781883147370f3bd",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  },
+  "bcn": {
+   "n": 12413,
+   "keys_sha1": "397170f0032c2949261123a36c14dc3ba51407a9",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  },
+  "padloc_inside": {
+   "n": 1073,
+   "keys_sha1": "80a371aa6658ddd073e60b7ec1d0f9ea734f3a18",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  },
+  "padloc_outside": {
+   "n": 1073,
+   "keys_sha1": "80a371aa6658ddd073e60b7ec1d0f9ea734f3a18",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  },
+  "bcnloc_inside": {
+   "n": 7257,
+   "keys_sha1": "b43363d14d0fa3b0890402150810028476851052",
+   "transform": "Compose(\n    Resize(size=256, interpolation=bilinear, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.228, 0.224, 0.225))\n)",
+   "model": "open_clip_hf-hub:redlessone/DermLIP_ViT-B-16"
+  }
+ },
+ "T3_G_source": "pad_e7 (primary), pad_p27 (sensitivity)",
+ "arms": {
+  "primary": "A",
+  "controls": [
+   "G",
+   "L",
+   "P+L",
+   "A-small",
+   "G+Lm",
+   "G+Lz"
+  ],
+  "secondary": [
+   "B",
+   "C"
+  ]
+ },
+ "holm_family": "every gate-reproduced T1-T3 comparison for A",
+ "bootstrap": "boot.FoldBoot 10000 seed 20261215",
+ "registration_sha256": "7085f7ad4c652f7dc2bdc418c1887654cd3ecb8529bbc7840bc3605c801b8135",
+ "registration_commit": "81ed4a899371db1b1b5fab5201d60a23766f4926",
+ "code_commit": "7ff650d971dcd02213e02775ea3364cfd6f78898",
+ "code_sha256": {
+  "gfeat.py": "8bcb9a23189c1db54e01d03d9235c9dd3b1b898dee67b725292e6a2c17be6cbf",
+  "preflight.py": "9f9316f626525e6806c432a024cbb2f36fea1973fbbc99c43546da341b11a878",
+  "probe.py": "013def7fe2f4885e67adf4383fc9dd0ec187bc51c9b7b207f611da6a26b57ba4",
+  "score.py": "ac90a1878e0ebc6d7016db89b013fd5a777982d5f75ea085aa2e6e8c9d04bc11",
+  "v11.py": "600e9cc8000ba51872a791b76c2a37fc6c6324ad6e66159bcc468df983af2a90"
+ },
+ "dev_log_sha256": "5611b363fd077561e5c7ec6074911f413d0f533cf4f344d6117f5da7855dc464",
+ "frozen_utc": "2026-12-16 12:44",
+ "confirmation_scores_existing_at_freeze": "none"
+}
