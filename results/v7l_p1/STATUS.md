@@ -236,3 +236,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 21:19 UTC — **v23 (mask-free image + metadata) SUCCESS 6 / 6**: PAD 407 vs Open 370 / 461; HAM 92.42 %; unseen patients 85.0 %. Write-up addendum in docs/V19_RESULTS.md.
 
 - 2026-12-16 21:19 UTC — v12 scored (18:05): T3 not beaten vs DermLIP ViT (0.794 vs 0.761, Holm p 0.068). The paused v12 location workers (held for a T3 pass) were terminated; v12 location is reported as unrun.
+
+- 2026-12-16 23:03 UTC — A73 Step 1 done (descriptive): 1a probe + metadata baselines (results/final/step1a.csv), 1b PAD E5 location test (results/final/step1b.csv). Step 2: vF / vF-img frozen (results/final/frozen.json, code 68a0211, pushed 0374505) and scored on the location test (results/final/step2_loc_vf.csv). Step 3 datasets fixed (results/final/datasets.md: HIBA, MSKCC, PATCH16); label-free feature extraction running; no Step 3 score yet. Spend US$6.25 (cap US$25 since P1).

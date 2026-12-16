@@ -1,0 +1,11 @@
+position,arm,C,val_acc
+inside,v23,1.0,0.9352
+inside,v19,10.0,0.9383
+inside,Open+M,10.0,0.9444
+inside,DermLIP_ViT+M,0.3,0.9352
+inside,DermLIP_PanDerm+M,0.3,0.9475
+outside,v23,1.0,0.9321
+outside,v19,3.0,0.9321
+outside,Open+M,3.0,0.9352
+outside,DermLIP_ViT+M,1.0,0.9259
+outside,DermLIP_PanDerm+M,0.3,0.9414
