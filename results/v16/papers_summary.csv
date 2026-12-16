@@ -1,0 +1,28 @@
+solution,required_beaten,verdict,HAM_vs_Open,PAD_vs_Open,HAM_vs_DermLIP,PAD_vs_DermLIP,unseen_patients_vs_papers
+G,4/6,NOT_MET,not beaten,not beaten,beaten,beaten,3/3
+GL,5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+GL (v16 solver),5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+GL_at_A,5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+V13_A,4/6,NOT_MET,beaten,not beaten,beaten,not beaten,2/3
+V14,5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+V16,5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+V16 shuffled pairing,5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+consistency only,5/6,NOT_MET,beaten,not beaten,beaten,beaten,2/3
+ranking only,2/3,NOT_MET,beaten,not beaten,beaten,beaten,3/3
+v11_A,3/6,NOT_MET,beaten,not beaten,beaten,not beaten,not run
+v11_A-small,2/6,NOT_MET,not beaten,not beaten,beaten,not beaten,not run
+v11_A|G from P27 copies,0/3,NOT_MET,beaten,not beaten,beaten,not beaten,not run
+v11_A|wf1-selection,3/6,NOT_MET,beaten,not beaten,beaten,not beaten,not run
+v11_G,0/6,NOT_MET,not beaten,not beaten,not beaten,not beaten,not run
+v11_G+Lm,2/6,NOT_MET,not beaten,not beaten,beaten,not beaten,not run
+v11_G+Lz,2/6,NOT_MET,not beaten,not beaten,beaten,not beaten,not run
+v11_L,3/6,NOT_MET,beaten,not beaten,beaten,not beaten,not run
+v11_P+L,3/6,NOT_MET,beaten,not beaten,beaten,not beaten,not run
+v13_A-shuffled,5/6,NOT_MET,beaten,not beaten,beaten,beaten,not run
+v13_G+R,3/6,NOT_MET,not beaten,not beaten,not beaten,beaten,not run
+v13_L,3/6,NOT_MET,beaten,not beaten,beaten,not beaten,not run
+v14_unmatched,5/6,NOT_MET,beaten,not beaten,beaten,beaten,not run
+v14_views_averaged,5/6,NOT_MET,beaten,not beaten,beaten,beaten,not run
+v8,2/6,NOT_MET,not beaten,not beaten,beaten,not beaten,not run
+v8L,1/6,NOT_MET,not beaten,not beaten,not beaten,not beaten,not run
+v9,3/6,NOT_MET,beaten,not beaten,beaten,not beaten,not run
