@@ -2098,3 +2098,8 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **Correction (2026-12-16 11:35 UTC):** the clock times written in A72 amendments 6–9 ("~12:00", "~12:40", "~13:00", "~13:45") were
   estimates and are wrong; those four entries were made between 11:15 and 11:35 UTC (git commit times are authoritative). Their order
   and content are unchanged.
+- **A72 amendment 10 (2026-12-16 14:45 UTC, author's v13 brief; the author accepted the DermFM-Zero access agreement on their own account):** v13
+  registered in docs/PREREGISTRATION_V13.md before any DermFM-Zero fit or test output. Seen before registration: v8 / v8L, v9, v11
+  test scores and the E7 gates. Not seen: any v10 or v12 test score. Primary: Holm over A's four T2 / T3 comparisons vs the reproduced
+  DermLIP probes. Separate attribution family vs the DermFM-Zero-Open probe and tuned G+L. PAD patient-disjoint assessment,
+  overlap sensitivity and T1 / T4 / T5 are secondary. Location runs only if the primary succeeds.
