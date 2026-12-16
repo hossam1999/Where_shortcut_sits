@@ -178,6 +178,10 @@ SPECS["HI448"] = dict(layers=[], hires=[("512_448", 15), ("512_448", 18), ("512_
 SPECS["HI448_L"] = dict(layers=[], L=True, alpha=0.5, hires=[("512_448", 15), ("512_448", 18), ("512_448", 21), ("512_448", "G")])
 SPECS["V17_HI448"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, hires=[("512_448", 18), ("512_448", 21), ("512_448", "G")])
 SPECS["V17_HI448_05"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, hires=[("512_448", 18), ("512_448", 21), ("512_448", "G")], hiw=0.5)
+SPECS["V17noL"] = dict(layers=[15, 18, 21, "G"], train_view="mean", tta="feat")
+SPECS["V17noL_M"] = dict(layers=[15, 18, 21, "G"], train_view="mean", tta="feat", M=True)
+SPECS["V17noL_M05"] = dict(layers=[15, 18, 21, "G"], train_view="mean", tta="feat", M=True, mw=0.5)
+SPECS["V17Hm_noL_M"] = dict(layers=[15, 18, 21, "G"], train_view="mean", tta="feat", M=True)
 SPECS["V17"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5)
 CS = tuple(float(c) for c in __import__("os").environ.get("V17_CS", "0.1,1,10").split(","))
 

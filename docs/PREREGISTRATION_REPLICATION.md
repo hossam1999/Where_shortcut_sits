@@ -2128,3 +2128,4 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
   Judged by the author's v16 Amendment 3 rule. Adaptive; disclosed.
 - **A72 amendment 18 (2026-12-16 19:27 UTC, author go-ahead):** v19 (v17 image features + clinical metadata; labelled image + metadata vs image-only probes) registered in docs/PREREGISTRATION_V19.md before any v19 test prediction. Same v14 rule as v16 Amendment 3.
 - **A72 amendment 19 (2026-12-16 19:31 UTC, author):** v18 (v17 + exemplar k-NN vote; image only) registered in docs/PREREGISTRATION_V18.md before any v18 test prediction. Same v14 rule.
+- **A72 amendment 20 (2026-12-16 21:16 UTC, author: keep searching for better solutions):** v23 (mask-free image + clinical metadata; v19 without L) registered in docs/PREREGISTRATION_V23.md before any v23 test prediction. Same v14 rule.
