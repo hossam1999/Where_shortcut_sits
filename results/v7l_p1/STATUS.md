@@ -160,3 +160,8 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   beaten by either (v8 351/461 correct = DermLIP ViT-B-16 351/461, predictions agree on 79.8%; no PAD flag eligible, so v8L = v8 on T3).
   T4 v8 +0.018 W-F1 vs R0, T5 +0.041 vs R0 (reported). Under A72 am. 4, v8/v8L do not beat every reproduced T1–T3 comparator. v8 location
   tests running; v9 development continuing (lr 3e-4 grid). Spend US$3.31.
+
+- 2026-12-16 11:20 UTC — v9 frozen 09:14 (a015ab6, lr 1e-4, mean val W-F1 0.7125 vs 0.7101). v9 T1–T3 scored once: T1 +0.017 W-F1
+  (descriptive, gate not reproduced); T2 beats both DermLIP probes (Holm); T3 (PAD) not beaten (−0.011 vs DermLIP ViT-B-16, +0.011 vs
+  PanDerm-B). T5 +0.054 W-F1 vs R0 (reported). Author decision (A72 am. 5, appended to the registration): v9 failed, so v9 T4 (stopped
+  mid-run, no T4 score computed) and the v9 location tests are not run. A72 am. 4 condition met (v8 / v8L and v9 both fail): v10 starts now.

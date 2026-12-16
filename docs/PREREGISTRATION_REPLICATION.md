@@ -2072,3 +2072,6 @@ is frozen; competitors' gate runs may proceed. Cap for P1 + v8: US$20.
 - **A72 amendment 4 (2026-12-16, author; no v10 output and no confirmation score of any arm exists or has been seen):** v10 is run
   only if v8 / v8L and v9 fail (fail = not "beaten" against every reproduced T1–T3 comparator); its design stays as registered
   (`docs/PREREGISTRATION_V10.md`, Amendment 1).
+- **A72 amendment 5 (2026-12-16 11:20 UTC, author; scores seen at this point: v8 / v8L T1–T5 and location tests, v9 T1–T3 and T5):**
+  v9 failed the A72 am. 4 criterion (T3 not beaten), so its remaining reported analyses are not run: v9 T4 (stopped during re-split
+  rs2; no T4 score was computed or seen) and the v9 location tests (PAD E5, BCN E2). v10 starts immediately under A72 am. 4.
