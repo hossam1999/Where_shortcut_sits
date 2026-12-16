@@ -1,0 +1,10 @@
+{
+ "HAM": {
+  "converged": true,
+  "n_iter": 483
+ },
+ "PAD": {
+  "converged": true,
+  "n_iter": 64
+ }
+}

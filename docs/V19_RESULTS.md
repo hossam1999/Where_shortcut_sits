@@ -103,3 +103,34 @@ SCC remains the hardest class and is not improved.
 - **References.** The paper-probe predictions are this project's reproductions with the authors' code: Open matches Table 7 exactly;
   the DermLIP probes are within 0.005 of the published numbers.
 - **Scope.** This is a bounded benchmark result on two datasets. An external cohort is needed for independent replication.
+
+## Addendum — v23, mask-free image + metadata (registered, frozen and scored once after this write-up)
+
+v23 is v19 without the lesion-mask block L. It uses DermFM-Zero multi-layer view-averaged features plus the same metadata block, with
+PAD C 1 and HAM C 30 (`docs/PREREGISTRATION_V23.md`; frozen cce1220). At inference it needs **only the photograph and the clinical
+record**: no segmentation, and no manual HAM masks.
+
+| Cell | v23 | Probe | Fixed / broken | Δ (95 % CI) | Holm p |
+|---|---|---|---|---|---|
+| PAD vs DermFM-Zero-Open | 407 / 461 (88.29 %) | 370 (80.26 %) | 46 / 9 | +8.0 pt (+5.0 to +11.2) | < 1e-4 |
+| HAM vs DermFM-Zero-Open | 1,389 / 1,503 (92.42 %) | 1,346 (89.55 %) | 77 / 34 | +2.9 pt (+1.5 to +4.3) | < 1e-4 |
+| PAD vs DermLIP ViT / PanDerm | 88.29 % | 76.14 % / 73.97 % | — | +12.2 / +14.3 pt | < 1e-4 |
+| HAM vs DermLIP ViT / PanDerm | 92.42 % | 85.10 % / 88.36 % | — | +7.3 / +4.1 pt | < 1e-4 |
+| Unseen-patient PAD vs Open (reported) | 1,954 / 2,298 (85.03 %) | 1,775 (77.24 %) | 243 / 64 | +7.8 pt | < 1e-4 |
+
+v23 meets the rule (6 / 6) with a simpler input set than v19. Compared with v19, it is 2 images higher on PAD and 17 lower on HAM:
+the HAM mask block helps a little on HAM.
+
+## Image-only search after v19 (development only; `results/v20/STATUS.md`)
+
+The following were all tried on non-test rows:
+- lesion-pooled DermFM-Zero tokens;
+- 448-px input;
+- partial fine-tuning;
+- PanDerm-Large;
+- a hierarchical ACK / BCC / SCC specialist;
+- ensembles.
+
+All plateau at about 81–82 % PAD accuracy. 322 / 348 errors are shared across very different representations. They concentrate in
+SCC (70 % wrong, mostly called BCC / ACK) and on biopsied lesions (25 % vs 7 % error). An image-only win over Open on PAD at
+n = 461 was not achieved: the best image-only result was v18, 379 vs 370, p 0.23.
