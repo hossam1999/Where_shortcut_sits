@@ -1,0 +1,34 @@
+{
+ "selected": {
+  "config": "V2|pd+dl|lr_tau0.5|none",
+  "stage": "A",
+  "views": "V2",
+  "encoders": "pd+dl",
+  "head": "lr",
+  "tau": 0.5,
+  "eraser": "none",
+  "dims": 7168,
+  "val_wf1_rs0": 0.718161,
+  "val_wf1_rs1": 0.693998,
+  "val_wf1_rs2": 0.689121,
+  "val_wf1_rs3": 0.695441,
+  "val_wf1_rs4": 0.689771,
+  "mean_val_wf1": 0.697298,
+  "choices": "C=0.001;C=0.001;C=0.001;C=0.003;C=0.003",
+  "flags_used": ";;;;",
+  "seconds": 488,
+  "logged_utc": "2026-12-16 01:58"
+ },
+ "top_mean_val_wf1": 0.697904,
+ "ties_within_0.002": [
+  "V2|pd+dl|lr_tau0.5|none",
+  "V3w|pd+dl|lr_tau0.5|none",
+  "V2|pd+dl+dino|lr_tau0.5|none",
+  "V3|pd+dl+dino|lr_tau0.5|none",
+  "V4|pd+dl+dino|lr_tau0.5|none",
+  "V4|pd+dl+dino|lr_tau0.5|leace",
+  "V2|pd+dl+dino|lr_tau0.5|leace",
+  "V3|pd+dl+dino|lr_tau0.5|leace"
+ ],
+ "n_configurations": 55
+}
