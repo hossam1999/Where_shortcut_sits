@@ -15,17 +15,20 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent; REP = HERE.parent
 S3 = Path("/workspace/data/final/step3")
 SRC = {"HIBA": ("HIBA/HIBA/hiba.csv", "HIBA/HIBA/images", True), "MSKCC": ("MSKCC/MSKCC/mskcc.csv", "MSKCC/MSKCC/images", True),
-       "PATCH16": ("PATCH16/WSI_patch_data/patch.csv", "PATCH16/WSI_patch_data/images", False)}
+       "PATCH16": ("PATCH16/WSI_patch_data/patch.csv", "PATCH16/WSI_patch_data/images", False),
+       "Dermnet": ("Dermnet/Dermnet/dermnet.csv", "Dermnet/Dermnet/images", False)}
 META = {"HIBA": {"num": ["age_approx"], "cat": ["anatom_site_general", "sex", "family_hx_mm", "personal_hx_mm", "dermoscopic_type", "image_type"]},
         "MSKCC": {"num": ["age_approx", "clin_size_long_diam_mm"], "cat": ["anatom_site_general", "sex", "family_hx_mm", "personal_hx_mm", "dermoscopic_type", "image_type"]}}
 
 
 def table(ds):
     c, im, binary = SRC[ds]; d = pd.read_csv(S3 / c, low_memory=False); out = S3 / ds; out.mkdir(parents=True, exist_ok=True)
-    t = pd.DataFrame({"image": d.image.astype(str), "file": [str(S3 / im / n) for n in d.image.astype(str)],
-                      "y": (d.binary_label if binary else d.label).astype(int), "split": d.split})
-    t["cluster"] = d.patient_id.astype(str).where(d.patient_id.notna(), "img_" + d.image.astype(str)) if binary else \
-        [("ws_" + m.group(1)) if (m := re.search(r"_ws_(\d+)_", n)) else "img_" + n for n in d.image.astype(str)]
+    nm = d.image.astype(str); key = nm if nm.is_unique else pd.Series([f"r{i:05d}__{n}" for i, n in enumerate(nm)])   # Dermnet: duplicated file names -> row keys
+    t = pd.DataFrame({"image": key.to_numpy(), "file": [str(S3 / im / n) for n in nm],
+                      "y": (d.binary_label if binary else d.label).astype(int).to_numpy(), "split": d.split.to_numpy()})
+    if binary: t["cluster"] = d.patient_id.astype(str).where(d.patient_id.notna(), "img_" + nm).to_numpy()
+    elif ds == "PATCH16": t["cluster"] = [("ws_" + m.group(1)) if (m := re.search(r"_ws_(\d+)_", n)) else "img_" + n for n in nm]
+    else: t["cluster"] = t.image                                                                                         # Dermnet: image level (no ids)
     for k in META.get(ds, {}).get("num", []) + META.get(ds, {}).get("cat", []): t["meta_" + k] = d[k]
     assert t.image.is_unique and all(os.path.exists(f) for f in t.file), "missing files"
     t.to_csv(out / "table.csv", index=False)

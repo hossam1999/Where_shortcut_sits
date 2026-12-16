@@ -14,10 +14,11 @@ sys.path[:0] = [str(HERE), str(REP / "v19"), str(REP / "v17"), str(REP / "v13"),
 import vf as VFm, s3prep as P
 from probe import BlockProbe
 RES = ROOT / "results/final"; MARK = RES / "scored"; MARK.mkdir(parents=True, exist_ok=True)
-DS = ("HIBA", "MSKCC", "PATCH16"); META = ("HIBA", "MSKCC"); NCLS = {"HIBA": 2, "MSKCC": 2, "PATCH16": 16}
-PUB = {"HIBA": ("auroc", 0.948), "MSKCC": ("auroc", 0.761), "PATCH16": ("wf1", 0.903)}
+DS = ("HIBA", "MSKCC", "PATCH16", "Dermnet"); META = ("HIBA", "MSKCC"); NCLS = {"HIBA": 2, "MSKCC": 2, "PATCH16": 16, "Dermnet": 23}
+PUB = {"HIBA": ("auroc", 0.948), "MSKCC": ("auroc", 0.761), "PATCH16": ("wf1", 0.903), "Dermnet": ("wf1", 0.619)}
 CSVS = {"HIBA": ("HIBA/HIBA/hiba.csv", "HIBA/HIBA/images/"), "MSKCC": ("MSKCC/MSKCC/mskcc.csv", "MSKCC/MSKCC/images/"),
-        "PATCH16": ("PATCH16/WSI_patch_data/patch.csv", "PATCH16/WSI_patch_data/images/")}
+        "PATCH16": ("PATCH16/WSI_patch_data/patch.csv", "PATCH16/WSI_patch_data/images/"),
+        "Dermnet": ("Dermnet/Dermnet/dermnet.csv", "Dermnet/Dermnet/images/")}
 USE = (15, 18, 21, "G"); LAYERS = (6, 9, 12, 15, 18, 21, "G")
 
 
@@ -72,7 +73,7 @@ def gate(ds):
     r = subprocess.run(cmd, cwd=C.PD, capture_output=True, text=True); open(od / "linear_eval.log", "w").write(r.stdout + "\n" + r.stderr)
     if r.returncode != 0: print("GATE_RUN_FAILED", ds, r.stderr[-2000:], flush=True); sys.exit(1)
     pred = pd.read_csv(od / f"{Path(csv).stem}.csv"); res = pd.read_csv(od / f"PanDerm_Large_LP_{ds}.csv").iloc[-1].to_dict()
-    t = P.load_table(ds); te = t[t.split == "test"]; Pp = probs(pred, te.image, NCLS[ds])
+    t = P.load_table(ds); te = t[t.split == "test"]; Pp = probs(pred, te.file, NCLS[ds])
     val = VFm.score(metric(ds), te.y.to_numpy(), Pp); m, target = PUB[ds]
     g = {"dataset": ds, "metric": m, "published": target, "their_code": val, "diff": val - target, "reproduced_0.05": abs(val - target) <= 0.05,
          "their_results_csv": {k: str(v) for k, v in res.items()}}
@@ -81,16 +82,21 @@ def gate(ds):
     import v13open
     oc = Path(f"/workspace/data/final/step3/runs/{ds}_open.csv"); link = Path("/workspace/third_party/DermFM-Zero/data/final_s3")
     if not link.exists(): link.symlink_to(P.S3)
-    pd.DataFrame({"image_path": ["data/final_s3/" + root + n for n in t.image], "label": t.y, "split": t.split}).to_csv(oc, index=False)
+    pd.DataFrame({"image_path": ["data/final_s3/" + str(Path(f).relative_to(P.S3)) for f in t.file], "label": t.y, "split": t.split}).to_csv(oc, index=False)
     _, po = v13open.their(str(oc), f"final_s3_{ds}_open")
-    Po = probs(po, te.image, NCLS[ds])
+    Po = probs(po, te.file, NCLS[ds])
     pd.DataFrame({"image": te.image.to_numpy(), **{f"p{c}": Po[:, c] for c in range(Po.shape[1])}}).to_csv(f"/workspace/data/final/step3/runs/{ds}_open_test.csv", index=False)
     pd.DataFrame({"image": te.image.to_numpy(), **{f"p{c}": Pp[:, c] for c in range(Pp.shape[1])}}).to_csv(f"/workspace/data/final/step3/runs/{ds}_panderm_test.csv", index=False)
     print("OPEN_OFFICIAL", ds, VFm.score(metric(ds), te.y.to_numpy(), Po), flush=True)
 
 
-def probs(pred, names, K):
-    p = pred.assign(image=pred.filename.astype(str).str.split("/").str[-1]).set_index("image").loc[list(names)]
+def probs(pred, files, K):
+    """Their test predictions aligned to our test rows: by position when the file-name sequence matches (needed for Dermnet's
+    duplicated names), else by unique file name."""
+    want = [Path(f).name for f in files]; got = pred.filename.astype(str).str.split("/").str[-1].tolist()
+    if got == want: p = pred.reset_index(drop=True)
+    else:
+        assert len(set(want)) == len(want), "duplicated names and order mismatch"; p = pred.assign(image=got).set_index("image").loc[want]
     if K == 2:
         p1 = p["probability"].to_numpy() if "probability" in p else p["probability_class_1"].to_numpy(); return np.c_[1 - p1, p1]
     return p[[f"probability_class_{c}" for c in range(K)]].to_numpy()
@@ -126,6 +132,8 @@ def score():
         if ds in META: pairs += [("vF", "PanDerm-L+M", "secondary"), ("vF", "Open+M", "reported"), ("vF", "PanDerm-L", "reported")]
         subsets = {"all": np.ones(len(te), bool)}
         if ds == "MSKCC": subsets["not_in_ISIC2018_T12_or_ISIC2019"] = ~t.image.str.extract(r"(ISIC_\d{7})")[0].isin(_isic_ids()).to_numpy()[te]
+        if ds == "Dermnet":
+            fn = t.file.map(lambda f: Path(f).name); subsets["file_name_unique_in_csv"] = (~fn.duplicated(keep=False)).to_numpy()[te]
         for sub, keep in subsets.items():
             for a, b, fam in pairs:
                 if sub != "all" and fam != "primary": continue
