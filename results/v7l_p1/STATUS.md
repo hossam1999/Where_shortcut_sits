@@ -228,3 +228,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
 - 2026-12-16 19:29 UTC — **v19 (v17 + clinical metadata) SUCCESS 6 / 6**: PAD 405 vs Open 370 / 461; HAM 93.55 %; unseen patients 85.0 % vs 77.2 %. Labelled image + metadata vs image-only probes.
 
 - 2026-12-16 19:34 UTC — v18 (image only) 5 / 6: PAD 379 vs Open 370 (p 0.23). Image-only search continues (fine-tuning next).
+
+- 2026-12-16 19:57 UTC — image-only search after v18 (fine-tuning, ensembles, PanDerm-L, multi-scale, k-NN): no development gain over v17; nothing test-scored (results/v20/STATUS.md).

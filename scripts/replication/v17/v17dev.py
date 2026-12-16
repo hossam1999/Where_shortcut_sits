@@ -74,7 +74,15 @@ def blocks_for(spec, D, rows, view):
     if spec.get("L"): out.append(D["L"][rows])
     if spec.get("P"): out.append(D["P"][rows])
     if spec.get("M"): out.append(meta(D)[rows])
+    for c in spec.get("pdl", []): out.append(pdl(D)[rows, c].astype(np.float64))
     return out
+
+
+def pdl(D):
+    if "PDL" not in D:
+        z = np.load(Path("/workspace/data/v20") / f"{D['tag']}_pdl.npz"); pos = {k: i for i, k in enumerate(z["keys"])}
+        D["PDL"] = z["F"][[pos[k] for k in D["d"].image]].astype(np.float32)
+    return D["PDL"]
 
 
 def weights(spec):
@@ -82,6 +90,7 @@ def weights(spec):
     if spec.get("L"): w.append(spec.get("alpha", 1.0))
     if spec.get("P"): w.append(spec.get("pw", 1.0))
     if spec.get("M"): w.append(spec.get("mw", 1.0))
+    w += [spec.get("pdlw", 1.0)] * len(spec.get("pdl", []))
     return w
 
 
@@ -143,6 +152,10 @@ SPECS["V17H"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="f
 SPECS["V17H_M"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0, M=True)
 SPECS["V17H_knn20_w0.4"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0, knn=20, kw=0.4)
 SPECS["V17H_knn20_w0.2"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=1.0, knn=20, kw=0.2)
+SPECS["PDL"] = dict(layers=[], pdl=[0, 3])
+SPECS["V17_PDL"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, pdl=[0, 3])
+SPECS["V17_PDL05"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, pdl=[0, 3], pdlw=0.5)
+SPECS["V17_PDLall"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5, pdl=[0, 1, 2, 3])
 SPECS["V17"] = dict(layers=[15, 18, 21, "G"], L=True, train_view="mean", tta="feat", alpha=0.5)
 CS = tuple(float(c) for c in __import__("os").environ.get("V17_CS", "0.1,1,10").split(","))
 
