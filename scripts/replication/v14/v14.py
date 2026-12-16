@@ -29,7 +29,14 @@ def setup(test):
     return d, b, y, idx, groups, tr, X, fz
 
 
-def base_model(test): return pickle.load(open(V.MOD / f"{test}_{BASE}.pkl", "rb"))
+class _Unpickler(pickle.Unpickler):
+    """v13 pickled its models from `python v13.py` (module __main__); map that class to v13.V13Probe (same code)."""
+    def find_class(self, module, name):
+        if module == "__main__" and name == "V13Probe": return V.V13Probe
+        return super().find_class(module, name)
+
+
+def base_model(test): return _Unpickler(open(V.MOD / f"{test}_{BASE}.pkl", "rb")).load()
 
 
 def prepare():
