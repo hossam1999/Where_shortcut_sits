@@ -7,3 +7,11 @@
 
 - 2026-12-16 11:35 UTC — Correction: the times written in the preceding entries "12:00", "12:40", "13:00", "13:45" were estimates and
   are wrong; those entries were made between 11:15 and 11:35 UTC (see git commit times). Content and order unchanged.
+
+- 2026-12-16 12:14 — Code 52574fa (head tests 12/12 pass, incl. equivalence with the author's prototype). Preflight on
+  train / val rows only (no test prediction): every join for T1–T5, E2, E5 resolves by image key, finite, unique. Facts recorded:
+  T3 test 461 images / 404 patients; the released DermFM-Zero PAD split shares 201 patients between train and test (natural overlap of
+  the comparator's split; bootstrap clusters by patient; reported). P (PanDerm whole) for HAM / PAD / location tags comes from the v12
+  extraction (pending; P+L unrun where missing). Development: A for α 1 / 0.5 / 2 in three processes (restarted 12:10 with 4 BLAS
+  threads after the container's thread limit stopped one; no rows lost), controls follow. CPU quota 6.7 cores (nproc 56) is the
+  bottleneck; head fits stay on the GPU.
