@@ -34,3 +34,17 @@
     It supersedes notes 1–2.
   - Patient-disjoint PAD is reported, not required.
   - No v16 test or held-out score seen; the score log shows only E7 HAM fit diagnostics.
+- 2026-12-16 17:59 UTC — **v16 scored once. Verdict under the author's rule (Amendment 3): NOT MET, 5 / 6 cells.**
+  - The push for papers.csv (74aabdb) carries an outdated "Amendment 1" commit message; its content follows Amendment 3.
+  - Beaten:
+    - HAM vs Open: 1,389 vs 1,346 / 1,503.
+    - HAM vs DermLIP ViT and PanDerm.
+    - PAD vs DermLIP ViT (377 vs 351) and PanDerm (377 vs 341).
+  - **Not beaten: PAD vs Open**, 377 vs 370 / 461 (+1.5 pt, 95 % CI −1.5 to +4.6, Holm p 0.35). This is the cell v14 also failed.
+  - No solution in this run meets the rule. V14, G+L, G+L @A and V16 each reach 5 / 6, all failing only PAD vs Open.
+  - Unseen-patient PAD (reported): V16 1,801 / 2,298 vs Open 1,775 (p 0.10), DermLIP ViT 1,707 and PanDerm 1,657 (both beaten).
+    G alone beats Open there (1,810 vs 1,775, p 0.009).
+  - The 57-cell family vs our own solutions (secondary): 22 / 57.
+  - Ablations (descriptive): PAD E7 plain G+L 379, consistency 378, ranking 376, both 377, shuffled 375.
+    On unseen patients: 1,803 / 1,802 / 1,809 / 1,801 / 1,804. The new losses add nothing measurable.
+  - Spend US$5.31.
