@@ -1,0 +1,2 @@
+benchmark,paper,split,metric,label,n_test,bootstrap_unit,vF_img_PD,comparator,comparator_reproduced,published,diff_vs_reproduced,lo95,hi95,p,diff_vs_published,alpha,C,selection,leace_flags_used
+CBDebug trap sets 1-5 (Bissoto; DISC split rule),CBDebug (ICLR 2026),5 splits,auroc,reported,3090,"crossed (split x seed) x image, as P16",0.688210333999573,"CBDebug (P16 run, 15 runs)",0.49758536974142253,0.58,0.1906249642581504,0.1193705298892973,0.2643646093908379,0.0001,0.10821033399957303,1.0;0.5;1.0;1.0;1.0,0.3;0.3;0.3;0.3;0.3,val auroc per split,6;6;6;6;6
