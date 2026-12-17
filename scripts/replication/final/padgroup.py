@@ -16,7 +16,25 @@ sys.path[:0] = [str(HERE), str(ROOT / "src"), str(REP / "v16"), str(REP / "v19")
 import vf as VFm, vfpd
 RES = ROOT / "results/final"; W = Path("/workspace/data/final/padgroup"); W.mkdir(parents=True, exist_ok=True)
 PADIMG = Path("/workspace/data/final/a3/PAD/pad-ufes/images"); SEED = 20261215
-CLS = ["ACK", "BCC", "MEL", "NEV", "SCC", "SEK"]
+META = Path("/workspace/data/p27_padufes/metadata.csv")      # PAD-UFES-20 metadata.csv (img_id, diagnostic)
+
+
+def pad_classes(d=None):
+    """Integer label -> diagnosis for the E7 / DermFM-Zero LP PAD encoding, derived by joining the E7 image ids with PAD-UFES-20
+    metadata.csv (diagnostic).  Asserts a one-to-one map and class counts equal to metadata.csv.  (Replaces a hard-coded alphabetical
+    list that was wrong; engineering correction 2026-12-17.)"""
+    import v13 as V
+    d = V.e7_meta("PAD") if d is None else d; m = pd.read_csv(META)[["img_id", "diagnostic"]]
+    j = d.merge(m, left_on="image", right_on="img_id", how="left", validate="one_to_one"); assert j.diagnostic.notna().all() and len(j) == len(d)
+    pairs = j.groupby("label").diagnostic.agg(lambda s: sorted(set(s)))
+    assert all(len(v) == 1 for v in pairs) and len({v[0] for v in pairs}) == len(pairs) == 6, pairs.to_dict()
+    cls = [pairs[c][0] for c in range(6)]; cnt = m.diagnostic.value_counts()
+    assert all(int((d.label == c).sum()) == int(cnt[cls[c]]) for c in range(6)), (cls, cnt.to_dict())
+    assert cls == ["NEV", "BCC", "ACK", "SEK", "SCC", "MEL"], cls
+    return cls
+
+
+CLS = None    # set from pad_classes() where needed (never hard-coded)
 
 
 def folds():
@@ -91,7 +109,7 @@ def score():
         if not all((W / f"{f}_fold{k}.csv").exists() for k in range(5)): continue
         P[name] = np.zeros((len(d), 6))
         for k, (_, _, te) in enumerate(spl): P[name][te] = pd.read_csv(W / f"{f}_fold{k}.csv").set_index("image").loc[d.image.to_numpy()[te]][[f"p{c}" for c in range(6)]].to_numpy()
-    rows, recs = [], []
+    rows, recs = [], []; CLS = pad_classes(d)
     for sub, keep in (("all 2,298", np.ones(len(d), bool)), ("without the 32 byte-identical images", ~dup)):
         bm = {n: _pooled_boot(y, p, g, fo, keep) for n, p in P.items()}
         for n, p in P.items():
@@ -117,5 +135,32 @@ def score():
     print(pd.DataFrame(recs).round(4).to_string(), "\n", pd.DataFrame(rows).round(4).to_string(), flush=True)
 
 
+
+def fix_metrics():
+    """Engineering correction: rebuild padgroup_vfimgpd_metrics.csv from the SAVED predictions only (no fit, no score, markers untouched).
+    Overall metrics and the comparison file must come out identical."""
+    from sklearn.metrics import f1_score
+    d, y, g, fo, spl, sha = folds(); dup = dup32(d); CLS = pad_classes(d)
+    S = pd.read_csv(RES / "padgroup_vfimgpd_scores.csv.gz"); assert (S.image.to_numpy() == d.image.to_numpy()).all() and (S.label.to_numpy() == y).all()
+    names = list(dict.fromkeys(c.split("|")[0] for c in S.columns if "|p" in c)); P = {n: S[[f"{n}|p{c}" for c in range(6)]].to_numpy() for n in names}
+    old = pd.read_csv(RES / "padgroup_vfimgpd_metrics.csv"); C = pd.read_csv(RES / "padgroup_vfimgpd.csv"); recs = []
+    for sub, keep in (("all 2,298", np.ones(len(d), bool)), ("without the 32 byte-identical images", ~dup)):
+        for n, p in P.items():
+            pr = p[keep].argmax(1); yt = y[keep]
+            recs.append({"subset": sub, "method": n, "n": int(keep.sum()), "accuracy": float((pr == yt).mean()), "w_f1": float(f1_score(yt, pr, average="weighted")),
+                         "macro_f1": float(f1_score(yt, pr, average="macro")), **{f"recall_{CLS[c]}": float((pr[yt == c] == c).mean()) for c in range(6)},
+                         **{f"support_{CLS[c]}": int((yt == c).sum()) for c in range(6)}})
+            bacc = np.mean([(pr[yt == c] == c).mean() for c in range(6)])
+            for m_, v in (("accuracy", recs[-1]["accuracy"]), ("w_f1", recs[-1]["w_f1"]), ("bacc (macro recall)", bacc)):
+                cc = C[(C.subset == sub) & (C.metric == m_)]
+                got = cc.method_val if n == "vF-img-PD" else cc[cc.comparator == n].comparator_val
+                assert len(got) and np.allclose(got, v, rtol=0, atol=1e-12), (sub, n, m_)
+    R = pd.DataFrame(recs)
+    for k in ("subset", "method", "n"): assert (R[k].to_numpy() == old[k].to_numpy()).all()
+    for k in ("accuracy", "w_f1", "macro_f1"): assert np.allclose(R[k], old[k], rtol=0, atol=1e-12), k
+    assert sorted(R.filter(like="recall_").sum(1).round(10)) == sorted(old.filter(like="recall_").sum(1).round(10))   # same values, relabelled
+    R.to_csv(RES / "padgroup_vfimgpd_metrics.csv", index=False); print(R.round(4).to_string(), flush=True); print("PADGROUP_METRICS_FIXED", CLS, flush=True)
+
+
 if __name__ == "__main__":
-    {"runs": runs, "score": score, "check": lambda: print(folds()[-1], dup32(folds()[0]).sum())}[sys.argv[1]]()
+    {"runs": runs, "score": score, "fix_metrics": fix_metrics, "classes": lambda: print(pad_classes()), "check": lambda: print(folds()[-1], dup32(folds()[0]).sum())}[sys.argv[1]]()
