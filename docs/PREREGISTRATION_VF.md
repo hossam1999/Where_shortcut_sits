@@ -270,3 +270,20 @@ built once and hashed. Safeguards, both before any amendment 10 location run:
    its mean test AUROC must be within 0.05 of P16's 0.498. If it is, amendment 10 proceeds; if not, the CBDebug location row is
    reported as "not run (concept bank could not be rebuilt faithfully)". The check's result is reported either way.
 
+## Amendment 12 (2026-12-17, author; PAD ablation seen; none of the outputs below exists)
+
+All rows "reported"; computed on the PAD-UFES-20 E5 location test now and on the BCN20000 E2 location test once its ablation rows
+exist; paired bootstrap as Amendment 7 (patient / lesion level, 10,000, seed 20261215).
+
+1. **Difference of interactions:** [(A1 − A0) outside − (A1 − A0) inside] − [(A4 − A0) outside − (A4 − A0) inside] on reversed-test
+   AUROC, from saved predictions, in one paired bootstrap over both positions and both arms, with its 95 % interval.
+2. **Matched-settings erasure ablation:** A3 refitted at A4's chosen α / C and A4 refitted at A3's chosen α / C (per position), plus
+   A5 at A2's settings; report A4 − A3 under each matched setting beside the separately tuned contrast. No new extraction.
+3. **Artifact-label dependence of vF-img-PD** (disc flag in the location tests; the ISIC flags as well on BCN):
+   - incomplete labels: the E9 label budget already registered (A71 am. 3) — unchanged;
+   - **noisy labels:** each training flag flipped independently with probability 10 %, 20 % and 30 % (seeds 0–2);
+   - **predicted labels:** a logistic-regression detector on the same PanDerm-L whole-image features, trained on a random 10 % of
+     training images with their true flags (seeds 0–2), predicts the flag for all training images (threshold 0.5); vF-img-PD's LEACE
+     then uses the predicted flags. Detector accuracy on the held-out training images is reported.
+   Reported per setting: reversed AUROC inside / outside, clean AUROC, and the change vs vF-img-PD with true flags.
+

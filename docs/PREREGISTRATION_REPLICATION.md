@@ -2169,3 +2169,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   machine's rebuilt location data so the CBDebug location row and ablation compare identical images (`docs/PREREGISTRATION_VF.md`, Amendment 10).
 - **A73 amendment 11 (2026-12-17, author):** CBDebug's texture concept bank is rebuilt from DISC's release (texture concepts, all
   images, 224 px); names must match P16's 53; CBDebug's original task must reproduce P16's 0.498 within 0.05 before the location rerun.
+- **A73 amendment 12 (2026-12-17, author; none of these outputs exists):** difference-of-interactions interval (masking alone vs
+  vF-img-PD), matched-settings erasure ablation, and noisy / predicted artifact labels for vF-img-PD on the PAD and BCN location tests;
+  reported (`docs/PREREGISTRATION_VF.md`, Amendment 12).
