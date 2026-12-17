@@ -56,3 +56,68 @@ Source: Yan et al., *Nature Medicine* 2025, Methods, "Pretraining dataset for de
   - The CLIP teacher's web data cannot be checked.
 - This bears on both sides of the Step 3 primary comparison equally. vF-img-PD and the PanDerm-L probe use the same encoder and
   weights, so any such exposure is shared, and the verdict measures the method on top of the encoder (Amendment 4).
+
+# Stated pretraining data of DermLIP (A73 Amendment 13 + addendum; labelling only)
+
+Written 2026-12-17, **after** the DermLIP rows on HIBA / MSKCC / Dermnet had been scored and seen (Amendment 13 was prompted by them).
+The placement rule (addendum) was fixed by the author before this check was read. Nothing here changes a setting, a fit or a score.
+
+## Sources read
+- **Derm1M paper:** Yan et al., *Derm1M: A Million-scale Vision-Language Dataset Aligned with Clinical Ontology Knowledge for
+  Dermatology*, ICCV 2025, arXiv 2503.14911 (`/workspace/data/papers/derm1m.pdf`, 23 pages).
+- **Derm1M README:** `third_party/Derm1M/README.md`, commit 92d8fa9.
+- **Dataset card:** Hugging Face `redlessone/Derm1M` README (card only). The dataset files and their per-image `source` column were
+  **not** downloaded. They sit behind a licence acceptance, which is not ours to give.
+- **Model cards:** `redlessone/DermLIP_PanDerm-base-w-PubMed-256` and `redlessone/DermLIP_ViT-B-16`.
+- **PanDerm:** `third_party/PanDerm/README.md` and the PanDerm paper (see the PanDerm section above).
+
+## What they state
+- **Derm1M sources** (paper p. 3, Sec. 3 "Step 1"): "YouTube. Our primary data source consists of educational dermatology videos …
+  PubMed … from the PMC Open Access Subset … Medical Forums … particularly X/Twitter … other forums including IIYI and Reddit …
+  Educational Materials … 68 dermatology educational materials such as clinical guidelines … **Public Datasets. We incorporated two
+  public datasets including SCIN [37] and MSKCC [6]**, creating structured text descriptions … yielding 17,137 additional image-text
+  pairs."
+- **MSKCC part** (paper p. 14–15, Suppl. 7.5): "we created handcrafted image-text pairs using the publicly available SCIN [37] and MSKCC [6]
+  datasets. … For the MSKCC dataset, we generated text descriptions by integrating anatomic site, lesion type, and diagnosis results
+  into a structured template, yielding **10,619 image-text pairs**." Reference [6] is the ISIC 2017 challenge paper (Codella et al.,
+  ISBI 2018). The ISIC archive's MSKCC collection is the source of our Step 3 MSKCC split (`results/final/datasets.md`).
+- **Source shares** (paper p. 5 and Fig. 1a; README "Image sources"): YouTube 45.6 %, PubMed 19.4 %, medical forums 15.1 %, public
+  datasets 10.1 %, educational materials 9.8 %. The README lists "YouTube, PubMed, medical forums, public datasets, teaching slides".
+  The dataset card gives no source list beyond this.
+- **Image-encoder initialisation** (paper Suppl. hyper-parameter table, p. 23, "Pretrain" row; model card "Vision encoder
+  (PanDerm-base)"):
+  - DermLIP PanDerm-B starts from **PanDerm-B**.
+  - DermLIP ViT-B/16 starts from **OpenAI CLIP** (web data; cannot be checked).
+  - PanDerm-B is the ViT-B release of PanDerm (README, 29/04/2025). Its checkpoint name `panderm_bb_data6` matches the Large
+    model's `panderm_ll_data6`. Same pretraining data assumed, not stated: the PanDerm list above.
+- **Named elsewhere, not as a source:**
+  - DermNet appears only as a comparison dataset (p. 2 and Table 1, "DermNet [8], includes just 19,500 images").
+  - HAM10000, PAD-UFES-20, Fitzpatrick17k and the ISIC concept set are evaluation sets (p. 6).
+  - "ISIC2019 [6] and HAM10000" appear only as comparisons (p. 17).
+
+## Per dataset (every dataset with a DermLIP row)
+
+| Dataset (DermLIP rows) | Derm1M | PanDerm-B init. (PanDerm list) | Label for both DermLIP models |
+|---|---|---|---|
+| **MSKCC** (Step 3 split) | **Listed:** "MSKCC [6]", 10,619 pairs (p. 3; p. 14–15) | not listed | **encoder may have seen these images** |
+| HIBA (Step 3 split) | not named | not listed | no listed overlap |
+| Dermnet (Step 3 split; DermNet NZ / dermnet.com) | named only as a comparison dataset, not a source | not listed | no listed overlap |
+| HAM10000 (DermLIP split; HAM location test) | evaluation set only | not listed (ISIC2024 is TBP tiles only) | no listed overlap |
+| PAD-UFES-20 (DermLIP split; PAD location test E5; patient-separated PAD folds) | evaluation set only | not listed | no listed overlap |
+
+Not used for any DermLIP row, recorded as asked:
+- **ISIC archive:** only MSKCC is named. The citation is the ISIC 2017 challenge paper, which predates HAM10000 (2018), BCN20000 (2019)
+  and HIBA (2023). BCN20000 is not named.
+- **Heidelberg pathology:** not in Derm1M. It reaches DermLIP PanDerm-B only through PanDerm's UAH89k, the same caveat as PATCH16 above.
+  No DermLIP row is on PATCH16.
+
+**Caveats:**
+- Forums, YouTube, PubMed and teaching materials can contain images from any of these datasets. Search-engine data is not listed for
+  Derm1M. None of this is checkable without the per-image source column.
+- "No listed overlap" means no listed overlap. It is not a finding of no overlap.
+
+## Consequence (Amendment 13 + addendum)
+- Rows on MSKCC for both DermLIP models are labelled "encoder may have seen these images". In `docs/VF_IMG_RESULTS.md` they go to a
+  supplementary table, are excluded from the conclusions and are stated as not informative about superiority in either direction.
+- All other DermLIP rows stay where Amendment 3 puts them.
+- No row is dropped and no verdict changes. The column `source_label` in `complete_table.csv` carries the label.
