@@ -26,6 +26,10 @@ def p16_names():
 
 def bank():
     from PIL import Image
+    p0 = W / "concepts" / "texture224.npz"
+    if p0.exists() and (OUT / "bank.json").exists():                                      # built once (am. 11): keep it, re-check its hash and names
+        rec = json.load(open(OUT / "bank.json")); assert hashlib.sha256(open(p0, "rb").read()).hexdigest() == rec["bank_sha256"]
+        assert sorted(k.replace("_", " ") for k in np.load(p0).files) == p16_names(); print("BANK_EXISTS", rec["bank_sha256"], flush=True); return
     arc = SRC / "texture.bin"; ex = SRC / "extracted"
     if not ex.exists():
         ex.mkdir()
@@ -33,7 +37,7 @@ def bank():
         else: tarfile.open(arc).extractall(ex, filter="data")
     want = p16_names(); dirs = {}
     for d in ex.rglob("*"):
-        if d.is_dir() and any(f.suffix.lower() in (".png", ".jpg", ".jpeg") for f in d.iterdir()): dirs.setdefault(d.name.replace("_", " "), []).append(d)
+        if d.is_dir() and any(f.suffix.lower() in (".png", ".jpg", ".jpeg") for f in d.iterdir()): dirs.setdefault((d.parent.name if d.name == "positives" else d.name).replace("_", " "), []).append(d)   # release layout: texture/<concept>/positives/*.png
     have = sorted(dirs); miss = [n for n in want if n not in dirs]
     texdirs = {n: dirs[n] for n in want if n in dirs}
     rec = {"source": "DISC concept release, Drive 1EX0MP39xvUaYprCIReuTQWVZPj7xsops", "archive_sha256": hashlib.sha256(open(arc, "rb").read()).hexdigest(),
@@ -46,7 +50,7 @@ def bank():
         out[n.replace(" ", "_")] = np.stack([np.asarray(Image.open(f).convert("RGB").resize((224, 224), Image.BILINEAR)) for f in fs])
     (W / "concepts").mkdir(exist_ok=True); p = W / "concepts" / "texture224.npz"; np.savez(p, **out)
     rec.update({"bank_file": str(p), "bank_sha256": hashlib.sha256(open(p, "rb").read()).hexdigest(), "per_concept_images": {k: int(v.shape[0]) for k, v in out.items()},
-                "resize": "PIL bilinear to 224 x 224, RGB"})
+                "resize": "PIL bilinear to 224 x 224, RGB", "image_order": "sorted file names (lexicographic) within each concept"})
     json.dump(rec, open(OUT / "bank.json", "w"), indent=1); print("BANK_DONE", rec["bank_sha256"], rec["per_concept_images"], flush=True)
 
 
