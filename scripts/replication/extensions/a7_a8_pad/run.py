@@ -1,0 +1,219 @@
+"""A73 am. 17 extension runner (A7 / PAD-B2 / A8).  Separate from /workspace/orch; never hooked into it.  Protocol:
+docs/extensions/a7_a8_pad/PROTOCOL.md.  The default invocation is a read-only preflight + dry run and never scores.
+
+    python run.py                      # = preflight: blockers, spend, inputs, plan (read-only)
+    python run.py audit                # read-only input audit -> prints the manifest (add --write to save it)
+    python run.py b2_dev --go          # PAD validation-only choices (B1 parity, B2, B3)       -> results/extensions/a7_a8_pad/choices_b2.json
+    python run.py a7_dev --go          # A7 grid on training-environment validation (PAD, BCN)  -> choices_a7.json
+    python run.py a8_pad_extract --go  # PAD E5 renders + PanDerm-L W features for the training originals without a disc (GPU)
+    python run.py a8_dev --go          # A8 T0-T4 selection on validation (PAD, BCN)            -> choices_a8.json
+    python run.py freeze --go <study>  # commit + push the study's choices; verify the remote
+    python run.py score --go <study>   # one-time score (markers); refuses unfrozen / changed choices or completed markers
+    python run.py report --go          # tables + plots from saved predictions only
+    python run.py resume --go          # the next unfinished stage in budget order, after every check
+Every stage with --go first checks: the original queue is finished (orchestrators, workers, sentinels, GPU), spend + margin < cap,
+and the exclusive nonblocking lock; it exits 2 with the exact blocker otherwise.  CUDA is hidden except in a8_pad_extract."""
+import os, sys
+if "a8_pad_extract" not in sys.argv: os.environ["CUDA_VISIBLE_DEVICES"] = ""
+import fcntl, hashlib, json, subprocess, time
+from pathlib import Path
+import numpy as np, pandas as pd
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[3]; sys.path.insert(0, str(HERE))
+import core as X
+RESX = ROOT / "results/extensions/a7_a8_pad"; PRIV = Path("/workspace/data/extensions/a7_a8_pad"); PROTO = ROOT / "docs/extensions/a7_a8_pad/PROTOCOL.md"
+LOG = Path("/workspace/logs/final.log"); STATUS = ROOT / "docs/extensions/a7_a8_pad/STATUS.md"; BRANCH = "claude/festive-bohr-95evo5"
+CAP, RATE, T0 = 25.0, 0.1865, 1797341493
+QUEUE_PATTERNS = ("/workspace/orch/", "scripts/replication/final/", "linear_eval.py", "abl12.py", "p1pd.py", "effeat.py", "effic.py", "e8.py",
+                  "cbdrerun.py", "ham16.py", "a3feat.py", "pdfeat.py", "dlsame.py", "d7.py", "ablate.py", "a3.py", "padgroup.py")
+SENTINELS = ("AFTER_DONE", "LANE_G_DONE", "CBD_DONE", "HAM16_DONE", "AM12_DONE", "D7_DONE", "PADSTAR_DONE")
+# hours of machine time per stage, from observed throughput on this rental (refined in the manifest as stages run); includes reporting
+EST_H = {"b2": 0.5, "a7": 1.0, "a8_pad_extract": 0.3, "a8": 4.0, "report": 0.5, "p3": 3.0}
+
+
+# ------------------------------------------------------------------ guards
+def spend(now=None): return ((now or time.time()) - T0) / 3600 * RATE
+
+
+def budget_ok(stage_hours, now=None, cap=CAP):
+    """True if spend now + stage cost + margin max(1, 15 % of the stage cost) stays under the cap."""
+    s = spend(now); c = stage_hours * RATE; return s + c + max(1.0, 0.15 * c) <= cap, {"spend": round(s, 2), "stage_cost": round(c, 2), "margin": round(max(1.0, 0.15 * c), 2), "cap": cap}
+
+
+def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid()):
+    """Reasons the original program is not verifiably finished (empty list = finished)."""
+    out = []
+    if ps_text is None: ps_text = subprocess.run(["ps", "-eo", "pid=,args="], capture_output=True, text=True).stdout
+    for line in ps_text.splitlines():
+        pid, _, args = line.strip().partition(" ")
+        if not pid.isdigit() or int(pid) == me or "extensions/a7_a8_pad" in args or "shell-snapshots" in args: continue   # own runner; agent tool shells (their real children are listed themselves)
+        if any(p in args for p in QUEUE_PATTERNS) and ("python" in args or "bash" in args): out.append(f"worker running: {pid} {args[:90]}")
+    if log_text is None: log_text = LOG.read_text() if LOG.exists() else ""
+    for s in SENTINELS:
+        if s not in log_text: out.append(f"sentinel missing in {LOG}: {s}")
+    if gpu_apps is None:
+        r = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], capture_output=True, text=True); gpu_apps = [x for x in r.stdout.split() if x.strip()]
+    if gpu_apps: out.append(f"GPU busy: {len(gpu_apps)} compute process(es)")
+    return out
+
+
+class Lock:
+    def __init__(self, path=None): self.path = Path(path or PRIV / "run.lock")
+    def __enter__(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True); self.f = open(self.path, "a+")
+        try: fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError: self.f.close(); raise SystemExit("blocked: another extension run holds the lock " + str(self.path))
+        self.f.seek(0); self.f.truncate(); self.f.write(f"{os.getpid()} {time.strftime('%F %H:%M:%S UTC', time.gmtime())}\n"); self.f.flush(); return self
+    def __exit__(self, *a): fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close()
+
+
+def proto_hash(): return hashlib.sha1(PROTO.read_bytes()).hexdigest() if PROTO.exists() else "missing"
+
+
+def marker_key(study, dataset, split, arm, config):
+    return hashlib.sha1(json.dumps([proto_hash(), study, dataset, split, arm, config], sort_keys=True, default=str).encode()).hexdigest()[:20]
+
+
+class Marker:
+    """Atomic one-time score marker: start record (O_EXCL) before evaluation, done record after; never deleted.  A start without done is
+    an interrupted run: resumable only with the identical key (same inputs / frozen config)."""
+    def __init__(self, key, root=None): self.dir = Path(root or PRIV / "markers"); self.start, self.done = self.dir / f"{key}.started", self.dir / f"{key}.done"
+    def state(self): return "done" if self.done.exists() else "interrupted" if self.start.exists() else "new"
+    def begin(self, meta):
+        if self.done.exists(): raise SystemExit(f"refused: score already completed ({self.done})")
+        self.dir.mkdir(parents=True, exist_ok=True)
+        if self.start.exists(): return "resume"
+        fd = os.open(self.start, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, json.dumps({**meta, "t": time.strftime("%F %H:%M:%S UTC", time.gmtime())}).encode()); os.close(fd); return "new"
+    def finish(self, meta):
+        fd = os.open(self.done, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, json.dumps({**meta, "t": time.strftime("%F %H:%M:%S UTC", time.gmtime())}).encode()); os.close(fd)
+
+
+def frozen(study):
+    """Choices file of a study, if committed and visible on the remote branch; else None."""
+    f = RESX / f"choices_{study}.json"
+    if not f.exists(): return None
+    rel = str(f.relative_to(ROOT)); c = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%H", "--", rel], capture_output=True, text=True).stdout.strip()
+    if not c: return None
+    subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", BRANCH], capture_output=True)
+    ok = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", c, f"origin/{BRANCH}"]).returncode == 0
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--", rel], capture_output=True, text=True).stdout.strip()
+    return json.load(open(f)) if ok and not dirty else None
+
+
+def status(msg):
+    with open(STATUS, "a") as f: f.write(f"- {time.strftime('%F %H:%M', time.gmtime())} — {msg}\n")
+
+
+def gate(stage, hours):
+    b = queue_blockers()
+    if b: print("BLOCKED", stage, *b, sep="\n  "); sys.exit(2)
+    ok, info = budget_ok(hours)
+    if not ok: print("BLOCKED", stage, "budget", info); sys.exit(2)
+    return info
+
+
+def _sha(p):
+    h = hashlib.sha1()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+
+
+# ------------------------------------------------------------------ stages
+def preflight():
+    b = queue_blockers(); s = spend()
+    print("A73 am. 17 extension preflight (read-only)", time.strftime("%F %H:%M UTC", time.gmtime()))
+    print("spend US$", round(s, 2), "of", CAP, "| remaining", round(CAP - s, 2))
+    print("original queue:", "FINISHED" if not b else "ACTIVE"); [print("  -", x) for x in b[:12]]
+    for st, h in EST_H.items(): print(f"  stage {st:15s} est {h:.1f} h  US${h * RATE:.2f}  budget_ok={budget_ok(h)[0]}")
+    for st in ("b2", "a7", "a8"): print(f"  choices_{st}: {'frozen on remote' if frozen(st) else 'not frozen'}")
+    print("next:", "wait (queue active)" if b else "b2_dev / a7_dev")
+
+
+def audit(write=False):
+    inputs = {"pad_e5_table": "/workspace/data/final/loc/table_e5.csv", "p27_place": "/workspace/data/p27_padufes/place.pkl", "p27_masks": "/workspace/data/p27_padufes/masks224.npy",
+              "bcn_disc_table": "/workspace/data/v7l_p1/disc_table.csv", "bcn_masks": "/workspace/data/p26_panderm/masks224.npz",
+              "padgroup_scores": str(ROOT / "results/final/padgroup_vfimgpd_scores.csv.gz"), "padgroup_choices": str(ROOT / "results/final/padgroup_vfimgpd.json"),
+              "la_star": str(ROOT / "results/final/padgroup_la_star.csv"), "la_star_tau": str(ROOT / "results/final/padgroup_la_star_tau.json"),
+              "abl_pad": str(ROOT / "results/final/ablation_rows/pad.csv"), "abl_bcn": str(ROOT / "results/final/ablation_rows/bcn.csv"),
+              "ham_am16_rows": str(ROOT / "results/final/complete_rows/loc_ham_am16.csv"), "ham_am16_scores": str(ROOT / "results/final/ablation_ham_am16_scores.csv.gz"),
+              "cbd_check": str(ROOT / "results/final/cbd_am16_check.json"), "ham_check": str(ROOT / "results/final/ham_am16_check.json")}
+    for s in ("padloc_clean", "padloc_inside", "padloc_outside", "bcn", "bcnloc_inside", "bcnloc_outside", "pad"): inputs[f"pd_{s}"] = f"/workspace/data/final/pd/{s}.npz"
+    for k in range(5):
+        for f in ("panderm", "DermLIP_ViT-B-16", "DermLIP_PanDerm-B"): inputs[f"valtest_{f}_{k}"] = f"/workspace/data/final/padgroup/{f}_fold{k}_valtest.csv"
+    man = {"protocol_sha1": proto_hash(), "inputs": {k: {"path": p, "exists": Path(p).exists(), "sha1": _sha(p) if Path(p).exists() and Path(p).stat().st_size < 3e9 else None} for k, p in inputs.items()},
+           "coverage": {"pad_e5_disc_W": "1,073 of 2,166 (disc-present only); 772 training originals need renders", "bcn_disc_W": "12,131 feasible, complete"},
+           "missing_reference_predictions": {"PAD/BCN A1-A6": "never saved -> declared locked-setting control refits", "HAM A2/A5": "not saved; not refitted (am. 16 restriction)"}}
+    print(json.dumps({k: v for k, v in man.items() if k != "inputs"}, indent=1)); print({k: v["exists"] for k, v in man["inputs"].items()})
+    if write: RESX.mkdir(parents=True, exist_ok=True); json.dump(man, open(RESX / "manifest.json", "w"), indent=1)
+    return man
+
+
+def b2_dev():
+    gate("b2", EST_H["b2"]); import data as Dt
+    if frozen("b2"): sys.exit("refused: choices_b2 already frozen")
+    with Lock():
+        P = Dt.pad_sixclass(); y, g = P["y"], P["g"]; import d7
+        tau_ref = {(r["fold"], r["method"]): r["tau"] for r in json.load(open(ROOT / "results/final/padgroup_la_star_tau.json"))}; out = []
+        for F in P["folds"]:
+            assert F["refit_max_abs_dev"] < 1e-8, ("vF-img-PD refit != saved", F["k"])
+            yv, gv = y[F["va"]], g[F["va"]]; assert not (set(gv) & set(g[F["te"]])) and not (set(gv) & set(g[F["tr"]]))
+            for m, Pv in F["val"].items():
+                t1, sc1 = d7.choose_tau(yv, Pv, F["prior"]); assert t1 == tau_ref[(F["k"], m + "-LA")], ("B1 parity", F["k"], m, t1)
+                b2 = X.b2_fit(yv, Pv, gv, F["prior"]); b3 = X.b3_fit(yv, Pv, F["prior"])
+                out.append({"fold": F["k"], "method": m, "prior": F["prior"].tolist(), "B1": {"tau": t1, "val": sc1}, "B2": b2, "B3": b3,
+                            "val_support": np.bincount(yv, minlength=6).tolist(), "val_patients": int(len(set(gv)))})
+                print("b2", F["k"], m, "tau1", t1, "B2", b2.get("rule"), b2.get("rho"), b2.get("tau"), b2.get("delta"), flush=True)
+        RESX.mkdir(parents=True, exist_ok=True)
+        json.dump({"study": "b2", "protocol_sha1": proto_hash(), "fold_sha1": P["sha"], "classes": P["classes"], "choices": out}, open(RESX / "choices_b2.json", "w"), indent=1, default=float)
+        status("PAD B2 development choices written (validation rows only; B1 parity with am. 15 verified for 4 methods x 5 folds). Not yet frozen.")
+
+
+def a7_dev():
+    gate("a7", EST_H["a7"]); import data as Dt
+    if frozen("a7"): sys.exit("refused: choices_a7 already frozen")
+    with Lock():
+        VFm = Dt.cpu_leace(); from probe import BlockProbe; out = []
+        for ds, (D, meta) in (("pad", Dt.pad_e5()), ("bcn", Dt.bcn_e2())):
+            for v in ("inside", "outside"):
+                l1, _ = Dt.locked(ds, "A1", v)
+                for s, S in enumerate(D[v]):
+                    B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr, va = ix["train"], ix["val"]; At = A[tr]
+                    sc = {}
+                    for a in VFm.ALPHAS:
+                        for c in VFm.CS:
+                            m = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At)
+                            sc[(a, c)] = VFm.score("auroc", yy[va], m.predict_proba([b[va] for b in B]))
+                    best = max(sc.values()); a, c = min(k for k, x in sc.items() if x == best)
+                    used = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At).used
+                    import ablate                                     # real-data identity: A7 without erasure == ablate.Arm("A1") (validation rows)
+                    pa = X.A7(l1[s][0], l1[s][1], False, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At).predict_proba([b[va] for b in B])
+                    pb = ablate.Arm("A1", l1[s][0], l1[s][1]).fit([b[tr] for b in B], yy[tr], At).predict_proba([b[va] for b in B])
+                    assert np.abs(pa - pb).max() < 1e-10, ("A7(no erasure) != A1", ds, v, s)
+                    sup = {j: {"train_with": int(At[:, j].sum()), "eligible": j in used} for j in range(At.shape[1])}
+                    out.append({"dataset": ds, "position": v, "split": S["split"], "A7": {"alpha": a, "C": c}, "A7@A1": {"alpha": l1[s][0], "C": l1[s][1]},
+                                "val_auroc": {f"{k[0]}|{k[1]}": x for k, x in sc.items()}, "flags_used": used, "flag_support": sup})
+                    print("a7", ds, v, S["split"], a, c, "flags", used, flush=True)
+        RESX.mkdir(parents=True, exist_ok=True); json.dump({"study": "a7", "protocol_sha1": proto_hash(), "choices": out}, open(RESX / "choices_a7.json", "w"), indent=1, default=str)
+        status("A7 development choices written (training-environment validation AUROC only). Not yet frozen.")
+
+
+def freeze(study):
+    f = RESX / f"choices_{study}.json"; assert f.exists(), f"no choices for {study}"
+    c = json.load(open(f)); assert c["protocol_sha1"] == proto_hash(), "protocol changed since the choices were made"
+    status(f"FREEZE {study}: choices_{study}.json committed before any {study} test evaluation (sha1 {_sha(f)}).")
+    r = subprocess.run([str(HERE / "push.sh"), f"A73 am. 17: freeze {study} choices (before any score)", str(f.relative_to(ROOT)), str(STATUS.relative_to(ROOT))], cwd=ROOT)
+    assert r.returncode == 0 and frozen(study), "freeze not visible on the remote"; print("FROZEN", study)
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]; go = "--go" in sys.argv
+    cmd = a[0] if a else "preflight"
+    if cmd in ("preflight",): preflight()
+    elif cmd == "audit": audit("--write" in sys.argv)
+    elif not go: print("dry run:", cmd, "(add --go to execute after the checks)"); preflight()
+    elif cmd == "b2_dev": b2_dev()
+    elif cmd == "a7_dev": a7_dev()
+    elif cmd == "freeze": freeze(a[1])
+    elif cmd in ("score", "a8_pad_extract", "a8_dev", "report", "resume"):
+        import stages; getattr(stages, cmd)(*a[1:])
+    else: sys.exit(f"unknown stage {cmd}")
