@@ -5,7 +5,7 @@ Evaluated on the four Step 3 datasets (headline metric; vs the PanDerm-L probe a
 and the PAD E5 / BCN20000 E2 location tests (reversed AUROC inside / outside, clean AUROC; FoldBoot as amendment 7).  Cost from
 effeat.py cost + head time measured here.  Recommended light variant: the lowest-cost variant within 0.01 of Full on every Step 3
 dataset's headline metric and within 0.02 of Full on inside-lesion reversed AUROC on both PAD and BCN20000; else none.
-    python effic.py step3 | pad | bcn | table"""
+    python effic.py step3 | pad | bcn | perf | table"""
 import json, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -145,6 +145,12 @@ def bcn():
     chj = {key: {"alpha": ";".join(str(c["alpha"]) for c in L), "C": ";".join(str(c["C"]) for c in L)} for key, L in ch.items()}
     rows = _loc("BCN20000 location test (E2)", "lesion (per fold)", boot.FoldBoot(folds), P, chj); pd.DataFrame(rows).to_csv(ROWS / "bcn.csv", index=False)
     print(pd.DataFrame(rows).round(4).to_string(), flush=True)
+
+
+def perf():
+    """Performance rows only (efficiency.csv), before the cost timing exists (scheduling change 2026-12-17)."""
+    R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv"))], ignore_index=True); R["label"] = "reported"; R.to_csv(RES / "efficiency.csv", index=False)
+    print(R[R.kind == "variant"].pivot_table(index="variant", columns=["benchmark", "position", "test"], values="value").round(4).T.to_string(), flush=True)
 
 
 def table():
