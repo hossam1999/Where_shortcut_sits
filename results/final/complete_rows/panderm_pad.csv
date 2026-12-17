@@ -1,0 +1,2 @@
+benchmark,paper,split,metric,label,n_test,bootstrap_unit,vF_img_PD,comparator,comparator_reproduced,published,diff_vs_reproduced,lo95,hi95,p,diff_vs_published,alpha,C,selection,leace_flags_used
+PAD-UFES-20 (PanDerm archive split = T3 split),PanDerm (Nat. Med. 2025),their split,wf1,reported,461,patient,0.7699301774425468,PanDerm-L probe,0.7567179641900668,0.768,0.01321221325248001,-0.01492996162891082,0.041057909853337425,0.3594,0.0019301774425467544,0.5,3.0,val wf1,0

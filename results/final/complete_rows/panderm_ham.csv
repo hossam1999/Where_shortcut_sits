@@ -1,0 +1,2 @@
+benchmark,paper,split,metric,label,n_test,bootstrap_unit,vF_img_PD,comparator,comparator_reproduced,published,diff_vs_reproduced,lo95,hi95,p,diff_vs_published,alpha,C,selection,leace_flags_used
+HAM10000 (PanDerm HAM_clean),PanDerm (Nat. Med. 2025),their split,wf1,reported,1232,lesion,0.9386095090063231,PanDerm-L probe,0.9224705113444044,0.8252,0.01613899766191873,0.004497270381214158,0.02785406046214015,0.0056,0.11340950900632307,0.5,10.0,val wf1,0
