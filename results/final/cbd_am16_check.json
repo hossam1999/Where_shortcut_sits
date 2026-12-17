@@ -1,0 +1,31 @@
+{
+ "images224_shape": [
+  2594,
+  224,
+  224,
+  3
+ ],
+ "masks224_shape": [
+  2594,
+  224,
+  224
+ ],
+ "fail": [],
+ "feature_files": {
+  "cbd224": [
+   "a3_cbd224_pd_masked.npy",
+   "a3_cbd224_pd_ring.npy"
+  ],
+  "cbdloc_outside": [
+   "a3_cbdloc_outside_pd_masked.npy",
+   "a3_cbdloc_outside_pd_ring.npy"
+  ],
+  "cbdloc_inside": [
+   "a3_cbdloc_inside_pd_masked.npy",
+   "a3_cbdloc_inside_pd_ring.npy"
+  ]
+ },
+ "n_outside": 300,
+ "n_inside": 300,
+ "pass": true
+}

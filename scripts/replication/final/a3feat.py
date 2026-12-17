@@ -45,6 +45,9 @@ def loaders(name):
     if name.startswith("cbdloc_"):
         z = np.load("/workspace/data/p16_cbdebug/location/disc_images.npz"); X = z[name.split("_")[1]]; pos = {k: i for i, k in enumerate(z["ids"])}
         return list(z["ids"]), (lambda n: X[pos[n]])
+    if name == "hamloc_clean":   # A73 am. 16: no-disc rows through the disc rows' path (lossless PNG of the same decoded image, hamloc masks224)
+        H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); keys = list(t.image[(~t.pres) | (t.split == "test")])
+        return keys, (lambda n: np.asarray(Image.open(H / "clean_png" / f"{Path(n).stem}.png").convert("RGB")))
     if name.startswith("hamloc_"):
         H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); keys = list(t.image[t.pres]); v = name.split("_")[1]
         return keys, (lambda n: np.asarray(Image.open(H / v / f"{Path(n).stem}.png").convert("RGB")))

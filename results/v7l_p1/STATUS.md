@@ -374,3 +374,21 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
     - Ablation HAM rows using the lesion block: A1, A3, A4, A6 and the contrasts / interactions involving them (ablation_rows/ham*.csv, ablation.csv, ablation_interaction.csv).
     - **Not affected:** A0 and both DermLIP probes (whole images, their code); A2 / A5 (no lesion block); PAD and BCN rows; E9 calibration (no HAM rows).
   - **Not fixed and not rerun:** reported to the author first, as instructed.
+
+- 2026-12-17 21:17 UTC — **A73 amendment 16 (author, bug correction; HAM10000 location mask mismatch).** Order of events:
+  1. 21:08: diagnostic found the mismatch, after the original HAM location rows (loc_ham.csv, ablation ham*.csv) had been scored and seen.
+  2. Amendment 16 pulled (6673162).
+  3. 21:13: the CBDebug chain (after2.sh G1) was held before its scoring step; cbdrerun loc (P16's own pipeline, comparator) kept running.
+  - **Item 4, CBDebug consistency check** (ham16.py cbd → results/final/cbd_am16_check.json): **PASS**.
+    - Rows without a disc (a3feat cbd224) and with a disc (cbdloc_*) use the same P16 masks224.npy arrays and the same 224×224 uint8 images (images224.npz vs disc_images.npz drawn on them).
+    - The feature path is the same (v8feats.run masked + ring, pdfeat whole).
+    - 300 images × 2 positions: raw images and masked / ring view inputs differ only inside the disc.
+    - G1 tail relaunched as /workspace/orch/g1b.sh (same steps: a3 loc_cbdebug2 → ablate cbd → table → CBD_DONE), gated on that check.
+  - **Items 1–2, HAM** (/workspace/orch/ham16.sh):
+    1. Lossless PNGs of the same decoded images for all no-disc rows (all rows without a disc + all test rows, which form the clean test): 7,997 images.
+    2. ham16.py check: sample of 350 disc images × 2 positions. Asserts clean PNG = decoded source, same masks224 arrays, and that the masked / ring view inputs differ only inside the disc. Stops on failure.
+    3. a3feat L hamloc_clean (same v8feats path and masks224 as the disc rows).
+    4. Score once: a3 loc_ham_am16 (8 rows → complete_rows/loc_ham_am16.csv) and ablate ham_am16 (A1, A3, A4, A6, contrasts, interactions → ablation_rows/ham_am16*.csv). Per-image probabilities are saved.
+  - **Not rerun:** A0 (read from its saved probe outputs), DermLIP probes, A2, A5.
+  - **Limitation (reported to the author):** A2 / A5 per-image probabilities were never saved, so the contrasts A3 − A2 ('lesion views') and A4 − A5 ('drop views') cannot be re-formed without refitting A2 / A5. They are left out of ham_am16 pending the author's decision.
+  - The original rows stay as they are; the results documents will label them 'superseded: pipeline mismatch (Amendment 16)' and show both versions side by side. ablate.table() excludes *_am16 files from the main ablation concat (as *_am12).

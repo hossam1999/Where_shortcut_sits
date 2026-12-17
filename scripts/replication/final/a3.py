@@ -325,13 +325,13 @@ def loc_cbdebug():
 
 
 
-def loc_ham():
+def loc_ham(am16=False):
     """HAM10000 DermLIP split (T2), E5 protocol (hamloc.py).  vF-img with LEACE on the disc flag; alpha / C on the training-environment
     validation by AUROC.  Comparators: both DermLIP probes refitted with Derm1M's linear_eval.py on the same disc data.  Lesion-level bootstrap."""
-    once("loc_ham"); import boot
+    once("loc_ham_am16" if am16 else "loc_ham"); import boot
     H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); nm = list(t.image); y = t.mal.to_numpy(); pres = t.pres.to_numpy().astype(bool)
     idx = {s_: np.flatnonzero((t.split == s_).to_numpy()) for s_ in ("train", "val", "test")}
-    Bc = PDB("ham", "ham", nm)
+    Bc = PDB("ham", "a3_hamloc_clean" if am16 else "ham", nm); keep = []   # A73 am. 16: no-disc lesion block through the disc rows' path
     from v13 import e7_meta
     cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); out = []
     for v in ("inside", "outside"):
@@ -347,6 +347,7 @@ def loc_ham():
         P, ch = fit_vfimg(B, yy, ix, "auroc", A=A, extra={"test": ix["test"], "clean": ix["clean"]}); te = idx["test"]; FB = boot.FoldBoot([(y[te], cl[te])])
         stems = [Path(nm[r]).stem for r in te]
         for w, which in (("test", "reversed"), ("clean", "clean")):
+            keep.append(pd.DataFrame({"image": stems, "position": v, "test": which, "y": y[te], "p1": P[w][:, 1]}))
             for model in ("DermLIP_ViT-B-16", "DermLIP_PanDerm-B"):
                 q = pd.read_csv(H / f"probe_{model}_{v}_{which}.csv").set_index("image").loc[stems].p1.to_numpy()
                 r = FB.contrast([P[w]], [np.c_[1 - q, q]], alpha=0.05)["auroc"]
@@ -355,7 +356,10 @@ def loc_ham():
                             "comparator_reproduced": r["val_b"], "published": np.nan, "diff_vs_reproduced": r["diff"], "lo95": r["lo95"], "hi95": r["hi95"], "p": r["p"], "diff_vs_published": np.nan,
                             "alpha": ch["alpha"], "C": ch["C"], "selection": "training-environment val auroc", "leace_flags_used": ch["leace_flags_used"]})
         print("loc_ham", v, {a: b for a, b in ch.items() if a != "val_scores"}, flush=True)
-    pd.DataFrame(out).to_csv(ROWS / "loc_ham.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
+    if am16:
+        pd.concat(keep).to_csv(ROOT / "results/final/loc_ham_am16_scores.csv.gz", index=False)
+        for r in out: r["label"] = "reported (Amendment 16 correction)"
+    pd.DataFrame(out).to_csv(ROWS / ("loc_ham_am16.csv" if am16 else "loc_ham.csv"), index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
 
 
 
@@ -413,6 +417,9 @@ def source_label(bench, comp):
     b = pd.Series(bench).astype(str); c = pd.Series(comp).astype(str)
     lab = np.where(b.str.contains("|".join(SEEN)), "encoder may have seen these images", "no listed overlap")
     return np.where(c.str.contains("DermLIP"), lab, "")
+
+def loc_ham_am16(): loc_ham(am16=True)
+
 
 if __name__ == "__main__":
     globals()[sys.argv[1]]()

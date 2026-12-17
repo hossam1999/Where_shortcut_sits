@@ -199,14 +199,18 @@ def a0_run():
     print("A0_RUN_DONE", flush=True)
 
 
-def ham():
-    """HAM10000 (DermLIP split) location test (a3.loc_ham data), lesion-level FoldBoot; A0 from a0_run."""
+def ham(am16=False):
+    """HAM10000 (DermLIP split) location test (a3.loc_ham data), lesion-level FoldBoot; A0 from a0_run.
+    am16 (A73 am. 16): no-disc lesion block rebuilt through the disc rows' path; only the arms using the lesion block (A1, A3, A4, A6) are
+    refitted; A0 is read from its saved probe outputs; A2 / A5 are not rerun (their per-image probabilities were not saved, so the contrasts
+    A3 - A2 and A4 - A5 are not formed here); per-image probabilities are saved."""
+    if am16: a3.once("ablate_ham_am16")
     import boot
     from v13 import e7_meta
     H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); nm = list(t.image); y = t.mal.to_numpy(); pres = t.pres.to_numpy().astype(bool)
     idx = {s_: np.flatnonzero((t.split == s_).to_numpy()) for s_ in ("train", "val", "test")}; te = idx["test"]
-    Bc = a3.PDB("ham", "ham", nm); cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); FB = boot.FoldBoot([(y[te], cl[te])])
-    ref = pd.read_csv(RES / "complete_rows/loc_ham.csv"); P, ch = {}, {}
+    Bc = a3.PDB("ham", "a3_hamloc_clean" if am16 else "ham", nm); cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); FB = boot.FoldBoot([(y[te], cl[te])])
+    ref = pd.read_csv(RES / ("complete_rows/loc_ham_am16.csv" if am16 else "complete_rows/loc_ham.csv")); P, ch = {}, {}; arms = ("A1", "A3", "A4", "A6") if am16 else ARMS
     for v in ("inside", "outside"):
         dn = list(t.image[t.pres]); dpos = {n: j for j, n in enumerate(dn)}; Bd = a3.PDB(f"hamloc_{v}", f"a3_hamloc_{v}", dn)
         def bl(rows, disc=True):
@@ -221,15 +225,21 @@ def ham():
         for which in ("reversed", "clean"):
             q = pd.read_csv(A0D / f"probe_PanDerm_ham_{v}_{which}.csv"); q["stem"] = q.image.map(lambda s_: Path(s_).stem); q = q.set_index("stem").loc[stems].p1.to_numpy()
             P[("A0", v, which)] = [np.c_[1 - q, q]]
-        for arm in ARMS:
+        for arm in arms:
             Pa, c = fit_arm(arm, B, yy, ix, "auroc", A=A, extra={"reversed": ix["test"], "clean": ix["clean"]}); ch[(arm, v)] = c
             for which in ("reversed", "clean"): P[(arm, v, which)] = [Pa[which]]
             print("ham", v, arm, c, flush=True)
         for which in ("reversed", "clean"):
             r = ref[ref.benchmark.str.contains(f"disc {v} the lesion \\({which} test\\)")].vF_img_PD.iloc[0]; a4 = boot.point(y[te], P[("A4", v, which)][0])["auroc"]
             assert abs(a4 - r) < 1e-9, ("A4 != vF-img-PD", v, which, a4, r)
-    rows, inter = _loc_rows("HAM10000 (DermLIP split) location test", "lesion", FB, P, ch, ["A0"] + list(ARMS))
-    pd.DataFrame(rows).to_csv(ROWS / "ham.csv", index=False); pd.DataFrame(inter).to_csv(ROWS / "ham_interaction.csv", index=False)
+    rows, inter = _loc_rows("HAM10000 (DermLIP split) location test", "lesion", FB, P, ch, ["A0"] + list(arms))
+    sx = ""
+    if am16:
+        sx = "_am16"; rows = [r for r in rows if not (r["kind"] == "arm" and r["arm"] == "A0")]   # A0 unchanged: its original row stands
+        for r in rows + inter: r["label"] = "reported (Amendment 16 correction)"
+        pd.concat([pd.DataFrame({"image": [Path(nm[r]).stem for r in te], "arm": a, "position": v, "test": w, "y": y[te], "p1": P[(a, v, w)][0][:, 1]})
+                   for (a, v, w) in P if a != "A0"]).to_csv(RES / "ablation_ham_am16_scores.csv.gz", index=False)
+    pd.DataFrame(rows).to_csv(ROWS / f"ham{sx}.csv", index=False); pd.DataFrame(inter).to_csv(ROWS / f"ham{sx}_interaction.csv", index=False)
     print(pd.DataFrame(rows).round(4).to_string(), "\n", pd.DataFrame(inter).round(4).to_string(), flush=True)
 
 
@@ -312,11 +322,14 @@ def bcn():
 
 
 def table():
-    R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv")) if not f.stem.endswith("_interaction") and "_am12" not in f.stem], ignore_index=True)
+    R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv")) if not f.stem.endswith("_interaction") and "_am12" not in f.stem and "_am16" not in f.stem], ignore_index=True)
     I = [pd.read_csv(f) for f in sorted(ROWS.glob("*_interaction.csv"))]
     R.to_csv(RES / "ablation.csv", index=False)
     if I: pd.concat(I, ignore_index=True).to_csv(RES / "ablation_interaction.csv", index=False)
     print(len(R), "rows", flush=True)
+
+
+def ham_am16(): ham(am16=True)
 
 
 if __name__ == "__main__":
