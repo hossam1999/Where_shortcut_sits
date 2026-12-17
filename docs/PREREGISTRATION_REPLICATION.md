@@ -2159,3 +2159,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   interactions for masking alone and vF-img-PD; all rows reported, no verdict (`docs/PREREGISTRATION_VF.md`, Amendment 7).
 - **A73 amendment 8 (2026-12-17, author):** A0 (PanDerm-L probe, their code) is created on the CBDebug E3 and HAM10000 location data so that
   amendment 7's contrasts and interactions can be computed there; competitor run only (`docs/PREREGISTRATION_VF.md`, Amendment 8).
+- **A71 amendment 3 (2026-12-17, author; no E5–E9 output exists):** P1 Part 2 trimmed: E5 / E6 / E7 for the R-arms dropped; E8 (MONET
+  label-free flags) and E9 (label budget, calibration, per-component cost) run on vF-img-PD, reported; mask-quality test dropped
+  (`docs/PREREGISTRATION_V7L_P1.md`, amendment 2026-12-17).

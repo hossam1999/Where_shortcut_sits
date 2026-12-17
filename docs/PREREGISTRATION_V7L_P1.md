@@ -188,3 +188,25 @@ own families. The decision table of Part 1 is unchanged and is applied to E1 / E
 ### Amendment 2026-12-15 (author; before any Part 2 score)
 The order rule of Part 2 ("only after E0–E4 are pushed") is relaxed as recorded in A71 amendment 2: preparation and runs of
 E5–E9 may run in parallel with E2–E4; E1–E4 keep GPU priority; nothing else changes.
+
+### Amendment 2026-12-17 (author; trim of Part 2 before any E5 / E6 / E7 R-arm, E8 or E9 output exists)
+
+The paper's model is now vF-img-PD (A73). Part 2 is changed as follows; nothing already scored is affected.
+1. **Dropped:** E5, E6 and E7 for the R-arms (R0–R7). vF-img-PD and the competitors' own rows on the same data (A73 Amendment 3 and the
+   Step 3 / location ablations) replace them. Already-saved competitor gate runs stay in `results/` as a record.
+2. **E8 on vF-img-PD (reported):** MONET label-free flags, the registered rule (concept scores for vignetting / dark corner and purple
+   pen / ink; thresholds set so each flag's training prevalence equals the matching human flag's), replacing the human ISIC flags in
+   vF-img-PD's within-class LEACE on the BCN20000 lesion-disjoint folds: E1 natural task (W-F1 and the other E1 metrics) and E2
+   location test (the disc flag stays, since it is known by construction). Reported: vF-img-PD(MONET flags) − vF-img-PD(human flags)
+   and − the PanDerm-L probe, lesion-level intervals.
+3. **E9 on vF-img-PD (reported):**
+   - **Label budget:** on the PAD-UFES-20 E5 and BCN20000 E2 location tests, the artifact flags (disc and, for BCN, the ISIC flags) are
+     kept for nested random 5, 10, 25, 50 and 100 % of training images (the rest set to 0 = unknown), three draws per fraction (seeds
+     0–2); reversed AUROC inside / outside and clean AUROC per fraction. Answers how many artifact labels the erasure needs.
+   - **Calibration:** Brier score and ECE (15 bins) for vF-img-PD and the PanDerm-L probe on the four Step 3 datasets and the PAD / BCN
+     location tests, from saved predictions.
+   - **Cost:** per-image time and peak GPU memory for each vF-img-PD component (PanDerm-L pass, per view; lesion segmenter; LEACE and
+     head), on this machine, for a later efficiency study.
+   - **Dropped:** the mask-erosion / dilation test (the ablation shows the lesion views add nothing to robustness: A5 ≈ A4).
+4. **Kept:** the write-ups `docs/V_SERIES_RESULTS.md` and `docs/V7L_P1_RESULTS.md`, then "P1 MACHINE DONE".
+
