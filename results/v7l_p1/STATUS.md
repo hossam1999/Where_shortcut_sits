@@ -316,3 +316,18 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - **Integrity:** all checks passed (1,011 cases; 2,013 images all decode; every split name present; no duplicates; no case in two splits).
   - **Tasks with a PanDerm LP value:** only Derm7pt c (clinical, melanoma). Gate AUROC 0.876, Suppl. Data Table 4, p. 3 (also accuracy 84.94, Suppl. Data Table 2, p. 2). DermD appears only in Fig. 2c external validation with no numeric value, so it is not a task (flagged).
   - **Queue:** GPU work is queued after the current GPU jobs and the am. 14 features, before the efficiency extraction; nothing running is interrupted.
+
+- 2026-12-17 18:00 UTC — A73 am. 15: code scripts/replication/final/d7.py; queued in after.sh lane G after the am. 14 features and before the efficiency extraction (nothing running was interrupted).
+  - **prep (done):** /workspace/data/final/step3/Derm7ptC = PanDerm's atlas-clinical-all.csv unchanged, plus a symlink per file name to the Kaggle image. Table: 837 rows, train / val / test 544 / 125 / 168, melanoma 148 / 41 / 57, cluster = case.
+  - **GPU, in order:**
+    1. U-Net masks (empty-mask fallback count logged and reported).
+    2. PanDerm-L lesion views (s3prep.L).
+    3. PanDerm-L W (pdfeat).
+    4. Gate: their linear_eval.py on the CSV as shipped, AUROC within 0.05 of 0.876; one-time marker.
+    5. valrun: their code again, same training rows, test = val + test, to get the probe's validation probabilities. Asserted equal to the gate on the test rows.
+    6. pad_val: the same for the three PAD fold probes (PanDerm-L, both DermLIP). Their test-fold part is asserted equal to the saved predictions.
+  - **Then, off the GPU lane:**
+    - choose: vF-img-PD α / C on val AUROC; τ for vF-img-PD-LA and PanDerm-L-probe-LA, each on its own validation probabilities. LEACE is inactive (no flags). d7_gate.json + d7_choices.json are pushed, and only after that push comes the one-time score (Families 1 and 2, per-class recall / precision, confusion matrices, τ).
+    - pad_star: the τ rule per fold on validation folds, using vF-img-PD refits at the recorded α / C, asserted equal to the saved test predictions. Rows marked '*', with class names from padgroup.pad_classes().
+  - **Why the extra probe runs:** the τ rule needs each comparator's validation probabilities, which the saved runs did not keep (their code writes test predictions only). The reruns are the same code on the same training rows; the assertions on the test parts show the models are identical.
+  - The cost timing also waits for D7_DONE and PADSTAR_DONE.
