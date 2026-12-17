@@ -120,3 +120,22 @@ paper's table shows every row, with this label. No row is dropped after scoring.
 Budget: within the US$25 cap; if the cap would be exceeded, the order is A (PanDerm, DermLIP rows first), then B, and the remainder
 is reported as not run.
 
+## Amendment 4 (2026-12-17, author; Step 3 gates for HIBA / MSKCC / Dermnet seen, no vF-img or other Step 3 test score of ours exists)
+
+**Same-encoder control: vF-img-PD.** The DermFM-Zero-Open probe is far above PanDerm-L on every Step 3 dataset (MSKCC +0.18 AUROC,
+Dermnet +0.24 W-F1), which may mean DermFM-Zero's pretraining included images from these sources. vF-img uses DermFM-Zero features, so
+a vF-img win over the PanDerm-L probe could come from the encoder's pretraining rather than from the method. To separate the two:
+
+- **vF-img-PD** = vF-img with every encoder replaced by **PanDerm-L only** (the comparator's own encoder and weights): whole-image
+  block = PanDerm-L blocks at the same relative depths (layers 15 / 18 / 21 of 24 + the final pooled feature), each averaged over 8
+  dihedral views; lesion block = PanDerm-L masked + ring views only (no DermLIP); within-class LEACE as vF-img; the same head, grid
+  and tie rule; α / C chosen on each dataset's validation split. Composition fixed now; nothing else is selected.
+- **Comparison:** vF-img-PD vs the PanDerm-L probe on HIBA, MSKCC, PATCH16 and Dermnet, headline metric, the same bootstrap as Step 3;
+  **its own Holm family of four**; verdict "beaten" if the Holm-adjusted interval lies above 0 and the gate passed. Same encoder and
+  same pretraining exposure on both sides, so this verdict measures the method alone. Also reported on MSKCC without the 249
+  earlier-used images.
+- **Pretraining check (reported, before reading any vF-img score where possible):** the machine records, from the DermFM-Zero paper /
+  model card and PanDerm's paper, which public sources each was pretrained on; any Step 3 dataset that appears in DermFM-Zero's
+  pretraining sources has its vF-img row labelled "encoder may have seen these images", and vF-img-PD is the row to cite.
+- vF-img's registered Step 3 family is unchanged. vF-img-PD is also scored in Amendment 3's tables A and B (reported rows).
+

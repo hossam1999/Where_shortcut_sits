@@ -2144,3 +2144,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   after Step 3 it is scored once on every reproduced paper's own benchmark (PanDerm, DermLIP, DermFM-Zero-Open, CBDebug, EPVT, Pewton)
   against the published and the reproduced numbers, and on our location tests and new datasets; rows labelled confirmatory (untouched
   test set) or reported (used in development); no row dropped (`docs/PREREGISTRATION_VF.md`, Amendment 3).
+- **A73 amendment 4 (2026-12-17, author; three Step 3 gates seen, no Step 3 test score of ours):** same-encoder control vF-img-PD
+  (vF-img on PanDerm-L only) vs the PanDerm-L probe on the four Step 3 datasets, own Holm family; pretraining-source check for
+  DermFM-Zero and PanDerm; vF-img rows labelled if DermFM-Zero may have seen a dataset (`docs/PREREGISTRATION_VF.md`, Amendment 4).
