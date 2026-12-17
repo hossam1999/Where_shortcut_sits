@@ -346,4 +346,12 @@ split. Gate: PanDerm-L probe with their code within 0.05 of the published value 
 Also, on the saved patient-separated PAD predictions (rows marked "*"): vF-img-PD-LA and every comparator with this τ rule (validation
 folds only), accuracy, balanced accuracy, macro-F1, per-class recall and precision (correct class names, NEV / BCC / ACK / SEK / SCC /
 MEL).
+- **Amendment 15 addendum (2026-12-17, author; no Derm7pt data downloaded or scored):** Derm7pt first. Data: **PanDerm's archive file for
+  Derm7pt** (its split, unchanged); the Kaggle copy `menakamohanakumar/derm7pt` is a fallback only, used only if the archive file fails,
+  and then only after checking that its images and file names match the archive's split (counts, names; any mismatch → stop and
+  report). Licence basis: the author registers on the official Derm7pt site and accepts its research terms on their own account.
+  Tasks: **every Derm7pt task for which PanDerm reports a linear-probe value** (e.g. "Derm7pt c"), each with PanDerm's published metric
+  and value as its gate target (recorded with table and page in `results/final/datasets.md` before any download is scored); each task
+  is one dataset in Families 1 and 2. Lesion masks from the shared U-Net as for Dermnet (full-frame fallback on empty masks, rate
+  reported).
 
