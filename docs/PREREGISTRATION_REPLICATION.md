@@ -2157,3 +2157,5 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 amendment 7 (2026-12-17, author; no ablation output exists):** component ablation of vF-img-PD (A0–A6: probe, masking alone,
   layers, + lesion views, + LEACE, drop views, drop layers) on the location tests and the four Step 3 datasets, plus location
   interactions for masking alone and vF-img-PD; all rows reported, no verdict (`docs/PREREGISTRATION_VF.md`, Amendment 7).
+- **A73 amendment 8 (2026-12-17, author):** A0 (PanDerm-L probe, their code) is created on the CBDebug E3 and HAM10000 location data so that
+  amendment 7's contrasts and interactions can be computed there; competitor run only (`docs/PREREGISTRATION_VF.md`, Amendment 8).

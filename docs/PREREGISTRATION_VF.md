@@ -213,3 +213,12 @@ same for A4, each from one paired bootstrap over both positions.
 
 Output: `results/final/ablation.csv`, `results/final/ablation_interaction.csv`, a short section in `docs/VF_IMG_RESULTS.md`.
 
+## Amendment 8 (2026-12-17, author; PAD ablation rows seen; no CBDebug / HAM location ablation output exists)
+
+Amendment 7 assumed a PanDerm-L probe (A0) refitted on the disc data existed for every location test; for the CBDebug E3 and HAM10000
+(DermLIP split) location tests it does not. **A0 is created there**: PanDerm's linear-probe code, unmodified (as in the gates and E5),
+fitted on the location training images of each test (training environment) and scored on the same reversed and clean test images,
+both disc positions. This is a competitor run (new feature extraction for the PanDerm-L LP feature only, ~30–40 GPU minutes); nothing
+of vF-img-PD or the other arms changes. All amendment 7 contrasts and both location interactions are then computed there as
+registered. Rows labelled "reported".
+
