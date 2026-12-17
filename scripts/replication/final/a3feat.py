@@ -7,7 +7,7 @@ Bissoto trap sets used by P16; key = ISIC id + '.png' as P16), epvt (the 20,599 
 split 1; key = ISIC id).  Native image files throughout.
     cd /workspace/third_party/DermFM-Zero && PYTHONPATH=src:linear_probe python a3feat.py dfz <set>
     python a3feat.py masks|L <set>"""
-import sys
+import os, sys
 from pathlib import Path
 import numpy as np, pandas as pd, torch
 from PIL import Image
@@ -111,7 +111,7 @@ def L(name):
     sys.path[:0] = [str(REP / "v8"), str(REP / "v7l_p1")]; import v8feats as VF
     keys, load = loaders(name); Md = masks_for(name, keys)
     tag = f"a3_{name}"; pd.DataFrame({"name": keys}).to_csv(VF.OUT / f"{tag}_names.csv", index=False)
-    for enc in ("dl", "pd"): VF.run(None, enc, ["masked", "ring"], names=list(keys), loader=load, M=Md, tag=tag)
+    for enc in os.environ.get("A3_ENCS", "pd").split(","): VF.run(None, enc, ["masked", "ring"], names=list(keys), loader=load, M=Md, tag=tag)   # A73 am. 5: PanDerm-L only
     print("A3FEAT_DONE L", name, flush=True)
 
 
