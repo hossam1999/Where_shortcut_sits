@@ -139,3 +139,20 @@ a vF-img win over the PanDerm-L probe could come from the encoder's pretraining 
   pretraining sources has its vF-img row labelled "encoder may have seen these images", and vF-img-PD is the row to cite.
 - vF-img's registered Step 3 family is unchanged. vF-img-PD is also scored in Amendment 3's tables A and B (reported rows).
 
+## Amendment 5 (2026-12-17, author; no Step 3 test score of any model of ours exists; only the competitor gates have run)
+
+**DermFM-Zero is removed from the paper's method and comparisons.** Reason: its pretraining data may overlap the test sources (the
+Open probe exceeds PanDerm-L by 0.18–0.24 on MSKCC and Dermnet), which cannot be ruled out from its published description; no
+misconduct is implied.
+
+1. **The paper's single model is vF-img-PD** (Amendment 4: PanDerm-L only, whole image at layers 15 / 18 / 21 / final with 8 dihedral
+   views, PanDerm-L masked + ring lesion views, within-class LEACE, the same head, grid and tie rule). It replaces vF-img everywhere.
+2. **Step 3 primary family = vF-img-PD vs the PanDerm-L probe** on HIBA, MSKCC, PATCH16 and Dermnet (Holm over four; MSKCC also
+   without the 249 earlier-used images). vF-img and vF are **not scored** in Step 3 (removed before any score; their frozen settings
+   stay in the record).
+3. **Amendment 3 tables A and B are run for vF-img-PD** instead of vF-img. The DermFM-Zero-Open rows are dropped from the tables;
+   the Open gate runs already made stay in `results/` as a record only.
+4. **Earlier versions v13–v23** (built on DermFM-Zero features) remain in the record as development history; no claim rests on them.
+5. **Pretraining check:** the machine still records DermFM-Zero's and PanDerm's stated pretraining sources in
+   `results/final/pretraining_sources.md` (record only).
+

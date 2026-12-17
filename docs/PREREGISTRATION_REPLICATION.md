@@ -2147,3 +2147,7 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 amendment 4 (2026-12-17, author; three Step 3 gates seen, no Step 3 test score of ours):** same-encoder control vF-img-PD
   (vF-img on PanDerm-L only) vs the PanDerm-L probe on the four Step 3 datasets, own Holm family; pretraining-source check for
   DermFM-Zero and PanDerm; vF-img rows labelled if DermFM-Zero may have seen a dataset (`docs/PREREGISTRATION_VF.md`, Amendment 4).
+- **A73 amendment 5 (2026-12-17, author; no Step 3 test score of ours exists):** DermFM-Zero removed from method and comparisons
+  (possible pretraining overlap with the test sources; no misconduct implied). The single model is vF-img-PD (PanDerm-L only); Step 3
+  primary = vF-img-PD vs the PanDerm-L probe on four datasets; vF-img / vF not scored; Amendment 3 tables run for vF-img-PD; v13–v23
+  stay as development history (`docs/PREREGISTRATION_VF.md`, Amendment 5).
