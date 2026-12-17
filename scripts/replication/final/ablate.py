@@ -312,7 +312,7 @@ def bcn():
 
 
 def table():
-    R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv")) if not f.stem.endswith("_interaction")], ignore_index=True)
+    R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv")) if not f.stem.endswith("_interaction") and "_am12" not in f.stem], ignore_index=True)
     I = [pd.read_csv(f) for f in sorted(ROWS.glob("*_interaction.csv"))]
     R.to_csv(RES / "ablation.csv", index=False)
     if I: pd.concat(I, ignore_index=True).to_csv(RES / "ablation_interaction.csv", index=False)
