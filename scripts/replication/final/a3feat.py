@@ -53,7 +53,7 @@ def loaders(name):
 
 def masks_for(name, keys):
     """224 lesion masks: P16's masks224 for the cbd sets (as P16 v7L), E2's masks224.npz for bcnloc, else masks_<set>.npy."""
-    if name.startswith("cbd"):
+    if name == "cbd224" or name.startswith("cbdloc_"):
         ids = list(np.load("/workspace/data/p16_cbdebug/images224.npz")["ids"]); M = np.load("/workspace/data/p16_cbdebug/masks224.npy"); pos = {k: i for i, k in enumerate(ids)}
         return {n: M[pos[n]] for n in keys}
     if name.startswith("bcnloc_"):

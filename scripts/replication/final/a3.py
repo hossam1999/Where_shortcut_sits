@@ -22,7 +22,7 @@ def once(tag):
 
 
 def dfz_blocks(npz, keys):
-    z = np.load(npz); pos = {k: i for i, k in enumerate(z["keys"])}; ix = np.array([pos[k] for k in keys]); F = z["F"]
+    z = np.load(npz, allow_pickle=True); pos = {k: i for i, k in enumerate(z["keys"])}; ix = np.array([pos[k] for k in keys]); F = z["F"]
     return [np.concatenate([F[ix[i:i + 4096], :, LAYERS.index(b)].astype(np.float32).mean(1) for i in range(0, len(ix), 4096)]).astype(np.float64) for b in USE]
 
 
@@ -165,7 +165,7 @@ def epvt():
     once("epvt"); from wtss.replication_stats import paired_bootstrap
     TS = Path("/workspace/third_party/bissoto_ag/trap_sets"); FL = ["dark_corner", "hair", "gel_border", "gel_bubble", "ruler", "ink", "patches", "vasc"]
     S = pd.read_csv(ROOT / "results/replication/epvt/arms/scores_test_bias1_0.9.csv.gz"); out = []
-    keys = list(np.load(A3 / "dfz_epvt.npz")["keys"]); B = dfz_blocks(A3 / "dfz_epvt.npz", keys) + [VFm.V.V11.L("a3_epvt", keys)]; pos = {n: i for i, n in enumerate(keys)}
+    keys = list(np.load(A3 / "dfz_epvt.npz", allow_pickle=True)["keys"]); B = dfz_blocks(A3 / "dfz_epvt.npz", keys) + [VFm.V.V11.L("a3_epvt", keys)]; pos = {n: i for i, n in enumerate(keys)}
     for b, pub in (("1", 0.746), ("0.9", 0.786)):
         sp = {s: pd.read_csv(TS / f"{s}_bias_{b}_1.csv") for s in ("train", "val", "test")}; nm = {s: d.image.astype(str).str.extract(r"(ISIC_\d+)")[0].tolist() for s, d in sp.items()}
         order = np.array([pos[n] for s in ("train", "val", "test") for n in nm[s]]); n = {s: len(nm[s]) for s in nm}
@@ -194,7 +194,7 @@ def pd_loc_run():
             out = Lc / f"probe_PanDerm_{pos}_{which}.csv"
             if out.exists(): continue
             t = pd.read_csv(Lc / f"{pos}_{which}.csv"); od = A3 / f"runs/loc_panderm_{pos}_{which}"; od.mkdir(parents=True, exist_ok=True)
-            cv = od / f"pdloc_{pos}_{which}.csv"; pd.DataFrame({"image": t.image_path.str.replace("data/final_loc/", "", regex=False), "label": t.label, "split": t.split}).to_csv(cv, index=False)
+            cv = od / f"pdloc_{pos}_{which}.csv"; pd.DataFrame({"image": t.image_path.str.replace("data/final_loc/", "", regex=False), "label": t.label, "binary_label": t.label, "split": t.split}).to_csv(cv, index=False)
             cmd = [sys.executable, "linear_eval.py", "--batch_size", "256", "--model", "PanDerm_Large_LP", "--nb_classes", "2", "--percent_data", "1.0", "--num_workers", "4",
                    "--csv_filename", "res.csv", "--output_dir", str(od), "--csv_path", str(cv), "--root_path", str(Lc) + "/",
                    "--pretrained_checkpoint", str(C.W / "ckpt/panderm_ll_data6_checkpoint-499.pth")]

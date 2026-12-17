@@ -34,13 +34,13 @@ def once(tag):
 def data(ds):
     """table t, y, idx, and blocks {name: array} in table order."""
     t = P.load_table(ds); y = t.y.to_numpy(); idx = {s: np.flatnonzero((t.split == s).to_numpy()) for s in ("train", "val", "test")}
-    z = np.load(P.S3 / ds / "feat_dfz.npz"); assert (z["keys"] == t.image.to_numpy()).all(); F = z["F"]; B = {}
+    z = np.load(P.S3 / ds / "feat_dfz.npz", allow_pickle=True); assert (z["keys"] == t.image.to_numpy()).all(); F = z["F"]; B = {}
     for b in USE:
         j = LAYERS.index(b); B[b] = np.concatenate([F[i:i + 4096, :, j].astype(np.float32).mean(1) for i in range(0, len(F), 4096)]).astype(np.float64)
     B["OpenG"] = F[:, 0, -1].astype(np.float64); del F
     B["L"] = VFm.V.V11.L(f"s3_{ds}", list(t.image))
     if ds in META:
-        B["M"] = P.metadata(ds, t); lp = np.load(P.S3 / ds / "feat_lp.npz"); assert (lp["keys"] == t.image.to_numpy()).all(); B["LP"] = lp["X"].astype(np.float64)
+        B["M"] = P.metadata(ds, t); lp = np.load(P.S3 / ds / "feat_lp.npz", allow_pickle=True); assert (lp["keys"] == t.image.to_numpy()).all(); B["LP"] = lp["X"].astype(np.float64)
     return t, y, idx, B
 
 
