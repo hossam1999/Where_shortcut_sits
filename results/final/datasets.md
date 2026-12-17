@@ -106,3 +106,46 @@ empty mask falls back to the full frame, as in P27.
   - The split and rows are used as published (A73 am. 2). Each CSV row is one unit. Predictions from their code are aligned to rows
     by position, with the file-name sequence checked.
   - Reported (not a verdict): the vF-img vs PanDerm-L contrast on test rows whose file name occurs once in the CSV.
+
+## Derm7pt (A73 Amendment 15 + addenda 1–2; recorded 2026-12-17 17:58 UTC, before any Derm7pt feature, gate, choice or score)
+
+**Images:**
+- Kaggle copy `menakamohanakumar/derm7pt` (`release_v0`), downloaded with the author's own Kaggle token. The author accepted the dataset's terms; the machine accepted nothing.
+- Token detail: `~/.kaggle/kaggle.json` does not exist on this machine, so the author's token already stored as `KAGGLE_API_TOKEN` in `/workspace/.env` was used. It was not written to any file.
+- `derm7pt.zip` is 159,200,586 bytes, SHA-256 `e1c92eeef6bc22973dce611ad42ede5d94f39000af6243911d338086550354cf`, stored outside the repo at `/workspace/data/derm7pt/kaggle`.
+
+**Split:**
+- Source: **PanDerm's archive split file** (README "Public Dataset Links and Splits", Drive id 1OYAmqG93eWLdf7dIkulY_fr0ZScvRLRg, `Derm7pt.zip`, 50,036,098 bytes).
+- **CSV only:** the two CSV members were read with HTTP range requests (273 KB fetched); the archive's images were not downloaded.
+  - `atlas-clinical-all.csv`, SHA-256 `3184cada58cfd89a011737ebfff0940247a1a4ca0083a99f1bd9ee56f4ba5e34`.
+  - `atlas-dermato-all.csv`, SHA-256 `e3b948565f3ed8c162fb5a89a7fe4e5ab41be676749de38209e4849440a9fd8e`.
+- PanDerm's own `linear_eval.py` defaults to `--csv_path .../Derm7pt/atlas-clinical-all.csv`.
+
+**Integrity checks** (all passed; any failure would have stopped the work):
+- Official release: `meta.csv` has **1,011 cases**, each with one clinical and one dermoscopic path (1,011 unique each). There are **2,013 JPEG files**: all 2,022 meta paths are present, and some cases share a file.
+- Official index files: train 413, valid 203, test 395 cases.
+- Every file name in both PanDerm CSVs is present in the Kaggle copy (837 / 837 clinical, 872 / 872 dermoscopic). Matching is case-insensitive on the base name, which is unique across the release.
+- No duplicate names in either CSV.
+- All 2,013 images decode (PIL, RGB).
+- No case appears in two splits of either CSV.
+
+**PanDerm's archive split:**
+
+| File | Images | Train | Val | Test | Melanoma (train / val / test) |
+|---|---|---|---|---|---|
+| `atlas-clinical-all.csv` (Derm7pt c, "DermC") | 837 | 544 | 125 | 168 | 148 / 41 / 57 |
+| `atlas-dermato-all.csv` ("DermD") | 872 | 479 | 168 | 225 | 138 / 49 / 65 |
+
+The papers say 839 images for each. One clinical row is marked `semiduplicate dup_16824x2`.
+
+**Derm7pt tasks with a PanDerm linear-probe value** (Nat. Med. 2025 supplement `si1.pdf`; Methods: linear probing for every task except the fine-tuned ones listed there):
+- **Derm7pt c ("DermC", clinical, melanoma vs other, binary):**
+  - Suppl. Data Table 4, PDF p. 3: PanDerm **AUROC 0.876** (0.824–0.928), W-F1 0.788, BACC 0.740, AUPR 0.798.
+  - Suppl. Data Table 2, PDF p. 2: PanDerm (LP) accuracy 84.94 %.
+  - Suppl. Data Table 8, PDF p. 7: label-efficiency 100 %, W-F1 0.802, AUROC 0.878.
+  - **Gate target: AUROC 0.876** (headline metric for a binary task, Amendment 15; Table 4, PDF p. 3). The gate is the PanDerm-L probe with their code on `atlas-clinical-all.csv`, unchanged, within ±0.05.
+- **DermD (dermoscopic):** appears only in main Fig. 2c, "Generalization to External Sites": external validation with training elsewhere, an AUROC bar and no numeric value in any table or the text. **No linear-probe value is reported, so it is not a task** (no gate target exists). Flagged for the author.
+- **One task: Derm7pt c.** It is one dataset in Families 1 and 2: k = 1 / 2 if its gate passes.
+
+**Masks:** the shared U-Net (`/workspace/data/shared/lesion_unet/unet_resnet34_384.pt`, as for Dermnet), with full-frame fallback on empty masks; the rate is reported after the mask step.
+**Clusters:** the `case` column (one clinical image per case).
