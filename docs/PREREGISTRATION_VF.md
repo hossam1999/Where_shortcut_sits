@@ -294,4 +294,9 @@ same pattern that led to removing DermFM-Zero. `results/final/pretraining_source
 data (Derm1M's listed sources, and the PanDerm-B initialisation of its image encoder). Any DermLIP row on a dataset whose source appears
 in those lists is labelled "encoder may have seen these images". No row is dropped and no verdict changes; DermLIP claims in the
 paper stay limited to DermLIP's own benchmarks (HAM10000 / PAD-UFES-20 splits) and the location tests.
+- **Amendment 13 addendum (2026-12-17, author; placement fixed before the source check is read):** the check covers **every** DermLIP row
+  (both DermLIP models; HAM10000, PAD-UFES-20, HIBA, MSKCC, Dermnet and the location tests), and per dataset records the source evidence
+  (quote and location) or "no listed overlap". Placement in `docs/VF_IMG_RESULTS.md`: rows labelled "encoder may have seen these images"
+  go to a supplementary table and are excluded from the conclusions, stated as not informative about superiority in either direction;
+  rows with no listed overlap stay where Amendment 3 puts them. Applied identically whether the row favours vF-img-PD or DermLIP.
 
