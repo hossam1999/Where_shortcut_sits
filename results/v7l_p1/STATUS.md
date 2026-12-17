@@ -400,3 +400,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Without the 32 byte-identical images the pattern is the same.
   - Files: results/final/padgroup_la_star.csv, padgroup_la_star_tau.json.
 - 2026-12-17 21:27 UTC — A73 amendment 17 (A7 / PAD-B2 / A8 extension) received. It works in a separate detached worktree (/workspace/wt_ext) and pushes only extension paths to this branch. The active queue is not touched.
+- 2026-12-17 21:50 UTC — **A73 am. 17 engineering correction (author), before any real-data fit:**
+  - Extension reference refits (A1–A6, and their use in A8 / transfer) run on the CPU in float64 with CUDA hidden, as do A7 and A7@A1.
+  - A refit is accepted if every |ΔAUROC| vs published ≤ 0.005 (was 1e-6); otherwise it is unavailable.
+  - Details: docs/extensions/a7_a8_pad/PROTOCOL.md §4 and STATUS; commit 705f0df.
