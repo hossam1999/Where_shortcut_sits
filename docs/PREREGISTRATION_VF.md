@@ -250,3 +250,12 @@ Amendment 7. **Cost** per variant on this machine: ms / image (encoder passes + 
 headline metric and (b) is within 0.02 of Full on inside-lesion reversed AUROC on both PAD and BCN20000. If none qualifies, none is
 recommended and the table is reported as is.
 
+## Amendment 10 (2026-12-17, author; no CBDebug location score on the rebuilt data exists)
+
+The CBDebug location row (Amendment 3, table B) cannot reuse P16's saved CBDebug runs: the rebuilt lesion masks give a different
+disc-feasible image set (2,480 vs 2,508 images; split-1 test 565 vs 581). **CBDebug is rerun on this machine's location data:** P16's
+CBDebug location pipeline unchanged (`scripts/replication/p16_cbdebug/location.py`: Original, Reweight and CBDebug; 5 trap splits ×
+seeds 1–3; the same fixed feedback rule; CBDebug's own validation protocol as in P16), both disc positions, scored once. The
+vF-img-PD row and the amendment 7 / 8 CBDebug location ablation are then computed against these runs on identical images. P16's
+earlier runs stay in the record. Rows labelled "reported".
+
