@@ -222,3 +222,31 @@ both disc positions. This is a competitor run (new feature extraction for the Pa
 of vF-img-PD or the other arms changes. All amendment 7 contrasts and both location interactions are then computed there as
 registered. Rows labelled "reported".
 
+## Amendment 9 (2026-12-17, author; efficiency / pruning study; PAD ablation seen, no output of the variants below exists)
+
+**Goal:** a lighter vF-img-PD with the same encoder and weights (no pruning of PanDerm-L itself; the "same encoder" claim is kept).
+The full vF-img-PD stays the paper's model; the variants are reported in a cost-versus-performance table.
+
+**Variants (fixed now; PanDerm-L only; same head, grid, tie rule, α / C chosen by the same validation rule; within-class LEACE on the
+same eligible flags):**
+
+| Variant | Whole-image block W | Lesion views L | PanDerm-L passes / image | Segmenter |
+|---|---|---|---|---|
+| Full (= A4) | 8 views | masked + ring, 8 views each | 24 | yes |
+| P1 | 1 view | masked + ring, 1 view each | 3 | yes |
+| P2 | 2 views (identity + horizontal flip) | masked + ring, 2 views each | 6 | yes |
+| P3 (= A5) | 8 views | none | 8 | no |
+| P4 | 1 view | none | **1 (same as the probe)** | no |
+| P5 | 2 views | none | 2 | no |
+
+New extraction: the single-view (identity) and horizontal-flip features of W and L, saved separately, on the four Step 3 datasets and
+the PAD E5 and BCN20000 E2 location images (one PanDerm-L pass per saved view).
+
+**Evaluated on** (all "reported"; these test sets were used before): the four Step 3 datasets (headline metric vs the PanDerm-L probe
+and vs Full), the PAD E5 and BCN20000 E2 location tests (reversed AUROC inside / outside, clean AUROC). Paired bootstrap as in
+Amendment 7. **Cost** per variant on this machine: ms / image (encoder passes + segmenter + head), peak GPU memory.
+
+**Recommended light variant (rule fixed now):** the lowest-cost variant that (a) is within 0.01 of Full on every Step 3 dataset's
+headline metric and (b) is within 0.02 of Full on inside-lesion reversed AUROC on both PAD and BCN20000. If none qualifies, none is
+recommended and the table is reported as is.
+

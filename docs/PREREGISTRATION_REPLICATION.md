@@ -2162,3 +2162,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A71 amendment 3 (2026-12-17, author; no E5–E9 output exists):** P1 Part 2 trimmed: E5 / E6 / E7 for the R-arms dropped; E8 (MONET
   label-free flags) and E9 (label budget, calibration, per-component cost) run on vF-img-PD, reported; mask-quality test dropped
   (`docs/PREREGISTRATION_V7L_P1.md`, amendment 2026-12-17).
+- **A73 amendment 9 (2026-12-17, author; no variant output exists):** efficiency study of vF-img-PD without pruning the encoder: variants
+  P1–P5 (fewer views, no lesion views; down to one PanDerm-L pass), cost and performance vs Full and the probe on Step 3 and the PAD / BCN
+  location tests, recommended light variant by a rule fixed now; reported (`docs/PREREGISTRATION_VF.md`, Amendment 9).
