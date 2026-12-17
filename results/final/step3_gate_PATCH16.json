@@ -1,0 +1,16 @@
+{
+ "dataset": "PATCH16",
+ "metric": "wf1",
+ "published": 0.903,
+ "their_code": 0.9014408893760598,
+ "diff": -0.0015591106239402075,
+ "reproduced_0.05": true,
+ "their_results_csv": {
+  "Dataset": "patch",
+  "W_F1": "0.9014",
+  "AUROC": "0.9952",
+  "BACC": "0.8791",
+  "ACC": "0.8999",
+  "AUPR": "0.9488"
+ }
+}

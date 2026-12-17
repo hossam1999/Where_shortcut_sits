@@ -1,0 +1,16 @@
+{
+ "dataset": "MSKCC",
+ "metric": "auroc",
+ "published": 0.761,
+ "their_code": 0.7583466044818564,
+ "diff": -0.0026533955181435864,
+ "reproduced_0.05": true,
+ "their_results_csv": {
+  "Dataset": "mskcc",
+  "W_F1": "0.738",
+  "AUROC": "0.7583",
+  "BACC": "0.6613",
+  "ACC": "0.7458",
+  "AUPR": "0.5851"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "dataset": "Dermnet",
+ "metric": "wf1",
+ "published": 0.619,
+ "their_code": 0.6195651824051468,
+ "diff": 0.0005651824051468024,
+ "reproduced_0.05": true,
+ "their_results_csv": {
+  "Dataset": "dermnet",
+  "W_F1": "0.6196",
+  "AUROC": "0.9395",
+  "BACC": "0.5855",
+  "ACC": "0.6227",
+  "AUPR": "0.614"
+ }
+}

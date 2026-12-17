@@ -1,0 +1,16 @@
+{
+ "dataset": "HIBA",
+ "metric": "auroc",
+ "published": 0.948,
+ "their_code": 0.9491733948481353,
+ "diff": 0.0011733948481353895,
+ "reproduced_0.05": true,
+ "their_results_csv": {
+  "Dataset": "hiba",
+  "W_F1": "0.9116",
+  "AUROC": "0.9492",
+  "BACC": "0.7733",
+  "ACC": "0.9162",
+  "AUPR": "0.7638"
+ }
+}
