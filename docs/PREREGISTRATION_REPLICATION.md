@@ -2176,3 +2176,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   sources labelled "encoder may have seen these images"; no row dropped (`docs/PREREGISTRATION_VF.md`, Amendment 13).
 - **A73 amendment 14 (2026-12-17, author; exploratory, after DermLIP's new-dataset rows were seen):** vF-img-DL (the method on DermLIP
   PanDerm-B's encoder) vs the DermLIP PanDerm-B probe on HIBA and Dermnet (MSKCC in the supplement); no verdict (`docs/PREREGISTRATION_VF.md`, Amendment 14).
+- **A73 amendment 15 (2026-12-17, author; defined after the PAD prior-correction audit was seen; no Derm7pt / DDI data scored):**
+  vF-img-PD-LA (validation-chosen class-prior correction, same rule for all comparators); confirmation on Derm7pt and/or DDI vs the
+  PanDerm-L probe (Family 1: vF-img-PD on the headline metric; Family 2: -LA on accuracy and balanced accuracy); PAD rows marked "*".

@@ -321,3 +321,29 @@ vF-img-DL vs the DermLIP PanDerm-B probe (its saved predictions, Derm1M's code) 
 vF-img-PD. Output: `results/final/complete_rows/dermlip_sameenc.csv` and an "Exploratory: same-encoder comparison with DermLIP" section
 in `docs/VF_IMG_RESULTS.md`.
 
+## Amendment 15 (2026-12-17, author; vF-img-PD-LA; no Derm7pt or DDI data downloaded or scored)
+
+**Record of order:** the class-prior correction below was defined after the τ = 0.5 audit of the saved patient-separated PAD
+predictions had been seen. PAD rows of this correction are marked "*" in the results documents; the author writes their wording.
+
+**vF-img-PD-LA** = vF-img-PD with the post-hoc class-prior (logit) adjustment of Menon et al. (ICLR 2021): for class c, the predicted
+probability is divided by the class's training-split frequency raised to τ, and the largest adjusted score is the decision
+(probabilities themselves are kept for AUROC, calibration and log loss). **τ rule (fixed now):** per dataset, on its validation split
+only, τ ∈ {0, 0.5, 1}; choose the τ with the highest balanced accuracy among those whose accuracy is at most 1 percentage point below
+τ = 0's; ties → smaller τ. **The same rule is applied to every comparator's saved probabilities** (PanDerm-L probe; DermLIP probes where
+run), each with its own validation choice.
+
+**Confirmation datasets (untouched; data obtained by the author, who accepts any agreement on their own account; the machine accepts
+nothing):** Derm7pt (PanDerm Suppl. Data Table 2) and/or DDI (PanDerm Suppl. Data Table 4, AUROC 0.843), with PanDerm's archive
+split. Gate: PanDerm-L probe with their code within 0.05 of the published value on its headline metric.
+- **Family 1 (vF-img-PD itself):** vF-img-PD vs the PanDerm-L probe on the paper's headline metric (AUROC for binary, weighted F1 for
+  multi-class), frozen settings rule, Bonferroni-adjusted interval above 0 (the Step 3 rule), k = number of passed gates.
+- **Family 2 (vF-img-PD-LA):** vF-img-PD-LA vs PanDerm-L-probe-LA on **accuracy and balanced accuracy**; "beaten" only if both
+  Bonferroni-adjusted intervals lie above 0 (k = 2 × passed gates). AUROC is unchanged by the adjustment and is not part of Family 2.
+- Per-class recall and precision, confusion matrices and the τ chosen for each method are reported.
+- Scored once; choices pushed before any score; datasets.md updated before any download is scored.
+
+Also, on the saved patient-separated PAD predictions (rows marked "*"): vF-img-PD-LA and every comparator with this τ rule (validation
+folds only), accuracy, balanced accuracy, macro-F1, per-class recall and precision (correct class names, NEV / BCC / ACK / SEK / SCC /
+MEL).
+
