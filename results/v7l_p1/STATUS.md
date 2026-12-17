@@ -340,3 +340,20 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - **G2 (everything else, same registered order, CPU niceness 10 so G1 keeps CPU priority):** am. 14 features → am. 15 Derm7pt GPU steps and PAD validation reruns → am. 9 single-view features → MONET scores.
   - The fit lanes and the push-before-score steps are unchanged. The cost timing still runs last and alone: it waits for every chain and lane to finish.
   - While G1 and G2 overlap (~1 h), each runs somewhat slower than alone; the total finish moves ~1.5 h earlier. No step's inputs, settings or outputs change.
+
+- 2026-12-17 20:56 UTC — **A73 am. 15, Derm7pt c, scored once** (gate result and choices pushed 20:44 before the score).
+  - **Masks:** shared U-Net; 4 / 837 empty masks fell back to full frame (0.5 %).
+  - **Gate:** PanDerm-L probe with their code, AUROC **0.867** vs published 0.876, so **PASSED**. The valrun test part was identical to the gate (max |diff| 0).
+  - **Choices:** vF-img-PD α 1, C 1 (val AUROC); τ = 1 for vF-img-PD-LA, τ = 0 for PanDerm-L-probe-LA.
+  - **Family 1** (k = 1): AUROC 0.890 vs 0.867, +0.022, 95 % / Bonferroni [−0.010, 0.056] → **not beaten**.
+  - **Family 2** (k = 2): vF-img-PD-LA vs probe-LA, accuracy 0.798 vs 0.833 (−0.036, adj. [−0.107, 0.036]); balanced accuracy 0.796 vs 0.793 (+0.003, adj. [−0.075, 0.083]) → **not beaten**.
+  - **Melanoma recall / precision:** vF-img-PD 0.579 / 0.805; vF-img-PD-LA 0.789 / 0.672; probe and probe-LA 0.667 / 0.809. Confusion matrices: d7_confusion.json.
+- 2026-12-17 20:56 UTC — **A73 am. 14 (EXPLORATORY) scored once** (choices pushed 20:41 before the score).
+  - **vF-img-DL vs the DermLIP PanDerm-B probe:**
+    - HIBA AUROC 0.989 vs 0.986 (+0.003 [−0.007, 0.012]).
+    - Dermnet W-F1 0.883 vs 0.925 (−0.042 [−0.050, −0.034]).
+    - MSKCC (supplementary only, am. 13) 0.947 vs 0.959 (−0.012 [−0.021, −0.003]).
+  - **vF-img-DL vs vF-img-PD:** HIBA +0.036; Dermnet +0.208; MSKCC +0.194.
+  - **Reading:** on DermLIP PanDerm-B's encoder the method does not add value over that encoder's own probe (level on HIBA, below on Dermnet); the encoder accounts for the large gaps. Exploratory, no verdict.
+  - α / C: HIBA 0.5 / 3; MSKCC 1 / 3; Dermnet 0.5 / 10. LEACE inactive.
+- Spend US$10.34.

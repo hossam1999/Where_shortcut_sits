@@ -1,0 +1,46 @@
+{
+ "labels (rows true, cols predicted)": [
+  "other",
+  "melanoma"
+ ],
+ "vF-img-PD": [
+  [
+   103,
+   8
+  ],
+  [
+   24,
+   33
+  ]
+ ],
+ "PanDerm-L probe": [
+  [
+   102,
+   9
+  ],
+  [
+   19,
+   38
+  ]
+ ],
+ "vF-img-PD-LA": [
+  [
+   89,
+   22
+  ],
+  [
+   12,
+   45
+  ]
+ ],
+ "PanDerm-L-probe-LA": [
+  [
+   102,
+   9
+  ],
+  [
+   19,
+   38
+  ]
+ ]
+}
