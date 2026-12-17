@@ -26,7 +26,7 @@ def dfz_blocks(npz, keys):
     return [np.concatenate([F[ix[i:i + 4096], :, LAYERS.index(b)].astype(np.float32).mean(1) for i in range(0, len(ix), 4096)]).astype(np.float64) for b in USE]
 
 
-def fit_vfimg(B, y, idx, metric, fixed=None, A=None):
+def fit_vfimg(B, y, idx, metric, fixed=None, A=None, extra=None):
     """B = [15, 18, 21, G, L] over all rows; idx = {train, val, test}; A = the benchmark's artifact flags over all rows (None if it
     ships none); LEACE uses the eligible ones (frozen rule).  Returns (P_test, choice)."""
     tr, va, te = idx["train"], idx["val"], idx["test"]; At = None if A is None else np.asarray(A)[tr]
@@ -36,6 +36,7 @@ def fit_vfimg(B, y, idx, metric, fixed=None, A=None):
     else:
         a, c = fixed["alpha"], fixed["C"]; ch = {"alpha": a, "C": c, "rule": "frozen (results/final/frozen.json)"}
     m = VFm.VF(a, c, True).fit([b[tr] for b in B], y[tr], At); ch["leace_flags_used"] = len(m.used or [])
+    if extra is not None: return {k: m.predict_proba([b[r] for b in B]) for k, r in extra.items()}, ch
     return m.predict_proba([b[te] for b in B]), ch
 
 
@@ -183,8 +184,206 @@ def epvt():
     pd.DataFrame(out).to_csv(ROWS / "epvt.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
 
 
+# ---------------------------------------------------------------- B: PAD-UFES-20 location test (E5 protocol) - vF-img scored in Step 2; PanDerm probe added
+def pd_loc_run():
+    """PanDerm-L probe with their linear_eval.py on the Step 1b location CSVs (train / val = training environment, test = reversed or clean)."""
+    import common as C, subprocess
+    Lc = Path("/workspace/data/final/loc")
+    for pos in ("inside", "outside"):
+        for which in ("reversed", "clean"):
+            out = Lc / f"probe_PanDerm_{pos}_{which}.csv"
+            if out.exists(): continue
+            t = pd.read_csv(Lc / f"{pos}_{which}.csv"); od = A3 / f"runs/loc_panderm_{pos}_{which}"; od.mkdir(parents=True, exist_ok=True)
+            cv = od / f"pdloc_{pos}_{which}.csv"; pd.DataFrame({"image": t.image_path.str.replace("data/final_loc/", "", regex=False), "label": t.label, "split": t.split}).to_csv(cv, index=False)
+            cmd = [sys.executable, "linear_eval.py", "--batch_size", "256", "--model", "PanDerm_Large_LP", "--nb_classes", "2", "--percent_data", "1.0", "--num_workers", "4",
+                   "--csv_filename", "res.csv", "--output_dir", str(od), "--csv_path", str(cv), "--root_path", str(Lc) + "/",
+                   "--pretrained_checkpoint", str(C.W / "ckpt/panderm_ll_data6_checkpoint-499.pth")]
+            r = subprocess.run(cmd, cwd=C.PD, capture_output=True, text=True); open(od / "linear_eval.log", "w").write(r.stdout + "\n" + r.stderr)
+            if r.returncode != 0: sys.exit("PD_LOC_FAILED " + r.stderr[-1500:])
+            te = t[t.split == "test"]; Pp = probs_rows(pd.read_csv(od / f"{cv.stem}.csv"), list(te.image_path), 2)
+            pd.DataFrame({"image": [Path(x).name for x in te.image_path], "p1": Pp[:, 1]}).to_csv(out, index=False); print("PD_LOC", pos, which, flush=True)
+
+
+def loc_pad():
+    once("loc_pad"); import boot
+    S = pd.read_csv(RES / "step2_loc_vf_scores.csv.gz"); Lc = Path("/workspace/data/final/loc"); out = []
+    for pos in ("inside", "outside"):
+        v = S[(S.position == pos) & (S.arm == "vF-img")]; y = v.label.to_numpy(); FB = boot.FoldBoot([(y, v.patient_id.to_numpy())])
+        for which, col in (("reversed", "p_reversed"), ("clean", "p_clean")):
+            q = pd.read_csv(Lc / f"probe_PanDerm_{pos}_{which}.csv").set_index("image").loc[v.image].p1.to_numpy()
+            r = FB.contrast([np.c_[1 - v[col], v[col]]], [np.c_[1 - q, q]], alpha=0.05)["auroc"]
+            out.append({"benchmark": f"PAD-UFES-20 location test, disc {pos} the lesion ({which} test)", "paper": "PanDerm (Nat. Med. 2025)", "split": "E5 (P27 split)", "metric": "auroc",
+                        "label": "reported", "n_test": len(y), "bootstrap_unit": "patient", "vF_img": r["val_a"], "comparator": "PanDerm-L probe (their code, refitted on the disc data)",
+                        "comparator_reproduced": r["val_b"], "published": np.nan, "diff_vs_reproduced": r["diff"], "lo95": r["lo95"], "hi95": r["hi95"], "p": r["p"],
+                        "diff_vs_published": np.nan, "alpha": "", "C": "", "selection": "Step 2 (vF-img scored once there; step2_loc_vf)", "leace_flags_used": "disc"})
+    pd.DataFrame(out).to_csv(ROWS / "loc_pad.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
+
+
+# ---------------------------------------------------------------- B: location tests (disc 0.12 x width outside / inside the lesion; training-environment validation)
+def _stack(parts):
+    """parts: [(name, list of block arrays)] -> (stacked blocks, {name: row index})."""
+    B = [np.concatenate([p[1][j] for p in parts]) for j in range(len(parts[0][1]))]; idx, o = {}, 0
+    for name, bl in parts: idx[name] = o + np.arange(len(bl[0])); o += len(bl[0])
+    return B, idx
+
+
+def loc_bcn():
+    """E2 protocol (v7l_p1/e2.py): five lesion-disjoint re-splits, feasible images, presence train_corr / val train_corr / test test_rev
+    (wtss presence_vector seed 0), clean test on the same images.  vF-img with LEACE on the disc flag + eligible ISIC flags; alpha / C on the
+    training-environment validation by AUROC.  Comparator: R0 (PanDerm-L probe refitted, E2 run), lesion-level FoldBoot."""
+    once("loc_bcn"); import common as C, boot
+    from wtss.synthetic import presence_vector
+    df = C.load_df(); fo = C.fold_ids(df); Aall, _ = C.flags(df); Yb = df.binary_label.to_numpy().astype(int); les = df.lesion_id.to_numpy(); names = df.image.to_numpy()
+    tab = pd.read_csv(C.FE / "disc_table.csv"); feas = tab.feasible.to_numpy(); fn = list(tab.image[tab.feasible]); fpos = {n: j for j, n in enumerate(fn)}
+    Bc = dfz_blocks(A3 / "dfz_bcn.npz", list(names)) + [VFm.V.V11.L("bcn", list(names))]
+    Bd = {v: dfz_blocks(A3 / f"dfz_bcnloc_{v}.npz", fn) + [VFm.V.V11.L(f"bcnloc_{v}", fn)] for v in ("outside", "inside")}
+    E2 = pd.read_csv(ROOT / "results/v7l_p1/e2_scores.csv.gz"); E2 = E2[(E2.arm == "R0") & (E2.validation == "train_env")]; out = []
+    for v in ("inside", "outside"):
+        Pm = {"test": [], "clean": []}; Pr = {"test": [], "clean": []}; folds = []; chs = []
+        for k in range(5):
+            sp = f"rs{k}"; idx = {s_: i[feas[i]] for s_, i in C.split_idx(df, fo, sp).items()}; y = {s_: Yb[i] for s_, i in idx.items()}
+            pres = {"train": presence_vector(names[idx["train"]], y["train"], 0, "train_corr"), "val": presence_vector(names[idx["val"]], y["val"], 0, "train_corr"),
+                    "test": presence_vector(names[idx["test"]], y["test"], 0, "test_rev")}
+            def bl(s_):
+                rows = idx[s_]; out_ = [b[rows].copy() for b in Bc]; pr = pres[s_]; j = np.array([fpos[n] for n in names[rows][pr]], int)
+                for t, b in enumerate(out_): b[pr] = Bd[v][t][j]
+                return out_
+            B, ix = _stack([("train", bl("train")), ("val", bl("val")), ("test", bl("test")), ("clean", [b[idx["test"]] for b in Bc])])
+            yy = np.concatenate([y["train"], y["val"], y["test"], y["test"]]); A = np.zeros((len(yy), 1 + Aall.shape[1]), int)
+            A[ix["train"]] = np.c_[pres["train"].astype(int), Aall[idx["train"]]]
+            P, ch = fit_vfimg(B, yy, ix, "auroc", A=A, extra={"test": ix["test"], "clean": ix["clean"]}); chs.append(ch)
+            e = E2[(E2.split == sp) & (E2.position == v)].set_index("image").loc[names[idx["test"]]]; assert (e.label.to_numpy() == y["test"]).all() and (e.present.to_numpy() == pres["test"]).all()
+            for w, col in (("test", "p_reversed"), ("clean", "p_clean")): Pm[w].append(P[w]); Pr[w].append(np.c_[1 - e[col], e[col]])
+            folds.append((y["test"], les[idx["test"]])); print("loc_bcn", v, sp, {a: b for a, b in ch.items() if a != "val_scores"}, flush=True)
+        FB = boot.FoldBoot(folds)
+        for w in ("test", "clean"):
+            r = FB.contrast(Pm[w], Pr[w], alpha=0.05)["auroc"]
+            out.append({"benchmark": f"BCN20000 location test (E2), disc {v} the lesion ({'reversed' if w == 'test' else 'clean'} test)", "paper": "PanDerm (Nat. Med. 2025)",
+                        "split": "5 lesion-disjoint re-splits", "metric": "auroc", "label": "reported", "n_test": int(sum(len(f[0]) for f in folds)), "bootstrap_unit": "lesion (per fold)",
+                        "vF_img": r["val_a"], "comparator": "PanDerm-L probe refitted (R0, E2 run)", "comparator_reproduced": r["val_b"], "published": np.nan, "diff_vs_reproduced": r["diff"],
+                        "lo95": r["lo95"], "hi95": r["hi95"], "p": r["p"], "diff_vs_published": np.nan, "alpha": ";".join(str(c["alpha"]) for c in chs), "C": ";".join(str(c["C"]) for c in chs),
+                        "selection": "training-environment val auroc per fold", "leace_flags_used": ";".join(str(c["leace_flags_used"]) for c in chs)})
+    pd.DataFrame(out).to_csv(ROWS / "loc_bcn.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
+
+
+def loc_cbdebug():
+    """E3 / P16 location protocol (p16_cbdebug/location.py data: presence.pkl, disc renders on P16's 224 images).  vF-img with LEACE on the
+    disc flag + eligible trap-set labels (as P16 v7L 'all flags'); alpha / C on the training-environment validation by AUROC.
+    Comparator: CBDebug's location runs (15 = 5 splits x 3 seeds), crossed (split x seed) x image bootstrap."""
+    once("loc_cbdebug"); sys.path.insert(0, str(REP / "p16_cbdebug")); from data import ARTS, image_id
+    from wtss.replication_stats import paired_bootstrap
+    from wtss.synthetic import presence_vector
+    pres = pd.read_pickle("/workspace/data/p16_cbdebug/location/presence.pkl")
+    sp = {k: {s_: pd.read_csv(f"/workspace/data/p16_cbdebug/split{k}_{s_}.csv") for s_ in ("train", "val", "test")} for k in range(1, 6)}
+    ids = list(np.load("/workspace/data/p16_cbdebug/images224.npz")["ids"]); cpos = {n: i for i, n in enumerate(ids)}
+    Bc = dfz_blocks(A3 / "dfz_cbd224.npz", ids) + [VFm.V.V11.L("a3_cbd224", ids)]; out = []
+    Cb = pd.read_csv(ROOT / "results/replication/cbdebug/location/cbdebug_location_scores.csv.gz"); Cb = Cb[Cb.method == "CBDebug"]
+    for v in ("inside", "outside"):
+        did = list(np.load("/workspace/data/p16_cbdebug/location/disc_images.npz")["ids"]); dpos = {n: i for i, n in enumerate(did)}
+        Bd = dfz_blocks(A3 / f"dfz_cbdloc_{v}.npz", did) + [VFm.V.V11.L(f"a3_cbdloc_{v}", did)]; mine = {"test": {}, "clean": {}}; chs = []
+        for k in range(1, 6):
+            ii = {s_: list(pres[(k, s_)][0]) for s_ in ("train", "val", "test")}; y = {s_: np.asarray(pres[(k, s_)][1]).astype(int) for s_ in ii}; pp = {s_: np.asarray(pres[(k, s_)][2]).astype(bool) for s_ in ii}
+            pp["val"] = np.asarray(presence_vector(ii["val"], y["val"], 0, "train_corr")).astype(bool)   # A73 am. 3: training-environment validation (P16 used test_rev)
+            def bl(s_, disc=True):
+                return [np.stack([(Bd[t][dpos[i]] if (disc and p) else Bc[t][cpos[i]]) for i, p in zip(ii[s_], pp[s_])]) for t in range(len(Bc))]
+            tr = sp[k]["train"].assign(iid=[image_id(n) for n in sp[k]["train"]["image"]]).set_index("iid").loc[ii["train"]]
+            B, ix = _stack([("train", bl("train")), ("val", bl("val")), ("test", bl("test")), ("clean", bl("test", False))])
+            yy = np.concatenate([y["train"], y["val"], y["test"], y["test"]]); A = np.zeros((len(yy), 1 + len(ARTS)), int)
+            A[ix["train"]] = np.c_[pp["train"].astype(int), (tr[ARTS].to_numpy() > 0.5).astype(int)]
+            P, ch = fit_vfimg(B, yy, ix, "auroc", A=A, extra={"test": ix["test"], "clean": ix["clean"]}); chs.append(ch)
+            for w in ("test", "clean"): mine[w][k] = pd.DataFrame({"image": [f"{i}.png" for i in ii["test"]], "iid": ii["test"], "label": y["test"], "score": _dec(P[w])})
+            print("loc_cbdebug", v, k, {a: b for a, b in ch.items() if a != "val_scores"}, flush=True)
+        for w in ("test", "clean"):
+            c = Cb[(Cb.variant == v) & (Cb.test == w)].copy(); c["iid"] = [image_id(n) for n in c.image]
+            seeds = {}
+            for (k, sd), t in c.groupby(["split", "seed"]):
+                o = mine[w][k].set_index("iid").loc[t.iid]; assert (o.label.to_numpy() == t.label.to_numpy()).all()
+                seeds[(k, sd)] = (t.iid.to_numpy(), t.label.to_numpy(), o.score.to_numpy(), t.score.to_numpy())
+            r = paired_bootstrap(seeds, "auroc", n_boot=10000)
+            out.append({"benchmark": f"CBDebug trap sets location test (E3 / P16), disc {v} the lesion ({'reversed' if w == 'test' else 'clean'} test)", "paper": "CBDebug (ICLR 2026)",
+                        "split": "5 splits", "metric": "auroc", "label": "reported", "n_test": int(sum(len(x) for x in mine[w].values())), "bootstrap_unit": "crossed (split x seed) x image",
+                        "vF_img": r["ours_mean"], "comparator": "CBDebug (P16 location runs, 15)", "comparator_reproduced": r["theirs_mean"], "published": np.nan, "diff_vs_reproduced": r["delta"],
+                        "lo95": r["ci95_lo"], "hi95": r["ci95_hi"], "p": r["p_boot_two_sided"], "diff_vs_published": np.nan, "alpha": ";".join(str(c_["alpha"]) for c_ in chs),
+                        "C": ";".join(str(c_["C"]) for c_ in chs), "selection": "training-environment val auroc per split", "leace_flags_used": ";".join(str(c_["leace_flags_used"]) for c_ in chs)})
+    pd.DataFrame(out).to_csv(ROWS / "loc_cbdebug.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
+
+
+
+def loc_ham():
+    """HAM10000 DermLIP split (T2), E5 protocol (hamloc.py).  vF-img with LEACE on the disc flag; alpha / C on the training-environment
+    validation by AUROC.  Comparators: both DermLIP probes refitted with Derm1M's linear_eval.py on the same disc data.  Lesion-level bootstrap."""
+    once("loc_ham"); import boot
+    H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); nm = list(t.image); y = t.mal.to_numpy(); pres = t.pres.to_numpy().astype(bool)
+    idx = {s_: np.flatnonzero((t.split == s_).to_numpy()) for s_ in ("train", "val", "test")}
+    Bc = dfz_blocks("/workspace/data/v17/ham.npz", nm) + [VFm.V.V11.L("ham", nm)]
+    from v13 import e7_meta
+    cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); out = []
+    for v in ("inside", "outside"):
+        dn = list(t.image[t.pres]); dpos = {n: j for j, n in enumerate(dn)}; Bd = dfz_blocks(A3 / f"dfz_hamloc_{v}.npz", dn) + [VFm.V.V11.L(f"a3_hamloc_{v}", dn)]
+        def bl(rows, disc=True):
+            o = [b[rows].copy() for b in Bc]
+            if disc:
+                pr = pres[rows]; j = np.array([dpos[nm[r]] for r in rows[pr]], int)
+                for k, b in enumerate(o): b[pr] = Bd[k][j]
+            return o
+        B, ix = _stack([("train", bl(idx["train"])), ("val", bl(idx["val"])), ("test", bl(idx["test"])), ("clean", bl(idx["test"], False))])
+        yy = np.concatenate([y[idx["train"]], y[idx["val"]], y[idx["test"]], y[idx["test"]]]); A = np.zeros((len(yy), 1), int); A[ix["train"], 0] = pres[idx["train"]]
+        P, ch = fit_vfimg(B, yy, ix, "auroc", A=A, extra={"test": ix["test"], "clean": ix["clean"]}); te = idx["test"]; FB = boot.FoldBoot([(y[te], cl[te])])
+        stems = [Path(nm[r]).stem for r in te]
+        for w, which in (("test", "reversed"), ("clean", "clean")):
+            for model in ("DermLIP_ViT-B-16", "DermLIP_PanDerm-B"):
+                q = pd.read_csv(H / f"probe_{model}_{v}_{which}.csv").set_index("image").loc[stems].p1.to_numpy()
+                r = FB.contrast([P[w]], [np.c_[1 - q, q]], alpha=0.05)["auroc"]
+                out.append({"benchmark": f"HAM10000 (DermLIP split) location test, disc {v} the lesion ({which} test)", "paper": "DermLIP (ICCV 2025)", "split": "their split (T2), E5 protocol",
+                            "metric": "auroc", "label": "reported", "n_test": len(te), "bootstrap_unit": "lesion", "vF_img": r["val_a"], "comparator": f"{model} probe (their code, refitted on the disc data)",
+                            "comparator_reproduced": r["val_b"], "published": np.nan, "diff_vs_reproduced": r["diff"], "lo95": r["lo95"], "hi95": r["hi95"], "p": r["p"], "diff_vs_published": np.nan,
+                            "alpha": ch["alpha"], "C": ch["C"], "selection": "training-environment val auroc", "leace_flags_used": ch["leace_flags_used"]})
+        print("loc_ham", v, {a: b for a, b in ch.items() if a != "val_scores"}, flush=True)
+    pd.DataFrame(out).to_csv(ROWS / "loc_ham.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
+
+
+
+# ---------------------------------------------------------------- B: DermLIP never evaluated on HIBA / MSKCC / Dermnet - both probes run there with their own code (reported)
+NEWDS = {"HIBA": ("auroc", 2), "MSKCC": ("auroc", 2), "Dermnet": ("wf1", 23)}
+
+
+def newds_run():
+    import e7, s3prep as P
+    link = Path("/workspace/third_party/Derm1M/data/final_s3")
+    if not link.exists(): link.symlink_to(P.S3)
+    for ds in NEWDS:
+        t = P.load_table(ds); cv = A3 / f"runs/dl_{ds}.csv"; cv.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({"image_path": ["data/final_s3/" + str(Path(f).relative_to(P.S3)) for f in t.file], "label": t.y, "split": t.split}).to_csv(cv, index=False)
+        te = t[t.split == "test"]
+        for model in ("DermLIP_ViT-B-16", "DermLIP_PanDerm-B"):
+            out = A3 / f"runs/dl_{ds}_{model}_test.csv"
+            if out.exists(): continue
+            res, pred = e7.their(model, str(cv), f"final_a3_{ds}_{model}"); Pp = s3.probs(pred, list(te.file), NEWDS[ds][1])
+            pd.DataFrame({"image": te.image.to_numpy(), **{f"p{c}": Pp[:, c] for c in range(Pp.shape[1])}}).to_csv(out, index=False); print("NEWDS_RUN", ds, model, res, flush=True)
+
+
+def newds():
+    once("newds"); S = pd.read_csv(RES / "step3_scores.csv.gz", low_memory=False); out = []
+    for ds, (m, K) in NEWDS.items():
+        v = S[(S.dataset == ds) & (S.arm == "vF-img")]; y = v.label.to_numpy(); cl = v.cluster.astype(str).to_numpy(); Pa = v[[f"p{c}" for c in range(K)]].to_numpy()
+        comps = {f"{mo} probe (their code)": pd.read_csv(A3 / f"runs/dl_{ds}_{mo}_test.csv").set_index("image").loc[v.image][[f"p{c}" for c in range(K)]].to_numpy() if ds != "Dermnet"
+                 else pd.read_csv(A3 / f"runs/dl_{ds}_{mo}_test.csv")[[f"p{c}" for c in range(K)]].to_numpy() for mo in ("DermLIP_ViT-B-16", "DermLIP_PanDerm-B")}
+        if ds == "Dermnet": assert (pd.read_csv(A3 / "runs/dl_Dermnet_DermLIP_ViT-B-16_test.csv").image.to_numpy() == v.image.to_numpy()).all()
+        out += rows_for(f"{ds} (Step 3 split)", "DermLIP (ICCV 2025): never evaluated here", "PanDerm archive split", m, "reported (competitor rows; vF-img's own row is the Step 3 confirmatory row)",
+                        y, cl, Pa, comps, {}, {"alpha": "Step 3", "C": "Step 3", "rule": "Step 3 (step3_choices.json); vF-img scored once there"}, "patient" if ds != "Dermnet" else "image")
+    pd.DataFrame(out).to_csv(ROWS / "newds.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
+
+
 def table():
-    T = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv"))], ignore_index=True); T.to_csv(RES / "complete_table.csv", index=False); print(T.round(4).to_string())
+    """complete_table.csv: the Step 3 rows (from step3.csv; confirmatory = primary, image only) + every Amendment 3 row."""
+    R = pd.read_csv(RES / "step3.csv"); R = R[R.method == "vF-img"]; PUB = {"HIBA": 0.948, "MSKCC": 0.761, "PATCH16": 0.903, "Dermnet": 0.619}
+    s3r = pd.DataFrame({"benchmark": R.dataset + " (Step 3; PanDerm archive split)" + np.where(R.subset != "all", " - subset " + R.subset, ""), "paper": "PanDerm (Nat. Med. 2025)",
+                        "split": "their split", "metric": R.metric, "label": np.where(R.family == "primary", "confirmatory", "reported"), "n_test": R.n,
+                        "bootstrap_unit": np.where(R.dataset == "Dermnet", "image", "patient / slide"), "vF_img": R.method_val, "comparator": R.comparator + np.where(R.comparator == "PanDerm-L", " probe (their code)", " (official probe)"),
+                        "comparator_reproduced": R.comparator_val, "published": np.where(R.comparator == "PanDerm-L", R.dataset.map(PUB), np.nan), "diff_vs_reproduced": R["diff"],
+                        "lo95": R.lo95, "hi95": R.hi95, "p": R.p, "p_holm_step3": R.p_holm, "verdict_step3": R.verdict,
+                        "diff_vs_published": R.method_val - np.where(R.comparator == "PanDerm-L", R.dataset.map(PUB), np.nan), "selection": "Step 3 (val, headline metric)"})
+    T = pd.concat([s3r] + [pd.read_csv(f) for f in sorted(ROWS.glob("*.csv"))], ignore_index=True); T.to_csv(RES / "complete_table.csv", index=False); print(T.round(4).to_string())
 
 
 if __name__ == "__main__":

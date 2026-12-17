@@ -31,19 +31,57 @@ def sources(name):
     raise KeyError(name)
 
 
+def loaders(name):
+    """(keys, loader key -> uint8 RGB array) for every set, including the location renders:
+    bcnloc_<pos>: BCN20000 images feasible for both disc positions (E2: disc_table.csv), disc drawn by P26 location.render;
+    cbd224: P16's 224 images (images224.npz; the location test's clean images); cbdloc_<pos>: P16's disc renders (location/disc_images.npz)."""
+    if name.startswith("bcnloc_"):
+        sys.path[:0] = [str(REP / "v7l_p1"), str(REP / "p26_panderm")]; import common as C, location as LOC
+        t = pd.read_csv(C.FE / "disc_table.csv"); f = t[t.feasible]; c = ("ox", "oy") if name.endswith("outside") else ("ix", "iy")
+        place = {n: (x, y) for n, x, y in zip(f.image, f[c[0]], f[c[1]])}; return list(f.image), (lambda n: LOC.render(n, place[n]))
+    if name == "cbd224":
+        z = np.load("/workspace/data/p16_cbdebug/images224.npz"); X = z["X"]; pos = {k: i for i, k in enumerate(z["ids"])}
+        return list(z["ids"]), (lambda n: X[pos[n]])
+    if name.startswith("cbdloc_"):
+        z = np.load("/workspace/data/p16_cbdebug/location/disc_images.npz"); X = z[name.split("_")[1]]; pos = {k: i for i, k in enumerate(z["ids"])}
+        return list(z["ids"]), (lambda n: X[pos[n]])
+    if name.startswith("hamloc_"):
+        H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); keys = list(t.image[t.pres]); v = name.split("_")[1]
+        return keys, (lambda n: np.asarray(Image.open(H / v / f"{Path(n).stem}.png").convert("RGB")))
+    keys, files = sources(name); fm = dict(zip(keys, files)); return keys, (lambda n: np.asarray(Image.open(fm[n]).convert("RGB")))
+
+
+def masks_for(name, keys):
+    """224 lesion masks: P16's masks224 for the cbd sets (as P16 v7L), E2's masks224.npz for bcnloc, else masks_<set>.npy."""
+    if name.startswith("cbd"):
+        ids = list(np.load("/workspace/data/p16_cbdebug/images224.npz")["ids"]); M = np.load("/workspace/data/p16_cbdebug/masks224.npy"); pos = {k: i for i, k in enumerate(ids)}
+        return {n: M[pos[n]] for n in keys}
+    if name.startswith("bcnloc_"):
+        sys.path.insert(0, str(REP / "v7l_p1")); import common as C; M = dict(np.load(C.W / "masks224.npz")); return {n: M[n] for n in keys}
+    if name.startswith("hamloc_"):
+        M = dict(np.load("/workspace/data/final/hamloc/masks224.npz")); return {n: M[n] for n in keys}
+    Mk = np.load(OUT / f"masks_{name}.npy"); return {n: Mk[i] for i, n in enumerate(keys)}
+
+
+class LDS(torch.utils.data.Dataset):
+    def __init__(self, keys, load, tf): self.k, self.load, self.tf = keys, load, tf
+    def __len__(self): return len(self.k)
+    def __getitem__(self, i): return self.tf(Image.fromarray(np.ascontiguousarray(self.load(self.k[i])))), i
+
+
 def dfz(name):
     sys.path.insert(0, str(REP / "v17")); import v17feat as F17
-    keys, files = sources(name); assert all(Path(f).exists() for f in files), "missing image files"
+    keys, load = loaders(name)
     m, tf = F17.R.model(); cap = {}
     hooks = [m.visual.trunk.blocks[l - 1].register_forward_hook(lambda mod, i, o, l=l: cap.__setitem__(l, o[:, 1:, :].mean(1))) for l in F17.LAYERS]
-    F = np.zeros((len(files), 8, len(F17.LAYERS) + 1, 1024), np.float16)
-    dl = torch.utils.data.DataLoader(F17.DS(files, tf), batch_size=16, num_workers=4, pin_memory=True)
+    F = np.zeros((len(keys), 8, len(F17.LAYERS) + 1, 1024), np.float16)
+    dl = torch.utils.data.DataLoader(LDS(keys, load, tf), batch_size=16, num_workers=4, pin_memory=True)
     with torch.inference_mode():
         for b, (x, ix) in enumerate(dl):
             v = F17.views(x.cuda(non_blocking=True)); bs = v.shape[0]; g, _ = m.visual(v.flatten(0, 1))
             out = torch.stack([cap[l] for l in F17.LAYERS] + [g], 1).float().view(bs, 8, len(F17.LAYERS) + 1, 1024)
             assert torch.isfinite(out).all(); F[ix.numpy()] = out.cpu().numpy().astype(np.float16)
-            if b % 200 == 0: print(name, b * 16, "/", len(files), flush=True)
+            if b % 200 == 0: print(name, b * 16, "/", len(keys), flush=True)
     for h in hooks: h.remove()
     np.savez(OUT / f"dfz_{name}.npz", keys=np.array(keys), F=F); print("A3FEAT_DONE dfz", name, F.shape, flush=True)
 
@@ -71,9 +109,8 @@ def masks(name):
 
 def L(name):
     sys.path[:0] = [str(REP / "v8"), str(REP / "v7l_p1")]; import v8feats as VF
-    keys, files = sources(name); Mk = np.load(OUT / f"masks_{name}.npy"); fmap = dict(zip(keys, files)); Md = {n: Mk[i] for i, n in enumerate(keys)}
+    keys, load = loaders(name); Md = masks_for(name, keys)
     tag = f"a3_{name}"; pd.DataFrame({"name": keys}).to_csv(VF.OUT / f"{tag}_names.csv", index=False)
-    load = lambda n: np.asarray(Image.open(fmap[n]).convert("RGB"))
     for enc in ("dl", "pd"): VF.run(None, enc, ["masked", "ring"], names=list(keys), loader=load, M=Md, tag=tag)
     print("A3FEAT_DONE L", name, flush=True)
 
