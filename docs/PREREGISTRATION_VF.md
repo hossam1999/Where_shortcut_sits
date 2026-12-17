@@ -300,3 +300,24 @@ paper stay limited to DermLIP's own benchmarks (HAM10000 / PAD-UFES-20 splits) a
   go to a supplementary table and are excluded from the conclusions, stated as not informative about superiority in either direction;
   rows with no listed overlap stay where Amendment 3 puts them. Applied identically whether the row favours vF-img-PD or DermLIP.
 
+## Amendment 14 (2026-12-17, author; EXPLORATORY, designed after the DermLIP new-dataset rows were seen; no vF-img-DL output exists)
+
+**Question:** does the method add value on top of DermLIP's own encoder, as it does on top of PanDerm-L (same-encoder logic of
+Amendment 4)? Because it was designed after DermLIP's HIBA / Dermnet results were seen, every result is labelled **exploratory**; no
+verdict, no claim of superiority.
+
+**vF-img-DL** = vF-img-PD with **DermLIP PanDerm-B's image encoder** (`redlessone/DermLIP_PanDerm-base-w-PubMed-256`, released weights,
+DermLIP's own transform) as the only encoder:
+- whole-image block: blocks at the same relative depths as vF-img-PD, mapped to the 12-block encoder by round-half-up of l × 12 / 24
+  (blocks 8, 9 and 11; mean patch token, as vF-img-PD) + the final image embedding used by DermLIP's own linear probe, each averaged over
+  the 8 dihedral views;
+- lesion block: the DermLIP PanDerm-B masked + ring views (the v8 'dl' pooling, 8 views);
+- within-class LEACE on eligible flags (none on these datasets, so inactive, stated); the same BlockProbe head, grid and tie rule;
+  α / C chosen on each dataset's validation split by its headline metric. Composition fixed now.
+
+**Comparisons** (paired bootstrap as Step 3: patient for HIBA, image for Dermnet; 10,000, seed 20261215; 95 % intervals):
+vF-img-DL vs the DermLIP PanDerm-B probe (its saved predictions, Derm1M's code) on **HIBA** (AUROC) and **Dermnet** (W-F1); also on
+**MSKCC**, reported in the supplementary table only (DermLIP may have seen MSKCC, Amendment 13). Also reported beside: vF-img-DL vs
+vF-img-PD. Output: `results/final/complete_rows/dermlip_sameenc.csv` and an "Exploratory: same-encoder comparison with DermLIP" section
+in `docs/VF_IMG_RESULTS.md`.
+

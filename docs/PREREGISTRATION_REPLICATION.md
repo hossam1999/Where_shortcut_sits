@@ -2174,3 +2174,5 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   reported (`docs/PREREGISTRATION_VF.md`, Amendment 12).
 - **A73 amendment 13 (2026-12-17, author; labelling only):** DermLIP's pretraining sources recorded; DermLIP rows on datasets in those
   sources labelled "encoder may have seen these images"; no row dropped (`docs/PREREGISTRATION_VF.md`, Amendment 13).
+- **A73 amendment 14 (2026-12-17, author; exploratory, after DermLIP's new-dataset rows were seen):** vF-img-DL (the method on DermLIP
+  PanDerm-B's encoder) vs the DermLIP PanDerm-B probe on HIBA and Dermnet (MSKCC in the supplement); no verdict (`docs/PREREGISTRATION_VF.md`, Amendment 14).
