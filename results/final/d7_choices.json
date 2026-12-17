@@ -1,0 +1,63 @@
+{
+ "Derm7pt c|vF-img-PD": {
+  "alpha": 1.0,
+  "C": 1.0,
+  "val_auroc": {
+   "0.5|0.3": 0.831301,
+   "0.5|1.0": 0.837398,
+   "0.5|3.0": 0.834204,
+   "0.5|10.0": 0.829268,
+   "0.5|30.0": 0.825784,
+   "1.0|0.3": 0.839431,
+   "1.0|1.0": 0.841463,
+   "1.0|3.0": 0.837689,
+   "1.0|10.0": 0.833624,
+   "1.0|30.0": 0.829849
+  },
+  "flags": "none (no eligible flags; LEACE inactive)",
+  "leace_flags_used": 0
+ },
+ "Derm7pt c|vF-img-PD-LA": {
+  "tau": 1.0,
+  "val": {
+   "0.0": {
+    "accuracy": 0.8,
+    "bacc": 0.7325783972125436
+   },
+   "0.5": {
+    "accuracy": 0.808,
+    "bacc": 0.7572590011614402
+   },
+   "1.0": {
+    "accuracy": 0.792,
+    "bacc": 0.7703252032520325
+   }
+  }
+ },
+ "Derm7pt c|PanDerm-L-probe-LA": {
+  "tau": 0.0,
+  "val": {
+   "0.0": {
+    "accuracy": 0.808,
+    "bacc": 0.7260452961672474
+   },
+   "0.5": {
+    "accuracy": 0.76,
+    "bacc": 0.7028164924506388
+   },
+   "1.0": {
+    "accuracy": 0.76,
+    "bacc": 0.7340301974448316
+   }
+  }
+ },
+ "_meta": {
+  "prior_train": [
+   0.7279411764705882,
+   0.27205882352941174
+  ],
+  "tau_rule": "val only; tau in {0, 0.5, 1}; max BACC among tau with ACC >= ACC(tau=0) - 0.01; ties -> smaller tau",
+  "alpha_C_rule": "val AUROC (headline, binary); ties -> smaller alpha, then smaller C",
+  "utc": "2026-12-17 20:44"
+ }
+}

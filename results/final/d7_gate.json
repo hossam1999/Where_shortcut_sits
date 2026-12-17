@@ -1,0 +1,17 @@
+{
+ "dataset": "Derm7pt c",
+ "metric": "auroc",
+ "published": 0.876,
+ "source": "Suppl. Data Table 4, PDF p. 3",
+ "their_code": 0.8673937094989728,
+ "diff": -0.008606290501027236,
+ "reproduced_0.05": true,
+ "their_results_csv": {
+  "Dataset": "atlas-clinical-all",
+  "W_F1": "0.8289",
+  "AUROC": "0.8674",
+  "BACC": "0.7928",
+  "ACC": "0.8333",
+  "AUPR": "0.798"
+ }
+}
