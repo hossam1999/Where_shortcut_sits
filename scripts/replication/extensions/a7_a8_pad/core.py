@@ -222,3 +222,22 @@ def leace_dxd(Xtr, y, A, shrink=0.1):
     l, V = np.linalg.eigh(S); l = np.clip(l, 1e-12, None); Wh = (V / np.sqrt(l)) @ V.T; Wi = (V * np.sqrt(l)) @ V.T
     U, s, _ = np.linalg.svd(Wh @ (Xr.T @ Ar / n), full_matrices=False); U = U[:, s > 1e-10 * max(s.max(), 1e-30)]; L, Rm = Wh @ U, U.T @ Wi
     return lambda Z: np.asarray(Z, np.float64) - ((np.asarray(Z, np.float64) - mu) @ L) @ Rm
+
+
+# ======================================================================== reference refits (A73 am. 17 engineering correction, before any real-data fit)
+REF_TOL = 0.005
+
+
+def ref_accept(published, refit, tol=REF_TOL):
+    """published / refit: {(position, test): AUROC} for one reference arm (inside/outside x reversed/clean).  The CPU float64 refit is
+    accepted as the paired reference only if every |refit - published| <= tol; otherwise the reference is 'unavailable'.  Returns
+    (accepted, rows with published, refit and delta for each cell)."""
+    if set(published) != set(refit) or not published: raise ValueError("refit and published cells differ")
+    rows = [{"position": k[0], "test": k[1], "published": float(published[k]), "refit": float(refit[k]), "delta": float(refit[k] - published[k])} for k in sorted(published)]
+    return all(abs(r["delta"]) <= tol + 1e-12 for r in rows), rows        # 1e-12: float rounding at the boundary
+
+
+def assert_cpu():
+    """A7, A7@A1 and every A1-A6 / A8 / transfer reference refit run on the same device: CPU, float64, CUDA hidden."""
+    import os, torch
+    if os.environ.get("CUDA_VISIBLE_DEVICES", None) != "" or torch.cuda.is_available(): raise RuntimeError("CUDA must be hidden for extension fits")

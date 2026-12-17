@@ -191,3 +191,25 @@ def test_worse_position_recomputed_per_draw():
 
 def test_missing_prediction_cannot_pair():
     assert X.paired(None, np.ones(3)) is None and X.paired(np.ones(3), None) is None
+
+
+# ------------------------------------------------------------------ reference refit acceptance (am. 17 engineering correction)
+PUB = {(v, w): 0.80 for v in ("inside", "outside") for w in ("reversed", "clean")}
+
+
+def test_reference_refit_off_by_1e4_accepted():
+    ok, rows = X.ref_accept(PUB, {k: v + 1e-4 for k, v in PUB.items()}); assert ok and all(abs(r["delta"] - 1e-4) < 1e-12 for r in rows)
+    assert {"published", "refit", "delta"} <= set(rows[0])
+
+
+def test_reference_refit_off_by_001_refused():
+    bad = dict(PUB); bad[("outside", "clean")] += 0.01; ok, rows = X.ref_accept(PUB, bad); assert not ok
+
+
+def test_reference_refit_boundary_and_missing_cells():
+    ok, _ = X.ref_accept(PUB, {k: v - 0.005 for k, v in PUB.items()}); assert ok
+    with pytest.raises(ValueError): X.ref_accept(PUB, {("inside", "reversed"): 0.8})
+
+
+def test_cpu_guard():
+    X.assert_cpu()                                              # CUDA_VISIBLE_DEVICES="" is set at the top of this module

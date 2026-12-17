@@ -208,21 +208,20 @@ def _score_a7(ch):
                 fl.append((S["y_test"], S["groups_test"]))
             folds = folds or fl
         FB = boot.FoldBoot(folds); pt = lambda k: float(np.mean([boot.point(f[0], p)["auroc"] for f, p in zip(folds, P[k])]))
-        ref = pd.read_csv(ROOT / f"results/final/ablation_rows/{ds}.csv"); avail = {}
-        for arm in list(ablate.ARMS):
-            ok = True
-            for v in ("inside", "outside"):
-                for w in ("reversed", "clean"):
-                    r = ref[(ref.kind == "arm") & (ref.arm == arm) & (ref.position == v) & (ref.test == w)].value.iloc[0]; ok &= abs(pt((arm, v, w)) - r) <= 1e-6
-            avail[arm] = ok
+        ref = pd.read_csv(ROOT / f"results/final/ablation_rows/{ds}.csv"); avail, refrows = {}, {}
+        for arm in list(ablate.ARMS):                         # am. 17 correction: same-device (CPU) refit accepted if every |dAUROC| <= 0.005
+            pub = {(v, w): ref[(ref.kind == "arm") & (ref.arm == arm) & (ref.position == v) & (ref.test == w)].value.iloc[0] for v in ("inside", "outside") for w in ("reversed", "clean")}
+            avail[arm], rr = X.ref_accept(pub, {k: pt((arm,) + k) for k in pub}); refrows[arm] = {(r["position"], r["test"]): r for r in rr}
         Dd = {k: FB.dist(p)["auroc"] for k, p in P.items() if k[0] in ("A0", "A7", "A7@A1") or avail.get(k[0])}
         for k in P:
-            rows.append({"mark": "*", "dataset": ds, "kind": "arm", "arm": k[0], "position": k[1], "test": k[2], "auroc": pt(k), "reference_reproduced": avail.get(k[0], True)})
+            rr = refrows.get(k[0], {}).get((k[1], k[2]), {})
+            rows.append({"mark": "*", "dataset": ds, "kind": "arm", "arm": k[0], "position": k[1], "test": k[2], "auroc": pt(k), "published": rr.get("published"),
+                         "delta_vs_published": rr.get("delta"), "reference_status": ("accepted" if avail[k[0]] else "unavailable (|delta| > 0.005)") if k[0] in avail else "new arm / saved predictions"})
         for a, b, v, prim in (("A7", "A1", "inside", True), ("A7", "A4", "outside", True), ("A7", "A1", "outside", False), ("A7", "A4", "inside", False), ("A7", "A0", "inside", False),
                               ("A7", "A0", "outside", False), ("A7", "A5", "inside", False), ("A7", "A5", "outside", False), ("A7", "A6", "inside", False), ("A7", "A6", "outside", False),
                               ("A7", "A7@A1", "inside", False), ("A7", "A7@A1", "outside", False), ("A7@A1", "A1", "inside", False), ("A7@A1", "A1", "outside", False)):
             for w in ("reversed", "clean"):
-                if (b, v, w) not in Dd: rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "status": "unavailable (reference not reproduced)"}); continue
+                if (b, v, w) not in Dd: rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "status": "unavailable (reference refit |dAUROC| > 0.005 vs published)"}); continue
                 rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "primary": prim and w == "reversed",
                              "diff": pt((a, v, w)) - pt((b, v, w)), **X.interval(Dd[(a, v, w)] - Dd[(b, v, w)], 4 if (prim and w == "reversed") else 1)})
         for a in ("A7", "A1", "A4"):
@@ -275,3 +274,15 @@ def resume():
     for st, ok in (("b2_dev", (RESX / "choices_b2.json").exists()), ("a7_dev", (RESX / "choices_a7.json").exists())):
         if not ok: print("next:", st); return
     print("next: freeze / score per study (see run.py docstring)")
+
+
+def accepted_reference_predictions(ds):
+    """The only route by which A8 or transfer comparisons may use A1 / A4 / A5 / A6: the A7 stage's same-device CPU refits, and only
+    where a7_results.csv marks the reference 'accepted' (every |dAUROC| <= 0.005 vs published).  Others return None (-> 'unavailable')."""
+    f = RESX / "a7_results.csv"; p = PRIV / "a7_predictions.csv.gz"
+    if not (f.exists() and p.exists()): return {}
+    r = pd.read_csv(f); r = r[(r.dataset == ds) & (r.kind == "arm")]; P = pd.read_csv(p); P = P[P.dataset == ds]; out = {}
+    for arm in ("A1", "A4", "A5", "A6"):
+        st = set(r[r.arm == arm].reference_status)
+        out[arm] = P[P.arm == arm] if st == {"accepted"} else None
+    return out

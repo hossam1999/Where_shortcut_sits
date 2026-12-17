@@ -19,7 +19,13 @@ def cpu_leace():
         k = hashlib.sha1(np.ascontiguousarray(X).tobytes() + np.asarray(y).tobytes() + np.ascontiguousarray(A).tobytes()).hexdigest()
         if k not in cache: cache.clear(); cache[k] = D.leace(X, y, A, dev="cpu")
         return cache[k]
-    VFm.leace_map = leace_map; return VFm
+    VFm.leace_map = leace_map
+    import core, probe                                   # same device for every fit: BlockProbe (incl. ablate.Arm's) on the CPU, float64
+    core.assert_cpu(); _init = probe.BlockProbe.__init__
+    if not getattr(probe.BlockProbe, "_cpu_forced", False):
+        def init(self, *a, **k): k["device"] = "cpu"; _init(self, *a, **k)
+        probe.BlockProbe.__init__ = init; probe.BlockProbe._cpu_forced = True
+    return VFm
 
 
 def locked(dataset, arm, position):

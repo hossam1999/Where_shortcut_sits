@@ -108,6 +108,17 @@ The runner records the sha1 of every input table, feature file and prediction fi
     published point AUROC (|Δ| ≤ 1e-6, CPU float64 vs the original GPU float64 fit). If it does not, that reference is marked
     unavailable for paired contrasts and its historical point estimate is reported separately.
   - HAM: A1 / A3 / A4 / A6 from the am. 16 saved per-image scores; A0 from its saved probes; A2 / A5 historical point values only.
+- **Engineering correction (author, 2026-12-17; before any real-data fit).** The earlier acceptance rule (|ΔAUROC| ≤ 1e-6 vs the
+  GPU-fitted originals) is replaced, because one tied or flipped pair moves AUROC by about 1e-5 on 329 test images. Under the old rule a
+  GPU → CPU rounding difference would make A1 / A4 "unavailable" and remove both primary A7 contrasts. New rule:
+  - **Same device for every fit.** A7, A7@A1 and every A1–A6 reference refit run on the CPU in float64 with CUDA hidden, including
+    `ablate.Arm`'s BlockProbe (forced to the CPU; asserted).
+  - **Acceptance.** A refit is accepted as the paired reference only if every |ΔAUROC| vs the published value (inside / outside ×
+    reversed / clean) is ≤ 0.005. Each row reports the published value, the refit value and Δ.
+  - **Otherwise unavailable.** Beyond 0.005 the reference is "unavailable", as before.
+  - **Scope.** The same rule governs every place the A8 or transfer code uses A1 / A4 / A5 / A6 refits. Their only access path is the
+    A7 stage's accepted CPU refits (`stages.accepted_reference_predictions`).
+  - **Tests.** A fixture refit off by 1e-4 is accepted; one off by 0.01 is refused.
 - **Primary contrasts.** A7 − A1 (inside) and A7 − A4 (outside), reversed AUROC, on PAD E5 and BCN E2. That is the 4-contrast family,
   with Bonferroni percentiles 100·0.025/4 and 100·(1 − 0.025/4).
 - **Descriptive comparisons:**
