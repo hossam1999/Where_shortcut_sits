@@ -1,0 +1,22 @@
+benchmark,quantity,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label,item,position,test
+PAD-UFES-20 location test (E5),"difference of interactions: [(A1 - A0) out - (A1 - A0) in] - [(A4 - A0) out - (A4 - A0) in], reversed AUROC",0.4142582600340011,0.3572726790733617,0.4728321450769806,0.0,< 1e-4,10000,patient,reported,1,,
+PAD-UFES-20 location test (E5),"A4 - A3, separately tuned",0.2061497523837682,0.16871635998828988,0.244953593511907,0.0,< 1e-4,10000,patient,reported,2,inside,reversed
+PAD-UFES-20 location test (E5),"A4 - A3, both at A4's alpha / C",0.16930297878631095,0.14102464895062655,0.1985562383069292,0.0,< 1e-4,10000,patient,reported,2,inside,reversed
+PAD-UFES-20 location test (E5),"A4 - A3, both at A3's alpha / C",0.27721930667455086,0.2359450692916376,0.3186013270330737,0.0,< 1e-4,10000,patient,reported,2,inside,reversed
+PAD-UFES-20 location test (E5),"A5 - A2, separately tuned",0.20659324414221303,0.16810132075911716,0.24579480485128732,0.0,< 1e-4,10000,patient,reported,2,inside,reversed
+PAD-UFES-20 location test (E5),"A5 - A2, both at A2's alpha / C",0.2954763840638628,0.2527189020564618,0.3379161272240584,0.0,< 1e-4,10000,patient,reported,2,inside,reversed
+PAD-UFES-20 location test (E5),"A4 - A3, separately tuned",-0.006282799911301651,-0.02416882018004806,0.009956088280618523,0.4654,0.4654,10000,patient,reported,2,inside,clean
+PAD-UFES-20 location test (E5),"A4 - A3, both at A4's alpha / C",0.011752531598787863,-3.918982693668911e-05,0.023453882074884844,0.0514,0.0514,10000,patient,reported,2,inside,clean
+PAD-UFES-20 location test (E5),"A4 - A3, both at A3's alpha / C",0.005321901101337789,-0.0027958302771426045,0.013987146484850565,0.2184,0.2184,10000,patient,reported,2,inside,clean
+PAD-UFES-20 location test (E5),"A5 - A2, separately tuned",-0.01371128686525247,-0.03399686483234011,0.003991820322264372,0.1368,0.1368,10000,patient,reported,2,inside,clean
+PAD-UFES-20 location test (E5),"A5 - A2, both at A2's alpha / C",0.006800206962820576,-0.0019967771757137707,0.0159686604965627,0.135,0.135,10000,patient,reported,2,inside,clean
+PAD-UFES-20 location test (E5),"A4 - A3, separately tuned",0.15621997191218862,0.12642454756290664,0.18751198402026156,0.0,< 1e-4,10000,patient,reported,2,outside,reversed
+PAD-UFES-20 location test (E5),"A4 - A3, both at A4's alpha / C",0.1503437061127948,0.1228338677612886,0.17896662825926218,0.0,< 1e-4,10000,patient,reported,2,outside,reversed
+PAD-UFES-20 location test (E5),"A4 - A3, both at A3's alpha / C",0.20518885357380434,0.1718823524809705,0.23967446637997844,0.0,< 1e-4,10000,patient,reported,2,outside,reversed
+PAD-UFES-20 location test (E5),"A5 - A2, separately tuned",0.1575874048340602,0.12614127993925545,0.18952405343918236,0.0,< 1e-4,10000,patient,reported,2,outside,reversed
+PAD-UFES-20 location test (E5),"A5 - A2, both at A2's alpha / C",0.21228472170892154,0.17861498037000015,0.24752799894716063,0.0,< 1e-4,10000,patient,reported,2,outside,reversed
+PAD-UFES-20 location test (E5),"A4 - A3, separately tuned",-0.001626136447631099,-0.015353564681686624,0.01122079531365656,0.8196,0.8196,10000,patient,reported,2,outside,clean
+PAD-UFES-20 location test (E5),"A4 - A3, both at A4's alpha / C",0.008832877522359284,-0.003338370062366175,0.020461113090592408,0.1562,0.1562,10000,patient,reported,2,outside,clean
+PAD-UFES-20 location test (E5),"A4 - A3, both at A3's alpha / C",0.009017665755044701,8.375626048688079e-05,0.01840631158928634,0.0482,0.0482,10000,patient,reported,2,outside,clean
+PAD-UFES-20 location test (E5),"A5 - A2, separately tuned",-0.004767536403281869,-0.021104127278105768,0.009745642491177394,0.5352,0.5352,10000,patient,reported,2,outside,clean
+PAD-UFES-20 location test (E5),"A5 - A2, both at A2's alpha / C",0.008574173996599876,-0.0013402018303333401,0.01821700911070651,0.0936,0.0936,10000,patient,reported,2,outside,clean

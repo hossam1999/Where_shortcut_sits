@@ -1,0 +1,49 @@
+benchmark,setting,seed,position,test,auroc,auroc_true_flags,change_vs_true_flags,label
+PAD-UFES-20 location test (E5),noisy flags p=0.1,0,inside,reversed,0.6120186266538546,0.7612905610170745,-0.14927193436321984,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,0,inside,clean,0.8612240372533078,0.8784093428930446,-0.01718530563973686,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,0,outside,reversed,0.6572917436617636,0.7779954172518294,-0.12070367359006584,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,0,outside,clean,0.8776332323157662,0.8882400768719048,-0.010606844556138584,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,1,inside,reversed,0.5978268903836204,0.7612905610170745,-0.16346367063345413,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,1,inside,clean,0.8495454209475941,0.8784093428930446,-0.02886392194545051,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,1,outside,reversed,0.6391085815655259,0.7779954172518294,-0.13888683568630356,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,1,outside,clean,0.8603740113829551,0.8882400768719048,-0.027866065488949654,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,2,inside,reversed,0.5851504176214058,0.7612905610170745,-0.17614014339566864,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,2,inside,clean,0.8562347549708035,0.8784093428930446,-0.02217458792224114,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,2,outside,reversed,0.6315692216719639,0.7779954172518294,-0.14642619557986547,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.1,2,outside,clean,0.8772266982038583,0.8882400768719048,-0.011013378668046414,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,0,inside,reversed,0.5872200458274817,0.7612905610170745,-0.17407051518959282,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,0,inside,clean,0.8774484440830808,0.8784093428930446,-0.0009608988099638616,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,0,outside,reversed,0.638628132160544,0.7779954172518294,-0.13936728509128538,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,0,outside,clean,0.8972947002734866,0.8882400768719048,0.009054623401581807,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,1,inside,reversed,0.5770197353832508,0.7612905610170745,-0.1842708256338237,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,1,inside,clean,0.8812550816763989,0.8784093428930446,0.002845738783354257,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,1,outside,reversed,0.6452435508906793,0.7779954172518294,-0.1327518663611501,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,1,outside,clean,0.886724813363885,0.8882400768719048,-0.0015152635080197818,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,2,inside,reversed,0.5984182127282135,0.7612905610170745,-0.162872348288861,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,2,inside,clean,0.8821420651932885,0.8784093428930446,0.003732722300243907,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,2,outside,reversed,0.6533742331288344,0.7779954172518294,-0.12462118412299505,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.2,2,outside,clean,0.880811589917954,0.8882400768719048,-0.007428486953950708,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,0,inside,reversed,0.5535885874787494,0.7612905610170745,-0.2077019735383251,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,0,inside,clean,0.8801093946337497,0.8784093428930446,0.0017000517407050886,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,0,outside,reversed,0.6189297065562865,0.7779954172518294,-0.15906571069554287,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,0,outside,clean,0.8860965333727548,0.8882400768719048,-0.0021435434991499136,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,1,inside,reversed,0.559908345036588,0.7612905610170745,-0.20138221598048645,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,1,inside,clean,0.8812550816763989,0.8784093428930446,0.002845738783354257,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,1,outside,reversed,0.6203340971246951,0.7779954172518294,-0.1576613201271343,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,1,outside,clean,0.8853204227954764,0.8882400768719048,-0.0029196540764283574,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,2,inside,reversed,0.563678024983369,0.7612905610170745,-0.19761253603370543,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,2,inside,clean,0.8886835686303496,0.8784093428930446,0.010274225737304965,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,2,outside,reversed,0.6234754970803459,0.7779954172518294,-0.15451992017148353,reported
+PAD-UFES-20 location test (E5),noisy flags p=0.3,2,outside,clean,0.894818537955503,0.8882400768719048,0.006578461083598275,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),0,inside,reversed,0.744363958903097,0.7612905610170745,-0.01692660211397745,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),0,inside,clean,0.8748244511789489,0.8784093428930446,-0.003584891714095706,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),0,outside,reversed,0.7517185305639736,0.7779954172518294,-0.02627688668785577,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),0,outside,clean,0.8825485993051962,0.8882400768719048,-0.005691477566708514,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),1,inside,reversed,0.7571513046049227,0.7612905610170745,-0.004139256412151737,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),1,inside,clean,0.8811072510902506,0.8784093428930446,0.002697908197205945,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),1,outside,reversed,0.7656515633084485,0.7779954172518294,-0.01234385394338089,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),1,outside,clean,0.88565304161431,0.8882400768719048,-0.0025870352575947386,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),2,inside,reversed,0.7523468105551039,0.7612905610170745,-0.008943750461970601,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),2,inside,clean,0.8787419617118782,0.8784093428930446,0.00033261881883361877,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),2,outside,reversed,0.7504619705817134,0.7779954172518294,-0.027533446670116035,reported
+PAD-UFES-20 location test (E5),predicted flags (10 % labelled),2,outside,clean,0.8836942863478454,0.8882400768719048,-0.0045457905240593455,reported
