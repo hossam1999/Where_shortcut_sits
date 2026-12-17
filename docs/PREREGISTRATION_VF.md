@@ -363,3 +363,16 @@ MEL).
   (1,011 cases; clinical and dermoscopic images), every split file name present in the Kaggle copy, no duplicate names, image files
   decode; any failure → stop and report. Everything else in Amendment 15 and its first addendum is unchanged.
 
+## Amendment 16 (2026-12-17, author; bug correction after the HAM10000 location rows were seen)
+
+The location diagnostic (results/v7l_p1/STATUS.md, 21:08) found that in the HAM10000 location test the rows **without** a disc took
+their lesion block from the native-resolution manual segmentation, while the rows **with** a disc used the 224-px resized copy of the
+same segmentation (IoU 0.990). Because disc presence is correlated with the label in training, any systematic difference between disc and
+no-disc rows can act as an additional cue. **Correction:** the lesion block of every HAM10000 location-test row without a disc is rebuilt
+through exactly the disc rows' path (the same `hamloc/masks224.npz` masks, the same image source and format, the same views and pooling),
+verified by asserting that a no-disc image and its disc version differ only inside the disc's pixels in the view inputs. Then, once each:
+vF-img-PD's HAM10000 location rows (table B) and the HAM ablation arms that use the lesion block (A1, A3, A4, A6) with their contrasts and
+interactions. A0, the DermLIP probes, A2 and A5 are unaffected and not rerun. The original rows stay in the record, labelled
+"superseded: pipeline mismatch (Amendment 16)"; both versions are reported with the order of events. Before the CBDebug location rerun
+(Amendment 10) is scored, the same disc / no-disc pipeline-consistency check is run on it; any mismatch is reported first.
+

@@ -2179,3 +2179,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 amendment 15 (2026-12-17, author; defined after the PAD prior-correction audit was seen; no Derm7pt / DDI data scored):**
   vF-img-PD-LA (validation-chosen class-prior correction, same rule for all comparators); confirmation on Derm7pt and/or DDI vs the
   PanDerm-L probe (Family 1: vF-img-PD on the headline metric; Family 2: -LA on accuracy and balanced accuracy); PAD rows marked "*".
+- **A73 amendment 16 (2026-12-17, author; bug correction after the HAM location rows were seen):** rebuild HAM10000 no-disc lesion features
+  through the disc rows' exact path, rescore the affected HAM rows once (vF-img-PD table B; ablation A1 / A3 / A4 / A6); originals kept as
+  "superseded"; same consistency check on the CBDebug location rerun before it is scored (`docs/PREREGISTRATION_VF.md`, Amendment 16).
