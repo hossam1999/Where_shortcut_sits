@@ -2154,3 +2154,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 amendment 6 (2026-12-17, author; no vF-img-PD choice or score exists):** one Step 3 win rule = Bonferroni-adjusted paired-
   bootstrap interval above 0 (as coded; Holm p reported beside; labels corrected); patient-separated PAD folds for vF-img-PD (reported);
   location interaction from saved E2 scores (exploratory) (`docs/PREREGISTRATION_VF.md`, Amendment 6).
+- **A73 amendment 7 (2026-12-17, author; no ablation output exists):** component ablation of vF-img-PD (A0–A6: probe, masking alone,
+  layers, + lesion views, + LEACE, drop views, drop layers) on the location tests and the four Step 3 datasets, plus location
+  interactions for masking alone and vF-img-PD; all rows reported, no verdict (`docs/PREREGISTRATION_VF.md`, Amendment 7).

@@ -183,3 +183,33 @@ Bonferroni-width percentile interval, labelled Holm). Fixed now, before any vF-i
    reversed-test AUROC, one paired lesion-level bootstrap within folds over both positions (10,000, seed 20261215), each component
    with its interval; the same for v7L (R7_df) and, once scored, vF-img-PD on the Amendment 3 BCN location rows.
 
+## Amendment 7 (2026-12-17, author; component ablation of vF-img-PD; no ablation output exists)
+
+**Purpose:** show which component of vF-img-PD gives its accuracy and its robustness. LEACE was inactive on the Step 3 datasets (no
+artifact flags), so the Step 3 wins are attributed by the arms below; robustness is attributed on the location tests, where the disc
+flag is erased. All test images involved were scored before, so **every ablation row is labelled "reported"; no verdict**.
+
+**Arms** (PanDerm-L only; features already extracted for vF-img-PD; the same BlockProbe head, grid and tie rule; α / C chosen by the
+same rule on the same validation data as vF-img-PD in that benchmark; nothing else selected):
+
+| Arm | Blocks | Erasure |
+|---|---|---|
+| A0 | PanDerm-L probe (their code; existing predictions) | — |
+| A1 masking alone | lesion-masked view only (PanDerm-L, from the lesion block) | none |
+| A2 layers | whole-image block W (layers 15 / 18 / 21 + final, 8 views) | none |
+| A3 layers + views | W + lesion block L (masked + ring) | none |
+| A4 = vF-img-PD | W + L | within-class LEACE (eligible flags) |
+| A5 drop views | W | within-class LEACE |
+| A6 drop layers | L | within-class LEACE |
+
+**Where:** (i) the location tests with vF-img-PD rows: PAD-UFES-20 E5 (now) and, once their vF-img-PD rows exist, BCN20000 E2 folds,
+CBDebug E3 and HAM10000 (DermLIP split); reversed-test AUROC inside and outside, clean AUROC; (ii) the four Step 3 datasets (A0, A2,
+A3, A4; LEACE is inactive there, so A4 = A3 is checked and stated).
+
+**Contrasts reported** (paired bootstrap, 10,000, seed 20261215; patient level for PAD / HIBA / MSKCC, lesion level for BCN / HAM,
+slide for PATCH16, image for Dermnet; each with its 95 % interval): A4 − A3 (erasure), A3 − A2 (lesion views), A2 − A0 (layers +
+head), A4 − A5, A4 − A6, A1 − A0 (masking). **Location interactions:** (A1 − A0) outside − (A1 − A0) inside (masking alone), and the
+same for A4, each from one paired bootstrap over both positions.
+
+Output: `results/final/ablation.csv`, `results/final/ablation_interaction.csv`, a short section in `docs/VF_IMG_RESULTS.md`.
+
