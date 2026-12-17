@@ -1,0 +1,53 @@
+benchmark,position,test,metric,kind,arm,arm_name,value,lo95,hi95,p,p_text,n_draws_usable,alpha,C,leace_flags_used,bootstrap_unit,label
+BCN20000 location test (E2),inside,reversed,auroc,arm,A0,PanDerm-L probe,0.38706880754838807,0.34081210579321347,0.42795438946848485,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,arm,A1,masking alone,0.4504909274786374,0.40048823430868635,0.4942495073610516,0.0,< 1e-4,10000,0.5;0.5;1.0;0.5;1.0,30.0;10.0;3.0;30.0;30.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,arm,A2,layers (W),0.4816641757806927,0.4317449372317868,0.524591070730187,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,1.0;1.0;0.3;0.3;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,arm,A3,W + L,0.48396655366968433,0.4325630408190567,0.5279492945098005,0.0,< 1e-4,10000,0.5;1.0;1.0;1.0;1.0,1.0;0.3;0.3;0.3;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,arm,A4,vF-img-PD,0.7588292326391969,0.7261514897105475,0.787056762986038,0.0,< 1e-4,10000,1.0;1.0;0.5;1.0;1.0,3.0;3.0;30.0;30.0;3.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,arm,A5,W + LEACE,0.7628521764285734,0.7304006378345733,0.7905724420963937,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,arm,A6,L + LEACE,0.7562715143847244,0.7224818104116864,0.7857969734784547,0.0,< 1e-4,10000,1.0;1.0;1.0;1.0;1.0,30.0;30.0;30.0;30.0;30.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,contrast,A4 - A3,erasure,0.27486267896951255,0.2504765795492736,0.3038758370778982,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,contrast,A3 - A2,lesion views,0.0023023778889916247,-0.0018234330508809223,0.006152653851499417,0.2772,0.2772,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,contrast,A2 - A0,layers + head,0.09459536823230463,0.0803720586942054,0.10850480079662891,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,contrast,A4 - A5,drop views,-0.00402294378937651,-0.009595815822966033,0.0013270617206811634,0.1428,0.1428,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,contrast,A4 - A6,drop layers,0.0025577182544724852,-0.00815760735836997,0.013348803875634837,0.6364,0.6364,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,reversed,auroc,contrast,A1 - A0,masking,0.06342211993024932,0.04373876201296141,0.08231228709601777,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A0,PanDerm-L probe,0.8494905508418542,0.8193734456918326,0.8747540391729806,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A1,masking alone,0.8487873203258965,0.8178939231754547,0.8747789009436552,0.0,< 1e-4,10000,0.5;0.5;1.0;0.5;1.0,30.0;10.0;3.0;30.0;30.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A2,layers (W),0.8676906968374742,0.8382358274635207,0.8922711392776002,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,1.0;1.0;0.3;0.3;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A3,W + L,0.8684135074492818,0.8385359040665761,0.8929836773976916,0.0,< 1e-4,10000,0.5;1.0;1.0;1.0;1.0,1.0;0.3;0.3;0.3;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A4,vF-img-PD,0.8498887092744127,0.8220494796686579,0.8737907545677805,0.0,< 1e-4,10000,1.0;1.0;0.5;1.0;1.0,3.0;3.0;30.0;30.0;3.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A5,W + LEACE,0.8458423379219864,0.8173847014315417,0.8700378960910675,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,arm,A6,L + LEACE,0.8426169354941276,0.8133658618905095,0.8684453365421005,0.0,< 1e-4,10000,1.0;1.0;1.0;1.0;1.0,30.0;30.0;30.0;30.0;30.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,contrast,A4 - A3,erasure,-0.018524798174869073,-0.03182914351704117,-0.0046556865001858416,0.0092,0.0092,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,contrast,A3 - A2,lesion views,0.0007228106118075672,-0.002110150760899704,0.003602782654581812,0.5946,0.5946,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,contrast,A2 - A0,layers + head,0.018200145995620032,0.005578298098375457,0.031293848557009285,0.0054,0.0054,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,contrast,A4 - A5,drop views,0.004046371352426359,-0.0013034389965186546,0.00945196310628144,0.1372,0.1372,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,contrast,A4 - A6,drop layers,0.007271773780285096,-0.004191352672542789,0.019027855518433216,0.22,0.22,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),inside,clean,auroc,contrast,A1 - A0,masking,-0.0007032305159576646,-0.016503977144213006,0.015208051146076583,0.9274,0.9274,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A0,PanDerm-L probe,0.5206622879497285,0.4704520169523776,0.5642347807359805,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A1,masking alone,0.8523437805171735,0.8215147626311174,0.8783083506782428,0.0,< 1e-4,10000,1.0;1.0;1.0;1.0;0.5,30.0;0.3;30.0;30.0;30.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A2,layers (W),0.5884308034679353,0.5386473493447884,0.6310104743973004,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,1.0;1.0;1.0;3.0;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A3,W + L,0.5930845111839451,0.5431709224981471,0.6360747439723375,0.0,< 1e-4,10000,0.5;0.5;0.5;1.0;1.0,1.0;1.0;1.0;1.0;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A4,vF-img-PD,0.7909610505980103,0.7576237059445659,0.8194102023966385,0.0,< 1e-4,10000,1.0;0.5;1.0;1.0;1.0,3.0;3.0;30.0;30.0;3.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A5,W + LEACE,0.7912526362369049,0.7588882833721471,0.8190729389547556,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,10.0;3.0;30.0;30.0;1.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,arm,A6,L + LEACE,0.8039828521557013,0.7703340774371579,0.8330886657302173,0.0,< 1e-4,10000,1.0;1.0;1.0;1.0;1.0,30.0;10.0;30.0;30.0;10.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,contrast,A4 - A3,erasure,0.19787653941406513,0.1757106179540758,0.22395177194457902,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,contrast,A3 - A2,lesion views,0.004653707716009814,0.001453525947334175,0.007817284355817545,0.0046,0.0046,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,contrast,A2 - A0,layers + head,0.06776851551820684,0.05377769987251556,0.0822885604200563,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,contrast,A4 - A5,drop views,-0.0002915856388946425,-0.006093680846668106,0.005292640217768715,0.9104,0.9104,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,contrast,A4 - A6,drop layers,-0.01302180155769106,-0.024726394392816937,-0.0014125692618829767,0.0292,0.0292,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,reversed,auroc,contrast,A1 - A0,masking,0.33168149256744506,0.30049054780937895,0.36817248312911355,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A0,PanDerm-L probe,0.8444920604492836,0.8136349886721409,0.8708458988895056,0.0,< 1e-4,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A1,masking alone,0.8523437805171735,0.8215147626311174,0.8783083506782428,0.0,< 1e-4,10000,1.0;1.0;1.0;1.0;0.5,30.0;0.3;30.0;30.0;30.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A2,layers (W),0.8634914159305961,0.8333945564181345,0.8880130666397056,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,1.0;1.0;1.0;3.0;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A3,W + L,0.8643268435828603,0.8342359464024781,0.8892490042739409,0.0,< 1e-4,10000,0.5;0.5;0.5;1.0;1.0,1.0;1.0;1.0;1.0;1.0,0;0;0;0;0,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A4,vF-img-PD,0.8606787788388501,0.8326999216556604,0.8847299187289579,0.0,< 1e-4,10000,1.0;0.5;1.0;1.0;1.0,3.0;3.0;30.0;30.0;3.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A5,W + LEACE,0.8563636632646009,0.8280366915585434,0.880521919466513,0.0,< 1e-4,10000,0.5;0.5;0.5;0.5;0.5,10.0;3.0;30.0;30.0;1.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,arm,A6,L + LEACE,0.8582670412175679,0.8294084477420516,0.8833848949196841,0.0,< 1e-4,10000,1.0;1.0;1.0;1.0;1.0,30.0;10.0;30.0;30.0;10.0,4;4;4;4;4,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,contrast,A4 - A3,erasure,-0.0036480647440101377,-0.01424743868159951,0.00781843848676144,0.5402,0.5402,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,contrast,A3 - A2,lesion views,0.0008354276522641868,-0.001765651899462367,0.0033122366569389547,0.4936,0.4936,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,contrast,A2 - A0,layers + head,0.018999355481312485,0.007614251193321962,0.030905083160388588,0.001,0.001,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,contrast,A4 - A5,drop views,0.00431511557424924,-0.001073352623891463,0.00975907559421459,0.1166,0.1166,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,contrast,A4 - A6,drop layers,0.0024117376212822172,-0.00853957521330759,0.01366507279971086,0.6656,0.6656,10000,,,,lesion (per fold),reported
+BCN20000 location test (E2),outside,clean,auroc,contrast,A1 - A0,masking,0.007851720067889922,-0.01092916907749232,0.02693740331761472,0.3858,0.3858,10000,,,,lesion (per fold),reported

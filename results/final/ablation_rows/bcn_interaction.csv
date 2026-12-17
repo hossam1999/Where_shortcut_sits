@@ -1,0 +1,7 @@
+benchmark,arm,arm_name,quantity,metric,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label
+BCN20000 location test (E2),A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,0.33168149256744506,0.30049054780937895,0.36817248312911355,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,0.06342211993024932,0.04373876201296141,0.08231228709601777,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,0.26825937263719574,0.236030939254859,0.3054161276459488,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.2702987626482818,0.2422923551912384,0.3026454465002897,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.3717604250908088,0.34437420875094205,0.40218061560385093,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,-0.10146166244252702,-0.1151229185933408,-0.08738663487677883,0.0,< 1e-4,10000,lesion (per fold),reported
