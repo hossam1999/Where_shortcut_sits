@@ -2182,3 +2182,5 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 amendment 16 (2026-12-17, author; bug correction after the HAM location rows were seen):** rebuild HAM10000 no-disc lesion features
   through the disc rows' exact path, rescore the affected HAM rows once (vF-img-PD table B; ablation A1 / A3 / A4 / A6); originals kept as
   "superseded"; same consistency check on the CBDebug location rerun before it is scored (`docs/PREREGISTRATION_VF.md`, Amendment 16).
+- **A73 amendment 17 (2026-12-17, author):** extension studies A7 / PAD-B2 / A8 adopted; their protocol, committed under
+  docs/extensions/a7_a8_pad/ before any real-data fit, is the registration of record; rows marked "*"; official model and verdicts unchanged.

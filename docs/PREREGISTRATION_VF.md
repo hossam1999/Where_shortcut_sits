@@ -376,3 +376,14 @@ interactions. A0, the DermLIP probes, A2 and A5 are unaffected and not rerun. Th
 "superseded: pipeline mismatch (Amendment 16)"; both versions are reported with the order of events. Before the CBDebug location rerun
 (Amendment 10) is scored, the same disc / no-disc pipeline-consistency check is run on it; any mismatch is reported first.
 
+## Amendment 17 (2026-12-17, author; extension studies A7 / PAD-B2 / A8; designed after the ablation, PAD and location results were seen)
+
+The author's extension prompt (A7: masked-only features with within-class LEACE; PAD six-class constrained class-specific decision
+adjustment B0–B3; A8: paired counterfactual consistency T0–T4; transfer and negative controls) is adopted. **Its full protocol is
+committed by the machine under `docs/extensions/a7_a8_pad/` before any real-data development fit**, and that commit is the registration
+of record for these studies; this amendment points to it. Rules carried over: the official model (vF-img-PD), the existing result tables
+and all primary verdicts are unchanged; every extension row is marked "*" in the results documents (the author writes its wording); the
+Bonferroni families stated in the prompt (A7: 4 contrasts; A8: 4; PAD B2: 10) are frozen before scoring; real-data computation starts
+only after the current queue has verifiably finished; the cap stays US$25 cumulative since P1, with the prompt's safety margin. Code,
+docs and results live under extension paths and are pushed to `claude/festive-bohr-95evo5` (no new branch).
+
