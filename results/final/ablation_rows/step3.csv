@@ -1,0 +1,29 @@
+benchmark,position,test,metric,kind,arm,arm_name,value,alpha,C,leace_flags_used,bootstrap_unit,label,note,lo95,hi95,p,p_text,n_draws_usable
+HIBA,,Step 3 test,auroc,arm,A0,PanDerm-L probe,0.9491733948481353,,,,patient,reported,,,,,,
+HIBA,,Step 3 test,auroc,arm,A2,layers (W),0.9510188389081123,0.5,0.3,0.0,patient,reported,,,,,,
+HIBA,,Step 3 test,auroc,arm,A3,W + L,0.9523260284505959,1.0,0.3,0.0,patient,reported,,,,,,
+HIBA,,Step 3 test,auroc,arm,A4,vF-img-PD,0.9523260284505959,1.0,0.3,0.0,patient,reported,"LEACE inactive (no flags): A4 = A3 at the same alpha / C, checked",,,,,
+HIBA,,Step 3 test,auroc,contrast,A4 - A3,erasure,0.0,,,,patient,reported,A4 and A3 differ only by the alpha / C each selects (LEACE inactive),0.0,0.0,1.0,1,10000.0
+HIBA,,Step 3 test,auroc,contrast,A3 - A2,lesion views,0.0013071895424835445,,,,patient,reported,,-0.006854388036206146,0.007862680645323973,0.671,0.671,10000.0
+HIBA,,Step 3 test,auroc,contrast,A2 - A0,layers + head,0.0018454440599769972,,,,patient,reported,,-0.01304356689554112,0.017489597230163276,0.8062,0.8062,10000.0
+MSKCC,,Step 3 test,auroc,arm,A0,PanDerm-L probe,0.7583466044818564,,,,patient,reported,,,,,,
+MSKCC,,Step 3 test,auroc,arm,A2,layers (W),0.7526696337163008,0.5,30.0,0.0,patient,reported,,,,,,
+MSKCC,,Step 3 test,auroc,arm,A3,W + L,0.7531459731543624,1.0,10.0,0.0,patient,reported,,,,,,
+MSKCC,,Step 3 test,auroc,arm,A4,vF-img-PD,0.7531459731543624,1.0,10.0,0.0,patient,reported,"LEACE inactive (no flags): A4 = A3 at the same alpha / C, checked",,,,,
+MSKCC,,Step 3 test,auroc,contrast,A4 - A3,erasure,0.0,,,,patient,reported,A4 and A3 differ only by the alpha / C each selects (LEACE inactive),0.0,0.0,1.0,1,10000.0
+MSKCC,,Step 3 test,auroc,contrast,A3 - A2,lesion views,0.0004763394380615793,,,,patient,reported,,-0.015955074441542413,0.016920970471147156,0.9526,0.9526,10000.0
+MSKCC,,Step 3 test,auroc,contrast,A2 - A0,layers + head,-0.005676970765555622,,,,patient,reported,,-0.04160422525406129,0.029943689226376403,0.7836,0.7836,10000.0
+PATCH16,,Step 3 test,wf1,arm,A0,PanDerm-L probe,0.9014408893760598,,,,slide,reported,,,,,,
+PATCH16,,Step 3 test,wf1,arm,A2,layers (W),0.9104635394813914,0.5,30.0,0.0,slide,reported,,,,,,
+PATCH16,,Step 3 test,wf1,arm,A3,W + L,0.9116053947356563,1.0,30.0,0.0,slide,reported,,,,,,
+PATCH16,,Step 3 test,wf1,arm,A4,vF-img-PD,0.9116053947356563,1.0,30.0,0.0,slide,reported,"LEACE inactive (no flags): A4 = A3 at the same alpha / C, checked",,,,,
+PATCH16,,Step 3 test,wf1,contrast,A4 - A3,erasure,0.0,,,,slide,reported,A4 and A3 differ only by the alpha / C each selects (LEACE inactive),0.0,0.0,1.0,1,10000.0
+PATCH16,,Step 3 test,wf1,contrast,A3 - A2,lesion views,0.0011418552542649119,,,,slide,reported,,-0.0021512538113074298,0.004144737754941476,0.4452,0.4452,10000.0
+PATCH16,,Step 3 test,wf1,contrast,A2 - A0,layers + head,0.009022650105331542,,,,slide,reported,,0.002846487208380974,0.017707153700759044,0.0024,0.0024,10000.0
+Dermnet,,Step 3 test,wf1,arm,A0,PanDerm-L probe,0.6195651824051468,,,,image,reported,,,,,,
+Dermnet,,Step 3 test,wf1,arm,A2,layers (W),0.6661474379050438,0.5,30.0,0.0,image,reported,,,,,,
+Dermnet,,Step 3 test,wf1,arm,A3,W + L,0.6749127083787811,0.5,30.0,0.0,image,reported,,,,,,
+Dermnet,,Step 3 test,wf1,arm,A4,vF-img-PD,0.6749127083787811,0.5,30.0,0.0,image,reported,"LEACE inactive (no flags): A4 = A3 at the same alpha / C, checked",,,,,
+Dermnet,,Step 3 test,wf1,contrast,A4 - A3,erasure,0.0,,,,image,reported,A4 and A3 differ only by the alpha / C each selects (LEACE inactive),0.0,0.0,1.0,1,10000.0
+Dermnet,,Step 3 test,wf1,contrast,A3 - A2,lesion views,0.008765270473737319,,,,image,reported,,0.002255403507056758,0.015389992504018853,0.0096,0.0096,10000.0
+Dermnet,,Step 3 test,wf1,contrast,A2 - A0,layers + head,0.04658225549989703,,,,image,reported,,0.03390101129299413,0.05898196620576745,0.0,< 1e-4,10000.0
