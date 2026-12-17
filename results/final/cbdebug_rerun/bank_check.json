@@ -1,0 +1,21 @@
+{
+ "cbdebug_mean_test_auroc_rebuilt_bank": 0.539566241426798,
+ "p16": 0.4975853697414225,
+ "diff": 0.04198087168537551,
+ "tolerance": 0.05,
+ "pass": true,
+ "all_methods_rebuilt": {
+  "CBDebug": 0.539566241426798,
+  "Original": 0.4071841795897112,
+  "Remove": 0.4422717706446581,
+  "Retrain": 0.4005254405606387,
+  "Reweight": 0.5333297916630865
+ },
+ "all_methods_p16": {
+  "CBDebug": 0.4975853697414225,
+  "Original": 0.4075472961419396,
+  "Remove": 0.4456464466027824,
+  "Retrain": 0.4059624324744358,
+  "Reweight": 0.5447705754477475
+ }
+}
