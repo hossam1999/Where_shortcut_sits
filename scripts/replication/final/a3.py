@@ -293,7 +293,7 @@ def loc_cbdebug():
     sp = {k: {s_: pd.read_csv(f"/workspace/data/p16_cbdebug/split{k}_{s_}.csv") for s_ in ("train", "val", "test")} for k in range(1, 6)}
     ids = list(np.load("/workspace/data/p16_cbdebug/images224.npz")["ids"]); cpos = {n: i for i, n in enumerate(ids)}
     Bc = PDB("cbd224", "a3_cbd224", ids); out = []
-    Cb = pd.read_csv(ROOT / "results/replication/cbdebug/location/cbdebug_location_scores.csv.gz"); Cb = Cb[Cb.method == "CBDebug"]
+    Cb = pd.read_csv(ROOT / "results/final/cbdebug_rerun/location/cbdebug_location_scores.csv.gz"); Cb = Cb[Cb.method == "CBDebug"]   # A73 am. 10: rerun on this machine's rebuilt location data (P16's runs kept as a record)
     for v in ("inside", "outside"):
         did = list(np.load("/workspace/data/p16_cbdebug/location/disc_images.npz")["ids"]); dpos = {n: i for i, n in enumerate(did)}
         Bd = PDB(f"cbdloc_{v}", f"a3_cbdloc_{v}", did); mine = {"test": {}, "clean": {}}; chs = []
@@ -318,7 +318,7 @@ def loc_cbdebug():
             r = paired_bootstrap(seeds, "auroc", n_boot=10000)
             out.append({"benchmark": f"CBDebug trap sets location test (E3 / P16), disc {v} the lesion ({'reversed' if w == 'test' else 'clean'} test)", "paper": "CBDebug (ICLR 2026)",
                         "split": "5 splits", "metric": "auroc", "label": "reported", "n_test": int(sum(len(x) for x in mine[w].values())), "bootstrap_unit": "crossed (split x seed) x image",
-                        "vF_img_PD": r["ours_mean"], "comparator": "CBDebug (P16 location runs, 15)", "comparator_reproduced": r["theirs_mean"], "published": np.nan, "diff_vs_reproduced": r["delta"],
+                        "vF_img_PD": r["ours_mean"], "comparator": "CBDebug (P16 location pipeline rerun on the rebuilt location data, A73 am. 10; 15 runs)", "comparator_reproduced": r["theirs_mean"], "published": np.nan, "diff_vs_reproduced": r["delta"],
                         "lo95": r["ci95_lo"], "hi95": r["ci95_hi"], "p": r["p_boot_two_sided"], "diff_vs_published": np.nan, "alpha": ";".join(str(c_["alpha"]) for c_ in chs),
                         "C": ";".join(str(c_["C"]) for c_ in chs), "selection": "training-environment val auroc per split", "leace_flags_used": ";".join(str(c_["leace_flags_used"]) for c_ in chs)})
     pd.DataFrame(out).to_csv(ROWS / "loc_cbdebug.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
