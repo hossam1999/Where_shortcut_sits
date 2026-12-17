@@ -287,3 +287,11 @@ exist; paired bootstrap as Amendment 7 (patient / lesion level, 10,000, seed 202
      then uses the predicted flags. Detector accuracy on the held-out training images is reported.
    Reported per setting: reversed AUROC inside / outside, clean AUROC, and the change vs vF-img-PD with true flags.
 
+## Amendment 13 (2026-12-17, author; labelling only; DermLIP rows on HIBA / MSKCC / Dermnet already scored)
+
+DermLIP PanDerm-B's probe is far above PanDerm-L on the new datasets (MSKCC AUROC 0.959 vs 0.758; Dermnet W-F1 0.925 vs 0.620), the
+same pattern that led to removing DermFM-Zero. `results/final/pretraining_sources.md` is extended with DermLIP's stated pretraining
+data (Derm1M's listed sources, and the PanDerm-B initialisation of its image encoder). Any DermLIP row on a dataset whose source appears
+in those lists is labelled "encoder may have seen these images". No row is dropped and no verdict changes; DermLIP claims in the
+paper stay limited to DermLIP's own benchmarks (HAM10000 / PAD-UFES-20 splits) and the location tests.
+

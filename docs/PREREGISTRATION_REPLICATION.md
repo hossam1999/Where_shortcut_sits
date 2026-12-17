@@ -2172,3 +2172,5 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 - **A73 amendment 12 (2026-12-17, author; none of these outputs exists):** difference-of-interactions interval (masking alone vs
   vF-img-PD), matched-settings erasure ablation, and noisy / predicted artifact labels for vF-img-PD on the PAD and BCN location tests;
   reported (`docs/PREREGISTRATION_VF.md`, Amendment 12).
+- **A73 amendment 13 (2026-12-17, author; labelling only):** DermLIP's pretraining sources recorded; DermLIP rows on datasets in those
+  sources labelled "encoder may have seen these images"; no row dropped (`docs/PREREGISTRATION_VF.md`, Amendment 13).
