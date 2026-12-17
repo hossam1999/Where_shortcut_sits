@@ -259,3 +259,14 @@ seeds 1–3; the same fixed feedback rule; CBDebug's own validation protocol as 
 vF-img-PD row and the amendment 7 / 8 CBDebug location ablation are then computed against these runs on identical images. P16's
 earlier runs stay in the record. Rows labelled "reported".
 
+## Amendment 11 (2026-12-17, author; no CBDebug location run on the rebuilt data exists)
+
+P16's texture concept bank (`concepts/texture224.npz`, the concept images CBDebug mixes into training images) has no committed
+builder. It is rebuilt from DISC's public concept release: **the texture concepts only, all images per concept, resized to 224 px**,
+built once and hashed. Safeguards, both before any amendment 10 location run:
+1. The rebuilt bank's concept names must equal P16's 53 texture concept names (checked against P16's saved feedback / concept files);
+   otherwise stop and report.
+2. **Bank check:** CBDebug's original (no-disc) trap-set task, P16's pipeline unchanged, 5 splits × seeds 1–3 with the rebuilt bank;
+   its mean test AUROC must be within 0.05 of P16's 0.498. If it is, amendment 10 proceeds; if not, the CBDebug location row is
+   reported as "not run (concept bank could not be rebuilt faithfully)". The check's result is reported either way.
+
