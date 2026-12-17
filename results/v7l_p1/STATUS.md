@@ -357,3 +357,20 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - **Reading:** on DermLIP PanDerm-B's encoder the method does not add value over that encoder's own probe (level on HIBA, below on Dermnet); the encoder accounts for the large gaps. Exploratory, no verdict.
   - α / C: HIBA 0.5 / 3; MSKCC 1 / 3; Dermnet 0.5 / 10. LEACE inactive.
 - Spend US$10.34.
+
+- 2026-12-17 21:08 UTC — Location-test data-quality diagnostic (author request; no refit, no rescoring, no marker touched). Code: scripts/replication/final/locdiag.py (CPU only). Outputs: results/final/loc_disc_survival_summary.csv (+ per image loc_disc_survival.csv.gz) and loc_mask_consistency_ham.csv.gz.
+  - **Disc survival, with exactly each pipeline's masks and placements:**
+    - Masked view, disc OUTSIDE: 0 % of disc pixels visible in every image, for HAM (3,255 disc images), PAD (1,073) and BCN (7,257): mean = median = 0, share > 10 % = 0.
+    - Masked view, disc INSIDE: 100 % visible everywhere.
+    - Ring view, disc OUTSIDE: test mean visible 0.67 (HAM), 0.57 (PAD), 0.66 (BCN); share > 10 %: 0.77 / 0.67 / 0.76. The ring crop (1.3 × lesion box, ≥ 0.25 of the image) often contains an outside disc, by design.
+  - **So the outside disc does NOT survive the mask on HAM.** HAM's A1 drop (reversed 0.718 vs clean 0.933) is not caused by disc pixels.
+  - **Mask check:**
+    - Placement mask and view mask are the same file at the same 224 grid in each pipeline: HAM hamloc/masks224.npz (official manual segmentations, resized 224 nearest); PAD P27 masks224.npy (shared U-Net); BCN p26 masks224.npz (shared U-Net). Each mask predates its placements.
+    - **MISMATCH (HAM only):** in a3.loc_ham / ablate ham, the rows WITHOUT a disc take their lesion block from 'ham' = e6_v7.npy. E6 built it with the native-resolution manual segmentation (e6.masks, no 224 step). The rows WITH a disc take theirs from a3_hamloc_{pos}, built with the 224-resized copy (same segmentation, resized up again NEAREST at view time). The two masks differ at the boundary: IoU mean 0.990 (min 0.960), 0.21 % of image pixels on average. Images (decoded JPEG vs lossless PNG of the same pixels) and the feature pipeline (8-view D4 mean of the same pooling) otherwise match.
+    - Because disc presence is correlated with the label in training and reversed at test, a systematic difference between disc and no-disc rows that is unrelated to the disc could act as a cue. That fits the observed pattern; it is not yet shown to be the cause.
+    - PAD and BCN use one mask source for both kinds of rows: no mismatch.
+  - **Scope (rows that depend on it):**
+    - complete_rows/loc_ham.csv (vF-img-PD HAM location rows, 8 rows, table B).
+    - Ablation HAM rows using the lesion block: A1, A3, A4, A6 and the contrasts / interactions involving them (ablation_rows/ham*.csv, ablation.csv, ablation_interaction.csv).
+    - **Not affected:** A0 and both DermLIP probes (whole images, their code); A2 / A5 (no lesion block); PAD and BCN rows; E9 calibration (no HAM rows).
+  - **Not fixed and not rerun:** reported to the author first, as instructed.

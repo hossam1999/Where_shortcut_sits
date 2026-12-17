@@ -1,0 +1,13 @@
+dataset,position,subset,n,masked_visible_mean,masked_visible_median,masked_visible_share_gt_10pct,ring_visible_mean,ring_visible_median,ring_visible_share_gt_10pct
+BCN20000 (E2),inside,all disc images,7257,0.9999938276238315,1.0,1.0,1.0,1.0,1.0
+BCN20000 (E2),inside,folds 0-4 (test folds),5522,0.9999931338038186,1.0,1.0,1.0,1.0,1.0
+BCN20000 (E2),outside,all disc images,7257,8.835750668681714e-07,0.0,0.0,0.6777495592157207,1.0,0.7704285517431445
+BCN20000 (E2),outside,folds 0-4 (test folds),5522,1.1160992894238634e-06,0.0,0.0,0.6616395215782432,1.0,0.7576964867801521
+HAM10000 (hamloc),inside,all disc images,3255,0.9999912892212334,1.0,1.0,1.0,1.0,1.0
+HAM10000 (hamloc),inside,test only,1092,0.9999963946814342,1.0,1.0,1.0,1.0,1.0
+HAM10000 (hamloc),outside,all disc images,3255,4.378963959486983e-06,0.0,0.0,0.7270954598019391,1.0,0.8113671274961598
+HAM10000 (hamloc),outside,test only,1092,4.198805873628925e-06,0.0,0.0,0.6721100141386006,1.0,0.7664835164835165
+PAD-UFES-20 (E5),inside,all disc images,1073,1.0,1.0,1.0,1.0,1.0,1.0
+PAD-UFES-20 (E5),inside,test only,169,1.0,1.0,1.0,1.0,1.0,1.0
+PAD-UFES-20 (E5),outside,all disc images,1073,0.0,0.0,0.0,0.5523623748166133,0.6833333333333333,0.6719478098788444
+PAD-UFES-20 (E5),outside,test only,169,0.0,0.0,0.0,0.5666490639843476,0.7602970965563808,0.6686390532544378
