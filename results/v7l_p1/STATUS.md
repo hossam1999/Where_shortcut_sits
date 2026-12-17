@@ -252,3 +252,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - vF: HIBA α 0.5 C 0.3; MSKCC α 1 C 3.
   - PanDerm-L + M: HIBA C 10, MSKCC C 3. Open + M: HIBA C 1, MSKCC C 3.
   Engineering fix only: allow_pickle=True when loading the feature files, whose keys are stored as objects (s3.py, a3.py). Amendment 3 features: a mask-lookup bug in a3feat.py for the native CBDebug set was fixed and that step rerun. No vF / vF-img score exists on any Step 3 or Amendment 3 benchmark. Spend US$7.98.
+
+- 2026-12-17 08:27 UTC — Step 3 gate runs 08:20–08:26 all crashed while loading images, before any prediction: the root path lost its trailing '/' (Path() drops it), so PanDerm's Derm_Dataset could not open any image (log: 'Error opening file: .../imagesISIC_….JPG'). No gate value, prediction or vF / vF-img score was produced. Fix: root + '/'. The four one-time markers results/final/scored/<ds>_gate.started were removed (they had marked crashed runs), and the gates were rerun unchanged otherwise.

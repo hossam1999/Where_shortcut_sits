@@ -69,7 +69,7 @@ def gate(ds):
     csv, root = CSVS[ds]; od = Path(f"/workspace/data/final/step3/runs/{ds}_panderm"); od.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, "linear_eval.py", "--batch_size", "256", "--model", "PanDerm_Large_LP", "--nb_classes", str(NCLS[ds]), "--percent_data", "1.0",
            "--num_workers", "5", "--csv_filename", f"PanDerm_Large_LP_{ds}.csv", "--output_dir", str(od), "--csv_path", str(P.S3 / csv),
-           "--root_path", str(P.S3 / root), "--pretrained_checkpoint", str(C.W / "ckpt/panderm_ll_data6_checkpoint-499.pth")]
+           "--root_path", str(P.S3 / root) + "/", "--pretrained_checkpoint", str(C.W / "ckpt/panderm_ll_data6_checkpoint-499.pth")]
     r = subprocess.run(cmd, cwd=C.PD, capture_output=True, text=True); open(od / "linear_eval.log", "w").write(r.stdout + "\n" + r.stderr)
     if r.returncode != 0: print("GATE_RUN_FAILED", ds, r.stderr[-2000:], flush=True); sys.exit(1)
     pred = pd.read_csv(od / f"{Path(csv).stem}.csv"); res = pd.read_csv(od / f"PanDerm_Large_LP_{ds}.csv").iloc[-1].to_dict()
