@@ -392,3 +392,11 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - **Not rerun:** A0 (read from its saved probe outputs), DermLIP probes, A2, A5.
   - **Limitation (reported to the author):** A2 / A5 per-image probabilities were never saved, so the contrasts A3 − A2 ('lesion views') and A4 − A5 ('drop views') cannot be re-formed without refitting A2 / A5. They are left out of ham_am16 pending the author's decision.
   - The original rows stay as they are; the results documents will label them 'superseded: pipeline mismatch (Amendment 16)' and show both versions side by side. ablate.table() excludes *_am16 files from the main ablation concat (as *_am12).
+
+- 2026-12-17 21:27 UTC — **A73 am. 15, PAD rows marked '*'** (d7 pad_val + pad_star, 21:24). For each patient fold, τ was chosen on that fold's own validation partition (per-fold reruns of the fits with test = val + test fold; test part asserted equal to the saved predictions). Pooled over 2,298 images:
+  - vF-img-PD-LA: accuracy 0.752, BACC 0.681, SCC recall 0.255, MEL recall 0.654. Plain vF-img-PD: 0.759, 0.636, 0.146, 0.462.
+  - PanDerm-L probe-LA: 0.719 / 0.652. DermLIP ViT-B-16 probe-LA: 0.737 / 0.645. DermLIP PanDerm-B probe-LA: 0.715 / 0.642.
+  - τ for vF-img-PD-LA: 0.5 in folds 0–3, 0 in fold 4.
+  - Without the 32 byte-identical images the pattern is the same.
+  - Files: results/final/padgroup_la_star.csv, padgroup_la_star_tau.json.
+- 2026-12-17 21:27 UTC — A73 amendment 17 (A7 / PAD-B2 / A8 extension) received. It works in a separate detached worktree (/workspace/wt_ext) and pushes only extension paths to this branch. The active queue is not touched.
