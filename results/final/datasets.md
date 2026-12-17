@@ -60,13 +60,19 @@ predictions from the gate run.
 - No dataset ships artifact flags, so LEACE erases nothing here.
 - The chosen settings are written to `results/final/step3_choices.json` and pushed before any test score.
 - Paired bootstrap at the cluster level: 10,000 draws, seed 20261215.
-- **Beaten** = gate passed, Δ > 0 and Holm-adjusted p < 0.05. The Holm family is 4 datasets (HIBA, MSKCC, PATCH16, Dermnet;
-  A73 am. 2) × 1 strong-venue comparator (PanDerm-L) among the datasets whose gate passed. Bonferroni-width 95 % intervals are reported beside.
+- ~~**Beaten** = gate passed, Δ > 0 and Holm-adjusted p < 0.05.~~ Superseded by A73 amendment 6 (2026-12-17, before any
+  vF-img-PD output): **beaten** = the dataset's gate passed and the lower end of the **Bonferroni-adjusted** paired-bootstrap
+  percentile interval (percentiles 2.5/k and 100 − 2.5/k; k = primary comparisons with a passed gate, here 4: the 0.625th and
+  99.375th) is above 0. The family is 4 datasets (HIBA, MSKCC, PATCH16, Dermnet; A73 am. 2) × 1 strong-venue comparator (PanDerm-L).
+  Reported beside each row and never used for the verdict: the ordinary 95 % interval, the raw two-sided bootstrap p (2 × the
+  smaller tail share; "< 1e-4" when no draw lies at or below 0), the Holm-adjusted p, the tail counts and the number of usable draws.
+  A whole-benchmark claim requires all four datasets. Under A73 amendment 5 the model compared is vF-img-PD (PanDerm-L only;
+  `scripts/replication/final/vfpd.py`), not vF-img.
 
 **Secondary (Amendment 1).** HIBA and MSKCC have metadata; PATCH16 and Dermnet have none.
 - vF vs PanDerm-L + M, labelled "image + metadata vs probe + metadata". PanDerm-L + M uses the PanDerm-L LP feature (their LP
   encoder) plus M, the BlockProbe head, and C chosen on validation by the headline metric over {0.3, 1, 3, 10, 30}.
-- Holm over its own family of 2. DermFM-Zero-Open + M is reported beside.
+- Holm over its own family of 2. DermFM-Zero-Open + M is reported beside. (Not run: vF was removed from Step 3 by A73 amendment 5.)
 - M fields (label-free):
   - HIBA: age_approx, anatom_site_general, sex, family_hx_mm, personal_hx_mm, dermoscopic_type, image_type.
   - MSKCC: the same, plus clin_size_long_diam_mm.

@@ -393,7 +393,7 @@ def table():
                         "split": "their split", "metric": R.metric, "label": np.where(R.family == "primary", "confirmatory", "reported"), "n_test": R.n,
                         "bootstrap_unit": np.where(R.dataset == "Dermnet", "image", np.where(R.dataset == "PATCH16", "slide", "patient")), "vF_img_PD": R.method_val,
                         "comparator": R.comparator, "comparator_reproduced": R.comparator_val, "published": R.published, "diff_vs_reproduced": R["diff"], "lo95": R.lo95, "hi95": R.hi95,
-                        "p": R.p, "p_holm_step3": R.p_holm, "lo_holm_adj": R.lo_adj, "hi_holm_adj": R.hi_adj, "verdict_step3": R.verdict,
+                        "p": R.p, "p_text": R.p_text, "p_holm_step3": R.p_holm, "lo_bonferroni_adj": R.lo_bonferroni_adj, "hi_bonferroni_adj": R.hi_bonferroni_adj, "n_draws_usable": R.n_draws_usable, "n_draws_le0": R.n_draws_le0, "n_draws_ge0": R.n_draws_ge0, "verdict_step3": R.verdict,
                         "diff_vs_published": R.method_val - R.published, "alpha": R.alpha, "C": R.C, "selection": "Step 3 (val, headline metric; step3_pd_choices.json)"})
     T = pd.concat([s3r] + [pd.read_csv(f) for f in sorted(ROWS.glob("*.csv"))], ignore_index=True); T.to_csv(RES / "complete_table.csv", index=False); print(T.round(4).to_string())
 
