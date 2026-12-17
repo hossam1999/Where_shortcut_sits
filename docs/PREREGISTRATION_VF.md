@@ -354,4 +354,12 @@ MEL).
   and value as its gate target (recorded with table and page in `results/final/datasets.md` before any download is scored); each task
   is one dataset in Families 1 and 2. Lesion masks from the shared U-Net as for Dermnet (full-frame fallback on empty masks, rate
   reported).
+- **Amendment 15 addendum 2 (2026-12-17, author; supersedes the data-source line of the first addendum; no Derm7pt data downloaded or
+  scored):** Derm7pt **images come from the Kaggle copy `menakamohanakumar/derm7pt`**, downloaded with the author's own Kaggle token
+  (`~/.kaggle/kaggle.json`; the author accepts the dataset's terms; the machine accepts nothing). **Split:** PanDerm's archive split file
+  for Derm7pt (CSV only; its file names are matched to the Kaggle images); if that file cannot be obtained, the official Derm7pt
+  train / valid / test index files of the release (as shipped with the Kaggle copy). Which split is used is recorded in
+  `results/final/datasets.md` before any score. **Integrity checks before any use:** case and image counts against the official release
+  (1,011 cases; clinical and dermoscopic images), every split file name present in the Kaggle copy, no duplicate names, image files
+  decode; any failure → stop and report. Everything else in Amendment 15 and its first addendum is unchanged.
 
