@@ -1,0 +1,53 @@
+benchmark,position,test,metric,kind,arm,arm_name,value,lo95,hi95,p,p_text,n_draws_usable,alpha,C,leace_flags_used,bootstrap_unit,label
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A0,PanDerm-L probe,0.5422425899918694,0.4705923037153408,0.6122759458012085,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A1,masking alone,0.42419986695247247,0.3543295994664828,0.496408130845965,0.0,< 1e-4,10000,0.5,30.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A2,layers (W),0.5596126838642915,0.49279162772908114,0.626024215468248,0.0,< 1e-4,10000,0.5,1.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A3,W + L,0.5551408086333063,0.4881723202100747,0.6223506221446492,0.0,< 1e-4,10000,1.0,1.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A4,vF-img-PD,0.7612905610170745,0.6998378966407792,0.8183131436049776,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A5,W + LEACE,0.7662059280065046,0.7049804827897561,0.8219714019469798,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,arm,A6,L + LEACE,0.7313548673220489,0.6675060055497047,0.7927240527647624,0.0,< 1e-4,10000,1.0,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,A4 - A3,erasure,0.2061497523837682,0.16871635998828988,0.244953593511907,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,A3 - A2,lesion views,-0.004471875230985245,-0.01709761580171473,0.007923166392993973,0.491,0.491,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,A2 - A0,layers + head,0.017370093872422165,-0.007279674005170131,0.04156503013056711,0.1666,0.1666,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,A4 - A5,drop views,-0.00491536698943007,-0.015254910726219916,0.005772339817634983,0.359,0.359,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,A4 - A6,drop layers,0.029935693695025578,-0.006654271721385814,0.06645137281360555,0.1126,0.1126,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,A1 - A0,masking,-0.11804272303939689,-0.1696151206257986,-0.0681694162316731,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A0,PanDerm-L probe,0.8920467144652229,0.8484825132704598,0.9305579809613989,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A1,masking alone,0.841451696355976,0.7911207106940734,0.8874943975161038,0.0,< 1e-4,10000,0.5,30.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A2,layers (W),0.8930445709217237,0.8516560605165762,0.9293260144610561,0.0,< 1e-4,10000,0.5,1.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A3,W + L,0.8846921428043463,0.8406546803487545,0.9232276391861883,0.0,< 1e-4,10000,1.0,1.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A4,vF-img-PD,0.8784093428930446,0.8333979291204828,0.9178892785088183,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A5,W + LEACE,0.8793332840564713,0.8344181807996602,0.918135484685683,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,arm,A6,L + LEACE,0.8543129573508759,0.8067080405873249,0.89793462561083,0.0,< 1e-4,10000,1.0,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,A4 - A3,erasure,-0.006282799911301651,-0.02416882018004806,0.009956088280618523,0.4654,0.4654,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,A3 - A2,lesion views,-0.008352428117377464,-0.017925615128575944,0.00045924542386960624,0.0612,0.0612,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,A2 - A0,layers + head,0.0009978564565008563,-0.014611333386321859,0.016288293385288817,0.9118,0.9118,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,A4 - A5,drop views,-0.0009239411634266448,-0.009638723172609793,0.007909762425619485,0.842,0.842,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,A4 - A6,drop layers,0.024096385542168752,-0.0023537234813627126,0.0507452967183396,0.0708,0.0708,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,A1 - A0,masking,-0.050595018109246825,-0.0885079258209308,-0.015892136290695275,0.0042,0.0042,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A0,PanDerm-L probe,0.5721413260403577,0.5008637631842422,0.6422920376633594,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A1,masking alone,0.8551629832212285,0.8078340548340548,0.898718117011521,0.0,< 1e-4,10000,0.5,10.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A2,layers (W),0.6172296548155813,0.5518035976544909,0.6821124220195428,0.0,< 1e-4,10000,0.5,3.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A3,W + L,0.6217754453396408,0.5566181200203675,0.6864699498870694,0.0,< 1e-4,10000,0.5,3.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A4,vF-img-PD,0.7779954172518294,0.7195639454499749,0.8320890564530156,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A5,W + LEACE,0.7748170596496415,0.7159708217484204,0.8289018258212327,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,arm,A6,L + LEACE,0.8082637297656885,0.7528597954312318,0.8600565321884148,0.0,< 1e-4,10000,1.0,10.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,A4 - A3,erasure,0.15621997191218862,0.12642454756290664,0.18751198402026156,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,A3 - A2,lesion views,0.0045457905240594565,-0.0019272538411640781,0.011131581412120617,0.1674,0.1674,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,A2 - A0,layers + head,0.04508832877522362,0.01212295305897935,0.07873834194382551,0.0054,0.0054,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,A4 - A5,drop views,0.0031783576021878757,-0.005331795397584793,0.012323969995634862,0.4488,0.4488,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,A4 - A6,drop layers,-0.030268312513859086,-0.0679072066181269,0.0055481504788438595,0.0934,0.0934,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,A1 - A0,masking,0.2830216571808708,0.22812571554018593,0.33882718961682706,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A0,PanDerm-L probe,0.8966664202823564,0.8545207213275586,0.9339346463619288,0.0,< 1e-4,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A1,masking alone,0.8551629832212285,0.8078340548340548,0.898718117011521,0.0,< 1e-4,10000,0.5,10.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A2,layers (W),0.8933771897405574,0.8519266570494362,0.9292526036290952,0.0,< 1e-4,10000,0.5,3.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A3,W + L,0.8898662133195359,0.8480075504938689,0.9265850172443342,0.0,< 1e-4,10000,0.5,3.0,0.0,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A4,vF-img-PD,0.8882400768719048,0.8463094055647931,0.9253056100084295,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A5,W + LEACE,0.8886096533372755,0.8458513747787526,0.9249797182455802,0.0,< 1e-4,10000,0.5,30.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,arm,A6,L + LEACE,0.8709069406460197,0.8264798907065412,0.9104743024559282,0.0,< 1e-4,10000,1.0,10.0,1.0,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,A4 - A3,erasure,-0.001626136447631099,-0.015353564681686624,0.01122079531365656,0.8196,0.8196,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,A3 - A2,lesion views,-0.0035109764210214944,-0.008603954638094496,0.0011066011022959194,0.1354,0.1354,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,A2 - A0,layers + head,-0.003289230541799082,-0.020828675571352154,0.013673502865175755,0.7104,0.7104,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,A4 - A5,drop views,-0.00036957646537072453,-0.00784884861815922,0.006992513328124458,0.9476,0.9476,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,A4 - A6,drop layers,0.01733313622588506,-0.005495563521677074,0.03945329697694114,0.1388,0.1388,10000,,,,patient,reported
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,A1 - A0,masking,-0.04150343706112791,-0.07484683208991856,-0.01012565669050651,0.0094,0.0094,10000,,,,patient,reported

@@ -1,0 +1,7 @@
+benchmark,arm,arm_name,quantity,metric,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label
+PAD-UFES-20 location test (E5),A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,0.2830216571808708,0.22812571554018593,0.33882718961682706,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,-0.11804272303939689,-0.1696151206257986,-0.0681694162316731,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,0.4010643802202677,0.3406445310018422,0.4626850418598252,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.2058540912114717,0.15747586749659462,0.25583514290101117,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.21904797102520512,0.16980294244817523,0.27038024730910426,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,-0.013193879813733433,-0.03390485482021856,0.008035776694181896,0.2228,0.2228,10000,patient,reported
