@@ -400,7 +400,8 @@ def table():
                         "p": R.p, "p_text": R.p_text, "p_holm_step3": R.p_holm, "lo_bonferroni_adj": R.lo_bonferroni_adj, "hi_bonferroni_adj": R.hi_bonferroni_adj, "n_draws_usable": R.n_draws_usable, "n_draws_le0": R.n_draws_le0, "n_draws_ge0": R.n_draws_ge0, "verdict_step3": R.verdict,
                         "diff_vs_published": R.method_val - R.published, "alpha": R.alpha, "C": R.C, "selection": "Step 3 (val, headline metric; step3_pd_choices.json)"})
     T = pd.concat([s3r] + [pd.read_csv(f) for f in sorted(ROWS.glob("*.csv"))], ignore_index=True)
-    T["source_label"] = source_label(T.benchmark, T.comparator)
+    own = T["source_label"].fillna("").astype(str) if "source_label" in T else pd.Series("", index=T.index)   # rows that carry their own label (am. 14) keep it
+    T["source_label"] = np.where(own != "", own, source_label(T.benchmark, T.comparator))
     T.to_csv(RES / "complete_table.csv", index=False); print(T.round(4).to_string())
 
 
