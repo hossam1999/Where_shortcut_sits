@@ -1,0 +1,19 @@
+benchmark,arm,arm_name,quantity,metric,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label
+BCN20000 location test (E2),A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,0.331681492567445,0.3004905478093789,0.3681724831291135,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,0.0634221199302493,0.0437387620129614,0.0823122870960177,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,0.2682593726371957,0.236030939254859,0.3054161276459488,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.2702987626482818,0.2422923551912384,0.3026454465002897,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.3717604250908088,0.344374208750942,0.4021806156038509,0.0,< 1e-4,10000,lesion (per fold),reported
+BCN20000 location test (E2),A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,-0.101461662442527,-0.1151229185933408,-0.0873866348767788,0.0,< 1e-4,10000,lesion (per fold),reported
+HAM10000 (DermLIP split) location test,A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,-0.0389735289633251,-0.0609890459415322,-0.0168521063321799,0.0006,0.0006,10000,lesion,reported
+HAM10000 (DermLIP split) location test,A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,0.1727771718095773,0.1501294341776313,0.1956463652702241,0.0,< 1e-4,10000,lesion,reported
+HAM10000 (DermLIP split) location test,A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,-0.2117507007729025,-0.2326942478269417,-0.1905955957107054,0.0,< 1e-4,10000,lesion,reported
+HAM10000 (DermLIP split) location test,A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.1004304328958634,0.0792305958699192,0.1215984083471286,0.0,< 1e-4,10000,lesion,reported
+HAM10000 (DermLIP split) location test,A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.3350779353295098,0.3091978734575199,0.3619226297656924,0.0,< 1e-4,10000,lesion,reported
+HAM10000 (DermLIP split) location test,A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,-0.2346475024336464,-0.2579080031311317,-0.2118162885392398,0.0,< 1e-4,10000,lesion,reported
+PAD-UFES-20 location test (E5),A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,0.2830216571808708,0.2281257155401859,0.338827189616827,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,-0.1180427230393968,-0.1696151206257986,-0.0681694162316731,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,0.4010643802202677,0.3406445310018422,0.4626850418598252,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.2058540912114717,0.1574758674965946,0.2558351429010111,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.2190479710252051,0.1698029424481752,0.2703802473091042,0.0,< 1e-4,10000,patient,reported
+PAD-UFES-20 location test (E5),A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,-0.0131938798137334,-0.0339048548202185,0.0080357766941818,0.2228,0.2228,10000,patient,reported
