@@ -17,7 +17,10 @@ OUT = Path("/workspace/data/final/eff"); OUT.mkdir(parents=True, exist_ok=True);
 
 def lesion_src(tag):
     """(names, loader, masks dict) exactly as the stored lesion features of this tag were built."""
-    import common as C
+    if "common" in sys.modules and not str(getattr(sys.modules["common"], "__file__", "")).endswith("v7l_p1/common.py"):
+        del sys.modules["common"]                                 # engineering fix: armv3 puts scripts/round8 (own common.py) first on sys.path
+    sys.path.insert(0, str(ROOT / "scripts/replication/v7l_p1")); import common as C
+    assert C.__file__.endswith("v7l_p1/common.py"), C.__file__
     if tag.startswith("s3_"):
         import s3prep as P
         ds = tag[3:]; t = P.load_table(ds); Mk = np.load(P.S3 / ds / "masks224.npy"); fm = dict(zip(t.image, t.file))
@@ -91,7 +94,14 @@ def L(tag):
     print("EFFEAT_DONE L", tag, F.shape, f"check {chk:.2e}", f"{(time.time() - t0) / len(keys):.4f} s/img", flush=True)
 
 
+def _wait_fix():
+    """Keep the cost timing alone: wait while the BCN lesion-feature re-extraction (engineering fix, 2026-12-17) runs."""
+    lg = Path("/workspace/logs/final.log")
+    while "EFF_BCN_FIX_START" in lg.read_text() and "EFF_BCN_FIX_DONE" not in lg.read_text(): time.sleep(60)
+
+
 def cost(n=480, bs=16):
+    _wait_fix()
     """Per component and per variant, on n BCN20000 images, batch bs, GPU alone (run when no other GPU job runs): PanDerm-L pass (one view,
     with the W hooks), lesion segmenter (shared U-Net, flip TTA, as the masks were made), lesion view preparation (mask / ring crop, CPU),
     LEACE + head (CPU, measured in effic.py).  Variant time = what the variant runs end to end per image (segmenter + view prep only when it

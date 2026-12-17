@@ -404,3 +404,10 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Extension reference refits (A1–A6, and their use in A8 / transfer) run on the CPU in float64 with CUDA hidden, as do A7 and A7@A1.
   - A refit is accepted if every |ΔAUROC| vs published ≤ 0.005 (was 1e-6); otherwise it is unavailable.
   - Details: docs/extensions/a7_a8_pad/PROTOCOL.md §4 and STATUS; commit 705f0df.
+
+- 2026-12-17 22:41 UTC — **Engineering fix (efficiency study, am. 9):**
+  - Problem: effeat L for bcn and bcnloc_inside exited 1 (bcnloc_outside would too). armv3 prepends scripts/round8, whose own common.py shadowed v7l_p1/common.py (no attribute W). No feature or score had been produced.
+  - Fix: effeat.lesion_src now imports v7l_p1/common explicitly and asserts it.
+  - /workspace/orch/fixeff.sh re-extracts the three BCN lesion sets, reruns effic bcn (which will have found no features) and effic perf.
+  - effeat cost now waits for EFF_BCN_FIX_DONE, so the cost timing stays alone. Nothing else changes.
+- 2026-12-17 22:41 UTC — CBDebug: cbdrerun loc done (22:33); a3 loc_cbdebug2 is scoring (consistency check passed earlier).
