@@ -2151,3 +2151,6 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   (possible pretraining overlap with the test sources; no misconduct implied). The single model is vF-img-PD (PanDerm-L only); Step 3
   primary = vF-img-PD vs the PanDerm-L probe on four datasets; vF-img / vF not scored; Amendment 3 tables run for vF-img-PD; v13–v23
   stay as development history (`docs/PREREGISTRATION_VF.md`, Amendment 5).
+- **A73 amendment 6 (2026-12-17, author; no vF-img-PD choice or score exists):** one Step 3 win rule = Bonferroni-adjusted paired-
+  bootstrap interval above 0 (as coded; Holm p reported beside; labels corrected); patient-separated PAD folds for vF-img-PD (reported);
+  location interaction from saved E2 scores (exploratory) (`docs/PREREGISTRATION_VF.md`, Amendment 6).

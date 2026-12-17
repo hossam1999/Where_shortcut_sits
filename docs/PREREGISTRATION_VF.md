@@ -156,3 +156,30 @@ misconduct is implied.
 5. **Pretraining check:** the machine still records DermFM-Zero's and PanDerm's stated pretraining sources in
    `results/final/pretraining_sources.md` (record only).
 
+## Amendment 6 (2026-12-17, author; branch at 7827dcd; no vF-img-PD choice, score marker or score exists)
+
+Prompted by an external review that found three different wordings of the Step 3 win rule (this registration: "Holm-adjusted
+interval above 0"; `results/final/datasets.md`: "Holm-adjusted p < 0.05"; `scripts/replication/final/vfpd.py`: a fixed
+Bonferroni-width percentile interval, labelled Holm). Fixed now, before any vF-img-PD output exists:
+
+1. **Step 3 verdict rule (one rule):** vF-img-PD **beats** the PanDerm-L probe on a dataset if that dataset's gate passed and the lower
+   end of the **Bonferroni-adjusted paired-bootstrap percentile interval** (percentiles 2.5/k and 100 − 2.5/k, k = number of primary
+   comparisons with a passed gate, here 4: the 0.625th and 99.375th) lies above 0. This is the rule `vfpd.py` already codes; it is
+   at least as strict as Holm. Reported beside every row and never used for the verdict: the ordinary 95 % interval, the raw
+   two-sided bootstrap p (2 × smaller tail share), the Holm-adjusted p, the tail counts, and the number of usable draws (draws where
+   the metric is undefined for a resample are counted and excluded). A p with no draw at or below 0 is printed as "< 1e-4".
+   Column and label names are corrected to "Bonferroni-adjusted" in `vfpd.py`, `a3.py` and `datasets.md` (wording only; no change
+   to any computation). A whole-benchmark claim ("beats PanDerm on the four benchmarks") requires all four; otherwise the paper
+   names the datasets won and reports all four estimates.
+2. **Patient-separated PAD-UFES-20 for vF-img-PD (reported; these folds were used by earlier versions):** the v16 five folds,
+   verified before fitting (2,298 images, 1,373 patients, assignment sha1 starting `9cc2d81c00ab`; zero shared patients between
+   partitions; one held-out prediction per image). Fold k: test k, validation k + 1 (mod 5), training the rest. vF-img-PD (α / C on
+   that fold's validation set), the PanDerm-L probe refitted with their linear-probe code on the training rows, and both DermLIP
+   probes with Derm1M's code where the budget allows, on identical rows. Primary measure: pooled out-of-fold accuracy; also W-F1,
+   macro-F1, per-class recall and support, fixes / breaks; paired bootstrap of patients within their held-out folds (10,000, seed
+   20261215). Sensitivity: the same with the 32 images of the 16 byte-identical PAD pairs removed. Its own label; not part of Step 3.
+3. **Location interaction from saved E2 scores (no new fits; computed after the E2 results were seen, so labelled exploratory):**
+   on the BCN20000 lesion-disjoint folds, interaction = [masking alone (R2) − PanDerm-L probe (R0)] outside − [R2 − R0] inside on
+   reversed-test AUROC, one paired lesion-level bootstrap within folds over both positions (10,000, seed 20261215), each component
+   with its interval; the same for v7L (R7_df) and, once scored, vF-img-PD on the Amendment 3 BCN location rows.
+
