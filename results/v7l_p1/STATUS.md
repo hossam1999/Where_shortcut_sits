@@ -385,7 +385,7 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
     - 300 images × 2 positions: raw images and masked / ring view inputs differ only inside the disc.
     - G1 tail relaunched as /workspace/orch/g1b.sh (same steps: a3 loc_cbdebug2 → ablate cbd → table → CBD_DONE), gated on that check.
   - **Items 1–2, HAM** (/workspace/orch/ham16.sh):
-    1. Lossless PNGs of the same decoded images for all no-disc rows (all rows without a disc + all test rows, which form the clean test): 7,997 images.
+    1. Lossless PNGs of the same decoded images for all no-disc rows (all rows without a disc + all test rows, which form the clean test): 7,626 images.
     2. ham16.py check: sample of 350 disc images × 2 positions. Asserts clean PNG = decoded source, same masks224 arrays, and that the masked / ring view inputs differ only inside the disc. Stops on failure.
     3. a3feat L hamloc_clean (same v8feats path and masks224 as the disc rows).
     4. Score once: a3 loc_ham_am16 (8 rows → complete_rows/loc_ham_am16.csv) and ablate ham_am16 (A1, A3, A4, A6, contrasts, interactions → ablation_rows/ham_am16*.csv). Per-image probabilities are saved.
