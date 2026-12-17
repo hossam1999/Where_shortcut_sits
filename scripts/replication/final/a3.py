@@ -249,7 +249,7 @@ def loc_bcn():
     tab = pd.read_csv(C.FE / "disc_table.csv"); feas = tab.feasible.to_numpy(); fn = list(tab.image[tab.feasible]); fpos = {n: j for j, n in enumerate(fn)}
     Bc = PDB("bcn", "bcn", list(names))
     Bd = {v: PDB(f"bcnloc_{v}", f"bcnloc_{v}", fn) for v in ("outside", "inside")}
-    E2 = pd.read_csv(ROOT / "results/v7l_p1/e2_scores.csv.gz"); E2 = E2[(E2.arm == "R0") & (E2.validation == "train_env")]; out = []
+    E2 = pd.read_csv(ROOT / "results/v7l_p1/e2_scores.csv.gz"); E2 = E2[(E2.arm == "R0") & (E2.validation == "train_env")]; out = []; SC = []
     for v in ("inside", "outside"):
         Pm = {"test": [], "clean": []}; Pr = {"test": [], "clean": []}; folds = []; chs = []
         for k in range(5):
@@ -268,6 +268,9 @@ def loc_bcn():
             for w, col in (("test", "p_reversed"), ("clean", "p_clean")): Pm[w].append(P[w]); Pr[w].append(np.c_[1 - e[col], e[col]])
             folds.append((y["test"], les[idx["test"]])); print("loc_bcn", v, sp, {a: b for a, b in ch.items() if a != "val_scores"}, flush=True)
         FB = boot.FoldBoot(folds)
+        for k in range(5):                                   # saved for the A73 am. 6 interaction (e2inter.py)
+            sp = f"rs{k}"; ti = {s_: i[feas[i]] for s_, i in C.split_idx(df, fo, sp).items()}["test"]
+            SC.append(pd.DataFrame({"split": sp, "position": v, "image": names[ti], "lesion_id": les[ti], "label": Yb[ti], "p_reversed": Pm["test"][k][:, 1], "p_clean": Pm["clean"][k][:, 1]}))
         for w in ("test", "clean"):
             r = FB.contrast(Pm[w], Pr[w], alpha=0.05)["auroc"]
             out.append({"benchmark": f"BCN20000 location test (E2), disc {v} the lesion ({'reversed' if w == 'test' else 'clean'} test)", "paper": "PanDerm (Nat. Med. 2025)",
@@ -275,6 +278,7 @@ def loc_bcn():
                         "vF_img_PD": r["val_a"], "comparator": "PanDerm-L probe refitted (R0, E2 run)", "comparator_reproduced": r["val_b"], "published": np.nan, "diff_vs_reproduced": r["diff"],
                         "lo95": r["lo95"], "hi95": r["hi95"], "p": r["p"], "diff_vs_published": np.nan, "alpha": ";".join(str(c["alpha"]) for c in chs), "C": ";".join(str(c["C"]) for c in chs),
                         "selection": "training-environment val auroc per fold", "leace_flags_used": ";".join(str(c["leace_flags_used"]) for c in chs)})
+    pd.concat(SC).to_csv(A3 / "vfimgpd_locbcn_scores.csv", index=False)
     pd.DataFrame(out).to_csv(ROWS / "loc_bcn.csv", index=False); print(pd.DataFrame(out).round(4).to_string(), flush=True)
 
 
