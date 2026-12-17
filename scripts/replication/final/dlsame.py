@@ -11,10 +11,10 @@ alpha / C on each dataset's validation split by its headline metric -> results/f
 Scored once: vF-img-DL vs the DermLIP PanDerm-B probe (saved predictions of a3.newds_run, Derm1M's code) and vs vF-img-PD (saved Step 3
 predictions), Step 3 bootstrap (patient HIBA / MSKCC, image Dermnet; 10,000, seed 20261215; 95 %).  MSKCC rows are labelled 'encoder may
 have seen these images' (am. 13) and go to the supplementary table only.  -> results/final/complete_rows/dermlip_sameenc.csv
-    python dlsame.py feat <HIBA|MSKCC|Dermnet> | choose | score"""
+    python dlsame.py smoke | feat <HIBA|MSKCC|Dermnet> | choose | score"""
 import json, os, sys, time
 from pathlib import Path
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, torch
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; REP = HERE.parent
 sys.path[:0] = [str(HERE), str(ROOT / "src"), str(REP / "v19"), str(REP / "v17"), str(REP / "v13"), str(REP / "v11"), str(REP / "v8"), str(REP / "v7l_p1"), str(REP / "arm_v3")]
 RES = ROOT / "results/final"; OUT = Path("/workspace/data/final/dl"); OUT.mkdir(parents=True, exist_ok=True)
@@ -25,15 +25,58 @@ DLSRC = "/workspace/third_party/Derm1M/src"; DLCWD = "/workspace/third_party/Der
 SEEN = "encoder may have seen these images"
 
 
+def _encoder(dev):
+    """Their get_encoder (weights + transform) and forward hooks capturing the mean patch token after BLOCKS into cap."""
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    for p in (DLCWD, DLSRC):
+        if p not in sys.path: sys.path.insert(0, p)
+    cwd = os.getcwd(); os.chdir(DLCWD)
+    from models.builder import get_encoder
+    m, tf = get_encoder(MODEL); m = m.eval().to(dev); os.chdir(cwd); v = m.visual; assert len(v.blocks) == 12
+    cap = {}; hooks = [v.blocks[l - 1].register_forward_hook(lambda mod, i, o, l=l: cap.__setitem__(l, o[:, 1:, :].float().mean(1))) for l in BLOCKS]
+    return m, tf, cap, hooks
+
+
+def _batch(m, cap, x, check=False):
+    """x (b, 3, 224, 224) -> (b, 4, 768): [block 8, 9, 11 mean patch token, encode_image], each the mean over the 8 dihedral views.
+    The hook captures are copied right after the 8-view pass, before any other forward (the identity check re-fires the hooks)."""
+    import v17feat as F17
+    vw = F17.views(x); bs = x.shape[0]; g = m.encode_image(vw.flatten(0, 1)).float()
+    hs = [cap[l].clone() for l in BLOCKS]
+    assert g.shape[0] == 8 * bs and all(h.shape[0] == 8 * bs for h in hs), ([h.shape for h in hs], g.shape, bs)
+    if check:                                                 # view 0 is the identity: its embedding is exactly their probe's feature
+        g0 = m.encode_image(x).float(); assert torch.allclose(g.view(bs, 8, -1)[:, 0], g0, rtol=1e-3, atol=1e-3)
+    return torch.stack(hs + [g], 1).view(bs, 8, 4, -1).mean(1)
+
+
+def _reference(m, cap, x):
+    """Per view, one forward and an immediate read of the captures (no other pass in between); mean over the 8 views."""
+    import v17feat as F17
+    vw = F17.views(x); out = []
+    for k in range(8):
+        g = m.encode_image(vw[:, k]).float(); out.append(torch.stack([cap[l].clone() for l in BLOCKS] + [g], 1))
+    return torch.stack(out, 0).mean(0)
+
+
+def smoke():
+    """Engineering check (CPU, 4 HIBA images): batch 1 with the identity check, batch 2 without; both must equal the reference."""
+    import s3prep as P
+    from PIL import Image
+    t = P.load_table("HIBA"); m, tf, cap, hooks = _encoder("cpu"); files = list(t.file[:4]); res = []
+    with torch.inference_mode():
+        for j, chk in ((0, True), (2, False)):
+            x = torch.stack([tf(Image.open(f).convert("RGB")) for f in files[j:j + 2]])
+            a = _batch(m, cap, x, check=chk); r = _reference(m, cap, x); assert a.shape == r.shape == (2, 4, 768)
+            d = float((a - r).abs().max() / r.abs().max()); res.append(d); assert d < 1e-4, ("smoke failed", chk, d)
+    for h in hooks: h.remove()
+    print("DLSAME_SMOKE_OK", ["%.2e" % d for d in res], flush=True)
+
+
 def feat(ds):
-    import torch, s3prep as P, v17feat as F17
+    import s3prep as P
     from PIL import Image
     if (OUT / f"s3_{ds}.npz").exists(): print("exists", ds, flush=True); return
-    t = P.load_table(ds); keys = list(t.image); files = list(t.file)
-    os.environ["HF_HUB_OFFLINE"] = "1"; sys.path[:0] = [DLCWD, DLSRC]; cwd = os.getcwd(); os.chdir(DLCWD)
-    from models.builder import get_encoder
-    m, tf = get_encoder(MODEL); m = m.eval().cuda(); os.chdir(cwd); v = m.visual; assert len(v.blocks) == 12
-    cap = {}; hooks = [v.blocks[l - 1].register_forward_hook(lambda mod, i, o, l=l: cap.__setitem__(l, o[:, 1:, :].float().mean(1))) for l in BLOCKS]
+    t = P.load_table(ds); keys = list(t.image); files = list(t.file); m, tf, cap, hooks = _encoder("cuda")
 
     class D(torch.utils.data.Dataset):
         def __len__(self): return len(files)
@@ -42,11 +85,8 @@ def feat(ds):
     dl = torch.utils.data.DataLoader(D(), batch_size=32, num_workers=4, pin_memory=True, prefetch_factor=4)
     with torch.inference_mode():
         for b, (x, ix) in enumerate(dl):
-            x = x.cuda(non_blocking=True); vw = F17.views(x); bs = vw.shape[0]; g = m.encode_image(vw.flatten(0, 1)).float()
-            if b == 0:                                            # view 0 is the identity: its embedding is exactly their probe's feature
-                g0 = m.encode_image(x).float(); assert torch.allclose(g.view(bs, 8, -1)[:, 0], g0, rtol=1e-3, atol=1e-3)
-            out = torch.stack([cap[l] for l in BLOCKS] + [g], 1).view(bs, 8, 4, -1).mean(1)
-            assert out.shape[-1] == 768 and torch.isfinite(out).all(); F[ix.numpy()] = out.cpu().numpy().astype(np.float16)
+            out = _batch(m, cap, x.cuda(non_blocking=True), check=(b == 0))
+            assert out.shape == (len(ix), 4, 768) and torch.isfinite(out).all(); F[ix.numpy()] = out.cpu().numpy().astype(np.float16)
             if b % 50 == 0: print(ds, b * 32, "/", len(keys), f"{time.time() - t0:.0f}s", flush=True)
     for h in hooks: h.remove()
     np.savez(OUT / f"s3_{ds}.npz", keys=np.array(keys, dtype=str), F=F); print("DLFEAT_DONE", ds, F.shape, f"{(time.time() - t0) / len(keys):.3f} s/img", flush=True)
