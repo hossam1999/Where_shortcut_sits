@@ -331,7 +331,7 @@ def loc_ham(am16=False):
     once("loc_ham_am16" if am16 else "loc_ham"); import boot
     H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); nm = list(t.image); y = t.mal.to_numpy(); pres = t.pres.to_numpy().astype(bool)
     idx = {s_: np.flatnonzero((t.split == s_).to_numpy()) for s_ in ("train", "val", "test")}
-    Bc = PDB("ham", "a3_hamloc_clean" if am16 else "ham", nm); keep = []   # A73 am. 16: no-disc lesion block through the disc rows' path
+    Bc = ham_clean_blocks(nm) if am16 else PDB("ham", "ham", nm); keep = []   # A73 am. 16: no-disc lesion block through the disc rows' path
     from v13 import e7_meta
     cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); out = []
     for v in ("inside", "outside"):
@@ -343,6 +343,7 @@ def loc_ham(am16=False):
                 for k, b in enumerate(o): b[pr] = Bd[k][j]
             return o
         B, ix = _stack([("train", bl(idx["train"])), ("val", bl(idx["val"])), ("test", bl(idx["test"])), ("clean", bl(idx["test"], False))])
+        assert all(np.isfinite(b).all() for b in B), "a row without a disc lacks its am. 16 lesion block"
         yy = np.concatenate([y[idx["train"]], y[idx["val"]], y[idx["test"]], y[idx["test"]]]); A = np.zeros((len(yy), 1), int); A[ix["train"], 0] = pres[idx["train"]]
         P, ch = fit_vfimg(B, yy, ix, "auroc", A=A, extra={"test": ix["test"], "clean": ix["clean"]}); te = idx["test"]; FB = boot.FoldBoot([(y[te], cl[te])])
         stems = [Path(nm[r]).stem for r in te]
@@ -417,6 +418,16 @@ def source_label(bench, comp):
     b = pd.Series(bench).astype(str); c = pd.Series(comp).astype(str)
     lab = np.where(b.str.contains("|".join(SEEN)), "encoder may have seen these images", "no listed overlap")
     return np.where(c.str.contains("DermLIP"), lab, "")
+
+def ham_clean_blocks(nm):
+    """A73 am. 16: HAM blocks for the rows WITHOUT a disc: whole-image blocks as before; lesion block from a3_hamloc_clean, which covers every
+    row ever used without a disc (no-disc rows + all test rows).  Disc-present training / validation rows always take their disc block, so
+    their clean lesion entry is NaN here and is asserted never to reach a fit."""
+    import v8conf as V8
+    ck = set(pd.read_csv(V8.FE8 / "a3_hamloc_clean_names.csv").name); ii = [i for i, n in enumerate(nm) if n in ck]
+    Ls = vfpd.lesion("a3_hamloc_clean", [nm[i] for i in ii]); L = np.full((len(nm), Ls.shape[1]), np.nan); L[ii] = Ls
+    return vfpd.whole("ham", nm) + [L]
+
 
 def loc_ham_am16(): loc_ham(am16=True)
 

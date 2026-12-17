@@ -411,3 +411,9 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - /workspace/orch/fixeff.sh re-extracts the three BCN lesion sets, reruns effic bcn (which will have found no features) and effic perf.
   - effeat cost now waits for EFF_BCN_FIX_DONE, so the cost timing stays alone. Nothing else changes.
 - 2026-12-17 22:41 UTC — CBDebug: cbdrerun loc done (22:33); a3 loc_cbdebug2 is scoring (consistency check passed earlier).
+
+- 2026-12-17 22:49 UTC — **A73 am. 16, engineering fix before any score:**
+  - At 22:47, a3 loc_ham_am16 crashed while loading data, before any fit (KeyError).
+  - Cause: the scoring code asked for the rebuilt no-disc lesion block for every HAM row. That block only covers rows used without a disc (7,626 images). Disc-present training / validation rows always take their disc block instead.
+  - Fix: a3.ham_clean_blocks fills those unused entries with NaN and asserts that no NaN reaches a fit, in both a3.loc_ham(am16) and ablate.ham(am16).
+  - The one-time marker written at 22:47:17 (no score computed) was moved aside to /workspace/data/final/a3_loc_ham_am16.started.crashed_2247, and the score was restarted (/workspace/orch/ham16b.sh).

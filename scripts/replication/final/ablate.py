@@ -209,7 +209,7 @@ def ham(am16=False):
     from v13 import e7_meta
     H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); nm = list(t.image); y = t.mal.to_numpy(); pres = t.pres.to_numpy().astype(bool)
     idx = {s_: np.flatnonzero((t.split == s_).to_numpy()) for s_ in ("train", "val", "test")}; te = idx["test"]
-    Bc = a3.PDB("ham", "a3_hamloc_clean" if am16 else "ham", nm); cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); FB = boot.FoldBoot([(y[te], cl[te])])
+    Bc = a3.ham_clean_blocks(nm) if am16 else a3.PDB("ham", "ham", nm); cl = e7_meta("HAM").set_index("image").loc[nm].cluster.astype(str).to_numpy(); FB = boot.FoldBoot([(y[te], cl[te])])
     ref = pd.read_csv(RES / ("complete_rows/loc_ham_am16.csv" if am16 else "complete_rows/loc_ham.csv")); P, ch = {}, {}; arms = ("A1", "A3", "A4", "A6") if am16 else ARMS
     for v in ("inside", "outside"):
         dn = list(t.image[t.pres]); dpos = {n: j for j, n in enumerate(dn)}; Bd = a3.PDB(f"hamloc_{v}", f"a3_hamloc_{v}", dn)
@@ -220,6 +220,7 @@ def ham(am16=False):
                 for k, b in enumerate(o): b[pr] = Bd[k][j]
             return o
         B, ix = a3._stack([("train", bl(idx["train"])), ("val", bl(idx["val"])), ("test", bl(idx["test"])), ("clean", bl(idx["test"], False))])
+        assert all(np.isfinite(b).all() for b in B), "a row without a disc lacks its am. 16 lesion block"
         yy = np.concatenate([y[idx["train"]], y[idx["val"]], y[idx["test"]], y[idx["test"]]]); A = np.zeros((len(yy), 1), int); A[ix["train"], 0] = pres[idx["train"]]
         stems = [Path(nm[r]).stem for r in te]
         for which in ("reversed", "clean"):
