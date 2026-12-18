@@ -472,3 +472,17 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Stopped (fixeff.sh first, then effic.py); no output had been written.
   - Relaunched with at most 3 threads: /workspace/orch/fixeff2.sh, same steps (effic bcn → 'effic bcn2 exit'; wait 'effic perf exit'; effic perf → 'effic perf2 exit'; EFF_BCN_FIX_DONE).
   - effic.py's 'Full == vF-img-PD' self-checks: the tolerance went from 1e-9 to 1e-4, and each check now prints its difference. This is the same engineering fix as abl12 (a GPU refit differed by 1.6e-6 there). PAD had already passed at 1e-9.
+
+- 2026-12-18 02:53 UTC — **A73 am. 16 aggregation fix (author's repository review, item 2; engineering only).**
+  - Finding: ablate.table() left the corrected am. 16 ablation rows out of ablation.csv, but its interaction glob included both ham_interaction.csv and ham_am16_interaction.csv. The 01:47 regeneration therefore put both HAM interaction versions into ablation_interaction.csv. Also, complete_table / complete_rows hold both HAM location versions, and the originals are not labelled superseded.
+  - Historical outputs unchanged: ablation.csv, ablation_interaction.csv, complete_rows/loc_ham.csv, ablation_rows/ham*.csv are left exactly as they are. ablate.table()'s interaction glob now excludes _am12 / _am16 for any future rerun (not rerun now).
+  - New canonical corrected tables: scripts/replication/final/canon.py → results/final/canonical/{ablation, ablation_interaction, complete_rows, superseded_ham}.csv.
+    - HAM uses the am. 16 A1 / A3 / A4 / A6 rows and the A4 − A3, A4 − A6, A1 − A0 contrasts exclusively.
+    - It keeps the unaffected A0 / A2 / A5 rows and A2 − A0.
+    - A3 − A2 and A4 − A5 are marked 'unavailable' (A2 / A5 per-image predictions never saved).
+    - Interactions come from ham_am16_interaction.csv only.
+    - complete_rows uses loc_ham_am16.csv in place of loc_ham.csv.
+    - superseded_ham.csv keeps the originals, labelled 'superseded: pipeline mismatch (Amendment 16)', for the side-by-side report.
+    - Every active (benchmark, method, kind / arm / quantity, position, metric, test) key is asserted unique.
+  - Tests: tests/final/test_canon.py (3 passed).
+  - **Rule from now on:** all manuscript tables, plots, results documents and later analyses (incl. the am. 17 extension) read results/final/canonical/, never the historical aggregates.
