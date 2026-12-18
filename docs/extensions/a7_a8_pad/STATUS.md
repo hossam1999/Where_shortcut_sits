@@ -87,3 +87,4 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - Every score and the report push all aggregate result files (tables, grid reports, render audits, REPORT.md, REGISTRY.md, plots) as soon as they exist. Per-image predictions, checkpoints and features stay private under /workspace/data/extensions.
 - 2026-12-18 11:09 — a7 development choices written (training-environment validation AUROC only; author's grid-failure rule incl. the more-than-half guard; a7_grid_report.csv; datasets pad, bcn). Not yet frozen.
 - 2026-12-18 11:09 — FREEZE b2: choices_b2.json committed before any b2 test evaluation (sha1 be3664cdc6ad6bfbfc63ac6135ead51dbfc832c0).
+- 2026-12-18 11:09 — FREEZE a7: choices_a7.json committed before any a7 test evaluation (sha1 4128f034b45e74d62e9cb09c93125a6d00a24088).

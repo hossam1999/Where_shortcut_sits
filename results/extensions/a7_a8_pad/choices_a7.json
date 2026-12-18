@@ -1,0 +1,708 @@
+{
+ "study": "a7",
+ "protocol_sha1": "e299838fedc1cecc489b6775be2afae49c387d1f",
+ "choices": [
+  {
+   "dataset": "pad",
+   "position": "inside",
+   "split": "E5",
+   "A7": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 0.5,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8338860301124452,
+    "0.5|1.0": 0.8578235182008768,
+    "0.5|3.0": 0.8770344959024204,
+    "0.5|10.0": 0.8916714312940728,
+    "0.5|30.0": 0.8994854202401372,
+    "1.0|0.3": 0.8612921669525444,
+    "1.0|1.0": 0.881303602058319,
+    "1.0|3.0": 0.8926624737945493,
+    "1.0|10.0": 0.90020964360587,
+    "1.0|30.0": 0.9016199733180866
+   },
+   "flags_used": [
+    0
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 741,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 223,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "pad",
+   "position": "outside",
+   "split": "E5",
+   "A7": {
+    "alpha": 0.5,
+    "C": 10.0
+   },
+   "A7@A1": {
+    "alpha": 0.5,
+    "C": 10.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8488660186773395,
+    "0.5|1.0": 0.8633886030112445,
+    "0.5|3.0": 0.8708595387840671,
+    "0.5|10.0": 0.8747093577282257,
+    "0.5|30.0": 0.8687631027253669,
+    "1.0|0.3": 0.8646845816657137,
+    "1.0|1.0": 0.8727272727272727,
+    "1.0|3.0": 0.8742519534972365,
+    "1.0|10.0": 0.866781017724414,
+    "1.0|30.0": 0.8602630074328189
+   },
+   "flags_used": [
+    0
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 741,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 98,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "inside",
+   "split": "rs0",
+   "A7": {
+    "alpha": 1.0,
+    "C": 10.0
+   },
+   "A7@A1": {
+    "alpha": 0.5,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8632721470984678,
+    "0.5|1.0": 0.8778082988497617,
+    "0.5|3.0": 0.892847458826026,
+    "0.5|10.0": 0.9067705693031372,
+    "0.5|30.0": 0.9139345067572081,
+    "1.0|0.3": 0.8800954143726741,
+    "1.0|1.0": 0.896620020513304,
+    "1.0|3.0": 0.9084367840483517,
+    "1.0|10.0": 0.9143903579610875,
+    "1.0|30.0": 0.9131328373986616
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2749,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 558,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5948,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 145,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 337,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "inside",
+   "split": "rs1",
+   "A7": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 0.5,
+    "C": 10.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.856588223806269,
+    "0.5|1.0": 0.8676457377209256,
+    "0.5|3.0": 0.8757113563128601,
+    "0.5|10.0": 0.8825466263060249,
+    "0.5|30.0": 0.8869055756273801,
+    "1.0|0.3": 0.8691846499365297,
+    "1.0|1.0": 0.8773205741626795,
+    "1.0|3.0": 0.8833238941509618,
+    "1.0|10.0": 0.8878586075578556,
+    "1.0|30.0": 0.8897763890245093
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2754,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 550,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5950,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 137,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 499,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "inside",
+   "split": "rs2",
+   "A7": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 1.0,
+    "C": 3.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8049257188047223,
+    "0.5|1.0": 0.8189873656065827,
+    "0.5|3.0": 0.83284942288501,
+    "0.5|10.0": 0.8469374305673237,
+    "0.5|30.0": 0.8557796230394096,
+    "1.0|0.3": 0.8212205087649928,
+    "1.0|1.0": 0.83624244478337,
+    "1.0|3.0": 0.848406108192585,
+    "1.0|10.0": 0.8574177634675855,
+    "1.0|30.0": 0.859809071908716
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2757,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 538,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5939,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 141,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 502,
+    "message": "retry: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "inside",
+   "split": "rs3",
+   "A7": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 0.5,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8547568182448742,
+    "0.5|1.0": 0.8682090043242,
+    "0.5|3.0": 0.8810864800377327,
+    "0.5|10.0": 0.8942929278916849,
+    "0.5|30.0": 0.9053352939544433,
+    "1.0|0.3": 0.8702739981212917,
+    "1.0|1.0": 0.8841264996967907,
+    "1.0|3.0": 0.8960091319495366,
+    "1.0|10.0": 0.9076182813385598,
+    "1.0|30.0": 0.9143721190165714
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2759,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 554,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5973,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 146,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 489,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "inside",
+   "split": "rs4",
+   "A7": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8556600239736291,
+    "0.5|1.0": 0.8743669463590051,
+    "0.5|3.0": 0.8909237338927181,
+    "0.5|10.0": 0.9050082409349716,
+    "0.5|30.0": 0.9134814204375187,
+    "1.0|0.3": 0.8772550194785736,
+    "1.0|1.0": 0.8948007192088703,
+    "1.0|3.0": 0.9065890020976924,
+    "1.0|10.0": 0.914721306562781,
+    "1.0|30.0": 0.9190515433023675
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2743,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 571,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 6000,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 148,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 514,
+    "message": "retry: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "outside",
+   "split": "rs0",
+   "A7": {
+    "alpha": 1.0,
+    "C": 10.0
+   },
+   "A7@A1": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8557388129791841,
+    "0.5|1.0": 0.8616491596225866,
+    "0.5|3.0": 0.8689270598776274,
+    "0.5|10.0": 0.8745701834015145,
+    "0.5|30.0": 0.8757058816594555,
+    "1.0|0.3": 0.8627809281287703,
+    "1.0|1.0": 0.8707897622107211,
+    "1.0|3.0": 0.8751753651721821,
+    "1.0|10.0": 0.875918088254365,
+    "1.0|30.0": 0.8749906668395756
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2749,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 558,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5948,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 145,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 327,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "outside",
+   "split": "rs1",
+   "A7": {
+    "alpha": 1.0,
+    "C": 1.0
+   },
+   "A7@A1": {
+    "alpha": 1.0,
+    "C": 0.3
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8431715652768283,
+    "0.5|1.0": 0.8465892002734109,
+    "0.5|3.0": 0.8473547505126453,
+    "0.5|10.0": 0.8471789864271068,
+    "0.5|30.0": 0.8464642124792501,
+    "1.0|0.3": 0.8469993164730006,
+    "1.0|1.0": 0.847733619763695,
+    "1.0|3.0": 0.8470657162386486,
+    "1.0|10.0": 0.8460462845425253,
+    "1.0|30.0": 0.8442534908700323
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2754,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 550,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5950,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 137,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 120,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "outside",
+   "split": "rs2",
+   "A7": {
+    "alpha": 1.0,
+    "C": 10.0
+   },
+   "A7@A1": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8018301982714794,
+    "0.5|1.0": 0.8086087103880697,
+    "0.5|3.0": 0.8160123519554124,
+    "0.5|10.0": 0.8231938089589336,
+    "0.5|30.0": 0.8271592385471388,
+    "1.0|0.3": 0.8099003935302868,
+    "1.0|1.0": 0.81803837391026,
+    "1.0|3.0": 0.8240298254533129,
+    "1.0|10.0": 0.8275320567135515,
+    "1.0|30.0": 0.8266621476585889
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2757,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 538,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5939,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 141,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 369,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "outside",
+   "split": "rs3",
+   "A7": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 1.0,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8440037891248945,
+    "0.5|1.0": 0.8507972620005471,
+    "0.5|3.0": 0.8566355266130534,
+    "0.5|10.0": 0.8625530616208418,
+    "0.5|30.0": 0.866425420430359,
+    "1.0|0.3": 0.8518515582577952,
+    "1.0|1.0": 0.8582407521175104,
+    "1.0|3.0": 0.8631991153423886,
+    "1.0|10.0": 0.8671943432645927,
+    "1.0|30.0": 0.8687440794923522
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2759,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 554,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 5973,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 146,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 549,
+    "message": "retry: CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  },
+  {
+   "dataset": "bcn",
+   "position": "outside",
+   "split": "rs4",
+   "A7": {
+    "alpha": 0.5,
+    "C": 30.0
+   },
+   "A7@A1": {
+    "alpha": 0.5,
+    "C": 30.0
+   },
+   "val_auroc": {
+    "0.5|0.3": 0.8503820797123164,
+    "0.5|1.0": 0.8609866646688642,
+    "0.5|3.0": 0.8701715612825892,
+    "0.5|10.0": 0.8772812406353012,
+    "0.5|30.0": 0.8795362601138748,
+    "1.0|0.3": 0.8626123763859754,
+    "1.0|1.0": 0.8724415642792928,
+    "1.0|3.0": 0.8778131555289181,
+    "1.0|10.0": 0.8793302367395865,
+    "1.0|30.0": 0.8773374288282889
+   },
+   "flags_used": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "flag_support": {
+    "0": {
+     "train_with": 2743,
+     "eligible": true
+    },
+    "1": {
+     "train_with": 571,
+     "eligible": true
+    },
+    "2": {
+     "train_with": 6000,
+     "eligible": true
+    },
+    "3": {
+     "train_with": 148,
+     "eligible": true
+    }
+   },
+   "selected_fit": {
+    "converged": true,
+    "n_iter": 484,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+   },
+   "A7_status": {
+    "n_tried": 10,
+    "n_failed_candidates": 0,
+    "guard_fired": false,
+    "status": "ok",
+    "failed": []
+   }
+  }
+ ]
+}
