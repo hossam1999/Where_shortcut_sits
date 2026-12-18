@@ -275,3 +275,11 @@ def test_p4_control_rows_two_splits():
     assert len(nc) == 2 and (nc.value == 0).all()
     d = rows[(rows.variant == "square") & (rows.metric == "auroc difference vs registered disc")]; assert len(d) == 2 and {"lo95", "hi95", "p"} <= set(d.columns)
     assert set(rows.experiment) == {"P4.1 unseen artifact (square)", "P4.2 neutral occluder", "P4.2 no-change render"}
+
+
+def test_report_pushes_every_aggregate_file(tmp_path):
+    for f in ("a7_results.csv", "a8_grid_report.csv", "choices_a7.json", "REPORT.md", "REGISTRY.md", "plots/a7_pad.png"):
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True); (tmp_path / f).write_text("x")
+    (tmp_path / "notes.tmp").write_text("x"); (tmp_path / "big.csv").write_bytes(b"0" * 5_000_001)
+    got = {p.relative_to(tmp_path).as_posix() for p in St.report_files(tmp_path)}
+    assert got == {"a7_results.csv", "a8_grid_report.csv", "choices_a7.json", "REPORT.md", "REGISTRY.md", "plots/a7_pad.png"}

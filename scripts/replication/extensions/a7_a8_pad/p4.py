@@ -139,6 +139,7 @@ def p4_extract(ds="pad"):
                 tm.append({"views": "+".join(views), "images": len(names[:96]), "s_per_image": (time.perf_counter() - t0) / len(names[:96])})
             json.dump(tm, open(RESX / "p4_timing.json", "w"), indent=1)
         (P4 / f"extract_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        if ds == "pad": (P4 / "extract.done").write_text((P4 / "extract_pad.done").read_text())   # name read by a resume process started before 2026-12-18 10:35
         R.status(f"P4 extraction ({ds}): {len(names)} disc-present test images x (square, neutral) x 2 positions + no-change, rendered on the fly (geometry == registered "
                  "disc render; audit: 0 changed pixels outside the shape footprint), PanDerm-L W + lesion features (private).")
 
@@ -276,7 +277,9 @@ def p4_score(ds="pad"):
             rows += dermlip_transfer(D, S8); rows += label_sensitivity(D, S8, a7, VFm, BlockProbe); rows += a7_timing()
         out = RESX / ("p4_results.csv" if ds == "pad" else f"p4_results_{ds}.csv"); pd.DataFrame(rows).to_csv(out, index=False)
         (P4 / f"score_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": f"p4_{ds}", "rows": len(rows)})
+        if ds == "pad": (P4 / "score.done").write_text((P4 / "score_pad.done").read_text())        # legacy name (see p4_extract)
         R.status(f"P4 scored (*) on {ds}: {len(rows)} rows in {out.relative_to(ROOT)}.")
+        import stages as St; St.push_results("A73 am. 17: P4 scored (*), aggregate results")
 
 
 # ------------------------------------------------------------------ P4.3 DermLIP transfer (PAD E5)
@@ -515,3 +518,4 @@ def p4_dlm_score():
         pd.DataFrame(rows).to_csv(RESX / "p4_dermlip_masked.csv", index=False)
         (P4 / "score_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": "p4_dlm", "rows": len(rows)})
         R.status(f"P4.3 masked-only DermLIP scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv.")
+        import stages as St; St.push_results("A73 am. 17: P4 scored (*), aggregate results")

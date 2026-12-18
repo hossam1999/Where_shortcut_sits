@@ -235,6 +235,14 @@ def score(study):
         {"b2": _score_b2, "a7": _score_a7, "a7_p3": _score_a7, "a8": _score_a8, "a8_p3": _score_a8}[study](ch, study, ck)
         mk.finish({"study": study, "units_computed": len(ck.computed), "units_reused": len(ck.reused)})
         R.status(f"{study} scored once (marker {mk.done.name}; {len(ck.computed)} units computed, {len(ck.reused)} reused from verified checkpoints).")
+        push_results(f"A73 am. 17: {study} scored (*), aggregate results")
+
+
+def push_results(msg):
+    """Push every aggregate result file now (never PRIV); a failed push is reported, not fatal (the report step pushes again)."""
+    files = report_files(); assert not [p for p in files if str(PRIV) in str(p.resolve())]
+    r = subprocess.run([str(R.HERE / "push.sh"), msg, *[str(p.relative_to(ROOT)) for p in files], str(R.STATUS.relative_to(ROOT))], cwd=ROOT)
+    if r.returncode != 0: print("WARN: results push failed (rc", r.returncode, "); the report step pushes again", flush=True)
 
 
 def unit_meta(features, split, config):
@@ -583,9 +591,16 @@ def report():
     with R.Lock():
         registry(write=True); f, figs = build_report()
         R.status(f"report: {f.relative_to(ROOT)} and {len(figs)} plot(s) rebuilt from the aggregate results.")
-        r = subprocess.run([str(R.HERE / "push.sh"), "A73 am. 17: extension report (*)", str(f.relative_to(ROOT)), str((RESX / "REGISTRY.md").relative_to(ROOT)),
-                            str((RESX / "registry.json").relative_to(ROOT)), *[str(p.relative_to(ROOT)) for p in figs], str(R.STATUS.relative_to(ROOT))], cwd=ROOT)
+        files = report_files(); assert not [p for p in files if str(PRIV) in str(p.resolve())], "private file in the report push"
+        r = subprocess.run([str(R.HERE / "push.sh"), "A73 am. 17: extension report and aggregate results (*)", *[str(p.relative_to(ROOT)) for p in files], str(R.STATUS.relative_to(ROOT))], cwd=ROOT)
         assert r.returncode == 0, "report push failed"
+
+
+def report_files(resx=None):
+    """Every aggregate file of the extension results folder (csv / json / md / png): result tables, grid reports, render audits, timing,
+    choices, REPORT.md, REGISTRY.md / registry.json, plots.  Per-image predictions, checkpoints and features live under PRIV and are never pushed."""
+    resx = Path(resx or RESX)
+    return sorted(p for p in resx.rglob("*") if p.is_file() and p.suffix in (".csv", ".json", ".md", ".png") and p.stat().st_size < 5_000_000)
 
 
 # ================================================================== registry and safe resume
