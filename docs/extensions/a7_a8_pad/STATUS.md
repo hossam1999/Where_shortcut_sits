@@ -120,3 +120,5 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - **Expected effect:** finish ≈ 6–7 h earlier than one lane, at no extra rental cost.
 - 2026-12-18 11:16 — gpu lane: A8-PAD-extract failed (rc 1); the other lane continues
 - 11:16 UTC — First lane start failed with nothing computed: GPU-lane steps inherited the CPU scheduler's hidden CUDA. A second bug: after a lock wait, a lane launched its step without re-checking whether it was done, which would have retried the A7 score (the one-time marker would have refused it). Both lane schedulers were stopped (the A7 score was untouched), both bugs fixed and tested (90 passed), the stale lane records of the failed start cleared, and the lanes restarted.
+- 2026-12-18 11:28 — A8 pad extraction: 772 training originals without a disc x 2 positions rendered (P27.render on the registered source; audit of 300: source == clean copy, 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).
+- 2026-12-18 12:45 — a7 scored once (marker 83e721dada27bdbf6151.done; 96 units computed, 0 reused from verified checkpoints).

@@ -1,0 +1,22 @@
+[
+ {
+  "stage": "a8_pad_extract",
+  "images": 772,
+  "files": {
+   "padx_inside.npz": {
+    "bytes": 6389568,
+    "sha1": "5172864b20c626becc04b6024ea86db3e5e1a0e3"
+   },
+   "padx_outside.npz": {
+    "bytes": 6389568,
+    "sha1": "0b310ab7e0ee748d34eebfb20490ba078bb4708f"
+   }
+  },
+  "render_audit": {
+   "audited": 300,
+   "source_mismatch": 0,
+   "pixels_changed_outside_disc": 0
+  },
+  "t": "2026-12-18 11:28 UTC"
+ }
+]
