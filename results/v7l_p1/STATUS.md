@@ -466,3 +466,9 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Masking alone (A1) protects only with the disc outside: 0.544 vs A0 0.119 (+0.425). Inside it gives +0.012.
   - Files: ablation_rows/cbd*.csv; ablation.csv and ablation_interaction.csv regenerated.
 - 2026-12-18 01:52 UTC — **Note.** Despite its traceback, the first abl12 bcn run logged 'abl12 bcn exit 0' at 00:57 (exit status lost in the wrapper). The am. 17 extension preflight therefore requires the rerun's 'abl12 bcn2 exit 0', AM12B_DONE and a non-empty bcn_am12.csv.
+
+- 2026-12-18 02:10 UTC — **Scheduling / engineering (author: 'if restarting will save time go for it'):**
+  - Problem: fixeff.sh's 'effic bcn' rerun (started 01:21) ran 58 threads against the ~6.7-core quota (cgroup throttling still rising). After 46 min it had not finished its first variant, and it starved abl12 bcn2.
+  - Stopped (fixeff.sh first, then effic.py); no output had been written.
+  - Relaunched with at most 3 threads: /workspace/orch/fixeff2.sh, same steps (effic bcn → 'effic bcn2 exit'; wait 'effic perf exit'; effic perf → 'effic perf2 exit'; EFF_BCN_FIX_DONE).
+  - effic.py's 'Full == vF-img-PD' self-checks: the tolerance went from 1e-9 to 1e-4, and each check now prints its difference. This is the same engineering fix as abl12 (a GPU refit differed by 1.6e-6 there). PAD had already passed at 1e-9.
