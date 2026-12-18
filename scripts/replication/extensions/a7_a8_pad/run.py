@@ -29,6 +29,7 @@ if LANE == "gpu":
 elif LANE == "both":
     for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_v] = "3"   # as the official cost timing
 if LANE == "cpu": os.environ["CUDA_VISIBLE_DEVICES"] = ""
+elif os.environ.get("CUDA_VISIBLE_DEVICES") == "": del os.environ["CUDA_VISIBLE_DEVICES"]   # inherited from a CPU-lane scheduler: GPU-lane steps see the GPU
 import fcntl, hashlib, json, subprocess, time
 from pathlib import Path
 import numpy as np, pandas as pd

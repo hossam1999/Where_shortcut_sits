@@ -726,7 +726,7 @@ def resume(lane="cpu", *_):
         if act[0] == "wait":
             time.sleep(60); continue
         sid = act[1]; locks = ["cpu", "gpu"] if lane_of(sid) == "both" else [lane]
-        while not all(R.lock_free(l) for l in locks): time.sleep(30)                    # switch over between steps only
+        if not all(R.lock_free(l) for l in locks): time.sleep(30); continue           # a step is running: wait, then re-check the plan (it may be done)
         print(f"resume[{lane}]: running", sid, *argv[sid], flush=True); _lane_record(lane, step=sid)
         r = subprocess.run([sys.executable, str(R.HERE / "run.py"), *argv[sid], "--go"])
         if r.returncode != 0:

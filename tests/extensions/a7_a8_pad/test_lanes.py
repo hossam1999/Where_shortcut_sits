@@ -84,10 +84,12 @@ def test_lane_state_and_remaining_hours(tmp_path, monkeypatch):
     assert R.lane_state("gpu") is None
 
 
+@pytest.mark.parametrize("preset", [None, ""])                                          # "" = inherited from the CPU-lane scheduler (bug at 11:16)
 @pytest.mark.parametrize("stage,omp,cuda", [("a8_pad_extract", "2", None), ("p4_dlm_extract", "2", None), ("p4_timing", "3", None), ("score", None, "")])
-def test_lane_thread_caps_and_cuda_visibility(stage, omp, cuda):
-    code = ("import os, sys; sys.argv = ['run.py', '%s']; os.environ.pop('CUDA_VISIBLE_DEVICES', None); os.environ['OMP_NUM_THREADS'] = '9'; sys.path.insert(0, '%s'); import run; "
-            "print(run.LANE, os.environ.get('OMP_NUM_THREADS'), repr(os.environ.get('CUDA_VISIBLE_DEVICES')))") % (stage, HERE)
+def test_lane_thread_caps_and_cuda_visibility(stage, omp, cuda, preset):
+    pre = "os.environ.pop('CUDA_VISIBLE_DEVICES', None)" if preset is None else "os.environ['CUDA_VISIBLE_DEVICES'] = ''"
+    code = ("import os, sys; sys.argv = ['run.py', '%s']; %s; os.environ['OMP_NUM_THREADS'] = '9'; sys.path.insert(0, '%s'); import run; "
+            "print(run.LANE, os.environ.get('OMP_NUM_THREADS'), repr(os.environ.get('CUDA_VISIBLE_DEVICES')))") % (stage, pre, HERE)
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=HERE).stdout.split()
     assert out[0] == R.LANE.__class__(("gpu" if omp == "2" else "both" if omp == "3" else "cpu"))
     assert (out[1] == omp) if omp else out[1] == "9"
@@ -111,3 +113,18 @@ def test_dermlip_subprocess_is_marked_and_capped(monkeypatch):
     p4._dl_extract(Path("/x"), "clean")
     code = seen["args"][2]; assert "extensions/a7_a8_pad" in code and "min(int(k.get('num_workers', 0)), 2)" in code and "set_num_threads(2)" in code
     assert seen["env"]["OMP_NUM_THREADS"] == "2"
+
+
+def test_resume_rechecks_the_plan_after_a_lock_wait(monkeypatch, tmp_path):
+    """A step that finishes while the lane waits for the lock is never launched again (11:16 bug: it would have re-run 'score a7')."""
+    monkeypatch.setattr(St, "LANE_STATUS", tmp_path); monkeypatch.setattr(St.time, "sleep", lambda s: None)
+    state = {"done": False, "polls": 0, "launched": []}
+    def plan(): return [("A", "", ["a"], lambda: state["done"], "", 0.1), ("report", "", ["report"], lambda: False, "", 0.1)]
+    def lock_free(l):
+        state["polls"] += 1
+        if state["polls"] == 3: state["done"] = True                                    # the running step completes during the wait
+        return state["polls"] > 3
+    monkeypatch.setattr(St, "plan", plan); monkeypatch.setattr(R, "lock_free", lock_free); monkeypatch.setattr(R, "status", lambda m: None)
+    monkeypatch.setattr(St.subprocess, "run", lambda args, **k: state["launched"].append(args[2:]) or type("r", (), {"returncode": 0})())
+    St.resume("cpu")
+    assert state["launched"] == [["report", "--go"]]
