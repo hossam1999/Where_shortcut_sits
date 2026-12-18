@@ -155,6 +155,7 @@ def perf():
 
 def table():
     R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv"))], ignore_index=True)
+    R["position"] = R.position.fillna("")                                   # engineering fix 2026-12-18: Step 3 rows' empty position is read back as NaN
     cost = json.load(open(RES / "efficiency_cost.json")); head = json.load(open(ROWS / "head_ms_mskcc.json")) if (ROWS / "head_ms_mskcc.json").exists() else {}
     C_ = []
     for v in list(VARIANTS) + ["probe (A0)"]:

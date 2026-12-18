@@ -1,0 +1,49 @@
+benchmark,setting,seed,position,test,auroc,auroc_true_flags,change_vs_true_flags,label
+BCN20000 location test (E2),noisy flags p=0.1,0,inside,reversed,0.7080514548318423,0.7588292326391969,-0.050777777807354596,reported
+BCN20000 location test (E2),noisy flags p=0.1,0,inside,clean,0.8558913121743714,0.8498887092744127,0.006002602899958687,reported
+BCN20000 location test (E2),noisy flags p=0.1,0,outside,reversed,0.7445406671052872,0.7909610505980103,-0.04642038349272304,reported
+BCN20000 location test (E2),noisy flags p=0.1,0,outside,clean,0.8609759501273173,0.8606787788388501,0.00029717128846717955,reported
+BCN20000 location test (E2),noisy flags p=0.1,1,inside,reversed,0.696558695726624,0.7588292326391969,-0.062270536912572894,reported
+BCN20000 location test (E2),noisy flags p=0.1,1,inside,clean,0.851508644019378,0.8498887092744127,0.0016199347449652457,reported
+BCN20000 location test (E2),noisy flags p=0.1,1,outside,reversed,0.738938193696298,0.7909610505980103,-0.05202285690171227,reported
+BCN20000 location test (E2),noisy flags p=0.1,1,outside,clean,0.8588883922453221,0.8606787788388501,-0.0017903865935280372,reported
+BCN20000 location test (E2),noisy flags p=0.1,2,inside,reversed,0.6981192308422334,0.7588292326391969,-0.06071000179696351,reported
+BCN20000 location test (E2),noisy flags p=0.1,2,inside,clean,0.8479004849344163,0.8498887092744127,-0.0019882243399964583,reported
+BCN20000 location test (E2),noisy flags p=0.1,2,outside,reversed,0.7377883974053147,0.7909610505980103,-0.053172653192695596,reported
+BCN20000 location test (E2),noisy flags p=0.1,2,outside,clean,0.8558369368116464,0.8606787788388501,-0.004841842027203724,reported
+BCN20000 location test (E2),noisy flags p=0.2,0,inside,reversed,0.6171697555197314,0.7588292326391969,-0.14165947711946547,reported
+BCN20000 location test (E2),noisy flags p=0.2,0,inside,clean,0.85138707515425,0.8498887092744127,0.0014983658798373156,reported
+BCN20000 location test (E2),noisy flags p=0.2,0,outside,reversed,0.6846375834798636,0.7909610505980103,-0.10632346711814666,reported
+BCN20000 location test (E2),noisy flags p=0.2,0,outside,clean,0.8582458750017807,0.8606787788388501,-0.0024329038370694,reported
+BCN20000 location test (E2),noisy flags p=0.2,1,inside,reversed,0.6199849656664131,0.7588292326391969,-0.13884426697278374,reported
+BCN20000 location test (E2),noisy flags p=0.2,1,inside,clean,0.8583123994528128,0.8498887092744127,0.008423690178400056,reported
+BCN20000 location test (E2),noisy flags p=0.2,1,outside,reversed,0.6872836295780786,0.7909610505980103,-0.1036774210199316,reported
+BCN20000 location test (E2),noisy flags p=0.2,1,outside,clean,0.8641442925832903,0.8606787788388501,0.003465513744440152,reported
+BCN20000 location test (E2),noisy flags p=0.2,2,inside,reversed,0.6201345373100815,0.7588292326391969,-0.13869469532911538,reported
+BCN20000 location test (E2),noisy flags p=0.2,2,inside,clean,0.8495916800642389,0.8498887092744127,-0.000297029210173827,reported
+BCN20000 location test (E2),noisy flags p=0.2,2,outside,reversed,0.6821750241220185,0.7909610505980103,-0.10878602647599178,reported
+BCN20000 location test (E2),noisy flags p=0.2,2,outside,clean,0.855758610988957,0.8606787788388501,-0.004920167849893131,reported
+BCN20000 location test (E2),noisy flags p=0.3,0,inside,reversed,0.5494331260068687,0.7588292326391969,-0.20939610663232822,reported
+BCN20000 location test (E2),noisy flags p=0.3,0,inside,clean,0.8624847429026354,0.8498887092744127,0.012596033628222703,reported
+BCN20000 location test (E2),noisy flags p=0.3,0,outside,reversed,0.6364988556692585,0.7909610505980103,-0.1544621949287518,reported
+BCN20000 location test (E2),noisy flags p=0.3,0,outside,clean,0.8643642697349694,0.8606787788388501,0.003685490896119248,reported
+BCN20000 location test (E2),noisy flags p=0.3,1,inside,reversed,0.5523125746890643,0.7588292326391969,-0.20651665795013263,reported
+BCN20000 location test (E2),noisy flags p=0.3,1,inside,clean,0.8590384461824458,0.8498887092744127,0.009149736908033113,reported
+BCN20000 location test (E2),noisy flags p=0.3,1,outside,reversed,0.6413573223627654,0.7909610505980103,-0.14960372823524482,reported
+BCN20000 location test (E2),noisy flags p=0.3,1,outside,clean,0.8621538970545923,0.8606787788388501,0.0014751182157421994,reported
+BCN20000 location test (E2),noisy flags p=0.3,2,inside,reversed,0.5409630154923629,0.7588292326391969,-0.21786621714683396,reported
+BCN20000 location test (E2),noisy flags p=0.3,2,inside,clean,0.8566013519098952,0.8498887092744127,0.006712642635482435,reported
+BCN20000 location test (E2),noisy flags p=0.3,2,outside,reversed,0.631981105133052,0.7909610505980103,-0.1589799454649583,reported
+BCN20000 location test (E2),noisy flags p=0.3,2,outside,clean,0.8609512075183805,0.8606787788388501,0.00027242867953036765,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),0,inside,reversed,0.7599709618041384,0.7588292326391969,0.0011417291649414851,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),0,inside,clean,0.8503475247976782,0.8498887092744127,0.0004588155232654323,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),0,outside,reversed,0.7831812994350941,0.7909610505980103,-0.007779751162916182,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),0,outside,clean,0.8545842693648984,0.8606787788388501,-0.006094509473951737,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),1,inside,reversed,0.7618460915690195,0.7588292326391969,0.003016858929822619,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),1,inside,clean,0.8536170881957744,0.8498887092744127,0.003728378921361686,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),1,outside,reversed,0.7803028258367766,0.7909610505980103,-0.010658224761233681,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),1,outside,clean,0.8562608531119773,0.8606787788388501,-0.004417925726872829,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),2,inside,reversed,0.7610062670579054,0.7588292326391969,0.0021770344187085344,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),2,inside,clean,0.8504844517616703,0.8498887092744127,0.0005957424872575778,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),2,outside,reversed,0.7827609920995964,0.7909610505980103,-0.008200058498413876,reported
+BCN20000 location test (E2),predicted flags (10 % labelled),2,outside,clean,0.8536897956317565,0.8606787788388501,-0.006988983207093624,reported

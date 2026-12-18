@@ -1,0 +1,4 @@
+{
+ "recommended_light_variant": "P3",
+ "rule": "lowest total ms / image among variants within 0.01 of Full on every Step 3 headline metric and within 0.02 of Full on inside-lesion reversed AUROC on PAD E5 and BCN20000 E2"
+}

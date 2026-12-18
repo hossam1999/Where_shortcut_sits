@@ -1,0 +1,22 @@
+benchmark,quantity,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label,item,position,test
+BCN20000 location test (E2),"difference of interactions: [(A1 - A0) out - (A1 - A0) in] - [(A4 - A0) out - (A4 - A0) in], reversed AUROC",0.36972103507972276,0.3404188914511328,0.4034753371896912,0.0,< 1e-4,10000,lesion (per fold),reported,1,,
+BCN20000 location test (E2),"A4 - A3, separately tuned",0.27486267896951255,0.2504765795492736,0.3038758370778982,0.0,< 1e-4,10000,lesion (per fold),reported,2,inside,reversed
+BCN20000 location test (E2),"A4 - A3, both at A4's alpha / C",0.1911369595753699,0.17143176690674228,0.2144854038752517,0.0,< 1e-4,10000,lesion (per fold),reported,2,inside,reversed
+BCN20000 location test (E2),"A4 - A3, both at A3's alpha / C",0.3217433611934608,0.2954364668964073,0.35313004715498786,0.0,< 1e-4,10000,lesion (per fold),reported,2,inside,reversed
+BCN20000 location test (E2),"A5 - A2, separately tuned",0.2811880006478807,0.25657639501722096,0.3100869797062484,0.0,< 1e-4,10000,lesion (per fold),reported,2,inside,reversed
+BCN20000 location test (E2),"A5 - A2, both at A2's alpha / C",0.325523603702834,0.2998588953165514,0.355994779648125,0.0,< 1e-4,10000,lesion (per fold),reported,2,inside,reversed
+BCN20000 location test (E2),"A4 - A3, separately tuned",-0.018524798174869073,-0.03182914351704117,-0.0046556865001858416,0.0092,0.0092,10000,lesion (per fold),reported,2,inside,clean
+BCN20000 location test (E2),"A4 - A3, both at A4's alpha / C",-0.014146766189404025,-0.021938198575098898,-0.006069729777257746,0.0006,0.0006,10000,lesion (per fold),reported,2,inside,clean
+BCN20000 location test (E2),"A4 - A3, both at A3's alpha / C",-0.006212536784062528,-0.01615520830247581,0.004670069041110575,0.2708,0.2708,10000,lesion (per fold),reported,2,inside,clean
+BCN20000 location test (E2),"A5 - A2, separately tuned",-0.021848358915487864,-0.03552710674704292,-0.007531623444456816,0.0038,0.0038,10000,lesion (per fold),reported,2,inside,clean
+BCN20000 location test (E2),"A5 - A2, both at A2's alpha / C",-0.007846361237066501,-0.017961676812015534,0.003384587625444766,0.173,0.173,10000,lesion (per fold),reported,2,inside,clean
+BCN20000 location test (E2),"A4 - A3, separately tuned",0.19787653941406513,0.1757106179540758,0.22395177194457902,0.0,< 1e-4,10000,lesion (per fold),reported,2,outside,reversed
+BCN20000 location test (E2),"A4 - A3, both at A4's alpha / C",0.15990354873919688,0.14180852062485874,0.18136071994768949,0.0,< 1e-4,10000,lesion (per fold),reported,2,outside,reversed
+BCN20000 location test (E2),"A4 - A3, both at A3's alpha / C",0.22936965551981703,0.20588398521217421,0.25723575860396947,0.0,< 1e-4,10000,lesion (per fold),reported,2,outside,reversed
+BCN20000 location test (E2),"A5 - A2, separately tuned",0.2028218327689696,0.17991598243824897,0.22985554173827563,0.0,< 1e-4,10000,lesion (per fold),reported,2,outside,reversed
+BCN20000 location test (E2),"A5 - A2, both at A2's alpha / C",0.23293260539637162,0.20894256815040957,0.2610950051002114,0.0,< 1e-4,10000,lesion (per fold),reported,2,outside,reversed
+BCN20000 location test (E2),"A4 - A3, separately tuned",-0.0036480647440101377,-0.01424743868159951,0.00781843848676144,0.5402,0.5402,10000,lesion (per fold),reported,2,outside,clean
+BCN20000 location test (E2),"A4 - A3, both at A4's alpha / C",0.0007480593853329554,-0.006499351997285366,0.00858109635472097,0.819,0.819,10000,lesion (per fold),reported,2,outside,clean
+BCN20000 location test (E2),"A4 - A3, both at A3's alpha / C",0.006044501064753516,-0.0027402677615003617,0.015876659646330265,0.1808,0.1808,10000,lesion (per fold),reported,2,outside,clean
+BCN20000 location test (E2),"A5 - A2, separately tuned",-0.007127752665995191,-0.01759082415692494,0.004212762900440483,0.2138,0.2138,10000,lesion (per fold),reported,2,outside,clean
+BCN20000 location test (E2),"A5 - A2, both at A2's alpha / C",0.0046449128373443616,-0.004664678513929816,0.014972300829539806,0.3272,0.3272,10000,lesion (per fold),reported,2,outside,clean

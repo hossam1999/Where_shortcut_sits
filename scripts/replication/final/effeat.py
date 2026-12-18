@@ -106,7 +106,11 @@ def cost(n=480, bs=16):
     with the W hooks), lesion segmenter (shared U-Net, flip TTA, as the masks were made), lesion view preparation (mask / ring crop, CPU),
     LEACE + head (CPU, measured in effic.py).  Variant time = what the variant runs end to end per image (segmenter + view prep only when it
     has lesion views).  Peak GPU memory per variant = max allocated while running its passes for one batch."""
-    import armv3, common as C, v8feats as VF, cv2, torch.nn.functional as Fn, segmentation_models_pytorch as smp
+    import armv3, v8feats as VF, cv2, torch.nn.functional as Fn, segmentation_models_pytorch as smp
+    if "common" in sys.modules and not str(getattr(sys.modules["common"], "__file__", "")).endswith("v7l_p1/common.py"):
+        del sys.modules["common"]                                 # engineering fix (as lesion_src): armv3 puts scripts/round8 (own common.py) first
+    sys.path.insert(0, str(ROOT / "scripts/replication/v7l_p1")); import common as C
+    assert C.__file__.endswith("v7l_p1/common.py"), C.__file__
     df = C.load_df(); names = list(df.image[:n]); M = dict(np.load(C.W / "masks224.npz")); m, tf = armv3._encoder(); cap = {}
     hooks = [m.blocks[l - 1].register_forward_hook(lambda mod, i, o, l=l: cap.__setitem__(l, o[:, 1:, :].float().mean(1))) for l in LAYERS]
     net = smp.Unet("resnet34", encoder_weights=None, classes=1).cuda(); net.load_state_dict(torch.load("/workspace/data/shared/lesion_unet/unet_resnet34_384.pt", map_location="cuda")); net.eval()

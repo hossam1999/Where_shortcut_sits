@@ -1,0 +1,73 @@
+benchmark,position,test,metric,kind,variant,value,alpha,C,bootstrap_unit,label,lo95,hi95,p,p_text,n_draws_usable
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,probe (A0),0.5422425899918694,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,Full,0.7612905610170745,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P1,0.7402616601374824,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P2,0.741074728361298,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P3,0.7662059280065046,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P4,0.7505358858747875,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P5,0.7547120999334762,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,Full - probe (A0),0.21904797102520512,,,patient,reported,0.16980294244817523,0.27038024730910426,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P1 - probe (A0),0.19801907014561304,,,patient,reported,0.1512420678606483,0.24592723492426952,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P1 - Full,-0.021028900879592083,,,patient,reported,-0.042870559977310874,-0.00011113750471191334,0.0498,0.0498,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P2 - probe (A0),0.1988321383694286,,,patient,reported,0.1515111014299747,0.24659722745919715,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P2 - Full,-0.020215832655776533,,,patient,reported,-0.04121475170905639,0.00011484927312733927,0.0518,0.0518,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P3 - probe (A0),0.2239633380146352,,,patient,reported,0.17358757188043555,0.2756488165465605,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P3 - Full,0.00491536698943007,,,patient,reported,-0.005772339817634984,0.015254910726219912,0.359,0.359,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P4 - probe (A0),0.20829329588291812,,,patient,reported,0.15991850914760836,0.25833423550966017,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P4 - Full,-0.010754675142287007,,,patient,reported,-0.03396840924587668,0.01172721386132455,0.344,0.344,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P5 - probe (A0),0.21246950994160685,,,patient,reported,0.16391033222894522,0.26183017760742144,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P5 - Full,-0.006578461083598275,,,patient,reported,-0.028608036737933613,0.014894758467964328,0.5282,0.5282,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,probe (A0),0.8920467144652229,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,Full,0.8784093428930446,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P1,0.8673959642249982,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P2,0.8672481336388499,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P3,0.8793332840564713,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P4,0.874861408825486,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P5,0.8757853499889127,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,Full - probe (A0),-0.013637371572178258,,,patient,reported,-0.041994133282541236,0.012782132147914073,0.3166,0.3166,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P1 - probe (A0),-0.024650750240224673,,,patient,reported,-0.05095645510897153,0.001030124140670999,0.061,0.061,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P1 - Full,-0.011013378668046414,,,patient,reported,-0.027550938118076327,0.005328821213436615,0.1822,0.1822,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P2 - probe (A0),-0.024798580826372985,,,patient,reported,-0.052097723612631014,0.0021159483800773037,0.0694,0.0694,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P2 - Full,-0.011161209254194726,,,patient,reported,-0.02665647438111373,0.0038895102703808216,0.151,0.151,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P3 - probe (A0),-0.012713430408751614,,,patient,reported,-0.041221220878500935,0.013017849581159958,0.3546,0.3546,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P3 - Full,0.0009239411634266448,,,patient,reported,-0.007909762425619485,0.00963872317260979,0.842,0.842,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P4 - probe (A0),-0.01718530563973686,,,patient,reported,-0.043176037141153444,0.007495497276283551,0.1664,0.1664,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P4 - Full,-0.0035479340675586,,,patient,reported,-0.020892481288616514,0.013695308656723816,0.669,0.669,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P5 - probe (A0),-0.016261364476310214,,,patient,reported,-0.04250740579694233,0.008785061853497367,0.1916,0.1916,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P5 - Full,-0.0026239929041319554,,,patient,reported,-0.019712365749932858,0.014416090201611057,0.7402,0.7402,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,probe (A0),0.5721413260403577,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,Full,0.7779954172518294,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P1,0.7597752975090546,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P2,0.7607361963190185,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P3,0.7748170596496415,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P4,0.7606622810259442,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P5,0.7620666715943528,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,Full - probe (A0),0.2058540912114717,,,patient,reported,0.15747586749659462,0.25583514290101117,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P1 - probe (A0),0.18763397146869687,,,patient,reported,0.1407893347141127,0.23531448052994466,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P1 - Full,-0.01822011974277482,,,patient,reported,-0.03684981429293525,0.0006997476297087871,0.0598,0.0598,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P2 - probe (A0),0.18859487027866073,,,patient,reported,0.14111409872670766,0.23623112005802058,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P2 - Full,-0.01725922093281096,,,patient,reported,-0.035246898897136864,0.0005047645241766128,0.0572,0.0572,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P3 - probe (A0),0.20267573360928381,,,patient,reported,0.15258590284064727,0.2534375197776465,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P3 - Full,-0.0031783576021878757,,,patient,reported,-0.012323969995634862,0.005331795397584789,0.4488,0.4488,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P4 - probe (A0),0.18852095498558652,,,patient,reported,0.1399195042667165,0.23781542109826262,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P4 - Full,-0.01733313622588517,,,patient,reported,-0.03722220609910958,0.0022656604719074294,0.0856,0.0856,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P5 - probe (A0),0.1899253455539951,,,patient,reported,0.14108897774255647,0.23898625328981146,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P5 - Full,-0.015928745657476595,,,patient,reported,-0.035294677071736155,0.0031526511313745317,0.1022,0.1022,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,probe (A0),0.8966664202823564,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,Full,0.8882400768719048,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P1,0.8752309852908566,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P2,0.874898366472023,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P3,0.8886096533372755,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P4,0.8798506911079902,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P5,0.8822529381328997,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,Full - probe (A0),-0.008426343410451675,,,patient,reported,-0.034201374044949356,0.015477104974215224,0.4926,0.4926,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P1 - probe (A0),-0.021435434991499802,,,patient,reported,-0.04641673129180911,0.0023001593314093296,0.0774,0.0774,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P1 - Full,-0.013009091581048127,,,patient,reported,-0.02747808825073453,0.0004719604748331089,0.0626,0.0626,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P2 - probe (A0),-0.02176805381033342,,,patient,reported,-0.047351597655955896,0.0024669254449899507,0.0806,0.0806,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P2 - Full,-0.013341710399881745,,,patient,reported,-0.02662751106337238,-0.0009397389156094021,0.036,0.036,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P3 - probe (A0),-0.008056766945080951,,,patient,reported,-0.03417443968442055,0.01623264818004042,0.5244,0.5244,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P3 - Full,0.00036957646537072453,,,patient,reported,-0.006992513328124459,0.00784884861815922,0.9476,0.9476,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P4 - probe (A0),-0.016815729174366245,,,patient,reported,-0.04159600737744723,0.006963622496174364,0.1608,0.1608,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P4 - Full,-0.00838938576391457,,,patient,reported,-0.0239655513953255,0.006517390315980966,0.275,0.275,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P5 - probe (A0),-0.014413482149456702,,,patient,reported,-0.039972617848080934,0.009713312561094794,0.2418,0.2418,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P5 - Full,-0.005987138739005027,,,patient,reported,-0.020654966323275754,0.008482278702073298,0.4032,0.4032,10000.0

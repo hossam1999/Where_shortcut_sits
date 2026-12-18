@@ -1,0 +1,73 @@
+benchmark,position,test,metric,kind,variant,value,alpha,C,bootstrap_unit,label,lo95,hi95,p,p_text,n_draws_usable
+BCN20000 location test (E2),inside,reversed,auroc,variant,probe (A0),0.38706880754838807,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,Full,0.7588292326391969,1.0;1.0;0.5;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P1,0.7479595327544339,1.0;1.0;1.0;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P2,0.7523586860442515,1.0;1.0;0.5;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P3,0.7628521764285734,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P4,0.7558868866167247,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P5,0.7659179705719212,0.5;0.5;0.5;0.5;0.5,10.0;1.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,contrast,Full - probe (A0),0.3717604250908088,,,lesion (per fold),reported,0.34437420875094205,0.40218061560385093,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P1 - probe (A0),0.36089072520604587,,,lesion (per fold),reported,0.3334666932682949,0.39124074988217233,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P1 - Full,-0.01086969988476294,,,lesion (per fold),reported,-0.018615677169779275,-0.0031449468933408393,0.0058,0.0058,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P2 - probe (A0),0.3652898784958634,,,lesion (per fold),reported,0.33754627755073185,0.39607894138301075,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P2 - Full,-0.006470546594945392,,,lesion (per fold),reported,-0.013762195508108555,0.0008206541397628122,0.0792,0.0792,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P3 - probe (A0),0.3757833688801853,,,lesion (per fold),reported,0.3477389516309001,0.4067855708455064,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P3 - Full,0.00402294378937651,,,lesion (per fold),reported,-0.0013270617206811663,0.009595815822966031,0.1428,0.1428,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P4 - probe (A0),0.3688180790683366,,,lesion (per fold),reported,0.3411735700651734,0.3992739024385264,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P4 - Full,-0.002942346022472231,,,lesion (per fold),reported,-0.011404571804240694,0.005372210013225392,0.4876,0.4876,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P5 - probe (A0),0.37884916302353316,,,lesion (per fold),reported,0.35099108009739616,0.40990523384625555,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P5 - Full,0.007088737932724354,,,lesion (per fold),reported,-0.0012170271522666891,0.015213190804382251,0.0958,0.0958,10000.0
+BCN20000 location test (E2),inside,clean,auroc,variant,probe (A0),0.8494905508418542,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,Full,0.8498887092744127,1.0;1.0;0.5;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P1,0.8411812981614363,1.0;1.0;1.0;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P2,0.845022728504178,1.0;1.0;0.5;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P3,0.8458423379219864,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P4,0.8397736377731709,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P5,0.847451895034814,0.5;0.5;0.5;0.5;0.5,10.0;1.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,contrast,Full - probe (A0),0.00039815843255852634,,,lesion (per fold),reported,-0.01949448048998941,0.02187252040074418,0.9536,0.9536,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P1 - probe (A0),-0.008309252680417933,,,lesion (per fold),reported,-0.02944450013149365,0.014357731157976486,0.4628,0.4628,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P1 - Full,-0.00870741111297646,,,lesion (per fold),reported,-0.01697463630926497,-0.000613564173256773,0.0352,0.0352,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P2 - probe (A0),-0.004467822337676175,,,lesion (per fold),reported,-0.02579340423995546,0.018473555753708414,0.6962,0.6962,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P2 - Full,-0.004865980770234701,,,lesion (per fold),reported,-0.012698640090978246,0.0026872703009685724,0.1994,0.1994,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P3 - probe (A0),-0.0036482129198678326,,,lesion (per fold),reported,-0.02430926334840089,0.018783538535086908,0.7474,0.7474,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P3 - Full,-0.004046371352426359,,,lesion (per fold),reported,-0.009451963106281441,0.0013034389965186509,0.1372,0.1372,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P4 - probe (A0),-0.009716913068683275,,,lesion (per fold),reported,-0.030371130346227126,0.012976040925812896,0.39,0.39,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P4 - Full,-0.010115071501241801,,,lesion (per fold),reported,-0.018785720080613168,-0.0017606128807207317,0.0182,0.0182,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P5 - probe (A0),-0.0020386558070402128,,,lesion (per fold),reported,-0.02281428897734239,0.020687925670713384,0.854,0.854,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P5 - Full,-0.002436814239598739,,,lesion (per fold),reported,-0.010731110093690757,0.005626217114157408,0.5372,0.5372,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,variant,probe (A0),0.5206622879497285,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,Full,0.7909610505980103,1.0;0.5;1.0;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P1,0.7825878793769006,0.5;1.0;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P2,0.7871351696970362,0.5;0.5;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P3,0.7912526362369049,0.5;0.5;0.5;0.5;0.5,10.0;3.0;30.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P4,0.7854784806701984,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P5,0.7911227380565704,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,contrast,Full - probe (A0),0.2702987626482818,,,lesion (per fold),reported,0.2422923551912384,0.3026454465002897,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P1 - probe (A0),0.2619255914271721,,,lesion (per fold),reported,0.2340301262584188,0.29416353516061516,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P1 - Full,-0.008373171221109699,,,lesion (per fold),reported,-0.016094153463783293,-0.0006910392514368178,0.0316,0.0316,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P2 - probe (A0),0.26647288174730777,,,lesion (per fold),reported,0.23825349570164034,0.2986739118175899,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P2 - Full,-0.0038258809009740213,,,lesion (per fold),reported,-0.010951349822090868,0.003076380814758163,0.2744,0.2744,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P3 - probe (A0),0.27059034828717643,,,lesion (per fold),reported,0.2416965928638527,0.30324525677320874,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P3 - Full,0.0002915856388946425,,,lesion (per fold),reported,-0.005292640217768716,0.006093680846668102,0.9104,0.9104,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P4 - probe (A0),0.26481619272046997,,,lesion (per fold),reported,0.23637496058998267,0.2971278302166334,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P4 - Full,-0.00548256992781182,,,lesion (per fold),reported,-0.013723304998566948,0.0027874494935839753,0.1936,0.1936,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P5 - probe (A0),0.27046045010684194,,,lesion (per fold),reported,0.24180633703323923,0.3029174036844337,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P5 - Full,0.00016168745856015576,,,lesion (per fold),reported,-0.007835384879571186,0.008051482189906155,0.9756,0.9756,10000.0
+BCN20000 location test (E2),outside,clean,auroc,variant,probe (A0),0.8444920604492836,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,Full,0.8606787788388501,1.0;0.5;1.0;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P1,0.854576232615695,0.5;1.0;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P2,0.8576490729544215,0.5;0.5;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P3,0.8563636632646009,0.5;0.5;0.5;0.5;0.5,10.0;3.0;30.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P4,0.8510059435623084,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P5,0.8559427549426578,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,contrast,Full - probe (A0),0.016186718389566535,,,lesion (per fold),reported,-0.0012246497171364802,0.03489606027301333,0.0694,0.0694,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P1 - probe (A0),0.010084172166411443,,,lesion (per fold),reported,-0.007714277797634972,0.029382917258688884,0.2642,0.2642,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P1 - Full,-0.006102546223155092,,,lesion (per fold),reported,-0.013460334467437936,0.0008318764521620142,0.0876,0.0876,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P2 - probe (A0),0.0131570125051379,,,lesion (per fold),reported,-0.004586964382683866,0.03226967394841665,0.1442,0.1442,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P2 - Full,-0.003029705884428635,,,lesion (per fold),reported,-0.00960959030187263,0.0034144713272842367,0.3424,0.3424,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P3 - probe (A0),0.011871602815317295,,,lesion (per fold),reported,-0.005377053769963849,0.03085744636296153,0.1846,0.1846,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P3 - Full,-0.00431511557424924,,,lesion (per fold),reported,-0.009759075594214591,0.001073352623891463,0.1166,0.1166,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P4 - probe (A0),0.00651388311302481,,,lesion (per fold),reported,-0.010818767055059181,0.025545610817687452,0.4654,0.4654,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P4 - Full,-0.009672835276541725,,,lesion (per fold),reported,-0.0175478452577743,-0.0019397587396715883,0.0156,0.0156,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P5 - probe (A0),0.011450694493374214,,,lesion (per fold),reported,-0.006089723640167843,0.030305890932724518,0.2024,0.2024,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P5 - Full,-0.004736023896192321,,,lesion (per fold),reported,-0.012512032244947513,0.0027694325664085278,0.2104,0.2104,10000.0

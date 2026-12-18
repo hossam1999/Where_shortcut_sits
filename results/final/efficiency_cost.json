@@ -1,0 +1,68 @@
+{
+ "components": {
+  "panderm_pass_1view": {
+   "ms_per_image": 10.53778949426487,
+   "peak_gpu_gb": 1.3906607627868652
+  },
+  "segmenter": {
+   "ms_per_image": 2.637724156375043,
+   "peak_gpu_gb": 1.9283862113952637
+  },
+  "lesion_view_prep_cpu_ms": 129.42096460028552
+ },
+ "variants": {
+  "Full": {
+   "panderm_passes": 24,
+   "segmenter": true,
+   "gpu_ms_per_image": 257.8321840623782,
+   "cpu_view_prep_ms_per_image": 129.42096460028552,
+   "peak_gpu_gb": 1.9549975395202637
+  },
+  "P1": {
+   "panderm_passes": 3,
+   "segmenter": true,
+   "gpu_ms_per_image": 35.72168054427796,
+   "cpu_view_prep_ms_per_image": 129.42096460028552,
+   "peak_gpu_gb": 1.9549975395202637
+  },
+  "P2": {
+   "panderm_passes": 6,
+   "segmenter": true,
+   "gpu_ms_per_image": 67.3386819039782,
+   "cpu_view_prep_ms_per_image": 129.42096460028552,
+   "peak_gpu_gb": 1.9549975395202637
+  },
+  "P3": {
+   "panderm_passes": 8,
+   "segmenter": false,
+   "gpu_ms_per_image": 85.22054456310192,
+   "cpu_view_prep_ms_per_image": 0.0,
+   "peak_gpu_gb": 1.4028677940368652
+  },
+  "P4": {
+   "panderm_passes": 1,
+   "segmenter": false,
+   "gpu_ms_per_image": 10.763063847358959,
+   "cpu_view_prep_ms_per_image": 0.0,
+   "peak_gpu_gb": 1.3906607627868652
+  },
+  "P5": {
+   "panderm_passes": 2,
+   "segmenter": false,
+   "gpu_ms_per_image": 21.423281435272656,
+   "cpu_view_prep_ms_per_image": 0.0,
+   "peak_gpu_gb": 1.4028677940368652
+  },
+  "probe (A0)": {
+   "panderm_passes": 1,
+   "segmenter": false,
+   "gpu_ms_per_image": 10.754112802290667,
+   "cpu_view_prep_ms_per_image": 0.0,
+   "peak_gpu_gb": 1.3906607627868652
+  }
+ },
+ "n_images": 480,
+ "batch": 16,
+ "gpu": "Tesla V100-SXM2-32GB",
+ "precision": "fp32 encoder (as the features), fp16 autocast segmenter (as the masks)"
+}

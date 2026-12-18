@@ -1,0 +1,73 @@
+benchmark,position,test,metric,kind,variant,value,alpha,C,bootstrap_unit,label,lo95,hi95,p,p_text,n_draws_usable
+HIBA,,Step 3 test,auroc,variant,probe (A0),0.9491733948481353,,,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,Full,0.9523260284505959,1.0,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P1,0.9522491349480969,1.0,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P2,0.950326797385621,1.0,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P3,0.9510188389081123,0.5,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P4,0.9498654363706267,0.5,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P5,0.9484044598231449,0.5,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,contrast,Full - probe (A0),0.0031526336024605417,,,patient,reported,-0.013158933177355416,0.0199735540607974,0.687,0.687,10000.0
+HIBA,,Step 3 test,auroc,contrast,P1 - probe (A0),0.003075740099961588,,,patient,reported,-0.01074064670884457,0.018042946452720632,0.6816,0.6816,10000.0
+HIBA,,Step 3 test,auroc,contrast,P1 - Full,-7.689350249895366e-05,,,patient,reported,-0.008218698550127204,0.008522409003288158,0.952,0.952,10000.0
+HIBA,,Step 3 test,auroc,contrast,P2 - probe (A0),0.0011534025374856371,,,patient,reported,-0.013450431300498208,0.01710481647811404,0.8962,0.8962,10000.0
+HIBA,,Step 3 test,auroc,contrast,P2 - Full,-0.0019992310649749045,,,patient,reported,-0.009477786105450322,0.005468178017817476,0.5772,0.5772,10000.0
+HIBA,,Step 3 test,auroc,contrast,P3 - probe (A0),0.0018454440599769972,,,patient,reported,-0.01304356689554112,0.017489597230163276,0.8062,0.8062,10000.0
+HIBA,,Step 3 test,auroc,contrast,P3 - Full,-0.0013071895424835445,,,patient,reported,-0.007862680645323977,0.006854388036206144,0.671,0.671,10000.0
+HIBA,,Step 3 test,auroc,contrast,P4 - probe (A0),0.0006920415224913601,,,patient,reported,-0.01315906591466932,0.015893696477606366,0.9418,0.9418,10000.0
+HIBA,,Step 3 test,auroc,contrast,P4 - Full,-0.0024605920799691816,,,patient,reported,-0.013823865067284728,0.00983589993439314,0.6496,0.6496,10000.0
+HIBA,,Step 3 test,auroc,contrast,P5 - probe (A0),-0.0007689350249904248,,,patient,reported,-0.015311738109512432,0.015068896686107782,0.9178,0.9178,10000.0
+HIBA,,Step 3 test,auroc,contrast,P5 - Full,-0.0039215686274509665,,,patient,reported,-0.015349299187615417,0.008178366013575224,0.484,0.484,10000.0
+MSKCC,,Step 3 test,auroc,variant,probe (A0),0.7583466044818564,,,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,Full,0.7531459731543624,1.0,10.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P1,0.7659236008417699,1.0,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P2,0.7671233363667386,1.0,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P3,0.7526696337163008,0.5,30.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P4,0.7711135678534865,0.5,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P5,0.7699422705039245,0.5,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,contrast,Full - probe (A0),-0.005200631327494043,,,patient,reported,-0.04430289465758336,0.02969706162767397,0.8386,0.8386,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P1 - probe (A0),0.00757699635991349,,,patient,reported,-0.015499405333017094,0.03043014846935796,0.507,0.507,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P1 - Full,0.012777627687407533,,,patient,reported,-0.00906336900744865,0.03852226180534856,0.2988,0.2988,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P2 - probe (A0),0.00877673188488215,,,patient,reported,-0.013680902706103048,0.031509589229594466,0.448,0.448,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P2 - Full,0.013977363212376193,,,patient,reported,-0.007847030687900105,0.04132253366869669,0.2768,0.2768,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P3 - probe (A0),-0.005676970765555622,,,patient,reported,-0.04160422525406129,0.029943689226376403,0.7836,0.7836,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P3 - Full,-0.0004763394380615793,,,patient,reported,-0.016920970471147156,0.015955074441542403,0.9526,0.9526,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P4 - probe (A0),0.01276696337163008,,,patient,reported,-0.009459181636130349,0.03552851178658979,0.2592,0.2592,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P4 - Full,0.017967594699124123,,,patient,reported,-0.0075376530928691066,0.04762533759998281,0.1848,0.1848,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P5 - probe (A0),0.011595666022068074,,,patient,reported,-0.010737235154482591,0.0344243997423811,0.3022,0.3022,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P5 - Full,0.016796297349562117,,,patient,reported,-0.008523557875468341,0.0479354216658041,0.2312,0.2312,10000.0
+PATCH16,,Step 3 test,wf1,variant,probe (A0),0.9014408893760598,,,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,Full,0.9116053947356563,1.0,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P1,0.9093849402202371,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P2,0.9091702740713475,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P3,0.9104635394813914,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P4,0.9087576943240163,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P5,0.9081418723345882,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,contrast,Full - probe (A0),0.010164505359596454,,,slide,reported,0.003954691028666602,0.01996025218505049,0.0,< 1e-4,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P1 - probe (A0),0.007944050844177264,,,slide,reported,0.0025226423711162435,0.014888487004203008,0.0024,0.0024,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P1 - Full,-0.00222045451541919,,,slide,reported,-0.00803652462418023,0.00251654667920939,0.3766,0.3766,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P2 - probe (A0),0.007729384695287722,,,slide,reported,0.0012324299368149578,0.015727747175537852,0.0176,0.0176,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P2 - Full,-0.002435120664308732,,,slide,reported,-0.008693499015838654,0.0026993588363375394,0.366,0.366,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P3 - probe (A0),0.009022650105331542,,,slide,reported,0.002846487208380974,0.017707153700759044,0.0024,0.0024,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P3 - Full,-0.0011418552542649119,,,slide,reported,-0.004144737754941477,0.0021512538113074298,0.4452,0.4452,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P4 - probe (A0),0.007316804947956501,,,slide,reported,0.0014333294527963893,0.014663593521249126,0.0106,0.0106,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P4 - Full,-0.002847700411639953,,,slide,reported,-0.00928397189268731,0.0025843927332872495,0.3134,0.3134,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P5 - probe (A0),0.00670098295852839,,,slide,reported,0.000381139880982956,0.014300374327149633,0.0354,0.0354,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P5 - Full,-0.0034635224010680643,,,slide,reported,-0.00990054049835081,0.0015774788287501941,0.1938,0.1938,10000.0
+Dermnet,,Step 3 test,wf1,variant,probe (A0),0.6195651824051468,,,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,Full,0.6749127083787811,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P1,0.6710743516864424,1.0,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P2,0.6699602354145414,1.0,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P3,0.6661474379050438,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P4,0.6582331767304325,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P5,0.659200131510058,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,contrast,Full - probe (A0),0.05534752597363435,,,image,reported,0.04271173993658405,0.06796460419954868,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P1 - probe (A0),0.051509169281295564,,,image,reported,0.0392609834515114,0.0640447739477728,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P1 - Full,-0.0038383566923387846,,,image,reported,-0.013963670382684677,0.006031362006264727,0.4632,0.4632,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P2 - probe (A0),0.05039505300939462,,,image,reported,0.03831864700212485,0.06269378734595739,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P2 - Full,-0.004952472964239729,,,image,reported,-0.01470135396814692,0.004781139479982016,0.3252,0.3252,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P3 - probe (A0),0.04658225549989703,,,image,reported,0.03390101129299413,0.05898196620576745,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P3 - Full,-0.008765270473737319,,,image,reported,-0.01538999250401886,-0.002255403507056758,0.0096,0.0096,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P4 - probe (A0),0.03866799432528567,,,image,reported,0.02664828517791671,0.05086632251221773,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P4 - Full,-0.016679531648348678,,,image,reported,-0.026695058931919396,-0.00669197762848044,0.001,0.001,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P5 - probe (A0),0.039634949104911166,,,image,reported,0.027640748216595696,0.051874891233278306,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P5 - Full,-0.015712576868723183,,,image,reported,-0.025271478477225516,-0.006062440752524481,0.0012,0.0012,10000.0

@@ -486,3 +486,14 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
     - Every active (benchmark, method, kind / arm / quantity, position, metric, test) key is asserted unique.
   - Tests: tests/final/test_canon.py (3 passed).
   - **Rule from now on:** all manuscript tables, plots, results documents and later analyses (incl. the am. 17 extension) read results/final/canonical/, never the historical aggregates.
+
+- 2026-12-18 10:25 UTC — **Original queue finished; final lane repaired (engineering only, no scientific change).**
+  - Done in the queue (03:19–07:54): effeat W/L s3_MSKCC / Dermnet / PATCH16; effic bcn2, step3, perf, perf2 (EFF_BCN_FIX_DONE); e8 MONET scores and p1pd e8; p1pd budget_bcn outside (LANE_A_DONE); abl12 bcn2 (AM12B_DONE, exit 0).
+  - Failure at 07:55: 'effeat cost' crashed before timing anything. Cause: in cost(), `import common` picked up scripts/round8/common.py (armv3 puts it first on sys.path), so `C.load_df` was missing. 'effic table' and 'p1pd cost' then failed for want of efficiency_cost.json.
+    - Fix: cost() uses the same module guard as lesion_src().
+    - Rerun: /workspace/orch/fixcost.sh, 10:05–10:11, GPU alone. effeat cost2, p1pd cost2 and p1pd summary2 exit 0.
+  - 'effic table2' then failed: the Step 3 rows' empty position is read back as NaN, so the (benchmark, '', 'Step 3 test') lookup failed.
+    - Fix: fillna("") on position (one metric per key, checked).
+    - effic table3 exit 0. Recommended light variant: **P3** (W blocks only, 8 PanDerm passes, no segmenter; 85 ms/image vs 387 ms Full). It is within 0.01 of Full on every Step 3 headline metric and within 0.02 on inside reversed AUROC (PAD E5, BCN E2).
+  - Committed now: am. 12 BCN rows (bcn_am12*.csv), efficiency rows / tables / cost / recommendation, e8 MONET and vF-img-PD rows and scores, e9 budget and cost rows.
+  - The am. 17 extension preflight now accepts 'effeat cost2 exit 0' and waits for COSTFIX_DONE.

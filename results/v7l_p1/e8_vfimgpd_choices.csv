@@ -1,0 +1,16 @@
+setting,split,alpha_monet,C_monet,flags_used_monet,alpha_human,C_human,flags_used_human
+E1,rs0,1.0,10.0,1,1.0,30.0,1.0
+E1,rs1,0.5,10.0,1,1.0,10.0,1.0
+E1,rs2,1.0,3.0,1,0.5,1.0,1.0
+E1,rs3,0.5,30.0,1,0.5,30.0,1.0
+E1,rs4,1.0,1.0,1,1.0,3.0,1.0
+E2 inside,rs0,1.0,3.0,3,,,
+E2 inside,rs1,1.0,3.0,3,,,
+E2 inside,rs2,1.0,30.0,3,,,
+E2 inside,rs3,1.0,30.0,3,,,
+E2 inside,rs4,1.0,10.0,3,,,
+E2 outside,rs0,1.0,3.0,3,,,
+E2 outside,rs1,1.0,3.0,3,,,
+E2 outside,rs2,1.0,30.0,3,,,
+E2 outside,rs3,1.0,30.0,3,,,
+E2 outside,rs4,1.0,10.0,3,,,

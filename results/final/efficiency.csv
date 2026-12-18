@@ -1,0 +1,217 @@
+benchmark,position,test,metric,kind,variant,value,alpha,C,bootstrap_unit,label,lo95,hi95,p,p_text,n_draws_usable
+BCN20000 location test (E2),inside,reversed,auroc,variant,probe (A0),0.387068807548388,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,Full,0.7588292326391969,1.0;1.0;0.5;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P1,0.7479595327544339,1.0;1.0;1.0;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P2,0.7523586860442515,1.0;1.0;0.5;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P3,0.7628521764285734,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P4,0.7558868866167247,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,variant,P5,0.7659179705719212,0.5;0.5;0.5;0.5;0.5,10.0;1.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,reversed,auroc,contrast,Full - probe (A0),0.3717604250908088,,,lesion (per fold),reported,0.344374208750942,0.4021806156038509,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P1 - probe (A0),0.3608907252060458,,,lesion (per fold),reported,0.3334666932682949,0.3912407498821723,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P1 - Full,-0.0108696998847629,,,lesion (per fold),reported,-0.0186156771697792,-0.0031449468933408,0.0058,0.0058,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P2 - probe (A0),0.3652898784958634,,,lesion (per fold),reported,0.3375462775507318,0.3960789413830107,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P2 - Full,-0.0064705465949453,,,lesion (per fold),reported,-0.0137621955081085,0.0008206541397628,0.0792,0.0792,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P3 - probe (A0),0.3757833688801853,,,lesion (per fold),reported,0.3477389516309001,0.4067855708455064,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P3 - Full,0.0040229437893765,,,lesion (per fold),reported,-0.0013270617206811,0.009595815822966,0.1428,0.1428,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P4 - probe (A0),0.3688180790683366,,,lesion (per fold),reported,0.3411735700651734,0.3992739024385264,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P4 - Full,-0.0029423460224722,,,lesion (per fold),reported,-0.0114045718042406,0.0053722100132253,0.4876,0.4876,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P5 - probe (A0),0.3788491630235331,,,lesion (per fold),reported,0.3509910800973961,0.4099052338462555,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),inside,reversed,auroc,contrast,P5 - Full,0.0070887379327243,,,lesion (per fold),reported,-0.0012170271522666,0.0152131908043822,0.0958,0.0958,10000.0
+BCN20000 location test (E2),inside,clean,auroc,variant,probe (A0),0.8494905508418542,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,Full,0.8498887092744127,1.0;1.0;0.5;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P1,0.8411812981614363,1.0;1.0;1.0;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P2,0.845022728504178,1.0;1.0;0.5;1.0;1.0,10.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P3,0.8458423379219864,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P4,0.8397736377731709,0.5;0.5;0.5;0.5;0.5,10.0;1.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,variant,P5,0.847451895034814,0.5;0.5;0.5;0.5;0.5,10.0;1.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),inside,clean,auroc,contrast,Full - probe (A0),0.0003981584325585,,,lesion (per fold),reported,-0.0194944804899894,0.0218725204007441,0.9536,0.9536,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P1 - probe (A0),-0.0083092526804179,,,lesion (per fold),reported,-0.0294445001314936,0.0143577311579764,0.4628,0.4628,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P1 - Full,-0.0087074111129764,,,lesion (per fold),reported,-0.0169746363092649,-0.0006135641732567,0.0352,0.0352,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P2 - probe (A0),-0.0044678223376761,,,lesion (per fold),reported,-0.0257934042399554,0.0184735557537084,0.6962,0.6962,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P2 - Full,-0.0048659807702347,,,lesion (per fold),reported,-0.0126986400909782,0.0026872703009685,0.1994,0.1994,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P3 - probe (A0),-0.0036482129198678,,,lesion (per fold),reported,-0.0243092633484008,0.0187835385350869,0.7474,0.7474,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P3 - Full,-0.0040463713524263,,,lesion (per fold),reported,-0.0094519631062814,0.0013034389965186,0.1372,0.1372,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P4 - probe (A0),-0.0097169130686832,,,lesion (per fold),reported,-0.0303711303462271,0.0129760409258128,0.39,0.39,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P4 - Full,-0.0101150715012418,,,lesion (per fold),reported,-0.0187857200806131,-0.0017606128807207,0.0182,0.0182,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P5 - probe (A0),-0.0020386558070402,,,lesion (per fold),reported,-0.0228142889773423,0.0206879256707133,0.854,0.854,10000.0
+BCN20000 location test (E2),inside,clean,auroc,contrast,P5 - Full,-0.0024368142395987,,,lesion (per fold),reported,-0.0107311100936907,0.0056262171141574,0.5372,0.5372,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,variant,probe (A0),0.5206622879497285,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,Full,0.7909610505980103,1.0;0.5;1.0;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P1,0.7825878793769006,0.5;1.0;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P2,0.7871351696970362,0.5;0.5;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P3,0.7912526362369049,0.5;0.5;0.5;0.5;0.5,10.0;3.0;30.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P4,0.7854784806701984,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,variant,P5,0.7911227380565704,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,reversed,auroc,contrast,Full - probe (A0),0.2702987626482818,,,lesion (per fold),reported,0.2422923551912384,0.3026454465002897,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P1 - probe (A0),0.2619255914271721,,,lesion (per fold),reported,0.2340301262584188,0.2941635351606151,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P1 - Full,-0.0083731712211096,,,lesion (per fold),reported,-0.0160941534637832,-0.0006910392514368,0.0316,0.0316,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P2 - probe (A0),0.2664728817473077,,,lesion (per fold),reported,0.2382534957016403,0.2986739118175899,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P2 - Full,-0.003825880900974,,,lesion (per fold),reported,-0.0109513498220908,0.0030763808147581,0.2744,0.2744,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P3 - probe (A0),0.2705903482871764,,,lesion (per fold),reported,0.2416965928638527,0.3032452567732087,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P3 - Full,0.0002915856388946,,,lesion (per fold),reported,-0.0052926402177687,0.0060936808466681,0.9104,0.9104,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P4 - probe (A0),0.2648161927204699,,,lesion (per fold),reported,0.2363749605899826,0.2971278302166334,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P4 - Full,-0.0054825699278118,,,lesion (per fold),reported,-0.0137233049985669,0.0027874494935839,0.1936,0.1936,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P5 - probe (A0),0.2704604501068419,,,lesion (per fold),reported,0.2418063370332392,0.3029174036844337,0.0,< 1e-4,10000.0
+BCN20000 location test (E2),outside,reversed,auroc,contrast,P5 - Full,0.0001616874585601,,,lesion (per fold),reported,-0.0078353848795711,0.0080514821899061,0.9756,0.9756,10000.0
+BCN20000 location test (E2),outside,clean,auroc,variant,probe (A0),0.8444920604492836,,,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,Full,0.8606787788388501,1.0;0.5;1.0;1.0;1.0,3.0;3.0;30.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P1,0.854576232615695,0.5;1.0;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P2,0.8576490729544215,0.5;0.5;1.0;1.0;1.0,10.0;3.0;10.0;30.0;3.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P3,0.8563636632646009,0.5;0.5;0.5;0.5;0.5,10.0;3.0;30.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P4,0.8510059435623084,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,variant,P5,0.8559427549426578,0.5;0.5;0.5;0.5;0.5,10.0;3.0;10.0;30.0;1.0,lesion (per fold),reported,,,,,
+BCN20000 location test (E2),outside,clean,auroc,contrast,Full - probe (A0),0.0161867183895665,,,lesion (per fold),reported,-0.0012246497171364,0.0348960602730133,0.0694,0.0694,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P1 - probe (A0),0.0100841721664114,,,lesion (per fold),reported,-0.0077142777976349,0.0293829172586888,0.2642,0.2642,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P1 - Full,-0.006102546223155,,,lesion (per fold),reported,-0.0134603344674379,0.000831876452162,0.0876,0.0876,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P2 - probe (A0),0.0131570125051379,,,lesion (per fold),reported,-0.0045869643826838,0.0322696739484166,0.1442,0.1442,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P2 - Full,-0.0030297058844286,,,lesion (per fold),reported,-0.0096095903018726,0.0034144713272842,0.3424,0.3424,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P3 - probe (A0),0.0118716028153172,,,lesion (per fold),reported,-0.0053770537699638,0.0308574463629615,0.1846,0.1846,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P3 - Full,-0.0043151155742492,,,lesion (per fold),reported,-0.0097590755942145,0.0010733526238914,0.1166,0.1166,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P4 - probe (A0),0.0065138831130248,,,lesion (per fold),reported,-0.0108187670550591,0.0255456108176874,0.4654,0.4654,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P4 - Full,-0.0096728352765417,,,lesion (per fold),reported,-0.0175478452577743,-0.0019397587396715,0.0156,0.0156,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P5 - probe (A0),0.0114506944933742,,,lesion (per fold),reported,-0.0060897236401678,0.0303058909327245,0.2024,0.2024,10000.0
+BCN20000 location test (E2),outside,clean,auroc,contrast,P5 - Full,-0.0047360238961923,,,lesion (per fold),reported,-0.0125120322449475,0.0027694325664085,0.2104,0.2104,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,probe (A0),0.5422425899918694,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,Full,0.7612905610170745,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P1,0.7402616601374824,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P2,0.741074728361298,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P3,0.7662059280065046,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P4,0.7505358858747875,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,variant,P5,0.7547120999334762,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,Full - probe (A0),0.2190479710252051,,,patient,reported,0.1698029424481752,0.2703802473091042,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P1 - probe (A0),0.198019070145613,,,patient,reported,0.1512420678606483,0.2459272349242695,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P1 - Full,-0.021028900879592,,,patient,reported,-0.0428705599773108,-0.0001111375047119,0.0498,0.0498,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P2 - probe (A0),0.1988321383694286,,,patient,reported,0.1515111014299747,0.2465972274591971,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P2 - Full,-0.0202158326557765,,,patient,reported,-0.0412147517090563,0.0001148492731273,0.0518,0.0518,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P3 - probe (A0),0.2239633380146352,,,patient,reported,0.1735875718804355,0.2756488165465605,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P3 - Full,0.00491536698943,,,patient,reported,-0.0057723398176349,0.0152549107262199,0.359,0.359,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P4 - probe (A0),0.2082932958829181,,,patient,reported,0.1599185091476083,0.2583342355096601,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P4 - Full,-0.010754675142287,,,patient,reported,-0.0339684092458766,0.0117272138613245,0.344,0.344,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P5 - probe (A0),0.2124695099416068,,,patient,reported,0.1639103322289452,0.2618301776074214,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),inside,reversed,auroc,contrast,P5 - Full,-0.0065784610835982,,,patient,reported,-0.0286080367379336,0.0148947584679643,0.5282,0.5282,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,probe (A0),0.8920467144652229,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,Full,0.8784093428930446,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P1,0.8673959642249982,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P2,0.8672481336388499,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P3,0.8793332840564713,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P4,0.874861408825486,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,variant,P5,0.8757853499889127,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,Full - probe (A0),-0.0136373715721782,,,patient,reported,-0.0419941332825412,0.012782132147914,0.3166,0.3166,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P1 - probe (A0),-0.0246507502402246,,,patient,reported,-0.0509564551089715,0.0010301241406709,0.061,0.061,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P1 - Full,-0.0110133786680464,,,patient,reported,-0.0275509381180763,0.0053288212134366,0.1822,0.1822,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P2 - probe (A0),-0.0247985808263729,,,patient,reported,-0.052097723612631,0.0021159483800773,0.0694,0.0694,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P2 - Full,-0.0111612092541947,,,patient,reported,-0.0266564743811137,0.0038895102703808,0.151,0.151,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P3 - probe (A0),-0.0127134304087516,,,patient,reported,-0.0412212208785009,0.0130178495811599,0.3546,0.3546,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P3 - Full,0.0009239411634266,,,patient,reported,-0.0079097624256194,0.0096387231726097,0.842,0.842,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P4 - probe (A0),-0.0171853056397368,,,patient,reported,-0.0431760371411534,0.0074954972762835,0.1664,0.1664,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P4 - Full,-0.0035479340675586,,,patient,reported,-0.0208924812886165,0.0136953086567238,0.669,0.669,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P5 - probe (A0),-0.0162613644763102,,,patient,reported,-0.0425074057969423,0.0087850618534973,0.1916,0.1916,10000.0
+PAD-UFES-20 location test (E5),inside,clean,auroc,contrast,P5 - Full,-0.0026239929041319,,,patient,reported,-0.0197123657499328,0.014416090201611,0.7402,0.7402,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,probe (A0),0.5721413260403577,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,Full,0.7779954172518294,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P1,0.7597752975090546,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P2,0.7607361963190185,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P3,0.7748170596496415,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P4,0.7606622810259442,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,variant,P5,0.7620666715943528,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,Full - probe (A0),0.2058540912114717,,,patient,reported,0.1574758674965946,0.2558351429010111,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P1 - probe (A0),0.1876339714686968,,,patient,reported,0.1407893347141127,0.2353144805299446,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P1 - Full,-0.0182201197427748,,,patient,reported,-0.0368498142929352,0.0006997476297087,0.0598,0.0598,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P2 - probe (A0),0.1885948702786607,,,patient,reported,0.1411140987267076,0.2362311200580205,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P2 - Full,-0.0172592209328109,,,patient,reported,-0.0352468988971368,0.0005047645241766,0.0572,0.0572,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P3 - probe (A0),0.2026757336092838,,,patient,reported,0.1525859028406472,0.2534375197776465,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P3 - Full,-0.0031783576021878,,,patient,reported,-0.0123239699956348,0.0053317953975847,0.4488,0.4488,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P4 - probe (A0),0.1885209549855865,,,patient,reported,0.1399195042667165,0.2378154210982626,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P4 - Full,-0.0173331362258851,,,patient,reported,-0.0372222060991095,0.0022656604719074,0.0856,0.0856,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P5 - probe (A0),0.1899253455539951,,,patient,reported,0.1410889777425564,0.2389862532898114,0.0,< 1e-4,10000.0
+PAD-UFES-20 location test (E5),outside,reversed,auroc,contrast,P5 - Full,-0.0159287456574765,,,patient,reported,-0.0352946770717361,0.0031526511313745,0.1022,0.1022,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,probe (A0),0.8966664202823564,,,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,Full,0.8882400768719048,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P1,0.8752309852908566,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P2,0.874898366472023,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P3,0.8886096533372755,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P4,0.8798506911079902,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,variant,P5,0.8822529381328997,0.5,30.0,patient,reported,,,,,
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,Full - probe (A0),-0.0084263434104516,,,patient,reported,-0.0342013740449493,0.0154771049742152,0.4926,0.4926,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P1 - probe (A0),-0.0214354349914998,,,patient,reported,-0.0464167312918091,0.0023001593314093,0.0774,0.0774,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P1 - Full,-0.0130090915810481,,,patient,reported,-0.0274780882507345,0.0004719604748331,0.0626,0.0626,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P2 - probe (A0),-0.0217680538103334,,,patient,reported,-0.0473515976559558,0.0024669254449899,0.0806,0.0806,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P2 - Full,-0.0133417103998817,,,patient,reported,-0.0266275110633723,-0.0009397389156094,0.036,0.036,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P3 - probe (A0),-0.0080567669450809,,,patient,reported,-0.0341744396844205,0.0162326481800404,0.5244,0.5244,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P3 - Full,0.0003695764653707,,,patient,reported,-0.0069925133281244,0.0078488486181592,0.9476,0.9476,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P4 - probe (A0),-0.0168157291743662,,,patient,reported,-0.0415960073774472,0.0069636224961743,0.1608,0.1608,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P4 - Full,-0.0083893857639145,,,patient,reported,-0.0239655513953255,0.0065173903159809,0.275,0.275,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P5 - probe (A0),-0.0144134821494567,,,patient,reported,-0.0399726178480809,0.0097133125610947,0.2418,0.2418,10000.0
+PAD-UFES-20 location test (E5),outside,clean,auroc,contrast,P5 - Full,-0.005987138739005,,,patient,reported,-0.0206549663232757,0.0084822787020732,0.4032,0.4032,10000.0
+HIBA,,Step 3 test,auroc,variant,probe (A0),0.9491733948481352,,,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,Full,0.952326028450596,1.0,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P1,0.9522491349480968,1.0,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P2,0.950326797385621,1.0,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P3,0.9510188389081125,0.5,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P4,0.9498654363706268,0.5,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,variant,P5,0.9484044598231448,0.5,0.3,patient,reported,,,,,
+HIBA,,Step 3 test,auroc,contrast,Full - probe (A0),0.0031526336024605,,,patient,reported,-0.0131589331773554,0.0199735540607974,0.687,0.687,10000.0
+HIBA,,Step 3 test,auroc,contrast,P1 - probe (A0),0.0030757400999615,,,patient,reported,-0.0107406467088445,0.0180429464527206,0.6816,0.6816,10000.0
+HIBA,,Step 3 test,auroc,contrast,P1 - Full,-7.689350249895366e-05,,,patient,reported,-0.0082186985501272,0.0085224090032881,0.952,0.952,10000.0
+HIBA,,Step 3 test,auroc,contrast,P2 - probe (A0),0.0011534025374856,,,patient,reported,-0.0134504313004982,0.017104816478114,0.8962,0.8962,10000.0
+HIBA,,Step 3 test,auroc,contrast,P2 - Full,-0.0019992310649749,,,patient,reported,-0.0094777861054503,0.0054681780178174,0.5772,0.5772,10000.0
+HIBA,,Step 3 test,auroc,contrast,P3 - probe (A0),0.0018454440599769,,,patient,reported,-0.0130435668955411,0.0174895972301632,0.8062,0.8062,10000.0
+HIBA,,Step 3 test,auroc,contrast,P3 - Full,-0.0013071895424835,,,patient,reported,-0.0078626806453239,0.0068543880362061,0.671,0.671,10000.0
+HIBA,,Step 3 test,auroc,contrast,P4 - probe (A0),0.0006920415224913,,,patient,reported,-0.0131590659146693,0.0158936964776063,0.9418,0.9418,10000.0
+HIBA,,Step 3 test,auroc,contrast,P4 - Full,-0.0024605920799691,,,patient,reported,-0.0138238650672847,0.0098358999343931,0.6496,0.6496,10000.0
+HIBA,,Step 3 test,auroc,contrast,P5 - probe (A0),-0.0007689350249904,,,patient,reported,-0.0153117381095124,0.0150688966861077,0.9178,0.9178,10000.0
+HIBA,,Step 3 test,auroc,contrast,P5 - Full,-0.0039215686274509,,,patient,reported,-0.0153492991876154,0.0081783660135752,0.484,0.484,10000.0
+MSKCC,,Step 3 test,auroc,variant,probe (A0),0.7583466044818564,,,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,Full,0.7531459731543624,1.0,10.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P1,0.7659236008417699,1.0,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P2,0.7671233363667386,1.0,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P3,0.7526696337163008,0.5,30.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P4,0.7711135678534865,0.5,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,variant,P5,0.7699422705039245,0.5,3.0,patient,reported,,,,,
+MSKCC,,Step 3 test,auroc,contrast,Full - probe (A0),-0.005200631327494,,,patient,reported,-0.0443028946575833,0.0296970616276739,0.8386,0.8386,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P1 - probe (A0),0.0075769963599134,,,patient,reported,-0.015499405333017,0.0304301484693579,0.507,0.507,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P1 - Full,0.0127776276874075,,,patient,reported,-0.0090633690074486,0.0385222618053485,0.2988,0.2988,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P2 - probe (A0),0.0087767318848821,,,patient,reported,-0.013680902706103,0.0315095892295944,0.448,0.448,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P2 - Full,0.0139773632123761,,,patient,reported,-0.0078470306879001,0.0413225336686966,0.2768,0.2768,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P3 - probe (A0),-0.0056769707655556,,,patient,reported,-0.0416042252540612,0.0299436892263764,0.7836,0.7836,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P3 - Full,-0.0004763394380615,,,patient,reported,-0.0169209704711471,0.0159550744415424,0.9526,0.9526,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P4 - probe (A0),0.01276696337163,,,patient,reported,-0.0094591816361303,0.0355285117865897,0.2592,0.2592,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P4 - Full,0.0179675946991241,,,patient,reported,-0.0075376530928691,0.0476253375999828,0.1848,0.1848,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P5 - probe (A0),0.011595666022068,,,patient,reported,-0.0107372351544825,0.0344243997423811,0.3022,0.3022,10000.0
+MSKCC,,Step 3 test,auroc,contrast,P5 - Full,0.0167962973495621,,,patient,reported,-0.0085235578754683,0.0479354216658041,0.2312,0.2312,10000.0
+PATCH16,,Step 3 test,wf1,variant,probe (A0),0.9014408893760598,,,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,Full,0.9116053947356564,1.0,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P1,0.9093849402202372,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P2,0.9091702740713477,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P3,0.9104635394813914,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P4,0.9087576943240164,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,variant,P5,0.9081418723345882,0.5,30.0,slide,reported,,,,,
+PATCH16,,Step 3 test,wf1,contrast,Full - probe (A0),0.0101645053595964,,,slide,reported,0.0039546910286666,0.0199602521850504,0.0,< 1e-4,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P1 - probe (A0),0.0079440508441772,,,slide,reported,0.0025226423711162,0.014888487004203,0.0024,0.0024,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P1 - Full,-0.0022204545154191,,,slide,reported,-0.0080365246241802,0.0025165466792093,0.3766,0.3766,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P2 - probe (A0),0.0077293846952877,,,slide,reported,0.0012324299368149,0.0157277471755378,0.0176,0.0176,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P2 - Full,-0.0024351206643087,,,slide,reported,-0.0086934990158386,0.0026993588363375,0.366,0.366,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P3 - probe (A0),0.0090226501053315,,,slide,reported,0.0028464872083809,0.017707153700759,0.0024,0.0024,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P3 - Full,-0.0011418552542649,,,slide,reported,-0.0041447377549414,0.0021512538113074,0.4452,0.4452,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P4 - probe (A0),0.0073168049479565,,,slide,reported,0.0014333294527963,0.0146635935212491,0.0106,0.0106,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P4 - Full,-0.0028477004116399,,,slide,reported,-0.0092839718926873,0.0025843927332872,0.3134,0.3134,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P5 - probe (A0),0.0067009829585283,,,slide,reported,0.0003811398809829,0.0143003743271496,0.0354,0.0354,10000.0
+PATCH16,,Step 3 test,wf1,contrast,P5 - Full,-0.003463522401068,,,slide,reported,-0.0099005404983508,0.0015774788287501,0.1938,0.1938,10000.0
+Dermnet,,Step 3 test,wf1,variant,probe (A0),0.6195651824051468,,,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,Full,0.6749127083787811,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P1,0.6710743516864424,1.0,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P2,0.6699602354145414,1.0,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P3,0.6661474379050438,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P4,0.6582331767304325,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,variant,P5,0.659200131510058,0.5,30.0,image,reported,,,,,
+Dermnet,,Step 3 test,wf1,contrast,Full - probe (A0),0.0553475259736343,,,image,reported,0.042711739936584,0.0679646041995486,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P1 - probe (A0),0.0515091692812955,,,image,reported,0.0392609834515114,0.0640447739477728,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P1 - Full,-0.0038383566923387,,,image,reported,-0.0139636703826846,0.0060313620062647,0.4632,0.4632,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P2 - probe (A0),0.0503950530093946,,,image,reported,0.0383186470021248,0.0626937873459573,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P2 - Full,-0.0049524729642397,,,image,reported,-0.0147013539681469,0.004781139479982,0.3252,0.3252,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P3 - probe (A0),0.046582255499897,,,image,reported,0.0339010112929941,0.0589819662057674,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P3 - Full,-0.0087652704737373,,,image,reported,-0.0153899925040188,-0.0022554035070567,0.0096,0.0096,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P4 - probe (A0),0.0386679943252856,,,image,reported,0.0266482851779167,0.0508663225122177,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P4 - Full,-0.0166795316483486,,,image,reported,-0.0266950589319193,-0.0066919776284804,0.001,0.001,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P5 - probe (A0),0.0396349491049111,,,image,reported,0.0276407482165956,0.0518748912332783,0.0,< 1e-4,10000.0
+Dermnet,,Step 3 test,wf1,contrast,P5 - Full,-0.0157125768687231,,,image,reported,-0.0252714784772255,-0.0060624407525244,0.0012,0.0012,10000.0

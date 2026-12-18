@@ -1,0 +1,6 @@
+component,ms_per_image,peak_gpu_gb,machine,label
+"PanDerm-L pass (one view, W hooks)",10.53778949426487,1.3906607627868652,Tesla V100-SXM2-32GB,reported
+"lesion segmenter (U-Net, flip TTA)",2.637724156375043,1.9283862113952637,Tesla V100-SXM2-32GB,reported
+lesion view preparation (CPU),129.42096460028552,0.0,Tesla V100-SXM2-32GB,reported
+"LEACE + head (CPU, MSKCC test)",0.2186092049389397,0.0,Tesla V100-SXM2-32GB,reported
+vF-img-PD end to end (24 passes + segmenter + views),387.47175786760266,1.9549975395202637,Tesla V100-SXM2-32GB,reported
