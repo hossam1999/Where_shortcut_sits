@@ -497,3 +497,5 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
     - effic table3 exit 0. Recommended light variant: **P3** (W blocks only, 8 PanDerm passes, no segmenter; 85 ms/image vs 387 ms Full). It is within 0.01 of Full on every Step 3 headline metric and within 0.02 on inside reversed AUROC (PAD E5, BCN E2).
   - Committed now: am. 12 BCN rows (bcn_am12*.csv), efficiency rows / tables / cost / recommendation, e8 MONET and vF-img-PD rows and scores, e9 budget and cost rows.
   - The am. 17 extension preflight now accepts 'effeat cost2 exit 0' and waits for COSTFIX_DONE.
+
+- 2026-12-18 10:40 UTC — **Live status.** The original P1 queue is finished (all lanes; the final lane was repaired and rerun, see 10:25). The A73 am. 17 extension is running, validation-only development first (details, ETA and spend: docs/extensions/a7_a8_pad/STATUS.md). Spend US$12.88 of 25; ≈ US$16.5 projected; extension ETA ≈ 06:00 UTC on 2026-12-19.
