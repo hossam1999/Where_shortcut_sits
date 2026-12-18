@@ -34,6 +34,7 @@ def synth_raw(n_splits=5, n=(70, 30, 40), d=6, seed=0, nat=False):
 def a8_env(tmp_path, monkeypatch):
     priv, resx = tmp_path / "priv", tmp_path / "resx"; resx.mkdir()
     for mod in (R, St): monkeypatch.setattr(mod, "PRIV", priv); monkeypatch.setattr(mod, "RESX", resx)
+    monkeypatch.setattr(R, "STATUS", tmp_path / "STATUS.md")
     sets = St.a8_sets("syn", raw=synth_raw())
     monkeypatch.setattr(St, "a8_sets", lambda ds: sets); monkeypatch.setattr(St, "accepted_reference_predictions", lambda ds: {})
     monkeypatch.setitem(R.STUDIES, "a8_test", ("syn",)); monkeypatch.setattr(R, "proto_hash", lambda: "test-protocol")
@@ -283,3 +284,44 @@ def test_report_pushes_every_aggregate_file(tmp_path):
     (tmp_path / "notes.tmp").write_text("x"); (tmp_path / "big.csv").write_bytes(b"0" * 5_000_001)
     got = {p.relative_to(tmp_path).as_posix() for p in St.report_files(tmp_path)}
     assert got == {"a7_results.csv", "a8_grid_report.csv", "choices_a7.json", "REPORT.md", "REGISTRY.md", "plots/a7_pad.png"}
+
+
+def test_a8_scoring_reproduces_frozen_validation_auroc(a8_env):
+    """The scoring fit of each frozen setting reproduces the development validation AUROC exactly (no extra fit, no extra test use);
+    a tampered frozen value is reported as a mismatch, never silently accepted, and changes no score."""
+    priv, resx, ch, sets = a8_env
+    ch = {"choices": [{"dataset": "syn", "split": S["split"], "arm": a, **St.select8(S, a)[0]} for S in sets for a in St.ARMS8]}
+    St._score_a8(ch, "a8_test", R.Checkpoints("a8_test")); D = pd.read_csv(resx / "a8_test_val_reproduction.csv")
+    assert len(D) == 25 and D.exact.all() and (D.abs_diff == 0).all()
+    assert "reproduces the frozen development validation AUROC" in (resx.parent / "STATUS.md").read_text()
+    p0 = pd.read_csv(priv / "a8_test_predictions_syn.csv.gz")
+    bad = {"choices": [dict(c, val_mean_auroc=c["val_mean_auroc"] + 1e-3) if (c["arm"], c["split"]) == ("T4", "split0") else c for c in ch["choices"]]}
+    St._score_a8(bad, "a8_test", R.Checkpoints("a8_test", root=priv / "ck2")); D = pd.read_csv(resx / "a8_test_val_reproduction.csv")
+    assert (~D.exact).sum() == 1 and D[~D.exact].arm.item() == "T4"
+    pd.testing.assert_frame_equal(p0, pd.read_csv(priv / "a8_test_predictions_syn.csv.gz"))
+
+
+def test_p4_overlap_row_on_synthetic_masks():
+    """Actual footprint overlap: a full lesion gives 1, an empty one 0, a half-plane lesion the footprint's share; the square of equal area
+    is checked separately from the disc, at 224 and at native resolution (non-square image)."""
+    import p4
+    full, empty = np.ones((224, 224), np.uint8), np.zeros((224, 224), np.uint8)
+    for var in ("disc", "square"):
+        a = p4.overlap_row(full, (100, 100), (600, 450), var); b = p4.overlap_row(empty, (100, 100), (600, 450), var)
+        assert a["overlap224"] == 1 and a["overlap_native"] == 1 and b["overlap224"] == 0 and b["overlap_native"] == 0 and not a["touches_edge"]
+        assert abs(a["fp_px224"] - 27 ** 2 * np.pi / 4) < 0.03 * 27 ** 2                  # equal areas (within rasterisation)
+    half = np.zeros((224, 224), np.uint8); half[:, :100 + 27 // 2 + 1] = 1                # lesion = left of the disc centre column (incl.)
+    for var in ("disc", "square"):
+        r = p4.overlap_row(half, (100, 100), (224, 224), var); assert 0.4 < r["overlap224"] < 0.6 and r["boundary_frac"] > 0
+    m = np.zeros((224, 224), np.uint8); m[60:160, 60:160] = 1                              # box fully inside: the disc passes, the square's corners too
+    assert p4.overlap_row(m, (80, 80), (224, 224), "square")["overlap224"] == 1
+    assert p4.overlap_row(m, (0, 0), (224, 224), "disc")["touches_edge"]
+    assert p4._box_frac(m, (80, 80)) == 1 and p4._box_frac(m, (0, 0)) == 0
+
+
+def test_p4_overlap_summary_counts_violations():
+    import p4
+    A = pd.DataFrame([{"dataset": "x", "image": f"i{k}", "registered_feasible": True, "position": v, "shape": s, "box_ok": True, "ok224": not (k == 0 and v == "inside" and s == "square"),
+                       "ok_native": True, "overlap224": 0.9, "overlap_native": 0.9, "boundary_frac": 0.1, "touches_edge": False, "fp_px224": 570}
+                      for k in range(3) for v in ("inside", "outside") for s in ("disc", "square")])
+    S = p4.overlap_summary(A); assert S.violations224.sum() == 1 and (S.images == 3).all() and set(S.threshold) == {">= 0.95", "<= 0.02"}

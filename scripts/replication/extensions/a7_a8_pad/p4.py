@@ -20,6 +20,7 @@ import run as R, core as X
 PRIV = R.PRIV; RESX = R.RESX; ROOT = R.ROOT; P4 = PRIV / "p4"
 POS = ("inside", "outside"); MEAN_RGB = (124, 116, 104); D224 = 27
 SQUARE_SIDE = D224 * math.sqrt(math.pi) / 2                                             # equal area to the 27 px disc on the 224 grid
+P4_BCN_EXTRACT_H = 5.3      # 12,131 images x 5 variants at the measured 0.28-0.35 s per image-variant (STATUS 2026-12-18 14:55); was 1.5 (4,392 images)
 
 
 # ------------------------------------------------------------------ renders (pure; tested on synthetic images)
@@ -56,8 +57,8 @@ def plan_steps():
              ["p4_extract", "pad"], lambda: _done("extract_pad"), "A8-score (P1 / P2 secured); A8-PAD-extract", E["p4_extract"]),
             ("P4-score", "P4.1-P4.4 on PAD E5: frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity, A7 timing",
              ["p4_score", "pad"], lambda: _done("score_pad"), "P4-extract; A7-score; A8-score", E["p4"]),
-            ("P4-BCN-extract", "P4.1 / P4.2 on BCN E2: 4,392 disc-present test images x (square, neutral) x 2 positions + no-change, W + lesion features (GPU)",
-             ["p4_extract", "bcn"], lambda: _done("extract_bcn"), "P4-score (PAD first); budget margin", 1.5),
+            ("P4-BCN-extract", "P4.1 / P4.2 on BCN E2: all 12,131 feasible images (label-free superset of the disc-present test images) x (square, neutral) x 2 positions + no-change, W + lesion features (GPU)",
+             ["p4_extract", "bcn"], lambda: _done("extract_bcn"), "P4-score (PAD first); budget margin", P4_BCN_EXTRACT_H),
             ("P4-BCN-score", "P4.1 / P4.2 on BCN E2 with the frozen A1 / A4 / A7 / T1-T4 heads (5 splits)", ["p4_score", "bcn"], lambda: _done("score_bcn"), "P4-BCN-extract", 1.5),
             ("P4.3-masked-extract", "DermLIP PanDerm-B masked-view features, PAD E5 clean + inside + outside images (GPU)", ["p4_dlm_extract"], lambda: _done("extract_dlm"),
              "P4-score; budget margin", 0.4),
@@ -101,7 +102,7 @@ def variant_tags(cfg):
 
 # ------------------------------------------------------------------ extraction (GPU; after the queue and the exclusive timing)
 def p4_extract(ds="pad"):
-    R.gate("p4_extract", R.EST_H["p4_extract"] if ds == "pad" else 1.5)
+    R.gate("p4_extract", R.EST_H["p4_extract"] if ds == "pad" else P4_BCN_EXTRACT_H)
     with R.Lock():
         from PIL import Image
         sys.path[:0] = [str(ROOT / "scripts/replication/final"), str(ROOT / "scripts/replication/v8"), str(ROOT / "scripts/replication/v7l_p1")]
@@ -155,6 +156,93 @@ def _dl_extract(root, set_):
 def footprint(var, shape, xy):
     """Boolean pixel footprint of a P4 shape (square or disc), for the render audit."""
     a = np.zeros(shape[:2] + (3,), np.uint8); r = render_square(a, xy, (255, 255, 255)) if var == "square" else render_disc(a, xy, (255, 255, 255)); return r.any(2)
+
+
+# ------------------------------------------------------------------ mask-overlap audit (label-free; STATUS 2026-12-18 author request, before any P4 score)
+IN_MIN, OUT_MAX = 0.95, 0.02        # registered placement thresholds (wtss.synthetic.find_best_placements_for_mask on masks224; P26 / P27 setup)
+
+
+def _box_frac(m, xy, d=D224):
+    x, y = int(xy[0]), int(xy[1]); return float(m[y:y + d, x:x + d].astype(np.float64).sum() / (d * d))
+
+
+def _ring(m, k=2):
+    """Pixels within k px (4-neighbour steps) of the lesion boundary on the 224 grid."""
+    b = m.astype(bool); e = b.copy(); g = b.copy()
+    for _ in range(k):
+        e[1:] &= b[:-1]; e[:-1] &= b[1:]; e[:, 1:] &= b[:, :-1]; e[:, :-1] &= b[:, 1:]
+        g2 = g.copy(); g2[1:] |= g[:-1]; g2[:-1] |= g[1:]; g2[:, 1:] |= g[:, :-1]; g2[:, :-1] |= g[:, 1:]; g = g2; b = e.copy()
+    return g & ~e
+
+
+def overlap_row(m, xy, size, var):
+    """Actual lesion overlap of one shape footprint: on the 224 mask grid and at native resolution (mask nearest-upsampled)."""
+    fp = footprint(var, (224, 224), xy); m = np.asarray(m).astype(bool); W, H = size
+    ov224 = float(m[fp].mean()); bnd = float(_ring(m)[fp].mean())
+    from PIL import Image, ImageDraw
+    x, y = xy; sx, sy = W / 224, H / 224; im = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(im)
+    if var == "square":
+        cx, cy, h = x + D224 / 2, y + D224 / 2, SQUARE_SIDE / 2; dr.rectangle([(cx - h) * sx, (cy - h) * sy, (cx + h) * sx - 1, (cy + h) * sy - 1], fill=1)
+    else: dr.ellipse([x * sx, y * sy, (x + D224) * sx - 1, (y + D224) * sy - 1], fill=1)
+    yy, xx = np.nonzero(np.asarray(im)); ovn = float(m[np.minimum(yy * 224 // H, 223), np.minimum(xx * 224 // W, 223)].mean())
+    edge = bool(fp[0].any() or fp[-1].any() or fp[:, 0].any() or fp[:, -1].any())
+    return {"fp_px224": int(fp.sum()), "overlap224": ov224, "overlap_native": ovn, "fp_px_native": int(len(yy)), "boundary_frac": bnd, "touches_edge": edge}
+
+
+def overlap_audit(ds):
+    """Every applicable image of the P4 cohort (the label-free extraction superset): actual square / disc footprint overlap with the lesion
+    mask for each registered placement, against the registered thresholds (inside >= 0.95, outside <= 0.02).  The neutral disc and the
+    registered black disc share one footprint (same geometry).  Report-only: the cohort is not changed.  Per-image rows stay private."""
+    from PIL import Image
+    cfg = setup(ds); rows = []
+    if ds == "pad":
+        sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import evaluate as P27; size = lambda n: Image.open(P27.IM / (Path(n).stem + ".jpg")).size
+        feas = dict(zip(*[pd.read_csv(P27.W / "table.csv", usecols=["img_id", "feasible"])[c] for c in ("img_id", "feasible")]))
+    else:
+        import location as LOC; size = lambda n: Image.open(LOC.IMG / n).size; feas = {n: True for n in cfg["names"]}
+    for n in cfg["names"]:
+        sz = size(n); m = cfg["M"][n]
+        for v in POS:
+            xy = cfg["place"](n, v); box = _box_frac(m, xy)
+            for var in ("disc", "square"):
+                r = overlap_row(m, xy, sz, var); ok = (lambda f: f >= IN_MIN) if v == "inside" else (lambda f: f <= OUT_MAX)
+                rows.append({"dataset": ds, "image": n, "registered_feasible": bool(feas.get(n, False)), "position": v, "shape": var, "width": sz[0], "height": sz[1],
+                             "registered_box_frac": box, "box_ok": ok(box), **r, "ok224": ok(r["overlap224"]), "ok_native": ok(r["overlap_native"])})
+    A = pd.DataFrame(rows); P4.mkdir(parents=True, exist_ok=True); A.to_csv(P4 / f"overlap_audit_{ds}.csv.gz", index=False)     # private (image names)
+    return A, overlap_summary(A)
+
+
+def overlap_summary(A, cohort="extraction superset (every applicable image)"):
+    g = A.groupby(["dataset", "registered_feasible", "position", "shape"])
+    S = g.agg(images=("image", "count"), box_violations=("box_ok", lambda x: int((~x).sum())), violations224=("ok224", lambda x: int((~x).sum())),
+              violations_native=("ok_native", lambda x: int((~x).sum())), overlap224_mean=("overlap224", "mean"), overlap224_min=("overlap224", "min"),
+              overlap224_max=("overlap224", "max"), overlap_native_min=("overlap_native", "min"), overlap_native_max=("overlap_native", "max"),
+              boundary_frac_mean=("boundary_frac", "mean"), boundary_frac_max=("boundary_frac", "max"), touches_edge=("touches_edge", "sum"),
+              fp_px224=("fp_px224", "mean")).reset_index()
+    S.insert(0, "cohort", cohort); S.insert(0, "mark", "*"); S["threshold"] = np.where(S.position == "inside", f">= {IN_MIN}", f"<= {OUT_MAX}"); return S
+
+
+SCORED = {}                         # position -> image names P4.1 / P4.2 score (filled by frozen_controls)
+
+
+def overlap_for_scoring(ds):
+    """Before any P4 score: the label-free overlap audit (rerun if its private file is missing), aggregate written to the results."""
+    f = P4 / f"overlap_audit_{ds}.csv.gz"
+    if f.exists(): A = pd.read_csv(f, dtype={"image": str}); S = overlap_summary(A)
+    else: A, S = overlap_audit(ds)
+    out = RESX / f"p4_overlap_audit_{ds}.csv"; RESX.mkdir(parents=True, exist_ok=True); S.to_csv(out, index=False)
+    R.manifest_add({"stage": f"p4_overlap_audit {ds}", "files": R.file_hashes([f, out])})
+    R.status(f"P4 mask-overlap audit ({ds}, before any P4 score): {S.images.max()} images per position / shape; violations of the registered thresholds "
+             f"(inside >= {IN_MIN}, outside <= {OUT_MAX}) on the 224 grid: {int(S.violations224.sum())}, at native resolution: {int(S.violations_native.sum())}; "
+             f"cohort unchanged ({out.relative_to(ROOT)}).")
+    return A
+
+
+def overlap_scored_subset(ds, A):
+    """The same audit restricted to the images P4.1 / P4.2 actually scored (per position); appended to the aggregate file."""
+    parts = [A[(A.position == v) & A.image.isin(SCORED.get(v, set()))] for v in POS]; B = pd.concat(parts)
+    if not len(B): return
+    out = RESX / f"p4_overlap_audit_{ds}.csv"; pd.concat([pd.read_csv(out), overlap_summary(B, "scored disc-present reversed-test images")]).to_csv(out, index=False)
 
 
 # ------------------------------------------------------------------ scoring helpers
@@ -214,7 +302,7 @@ def frozen_controls(ds, a7, a8):
     for v in POS:
         fl = []
         for s, S in enumerate(D[v]):
-            B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; pres = np.asarray(S["pres_test"], bool); ids = np.asarray(S["test_ids"]).astype(str); pn = list(ids[pres])
+            B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; pres = np.asarray(S["pres_test"], bool); ids = np.asarray(S["test_ids"]).astype(str); pn = list(ids[pres]); SCORED.setdefault(v, set()).update(pn)
             c7 = next(c for c in a7["choices"] if c["dataset"] == ds and c["position"] == v and c["split"] == S["split"]); heads = {}
             if c7["A7"] is not None: heads["A7"] = X.A7(c7["A7"]["alpha"], c7["A7"]["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr])
             else: skip[("A7", v)] = "stopped in development"
@@ -270,7 +358,7 @@ def p4_score(ds="pad"):
         if not (P4 / f"extract_{ds}.done").exists(): sys.exit(f"refused: P4 renders / features missing (p4_extract {ds})")
         mk = R.Marker(R.marker_key("p4", ds, "all", "all", {"a7": a7, "a8": a8, "renders": (P4 / f"extract_{ds}.done").read_text()}))   # one-time P4 score
         if mk.begin({"study": f"p4_{ds}"}) == "resume": print("resuming an interrupted P4 score (same frozen inputs)", flush=True)
-        rows = frozen_controls(ds, a7, a8)
+        ov = overlap_for_scoring(ds); rows = frozen_controls(ds, a7, a8); overlap_scored_subset(ds, ov)
         if ds == "pad":
             import stages as St
             D, _ = Dt.pad_e5(); S8 = St.a8_sets("pad")[0]

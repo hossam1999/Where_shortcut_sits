@@ -441,7 +441,7 @@ def accepted_reference_predictions(ds):
 # ------------------------------------------------------------------ A8
 def _score_a8(ch, study, ck):
     import data as Dt
-    Dt.cpu_leace(); C = {(c["dataset"], c["split"], c["arm"]): c for c in ch["choices"] if "arm" in c}; rows = []
+    Dt.cpu_leace(); C = {(c["dataset"], c["split"], c["arm"]): c for c in ch["choices"] if "arm" in c}; rows = []; repro = []
     for ds in R.STUDIES[study]:
         base = {"mark": "*", "study": study, "dataset": ds}
         if not any(k[0] == ds for k in C): rows.append({**base, "status": "deferred (no frozen choices)"}); continue
@@ -454,11 +454,13 @@ def _score_a8(ch, study, ck):
                 c = C[(ds, S["split"], arm)]
                 if c.get("status", "ok") != "ok": stopped[arm] = f"{S['split']}: {c['status']}"; continue
                 def fn(arm=arm, c=c):
-                    h, tf, _ = fit8(arm, S, c["C"], c["lambda"]); mf = X.material_failure(h)
-                    info = {"converged": h.converged, "n_iter": h.n_iter, "message": h.message, "material_failure": mf, **h.components}
+                    h, tf, vv = fit8(arm, S, c["C"], c["lambda"]); mf = X.material_failure(h)
+                    info = {"converged": h.converged, "n_iter": h.n_iter, "message": h.message, "material_failure": mf, **h.components,
+                            "val_auroc": vv, "val_mean_auroc_scoring": (vv["inside"] + vv["outside"]) / 2}   # same fit as the test scores: no extra fit, no extra test use
                     if mf: return {}, info
                     return {v: h.predict_proba(tf(S["test"][v][0]))[:, 1] for v in ("inside", "outside", "clean")}, info
                 arr, info = ck.run((ds, S["split"], "all", arm), unit_meta(fh, sh, {"arm": arm, "C": c["C"], "lambda": c["lambda"]}), fn)
+                repro.append(val_repro_row(ds, S["split"], arm, c, info))
                 if info.get("material_failure"): stopped[arm] = f"{S['split']}: stopped at scoring: {info['material_failure']}"; continue
                 for v in POS: P.setdefault((arm, v, "reversed"), []).append(np.c_[1 - arr[v], arr[v]]); P.setdefault((arm, v, "clean"), []).append(np.c_[1 - arr["clean"], arr["clean"]])
                 for v in ("inside", "outside", "clean"):
@@ -509,6 +511,25 @@ def _score_a8(ch, study, ck):
             rows.append({**base, "kind": "arm status", "arm": a, "n_failed_dev_settings": sum(int(c.get("n_failed_candidates", 0)) for c in cs),
                          "n_dev_settings": sum(int(c.get("n_tried", 0)) for c in cs), "guard_fired_splits": sum(bool(c.get("guard_fired")) for c in cs), "status": stopped.get(a, "ok")})
     pd.DataFrame(rows).to_csv(RESX / f"{study}_results.csv", index=False)
+    write_val_repro(study, repro)
+
+
+def val_repro_row(ds, split, arm, c, info):
+    """Frozen development validation AUROC (choices file) vs the same quantity recomputed from the scoring fit of that setting."""
+    fz, sc = c.get("val_mean_auroc"), info.get("val_mean_auroc_scoring")
+    ok = fz is not None and sc is not None
+    return {"mark": "*", "dataset": ds, "split": split, "arm": arm, "C": c.get("C"), "lambda": c.get("lambda"), "val_mean_auroc_frozen": fz, "val_mean_auroc_scoring": sc,
+            "val_inside_scoring": (info.get("val_auroc") or {}).get("inside"), "val_outside_scoring": (info.get("val_auroc") or {}).get("outside"),
+            "abs_diff": abs(fz - sc) if ok else None, "exact": bool(ok and fz == sc), "material_failure": info.get("material_failure")}
+
+
+def write_val_repro(study, repro):
+    """Report-only check (STATUS 2026-12-18 author request): a mismatch is reported, it is not a stop rule and changes no score."""
+    if not repro: return
+    D = pd.DataFrame(repro); D.to_csv(RESX / f"{study}_val_reproduction.csv", index=False)
+    n, ex = len(D), int(D.exact.sum()); mx = D.abs_diff.max()
+    R.status(f"{study} scoring reproduces the frozen development validation AUROC (mean of inside / outside) for {ex} / {n} selected settings exactly"
+             f" (max |diff| {mx:.3g}); per setting: results/extensions/a7_a8_pad/{study}_val_reproduction.csv. Report-only; no score changed.")
 
 
 # ------------------------------------------------------------------ PAD B0-B3

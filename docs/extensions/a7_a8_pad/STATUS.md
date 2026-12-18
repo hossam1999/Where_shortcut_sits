@@ -152,3 +152,46 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
     - Per fit, 1.2–2.5× faster without LEACE and up to 13× with it.
     - At BCN/HAM size about 113 → 50 min per split. Est. A8-P3 development 3.4 → 1.5 h, plus about 0.5 h less across the A8 / A8-P3 scores and the P4 label sensitivity.
     - Under the kept schedule, P4-BCN extraction becomes the critical path. Projected finish about 08:10 UTC on 12-19 (without the change about 09:20); total spend about US$16.9. Spend now US$13.75.
+
+## 2026-12-18 17:45 UTC — Added checks (author request; execution and reporting only)
+**Scores seen:**
+- B2 and A7 (P1) were scored at 12:45, and their aggregate results have been read.
+- No A8 score, P3 score or P4 score exists yet.
+- The A8 development run (PID 196479, old code) is untouched. Nothing was interrupted, restarted, retuned or rescored.
+
+**Scientific content unchanged.** Hypotheses, arms, grids, flags, splits, endpoints, validation, selection rules, thresholds, markers, the P4 cohort and the US$25 budget are all unchanged. None of the checks below is a stop rule, and none changes any score.
+
+1. **P4 mask-overlap audit** (`p4.overlap_audit`; label-free; runs before any P4 score).
+   - **Scope:** every applicable image of the P4 cohort — the extraction superset (PAD: the 329 E5 test images; BCN: the 12,131 feasible images).
+   - **Measured:** for each registered placement, the lesion-mask overlap of the actual square footprint and the actual disc footprint (the neutral disc and the black disc share one footprint). Each is measured on the 224 mask grid and at native resolution (mask nearest-upsampled to the image), together with the registered 27×27 box fraction.
+   - **Thresholds:** the registered ones — inside ≥ 0.95, outside ≤ 0.02.
+   - **Also reported:**
+     - the boundary share (footprint pixels within 2 px of the lesion edge);
+     - footprints touching the image edge;
+     - the same summary restricted to the images P4.1 / P4.2 actually score.
+   - **Outputs:** aggregate file `p4_overlap_audit_<ds>.csv`. Per-image rows stay private (`p4/overlap_audit_<ds>.csv.gz`).
+   - **Violations:** reported only. The cohort is preserved; no image is dropped or moved.
+   - `p4_score` writes the audit before its first prediction. The audit was also run now (CPU, 1 thread, nice 19).
+   - **PAD result (17:40):**
+     - 0 violations in 329 × 2 positions × 2 shapes, at both resolutions. The registered box fraction also passes everywhere.
+     - Inside, the square's minimum overlap is 0.986 on the 224 grid and 0.987 at native resolution; the disc's is 1.000.
+     - Outside, the maximum overlap is 0.000 on the 224 grid and 0.0017 at native resolution (disc).
+     - 12 outside discs touch the image edge, with no clipping (placements lie within the image by construction).
+   - The BCN result follows below when its audit finishes.
+2. **A8 validation reproduction** (`stages.val_repro_row`).
+   - The A8 / A8-P3 scoring fit of each frozen setting also recomputes the development validation AUROC (mean of inside / outside) — the same fit, with no extra fit and no extra test use.
+   - It is compared with the frozen `val_mean_auroc`, and written to `<study>_val_reproduction.csv` and STATUS.
+   - A mismatch is reported, not acted on.
+3. **P4-BCN extraction estimate.**
+   - The budget gate and plan hours change from 1.5 h to 5.3 h (12,131 images × 5 variants at the measured 0.28–0.35 s per image-variant).
+   - The combined-lane gate rule and its margin are unchanged.
+   - Projected peak gate: spend ≈ US$16 + 5.3 h × 0.1865 + the other lane + margin ≈ US$18.5, below US$25.
+4. **Regeneration check** (`regen.py <study>`).
+   - Rebuilds a scored study's aggregate tables from its saved per-unit predictions, through a checkpoint reader that refuses any unsaved unit and never writes. No fit or selection is possible.
+   - Outputs go to a scratch copy; nothing committed or private is overwritten.
+   - Results are compared with the committed tables in `regeneration_check.csv`.
+   - **B2 (17:33):** all three tables and the private decision file are bitwise identical (5 units reused, 0 computed).
+
+**Tests:** 3 new tests — the val reproduction (exact on 25 synthetic settings; a tampered frozen value is flagged and predictions are unchanged), the overlap geometry on synthetic masks, and violation counting. Full suite: 106 passed.
+
+**Machine:** no automatic stop, destroy or deletion exists in the extension, the lanes or cron (checked). The machine stays up until the author personally authorizes its destruction. `/workspace` is not a host volume, so private data survive only while the instance exists.
