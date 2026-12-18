@@ -245,3 +245,5 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
    - Public: `inventory/backup_manifest_summary.csv` and `inventory/BACKUP_PLAN.md`. The per-file list stays private.
    - Nothing was uploaded. The destination is the author's decision.
 6. Test suite: 115 passed (1 thread, CUDA hidden). Spend US$14.91 at 21:29 UTC.
+- 2026-12-18 23:32 — a8 development choices written (validation only; author's grid-failure rule incl. the more-than-half guard; a8_grid_report.csv). Not yet frozen.
+- 2026-12-18 23:32 — FREEZE a8: choices_a8.json committed before any a8 test evaluation (sha1 352e8df7f3db61e29cd058275e57e9b1a1746703).
