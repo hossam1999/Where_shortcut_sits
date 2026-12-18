@@ -1,0 +1,7 @@
+benchmark,arm,arm_name,quantity,metric,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label
+CBDebug trap sets location test (E3 / P16),A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,0.4251711868223401,0.40026165467330416,0.4498386164838061,0.0,< 1e-4,10000,"image, within split",reported
+CBDebug trap sets location test (E3 / P16),A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,0.012277323579780439,0.001219095282539353,0.023588431336398385,0.031,0.031,10000,"image, within split",reported
+CBDebug trap sets location test (E3 / P16),A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,0.41289386324255967,0.38654057292673155,0.4396902787562364,0.0,< 1e-4,10000,"image, within split",reported
+CBDebug trap sets location test (E3 / P16),A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.3260499753626702,0.3074455108575199,0.3444481403035633,0.0,< 1e-4,10000,"image, within split",reported
+CBDebug trap sets location test (E3 / P16),A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.30183418274832374,0.28384200261609455,0.31966462488872777,0.0,< 1e-4,10000,"image, within split",reported
+CBDebug trap sets location test (E3 / P16),A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,0.024215792614346476,0.016266972190024286,0.03225678537088515,0.0,< 1e-4,10000,"image, within split",reported

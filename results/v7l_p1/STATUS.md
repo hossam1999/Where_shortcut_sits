@@ -459,3 +459,10 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Nothing was written or seen; am12.sh still logged AM12_DONE.
   - Engineering fix: the check now prints each difference and requires < 1e-4.
   - Rerun with 3 threads: /workspace/orch/am12b.sh, AM12B_START / AM12B_DONE. effeat cost also waits for AM12B_DONE, so the cost timing stays alone.
+
+- 2026-12-18 01:52 UTC — **CBDebug location ablation (A0–A6), reversed AUROC.** ablate cbd 01:43; table2 01:47; CBD_DONE.
+  - Erasure is what helps on CBDebug: A4 − A3 is +0.300 inside and +0.312 outside.
+  - A6 (masked lesion + erasure, no whole image) is the best arm: 0.664 inside, 0.759 outside. A4 − A6 is −0.259 / −0.315.
+  - Masking alone (A1) protects only with the disc outside: 0.544 vs A0 0.119 (+0.425). Inside it gives +0.012.
+  - Files: ablation_rows/cbd*.csv; ablation.csv and ablation_interaction.csv regenerated.
+- 2026-12-18 01:52 UTC — **Note.** Despite its traceback, the first abl12 bcn run logged 'abl12 bcn exit 0' at 00:57 (exit status lost in the wrapper). The am. 17 extension preflight therefore requires the rerun's 'abl12 bcn2 exit 0', AM12B_DONE and a non-empty bcn_am12.csv.
