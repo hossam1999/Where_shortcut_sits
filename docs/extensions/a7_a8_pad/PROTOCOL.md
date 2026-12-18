@@ -156,7 +156,7 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
    - Tested.
 5. Test suite: 45 passed (CPU, CUDA hidden).
 
-### Engineering review fixes, 2026-12-18 ~04:30 UTC (before any real-data extension work; no extension score, fit or dev stage has run; no new P1 score seen)
+### Engineering review fixes, 2026-12-18 ~03:15 UTC (before any real-data extension work; no extension score, fit or dev stage has run; no new P1 score seen)
 Author's instructions from an independent repository review. Engineering only: hypotheses, arms, grids, splits, endpoints, selection rules, budget and queue isolation are unchanged.
 1. **A8 alignment (P0).** The old `check_aligned(frames)` compared frames from different BCN splits.
    - Now `core.check_aligned_by_split` groups by (dataset, split). Within each group it requires the same (image, group, label) sequence in every (arm, position, test) block, with no repeated image.
