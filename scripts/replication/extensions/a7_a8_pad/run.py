@@ -33,7 +33,8 @@ QUEUE_PATTERNS = ("/workspace/orch/", "scripts/replication/final/", "linear_eval
                   "cbdrerun.py", "ham16.py", "a3feat.py", "pdfeat.py", "dlsame.py", "d7.py", "ablate.py", "a3.py", "padgroup.py")
 SENTINELS = ("AFTER_DONE", "LANE_G_DONE", "CBD_DONE", "HAM16_DONE", "AM12_DONE", "AM12B_DONE", "EFF_BCN_FIX_DONE", "D7_DONE", "PADSTAR_DONE")
 # AM12_DONE was logged although the first BCN am. 12 run failed: completion also requires these success lines and validated outputs
-REQUIRED_OK = ("abl12 bcn2 exit 0", "effic bcn2 exit 0", "effic perf2 exit 0", "effeat cost exit 0", "a3 loc_ham_am16 (3) exit 0", "ablate ham_am16 exit 0", "a3 loc_cbdebug3 exit 0")
+REQUIRED_OK = ("abl12 bcn2 exit 0", "effic bcn2 exit 0", "effic perf2 exit 0", ("effeat cost exit 0", "effeat cost2 exit 0"), "a3 loc_ham_am16 (3) exit 0",
+               "ablate ham_am16 exit 0", "a3 loc_cbdebug3 exit 0")          # a tuple = any one of (effeat cost crashed at 07:55 on an import clash; rerun as cost2)
 REQUIRED_FILES = ("results/final/ablation_rows/bcn_am12.csv", "results/final/ablation_rows/pad_am12.csv", "results/final/complete_rows/loc_ham_am16.csv",
                   "results/final/ablation_rows/ham_am16.csv", "results/final/complete_rows/loc_cbdebug.csv")
 # hours of machine time per stage, from observed throughput on this rental (refined in the manifest as stages run); includes reporting
@@ -75,7 +76,9 @@ def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid(), f
     for s in SENTINELS:
         if s not in log_text: out.append(f"sentinel missing in {LOG}: {s}")
     for s in REQUIRED_OK:
-        if s not in log_text: out.append(f"success line missing in {LOG}: {s}")
+        alt = s if isinstance(s, tuple) else (s,)
+        if not any(x in log_text for x in alt): out.append(f"success line missing in {LOG}: {' or '.join(alt)}")
+    if "COSTFIX_START" in log_text and "COSTFIX_DONE" not in log_text: out.append("final-lane rerun (fixcost.sh) not finished")
     if "AM12B_DONE" in log_text and "abl12 bcn2 exit 0" not in log_text: out.append("BCN am. 12 rerun did not succeed")
     for f in REQUIRED_FILES:
         p = Path(files_root) / f

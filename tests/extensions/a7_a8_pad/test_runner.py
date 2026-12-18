@@ -6,7 +6,8 @@ import numpy as np, pytest
 ROOT = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(ROOT / "scripts/replication/extensions/a7_a8_pad")]
 import run as R, core as X
 
-LOG_DONE = "\n".join(R.SENTINELS + R.REQUIRED_OK)
+OK_LINES = tuple(x[0] if isinstance(x, tuple) else x for x in R.REQUIRED_OK)
+LOG_DONE = "\n".join(R.SENTINELS + OK_LINES)
 
 
 def files_root(tmp_path):
@@ -29,7 +30,7 @@ def test_finished_queue_passes_and_own_process_ignored(tmp_path):
 
 def test_am12_done_alone_is_not_completion(tmp_path):
     """AM12_DONE was logged after the failed first BCN am. 12 run: the rerun's sentinel, its success line and its output are required."""
-    log = "\n".join(s for s in R.SENTINELS + R.REQUIRED_OK if s not in ("AM12B_DONE", "abl12 bcn2 exit 0")) + "\nabl12 bcn2 exit 1\nAM12B_DONE"
+    log = "\n".join(s for s in R.SENTINELS + OK_LINES if s not in ("AM12B_DONE", "abl12 bcn2 exit 0")) + "\nabl12 bcn2 exit 1\nAM12B_DONE"
     b = R.queue_blockers(ps_text="", log_text=log, gpu_apps=[], files_root=files_root(tmp_path))
     assert any("abl12 bcn2 exit 0" in x for x in b) and any("did not succeed" in x for x in b)
 
@@ -82,3 +83,13 @@ def test_relative_orchestrator_script_blocks(tmp_path):
     b = R.queue_blockers(ps_text="77 /bin/bash ./am12b.sh\n78 /bin/bash ./other.sh\n", log_text=LOG_DONE, gpu_apps=[], files_root=files_root(tmp_path),
                          cwd_of=lambda pid: "/workspace/orch" if pid == 77 else "/root")
     assert b == ["orchestrator running: 77 /bin/bash ./am12b.sh"]
+
+
+def test_preflight_accepts_cost_rerun_and_waits_for_it(tmp_path):
+    full = LOG_DONE.replace("effeat cost exit 0", "effeat cost exit 1")
+    files = tmp_path
+    for f in R.REQUIRED_FILES: (files / f).parent.mkdir(parents=True, exist_ok=True); (files / f).write_text("x")
+    b = lambda log: R.queue_blockers(log_text=log, gpu_apps=[], files_root=files, ps_text="")
+    assert any("effeat cost" in x for x in b(full))
+    assert any("fixcost" in x for x in b(full + "\nCOSTFIX_START\neffeat cost2 exit 0"))
+    assert b(full + "\nCOSTFIX_START\neffeat cost2 exit 0\nCOSTFIX_DONE") == []
