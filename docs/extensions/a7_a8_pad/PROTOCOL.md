@@ -188,7 +188,7 @@ Author's instructions from an independent repository review. Engineering only: h
 9. **Registry.** `run.py registry --write` writes `results/extensions/a7_a8_pad/REGISTRY.md` / `registry.json`: every registered experiment with status, dependency, estimated hours and US$, and the exact resume command. About 16 h ≈ US$ 3.3 in total if everything runs.
 10. Test suite: 64 passed (CPU, CUDA hidden, 1 thread). None of the new code has run on real data: it waits for the original queue, as before.
 
-### Author's decision on grid failures, 2026-12-18 10:35 UTC (pushed before any development stage runs under it; no extension test score exists)
+### Author's decision on grid failures, 2026-12-18 10:24 UTC (pushed before any development stage runs under it; no extension test score exists)
 Author (verbatim in substance): keep the rule of the engineering note above for A8 **and A7** grid failures, and add one guard.
 1. A grid setting that fails the material-failure check (still unconverged after the registered retry, or non-finite weights / objective) is never chosen.
 2. The arm stops if no usable setting is left, **or** (guard) if more than half of its grid settings fail:
