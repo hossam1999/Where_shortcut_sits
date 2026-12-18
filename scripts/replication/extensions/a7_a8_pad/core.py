@@ -119,20 +119,29 @@ class PairHead:
         d = x.shape[1]; P = flat.reshape(d + 1, 2); W, b = P[:-1], P[-1]; Z = x @ W + b; lse = np.logaddexp(Z[:, 0], Z[:, 1])
         ce = lse - Z[np.arange(len(y)), y]; loss = float((w * ce).sum()) / N + float((W * W).sum()) / (2 * self.C * N)
         R = np.exp(Z - lse[:, None]); R[np.arange(len(y)), y] -= 1.0; R *= (w / N)[:, None]
-        G = np.vstack([x.T @ R + W / (self.C * N), R.sum(0)[None]]); pen = 0.0
-        if self.lam and len(pairs):
+        # Engineering (2026-12-18, bitwise-identical; tests/extensions/a7_a8_pad/test_a8_speed.py): x.T @ R and x.T @ gZ come from ONE pass,
+        # (stack(R, gZ).T @ x).T, which streams x in row order (about 3-5x faster than x.T @ R); every addition keeps its original order.
+        pen_on = bool(self.lam and len(pairs)); pen = 0.0
+        if pen_on:
             m = Z[:, 1] - Z[:, 0]; c, i, o = pairs[:, 0], pairs[:, 1], pairs[:, 2]; di, do = m[c] - m[i], m[c] - m[o]
             pen = float((di ** 2 + do ** 2).sum()) / 2 / N; loss += self.lam * pen
             gm = np.zeros(len(m)); np.add.at(gm, c, di + do); np.add.at(gm, i, -di); np.add.at(gm, o, -do); gm *= self.lam / N
-            gZ = np.c_[-gm, gm]; G = G + np.vstack([x.T @ gZ, gZ.sum(0)[None]])
+            gZ = np.c_[-gm, gm]; XtRG = (np.concatenate([R, gZ], 1).T @ x).T; XtR, XtG = XtRG[:, :2], XtRG[:, 2:]
+        else:
+            XtR = (R.T @ x).T
+        G = np.vstack([XtR + W / (self.C * N), R.sum(0)[None]])
+        if pen_on: G = G + np.vstack([XtG, gZ.sum(0)[None]])
         self._last = {"ce": float((w * ce).sum()) / N, "pen": pen, "reg": float((W * W).sum()) / (2 * self.C * N)}
         return loss, G.ravel()
 
-    def fit(self, blocks, y, orig, var):
+    def fit(self, blocks, y, orig, var, prep=None):
+        """prep: optional (stats, x) = (fit_stats(blocks).stats, features(blocks)) computed once for these exact blocks (identical for every C / lambda)."""
         y = np.asarray(y); orig = np.asarray(orig); var = np.asarray(var)
         if not np.issubdtype(y.dtype, np.integer) or set(np.unique(y)) != {0, 1}: raise ValueError("binary integer labels required")
         N = len(np.unique(orig)); cnt = np.bincount(orig); w = 1.0 / cnt[orig]                 # each original: equal total weight 1
-        self.fit_stats(blocks); x = self.features(blocks); pairs = _triplets(orig, var) if self.lam else np.zeros((0, 3), int)
+        if prep is None: self.fit_stats(blocks); x = self.features(blocks)
+        else: self.stats, x = prep
+        pairs = _triplets(orig, var) if self.lam else np.zeros((0, 3), int)
         if self.lam and len(pairs) != N: raise ValueError("pair penalty needs a complete triplet for every original")
         def f(p):                                   # solver sees N x loss (same minimiser; BlockProbe's scale, so ftol / gtol act as in BlockProbe)
             v, g = self.objective(p, x, y, w, pairs, N); return v * N, g * N

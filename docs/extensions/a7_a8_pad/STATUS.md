@@ -128,3 +128,27 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
   - P4 BCN extraction, recomputed for 12,131 images × 5 variants, takes about 5.3 h (4.7–5.9 h). That is GPU-bound at about 0.28–0.35 s per image-variant, from the measured 10.5 ms per PanDerm pass: 8 W passes plus 16 lesion passes.
   - It may become critical by about 0–1.2 h at P4-BCN-score. Starting the HAM extraction now would save at most about 0.5 h (≤ US$0.09), and nothing if the CPU P3 steps overrun as A8 has. The current schedule is kept and no amendment is made.
   - Projected finish about 08:50 UTC on 12-19 (07:30–10:30); total spend about US$17.0 (16.8–17.3).
+- 2026-12-18 15:20 UTC — A8 CPU performance: engineering only, bitwise-identical; nothing scientific changed. The running A8 development was not touched (it keeps the code it loaded); the new code is used from the next CPU-lane step (A8 freeze / score) onward.
+  - Findings:
+    - `fit8` recomputed the d × d LEACE map (4096²) for every (C, λ): 21 times per split, where once per split suffices (T2 and T4 share it).
+    - `PairHead.fit` rebuilt the standardised training matrix (about 0.8 GB at BCN/HAM size) for every setting.
+    - The gradient took two extra passes over that matrix as `x.T @ R` and `x.T @ gZ`. These are slow, column-order passes.
+  - Changes:
+    - A per-split cache of the LEACE map, the erased blocks and the standardised matrix; it holds one split at a time, and a different flag matrix gets its own entry.
+    - The two backward products are computed as one row-order product, `(stack(R, gZ).T @ x).T`, with every addition in its original order.
+  - Not changed: grids, selection, tolerances, `maxiter`, retries, thread counts. Not done because they are not bitwise-safe: warm starts across C/λ, float32, capping scipy's separate OpenBLAS pool. That pool uses about 0.9 core spinning after L-BFGS-B's threaded matrix-vector calls; its thread count can change their reductions.
+  - CPU: the A8 process uses about 5.1 of 6.72 cores; 13 % of 100 ms periods are throttled.
+  - Verification:
+    - `tests/extensions/a7_a8_pad/test_a8_speed.py` (verbatim pre-change references):
+      - the objective is bitwise equal;
+      - every arm × (C, λ) fit is bitwise equal: W, n_iter, optimiser message, components, validation AUROC, test predictions;
+      - `select8` choices and diagnostics are identical;
+      - LEACE runs once per split;
+      - the cache is isolated per split and per flag matrix.
+      - Full suite: 103 passed.
+    - At real dimensions (4096 features, synthetic), the products are bitwise equal at 1 and 4 threads, and the fits are equal.
+    - On real PAD E5 training and validation data (test part deleted before fitting), 5 settings are bitwise equal and reproduce the running development's logged validation AUROCs exactly.
+  - Effect:
+    - Per fit, 1.2–2.5× faster without LEACE and up to 13× with it.
+    - At BCN/HAM size about 113 → 50 min per split. Est. A8-P3 development 3.4 → 1.5 h, plus about 0.5 h less across the A8 / A8-P3 scores and the P4 label sensitivity.
+    - Under the kept schedule, P4-BCN extraction becomes the critical path. Projected finish about 08:10 UTC on 12-19 (without the change about 09:20); total spend about US$16.9. Spend now US$13.75.

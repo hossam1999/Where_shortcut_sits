@@ -159,22 +159,44 @@ ARMS8 = {"T0": (False, False), "T1": (False, False), "T2": (True, False), "T3": 
 LAMS = (0.01, 0.1, 1.0); CS = (0.3, 1.0, 3.0, 10.0, 30.0)
 
 
+_PREP = {"S": None, "items": {}}
+
+
+def _prep(S, key, make):
+    """Engineering cache (2026-12-18, bitwise-identical; test_a8_speed.py): values that depend only on the split's training data and the
+    flag columns (never on C or lambda) are computed once per split instead of once per grid setting.  One split at a time; the cache holds
+    a reference to S, so an id is never reused while cached."""
+    if _PREP["S"] is not S: _PREP.update(S=S, items={})
+    if key not in _PREP["items"]: _PREP["items"][key] = make()
+    return _PREP["items"][key]
+
+
+def _feat(blocks):
+    h = X.PairHead(1.0).fit_stats(blocks); return h.stats, h.features(blocks)
+
+
 def fit8(arm, S, C, lam, flags=None):
     """One A8 head; flags (optional) replaces the triplet flag matrix (P4 artifact-label sensitivity)."""
     from sklearn.metrics import roc_auc_score
-    import vf as VFm
+    import hashlib, vf as VFm
     erase, pen = ARMS8[arm]
     if arm == "T0":
-        Bt, yt = S["t0"]; h = X.PairHead(C).fit(Bt, yt, np.arange(len(yt)), -np.ones(len(yt), int)); f = None; h.used = []
+        Bt, yt = S["t0"]; h = X.PairHead(C).fit(Bt, yt, np.arange(len(yt)), -np.ones(len(yt), int), prep=_prep(S, ("feat", "t0"), lambda: _feat(Bt)))
+        f = None; h.used = []; Vb = {v: S["val"][v][0] for v in POS}
     else:
         Bt, yt, orig, var, A = S["trip"]; A = A if flags is None else flags; f = None; used = VFm.eligible(A, yt) if erase else []
+        fk = "trip" if flags is None else hashlib.sha1(np.ascontiguousarray(flags).tobytes() + str(flags.shape).encode()).hexdigest(); key = (fk, tuple(used))
         if used:
-            cut = np.cumsum([0] + [b.shape[1] for b in Bt]); fm = X.leace_dxd(np.concatenate(Bt, 1), yt, A[:, used])
-            f = lambda B: (lambda Z: [Z[:, cut[i]:cut[i + 1]] for i in range(4)])(fm(np.concatenate(B, 1)))
-            Bt = f(Bt)
-        h = X.PairHead(C, lam if pen else 0.0).fit(Bt, yt, orig, var); h.used = used
+            def make():
+                cut = np.cumsum([0] + [b.shape[1] for b in Bt]); fm = X.leace_dxd(np.concatenate(Bt, 1), yt, A[:, used])
+                g = lambda B: (lambda Z: [Z[:, cut[i]:cut[i + 1]] for i in range(4)])(fm(np.concatenate(B, 1)))
+                return g, g(Bt), {v: g(S["val"][v][0]) for v in POS}
+            f, Bt, Vb = _prep(S, ("leace",) + key, make)
+        else:
+            Vb = {v: S["val"][v][0] for v in POS}
+        h = X.PairHead(C, lam if pen else 0.0).fit(Bt, yt, orig, var, prep=_prep(S, ("feat",) + key, lambda: _feat(Bt))); h.used = used
     tf = f or (lambda B: B)
-    return h, tf, {v: float(roc_auc_score(S["val"][v][1], h.predict_proba(tf(S["val"][v][0]))[:, 1])) for v in POS}
+    return h, tf, {v: float(roc_auc_score(S["val"][v][1], h.predict_proba(Vb[v])[:, 1])) for v in POS}
 
 
 def select8(S, arm, fit=fit8):
