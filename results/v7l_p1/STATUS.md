@@ -417,3 +417,10 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Cause: the scoring code asked for the rebuilt no-disc lesion block for every HAM row. That block only covers rows used without a disc (7,626 images). Disc-present training / validation rows always take their disc block instead.
   - Fix: a3.ham_clean_blocks fills those unused entries with NaN and asserts that no NaN reaches a fit, in both a3.loc_ham(am16) and ablate.ham(am16).
   - The one-time marker written at 22:47:17 (no score computed) was moved aside to /workspace/data/final/a3_loc_ham_am16.started.crashed_2247, and the score was restarted (/workspace/orch/ham16b.sh).
+
+- 2026-12-18 00:39 UTC — **Scheduling / engineering (author: 'do what you see right'):**
+  - Problem: the CBDebug location score (a3 loc_cbdebug, am. 10) and the HAM am. 16 score were starved by CPU oversubscription. They ran 56 + 37 runnable threads against the ~6.7-core quota (cgroup throttled about 850k times). CBDebug had done 2 of 10 fits in 2 h; HAM had not finished its first position in 1 h 40 min.
+  - Both were stopped, with their orchestrators g1b.sh / ham16b.sh stopped first, so no false CBD_DONE / HAM16_DONE was logged. No score or output had been written.
+  - Their one-time markers were moved aside to /workspace/data/final/*.started.killed_*.
+  - Both were restarted with the same code and steps, capped at 3 threads each (OMP / MKL / OpenBLAS): /workspace/orch/cap3.sh.
+- 2026-12-18 00:39 UTC — effic bcn exited 1 at 00:30, as expected (BCN lesion features still being re-extracted). fixeff.sh reruns it once the features exist.
