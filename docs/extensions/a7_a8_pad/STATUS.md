@@ -42,3 +42,7 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - P1: full PAD B2 metrics (per fold, duplicate-excluded subset, probability metrics); location BACC / sensitivity / specificity / degradation / references / interactions; real `report` and `resume`.
 - P2 / P3: `a7_p3` / `a8_p3` (corrected HAM, rebuilt CBDebug), `a8_ham_extract`. P4: `p4_extract` / `p4_score`. Registry of every experiment (`run.py registry --write`).
 - Details: PROTOCOL.md §4, "Engineering review fixes". 64 tests passed. Real-data work still waits for the original queue.
+
+## 2026-12-18 10:20 UTC — extension development started (original queue FINISHED)
+- Validation-only stages, one at a time: b2_dev, a7_dev a7, a8_pad_extract, a8_dev a8. No freeze and no test score yet.
+- b2_dev stopped on its own integrity check: the saved probe val/test files differ from the saved test probabilities by at most 1.7e-6 (float32 CSV storage; same argmax for every image). The tolerance went from 1e-6 to 1e-5 (engineering; not a registered quantity), and b2_dev reruns after the chain.
