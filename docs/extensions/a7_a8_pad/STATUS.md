@@ -89,7 +89,7 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - 2026-12-18 11:09 — FREEZE b2: choices_b2.json committed before any b2 test evaluation (sha1 be3664cdc6ad6bfbfc63ac6135ead51dbfc832c0).
 - 2026-12-18 11:09 — FREEZE a7: choices_a7.json committed before any a7 test evaluation (sha1 4128f034b45e74d62e9cb09c93125a6d00a24088).
 
-## 2026-12-18 11:25 UTC — DEVIATION (execution only; author-approved): a separate GPU lane for feature extraction
+## 2026-12-18 11:15 UTC — DEVIATION (execution only; author-approved): a separate GPU lane for feature extraction
 **Scores seen:** no extension score has been seen. B2 and A7 choices were frozen at about 11:05–11:10; the one-time A7 score has been running since about 11:10 and its output has not been read. **Scientific content unchanged:** hypotheses, arms, grids, selection rules, thresholds, markers, splits, endpoints and the US$25 budget. PROTOCOL.md is not edited (its hash pins the frozen choices); this note is the record.
 - **What changes.** PROTOCOL §8's single exclusive lock becomes one lock per lane.
   - CPU lane (`run.lock`, as registered): development, freeze, score, report.
