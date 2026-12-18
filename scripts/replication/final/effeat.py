@@ -97,7 +97,7 @@ def L(tag):
 def _wait_fix():
     """Keep the cost timing alone: wait while the BCN lesion-feature re-extraction (engineering fix, 2026-12-17) runs."""
     lg = Path("/workspace/logs/final.log")
-    while "EFF_BCN_FIX_START" in lg.read_text() and "EFF_BCN_FIX_DONE" not in lg.read_text(): time.sleep(60)
+    while ("EFF_BCN_FIX_START" in lg.read_text() and "EFF_BCN_FIX_DONE" not in lg.read_text()) or ("AM12B_START" in lg.read_text() and "AM12B_DONE" not in lg.read_text()): time.sleep(60)
 
 
 def cost(n=480, bs=16):

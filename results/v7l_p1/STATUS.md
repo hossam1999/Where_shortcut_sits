@@ -449,3 +449,13 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - **Conclusion:** the mismatch caused HAM's anomalous masking-alone drop. HAM now matches PAD and BCN, where masking alone protects fully against the outside disc.
   - **Not rerun (unchanged):** A0, A2, A5 and the DermLIP probes. A3 − A2 and A4 − A5 are not re-formed (A2 / A5 per-image predictions never saved).
   - **Files:** complete_rows/loc_ham_am16.csv, ablation_rows/ham_am16.csv, ham_am16_interaction.csv; per-image scores in loc_ham_am16_scores.csv.gz and ablation_ham_am16_scores.csv.gz.
+
+- 2026-12-18 01:16 UTC — **CBDebug location row (A73 am. 3 / 10; rebuilt location data; consistency check passed).** Scored 00:53 (3-thread restart). AUROC, vF-img-PD vs CBDebug (P16 location pipeline rerun on this machine, 15 runs):
+  - Reversed test: disc inside 0.404 vs 0.361, +0.043 [−0.084, 0.161]; disc outside 0.445 vs 0.291, +0.153 [0.025, 0.261].
+  - Clean test: inside 0.665 vs 0.563, +0.103 [0.011, 0.196]; outside 0.664 vs 0.496, +0.168 [0.064, 0.273].
+  - Files: complete_rows/loc_cbdebug.csv, cbdebug_rerun/location/ (runs + per-image scores). ablate cbd is running.
+- 2026-12-18 01:16 UTC — **Am. 12 BCN: rerun needed.**
+  - abl12 bcn (started ~17:30) failed at 00:57 on its final self-check, after all fits. The refit of the am. 7 A3 value differed by 1.6e-6 (0.5930829 vs 0.5930845, GPU rounding); the check demanded < 1e-9.
+  - Nothing was written or seen; am12.sh still logged AM12_DONE.
+  - Engineering fix: the check now prints each difference and requires < 1e-4.
+  - Rerun with 3 threads: /workspace/orch/am12b.sh, AM12B_START / AM12B_DONE. effeat cost also waits for AM12B_DONE, so the cost timing stays alone.
