@@ -188,6 +188,21 @@ Author's instructions from an independent repository review. Engineering only: h
 9. **Registry.** `run.py registry --write` writes `results/extensions/a7_a8_pad/REGISTRY.md` / `registry.json`: every registered experiment with status, dependency, estimated hours and US$, and the exact resume command. About 16 h ≈ US$ 3.3 in total if everything runs.
 10. Test suite: 64 passed (CPU, CUDA hidden, 1 thread). None of the new code has run on real data: it waits for the original queue, as before.
 
+### Author's decision on grid failures, 2026-12-18 10:35 UTC (pushed before any development stage runs under it; no extension test score exists)
+Author (verbatim in substance): keep the rule of the engineering note above for A8 **and A7** grid failures, and add one guard.
+1. A grid setting that fails the material-failure check (still unconverged after the registered retry, or non-finite weights / objective) is never chosen.
+2. The arm stops if no usable setting is left, **or** (guard) if more than half of its grid settings fail:
+   - T0 / T1 / T2 (5 settings): more than 2;
+   - T3 / T4 (15 settings): more than 7;
+   - A7 (10 settings, α × C): more than 5.
+   The guard is applied per arm and split (A7: per dataset, position and split). A stopped A7 is stopped at that position for the dataset; a stopped A8 arm is stopped for the dataset. Its contrasts are "unavailable".
+3. The chosen setting must pass the same check again at scoring, or the arm stops then.
+4. Reported for every arm and split: settings tried, settings failed (with C, λ or α, and the optimiser message), and whether the guard fired.
+   Files: `<study>_grid_report.csv` at development, plus arm-status rows in the results.
+5. The same rule applies to P4's own reselections (DermLIP triplets, artifact-label sensitivity).
+Implementation: `core.guarded_select`, `core.material_failure` (A8 PairHead and A7 BlockProbe), `stages.select8`, `run.a7_dev`, `stages._score_a7` / `_score_a8`, `p4.py`. Tests: guard thresholds for the 5 / 15 / 10 grids, select8, the grid report, the A7 wrapper (70 passed).
+Disclosure: a first `a7_dev a7` run started at 10:17 UTC, before this decision. It printed validation-only choices for PAD E5 inside / outside, then the agent stopped it at ~10:20, before it wrote anything. All development reruns from scratch under this rule. P4 scoring now also has a one-time marker (start / done, never deleted), like the other scores.
+
 ## 5. PAD — constrained class-specific decision adjustment (B0–B3)
 
 - **Methods.** vF-img-PD (image-only, the registered patient-fold fits), PanDerm-L, DermLIP ViT-B/16 and DermLIP PanDerm-B (their code).

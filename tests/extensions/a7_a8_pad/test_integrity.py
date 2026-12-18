@@ -12,6 +12,7 @@ import run as R
 import data as Dt                                     # noqa: F401  (adds the project paths)
 import stages as St
 import p4
+from probe import BlockProbe
 
 
 # ------------------------------------------------------------------ synthetic A8 splits: five folds, distinct image and group ids
@@ -224,3 +225,37 @@ def test_p4_noisy_flags_match_am12_generator():
     assert (An == np.where(flip, 1 - At, At)).all() and abs(share - 0.1) < 0.02
     Xw = np.random.default_rng(6).normal(size=(300, 5)); At1 = (Xw[:, :1] > 0).astype(int); Ap, acc = p4.predicted_flags(Xw, At1, 0, 0)
     assert Ap.shape == At1.shape and acc[0]["acc_heldout"] > 0.8
+
+
+# ------------------------------------------------------------------ author's grid-failure rule (2026-12-18): more-than-half guard
+@pytest.mark.parametrize("n,limit", [(5, 2), (15, 7), (10, 5)])
+def test_guard_thresholds(n, limit):
+    keys = [(0.1 * i, float(i)) for i in range(n)]; sc = {k: 0.5 + 0.01 * i for i, k in enumerate(keys)}
+    k, st, g = X.guarded_select(sc, {q: "x" for q in keys[-limit:]})                  # exactly 'limit' failures: allowed
+    assert not g and st == "ok" and k == keys[-limit - 1]
+    k, st, g = X.guarded_select(sc, {q: "x" for q in keys[-(limit + 1):]})            # one more: guard fires
+    assert g and k is None and st.startswith("stopped: guard fired")
+    assert X.guarded_select(sc, {}) == (keys[-1], "ok", False)
+
+
+def test_guard_in_select8_and_grid_report(tmp_path, monkeypatch):
+    monkeypatch.setattr(St, "RESX", tmp_path)
+    fit = lambda arm, S, C, lam: (_fake_head(converged=C < 3.0, msg="ABNORMAL"), None, {"inside": C / 100, "outside": C / 100})   # 3 of 5 fail
+    c, _ = St.select8({"split": "x"}, "T1", fit=fit)
+    assert c["guard_fired"] and c["C"] is None and c["n_tried"] == 5 and c["n_failed_candidates"] == 3
+    c3, _ = St.select8({"split": "x"}, "T3", fit=fit)                                 # 9 of 15 fail (> 7): guard
+    assert c3["guard_fired"] and c3["n_failed_candidates"] == 9
+    fit2 = lambda arm, S, C, lam: (_fake_head(converged=C != 30.0), None, {"inside": C / 100, "outside": C / 100})
+    c4, _ = St.select8({"split": "x"}, "T4", fit=fit2)
+    assert not c4["guard_fired"] and c4["C"] == 10.0 and c4["failed"][0]["C"] == 30.0 and "message" in c4["failed"][0]
+    df = St.grid_report("a8", [{"dataset": "d", "split": "x", "arm": "T1", **c}, {"dataset": "d", "split": "x", "arm": "T4", **c4}])
+    assert (tmp_path / "a8_grid_report.csv").exists() and set(df.arm) == {"T1", "T4"} and df[df.arm == "T1"].guard_fired.all()
+    assert (df.failed_setting.str.contains('"C": 30.0')).sum() == 4 and df.message.str.contains("ABNORMAL").any()
+
+
+def test_material_failure_on_a7_wrapper():
+    r = np.random.default_rng(0); B = [r.normal(size=(80, 4)) for _ in range(4)] + [r.normal(size=(80, 2 * X.A7.MASKED))]; y = r.integers(0, 2, 80)
+    m = X.A7(1.0, 1.0, False, None, None, BlockProbe).fit(B, y)
+    assert X.material_failure(m) is None and X.fit_message(m)["converged"]
+    m.m.converged = False; m.m.message = "retry: ABNORMAL_TERMINATION"; assert "not converged" in X.material_failure(m)
+    m.m.converged = True; m.m.weights[0, 0] = np.nan; assert X.material_failure(m) == "non-finite weights"

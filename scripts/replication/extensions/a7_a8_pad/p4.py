@@ -156,6 +156,9 @@ def p4_score():
         VFm = Dt.cpu_leace(); from probe import BlockProbe
         a7 = R.frozen("a7"); a8 = R.frozen("a8")
         if a7 is None or a8 is None: sys.exit("refused: P4 needs the frozen A7 and A8 choices")
+        if not (P4 / "extract.done").exists(): sys.exit("refused: P4 renders / features missing (p4_extract)")
+        mk = R.Marker(R.marker_key("p4", "pad", "all", "all", {"a7": a7, "a8": a8, "renders": (P4 / "extract.done").read_text()}))   # one-time P4 score
+        if mk.begin({"study": "p4"}) == "resume": print("resuming an interrupted P4 score (same frozen inputs)", flush=True)
         need = _pad_test_present(); keys = [Path(n).stem + ".png" for n in need]; rows = []; D, _ = Dt.pad_e5(); saved7 = St.accepted_reference_predictions("pad")
         base0 = {"mark": "*", "dataset": "pad"}
         # ---------------- P4.1 / P4.2 with A1 / A4 / A7 (5-block heads) and T1-T4 (W heads)
@@ -207,6 +210,7 @@ def p4_score():
         rows += label_sensitivity(D, S8, a7, VFm, BlockProbe)
         rows += a7_timing()
         pd.DataFrame(rows).to_csv(RESX / "p4_results.csv", index=False); (P4 / "score.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        mk.finish({"study": "p4", "rows": len(rows)})
         R.status(f"P4 scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_results.csv.")
 
 
@@ -252,15 +256,17 @@ def dermlip_transfer(D, S8):
     Bt = [np.concatenate([Xc[tr], disc("inside"), disc("outside")])]; yt = np.tile(y[tr], 3); orig = np.tile(np.arange(n), 3); var = np.repeat([0, 1, 2], n)
     val = {v: env(idx["val"], v) for v in POS}; tst = {v: env(te, v) for v in POS}; P = {}
     for name, pen in (("triplet augmentation", False), ("triplet augmentation + A8 penalty", True)):
-        sc, failed = {}, []
+        sc, fails = {}, {}
         for l in ((0.0,) if not pen else (0.01, 0.1, 1.0)):
             for c in (0.3, 1.0, 3.0, 10.0, 30.0):
                 h = X.PairHead(c, l).fit(Bt, yt, orig, var); mf = X.material_failure(h)
-                if mf: failed.append((l, c))
+                if mf: fails[(l, c)] = f"{mf} | {h.message}"
                 sc[(l, c)] = np.mean([roc_auc_score(y[idx["val"]], h.predict_proba([val[v]])[:, 1]) for v in POS])
-        k = X.select_valid(sc, failed)
-        if k is None: rows.append({**base, "arm": name, "status": "stopped: material optimizer failure in every candidate"}); continue
+        k, st, guard = X.guarded_select(sc, fails)                                     # author's grid-failure rule
+        rows.append({**base, "arm": name, "metric": "grid", "value": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": st, "failed": json.dumps({str(q): r for q, r in fails.items()})})
+        if k is None: continue
         h = X.PairHead(k[1], k[0]).fit(Bt, yt, orig, var); rows.append({**base, "arm": name, "metric": "selected (lambda, C)", "value": str(k)})
+        if X.material_failure(h): rows.append({**base, "arm": name, "status": f"stopped at scoring: {X.material_failure(h)}"}); continue
         for v in POS:
             p = h.predict_proba([tst[v]])[:, 1]; q = h.predict_proba([Xc[te]])[:, 1]; P[(name, v, "reversed")] = [np.c_[1 - p, p]]; P[(name, v, "clean")] = [np.c_[1 - q, q]]
     E = St.Ev(folds, P)
@@ -305,15 +311,22 @@ def label_sensitivity(D, S8, a7, VFm, BlockProbe):
             Ap, acc = predicted_flags(Xw, At, seed, 0); settings.append(("predicted flags (10 % labelled)", seed, Ap, {"detector": json.dumps(acc)}))
         P = {}
         for name, seed, Af, extra in settings:
-            sc = {(a, c): VFm.score("auroc", yy[va], X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af).predict_proba([b[va] for b in B])) for a in VFm.ALPHAS for c in VFm.CS}
-            k = min(q for q, s in sc.items() if s == max(sc.values())); m = X.A7(k[0], k[1], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af)
+            sc, fails = {}, {}
+            for a in VFm.ALPHAS:
+                for c in VFm.CS:
+                    m = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af); sc[(a, c)] = VFm.score("auroc", yy[va], m.predict_proba([b[va] for b in B]))
+                    if X.material_failure(m): fails[(a, c)] = X.material_failure(m)
+            k, st, guard = X.guarded_select(sc, fails)                                 # author's grid-failure rule
+            if k is None: rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": st, "failed": json.dumps({str(q): r for q, r in fails.items()})}); continue
+            m = X.A7(k[0], k[1], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af)
+            if X.material_failure(m): rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": f"stopped at scoring: {X.material_failure(m)}"}); continue
             for w, r in (("reversed", ix["test"]), ("clean", ix["clean"])): P[(f"A7 | {name} | {seed}", v, w)] = [m.predict_proba([b[r] for b in B])]
             rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "metric": "selected (alpha, C); flags used", "value": f"{k}; {m.used}", **extra})
         E = St.Ev(folds, P)
         for key in P:
             rows.append({**base, "arm": "A7", "position": v, "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc", "value": E.pt(key), **{q: X.interval(E.d(key))[q] for q in ("lo95", "hi95")}})
             t0 = (f"A7 | true flags | 0", v, key[2])
-            if key != t0: rows.append({**base, "arm": "A7", "position": v, "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc difference vs true flags", "value": E.pt(key) - E.pt(t0),
+            if key != t0 and t0 in P: rows.append({**base, "arm": "A7", "position": v, "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc difference vs true flags", "value": E.pt(key) - E.pt(t0),
                                        **{q: X.interval(E.d(key) - E.d(t0))[q] for q in ("lo95", "hi95", "p")}})
     # T4: triplet flags (presence 0 / 1 / 1), the same generators on the triplet rows
     At = S8["trip"][4]; Xw = np.concatenate(S8["trip"][0], 1); settings = [("true flags", 0, At, {})]

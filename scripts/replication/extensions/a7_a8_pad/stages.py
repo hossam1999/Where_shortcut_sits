@@ -176,15 +176,32 @@ def fit8(arm, S, C, lam, flags=None):
 
 
 def select8(S, arm, fit=fit8):
-    """Validation-only selection for one arm and split with the material-failure rule.  Returns (choice dict, grid diagnostics)."""
-    grid = [(l, c) for l in ((0.0,) if not ARMS8[arm][1] else LAMS) for c in CS]; sc, diag, failed = {}, {}, []
+    """Validation-only selection for one arm and split under the author's grid-failure rule (core.guarded_select).
+    Returns (choice dict incl. settings tried / failed / guard, grid diagnostics)."""
+    grid = [(l, c) for l in ((0.0,) if not ARMS8[arm][1] else LAMS) for c in CS]; sc, diag, fails = {}, {}, {}
     for l, c in grid:
         h, _, v = fit(arm, S, c, l); mf = X.material_failure(h); sc[(l, c)] = (v["inside"] + v["outside"]) / 2
-        diag[f"{l}|{c}"] = {"val": v, "converged": h.converged, "n_iter": h.n_iter, "message": h.message, "material_failure": mf, **h.components}
-        if mf: failed.append((l, c)); print("material failure (excluded from selection)", S["split"], arm, c, l, mf, flush=True)
-    k = X.select_valid(sc, failed)
-    if k is None: return {"C": None, "lambda": None, "status": "stopped: material optimizer failure in every candidate", "n_failed_candidates": len(failed)}, diag
-    return {"C": k[1], "lambda": k[0], "val_mean_auroc": sc[k], "status": "ok", "n_failed_candidates": len(failed)}, diag
+        diag[f"{l}|{c}"] = {"val": v, **X.fit_message(h), "material_failure": mf, **getattr(h, "components", {})}
+        if mf: fails[(l, c)] = mf; print("material failure (never chosen)", S["split"], arm, c, l, mf, flush=True)
+    k, status, guard = X.guarded_select(sc, fails)
+    rep = {"n_tried": len(grid), "n_failed_candidates": len(fails), "guard_fired": guard,
+           "failed": [{"lambda": l, "C": c, "reason": r, "message": diag[f"{l}|{c}"]["message"]} for (l, c), r in fails.items()]}
+    if k is None: return {"C": None, "lambda": None, "status": status, **rep}, diag
+    return {"C": k[1], "lambda": k[0], "val_mean_auroc": sc[k], "status": "ok", **rep}, diag
+
+
+def grid_report(study, choices):
+    """For every arm and split: settings tried, failed (with C, lambda / alpha and the optimiser message), whether the guard fired.
+    Aggregate only (no test data); written at development and included in the report."""
+    rows = []
+    for c in choices:
+        for arm, ch in ([(c["arm"], c)] if "arm" in c else [("A7", c.get("A7_status", {}))]):
+            if "n_tried" not in ch: continue
+            base = {"mark": "*", "study": study, "dataset": c["dataset"], "split": c.get("split"), "position": c.get("position", "both"), "arm": arm,
+                    "n_tried": ch["n_tried"], "n_failed": ch["n_failed_candidates"], "guard_fired": ch["guard_fired"], "status": ch["status"]}
+            rows.append({**base, "failed_setting": "", "message": ""})
+            for f in ch["failed"]: rows.append({**base, "failed_setting": json.dumps({k: v for k, v in f.items() if k not in ("reason", "message")}), "message": f"{f['reason']} | {f['message']}"})
+    df = pd.DataFrame(rows); RESX.mkdir(parents=True, exist_ok=True); df.to_csv(RESX / f"{study}_grid_report.csv", index=False); return df
 
 
 def a8_dev(study="a8"):
@@ -202,8 +219,8 @@ def a8_dev(study="a8"):
                     out.append({"dataset": ds, "split": S["split"], "arm": arm, **c, "grid": diag, "n_originals": S["n_orig"], "train_class": S["train_class"], "train_pres": S["train_pres"]})
                     print("a8", ds, S["split"], arm, c, flush=True)
         RESX.mkdir(parents=True, exist_ok=True)
-        json.dump({"study": study, "protocol_sha1": R.proto_hash(), "choices": out}, open(RESX / f"choices_{study}.json", "w"), indent=1, default=str)
-        R.status(f"{study} development choices written (validation only; materially failed candidates excluded from selection). Not yet frozen.")
+        json.dump({"study": study, "protocol_sha1": R.proto_hash(), "choices": out}, open(RESX / f"choices_{study}.json", "w"), indent=1, default=str); grid_report(study, out)
+        R.status(f"{study} development choices written (validation only; author's grid-failure rule incl. the more-than-half guard; {study}_grid_report.csv). Not yet frozen.")
 
 
 # ================================================================== one-time scores (frozen choices only; per-unit verified checkpoints)
@@ -294,7 +311,7 @@ A7_CONTRASTS = (("A7", "A1", "inside", True), ("A7", "A4", "outside", True), ("A
 def _score_a7(ch, study, ck):
     import data as Dt, ablate
     VFm = Dt.cpu_leace(); from probe import BlockProbe
-    C = {(c["dataset"], c["position"], c["split"]): c for c in ch["choices"]}; rows, saved = [], []
+    C = {(c["dataset"], c["position"], c["split"]): c for c in ch["choices"]}; rows, saved = [], []; stopped7 = {}
     for ds in R.STUDIES[study]:
         D_, meta = Dt.LOC[ds](); P = {}; folds = None; status = {}; conv = {}; frames = []
         href, hpub = Dt.ham_saved_references() if ds == "ham" else ({}, {})
@@ -307,10 +324,15 @@ def _score_a7(ch, study, ck):
                     def fn():
                         m = make(); inner = getattr(m, "m", m)
                         return ({w: m.predict_proba([b[r] for b in B])[:, 1] for w, r in ev.items()},
-                                {"converged": bool(getattr(inner, "converged", True)), "n_iter": int(getattr(inner, "n_iter", -1)), "message": str(getattr(inner, "message", ""))})
+                                {"converged": bool(getattr(inner, "converged", True)), "n_iter": int(getattr(inner, "n_iter", -1)), "message": str(getattr(inner, "message", "")),
+                                 "material_failure": X.material_failure(m) if hasattr(inner, "converged") else None})
                     arr, info = ck.run((ds, S["split"], v, name), unit_meta(fh, sh, cfg), fn); conv[(name, v, S["split"])] = info; here[name] = {w: arr[w] for w in TESTS}
                 for name in ("A7", "A7@A1"):
-                    cfg = c[name]; unit(name, {"arm": name, **cfg}, lambda cfg=cfg: X.A7(cfg["alpha"], cfg["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr]))
+                    cfg = c[name]
+                    if cfg is None: stopped7[(ds, v)] = f"{S['split']}: {c['A7_status']['status']} (development)"; continue
+                    unit(name, {"arm": name, **cfg}, lambda cfg=cfg: X.A7(cfg["alpha"], cfg["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr]))
+                    if name == "A7" and conv[(name, v, S["split"])].get("material_failure"):          # the chosen setting must pass again at scoring
+                        stopped7[(ds, v)] = f"{S['split']}: stopped at scoring: {conv[(name, v, S['split'])]['material_failure']}"
                 if ds == "ham":                                      # saved am. 16 predictions (A1 / A3 / A4 / A6); A2 / A5 not refitted (am. 16 restriction)
                     for arm in ("A1", "A3", "A4", "A6"):
                         here[arm] = {}
@@ -330,6 +352,8 @@ def _score_a7(ch, study, ck):
                 fl.append((S["y_test"], S["groups_test"]))
             if folds is None: folds = fl
             else: assert all((a[0] == b[0]).all() and (np.asarray(a[1]) == np.asarray(b[1])).all() for a, b in zip(folds, fl)), "test folds differ between positions"
+        st7 = {v: stopped7[(ds, v)] for v in POS if (ds, v) in stopped7}                 # A7 stopped at a position (dev guard / no usable setting / scoring re-check)
+        P = {k: p for k, p in P.items() if not (k[0] == "A7" and k[1] in st7)}; frames = [f for f in frames if not (f.arm.iloc[0] == "A7" and f.position.iloc[0] in st7)]
         X.check_aligned_by_split(pd.concat(frames)); saved += frames                     # within each split: every arm / position / test lists the same images
         E = Ev(folds, P)
         if ds == "ham":
@@ -343,8 +367,10 @@ def _score_a7(ch, study, ck):
                 pub = {(v, w): float(ref[(ref.kind == "arm") & (ref.arm == arm) & (ref.position == v) & (ref.test == w)].value.iloc[0]) for v in POS for w in TESTS}
                 ok, rr = X.ref_accept(pub, {k: E.pt((arm,) + k) for k in pub})
                 status[arm] = ("accepted" if ok else "unavailable (|delta AUROC| > 0.005 vs published)", {(r["position"], r["test"]): r for r in rr})
-        avail = lambda a: a in ("A0", "A7", "A7@A1") or status.get(a, ("",))[0].startswith("accepted")
+        avail = lambda a, v=None: ((a == "A7" and not (st7 if v is None else v in st7)) or a in ("A0", "A7@A1") or status.get(a, ("",))[0].startswith("accepted"))
+        why = lambda a, v: f"stopped: {st7[v]}" if (a == "A7" and v in st7) else status.get(a, ("missing predictions",))[0]
         base = {"mark": "*", "study": study, "dataset": ds}
+        for v_, t_ in st7.items(): rows.append({**base, "kind": "arm status", "arm": "A7", "position": v_, "status": f"stopped: {t_}"})
         def info(k):
             st = status.get(k[0]); r = st[1].get((k[1], k[2]), {}) if st else {}
             cv = [conv[(k[0], k[1], S_["split"])]["converged"] for S_ in D_[k[1]] if (k[0], k[1], S_["split"]) in conv]
@@ -354,7 +380,7 @@ def _score_a7(ch, study, ck):
         prim_ok = study == "a7" and ds in ("pad", "bcn")
         for a, b, v, prim in A7_CONTRASTS:
             for w in TESTS:
-                if not (avail(a) and avail(b)): rows.append(contrast(base, E, a, b, v, w, status=f"unavailable ({status.get(b, status.get(a, ('missing',)))[0]})")); continue
+                if not (avail(a, v) and avail(b, v)): rows.append(contrast(base, E, a, b, v, w, status=f"unavailable ({why(a, v) if not avail(a, v) else why(b, v)})")); continue
                 pr = prim and prim_ok and w == "reversed"; rows.append(contrast(base, E, a, b, v, w, 4 if pr else 1, pr))
         rows += worse(base, E, [a for a in ("A7", "A7@A1", "A1", "A4", "A6") if avail(a)])
         rows += interactions(base, E, [a for a in ("A7", "A7@A1", "A1", "A4", "A5", "A6") if avail(a)], ref="A1")
@@ -446,11 +472,10 @@ def _score_a8(ch, study, ck):
                 pc = np.concatenate([p[:, 1] for p in P[(arm, v, "clean")]]); pv = np.concatenate([p[:, 1] for p in P[(arm, v, "reversed")]])
                 rows += X.sensitivity_rows(pc, pv, np.concatenate([f[0] for f in folds]), np.concatenate([IV[S["split"]][v] for S in sets]), **base, kind="sensitivity", arm=arm, test=v)
         for a, st in stopped.items(): rows.append({**base, "kind": "arm status", "arm": a, "status": st})
-        for a in ARMS8:                                                                # transparency: dev-time candidates excluded by the material-failure rule
-            nf = sum(int(C[(ds, S["split"], a)].get("n_failed_candidates", 0)) for S in sets)
-            rows.append({**base, "kind": "arm status", "arm": a, "n_failed_dev_candidates": nf,
-                         "status": stopped.get(a, "ok") + ("" if nf == 0 else f"; {nf} development candidate(s) failed materially and were excluded "
-                                                           "(under the stricter reading of §6 'a material failure stops that arm', this arm would be stopped)")})
+        for a in ARMS8:                                                                # dev-time grid outcome per arm (details: <study>_grid_report.csv)
+            cs = [C[(ds, S["split"], a)] for S in sets]
+            rows.append({**base, "kind": "arm status", "arm": a, "n_failed_dev_settings": sum(int(c.get("n_failed_candidates", 0)) for c in cs),
+                         "n_dev_settings": sum(int(c.get("n_tried", 0)) for c in cs), "guard_fired_splits": sum(bool(c.get("guard_fired")) for c in cs), "status": stopped.get(a, "ok")})
     pd.DataFrame(rows).to_csv(RESX / f"{study}_results.csv", index=False)
 
 

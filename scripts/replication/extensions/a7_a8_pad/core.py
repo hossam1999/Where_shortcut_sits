@@ -301,12 +301,30 @@ def check_aligned_by_split(df, unit=("dataset", "split"), across=("arm", "positi
 # ======================================================================== optimizer convergence (A8; registered retry, then the material-failure rule)
 def material_failure(h):
     """None if the fit is usable, else the reason.  The registered retry (x4 iterations when the iteration limit was hit, as BlockProbe)
-    has already run inside PairHead.fit; a fit that still did not converge, or has non-finite weights / objective, is a material failure:
-    it cannot be selected, and at scoring time it stops that arm for that split."""
-    if not np.isfinite(np.asarray(h.W)).all(): return "non-finite weights"
-    if not all(np.isfinite(v) for v in h.components.values()): return "non-finite objective"
-    if not h.converged: return f"not converged after the registered retry ({h.message})"
+    has already run inside the head's fit; a fit that still did not converge, or has non-finite weights / objective, is a material failure:
+    it cannot be selected, and at scoring time it stops that arm.  Works for PairHead (A8) and for A7 (its BlockProbe, .m)."""
+    h = getattr(h, "m", h)
+    W = getattr(h, "W", getattr(h, "weights", None))
+    if W is None or not np.isfinite(np.asarray(W)).all(): return "non-finite weights"
+    if not all(np.isfinite(v) for v in getattr(h, "components", {}).values()): return "non-finite objective"
+    if not getattr(h, "converged", False): return f"not converged after the registered retry ({getattr(h, 'message', '')})"
     return None
+
+
+def fit_message(h):
+    h = getattr(h, "m", h); return {"converged": bool(getattr(h, "converged", False)), "n_iter": int(getattr(h, "n_iter", -1)), "message": str(getattr(h, "message", ""))}
+
+
+def guarded_select(scores, failures):
+    """Author's grid-failure rule (2026-12-18, before any extension fit).  scores {key: validation score}; failures {key: reason} for
+    the settings that failed the material-failure check.  A failed setting is never chosen; the arm stops if no usable setting is left,
+    or (guard) if more than half of its grid settings failed (5-setting grids: > 2; 15: > 7; 10: > 5).
+    Returns (key or None, status, guard_fired)."""
+    n, nf = len(scores), len(failures); guard = 2 * nf > n
+    if guard: return None, f"stopped: guard fired ({nf} of {n} grid settings failed the material-failure check)", True
+    k = select_valid(scores, list(failures))
+    if k is None: return None, f"stopped: material optimizer failure in every grid setting ({nf} of {n})", False
+    return k, "ok", False
 
 
 def select_valid(scores, failed=()):

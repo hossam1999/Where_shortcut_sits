@@ -46,3 +46,7 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 ## 2026-12-18 10:20 UTC — extension development started (original queue FINISHED)
 - Validation-only stages, one at a time: b2_dev, a7_dev a7, a8_pad_extract, a8_dev a8. No freeze and no test score yet.
 - b2_dev stopped on its own integrity check: the saved probe val/test files differ from the saved test probabilities by at most 1.7e-6 (float32 CSV storage; same argmax for every image). The tolerance went from 1e-6 to 1e-5 (engineering; not a registered quantity), and b2_dev reruns after the chain.
+
+## 2026-12-18 10:35 UTC — author's grid-failure rule (more-than-half guard) implemented, tested and pushed before development
+- The 10:17 a7_dev run (started before the decision) was stopped at ~10:20 with nothing written. Development restarts from scratch under the rule.
+- P4 scoring now has its one-time marker. 70 tests passed.

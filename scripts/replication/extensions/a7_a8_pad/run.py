@@ -253,24 +253,32 @@ def a7_dev(study="a7"):
                 l1, _ = Dt.locked(ds, "A1", v)
                 for s, S in enumerate(D[v]):
                     B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr, va = ix["train"], ix["val"]; At = A[tr]
-                    sc = {}
+                    sc, fails, msg = {}, {}, {}
                     for a in VFm.ALPHAS:
                         for c in VFm.CS:
                             m = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At)
-                            sc[(a, c)] = VFm.score("auroc", yy[va], m.predict_proba([b[va] for b in B]))
-                    best = max(sc.values()); a, c = min(k for k, x in sc.items() if x == best)
-                    mb = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At); used = mb.used
-                    conv = {"converged": bool(getattr(mb.m, "converged", True)), "n_iter": int(getattr(mb.m, "n_iter", -1)), "message": str(getattr(mb.m, "message", ""))}
+                            sc[(a, c)] = VFm.score("auroc", yy[va], m.predict_proba([b[va] for b in B])); mf = X.material_failure(m); msg[(a, c)] = X.fit_message(m)
+                            if mf: fails[(a, c)] = mf; print("material failure (never chosen)", ds, v, S["split"], a, c, mf, flush=True)
+                    k, st, guard = X.guarded_select(sc, fails)           # author's grid-failure rule (smaller alpha, then smaller C on ties)
+                    rep = {"n_tried": len(sc), "n_failed_candidates": len(fails), "guard_fired": guard, "status": st,
+                           "failed": [{"alpha": a_, "C": c_, "reason": r, "message": msg[(a_, c_)]["message"]} for (a_, c_), r in fails.items()]}
+                    if k is None:
+                        out.append({"dataset": ds, "position": v, "split": S["split"], "A7": None, "A7@A1": {"alpha": l1[s][0], "C": l1[s][1]}, "A7_status": rep,
+                                    "val_auroc": {f"{q[0]}|{q[1]}": x for q, x in sc.items()}}); print("a7", ds, v, S["split"], st, flush=True); continue
+                    a, c = k
+                    mb = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At); used = mb.used; conv = X.fit_message(mb)
                     import ablate                                     # real-data identity: A7 without erasure == ablate.Arm("A1") (validation rows)
                     pa = X.A7(l1[s][0], l1[s][1], False, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At).predict_proba([b[va] for b in B])
                     pb = ablate.Arm("A1", l1[s][0], l1[s][1]).fit([b[tr] for b in B], yy[tr], At).predict_proba([b[va] for b in B])
                     assert np.abs(pa - pb).max() < 1e-10, ("A7(no erasure) != A1", ds, v, s)
                     sup = {j: {"train_with": int(At[:, j].sum()), "eligible": j in used} for j in range(At.shape[1])}
                     out.append({"dataset": ds, "position": v, "split": S["split"], "A7": {"alpha": a, "C": c}, "A7@A1": {"alpha": l1[s][0], "C": l1[s][1]},
-                                "val_auroc": {f"{k[0]}|{k[1]}": x for k, x in sc.items()}, "flags_used": used, "flag_support": sup, "selected_fit": conv})
+                                "val_auroc": {f"{q[0]}|{q[1]}": x for q, x in sc.items()}, "flags_used": used, "flag_support": sup, "selected_fit": conv, "A7_status": rep})
                     print("a7", ds, v, S["split"], a, c, "flags", used, flush=True)
         RESX.mkdir(parents=True, exist_ok=True); json.dump({"study": study, "protocol_sha1": proto_hash(), "choices": out}, open(RESX / f"choices_{study}.json", "w"), indent=1, default=str)
-        status(f"{study} development choices written (training-environment validation AUROC only; datasets {', '.join(STUDIES[study])}). Not yet frozen.")
+        import stages; stages.grid_report(study, out)
+        status(f"{study} development choices written (training-environment validation AUROC only; author's grid-failure rule incl. the more-than-half guard; "
+               f"{study}_grid_report.csv; datasets {', '.join(STUDIES[study])}). Not yet frozen.")
 
 
 def freeze(study):
