@@ -16,13 +16,13 @@ def _extract_spec(ds):
     sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import evaluate as P27
     from PIL import Image
     if ds == "pad":
-        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); place = pd.read_pickle(P27.W / "place.pkl")
+        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv", usecols=["img_id", "split", "pres"]); place = pd.read_pickle(P27.W / "place.pkl")   # GPU lane: no labels
         need = d[(d.split == "train") & (~d.pres.astype(bool))].img_id.tolist()
         src = lambda n: P27.load(n)                                                            # = the registered disc renders' source (locprep / v8conf)
         clean = lambda n: np.asarray(Image.open(f"/workspace/data/final/loc/clean/{Path(n).stem}.png").convert("RGB"))
         return dict(tag="padx", need=need, place=place, src=src, clean=clean, render=P27.render)
     if ds == "ham":
-        H = Path("/workspace/data/final/hamloc"); d = pd.read_csv(H / "table.csv"); place = pd.read_pickle(H / "place.pkl")
+        H = Path("/workspace/data/final/hamloc"); d = pd.read_csv(H / "table.csv", usecols=["image", "split", "pres"]); place = pd.read_pickle(H / "place.pkl")   # no labels
         need = d[(d.split == "train") & (~d.pres.astype(bool))].image.tolist()
         src = lambda n: np.asarray(Image.open(H / "clean" / n).convert("RGB"))                 # = hamloc.prep's source for the disc renders
         clean = lambda n: np.asarray(Image.open(H / "clean_png" / f"{Path(n).stem}.png").convert("RGB"))   # am. 16 lossless copy
@@ -41,7 +41,7 @@ def _extract(ds, stage):
     R.gate(stage, R.EST_H[stage])
     with R.Lock():
         from PIL import Image
-        sp = _extract_spec(ds); out = PRIV / sp["tag"]; bad = mism = 0; n_audit = 0
+        R.gpu_lane_start(); sp = _extract_spec(ds); out = PRIV / sp["tag"]; bad = mism = 0; n_audit = 0
         for v in POS:
             (out / v).mkdir(parents=True, exist_ok=True)
             for n in sp["need"]:
@@ -62,6 +62,8 @@ def _extract(ds, stage):
             return orig(name)
         pdfeat.loaders = loaders
         for v in POS: pdfeat.run(f"{sp['tag']}_{v}")
+        R.manifest_add({"stage": stage, "images": len(sp["need"]), "files": R.file_hashes([pdfeat.OUT / f"{sp['tag']}_{v}.npz" for v in POS]),
+                        "render_audit": {"audited": n_audit, "source_mismatch": mism, "pixels_changed_outside_disc": bad}})
         R.status(f"A8 {ds} extraction: {len(sp['need'])} training originals without a disc x 2 positions rendered (P27.render on the registered source; "
                  f"audit of {n_audit}: source == clean copy, 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).")
 
@@ -624,6 +626,8 @@ def plan():
              ("A8-dev", "A8 PAD E5 / BCN E2 development", ["a8_dev", "a8"], lambda: ch("a8"), "A8-PAD-extract", E["a8"] / 2),
              ("A8-freeze", "freeze A8 choices (commit + push)", ["freeze", "a8"], lambda: fr("a8"), "A8-dev", 0.02),
              ("A8-score", "A8 PAD E5 / BCN E2 one-time score (P2; primary family k = 4)", ["score", "a8"], lambda: sc("a8"), "A8-freeze; A7-score (references)", E["a8"] / 2),
+             ("P4-timing", "A7 timing (masked-only vs masked + ring lesion features), alone with both lanes idle", ["p4_timing"], lambda: (p4.P4 / "timing.done").exists(),
+              "A8-score; both lanes idle", 0.15),
              ("A7-P3-dev", "A7 corrected HAM / rebuilt CBDebug development", ["a7_dev", "a7_p3"], lambda: ch("a7_p3"), "P1 / P2 secured", E["a7_p3"] / 2),
              ("A7-P3-freeze", "freeze A7 P3 choices", ["freeze", "a7_p3"], lambda: fr("a7_p3"), "A7-P3-dev", 0.02),
              ("A7-P3-score", "A7 HAM / CBDebug one-time score (descriptive)", ["score", "a7_p3"], lambda: sc("a7_p3"), "A7-P3-freeze", E["a7_p3"] / 2),
@@ -641,7 +645,8 @@ def registry(write=False):
     for sid, desc, argv, done, dep, h in plan():
         try: d = bool(done())
         except Exception as e: d = False; dep = f"{dep} (state unreadable: {type(e).__name__})"
-        rows.append({"id": sid, "experiment": desc, "status": "completed" if d else "pending", "dependency": dep, "est_hours": round(h, 2), "est_usd": round(h * R.RATE, 2),
+        rows.append({"id": sid, "experiment": desc, "status": "completed" if d else "pending", "lane": lane_of(sid), "dependency": dep, "needs": ", ".join(NEEDS.get(sid, [])),
+                     "est_hours": round(h, 2), "est_usd": round(h * R.RATE, 2),
                      "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py " + " ".join(argv) + " --go"})
     for sid, desc, dep, h in p4.deferred():
         rows.append({"id": sid, "experiment": desc, "status": "deferred", "dependency": dep, "est_hours": round(h, 2), "est_usd": round(h * R.RATE, 2), "command": "(not runnable now: see dependency)"})
@@ -654,14 +659,77 @@ def registry(write=False):
     return df
 
 
-def resume(*_):
-    """Safe resume: runs the next pending registered step (each in its own process, after its own queue / budget / lock checks), repeating
-    until every step is completed or one fails or is blocked.  Completed steps are never rerun; an interrupted score resumes from its
-    verified checkpoints."""
+# lanes and dependencies of the plan steps (author, 2026-12-18: GPU lane = feature extraction only; registered order kept)
+STEP_LANE = {"A8-PAD-extract": "gpu", "A8-HAM-extract": "gpu", "P4-extract": "gpu", "P4-BCN-extract": "gpu", "P4.3-masked-extract": "gpu", "P4-timing": "both"}
+NEEDS = {"B2-freeze": ["B2-dev"], "A7-freeze": ["A7-dev"], "A7-score": ["A7-freeze"], "B2-score": ["B2-freeze"],
+         "A8-dev": ["A8-PAD-extract"], "A8-freeze": ["A8-dev"], "A8-score": ["A8-freeze", "A7-score"],
+         "P4-timing": ["A8-score"],                                                   # alone, right after P2 is scored (before the GPU lane's later work)
+         "A8-HAM-extract": ["A8-score", "P4-timing"], "P4-extract": ["A8-score", "P4-timing"], "P4-BCN-extract": ["A8-score", "P4-timing"],
+         "P4.3-masked-extract": ["A8-score", "P4-timing"],
+         "A7-P3-dev": ["A8-score"], "A7-P3-freeze": ["A7-P3-dev"], "A7-P3-score": ["A7-P3-freeze"],
+         "A8-P3-dev": ["A8-HAM-extract", "A7-P3-score"], "A8-P3-freeze": ["A8-P3-dev"], "A8-P3-score": ["A8-P3-freeze", "A7-P3-score"],
+         "P4-score": ["P4-extract", "P4-timing", "A8-P3-score"], "P4-BCN-score": ["P4-BCN-extract", "P4-score"], "P4.3-masked-score": ["P4.3-masked-extract", "P4-score"]}
+LANE_STATUS = PRIV / "lanes"
+
+
+def lane_of(sid): return STEP_LANE.get(sid, "cpu")
+
+
+def next_action(steps, lane, done, failed):
+    """Scheduler (pure).  steps: ordered ids; done / failed: sets of ids (failed = failed or skipped, in any lane).  Returns
+    ('run', id) | ('wait', id) | ('skip', id, reason) | ('finished', None).  The lane takes its steps in registered order; a step whose
+    dependency failed in the other lane is skipped (reported) and the lane continues; a step waiting on the other lane's running work waits."""
+    mine = [s for s in steps if s != "report" and (lane_of(s) == lane or (lane == "cpu" and lane_of(s) == "both")) and s not in done and s not in failed]
+    if not mine: return ("finished", None)
+    s = mine[0] if lane == "cpu" else next((x for x in mine if all(n in done for n in NEEDS.get(x, []))), mine[0])
+    bad = [n for n in NEEDS.get(s, []) if n in failed]
+    if bad: return ("skip", s, f"dependency failed or skipped: {', '.join(bad)}")
+    return ("run", s) if all(n in done for n in NEEDS.get(s, [])) else ("wait", s)
+
+
+def _lane_record(lane, **kw):
+    LANE_STATUS.mkdir(parents=True, exist_ok=True); f = LANE_STATUS / f"{lane}.json"; d = json.loads(f.read_text()) if f.exists() else {}
+    d.update(kw, t=time.strftime("%F %H:%M UTC", time.gmtime())); f.write_text(json.dumps(d, indent=1))
+
+
+def _failed_anywhere():
+    out = set()
+    for l in ("cpu", "gpu"):
+        f = LANE_STATUS / f"{l}.json"
+        if f.exists(): out |= set(json.loads(f.read_text()).get("failed", []))
+    return out
+
+
+def resume(lane="cpu", *_):
+    """Safe resume for one lane: runs that lane's next registered step (own process, own queue / budget / lock checks), between steps
+    only, until the lane has nothing left.  Completed steps are never rerun; an interrupted score resumes from its verified checkpoints.
+    A failure is recorded for the other lane (which skips only the steps depending on it) and never stops or changes the other lane's step.
+    CPU lane: stops at its own failure (as before).  GPU lane: continues with its independent extractions."""
+    assert lane in ("cpu", "gpu"), lane
+    _lane_record(lane, state="running", pid=os.getpid(), failed=[])
     while True:
-        nxt = next(((sid, argv) for sid, desc, argv, done, dep, h in plan() if sid != "report" and not done()), None)
-        if nxt is None:
-            r = subprocess.run([sys.executable, str(R.HERE / "run.py"), "report", "--go"]); print("resume: every registered step completed; report rc", r.returncode, flush=True); return
-        print("resume: running", nxt[0], *nxt[1], flush=True)
-        r = subprocess.run([sys.executable, str(R.HERE / "run.py"), *nxt[1], "--go"])
-        if r.returncode != 0: print("resume: stopped at", nxt[0], "rc", r.returncode, flush=True); sys.exit(r.returncode)
+        steps = plan(); ids = [s[0] for s in steps]; argv = {s[0]: s[2] for s in steps}; done = set()
+        for s in steps:
+            try:
+                if s[3](): done.add(s[0])
+            except Exception: pass
+        failed = _failed_anywhere(); act = next_action(ids, lane, done, failed)
+        if act[0] == "finished":
+            _lane_record(lane, state="finished")
+            if lane == "cpu":
+                r = subprocess.run([sys.executable, str(R.HERE / "run.py"), "report", "--go"]); print("resume[cpu]: lane finished; report rc", r.returncode, flush=True)
+            else: print("resume[gpu]: lane finished", flush=True)
+            return
+        if act[0] == "skip":
+            print(f"resume[{lane}]: skipping {act[1]} ({act[2]})", flush=True); R.status(f"{act[1]} skipped: {act[2]}")
+            st = json.loads((LANE_STATUS / f"{lane}.json").read_text()); _lane_record(lane, failed=sorted(set(st.get("failed", [])) | {act[1]})); continue
+        if act[0] == "wait":
+            time.sleep(60); continue
+        sid = act[1]; locks = ["cpu", "gpu"] if lane_of(sid) == "both" else [lane]
+        while not all(R.lock_free(l) for l in locks): time.sleep(30)                    # switch over between steps only
+        print(f"resume[{lane}]: running", sid, *argv[sid], flush=True); _lane_record(lane, step=sid)
+        r = subprocess.run([sys.executable, str(R.HERE / "run.py"), *argv[sid], "--go"])
+        if r.returncode != 0:
+            print(f"resume[{lane}]: {sid} failed rc", r.returncode, flush=True); R.status(f"{lane} lane: {sid} failed (rc {r.returncode}); the other lane continues")
+            st = json.loads((LANE_STATUS / f"{lane}.json").read_text()); _lane_record(lane, failed=sorted(set(st.get("failed", [])) | {sid}))
+            if lane == "cpu": _lane_record(lane, state="stopped"); sys.exit(r.returncode)

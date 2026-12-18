@@ -88,3 +88,33 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - 2026-12-18 11:09 — a7 development choices written (training-environment validation AUROC only; author's grid-failure rule incl. the more-than-half guard; a7_grid_report.csv; datasets pad, bcn). Not yet frozen.
 - 2026-12-18 11:09 — FREEZE b2: choices_b2.json committed before any b2 test evaluation (sha1 be3664cdc6ad6bfbfc63ac6135ead51dbfc832c0).
 - 2026-12-18 11:09 — FREEZE a7: choices_a7.json committed before any a7 test evaluation (sha1 4128f034b45e74d62e9cb09c93125a6d00a24088).
+
+## 2026-12-18 11:25 UTC — DEVIATION (execution only; author-approved): a separate GPU lane for feature extraction
+**Scores seen:** no extension score has been seen. B2 and A7 choices were frozen at about 11:05–11:10; the one-time A7 score has been running since about 11:10 and its output has not been read. **Scientific content unchanged:** hypotheses, arms, grids, selection rules, thresholds, markers, splits, endpoints and the US$25 budget. PROTOCOL.md is not edited (its hash pins the frozen choices); this note is the record.
+- **What changes.** PROTOCOL §8's single exclusive lock becomes one lock per lane.
+  - CPU lane (`run.lock`, as registered): development, freeze, score, report.
+  - GPU lane (`run_gpu.lock`): feature extraction only — A8 PAD renders, HAM renders, P4 PAD / BCN, masked DermLIP.
+  - The A7 timing (`p4_timing`) holds both locks.
+  - Each lane runs as `run.py resume --go cpu|gpu`. Switch-over happens between steps only: the running A7 score was not touched; the old single-lane scheduler was stopped between steps at 11:12.
+- **Author's conditions and how they are enforced:**
+  1. The GPU lane never reads test labels, selects, freezes or scores.
+     - It reads tables with `usecols` that exclude labels.
+     - P4 BCN renders every feasible image of the disc table (12,131), and P4 PAD every E5 test image (329). These are label-free supersets of the disc-present test images; presence is applied only at CPU-lane scoring. This costs about 2.8× more BCN rendering on the GPU lane.
+     - It writes only features, render audits and their sha1 hashes (`results/extensions/a7_a8_pad/gpu_lane_manifest.json`).
+  2. GPU-lane jobs are capped at 2 CPU threads: OMP / MKL / OpenBLAS / numexpr = 2, `torch.set_num_threads(2)`, every DataLoader capped at 2 workers. The DermLIP subprocess is capped the same way.
+  3. The A7 timing runs alone: both locks held, the GPU lane idle, no other CPU stage, 3 threads as the official cost timing.
+     - Scheduled right after A8 is scored, before the GPU lane's HAM / P4 extractions (which wait for it).
+     - It moved out of `p4_extract` into its own step.
+  4. The GPU-busy check still refuses every GPU process except the extension's own GPU-lane process(es).
+     - nvidia-smi shows host PIDs, so the lane records the host PID(s) that appear when it opens its CUDA context. The gate made sure no other GPU process ran before that.
+     - They are ignored only while that lane process is alive.
+  5. Every budget gate adds the other lane's running-stage remaining estimate (summed, conservative) to its own cost, with the same margin max(US$1, 15 %).
+  6. A failure in one lane is recorded (`/workspace/data/extensions/a7_a8_pad/lanes/<lane>.json`) and the other lane only skips the steps that depend on it; it never stops, restarts or changes the other lane's running step.
+     - The CPU lane still stops at its own failure, as before.
+     - The GPU lane continues with independent extractions.
+- **Registered order kept:**
+  - A8 PAD renders may start now.
+  - HAM and all P4 extractions start only after A8 is scored (and after the A7 timing).
+  - CPU lane: P1 → P2 → P3 → P4.
+- **Tests:** `tests/extensions/a7_a8_pad/test_lanes.py` covers scheduler order and waits, failure isolation, the combined budget, the GPU-process exclusion, lane locks and timing exclusivity, thread caps / CUDA visibility per lane, the DataLoader cap and the DermLIP subprocess cap. 85 tests passed.
+- **Expected effect:** finish ≈ 6–7 h earlier than one lane, at no extra rental cost.

@@ -19,8 +19,16 @@ docs/extensions/a7_a8_pad/PROTOCOL.md.  The default invocation is a read-only pr
 Every stage with --go first checks: the original queue is finished (orchestrators, workers, sentinels, GPU), spend + margin < cap,
 and the exclusive nonblocking lock; it exits 2 with the exact blocker otherwise.  CUDA is hidden except in the feature-extraction stages."""
 import os, sys
-GPU_STAGES = ("a8_pad_extract", "a8_ham_extract", "p4_extract", "p4_dlm_extract")                       # the only stages that see the GPU (feature extraction)
-if not any(s in sys.argv for s in GPU_STAGES): os.environ["CUDA_VISIBLE_DEVICES"] = ""
+GPU_STAGES = ("a8_pad_extract", "a8_ham_extract", "p4_extract", "p4_dlm_extract")      # GPU lane: feature extraction only (author, 2026-12-18)
+EXCLUSIVE_STAGES = ("p4_timing",)                                                       # needs the GPU with both lanes idle (A7 timing)
+STAGE = next((a for a in sys.argv[1:] if not a.startswith("--")), "preflight")
+LANE = "gpu" if STAGE in GPU_STAGES else "both" if STAGE in EXCLUSIVE_STAGES else "cpu"
+GPU_LANE_THREADS = 2                                                                    # author's cap for GPU-lane jobs (CPU lane keeps ~4 of 6.7 cores)
+if LANE == "gpu":
+    for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_v] = str(GPU_LANE_THREADS)
+elif LANE == "both":
+    for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_v] = "3"   # as the official cost timing
+if LANE == "cpu": os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import fcntl, hashlib, json, subprocess, time
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -48,9 +56,96 @@ STUDIES = {"b2": ("pad6",), "a7": ("pad", "bcn"), "a8": ("pad", "bcn"), "a7_p3":
 def spend(now=None): return ((now or time.time()) - T0) / 3600 * RATE
 
 
-def budget_ok(stage_hours, now=None, cap=CAP):
-    """True if spend now + stage cost + margin max(1, 15 % of the stage cost) stays under the cap."""
-    s = spend(now); c = stage_hours * RATE; return s + c + max(1.0, 0.15 * c) <= cap, {"spend": round(s, 2), "stage_cost": round(c, 2), "margin": round(max(1.0, 0.15 * c), 2), "cap": cap}
+def budget_ok(stage_hours, now=None, cap=CAP, other_hours=None):
+    """True if spend now + projected cost of this stage AND of the other lane's running stage (remaining estimate; summed, conservative)
+    + margin max(1, 15 % of that projected cost) stays under the cap."""
+    if other_hours is None: other_hours = sum(lane_remaining_hours(l, now) for l in ("cpu", "gpu") if l != LANE and LANE != "both")
+    s = spend(now); c = (stage_hours + other_hours) * RATE; m = max(1.0, 0.15 * c)
+    return s + c + m <= cap, {"spend": round(s, 2), "stage_cost": round(stage_hours * RATE, 2), "other_lane_cost": round(other_hours * RATE, 2), "margin": round(m, 2), "cap": cap}
+
+
+# ------------------------------------------------------------------ two lanes (author, 2026-12-18): CPU lane (dev / freeze / score / report) and GPU lane (extraction only)
+def lock_path(lane): return PRIV / ("run.lock" if lane == "cpu" else "run_gpu.lock")
+
+
+def _alive_ext(pid):
+    try: return b"a7_a8_pad/run.py" in open(f"/proc/{pid}/cmdline", "rb").read()
+    except OSError: return False
+
+
+def lane_state(lane):
+    """The running stage of a lane ({pid, stage, hours, t0}) or None when the lane is idle."""
+    try: d = json.loads(lock_path(lane).read_text() or "{}")
+    except (OSError, ValueError): return None
+    return d if d.get("pid") and _alive_ext(d["pid"]) and not d.get("released") else None
+
+
+def lane_remaining_hours(lane, now=None):
+    d = lane_state(lane)
+    return 0.0 if d is None else max(0.0, float(d.get("hours", 0)) - ((now or time.time()) - float(d.get("t0", time.time()))) / 3600)
+
+
+GPU_PIDS = PRIV / "gpu_lane_host_pids.json"
+
+
+def gpu_host_pids():
+    r = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], capture_output=True, text=True); return [x.strip() for x in r.stdout.split() if x.strip()]
+
+
+def lane_gpu_pids():
+    """Host PIDs of the GPU lane's own CUDA processes (nvidia-smi shows host PIDs, not container PIDs), only while the lane runs."""
+    st = lane_state("gpu")                                                              # the A7 timing ('both') holds the GPU lock too
+    if st is None or not GPU_PIDS.exists(): return set()
+    d = json.loads(GPU_PIDS.read_text()); return set(map(str, d.get("host_pids", []))) if d.get("lane_pid") == st.get("pid") else set()
+
+
+def register_gpu_process(start_fn, poll=None):
+    """Record the host PID(s) that appear on the GPU when this lane starts a CUDA context (the gate made sure no other GPU process ran)."""
+    before = set(gpu_host_pids()); res = start_fn(); new = set()
+    for _ in range(60):
+        new = set(gpu_host_pids()) - before
+        if new or (poll is not None and poll() is not None): break
+        time.sleep(1)
+    d = json.loads(GPU_PIDS.read_text()) if GPU_PIDS.exists() else {}
+    if d.get("lane_pid") != os.getpid(): d = {"lane_pid": os.getpid(), "host_pids": []}
+    d["host_pids"] = sorted(set(d["host_pids"]) | new); GPU_PIDS.parent.mkdir(parents=True, exist_ok=True); GPU_PIDS.write_text(json.dumps(d)); return res
+
+
+def gpu_lane_start():
+    """GPU-lane process setup: 2 torch threads, DataLoader workers capped at 2, own CUDA context registered."""
+    import torch
+    cap_threads(); register_gpu_process(lambda: torch.zeros(1, device="cuda"))
+
+
+def cap_threads(n=GPU_LANE_THREADS):
+    """torch intra-op threads = n; every DataLoader created afterwards gets at most n workers (pdfeat / v8feats look it up at call time)."""
+    import torch, torch.utils.data as tud
+    torch.set_num_threads(n)
+    if not getattr(tud.DataLoader, "_lane_capped", False):
+        class Capped(tud.DataLoader):
+            _lane_capped = True
+            def __init__(self, *a, **k):
+                k["num_workers"] = min(int(k.get("num_workers", 0)), n)
+                if k["num_workers"] == 0: k.pop("prefetch_factor", None)
+                super().__init__(*a, **k)
+        tud.DataLoader = Capped
+    return tud.DataLoader
+
+
+def manifest_add(entry):
+    """GPU-lane manifest (aggregate, committed): what was extracted, file sizes and sha1, render-audit hashes."""
+    f = RESX / "gpu_lane_manifest.json"; m = json.loads(f.read_text()) if f.exists() else []
+    m.append({**entry, "t": time.strftime("%F %H:%M UTC", time.gmtime())}); RESX.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(m, indent=1))
+
+
+def file_hashes(paths):
+    out = {}
+    for p in paths:
+        p = Path(p); h = hashlib.sha1()
+        with open(p, "rb") as fh:
+            for blk in iter(lambda: fh.read(1 << 22), b""): h.update(blk)
+        out[p.name] = {"bytes": p.stat().st_size, "sha1": h.hexdigest()}
+    return out
 
 
 def _cwd(pid):
@@ -63,7 +158,7 @@ def _cwd(pid):
     return " ".join(out)
 
 
-def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid(), files_root="/workspace/Where_shortcut_sits", cwd_of=_cwd):
+def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid(), files_root="/workspace/Where_shortcut_sits", cwd_of=_cwd, lane_pids=None):
     """Reasons the original program is not verifiably finished (empty list = finished)."""
     out = []
     if ps_text is None: ps_text = subprocess.run(["ps", "-eo", "pid=,args="], capture_output=True, text=True).stdout
@@ -84,20 +179,44 @@ def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid(), f
         p = Path(files_root) / f
         if not p.exists() or p.stat().st_size == 0: out.append(f"validated output missing: {f}")
     if "effeat cost" in log_text and "LANE_G_DONE" not in log_text: out.append("exclusive cost timing not finished")
-    if gpu_apps is None:
-        r = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], capture_output=True, text=True); gpu_apps = [x for x in r.stdout.split() if x.strip()]
-    if gpu_apps: out.append(f"GPU busy: {len(gpu_apps)} compute process(es)")
+    if gpu_apps is None: gpu_apps = gpu_host_pids()
+    if lane_pids is None: lane_pids = lane_gpu_pids()
+    other = [p for p in gpu_apps if str(p) not in set(map(str, lane_pids))]           # only the extension's own GPU-lane process is ignored
+    if other: out.append(f"GPU busy: {len(other)} compute process(es) not belonging to the extension's GPU lane")
     return out
 
 
+_GATED = {"stage": STAGE, "hours": 0.0}
+
+
 class Lock:
-    def __init__(self, path=None): self.path = Path(path or PRIV / "run.lock")
+    """Nonblocking exclusive lock of this process's lane (cpu: run.lock, as registered; gpu: run_gpu.lock; 'both' takes the two, for the
+    A7 timing).  The lock file records {pid, stage, hours, t0} for the other lane's budget gate."""
+    def __init__(self, path=None, lane=None):
+        self.lanes = ["cpu", "gpu"] if (lane or LANE) == "both" else [lane or LANE]; self.paths = [Path(path)] if path else [lock_path(l) for l in self.lanes]; self.fs = []
     def __enter__(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True); self.f = open(self.path, "a+")
-        try: fcntl.flock(self.f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError: self.f.close(); raise SystemExit("blocked: another extension run holds the lock " + str(self.path))
-        self.f.seek(0); self.f.truncate(); self.f.write(f"{os.getpid()} {time.strftime('%F %H:%M:%S UTC', time.gmtime())}\n"); self.f.flush(); return self
-    def __exit__(self, *a): fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close()
+        for p in self.paths:
+            p.parent.mkdir(parents=True, exist_ok=True); f = open(p, "a+")
+            try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                f.close(); self.__exit__(); raise SystemExit("blocked: another extension run holds the lock " + str(p))
+            f.seek(0); f.truncate(); f.write(json.dumps({"pid": os.getpid(), "stage": _GATED["stage"], "hours": _GATED["hours"], "t0": time.time(),
+                                                         "started": time.strftime('%F %H:%M:%S UTC', time.gmtime())})); f.flush(); self.fs.append(f)
+        return self
+    def __exit__(self, *a):
+        for f in self.fs:
+            f.seek(0); f.truncate(); f.write(json.dumps({"released": True, "pid": os.getpid()})); f.flush(); fcntl.flock(f, fcntl.LOCK_UN); f.close()
+        self.fs = []
+
+
+def lock_free(lane):
+    """True if no process holds the lane's lock (probe without keeping it)."""
+    p = lock_path(lane)
+    if not p.exists(): return True
+    with open(p, "a+") as f:
+        try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError: return False
+        fcntl.flock(f, fcntl.LOCK_UN); return True
 
 
 def proto_hash(): return hashlib.sha1(PROTO.read_bytes()).hexdigest() if PROTO.exists() else "missing"
@@ -176,6 +295,7 @@ def status(msg):
 
 
 def gate(stage, hours):
+    _GATED.update(stage=stage, hours=float(hours))
     b = queue_blockers()
     if b: print("BLOCKED", stage, *b, sep="\n  "); sys.exit(2)
     ok, info = budget_ok(hours)
@@ -301,6 +421,6 @@ if __name__ == "__main__":
     elif cmd == "freeze": freeze(a[1])
     elif cmd in ("score", "a8_pad_extract", "a8_ham_extract", "a8_dev", "report", "resume"):
         import stages; getattr(stages, cmd)(*a[1:])
-    elif cmd in ("p4_extract", "p4_score", "p4_dlm_extract", "p4_dlm_score"):
+    elif cmd in ("p4_extract", "p4_score", "p4_dlm_extract", "p4_dlm_score", "p4_timing"):
         import p4; getattr(p4, cmd)(*a[1:])
     else: sys.exit(f"unknown stage {cmd}")

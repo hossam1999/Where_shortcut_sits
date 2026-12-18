@@ -77,18 +77,14 @@ def setup(ds):
     if ds == "pad":
         sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import evaluate as P27
         place = pd.read_pickle(P27.W / "place.pkl"); md = pd.read_csv(P27.W / "table.csv"); M = np.load(P27.W / "masks224.npy"); Mp = {n: M[i] for i, n in enumerate(md.img_id)}
-        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); names = list(d[(d.split == "test") & d.pres.astype(bool)].img_id)
+        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv", usecols=["img_id", "split"]); names = list(d[d.split == "test"].img_id)   # GPU lane: no labels, no presence
         return dict(ds=ds, tag="p4", names=names, wkey=lambda n: Path(n).stem + ".png", src=P27.load, place=lambda n, v: place[n][v], M=Mp,
                     registered=lambda n, xy: P27.render(P27.load(n), xy))
     if ds == "bcn":
         sys.path[:0] = [str(ROOT / "scripts/replication/v7l_p1"), str(ROOT / "scripts/replication/p26_panderm"), str(ROOT / "src")]
         import common as C, location as LOC
-        from wtss.synthetic import presence_vector
-        df = C.load_df(); fo = C.fold_ids(df); Yb = df.binary_label.to_numpy().astype(int); nm = df.image.to_numpy()
-        tab = pd.read_csv(C.FE / "disc_table.csv"); assert (tab.image.to_numpy() == nm).all(); feas = tab.feasible.to_numpy(); u = []
-        for k in range(5):
-            te = C.split_idx(df, fo, f"rs{k}")["test"]; te = te[feas[te]]; u += list(nm[te][presence_vector(nm[te], Yb[te], 0, "test_rev")])
-        names = sorted(set(u)); t = tab.set_index("image"); Mb = dict(np.load(C.W / "masks224.npz"))
+        tab = pd.read_csv(C.FE / "disc_table.csv"); names = sorted(tab.image[tab.feasible])   # GPU lane: every feasible image (no labels, no split, no presence)
+        Mb = dict(np.load(C.W / "masks224.npz"))
         pl = {"inside": dict(zip(tab.image, zip(tab.ix, tab.iy))), "outside": dict(zip(tab.image, zip(tab.ox, tab.oy)))}
         return dict(ds=ds, tag="p4b", names=names, wkey=lambda n: n, src=lambda n: np.asarray(Image.open(LOC.IMG / n).convert("RGB")), place=lambda n, v: pl[v][n],
                     M={n: Mb[n] for n in names}, registered=lambda n, xy: LOC.render(n, xy))
@@ -110,7 +106,7 @@ def p4_extract(ds="pad"):
         from PIL import Image
         sys.path[:0] = [str(ROOT / "scripts/replication/final"), str(ROOT / "scripts/replication/v8"), str(ROOT / "scripts/replication/v7l_p1")]
         import pdfeat, v8feats as VF
-        cfg = setup(ds); names = cfg["names"]; audit = []
+        R.gpu_lane_start(); cfg = setup(ds); names = cfg["names"]; audit = []
         for n in names[:20]:                                                          # the shared geometry reproduces the registered disc renders exactly
             for v in POS: assert (render_disc(cfg["src"](n), cfg["place"](n, v)) == cfg["registered"](n, cfg["place"](n, v))).all(), ("disc geometry != registered render", ds, n, v)
         for var, v, tag in variant_tags(cfg):                                         # pixel audit before any feature or score
@@ -133,23 +129,27 @@ def p4_extract(ds="pad"):
         if ds == "pad":
             for v in POS:                                                             # DermLIP PanDerm-B features of the PAD extension renders (P4.3 triplets)
                 if not (PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz").exists(): _dl_extract(PRIV / "padx", v)
-            tm = []                                                                   # A7 timing: after the official timing (the queue gate), separately from it
-            for views in (["masked"], ["masked", "ring"]):
-                t0 = time.perf_counter(); VF.run(None, "pd", views, names=list(names[:96]), loader=cfg["src"], M=cfg["M"], tag=f"p4_timing_{'_'.join(views)}_{int(t0)}")
-                tm.append({"views": "+".join(views), "images": len(names[:96]), "s_per_image": (time.perf_counter() - t0) / len(names[:96])})
-            json.dump(tm, open(RESX / "p4_timing.json", "w"), indent=1)
+        outs = [P4 / "pd" / f"{tag}.npz" for _, _, tag in variant_tags(cfg)] + [P4 / "v8" / f"{tag}_pd_{w}.npy" for _, _, tag in variant_tags(cfg) for w in ("masked", "ring")]
+        if ds == "pad": outs += [PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz" for v in POS]
+        R.manifest_add({"stage": f"p4_extract {ds}", "images": len(names), "files": R.file_hashes(outs), "render_audit": R.file_hashes([RESX / f"p4_render_audit_{ds}.csv"])})
         (P4 / f"extract_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
         if ds == "pad": (P4 / "extract.done").write_text((P4 / "extract_pad.done").read_text())   # name read by a resume process started before 2026-12-18 10:35
-        R.status(f"P4 extraction ({ds}): {len(names)} disc-present test images x (square, neutral) x 2 positions + no-change, rendered on the fly (geometry == registered "
+        R.status(f"P4 extraction ({ds}, GPU lane): {len(names)} images (label-free superset of the disc-present test images) x (square, neutral) x 2 positions + no-change, rendered on the fly (geometry == registered "
                  "disc render; audit: 0 changed pixels outside the shape footprint), PanDerm-L W + lesion features (private).")
 
 
 def _dl_extract(root, set_):
-    """DermLIP PanDerm-B features of root/<set_>/*.png through locfeat.dl (Derm1M's own dataloader / extractor), written to root."""
-    code = (f"import sys; sys.path.insert(0, '{ROOT / 'scripts/replication/final'}'); import locfeat; from pathlib import Path; "
+    """DermLIP PanDerm-B features of root/<set_>/*.png through locfeat.dl (Derm1M's own dataloader / extractor), written to root.
+    GPU lane: 2 threads, DataLoader workers capped at 2, its CUDA process registered as the lane's own."""
+    n = R.GPU_LANE_THREADS
+    code = (f"# extensions/a7_a8_pad gpu-lane\nimport sys, torch, torch.utils.data as tud; torch.set_num_threads({n})\n"
+            f"class Capped(tud.DataLoader):\n    def __init__(self, *a, **k):\n        k['num_workers'] = min(int(k.get('num_workers', 0)), {n}); super().__init__(*a, **k)\n"
+            f"tud.DataLoader = Capped\nsys.path.insert(0, '{ROOT / 'scripts/replication/final'}'); import locfeat; from pathlib import Path\n"
             f"locfeat.L = Path('{root}'); locfeat.dl('DermLIP_PanDerm-B', '{set_}')")
-    r = subprocess.run([sys.executable, "-c", code], cwd="/workspace/third_party/Derm1M/linear_probe", env={**os.environ, "PYTHONPATH": "../src"})
-    assert r.returncode == 0, f"DermLIP extraction failed: {root} {set_}"
+    env = {**os.environ, "PYTHONPATH": "../src", **{v: str(n) for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")}}
+    p = R.register_gpu_process(lambda: subprocess.Popen([sys.executable, "-c", code], cwd="/workspace/third_party/Derm1M/linear_probe", env=env),
+                               poll=None)
+    assert p.wait() == 0, f"DermLIP extraction failed: {root} {set_}"
 
 
 def footprint(var, shape, xy):
@@ -492,6 +492,7 @@ def p4_dlm_extract():
         from PIL import Image
         sys.path[:0] = [str(ROOT / "scripts/replication/arm_v3"), str(ROOT / "src"), str(ROOT / "scripts/replication/p27_padufes")]
         import armv3, evaluate as P27
+        R.gpu_lane_start()
         md = pd.read_csv(P27.W / "table.csv"); M = np.load(P27.W / "masks224.npy"); Mp = {Path(n).stem: M[i] for i, n in enumerate(md.img_id)}; n_img = {}
         for set_ in ("clean",) + POS:
             src = Path("/workspace/data/final/loc") / set_; out = DLM / set_; out.mkdir(parents=True, exist_ok=True); fl = sorted(src.glob("*.png")); n_img[set_] = len(fl)
@@ -500,6 +501,7 @@ def p4_dlm_extract():
                 if not g.exists():
                     a = np.asarray(Image.open(f).convert("RGB")); tmp = g.with_name(g.stem + ".tmp.png"); Image.fromarray(armv3.mask_image(a, Mp[f.stem])).save(tmp); os.replace(tmp, g)
             if not (DLM / f"feat_DermLIP_PanDerm-B_{set_}.npz").exists(): _dl_extract(DLM, set_)
+        R.manifest_add({"stage": "p4_dlm_extract", "images": n_img, "files": R.file_hashes([DLM / f"feat_DermLIP_PanDerm-B_{s_}.npz" for s_ in ("clean",) + POS])})
         (P4 / "extract_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
         R.status(f"P4.3 masked-only DermLIP extraction: masked views of {n_img} PAD E5 images (clean / inside / outside), DermLIP PanDerm-B features (private).")
 
@@ -519,3 +521,21 @@ def p4_dlm_score():
         (P4 / "score_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": "p4_dlm", "rows": len(rows)})
         R.status(f"P4.3 masked-only DermLIP scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv.")
         import stages as St; St.push_results("A73 am. 17: P4 scored (*), aggregate results")
+
+
+# ------------------------------------------------------------------ A7 timing (§4): alone, both lanes idle, after the official timing
+def p4_timing():
+    """Masked-view-only (A7) vs masked + ring (A1-A6 lesion block) PanDerm-L lesion-feature time per image on the same 96 PAD E5 test images
+    and code path.  Holds both lane locks (nothing else runs), 3 threads as the official cost timing."""
+    R.gate("p4_timing", 0.15)
+    with R.Lock(lane="both"):
+        sys.path[:0] = [str(ROOT / "scripts/replication/v8"), str(ROOT / "scripts/replication/v7l_p1")]
+        import v8feats as VF
+        cfg = setup("pad"); names = cfg["names"][:96]; VF.OUT = P4 / "timing"; VF.OUT.mkdir(parents=True, exist_ok=True); tm = []
+        R.register_gpu_process(lambda: __import__("torch").zeros(1, device="cuda"))
+        for views in (["masked"], ["masked", "ring"]):
+            t0 = time.perf_counter(); VF.run(None, "pd", views, names=list(names), loader=cfg["src"], M=cfg["M"], tag=f"timing_{'_'.join(views)}_{int(t0)}")
+            tm.append({"views": "+".join(views), "images": len(names), "s_per_image": (time.perf_counter() - t0) / len(names), "threads": 3, "alone": True})
+        RESX.mkdir(parents=True, exist_ok=True); json.dump(tm, open(RESX / "p4_timing.json", "w"), indent=1)
+        (P4 / "timing.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        R.status(f"A7 timing measured alone (both lanes idle): {tm}")
