@@ -324,7 +324,7 @@ def bcn():
 
 def table():
     R = pd.concat([pd.read_csv(f) for f in sorted(ROWS.glob("*.csv")) if not f.stem.endswith("_interaction") and "_am12" not in f.stem and "_am16" not in f.stem], ignore_index=True)
-    I = [pd.read_csv(f) for f in sorted(ROWS.glob("*_interaction.csv"))]
+    I = [pd.read_csv(f) for f in sorted(ROWS.glob("*_interaction.csv")) if "_am12" not in f.stem and "_am16" not in f.stem]   # 2026-12-18: historical aggregate only (corrected tables: canon.py)
     R.to_csv(RES / "ablation.csv", index=False)
     if I: pd.concat(I, ignore_index=True).to_csv(RES / "ablation_interaction.csv", index=False)
     print(len(R), "rows", flush=True)
