@@ -223,6 +223,64 @@ def overlap_summary(A, cohort="extraction superset (every applicable image)"):
 
 
 SCORED = {}                         # position -> image names P4.1 / P4.2 score (filled by frozen_controls)
+EVLOG = []                          # every P4 statistics input (folds + per-image predictions) and a digest of its output, saved privately
+
+
+def ev_digest(E):
+    """sha1 over every point value and bootstrap distribution of an Ev (key order fixed)."""
+    import hashlib
+    h = hashlib.sha1()
+    for k in sorted(E.P, key=repr):
+        h.update(repr(k).encode()); h.update(json.dumps({m: float(v) for m, v in sorted(E.pts[k].items())}, sort_keys=True).encode())
+        for m in sorted(E.D[k]): h.update(np.ascontiguousarray(np.asarray(E.D[k][m], np.float64)).tobytes())
+    return h.hexdigest()
+
+
+def _Ev(folds, P):
+    import stages as St
+    E = St.Ev(folds, P); EVLOG.append({"folds": folds, "P": dict(P), "digest": ev_digest(E), "summary": ev_summary(E)}); return E
+
+
+def ev_summary(E):
+    """Point value and 95 % interval of every (key, metric): what the P4 tables report."""
+    out = {}
+    for k in sorted(E.P, key=repr):
+        for m in X.BIN_METRICS:
+            d = np.asarray(E.d(k, m), np.float64); out[f"{json.dumps(k if isinstance(k, str) else list(k))}|{m}"] = [float(E.pt(k, m)), float(np.quantile(d, 0.025)), float(np.quantile(d, 0.975))]
+    return out
+
+
+def save_evlog(name):
+    """Private: P4 / preds_<name>.npz (labels, groups, predictions; no pickle) + .json (keys, digests).  Report-only addition (STATUS
+    2026-12-18): lets the aggregate P4 statistics be regenerated from saved predictions without any fit."""
+    arr, idx = {}, []
+    for i, e in enumerate(EVLOG):
+        for j, (y, g) in enumerate(e["folds"]):
+            g = np.asarray(g); arr[f"{i}|f{j}|y"] = np.asarray(y); arr[f"{i}|f{j}|g"] = g if g.dtype.kind in "iufb" else g.astype(str)   # numeric groups keep their order
+        keys = []
+        for q, k in enumerate(sorted(e["P"], key=repr)):
+            keys.append(json.dumps(k if isinstance(k, str) else list(k)))
+            for j, p in enumerate(e["P"][k]): arr[f"{i}|k{q}|f{j}"] = np.asarray(p, np.float64)
+        idx.append({"n_folds": len(e["folds"]), "keys": keys, "digest": e["digest"], "summary": e["summary"]})
+    P4.mkdir(parents=True, exist_ok=True); np.savez_compressed(P4 / f"preds_{name}.npz", **arr); json.dump(idx, open(P4 / f"preds_{name}.json", "w"), indent=0)
+    EVLOG.clear(); return P4 / f"preds_{name}.npz"
+
+
+def regen_evlog(name):
+    """Recompute every saved P4 Ev from the saved predictions: (n, n bitwise identical, max |diff| of the reported points / 95 % bounds)."""
+    import stages as St
+    idx = json.load(open(P4 / f"preds_{name}.json")); ok = 0; mx = 0.0
+    with np.load(P4 / f"preds_{name}.npz", allow_pickle=False) as z:
+        for i, e in enumerate(idx):
+            folds = [(z[f"{i}|f{j}|y"], z[f"{i}|f{j}|g"]) for j in range(e["n_folds"])]
+            P = {}
+            for q, kj in enumerate(e["keys"]):
+                k = json.loads(kj); k = k if isinstance(k, str) else tuple(k); P[k] = [z[f"{i}|k{q}|f{j}"] for j in range(e["n_folds"])]
+            E = St.Ev(folds, P); ok += ev_digest(E) == e["digest"]; new = ev_summary(E)
+            for k, v in e["summary"].items():
+                for a, b in zip(v, new[k]):
+                    if a is not None and b is not None and np.isfinite(a) and np.isfinite(b): mx = max(mx, abs(a - b))
+    return len(idx), ok, mx
 
 
 def overlap_for_scoring(ds):
@@ -277,7 +335,7 @@ def control_rows(base, folds, P, IV):
     for v in POS:
         Pv = {k: [np.c_[1 - p, p] for p in ps] for k, ps in P.items() if k[1] == v}
         if not Pv: continue
-        E = St.Ev(folds, Pv); iv = np.concatenate(IV[v]); y = np.concatenate([f[0] for f in folds])
+        E = _Ev(folds, Pv); iv = np.concatenate(IV[v]); y = np.concatenate([f[0] for f in folds])
         for arm in sorted({k[0] for k in Pv}):
             for var in ("square", "neutral", "nochange"):
                 k = (arm, v, var)
@@ -364,6 +422,7 @@ def p4_score(ds="pad"):
             D, _ = Dt.pad_e5(); S8 = St.a8_sets("pad")[0]
             rows += dermlip_transfer(D, S8); rows += label_sensitivity(D, S8, a7, VFm, BlockProbe); rows += a7_timing()
         out = RESX / ("p4_results.csv" if ds == "pad" else f"p4_results_{ds}.csv"); pd.DataFrame(rows).to_csv(out, index=False)
+        save_evlog(ds)
         (P4 / f"score_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": f"p4_{ds}", "rows": len(rows)})
         if ds == "pad": (P4 / "score.done").write_text((P4 / "score_pad.done").read_text())        # legacy name (see p4_extract)
         R.status(f"P4 scored (*) on {ds}: {len(rows)} rows in {out.relative_to(ROOT)}.")
@@ -431,7 +490,7 @@ TESTS4 = ("reversed", "clean")
 def dl_rows(base, preds, pairs):
     import stages as St
     d, st, pres, y, idx = _e5(); te = idx["test"]; folds = [(y[te], d.patient_id.to_numpy()[te])]; rows = []
-    E = St.Ev(folds, {k: [np.c_[1 - p, p]] for k, p in preds.items()})
+    E = _Ev(folds, {k: [np.c_[1 - p, p]] for k, p in preds.items()})
     for k in preds: rows.append({**base, "arm": k[0], "position": k[1], "variant": k[2], "metric": "auroc", "value": E.pt(k), **{q: X.interval(E.d(k))[q] for q in ("lo95", "hi95")}})
     for a, b in pairs:
         for v in POS:
@@ -477,7 +536,7 @@ def dermlip_transfer(D, S8):
         if X.material_failure(h): rows.append({**base, "arm": name, "status": f"stopped at scoring: {X.material_failure(h)}"}); continue
         for v in POS:
             p = h.predict_proba([tst[v]])[:, 1]; q = h.predict_proba([Xc[te]])[:, 1]; P[(name, v, "reversed")] = [np.c_[1 - p, p]]; P[(name, v, "clean")] = [np.c_[1 - q, q]]
-    E = St.Ev(folds, P)
+    E = _Ev(folds, P)
     for k_ in P: rows.append({**base, "arm": k_[0], "position": k_[1], "variant": k_[2], "metric": "auroc", "value": E.pt(k_), **{q: X.interval(E.d(k_))[q] for q in ("lo95", "hi95")}})
     if all(("triplet augmentation + A8 penalty", v, "reversed") in P and ("triplet augmentation", v, "reversed") in P for v in POS):
         a, b = "triplet augmentation + A8 penalty", "triplet augmentation"
@@ -530,7 +589,7 @@ def label_sensitivity(D, S8, a7, VFm, BlockProbe):
             if X.material_failure(m): rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": f"stopped at scoring: {X.material_failure(m)}"}); continue
             for w, r in (("reversed", ix["test"]), ("clean", ix["clean"])): P[(f"A7 | {name} | {seed}", v, w)] = [m.predict_proba([b[r] for b in B])]
             rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "metric": "selected (alpha, C); flags used", "value": f"{k}; {m.used}", **extra})
-        E = St.Ev(folds, P)
+        E = _Ev(folds, P)
         for key in P:
             rows.append({**base, "arm": "A7", "position": v, "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc", "value": E.pt(key), **{q: X.interval(E.d(key))[q] for q in ("lo95", "hi95")}})
             t0 = (f"A7 | true flags | 0", v, key[2])
@@ -549,7 +608,7 @@ def label_sensitivity(D, S8, a7, VFm, BlockProbe):
         for v in POS: P[(f"T4 | {name} | {seed}", v, "reversed")] = [h.predict_proba(tf(S8["test"][v][0]))]
         P[(f"T4 | {name} | {seed}", "both", "clean")] = [h.predict_proba(tf(S8["test"]["clean"][0]))]
         rows.append({**base, "arm": "T4", "variant": f"{name} (seed {seed})", "metric": "selected (lambda, C)", "value": f"({c['lambda']}, {c['C']})", **extra})
-    E = St.Ev(folds, P)
+    E = _Ev(folds, P)
     for key in P:
         rows.append({**base, "arm": "T4", "position": key[1], "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc", "value": E.pt(key), **{q: X.interval(E.d(key))[q] for q in ("lo95", "hi95")}})
         t0 = ("T4 | true flags | 0", key[1], key[2])
@@ -606,6 +665,7 @@ def p4_dlm_score():
                                       ("masked-only probe", "matched whole-image probe"), ("masked-only probe + within-class LEACE", "matched whole-image probe + within-class LEACE"),
                                       ("masked-only probe + within-class LEACE", "masked-only probe")])
         pd.DataFrame(rows).to_csv(RESX / "p4_dermlip_masked.csv", index=False)
+        save_evlog("dlm")
         (P4 / "score_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": "p4_dlm", "rows": len(rows)})
         R.status(f"P4.3 masked-only DermLIP scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv.")
         import stages as St; St.push_results("A73 am. 17: P4 scored (*), aggregate results")

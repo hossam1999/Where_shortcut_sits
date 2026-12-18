@@ -195,3 +195,8 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 **Tests:** 3 new tests — the val reproduction (exact on 25 synthetic settings; a tampered frozen value is flagged and predictions are unchanged), the overlap geometry on synthetic masks, and violation counting. Full suite: 106 passed.
 
 **Machine:** no automatic stop, destroy or deletion exists in the extension, the lanes or cron (checked). The machine stays up until the author personally authorizes its destruction. `/workspace` is not a host volume, so private data survive only while the instance exists.
+- 2026-12-18 17:42 — Correction: the heading above says 17:45, but that entry was written at 17:37; the PAD audit line in it refers to 17:29. Addition (report-only):
+  - P4 scoring (`p4_score`, `p4_dlm_score`) now saves every statistics input privately (`p4/preds_<ds>.npz` + `.json`): folds (labels, lesion groups) and per-image predictions, with a digest of each result's points and bootstrap distributions.
+  - `p4.regen_evlog` recomputes them from the saved predictions without any fit.
+  - No P4 score exists yet; no score changes.
+  - Test added; full suite: 107 passed.

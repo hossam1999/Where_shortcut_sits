@@ -325,3 +325,19 @@ def test_p4_overlap_summary_counts_violations():
                        "ok_native": True, "overlap224": 0.9, "overlap_native": 0.9, "boundary_frac": 0.1, "touches_edge": False, "fp_px224": 570}
                       for k in range(3) for v in ("inside", "outside") for s in ("disc", "square")])
     S = p4.overlap_summary(A); assert S.violations224.sum() == 1 and (S.images == 3).all() and set(S.threshold) == {">= 0.95", "<= 0.02"}
+
+
+def test_p4_saved_statistics_regenerate(tmp_path, monkeypatch):
+    """Every P4 statistics call saves its inputs privately; recomputing from the saved predictions reproduces it (digest and values),
+    with string and numeric lesion groups."""
+    import p4
+    monkeypatch.setattr(p4, "P4", tmp_path); p4.EVLOG.clear(); r = np.random.default_rng(0)
+    for gk in ("str", "int"):
+        folds = []
+        for k in range(3):
+            n = 40; y = r.integers(0, 2, n); g = np.arange(n) // 2; folds.append((y, g.astype(str) if gk == "str" else g))
+        P = {(a, "inside", "reversed"): [np.c_[1 - q, q] for q in (r.random(40) for _ in range(3))] for a in ("T1", "T3")}
+        P["official probe"] = [np.c_[1 - q, q] for q in (r.random(40) for _ in range(3))]
+        p4._Ev(folds, P)
+    f = p4.save_evlog("syn"); assert f.exists() and not p4.EVLOG
+    n, ok, mx = p4.regen_evlog("syn"); assert n == 2 and ok == 2 and mx == 0
