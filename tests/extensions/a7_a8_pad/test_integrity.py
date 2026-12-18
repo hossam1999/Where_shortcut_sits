@@ -190,9 +190,10 @@ def test_report_from_aggregates(tmp_path):
 def test_registry_lists_every_registered_experiment(monkeypatch, tmp_path):
     monkeypatch.setattr(R, "frozen", lambda s: None); monkeypatch.setattr(St, "PRIV", tmp_path); monkeypatch.setattr(St, "RESX", tmp_path); monkeypatch.setattr(p4, "P4", tmp_path / "p4")
     df = St.registry(write=False); ids = set(df.id)
-    assert {"B2-score", "A7-score", "A8-PAD-extract", "A8-score", "A7-P3-score", "A8-HAM-extract", "A8-P3-score", "P4-extract", "P4-score", "P4.1/4.2-BCN", "P4.3-masked"} <= ids
-    assert (df[df.status != "deferred"].command.str.contains("run.py")).all() and (df.est_usd >= 0).all() and (df[df.status == "deferred"].dependency.str.len() > 10).all()
-    assert (df.status == "pending").sum() == len(df) - 2
+    assert {"B2-score", "A7-score", "A8-PAD-extract", "A8-score", "A7-P3-score", "A8-HAM-extract", "A8-P3-score", "P4-extract", "P4-score", "P4-BCN-extract", "P4-BCN-score",
+            "P4.3-masked-extract", "P4.3-masked-score"} <= ids
+    assert df.command.str.contains("run.py").all() and (df.est_usd >= 0).all() and (df.status == "pending").all() and len(df) == len(set(df.id))
+    assert "p4_extract bcn --go" in df.set_index("id").command["P4-BCN-extract"]
 
 
 # ------------------------------------------------------------------ P4 renders and generators
@@ -259,3 +260,18 @@ def test_material_failure_on_a7_wrapper():
     assert X.material_failure(m) is None and X.fit_message(m)["converged"]
     m.m.converged = False; m.m.message = "retry: ABNORMAL_TERMINATION"; assert "not converged" in X.material_failure(m)
     m.m.converged = True; m.m.weights[0, 0] = np.nan; assert X.material_failure(m) == "non-finite weights"
+
+
+def test_p4_control_rows_two_splits():
+    r = np.random.default_rng(3); folds, P, IV = [], {}, {v: [] for v in p4.POS}
+    for s in range(2):
+        n = 60; y = r.integers(0, 2, n); g = np.arange(n) + 100 * s; folds.append((y, g)); pres = r.random(n) < 0.5
+        for v in p4.POS:
+            IV[v].append(pres); base_p = np.clip(0.3 + 0.4 * y + r.normal(0, 0.1, n), 0.01, 0.99)
+            for kind, sh in (("disc", -0.2), ("clean", 0.0), ("square", -0.1), ("neutral", -0.05), ("nochange", 0.0)):
+                P.setdefault(("A7", v, kind), []).append(np.clip(base_p + sh * pres, 0.01, 0.99))
+    rows = pd.DataFrame(p4.control_rows({"mark": "*", "dataset": "syn"}, folds, P, IV))
+    nc = rows[(rows.variant == "nochange") & (rows.metric.astype(str).str.startswith("max"))]
+    assert len(nc) == 2 and (nc.value == 0).all()
+    d = rows[(rows.variant == "square") & (rows.metric == "auroc difference vs registered disc")]; assert len(d) == 2 and {"lo95", "hi95", "p"} <= set(d.columns)
+    assert set(rows.experiment) == {"P4.1 unseen artifact (square)", "P4.2 neutral occluder", "P4.2 no-change render"}

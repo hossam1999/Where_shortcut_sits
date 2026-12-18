@@ -567,7 +567,8 @@ def build_report(resx=None):
     for name, cols in (("b2_results.csv", ["mark", "subset", "fold", "method", "rule", "accuracy", "bacc", "weighted_f1", "macro_f1", "recall_SCC", "recall_MEL", "scc_to_bcc_ack", "fixes_vs_B0", "breaks_vs_B0", "absent_predicted"]),
                        ("b2_contrasts.csv", ["mark", "family", "subset", "a", "b", "metric", "diff", "lo", "hi", "p"]),
                        ("b2_probability_metrics.csv", ["mark", "subset", "fold", "method", "auroc_ovr_macro", "ap_ovr_macro", "log_loss", "brier", "ece_top_label"]),
-                       ("p4_results.csv", ["mark", "experiment", "dataset", "arm", "position", "variant", "metric", "value", "lo95", "hi95", "status"])):
+                       *[(f, ["mark", "experiment", "dataset", "arm", "position", "variant", "metric", "value", "lo95", "hi95", "p", "status"])
+                         for f in ("p4_results.csv", "p4_results_bcn.csv", "p4_dermlip_masked.csv")]):
         f = resx / name
         if f.exists():
             d = pd.read_csv(f)

@@ -19,7 +19,7 @@ docs/extensions/a7_a8_pad/PROTOCOL.md.  The default invocation is a read-only pr
 Every stage with --go first checks: the original queue is finished (orchestrators, workers, sentinels, GPU), spend + margin < cap,
 and the exclusive nonblocking lock; it exits 2 with the exact blocker otherwise.  CUDA is hidden except in the feature-extraction stages."""
 import os, sys
-GPU_STAGES = ("a8_pad_extract", "a8_ham_extract", "p4_extract")                       # the only stages that see the GPU (feature extraction)
+GPU_STAGES = ("a8_pad_extract", "a8_ham_extract", "p4_extract", "p4_dlm_extract")                       # the only stages that see the GPU (feature extraction)
 if not any(s in sys.argv for s in GPU_STAGES): os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import fcntl, hashlib, json, subprocess, time
 from pathlib import Path
@@ -301,6 +301,6 @@ if __name__ == "__main__":
     elif cmd == "freeze": freeze(a[1])
     elif cmd in ("score", "a8_pad_extract", "a8_ham_extract", "a8_dev", "report", "resume"):
         import stages; getattr(stages, cmd)(*a[1:])
-    elif cmd in ("p4_extract", "p4_score"):
+    elif cmd in ("p4_extract", "p4_score", "p4_dlm_extract", "p4_dlm_score"):
         import p4; getattr(p4, cmd)(*a[1:])
     else: sys.exit(f"unknown stage {cmd}")

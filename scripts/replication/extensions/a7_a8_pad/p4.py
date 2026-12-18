@@ -52,74 +52,103 @@ def _done(name): return (P4 / f"{name}.done").exists()
 
 def plan_steps():
     E = R.EST_H
-    return [("P4-extract", "P4.1 / P4.2 PAD E5 renders (square, neutral disc, no-change) + W and lesion features; DermLIP features of the PAD extension renders (GPU)",
-             ["p4_extract"], lambda: _done("extract"), "A8-score (P1 / P2 secured); A8-PAD-extract", E["p4_extract"]),
-            ("P4-score", "P4.1-P4.4 frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity; A7 timing",
-             ["p4_score"], lambda: _done("score"), "P4-extract; A7-score; A8-score", E["p4"])]
+    return [("P4-extract", "P4.1 / P4.2 PAD E5 square / neutral-disc / no-change renders (on the fly) + W and lesion features; DermLIP features of the PAD extension renders; A7 timing (GPU)",
+             ["p4_extract", "pad"], lambda: _done("extract_pad"), "A8-score (P1 / P2 secured); A8-PAD-extract", E["p4_extract"]),
+            ("P4-score", "P4.1-P4.4 on PAD E5: frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity, A7 timing",
+             ["p4_score", "pad"], lambda: _done("score_pad"), "P4-extract; A7-score; A8-score", E["p4"]),
+            ("P4-BCN-extract", "P4.1 / P4.2 on BCN E2: 4,392 disc-present test images x (square, neutral) x 2 positions + no-change, W + lesion features (GPU)",
+             ["p4_extract", "bcn"], lambda: _done("extract_bcn"), "P4-score (PAD first); budget margin", 1.5),
+            ("P4-BCN-score", "P4.1 / P4.2 on BCN E2 with the frozen A1 / A4 / A7 / T1-T4 heads (5 splits)", ["p4_score", "bcn"], lambda: _done("score_bcn"), "P4-BCN-extract", 1.5),
+            ("P4.3-masked-extract", "DermLIP PanDerm-B masked-view features, PAD E5 clean + inside + outside images (GPU)", ["p4_dlm_extract"], lambda: _done("extract_dlm"),
+             "P4-score; budget margin", 0.4),
+            ("P4.3-masked-score", "DermLIP masked-only arms (with / without within-class LEACE) beside the official and matched whole-image probes", ["p4_dlm_score"],
+             lambda: _done("score_dlm"), "P4.3-masked-extract", 0.3)]
 
 
 def deferred():
-    """Registered items not runnable within the current scope / budget: (id, description, dependency, est. hours)."""
-    return [("P4.1/4.2-BCN", "P4.1 square and P4.2 neutral / no-change controls on BCN E2 (frozen A1 / A4 / A7 / T1-T4 heads)",
-             "cost: ~6,000 disc-present test images x 5 renders, W + lesion features (~3 GPU-h); run only if the budget allows after PAD", 3.5),
-            ("P4.3-masked", "DermLIP masked-only arms (PAD E5)", "new DermLIP masked-view extraction for every PAD E5 image and render (cost item, ~0.5 GPU-h); run only if the budget allows", 0.7)]
+    """Registered items not runnable within the current scope / budget: (id, description, dependency, est. hours).  None at present:
+    the two former deferred items (BCN P4.1 / P4.2; DermLIP masked-only) are plan steps since 2026-12-18 (author: run if affordable)."""
+    return []
+
+
+# ------------------------------------------------------------------ per-dataset P4 setup (pure lookups; renders are made on the fly, never stored)
+def setup(ds):
+    from PIL import Image
+    if ds == "pad":
+        sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import evaluate as P27
+        place = pd.read_pickle(P27.W / "place.pkl"); md = pd.read_csv(P27.W / "table.csv"); M = np.load(P27.W / "masks224.npy"); Mp = {n: M[i] for i, n in enumerate(md.img_id)}
+        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); names = list(d[(d.split == "test") & d.pres.astype(bool)].img_id)
+        return dict(ds=ds, tag="p4", names=names, wkey=lambda n: Path(n).stem + ".png", src=P27.load, place=lambda n, v: place[n][v], M=Mp,
+                    registered=lambda n, xy: P27.render(P27.load(n), xy))
+    if ds == "bcn":
+        sys.path[:0] = [str(ROOT / "scripts/replication/v7l_p1"), str(ROOT / "scripts/replication/p26_panderm"), str(ROOT / "src")]
+        import common as C, location as LOC
+        from wtss.synthetic import presence_vector
+        df = C.load_df(); fo = C.fold_ids(df); Yb = df.binary_label.to_numpy().astype(int); nm = df.image.to_numpy()
+        tab = pd.read_csv(C.FE / "disc_table.csv"); assert (tab.image.to_numpy() == nm).all(); feas = tab.feasible.to_numpy(); u = []
+        for k in range(5):
+            te = C.split_idx(df, fo, f"rs{k}")["test"]; te = te[feas[te]]; u += list(nm[te][presence_vector(nm[te], Yb[te], 0, "test_rev")])
+        names = sorted(set(u)); t = tab.set_index("image"); Mb = dict(np.load(C.W / "masks224.npz"))
+        pl = {"inside": dict(zip(tab.image, zip(tab.ix, tab.iy))), "outside": dict(zip(tab.image, zip(tab.ox, tab.oy)))}
+        return dict(ds=ds, tag="p4b", names=names, wkey=lambda n: n, src=lambda n: np.asarray(Image.open(LOC.IMG / n).convert("RGB")), place=lambda n, v: pl[v][n],
+                    M={n: Mb[n] for n in names}, registered=lambda n, xy: LOC.render(n, xy))
+    raise KeyError(ds)
+
+
+def variant_loader(cfg, var, v):
+    return (lambda n: render_nochange(cfg["src"](n))) if var == "nochange" else (lambda n: VARIANTS[var](cfg["src"](n), cfg["place"](n, v)))
+
+
+def variant_tags(cfg):
+    return [(var, v, f"{cfg['tag']}_{var}_{v}") for var in VARIANTS for v in (POS if var != "nochange" else ("any",))]
 
 
 # ------------------------------------------------------------------ extraction (GPU; after the queue and the exclusive timing)
-def _pad_test_present():
-    d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); t = d[(d.split == "test") & d.pres.astype(bool)]; return list(t.img_id)
-
-
-def p4_extract():
-    R.gate("p4_extract", R.EST_H["p4_extract"])
+def p4_extract(ds="pad"):
+    R.gate("p4_extract", R.EST_H["p4_extract"] if ds == "pad" else 1.5)
     with R.Lock():
         from PIL import Image
-        sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import evaluate as P27
         sys.path[:0] = [str(ROOT / "scripts/replication/final"), str(ROOT / "scripts/replication/v8"), str(ROOT / "scripts/replication/v7l_p1")]
         import pdfeat, v8feats as VF
-        place = pd.read_pickle(P27.W / "place.pkl"); md = pd.read_csv(P27.W / "table.csv"); M = np.load(P27.W / "masks224.npy"); Mp = {n: M[i] for i, n in enumerate(md.img_id)}
-        need = _pad_test_present(); audit = []
-        for var in VARIANTS:
-            for v in (POS if var != "nochange" else ("any",)):
-                out = P4 / "png" / f"{var}_{v}"; out.mkdir(parents=True, exist_ok=True)
-                for n in need:
-                    f = out / f"{Path(n).stem}.png"
-                    if not f.exists():
-                        a = P27.load(n); r = VARIANTS[var](a, place[n][v if v != "any" else "inside"]); tmp = f.with_name(f.stem + ".tmp.png"); Image.fromarray(r).save(tmp); os.replace(tmp, f)
-                for n in need[:60]:                                                   # pixel audit before any score
-                    a = P27.load(n); b = np.asarray(Image.open(out / f"{Path(n).stem}.png").convert("RGB")); ch = (a != b).any(2)
-                    if var == "nochange": audit.append({"variant": var, "position": v, "image": n, "changed_px": int(ch.sum()), "outside_footprint": int(ch.sum())})
-                    else:
-                        fp = footprint(var, a.shape, place[n][v]); audit.append({"variant": var, "position": v, "image": n, "changed_px": int(ch.sum()), "outside_footprint": int((ch & ~fp).sum()),
-                                                                                  "footprint_px": int(fp.sum())})
+        cfg = setup(ds); names = cfg["names"]; audit = []
+        for n in names[:20]:                                                          # the shared geometry reproduces the registered disc renders exactly
+            for v in POS: assert (render_disc(cfg["src"](n), cfg["place"](n, v)) == cfg["registered"](n, cfg["place"](n, v))).all(), ("disc geometry != registered render", ds, n, v)
+        for var, v, tag in variant_tags(cfg):                                         # pixel audit before any feature or score
+            ld = variant_loader(cfg, var, v)
+            for n in names[:60]:
+                a = cfg["src"](n); b = ld(n); ch = (a != b).any(2)
+                fp = np.zeros(ch.shape, bool) if var == "nochange" else footprint(var, a.shape, cfg["place"](n, v))
+                audit.append({"dataset": ds, "variant": var, "position": v, "image": n, "changed_px": int(ch.sum()), "outside_footprint": int((ch & ~fp).sum()), "footprint_px": int(fp.sum())})
         A = pd.DataFrame(audit); assert (A.outside_footprint == 0).all(), "P4 render audit: changes outside the shape footprint"
-        RESX.mkdir(parents=True, exist_ok=True); A.groupby(["variant", "position"]).agg(images=("image", "count"), changed_px=("changed_px", "mean"), outside=("outside_footprint", "sum")).reset_index().to_csv(RESX / "p4_render_audit.csv", index=False)
+        RESX.mkdir(parents=True, exist_ok=True)
+        A.groupby(["dataset", "variant", "position"]).agg(images=("image", "count"), changed_px=("changed_px", "mean"), footprint_px=("footprint_px", "mean"),
+                                                         outside=("outside_footprint", "sum")).reset_index().to_csv(RESX / f"p4_render_audit_{ds}.csv", index=False)
+        P4.mkdir(parents=True, exist_ok=True); pd.DataFrame({"name": names}).to_csv(P4 / f"{cfg['tag']}_names.csv", index=False)
         pdfeat.OUT = P4 / "pd"; pdfeat.OUT.mkdir(parents=True, exist_ok=True); orig = pdfeat.loaders; VF.OUT = P4 / "v8"; VF.OUT.mkdir(parents=True, exist_ok=True)
-        keys = [Path(n).stem + ".png" for n in need]
-        def loaders(name):
-            if name.startswith("p4_"):
-                d_ = P4 / "png" / name[3:]; return keys, (lambda k: np.asarray(Image.open(d_ / k).convert("RGB")))
-            return orig(name)
-        pdfeat.loaders = loaders
-        for var in VARIANTS:
-            for v in (POS if var != "nochange" else ("any",)):
-                tag = f"p4_{var}_{v}"; pdfeat.run(tag); d_ = P4 / "png" / f"{var}_{v}"
-                if not (VF.OUT / f"{tag}_pd_ring.npy").exists():
-                    VF.run(None, "pd", ["masked", "ring"], names=list(need), loader=(lambda n, d_=d_: np.asarray(Image.open(d_ / f"{Path(n).stem}.png").convert("RGB"))), M=Mp, tag=tag)
-        for v in POS:                                                                 # DermLIP PanDerm-B features of the PAD extension renders (P4.3 triplets)
-            if not (PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz").exists():
-                code = (f"import sys; sys.path.insert(0, '{ROOT / 'scripts/replication/final'}'); import locfeat; from pathlib import Path; "
-                        f"locfeat.L = Path('{PRIV / 'padx'}'); locfeat.dl('DermLIP_PanDerm-B', '{v}')")
-                r = subprocess.run([sys.executable, "-c", code], cwd="/workspace/third_party/Derm1M/linear_probe", env={**os.environ, "PYTHONPATH": "../src"})
-                assert r.returncode == 0, "DermLIP extraction of the PAD extension renders failed"
-        tm = []                                                                       # A7 timing: after the official timing (the queue gate), separately from it
-        for views in (["masked"], ["masked", "ring"]):
-            t0 = time.perf_counter(); VF.run(None, "pd", views, names=list(need[:96]), loader=(lambda n: P27.load(n)), M=Mp, tag=f"p4_timing_{'_'.join(views)}_{int(t0)}")
-            tm.append({"views": "+".join(views), "images": len(need[:96]), "s_per_image": (time.perf_counter() - t0) / len(need[:96])})
-        json.dump(tm, open(RESX / "p4_timing.json", "w"), indent=1)
-        (P4 / "extract.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
-        R.status(f"P4 extraction: {len(need)} PAD E5 disc-present test images x (square, neutral) x 2 positions + no-change rendered (audit: 0 changed pixels outside the "
-                 "shape footprint), PanDerm-L W + lesion features; DermLIP PanDerm-B features of the PAD extension renders (private).")
+        keys = [cfg["wkey"](n) for n in names]; byk = dict(zip(keys, names)); lds = {tag: variant_loader(cfg, var, v) for var, v, tag in variant_tags(cfg)}
+        pdfeat.loaders = lambda name: (keys, (lambda k, f=lds[name]: f(byk[k]))) if name in lds else orig(name)
+        for var, v, tag in variant_tags(cfg):
+            pdfeat.run(tag)
+            if not (VF.OUT / f"{tag}_pd_ring.npy").exists(): VF.run(None, "pd", ["masked", "ring"], names=list(names), loader=lds[tag], M=cfg["M"], tag=tag)
+        if ds == "pad":
+            for v in POS:                                                             # DermLIP PanDerm-B features of the PAD extension renders (P4.3 triplets)
+                if not (PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz").exists(): _dl_extract(PRIV / "padx", v)
+            tm = []                                                                   # A7 timing: after the official timing (the queue gate), separately from it
+            for views in (["masked"], ["masked", "ring"]):
+                t0 = time.perf_counter(); VF.run(None, "pd", views, names=list(names[:96]), loader=cfg["src"], M=cfg["M"], tag=f"p4_timing_{'_'.join(views)}_{int(t0)}")
+                tm.append({"views": "+".join(views), "images": len(names[:96]), "s_per_image": (time.perf_counter() - t0) / len(names[:96])})
+            json.dump(tm, open(RESX / "p4_timing.json", "w"), indent=1)
+        (P4 / f"extract_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        R.status(f"P4 extraction ({ds}): {len(names)} disc-present test images x (square, neutral) x 2 positions + no-change, rendered on the fly (geometry == registered "
+                 "disc render; audit: 0 changed pixels outside the shape footprint), PanDerm-L W + lesion features (private).")
+
+
+def _dl_extract(root, set_):
+    """DermLIP PanDerm-B features of root/<set_>/*.png through locfeat.dl (Derm1M's own dataloader / extractor), written to root."""
+    code = (f"import sys; sys.path.insert(0, '{ROOT / 'scripts/replication/final'}'); import locfeat; from pathlib import Path; "
+            f"locfeat.L = Path('{root}'); locfeat.dl('DermLIP_PanDerm-B', '{set_}')")
+    r = subprocess.run([sys.executable, "-c", code], cwd="/workspace/third_party/Derm1M/linear_probe", env={**os.environ, "PYTHONPATH": "../src"})
+    assert r.returncode == 0, f"DermLIP extraction failed: {root} {set_}"
 
 
 def footprint(var, shape, xy):
@@ -128,13 +157,16 @@ def footprint(var, shape, xy):
 
 
 # ------------------------------------------------------------------ scoring helpers
-def _p4w(tag, keys):
-    z = np.load(P4 / "pd" / f"{tag}.npz"); pos = {str(k): i for i, k in enumerate(z["keys"])}; F = z["F"][[pos[str(k)] for k in keys]].astype(np.float64); return [F[:, j] for j in range(4)]
+class VarFeats:
+    """W (4 blocks) and lesion (masked || ring) features of one P4 variant, looked up by image name."""
+    def __init__(self, cfg, tag):
+        z = np.load(P4 / "pd" / f"{tag}.npz"); kp = {str(k): i for i, k in enumerate(z["keys"])}; self.F = z["F"]; self.wi = {n: kp[str(cfg["wkey"](n))] for n in cfg["names"]}
+        self.li = {n: i for i, n in enumerate(pd.read_csv(P4 / f"{cfg['tag']}_names.csv").name)}; assert list(self.li) == list(cfg["names"])
+        self.L = [np.load(P4 / "v8" / f"{tag}_pd_{v}.npy", mmap_mode="r") for v in ("masked", "ring")]
 
+    def w(self, names): F = self.F[[self.wi[n] for n in names]].astype(np.float64); return [F[:, j] for j in range(4)]
 
-def _p4l(tag, names, all_names):
-    pos = {n: i for i, n in enumerate(all_names)}; idx = [pos[n] for n in names]
-    return np.concatenate([np.load(P4 / "v8" / f"{tag}_pd_{v}.npy", mmap_mode="r")[idx].astype(np.float64) for v in ("masked", "ring")], 1)
+    def l(self, names): ix = [self.li[n] for n in names]; return np.concatenate([np.asarray(a[ix], np.float64) for a in self.L], 1)
 
 
 def variant_blocks(Btest, pres, vblocks):
@@ -145,73 +177,106 @@ def variant_blocks(Btest, pres, vblocks):
     return out
 
 
-def _shift_rows(base, p_ref, p_var, y, iv, ref_name):
-    return [{**r, "reference": ref_name} for r in X.sensitivity_rows(p_ref, p_var, y, iv, **base)]
+EXPERIMENT = {"square": "P4.1 unseen artifact (square)", "neutral": "P4.2 neutral occluder", "nochange": "P4.2 no-change render"}
 
 
-def p4_score():
-    R.gate("p4", R.EST_H["p4"])
+def control_rows(base, folds, P, IV):
+    """P[(arm, position, kind)] = per-split probability arrays, kind in disc / clean / square / neutral / nochange; IV[position] = per-split
+    intervened masks.  AUROC per variant; paired differences vs the registered disc and vs clean; clean -> variant shifts; identity check."""
+    import stages as St
+    rows = []
+    for v in POS:
+        Pv = {k: [np.c_[1 - p, p] for p in ps] for k, ps in P.items() if k[1] == v}
+        if not Pv: continue
+        E = St.Ev(folds, Pv); iv = np.concatenate(IV[v]); y = np.concatenate([f[0] for f in folds])
+        for arm in sorted({k[0] for k in Pv}):
+            for var in ("square", "neutral", "nochange"):
+                k = (arm, v, var)
+                if k not in Pv: continue
+                b = {**base, "experiment": EXPERIMENT[var], "arm": arm, "position": v, "variant": var}
+                rows.append({**b, "metric": "auroc", "value": E.pt(k), **{q: X.interval(E.d(k))[q] for q in ("lo95", "hi95")}})
+                for o, nm_ in (("disc", "registered disc"), ("clean", "clean")):
+                    rows.append({**b, "metric": f"auroc difference vs {nm_}", "value": E.pt(k) - E.pt((arm, v, o)), **{q: X.interval(E.d(k) - E.d((arm, v, o)))[q] for q in ("lo95", "hi95", "p")}})
+                pc = np.concatenate(P[(arm, v, "clean")]); pv = np.concatenate(P[k])
+                rows += [{**r, "reference": "clean"} for r in X.sensitivity_rows(pc, pv, y, iv, **b, metric="shift")]
+                if var == "nochange": rows.append({**b, "metric": "max |p(no-change) - p(clean)| on intervened images", "value": float(np.abs(pv - pc)[iv].max())})
+    return rows
+
+
+def frozen_controls(ds, a7, a8):
+    """P4.1 / P4.2 rows for one dataset: the frozen A1 / A4 / A7 heads (5 blocks) and T1-T4 heads (W), each asserted to reproduce its scored
+    test predictions, applied to the variant renders of the disc-present reversed-test rows of every split."""
+    import data as Dt, stages as St, ablate
+    VFm = Dt.cpu_leace(); from probe import BlockProbe
+    cfg = setup(ds); FV = {(var, v): VarFeats(cfg, tag) for var, v, tag in variant_tags(cfg)}; base = {"mark": "*", "dataset": ds}; rows = []
+    saved7 = St.accepted_reference_predictions(ds); D, _ = Dt.LOC[ds](); P, IV, folds, skip = {}, {v: [] for v in POS}, None, {}
+    for v in POS:
+        fl = []
+        for s, S in enumerate(D[v]):
+            B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; pres = np.asarray(S["pres_test"], bool); ids = np.asarray(S["test_ids"]).astype(str); pn = list(ids[pres])
+            c7 = next(c for c in a7["choices"] if c["dataset"] == ds and c["position"] == v and c["split"] == S["split"]); heads = {}
+            if c7["A7"] is not None: heads["A7"] = X.A7(c7["A7"]["alpha"], c7["A7"]["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr])
+            else: skip[("A7", v)] = "stopped in development"
+            for arm in ("A1", "A4"):
+                if saved7.get(arm) is None: skip[(arm, v)] = "reference not accepted"; continue
+                a_, c_ = Dt.locked(ds, arm, v)[0][s]; heads[arm] = ablate.Arm(arm, a_, c_).fit([b[tr] for b in B], yy[tr], A[tr])
+            Bt = [b[ix["test"]] for b in B]; Bc = [b[ix["clean"]] for b in B]
+            for arm, h in heads.items():
+                pdisc = h.predict_proba(Bt)[:, 1]; ref = saved7.get(arm)
+                if ref is None or not ((ref.split == S["split"]) & (ref.position == v)).any(): skip[(arm, v)] = "no saved scored predictions"; continue
+                q = ref[(ref.split == S["split"]) & (ref.position == v) & (ref.test == "reversed")].set_index("image").loc[ids].p1.to_numpy()
+                assert np.abs(pdisc - q).max() < 1e-9, ("P4 head != scored head", ds, arm, v, S["split"], float(np.abs(pdisc - q).max()))
+                P.setdefault((arm, v, "disc"), []).append(pdisc); P.setdefault((arm, v, "clean"), []).append(h.predict_proba(Bc)[:, 1])
+                for var in ("square", "neutral", "nochange"):
+                    f = FV[(var, v if var != "nochange" else "any")]; P.setdefault((arm, v, var), []).append(h.predict_proba(variant_blocks(Bt, pres, f.w(pn) + [f.l(pn)]))[:, 1])
+            IV[v].append(pres); fl.append((S["y_test"], S["groups_test"]))
+        folds = folds or fl
+    n_split = len(folds); P = {k: p for k, p in P.items() if len(p) == n_split}           # an arm missing in any split is reported unavailable, not partially
+    for (arm, v), why in skip.items(): rows.append({**base, "experiment": "P4.1/P4.2", "arm": arm, "position": v, "status": f"unavailable ({why})"})
+    rows += control_rows(base, folds, P, IV)
+    C8 = {(c["split"], c["arm"]): c for c in a8["choices"] if c.get("dataset") == ds and "arm" in c}; P8, IV8, f8 = {}, {v: [] for v in POS}, []
+    r8f = PRIV / f"a8_predictions_{ds}.csv.gz"; r8 = pd.read_csv(r8f, dtype={"image": str, "split": str}) if r8f.exists() else None
+    for S8 in St.a8_sets(ds):
+        ids8 = np.asarray(S8["test"]["clean"][3]).astype(str)
+        for arm in ("T1", "T2", "T3", "T4"):
+            c = C8.get((S8["split"], arm))
+            if c is None or c.get("status") != "ok": skip[(arm, "both")] = "A8 arm stopped or not frozen"; continue
+            h, tf, _ = St.fit8(arm, S8, c["C"], c["lambda"]); mf = X.material_failure(h)
+            if mf: skip[(arm, "both")] = f"stopped at scoring: {mf}"; continue
+            for v in POS:
+                pres = S8["test"][v][4]; pn = list(ids8[pres]); pdisc = h.predict_proba(tf(S8["test"][v][0]))[:, 1]
+                if r8 is not None:
+                    q = r8[(r8.split == S8["split"]) & (r8.arm == arm) & (r8.position == v)].set_index("image").loc[ids8].p1.to_numpy()
+                    assert np.abs(q - pdisc).max() < 1e-9, ("P4 A8 head != scored head", ds, arm, v, S8["split"])
+                P8.setdefault((arm, v, "disc"), []).append(pdisc); P8.setdefault((arm, v, "clean"), []).append(h.predict_proba(tf(S8["test"]["clean"][0]))[:, 1])
+                for var in ("square", "neutral", "nochange"):
+                    f = FV[(var, v if var != "nochange" else "any")]; P8.setdefault((arm, v, var), []).append(h.predict_proba(tf(variant_blocks(S8["test"][v][0], pres, f.w(pn))))[:, 1])
+        for v in POS: IV8[v].append(S8["test"][v][4])
+        f8.append((S8["test"]["clean"][1], S8["test"]["clean"][2]))
+    P8 = {k: p for k, p in P8.items() if len(p) == len(f8) and k[0] not in {a for a, _ in skip if _ == "both"}}
+    for (arm, v), why in skip.items():
+        if v == "both": rows.append({**base, "experiment": "P4.1/P4.2", "arm": arm, "status": f"unavailable ({why})"})
+    return rows + control_rows(base, f8, P8, IV8)
+
+
+def p4_score(ds="pad"):
+    R.gate("p4", R.EST_H["p4"] if ds == "pad" else 1.5)
     with R.Lock():
-        import data as Dt, stages as St, ablate, boot
+        import data as Dt
         VFm = Dt.cpu_leace(); from probe import BlockProbe
         a7 = R.frozen("a7"); a8 = R.frozen("a8")
         if a7 is None or a8 is None: sys.exit("refused: P4 needs the frozen A7 and A8 choices")
-        if not (P4 / "extract.done").exists(): sys.exit("refused: P4 renders / features missing (p4_extract)")
-        mk = R.Marker(R.marker_key("p4", "pad", "all", "all", {"a7": a7, "a8": a8, "renders": (P4 / "extract.done").read_text()}))   # one-time P4 score
-        if mk.begin({"study": "p4"}) == "resume": print("resuming an interrupted P4 score (same frozen inputs)", flush=True)
-        need = _pad_test_present(); keys = [Path(n).stem + ".png" for n in need]; rows = []; D, _ = Dt.pad_e5(); saved7 = St.accepted_reference_predictions("pad")
-        base0 = {"mark": "*", "dataset": "pad"}
-        # ---------------- P4.1 / P4.2 with A1 / A4 / A7 (5-block heads) and T1-T4 (W heads)
-        for v in POS:
-            S = D[v][0]; B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; te = ix["test"]; pres = np.asarray(S["pres_test"], bool); y = S["y_test"]
-            assert list(np.asarray(S["test_ids"])[pres]) == need, "P4 rows != disc-present reversed-test rows"
-            heads = {}
-            c7 = next(c for c in a7["choices"] if c["dataset"] == "pad" and c["position"] == v)
-            heads["A7"] = X.A7(c7["A7"]["alpha"], c7["A7"]["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr])
-            for arm in ("A1", "A4"):
-                if saved7.get(arm) is None: rows.append({**base0, "experiment": "P4.1/P4.2", "arm": arm, "position": v, "status": "unavailable (reference not accepted)"}); continue
-                a_, c_ = Dt.locked("pad", arm, v)[0][0]; heads[arm] = ablate.Arm(arm, a_, c_).fit([b[tr] for b in B], yy[tr], A[tr])
-            Bt = [b[te] for b in B]; Bc = [b[ix["clean"]] for b in B]
-            for arm, h in heads.items():                                               # the head is the frozen one: it reproduces its saved test predictions
-                ref = saved7[arm]; ref = ref[(ref.position == v) & (ref.test == "reversed")].set_index("image").loc[np.asarray(S["test_ids"]).astype(str)].p1.to_numpy()
-                dev = float(np.abs(h.predict_proba(Bt)[:, 1] - ref).max()); assert dev < 1e-9, ("P4 head != scored head", arm, v, dev)
-            for var in ("square", "neutral", "nochange"):
-                tag = f"p4_{var}_{v if var != 'nochange' else 'any'}"; Wv = _p4w(tag, keys); Lv = _p4l(tag, need, need); Bv = variant_blocks(Bt, pres, Wv + [Lv])
-                for arm, h in heads.items():
-                    pv = h.predict_proba(Bv)[:, 1]; pd_ = h.predict_proba(Bt)[:, 1]; pc = h.predict_proba(Bc)[:, 1]; b = {**base0, "experiment": {"square": "P4.1 unseen artifact (square)", "neutral": "P4.2 neutral occluder", "nochange": "P4.2 no-change render"}[var], "arm": arm, "position": v, "variant": var}
-                    E = St.Ev([(y, S["groups_test"])], {("v",): [np.c_[1 - pv, pv]], ("d",): [np.c_[1 - pd_, pd_]], ("c",): [np.c_[1 - pc, pc]]})
-                    rows.append({**b, "metric": "auroc", "value": E.pt(("v",)), **{k: X.interval(E.d(("v",)))[k] for k in ("lo95", "hi95")}})
-                    for o, nm_ in ((("d",), "registered disc"), (("c",), "clean")):
-                        rows.append({**b, "metric": f"auroc difference vs {nm_}", "value": E.pt(("v",)) - E.pt(o), **{k: X.interval(E.d(("v",)) - E.d(o))[k] for k in ("lo95", "hi95", "p")}})
-                    rows += _shift_rows({**b, "metric": "shift"}, pc, pv, y, pres, "clean")
-                    if var == "nochange": rows.append({**b, "metric": "max |p(no-change) - p(clean)| on intervened images", "value": float(np.abs(pv - pc)[pres].max())})
-        sets = St.a8_sets("pad"); S8 = sets[0]; C8 = {c["arm"]: c for c in a8["choices"] if c.get("dataset") == "pad"}; ref8 = PRIV / "a8_predictions_pad.csv.gz"
-        r8 = pd.read_csv(ref8, dtype={"image": str}) if ref8.exists() else None
-        pres8 = S8["test"]["inside"][4]; y8 = S8["test"]["clean"][1]; ids8 = np.asarray(S8["test"]["clean"][3]).astype(str); assert list(ids8[pres8]) == need
-        for arm in ("T1", "T2", "T3", "T4"):
-            c = C8.get(arm)
-            if c is None or c.get("status") != "ok": rows.append({**base0, "experiment": "P4.1/P4.2", "arm": arm, "status": "unavailable (A8 arm stopped or not frozen)"}); continue
-            h, tf, _ = St.fit8(arm, S8, c["C"], c["lambda"]); mf = X.material_failure(h)
-            if mf: rows.append({**base0, "experiment": "P4.1/P4.2", "arm": arm, "status": f"stopped: {mf}"}); continue
-            for v in POS:
-                pd_ = h.predict_proba(tf(S8["test"][v][0]))[:, 1]
-                if r8 is not None:
-                    q = r8[(r8.arm == arm) & (r8.position == v)].set_index("image").loc[ids8].p1.to_numpy(); assert np.abs(q - pd_).max() < 1e-9, ("P4 A8 head != scored head", arm, v)
-                pc = h.predict_proba(tf(S8["test"]["clean"][0]))[:, 1]
-                for var in ("square", "neutral", "nochange"):
-                    Wv = _p4w(f"p4_{var}_{v if var != 'nochange' else 'any'}", keys); pv = h.predict_proba(tf(variant_blocks(S8["test"][v][0], pres8, Wv)))[:, 1]
-                    b = {**base0, "experiment": {"square": "P4.1 unseen artifact (square)", "neutral": "P4.2 neutral occluder", "nochange": "P4.2 no-change render"}[var], "arm": arm, "position": v, "variant": var}
-                    E = St.Ev([(y8, S8["test"]["clean"][2])], {("v",): [np.c_[1 - pv, pv]], ("d",): [np.c_[1 - pd_, pd_]], ("c",): [np.c_[1 - pc, pc]]})
-                    rows.append({**b, "metric": "auroc", "value": E.pt(("v",)), **{k: X.interval(E.d(("v",)))[k] for k in ("lo95", "hi95")}})
-                    for o, nm_ in ((("d",), "registered disc"), (("c",), "clean")):
-                        rows.append({**b, "metric": f"auroc difference vs {nm_}", "value": E.pt(("v",)) - E.pt(o), **{k: X.interval(E.d(("v",)) - E.d(o))[k] for k in ("lo95", "hi95", "p")}})
-                    rows += _shift_rows({**b, "metric": "shift"}, pc, pv, y8, pres8, "clean")
-        rows += dermlip_transfer(D, S8)
-        rows += label_sensitivity(D, S8, a7, VFm, BlockProbe)
-        rows += a7_timing()
-        pd.DataFrame(rows).to_csv(RESX / "p4_results.csv", index=False); (P4 / "score.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
-        mk.finish({"study": "p4", "rows": len(rows)})
-        R.status(f"P4 scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_results.csv.")
+        if not (P4 / f"extract_{ds}.done").exists(): sys.exit(f"refused: P4 renders / features missing (p4_extract {ds})")
+        mk = R.Marker(R.marker_key("p4", ds, "all", "all", {"a7": a7, "a8": a8, "renders": (P4 / f"extract_{ds}.done").read_text()}))   # one-time P4 score
+        if mk.begin({"study": f"p4_{ds}"}) == "resume": print("resuming an interrupted P4 score (same frozen inputs)", flush=True)
+        rows = frozen_controls(ds, a7, a8)
+        if ds == "pad":
+            import stages as St
+            D, _ = Dt.pad_e5(); S8 = St.a8_sets("pad")[0]
+            rows += dermlip_transfer(D, S8); rows += label_sensitivity(D, S8, a7, VFm, BlockProbe); rows += a7_timing()
+        out = RESX / ("p4_results.csv" if ds == "pad" else f"p4_results_{ds}.csv"); pd.DataFrame(rows).to_csv(out, index=False)
+        (P4 / f"score_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": f"p4_{ds}", "rows": len(rows)})
+        R.status(f"P4 scored (*) on {ds}: {len(rows)} rows in {out.relative_to(ROOT)}.")
 
 
 # ------------------------------------------------------------------ P4.3 DermLIP transfer (PAD E5)
@@ -219,34 +284,86 @@ def _dl(set_, keys, root=Path("/workspace/data/final/loc")):
     z = np.load(root / f"feat_DermLIP_PanDerm-B_{set_}.npz"); pos = {str(k): i for i, k in enumerate(z["keys"])}; return np.asarray(z["X"][[pos[str(k)] for k in keys]], np.float64)
 
 
-def dermlip_transfer(D, S8):
-    import data as Dt, stages as St
-    VFm = Dt.cpu_leace(); from probe import BlockProbe
+def probe_select(Xtr, ytr, Xva, yva, A=None, erase=False):
+    """One-block probe (BlockProbe, as the registered heads), C on validation AUROC under the author's grid-failure rule; optional
+    within-class LEACE over the eligible training flags.  Returns (predict(X) or None, report)."""
+    import data as Dt; VFm = Dt.cpu_leace(); from probe import BlockProbe
     from sklearn.metrics import roc_auc_score
-    d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); st = np.array([Path(n).stem + ".png" for n in d.img_id]); pres = d.pres.to_numpy().astype(bool); y = d.mal.to_numpy().astype(int)
-    idx = {s: np.flatnonzero((d.split == s).to_numpy()) for s in ("train", "val", "test")}; te = idx["test"]; rows = []; base = {"mark": "*", "experiment": "P4.3 DermLIP transfer", "dataset": "pad"}
+    f = VFm.leace_map(Xtr, ytr, A) if (erase and A is not None and VFm.eligible(A, ytr)) else None; t = (lambda Z: f(Z).astype(np.float64)) if f else (lambda Z: Z)
+    sc, fails, ms = {}, {}, {}
+    for c in (0.3, 1.0, 3.0, 10.0, 30.0):
+        m = BlockProbe([1.0], c, maxiter=500, device="cpu").fit([t(Xtr)], ytr); sc[(0.0, c)] = roc_auc_score(yva, m.predict_proba([t(Xva)])[:, 1]); ms[c] = X.fit_message(m)["message"]
+        if X.material_failure(m): fails[(0.0, c)] = f"{X.material_failure(m)} | {ms[c]}"
+    k, st, guard = X.guarded_select(sc, fails); rep = {"grid": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": st,
+                                                        "failed": json.dumps({str(q[1]): r for q, r in fails.items()}), "erased": bool(f)}
+    if k is None: return None, rep
+    m = BlockProbe([1.0], k[1], maxiter=500, device="cpu").fit([t(Xtr)], ytr)
+    if X.material_failure(m): return None, {**rep, "status": f"stopped at scoring: {X.material_failure(m)}"}
+    return (lambda Z: m.predict_proba([t(Z)])[:, 1]), {**rep, "C": k[1]}
+
+
+def _e5():
+    d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); st = np.array([Path(n).stem + ".png" for n in d.img_id])
+    idx = {s: np.flatnonzero((d.split == s).to_numpy()) for s in ("train", "val", "test")}
+    return d, st, d.pres.to_numpy().astype(bool), d.mal.to_numpy().astype(int), idx
+
+
+def dl_arms(root, label, rows, base):
+    """Per position: predictions of the whole-image (root = loc) or masked-only (root = masked features) DermLIP probe, with and without
+    within-class LEACE (presence flag of the correlated training environment), selected on that position's validation environment."""
+    d, st, pres, y, idx = _e5(); Xc = _dl("clean", st, root); preds = {}
+    def env(r, v):
+        o = Xc[r].copy(); pr = pres[r]
+        if pr.any(): o[pr] = _dl(v, st[r][pr], root)
+        return o
+    for v in POS:
+        tr, va, te = idx["train"], idx["val"], idx["test"]
+        for erase in (False, True):
+            name = label + (" + within-class LEACE" if erase else "")
+            f, rep = probe_select(env(tr, v), y[tr], env(va, v), y[va], pres[tr][:, None].astype(int), erase)
+            rows.append({**base, "arm": name, "position": v, "metric": "selection", "value": rep.get("C"), **{k: rep[k] for k in ("grid", "status", "failed", "erased")}})
+            if f is not None: preds[(name, v, "reversed")] = f(env(te, v)); preds[(name, v, "clean")] = f(Xc[te])
+    return preds
+
+
+def official_probe():
+    d, st, pres, y, idx = _e5(); te = idx["test"]; out = {}
+    for v in POS:
+        for w in TESTS4:
+            q = pd.read_csv(Path("/workspace/data/final/loc") / f"probe_DermLIP_PanDerm-B_{v}_{w}.csv").set_index("image").loc[st[te]]; out[("official probe", v, w)] = q.p1.to_numpy()
+    return out
+
+
+TESTS4 = ("reversed", "clean")
+
+
+def dl_rows(base, preds, pairs):
+    import stages as St
+    d, st, pres, y, idx = _e5(); te = idx["test"]; folds = [(y[te], d.patient_id.to_numpy()[te])]; rows = []
+    E = St.Ev(folds, {k: [np.c_[1 - p, p]] for k, p in preds.items()})
+    for k in preds: rows.append({**base, "arm": k[0], "position": k[1], "variant": k[2], "metric": "auroc", "value": E.pt(k), **{q: X.interval(E.d(k))[q] for q in ("lo95", "hi95")}})
+    for a, b in pairs:
+        for v in POS:
+            for w in TESTS4:
+                if (a, v, w) in preds and (b, v, w) in preds:
+                    rows.append({**base, "arm": f"{a} - {b}", "position": v, "variant": w, "metric": "auroc difference", "value": E.pt((a, v, w)) - E.pt((b, v, w)),
+                                 **{q: X.interval(E.d((a, v, w)) - E.d((b, v, w)))[q] for q in ("lo95", "hi95", "p")}})
+                else: rows.append({**base, "arm": f"{a} - {b}", "position": v, "variant": w, "status": "unavailable (an arm stopped)"})
+    return rows
+
+
+def dermlip_transfer(D, S8):
+    """P4.3 (PAD E5, DermLIP PanDerm-B): official probe (saved), matched whole-image probe with / without within-class LEACE, triplet
+    augmentation with / without the A8 penalty.  Selections on validation under the author's grid-failure rule."""
+    from sklearn.metrics import roc_auc_score
+    d, st, pres, y, idx = _e5(); te = idx["test"]; rows = []; base = {"mark": "*", "experiment": "P4.3 DermLIP transfer", "dataset": "pad"}
     Xc = _dl("clean", st); folds = [(y[te], d.patient_id.to_numpy()[te])]
     def env(rows_, v):
         o = Xc[rows_].copy(); pr = pres[rows_]
         if pr.any(): o[pr] = _dl(v, st[rows_][pr])
         return o
-    for v in POS:
-        Xtr, Xva, Xte = env(idx["train"], v), env(idx["val"], v), env(te, v); Xcl = Xc[te]; A = pres[idx["train"]][:, None].astype(int); preds = {}
-        for w, f in (("reversed", f"probe_DermLIP_PanDerm-B_{v}_reversed.csv"), ("clean", f"probe_DermLIP_PanDerm-B_{v}_clean.csv")):
-            q = pd.read_csv(Path("/workspace/data/final/loc") / f); q = q.set_index(q.columns[0]).loc[st[te]] if q.columns[0] != "image" else q.set_index("image").loc[st[te]]
-            preds[("official probe", w)] = q.p1.to_numpy()
-        for name, erase in (("matched whole-image probe", False), ("matched whole-image probe + within-class LEACE", True)):
-            f = VFm.leace_map(Xtr, y[idx["train"]], A) if (erase and VFm.eligible(A, y[idx["train"]])) else None; t = (lambda Z: f(Z).astype(np.float64)) if f else (lambda Z: Z)
-            sc = {c: roc_auc_score(y[idx["val"]], BlockProbe([1.0], c, maxiter=500, device="cpu").fit([t(Xtr)], y[idx["train"]]).predict_proba([t(Xva)])[:, 1]) for c in St.CS}
-            c = min(k for k, s in sc.items() if s == max(sc.values())); m = BlockProbe([1.0], c, maxiter=500, device="cpu").fit([t(Xtr)], y[idx["train"]])
-            preds[(name, "reversed")] = m.predict_proba([t(Xte)])[:, 1]; preds[(name, "clean")] = m.predict_proba([t(Xcl)])[:, 1]
-            rows.append({**base, "arm": name, "position": v, "metric": "selected C (validation AUROC)", "value": c})
-        P = {(k[0], v, k[1]): [np.c_[1 - p, p]] for k, p in preds.items()}; E = St.Ev(folds, P)
-        for k in P: rows.append({**base, "arm": k[0], "position": v, "variant": k[2], "metric": "auroc", "value": E.pt(k), **{q: X.interval(E.d(k))[q] for q in ("lo95", "hi95")}})
-        for a in ("matched whole-image probe", "matched whole-image probe + within-class LEACE"):
-            for w in ("reversed", "clean"):
-                rows.append({**base, "arm": f"{a} - official probe", "position": v, "variant": w, "metric": "auroc difference", "value": E.pt((a, v, w)) - E.pt(("official probe", v, w)),
-                             **{q: X.interval(E.d((a, v, w)) - E.d(("official probe", v, w)))[q] for q in ("lo95", "hi95", "p")}})
+    preds = {**official_probe(), **dl_arms(Path("/workspace/data/final/loc"), "matched whole-image probe", rows, base)}
+    rows += dl_rows(base, preds, [("matched whole-image probe", "official probe"), ("matched whole-image probe + within-class LEACE", "official probe")])
     if not all((PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz").exists() for v in POS):
         return rows + [{**base, "arm": "triplet augmentation (+/- A8 penalty)", "status": "deferred: DermLIP features of the PAD extension renders missing (P4-extract)"}]
     # triplets on DermLIP features: every training original clean / inside / outside (registered renders for disc-present, extension renders otherwise)
@@ -262,8 +379,8 @@ def dermlip_transfer(D, S8):
                 h = X.PairHead(c, l).fit(Bt, yt, orig, var); mf = X.material_failure(h)
                 if mf: fails[(l, c)] = f"{mf} | {h.message}"
                 sc[(l, c)] = np.mean([roc_auc_score(y[idx["val"]], h.predict_proba([val[v]])[:, 1]) for v in POS])
-        k, st, guard = X.guarded_select(sc, fails)                                     # author's grid-failure rule
-        rows.append({**base, "arm": name, "metric": "grid", "value": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": st, "failed": json.dumps({str(q): r for q, r in fails.items()})})
+        k, gst, guard = X.guarded_select(sc, fails)                                    # author's grid-failure rule
+        rows.append({**base, "arm": name, "metric": "grid", "value": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": gst, "failed": json.dumps({str(q): r for q, r in fails.items()})})
         if k is None: continue
         h = X.PairHead(k[1], k[0]).fit(Bt, yt, orig, var); rows.append({**base, "arm": name, "metric": "selected (lambda, C)", "value": str(k)})
         if X.material_failure(h): rows.append({**base, "arm": name, "status": f"stopped at scoring: {X.material_failure(h)}"}); continue
@@ -358,3 +475,43 @@ def a7_timing(need=None):
     if not f.exists(): return [{"mark": "*", "experiment": "A7 timing", "status": "not measured yet (p4_extract)"}]
     return [{"mark": "*", "experiment": "A7 timing", "arm": "A7 (masked only)" if r["views"] == "masked" else "A1-A6 lesion block (masked + ring)", "metric": "s per image (lesion features)",
              "value": r["s_per_image"], "n": r["images"]} for r in json.load(open(f))]
+
+
+# ------------------------------------------------------------------ P4.3 masked-only DermLIP arms (PAD E5; formerly deferred cost item)
+DLM = P4 / "dlm"
+
+
+def p4_dlm_extract():
+    """Masked views (armv3.mask_image: the lesion mask resized to the image, background = MEAN_RGB, as the PanDerm-L masked view) of every
+    PAD E5 clean image and registered inside / outside render, then DermLIP PanDerm-B features via locfeat.dl.  Private."""
+    R.gate("p4_extract", 0.4)
+    with R.Lock():
+        from PIL import Image
+        sys.path[:0] = [str(ROOT / "scripts/replication/arm_v3"), str(ROOT / "src"), str(ROOT / "scripts/replication/p27_padufes")]
+        import armv3, evaluate as P27
+        md = pd.read_csv(P27.W / "table.csv"); M = np.load(P27.W / "masks224.npy"); Mp = {Path(n).stem: M[i] for i, n in enumerate(md.img_id)}; n_img = {}
+        for set_ in ("clean",) + POS:
+            src = Path("/workspace/data/final/loc") / set_; out = DLM / set_; out.mkdir(parents=True, exist_ok=True); fl = sorted(src.glob("*.png")); n_img[set_] = len(fl)
+            for f in fl:
+                g = out / f.name
+                if not g.exists():
+                    a = np.asarray(Image.open(f).convert("RGB")); tmp = g.with_name(g.stem + ".tmp.png"); Image.fromarray(armv3.mask_image(a, Mp[f.stem])).save(tmp); os.replace(tmp, g)
+            if not (DLM / f"feat_DermLIP_PanDerm-B_{set_}.npz").exists(): _dl_extract(DLM, set_)
+        (P4 / "extract_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        R.status(f"P4.3 masked-only DermLIP extraction: masked views of {n_img} PAD E5 images (clean / inside / outside), DermLIP PanDerm-B features (private).")
+
+
+def p4_dlm_score():
+    R.gate("p4", 0.3)
+    with R.Lock():
+        if not (P4 / "extract_dlm.done").exists(): sys.exit("refused: masked DermLIP features missing (p4_dlm_extract)")
+        mk = R.Marker(R.marker_key("p4", "pad", "dlm", "all", {"features": (P4 / "extract_dlm.done").read_text(), "protocol": R.proto_hash()}))   # one-time score
+        if mk.begin({"study": "p4_dlm"}) == "resume": print("resuming an interrupted masked-DermLIP score", flush=True)
+        rows = []; base = {"mark": "*", "experiment": "P4.3 DermLIP masked-only", "dataset": "pad"}
+        preds = {**official_probe(), **dl_arms(Path("/workspace/data/final/loc"), "matched whole-image probe", rows, base), **dl_arms(DLM, "masked-only probe", rows, base)}
+        rows += dl_rows(base, preds, [("masked-only probe", "official probe"), ("masked-only probe + within-class LEACE", "official probe"),
+                                      ("masked-only probe", "matched whole-image probe"), ("masked-only probe + within-class LEACE", "matched whole-image probe + within-class LEACE"),
+                                      ("masked-only probe + within-class LEACE", "masked-only probe")])
+        pd.DataFrame(rows).to_csv(RESX / "p4_dermlip_masked.csv", index=False)
+        (P4 / "score_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": "p4_dlm", "rows": len(rows)})
+        R.status(f"P4.3 masked-only DermLIP scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv.")

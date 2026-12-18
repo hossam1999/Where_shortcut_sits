@@ -50,3 +50,18 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 ## 2026-12-18 10:24 UTC — author's grid-failure rule (more-than-half guard) implemented, tested and pushed before development
 - The 10:17 a7_dev run (started before the decision) was stopped at ~10:20 with nothing written. Development restarts from scratch under the rule.
 - P4 scoring now has its one-time marker. 70 tests passed.
+- 2026-12-18 10:27 — PAD B2 development choices written (validation rows only; B1 parity with am. 15 verified for 4 methods x 5 folds). Not yet frozen.
+
+## 2026-12-18 10:35 UTC — the two formerly deferred P4 items are now registered plan steps (author: run if affordable)
+- Affordable: about US$12.9 spent of 25. Registered remainder ≈ 16 h ≈ US$3.0; these two add ≈ 3.7 h ≈ US$0.7.
+- **P4.1 / P4.2 on BCN E2** (`p4_extract bcn`, `p4_score bcn`):
+  - 4,392 disc-present reversed-test images (union of rs0–rs4).
+  - Square, neutral-disc and no-change variants are rendered on the fly; no images are stored.
+  - The shared geometry is asserted to reproduce the registered BCN disc renders exactly. A pixel audit runs before any feature.
+  - Frozen A1 / A4 / A7 and T1–T4 heads; each must reproduce its scored test predictions (|Δp| < 1e-9).
+- **P4.3 masked-only DermLIP arms** (`p4_dlm_extract`, `p4_dlm_score`):
+  - Masked views (the PanDerm-L masked-view function) of every PAD E5 clean image and registered render, then DermLIP PanDerm-B features through locfeat.dl.
+  - Probe with and without within-class LEACE, beside the official and the matched whole-image probes.
+- Every P4 score now has a one-time marker (PAD, BCN, masked DermLIP). Every P4 reselection follows the author's grid-failure rule.
+- Read-only smoke check on real data (no features, no scores): the shared geometry equals the registered renders for PAD (169 images) and BCN (4,392 images). 71 tests passed.
+- PROTOCOL.md is left unchanged after development started: an edit would invalidate the development choices against the protocol hash.
