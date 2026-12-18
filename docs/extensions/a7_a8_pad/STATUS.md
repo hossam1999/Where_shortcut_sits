@@ -200,3 +200,12 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
   - `p4.regen_evlog` recomputes them from the saved predictions without any fit.
   - No P4 score exists yet; no score changes.
   - Test added; full suite: 107 passed.
+- 2026-12-18 17:59 — P4 mask-overlap audit, BCN (label-free; no P4 score exists):
+  - **Scope:** 12,131 feasible images × 2 positions × 2 shapes (disc / neutral disc share one footprint).
+  - **Result:** 0 violations of inside ≥ 0.95 / outside ≤ 0.02, on the 224 grid and at native resolution. The registered box fraction passes everywhere.
+  - **Inside minimum:** disc 0.982 (native 0.985); square 0.977 (native 0.982).
+  - **Outside maximum:** disc 0.000 (native 0.0013); square 0.0052 (native 0.0053).
+  - **Boundary share** (footprint pixels within 2 px of the lesion edge): mean ≤ 0.04 %, maximum 7.9 %.
+  - **Image edge:** 740 outside discs and 14 inside discs touch the image edge, with no clipping.
+  - Together with PAD (0 violations), no deviation arises. The cohort is unchanged.
+  - Aggregate files: `p4_overlap_audit_{pad,bcn}.csv`.
