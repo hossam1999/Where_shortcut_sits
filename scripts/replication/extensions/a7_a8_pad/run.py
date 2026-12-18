@@ -25,7 +25,11 @@ LOG = Path("/workspace/logs/final.log"); STATUS = ROOT / "docs/extensions/a7_a8_
 CAP, RATE, T0 = 25.0, 0.1865, 1797341493
 QUEUE_PATTERNS = ("/workspace/orch/", "scripts/replication/final/", "linear_eval.py", "abl12.py", "p1pd.py", "effeat.py", "effic.py", "e8.py",
                   "cbdrerun.py", "ham16.py", "a3feat.py", "pdfeat.py", "dlsame.py", "d7.py", "ablate.py", "a3.py", "padgroup.py")
-SENTINELS = ("AFTER_DONE", "LANE_G_DONE", "CBD_DONE", "HAM16_DONE", "AM12_DONE", "D7_DONE", "PADSTAR_DONE")
+SENTINELS = ("AFTER_DONE", "LANE_G_DONE", "CBD_DONE", "HAM16_DONE", "AM12_DONE", "AM12B_DONE", "EFF_BCN_FIX_DONE", "D7_DONE", "PADSTAR_DONE")
+# AM12_DONE was logged although the first BCN am. 12 run failed: completion also requires these success lines and validated outputs
+REQUIRED_OK = ("abl12 bcn2 exit 0", "effic bcn2 exit 0", "effic perf2 exit 0", "effeat cost exit 0", "a3 loc_ham_am16 (3) exit 0", "ablate ham_am16 exit 0", "a3 loc_cbdebug3 exit 0")
+REQUIRED_FILES = ("results/final/ablation_rows/bcn_am12.csv", "results/final/ablation_rows/pad_am12.csv", "results/final/complete_rows/loc_ham_am16.csv",
+                  "results/final/ablation_rows/ham_am16.csv", "results/final/complete_rows/loc_cbdebug.csv")
 # hours of machine time per stage, from observed throughput on this rental (refined in the manifest as stages run); includes reporting
 EST_H = {"b2": 0.5, "a7": 1.0, "a8_pad_extract": 0.3, "a8": 4.0, "report": 0.5, "p3": 3.0}
 
@@ -39,7 +43,17 @@ def budget_ok(stage_hours, now=None, cap=CAP):
     s = spend(now); c = stage_hours * RATE; return s + c + max(1.0, 0.15 * c) <= cap, {"spend": round(s, 2), "stage_cost": round(c, 2), "margin": round(max(1.0, 0.15 * c), 2), "cap": cap}
 
 
-def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid()):
+def _cwd(pid):
+    """Current and launch directory of a process (orchestrators cd into the main checkout after starting in /workspace/orch)."""
+    out = []
+    try: out.append(os.readlink(f"/proc/{pid}/cwd"))
+    except OSError: pass
+    try: out += [e[4:].decode() for e in open(f"/proc/{pid}/environ", "rb").read().split(b"\0") if e.startswith(b"PWD=")]
+    except OSError: pass
+    return " ".join(out)
+
+
+def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid(), files_root="/workspace/Where_shortcut_sits", cwd_of=_cwd):
     """Reasons the original program is not verifiably finished (empty list = finished)."""
     out = []
     if ps_text is None: ps_text = subprocess.run(["ps", "-eo", "pid=,args="], capture_output=True, text=True).stdout
@@ -47,9 +61,17 @@ def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid()):
         pid, _, args = line.strip().partition(" ")
         if not pid.isdigit() or int(pid) == me or "extensions/a7_a8_pad" in args or "shell-snapshots" in args: continue   # own runner; agent tool shells (their real children are listed themselves)
         if any(p in args for p in QUEUE_PATTERNS) and ("python" in args or "bash" in args): out.append(f"worker running: {pid} {args[:90]}")
+        elif "bash" in args and ".sh" in args and any(d in cwd_of(int(pid)) for d in ("/workspace/orch", "/workspace/Where_shortcut_sits")): out.append(f"orchestrator running: {pid} {args[:90]}")   # started as ./x.sh
     if log_text is None: log_text = LOG.read_text() if LOG.exists() else ""
     for s in SENTINELS:
         if s not in log_text: out.append(f"sentinel missing in {LOG}: {s}")
+    for s in REQUIRED_OK:
+        if s not in log_text: out.append(f"success line missing in {LOG}: {s}")
+    if "AM12B_DONE" in log_text and "abl12 bcn2 exit 0" not in log_text: out.append("BCN am. 12 rerun did not succeed")
+    for f in REQUIRED_FILES:
+        p = Path(files_root) / f
+        if not p.exists() or p.stat().st_size == 0: out.append(f"validated output missing: {f}")
+    if "effeat cost" in log_text and "LANE_G_DONE" not in log_text: out.append("exclusive cost timing not finished")
     if gpu_apps is None:
         r = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"], capture_output=True, text=True); gpu_apps = [x for x in r.stdout.split() if x.strip()]
     if gpu_apps: out.append(f"GPU busy: {len(gpu_apps)} compute process(es)")

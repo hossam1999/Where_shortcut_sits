@@ -241,3 +241,42 @@ def assert_cpu():
     """A7, A7@A1 and every A1-A6 / A8 / transfer reference refit run on the same device: CPU, float64, CUDA hidden."""
     import os, torch
     if os.environ.get("CUDA_VISIBLE_DEVICES", None) != "" or torch.cuda.is_available(): raise RuntimeError("CUDA must be hidden for extension fits")
+
+
+# ======================================================================== A8 evaluation helpers (engineering findings, 2026-12-18)
+def env_blocks(clean_fn, disc_fn, rows, pres, v):
+    """Blocks of an environment set: clean features for every row, the disc version at v ONLY for rows[pres] (disc_fn is never called
+    for an absent row, so no artifact twin is needed or generated for validation / test rows without a disc)."""
+    rows = np.asarray(rows); pres = np.asarray(pres, bool)
+    if pres.shape != rows.shape: raise ValueError("presence vector misaligned with rows")
+    B = [np.array(b, np.float64, copy=True) for b in clean_fn(rows)]
+    if pres.any():
+        D = disc_fn(rows[pres], v)
+        if any(len(d) != int(pres.sum()) for d in D): raise ValueError("disc features misaligned")
+        for j in range(len(B)): B[j][pres] = D[j]
+    return B
+
+
+def sensitivity_rows(pc, pv, y, intervened, **key):
+    """Clean -> position change per class: on the actually intervened images (primary), and on the full population (separate summary).
+    pc / pv: P(class 1) clean / at the position, same images in the same order."""
+    pc, pv, y, iv = map(np.asarray, (pc, pv, y, intervened)); iv = iv.astype(bool); out = []
+    if not (pc.shape == pv.shape == y.shape == iv.shape): raise ValueError("misaligned sensitivity inputs")
+    lg = lambda p: np.log(np.clip(p, 1e-12, 1 - 1e-12) / (1 - np.clip(p, 1e-12, 1 - 1e-12)))
+    for pop, m0 in (("intervened", iv), ("full population", np.ones_like(iv))):
+        for cls in (0, 1):
+            m = m0 & (y == cls); n = int(m.sum())
+            out.append({**key, "population": pop, "class": cls, "n": n, "n_intervened": int((iv & (y == cls)).sum()), "n_class_total": int((y == cls).sum()),
+                        "mean_abs_dp": float(np.abs(pv[m] - pc[m]).mean()) if n else np.nan, "flip_rate": float(((pv[m] > 0.5) != (pc[m] > 0.5)).mean()) if n else np.nan,
+                        "margin_shift": float((lg(pv[m]) - lg(pc[m])).mean()) if n else np.nan})
+    return out
+
+
+def check_aligned(frames, keys=("split", "image", "group")):
+    """Identical row order (split, image, group) across every arm / position before any paired analysis."""
+    ref = None
+    for f in frames:
+        k = f[list(keys)].astype(str).to_numpy()
+        if ref is None: ref = k
+        elif k.shape != ref.shape or not (k == ref).all(): raise ValueError("prediction rows are not identically ordered")
+    return True

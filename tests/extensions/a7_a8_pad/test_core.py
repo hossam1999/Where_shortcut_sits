@@ -213,3 +213,45 @@ def test_reference_refit_boundary_and_missing_cells():
 
 def test_cpu_guard():
     X.assert_cpu()                                              # CUDA_VISIBLE_DEVICES="" is set at the top of this module
+
+
+# ------------------------------------------------------------------ A8 evaluation fixes (2026-12-18)
+def _fixture_feats(n=40):
+    """Row r has value r (clean) or 1000 + r (disc) in every column; disc features exist only for rows in 'have'."""
+    return (lambda rows: [np.tile(np.asarray(rows, float)[:, None], (1, 3)) for _ in range(4)])
+
+
+def test_env_disc_only_for_present_rows_exact_alignment():
+    rows = np.array([5, 9, 2, 17, 30, 11]); pres = np.array([True, False, True, False, False, True]); have = set(rows[pres].tolist())
+    def disc(r, v):
+        assert set(np.asarray(r).tolist()) <= have, "disc features requested for a disc-absent validation / test row"
+        return [np.tile(1000 + np.asarray(r, float)[:, None], (1, 3)) for _ in range(4)]
+    for v in ("inside", "outside"):
+        B = X.env_blocks(_fixture_feats(), disc, rows, pres, v)
+        exp = np.where(pres, 1000 + rows, rows).astype(float)
+        assert all(np.array_equal(b[:, 0], exp) and b.shape == (6, 3) for b in B)
+
+
+def test_env_no_present_rows_never_calls_disc():
+    rows = np.arange(4); B = X.env_blocks(_fixture_feats(), lambda r, v: (_ for _ in ()).throw(AssertionError("called")), rows, np.zeros(4, bool), "inside")
+    assert np.array_equal(B[0][:, 0], rows)
+
+
+def test_env_misaligned_presence_raises():
+    with pytest.raises(ValueError): X.env_blocks(_fixture_feats(), lambda r, v: None, np.arange(4), np.zeros(3, bool), "inside")
+
+
+def test_sensitivity_intervened_vs_full_population():
+    y = np.array([0, 0, 1, 1, 1, 0]); iv = np.array([1, 0, 1, 0, 1, 0], bool)
+    pc = np.array([0.2, 0.3, 0.7, 0.8, 0.6, 0.1]); pv = np.where(iv, pc + np.array([0.4, 0, -0.3, 0, -0.2, 0]), pc)
+    R_ = {(r["population"], r["class"]): r for r in X.sensitivity_rows(pc, pv, y, iv, arm="T1")}
+    assert R_[("intervened", 0)]["n"] == 1 and R_[("intervened", 1)]["n"] == 2 and R_[("full population", 0)]["n"] == 3
+    assert R_[("intervened", 0)]["mean_abs_dp"] == pytest.approx(0.4) and R_[("full population", 0)]["mean_abs_dp"] == pytest.approx(0.4 / 3)
+    assert R_[("intervened", 1)]["flip_rate"] == pytest.approx(1.0) and R_[("full population", 1)]["flip_rate"] == pytest.approx(2 / 3) and R_[("intervened", 0)]["n_intervened"] == 1 and R_[("full population", 1)]["n_class_total"] == 3
+
+
+def test_prediction_order_check():
+    import pandas as pd
+    a = pd.DataFrame({"split": ["rs0"] * 3, "image": ["a", "b", "c"], "group": [1, 2, 3]})
+    assert X.check_aligned([a, a.copy()])
+    with pytest.raises(ValueError): X.check_aligned([a, a.iloc[[1, 0, 2]]])

@@ -132,6 +132,30 @@ The runner records the sha1 of every input table, feature file and prediction fi
 - **Engineering targets (descriptive, not gates):** inside within 0.02 of A4; outside within 0.02 of A1; clean within 0.02 of A1.
 - **Timing.** A7 inference timing is measured separately from the official cost timing, and only after it.
 
+
+### Engineering findings, 2026-12-18 01:50 UTC (before any real-data A7 / B2 / A8 work; no extension score, fit or dev stage has run)
+Author's instructions, implemented and tested. Registrations, selection rules, budget, priorities and original jobs are unchanged.
+1. **A8 validation / test environments.** `a8_sets().env` asked for disc features for every validation / test row, but extension renders (padx) exist only for training originals with no disc.
+   - Fix: `core.env_blocks` loads disc features only for `rows[pres]` and writes them into the clean arrays at `pres`.
+   - `pos_blocks` refuses an extension render for any non-training row.
+   - No validation / test artifact twins are generated.
+   - Tests: a fixture whose validation / test rows mix disc-present and disc-absent, with no features for the absent rows, checks exact alignment. Also tested: no present rows means the disc loader is never called; a misaligned presence vector raises.
+2. **A8 sensitivity.**
+   - Clean → position Δp, flip rate and margin shift are now reported per class on the **actually intervened** images, with `n`, `n_intervened` and `n_class_total`.
+   - The full-population summary is kept as separate rows (`population` column).
+   - Tested.
+3. **Queue preflight.** AM12_DONE was logged although the first BCN am. 12 run failed. Completion now also requires:
+   - the sentinels AM12B_DONE and EFF_BCN_FIX_DONE;
+   - the success lines 'abl12 bcn2 exit 0', 'effic bcn2 exit 0', 'effic perf2 exit 0', 'effeat cost exit 0', 'a3 loc_ham_am16 (3) exit 0', 'ablate ham_am16 exit 0' and 'a3 loc_cbdebug3 exit 0';
+   - non-empty validated outputs: bcn_am12.csv, pad_am12.csv, loc_ham_am16.csv, ham_am16.csv and loc_cbdebug.csv;
+   - the exclusive cost timing finished (LANE_G_DONE once it has started).
+   - Orchestrator scripts started as ./x.sh (detected through their launch directory) now also block.
+   - Tests added.
+4. **A8 per-image predictions** are saved privately: `PRIV/a8_predictions_<ds>.csv.gz` (not committed). Columns: image ID, group ID, split, arm, position, intervention indicator, label and P(class 1).
+   - `core.check_aligned` asserts identical (split, image, group) order across every arm and position before any paired analysis.
+   - Tested.
+5. Test suite: 45 passed (CPU, CUDA hidden).
+
 ## 5. PAD — constrained class-specific decision adjustment (B0–B3)
 
 - **Methods.** vF-img-PD (image-only, the registered patient-fold fits), PanDerm-L, DermLIP ViT-B/16 and DermLIP PanDerm-B (their code).

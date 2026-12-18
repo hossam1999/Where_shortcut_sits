@@ -54,8 +54,10 @@ def a8_sets(ds):
     if ds == "pad":
         d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); st = np.array([Path(n).stem + ".png" for n in d.img_id]); y = d.mal.to_numpy().astype(int); pres = d.pres.to_numpy().astype(bool)
         tr = np.flatnonzero((d.split == "train").to_numpy()); va = np.flatnonzero((d.split == "val").to_numpy()); te = np.flatnonzero((d.split == "test").to_numpy())
-        def pos_blocks(rows, v):                        # disc version at v for every row (registered render if present, else extension render)
+        trset = set(tr.tolist())
+        def pos_blocks(rows, v):                        # disc version at v: registered render if present, else extension render (training originals only)
             P = [np.zeros((len(rows), 1024)) for _ in range(4)]; pr = pres[rows]
+            if not all(int(r) in trset for r in rows[~pr]): raise ValueError("extension renders exist only for training originals")
             if pr.any():
                 for j, b in enumerate(_w(f"padloc_{v}", list(st[rows][pr]))): P[j][pr] = b
             if (~pr).any():
@@ -83,13 +85,10 @@ def a8_sets(ds):
         side = np.array([X.t0_position(i) for i in S["ids"][tr]]); t0 = [a.copy() for a in c]
         for j in range(4):
             m_in, m_out = S["pres_tr"] & (side == "inside"), S["pres_tr"] & (side == "outside"); t0[j][m_in] = di[j][m_in]; t0[j][m_out] = do[j][m_out]
-        def env(rows, pres, v):
-            B = S["clean"](rows); D = S["disc"](rows, v) if pres.any() else None
-            if D is not None:
-                for j in range(4): B[j][pres] = D[j][pres]
-            return B
+        def env(rows, pres, v): return X.env_blocks(S["clean"], S["disc"], rows, pres, v)       # disc features only for rows[pres]
         S2 = dict(split=S["split"], trip=trip, t0=(t0, y[tr]), val={v: (env(va, S["pres_va"], v), y[va]) for v in ("inside", "outside")},
-                  test={**{v: (env(te, S["pres_te"], v), y[te], S["groups"][te], S["ids"][te]) for v in ("inside", "outside")}, "clean": (S["clean"](te), y[te], S["groups"][te], S["ids"][te])},
+                  test={**{v: (env(te, S["pres_te"], v), y[te], S["groups"][te], S["ids"][te], np.asarray(S["pres_te"], bool)) for v in ("inside", "outside")},
+                        "clean": (S["clean"](te), y[te], S["groups"][te], S["ids"][te], np.zeros(len(te), bool))},
                   n_orig=n, train_class=np.bincount(y[tr], minlength=2).tolist(), train_pres=int(S["pres_tr"].sum()))
         out.append(S2)
     return out
@@ -240,14 +239,18 @@ def _score_a8(ch):
     Dt.cpu_leace(); C = {(c["dataset"], c["split"], c["arm"]): c for c in ch["choices"] if "arm" in c}; rows = []
     for ds in ("pad", "bcn"):
         if not any(k[0] == ds for k in C): rows.append({"mark": "*", "dataset": ds, "status": "deferred (no frozen choices)"}); continue
-        P = {}; folds = {}
+        P = {}; folds = {}; IV = {}; frames = []
         for S in a8_sets(ds):
             for arm in ARMS8:
                 c = C[(ds, S["split"], arm)]; h, tf, _ = fit8(arm, S, c["C"], c["lambda"])
                 pc = h.predict_proba(tf(S["test"]["clean"][0]))
-                for v in ("inside", "outside", "clean"): P.setdefault((arm, v), []).append(h.predict_proba(tf(S["test"][v][0])) if v != "clean" else pc)
-            for v in ("inside", "outside", "clean"): folds.setdefault(v, []).append((S["test"][v][1], S["test"][v][2]))
-        FB = boot.FoldBoot(folds["clean"]); assert all((a[0] == b[0]).all() for a, b in zip(folds["clean"], folds["inside"]))
+                for v in ("inside", "outside", "clean"):
+                    p = h.predict_proba(tf(S["test"][v][0])) if v != "clean" else pc; P.setdefault((arm, v), []).append(p); _, yv, gv, iv, ivm = S["test"][v]
+                    frames.append(pd.DataFrame({"split": S["split"], "image": iv, "group": gv, "arm": arm, "position": v, "intervened": ivm.astype(int), "label": yv, "p1": p[:, 1]}))
+            for v in ("inside", "outside", "clean"): folds.setdefault(v, []).append((S["test"][v][1], S["test"][v][2])); IV.setdefault(v, []).append(S["test"][v][4])
+        X.check_aligned([f for f in frames])                                                    # same split / image / group order for every arm and position
+        PRIV.mkdir(parents=True, exist_ok=True); pd.concat(frames).to_csv(PRIV / f"a8_predictions_{ds}.csv.gz", index=False)
+        FB = boot.FoldBoot(folds["clean"]); assert all((a[0] == b[0]).all() and (a[1] == b[1]).all() for a, b in zip(folds["clean"], folds["inside"]))
         pt = lambda k: float(np.mean([boot.point(f[0], p)["auroc"] for f, p in zip(folds["clean"], P[k])])); Dd = {k: FB.dist(p)["auroc"] for k, p in P.items()}
         for k in P: rows.append({"mark": "*", "dataset": ds, "kind": "arm", "arm": k[0], "test": k[1], "auroc": pt(k)})
         for a, b, prim in (("T3", "T1", True), ("T4", "T2", True), ("T4", "T3", False), ("T2", "T1", False), ("T1", "T0", False)):
@@ -256,12 +259,11 @@ def _score_a8(ch):
                          **X.worse_position_contrast(Dd[(a, "inside")], Dd[(a, "outside")], Dd[(b, "inside")], Dd[(b, "outside")], 4 if prim else 1)})
             for v in ("inside", "outside", "clean"):
                 rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "test": v, "diff": pt((a, v)) - pt((b, v)), **X.interval(Dd[(a, v)] - Dd[(b, v)])})
-        for arm in ARMS8:                                               # sensitivity clean -> position, by class
+        for arm in ARMS8:                                               # sensitivity clean -> position, by class: intervened images (primary) + full population
             for v in ("inside", "outside"):
-                for cls in (0, 1):
-                    pc = np.concatenate([p[:, 1][f[0] == cls] for p, f in zip(P[(arm, "clean")], folds["clean"])]); pv = np.concatenate([p[:, 1][f[0] == cls] for p, f in zip(P[(arm, v)], folds["clean"])])
-                    rows.append({"mark": "*", "dataset": ds, "kind": "sensitivity", "arm": arm, "test": v, "class": cls, "n": len(pc), "mean_abs_dp": float(np.abs(pv - pc).mean()),
-                                 "flip_rate": float(((pv > 0.5) != (pc > 0.5)).mean()), "margin_shift": float(np.mean(np.log(pv / (1 - pv) + 1e-300) - np.log(pc / (1 - pc) + 1e-300)))})
+                pc = np.concatenate([p[:, 1] for p in P[(arm, "clean")]]); pv = np.concatenate([p[:, 1] for p in P[(arm, v)]])
+                yy = np.concatenate([f[0] for f in folds["clean"]]); iv = np.concatenate(IV[v])
+                rows += X.sensitivity_rows(pc, pv, yy, iv, mark="*", dataset=ds, kind="sensitivity", arm=arm, test=v)
     pd.DataFrame(rows).to_csv(RESX / "a8_results.csv", index=False)
 
 
