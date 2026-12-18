@@ -1,96 +1,155 @@
-"""A73 am. 17 extension stages after development: PAD A8 extraction, A8 development, one-time scores, report.  Called by run.py only
-(after its queue / budget / lock checks).  Per-image predictions go to /workspace/data/extensions/a7_a8_pad (private); the repository gets
-aggregates only."""
-import json, sys, time
+"""A73 am. 17 extension stages after development: A8 extractions (PAD, HAM), A8 development, one-time scores (checkpointed), report,
+resume, registry.  Called by run.py only (after its queue / budget / lock checks).  Per-image predictions and checkpoints go to
+/workspace/data/extensions/a7_a8_pad (private); the repository gets aggregates only.
+
+Studies (run.STUDIES): b2 (PAD six-class), a7 / a8 (PAD E5, BCN E2: P1 / P2), a7_p3 / a8_p3 (corrected HAM, rebuilt CBDebug: P3)."""
+import json, os, subprocess, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
 import run as R, core as X
 PRIV = R.PRIV; RESX = R.RESX; ROOT = R.ROOT
+POS = ("inside", "outside"); TESTS = ("reversed", "clean")
 
 
-# ------------------------------------------------------------------ A8 PAD E5: renders + W features for the training originals without a disc
-def a8_pad_extract():
-    R.gate("a8_pad_extract", R.EST_H["a8_pad_extract"])
-    with R.Lock():
-        sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import data as Dt  # noqa: F401  (sys.path for final/)
-        import evaluate as P27, pdfeat
-        from PIL import Image
+# ================================================================== A8 extraction: renders + PanDerm-L W features for training originals without a disc
+def _extract_spec(ds):
+    sys.path.insert(0, str(ROOT / "scripts/replication/p27_padufes")); import evaluate as P27
+    from PIL import Image
+    if ds == "pad":
         d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); place = pd.read_pickle(P27.W / "place.pkl")
-        need = d[(d.split == "train") & (~d.pres.astype(bool))].img_id.tolist(); out = PRIV / "padx"
-        for v in ("inside", "outside"):
+        need = d[(d.split == "train") & (~d.pres.astype(bool))].img_id.tolist()
+        src = lambda n: P27.load(n)                                                            # = the registered disc renders' source (locprep / v8conf)
+        clean = lambda n: np.asarray(Image.open(f"/workspace/data/final/loc/clean/{Path(n).stem}.png").convert("RGB"))
+        return dict(tag="padx", need=need, place=place, src=src, clean=clean, render=P27.render)
+    if ds == "ham":
+        H = Path("/workspace/data/final/hamloc"); d = pd.read_csv(H / "table.csv"); place = pd.read_pickle(H / "place.pkl")
+        need = d[(d.split == "train") & (~d.pres.astype(bool))].image.tolist()
+        src = lambda n: np.asarray(Image.open(H / "clean" / n).convert("RGB"))                 # = hamloc.prep's source for the disc renders
+        clean = lambda n: np.asarray(Image.open(H / "clean_png" / f"{Path(n).stem}.png").convert("RGB"))   # am. 16 lossless copy
+        return dict(tag="hamx", need=need, place=place, src=src, clean=clean, render=P27.render)
+    raise KeyError(ds)
+
+
+def disc_footprint(shape, xy, d224=27):
+    """Boolean footprint of the registered disc (P27.render's ellipse on the 224 grid, scaled to the image)."""
+    from PIL import Image, ImageDraw
+    H, W = shape[:2]; x, y = xy; im = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(im).ellipse([x * W / 224, y * H / 224, (x + d224) * W / 224 - 1, (y + d224) * H / 224 - 1], fill=255); return np.asarray(im) > 127
+
+
+def _extract(ds, stage):
+    R.gate(stage, R.EST_H[stage])
+    with R.Lock():
+        from PIL import Image
+        sp = _extract_spec(ds); out = PRIV / sp["tag"]; bad = mism = 0; n_audit = 0
+        for v in POS:
             (out / v).mkdir(parents=True, exist_ok=True)
-            for n in need:
+            for n in sp["need"]:
                 f = out / v / f"{Path(n).stem}.png"
-                if not f.exists(): Image.fromarray(P27.render(P27.load(n), place[n][v])).save(f)      # = locprep.main (P27.render on P27.load)
-        # pixel audit against the clean copy: changes only inside the disc footprint
-        bad = 0
-        for n in need[:200]:
-            a0 = np.asarray(Image.open(f"/workspace/data/final/loc/clean/{Path(n).stem}.png").convert("RGB"))
-            for v in ("inside", "outside"):
-                a1 = np.asarray(Image.open(out / v / f"{Path(n).stem}.png").convert("RGB")); H, W = a0.shape[:2]; x, y = place[n][v]
-                from PIL import ImageDraw
-                im = Image.new("L", (W, H), 0); ImageDraw.Draw(im).ellipse([x * W / 224, y * H / 224, (x + 27) * W / 224 - 1, (y + 27) * H / 224 - 1], fill=255)
-                bad += int(((a0 != a1).any(2) & ~(np.asarray(im) > 127)).sum())
-        assert bad == 0, f"render audit: {bad} changed pixels outside the disc"
-        pdfeat.OUT = PRIV / "pd"; pdfeat.OUT.mkdir(parents=True, exist_ok=True); orig = pdfeat.loaders
+                if not f.exists():
+                    tmp = f.with_name(f.stem + ".tmp.png"); Image.fromarray(sp["render"](sp["src"](n), sp["place"][n][v])).save(tmp); os.replace(tmp, f)
+        for n in sp["need"][:300]:                    # audit: the source equals the clean copy, and the render differs from it only inside the disc
+            a0 = sp["src"](n); c0 = sp["clean"](n); mism += int(a0.shape != c0.shape or (a0 != c0).any()); n_audit += 1
+            for v in POS:
+                a1 = np.asarray(Image.open(out / v / f"{Path(n).stem}.png").convert("RGB")); bad += int(((a0 != a1).any(2) & ~disc_footprint(a0.shape, sp["place"][n][v])).sum())
+        assert mism == 0, f"{ds}: render source differs from the clean copy for {mism} audited images"
+        assert bad == 0, f"{ds}: render audit: {bad} changed pixels outside the disc"
+        sys.path.insert(0, str(ROOT / "scripts/replication/final")); import pdfeat
+        pdfeat.OUT = PRIV / "pd"; pdfeat.OUT.mkdir(parents=True, exist_ok=True); orig = pdfeat.loaders; keys = [Path(n).stem + ".png" for n in sp["need"]]
         def loaders(name):
-            if name.startswith("padx_"):
-                v = name.split("_")[1]; return [Path(n).stem + ".png" for n in need], (lambda k: np.asarray(Image.open(out / v / k).convert("RGB")))
+            if name.startswith(sp["tag"] + "_"):
+                v = name.split("_")[1]; return keys, (lambda k: np.asarray(Image.open(out / v / k).convert("RGB")))
             return orig(name)
         pdfeat.loaders = loaders
-        for v in ("inside", "outside"): pdfeat.run(f"padx_{v}")
-        R.status(f"A8 PAD E5 extraction: {len(need)} training originals without a disc x 2 positions rendered (P27.render, audit: 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).")
+        for v in POS: pdfeat.run(f"{sp['tag']}_{v}")
+        R.status(f"A8 {ds} extraction: {len(sp['need'])} training originals without a disc x 2 positions rendered (P27.render on the registered source; "
+                 f"audit of {n_audit}: source == clean copy, 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).")
 
 
-# ------------------------------------------------------------------ A8 data: triplets, T0 rows, validation and test sets (W blocks only)
+def a8_pad_extract(): _extract("pad", "a8_pad_extract")
+
+
+def a8_ham_extract(): _extract("ham", "a8_ham_extract")
+
+
+# ================================================================== A8 data: triplets, T0 rows, validation and test sets (W blocks only)
 def _w(set_, keys, root=None):
     z = np.load((root or Path("/workspace/data/final/pd")) / f"{set_}.npz", allow_pickle=True); pos = {str(k): i for i, k in enumerate(z["keys"])}
     F = z["F"][[pos[str(k)] for k in keys]].astype(np.float64); return [F[:, j] for j in range(4)]
 
 
-def a8_sets(ds):
-    """List of splits; each: dict(trip=(blocks, y, orig, var, flags), t0=(blocks, y), val={pos: (blocks, y)}, test={pos|clean: (blocks, y, groups, ids)})."""
-    out = []
+def split_from_table(ids, y, groups, pres, split_col, nat, clean, disc_present, disc_ext, name):
+    """One split from a table.  clean(rows) / disc_present(rows, v) / disc_ext(rows, v) return the 4 W blocks; the extension render is
+    used only for training rows without a disc (asserted)."""
+    tr = np.flatnonzero(split_col == "train"); va = np.flatnonzero(split_col == "val"); te = np.flatnonzero(split_col == "test"); trset = set(tr.tolist())
+    def disc(rows, v):
+        rows = np.asarray(rows); pr = pres[rows]; P = None
+        if not all(int(r) in trset for r in rows[~pr]): raise ValueError("extension renders exist only for training originals")
+        for m, load in ((pr, disc_present), (~pr, disc_ext)):
+            if m.any():
+                bl = load(rows[m], v); P = P or [np.zeros((len(rows), b.shape[1])) for b in bl]
+                for j, b in enumerate(bl): P[j][m] = b
+        return P if P is not None else [np.zeros((0, b.shape[1])) for b in clean(rows[:0])]
+    return dict(split=name, tr=tr, va=va, te=te, y=y, ids=ids, groups=groups, nat=nat, clean=clean, disc=disc, pres_tr=pres[tr], pres_va=pres[va], pres_te=pres[te])
+
+
+def a8_raw_splits(ds):
     if ds == "pad":
-        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); st = np.array([Path(n).stem + ".png" for n in d.img_id]); y = d.mal.to_numpy().astype(int); pres = d.pres.to_numpy().astype(bool)
-        tr = np.flatnonzero((d.split == "train").to_numpy()); va = np.flatnonzero((d.split == "val").to_numpy()); te = np.flatnonzero((d.split == "test").to_numpy())
-        trset = set(tr.tolist())
-        def pos_blocks(rows, v):                        # disc version at v: registered render if present, else extension render (training originals only)
-            P = [np.zeros((len(rows), 1024)) for _ in range(4)]; pr = pres[rows]
-            if not all(int(r) in trset for r in rows[~pr]): raise ValueError("extension renders exist only for training originals")
-            if pr.any():
-                for j, b in enumerate(_w(f"padloc_{v}", list(st[rows][pr]))): P[j][pr] = b
-            if (~pr).any():
-                for j, b in enumerate(_w(f"padx_{v}", list(st[rows][~pr]), PRIV / "pd")): P[j][~pr] = b
-            return P
-        clean = lambda rows: _w("padloc_clean", list(st[rows]))
-        splits = [dict(split="E5", tr=tr, va=va, te=te, y=y, pres_tr=pres[tr], pres_va=pres[va], pres_te=pres[te], ids=d.img_id.to_numpy(), groups=d.patient_id.to_numpy(),
-                       nat=np.zeros((len(d), 0), int), clean=clean, disc=pos_blocks)]
-    else:
-        import data as Dt, common as C
+        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); st = np.array([Path(n).stem + ".png" for n in d.img_id]); pres = d.pres.to_numpy().astype(bool)
+        return [split_from_table(d.img_id.to_numpy(), d.mal.to_numpy().astype(int), d.patient_id.to_numpy(), pres, d.split.to_numpy(), np.zeros((len(d), 0), int),
+                                 lambda r: _w("padloc_clean", list(st[r])), lambda r, v: _w(f"padloc_{v}", list(st[r])), lambda r, v: _w(f"padx_{v}", list(st[r]), PRIV / "pd"), "E5")]
+    if ds == "ham":
+        from v13 import e7_meta
+        H = Path("/workspace/data/final/hamloc"); t = pd.read_csv(H / "table.csv"); nm = t.image.to_numpy(); st = np.array([Path(n).stem for n in nm]); pres = t.pres.to_numpy().astype(bool)
+        cl = e7_meta("HAM").set_index("image").loc[list(nm)].cluster.astype(str).to_numpy()
+        return [split_from_table(st, t.mal.to_numpy().astype(int), cl, pres, t.split.to_numpy(), np.zeros((len(t), 0), int),
+                                 lambda r: _w("ham", list(nm[r])), lambda r, v: _w(f"hamloc_{v}", list(nm[r])), lambda r, v: _w(f"hamx_{v}", [s + ".png" for s in st[r]], PRIV / "pd"), "T2")]
+    if ds == "bcn":
+        import common as C
         from wtss.synthetic import presence_vector
         df = C.load_df(); fo = C.fold_ids(df); Aall, _ = C.flags(df); Yb = df.binary_label.to_numpy().astype(int); names = df.image.to_numpy(); les = df.lesion_id.to_numpy()
-        tab = pd.read_csv(C.FE / "disc_table.csv"); feas = tab.feasible.to_numpy(); splits = []
-        clean = lambda rows: _w("bcn", list(names[rows]))
-        def disc(rows, v): return _w(f"bcnloc_{v}", list(names[rows]))
+        tab = pd.read_csv(C.FE / "disc_table.csv"); feas = tab.feasible.to_numpy(); out = []
         for k in range(5):
             idx = {s: i[feas[i]] for s, i in C.split_idx(df, fo, f"rs{k}").items()}
-            splits.append(dict(split=f"rs{k}", tr=idx["train"], va=idx["val"], te=idx["test"], y=Yb, ids=names, groups=les, nat=Aall, clean=clean, disc=disc,
-                               pres_tr=presence_vector(names[idx["train"]], Yb[idx["train"]], 0, "train_corr"), pres_va=presence_vector(names[idx["val"]], Yb[idx["val"]], 0, "train_corr"),
-                               pres_te=presence_vector(names[idx["test"]], Yb[idx["test"]], 0, "test_rev")))
-    for S in splits:
+            out.append(dict(split=f"rs{k}", tr=idx["train"], va=idx["val"], te=idx["test"], y=Yb, ids=names, groups=les, nat=Aall,
+                            clean=lambda r: _w("bcn", list(names[r])), disc=lambda r, v: _w(f"bcnloc_{v}", list(names[r])),
+                            pres_tr=presence_vector(names[idx["train"]], Yb[idx["train"]], 0, "train_corr"), pres_va=presence_vector(names[idx["val"]], Yb[idx["val"]], 0, "train_corr"),
+                            pres_te=presence_vector(names[idx["test"]], Yb[idx["test"]], 0, "test_rev")))
+        return out
+    if ds == "cbd":
+        import data as Dt, ablate
+        D16 = Dt.p16_data(); PR = ablate._cbd_pres(); out = []
+        disc_ids = set(np.load(ablate.CBD / "location/disc_images.npz")["ids"].astype(str))
+        for k in range(1, 6):
+            ii, y, pp = PR[k]; ids = np.concatenate([np.asarray(ii[s], str) for s in ("train", "val", "test")]); n = {s: len(ii[s]) for s in ii}
+            sc = np.array(["train"] * n["train"] + ["val"] * n["val"] + ["test"] * n["test"]); yv = np.concatenate([y[s] for s in ("train", "val", "test")]).astype(int)
+            pres = np.concatenate([np.asarray(pp[s], bool) for s in ("train", "val", "test")])
+            tr = pd.read_csv(ablate.CBD / f"split{k}_train.csv"); tr = tr.assign(iid=[D16.image_id(x) for x in tr["image"]]).set_index("iid").loc[ii["train"]]
+            nat = np.zeros((len(ids), len(D16.ARTS)), int); nat[:n["train"]] = (tr[D16.ARTS].to_numpy() > 0.5).astype(int)
+            assert set(map(str, ii["train"])) <= disc_ids, "CBDebug: a training original lacks its registered disc renders"
+            out.append(split_from_table(ids, yv, ids, pres, sc, nat, lambda r, ids=ids: _w("cbd224", list(ids[r])), lambda r, v, ids=ids: _w(f"cbdloc_{v}", list(ids[r])),
+                                        lambda r, v, ids=ids: _w(f"cbdloc_{v}", list(ids[r])), f"split{k}"))
+        return out
+    raise KeyError(ds)
+
+
+def a8_sets(ds, raw=None):
+    """List of splits; each: dict(trip=(blocks, y, orig, var, flags), t0=(blocks, y), val={pos: (blocks, y)},
+    test={pos|clean: (blocks, y, groups, ids, intervened)})."""
+    out = []
+    for S in (raw if raw is not None else a8_raw_splits(ds)):
         tr, va, te, y = S["tr"], S["va"], S["te"], S["y"]; c = S["clean"](tr); di, do = S["disc"](tr, "inside"), S["disc"](tr, "outside"); n = len(tr)
         trip = ([np.concatenate([a, b, e]) for a, b, e in zip(c, di, do)], np.tile(y[tr], 3), np.tile(np.arange(n), 3), np.repeat([0, 1, 2], n),
                 np.c_[np.repeat([0, 1, 1], n), np.tile(S["nat"][tr], (3, 1))] if S["nat"].shape[1] else np.repeat([0, 1, 1], n)[:, None])
-        side = np.array([X.t0_position(i) for i in S["ids"][tr]]); t0 = [a.copy() for a in c]
+        side = np.array([X.t0_position(i) for i in S["ids"][tr]]); t0 = [a.copy() for a in c]; ptr = np.asarray(S["pres_tr"], bool)
         for j in range(4):
-            m_in, m_out = S["pres_tr"] & (side == "inside"), S["pres_tr"] & (side == "outside"); t0[j][m_in] = di[j][m_in]; t0[j][m_out] = do[j][m_out]
-        def env(rows, pres, v): return X.env_blocks(S["clean"], S["disc"], rows, pres, v)       # disc features only for rows[pres]
-        S2 = dict(split=S["split"], trip=trip, t0=(t0, y[tr]), val={v: (env(va, S["pres_va"], v), y[va]) for v in ("inside", "outside")},
-                  test={**{v: (env(te, S["pres_te"], v), y[te], S["groups"][te], S["ids"][te], np.asarray(S["pres_te"], bool)) for v in ("inside", "outside")},
-                        "clean": (S["clean"](te), y[te], S["groups"][te], S["ids"][te], np.zeros(len(te), bool))},
-                  n_orig=n, train_class=np.bincount(y[tr], minlength=2).tolist(), train_pres=int(S["pres_tr"].sum()))
-        out.append(S2)
+            m_in, m_out = ptr & (side == "inside"), ptr & (side == "outside"); t0[j][m_in] = di[j][m_in]; t0[j][m_out] = do[j][m_out]
+        env = lambda rows, pres, v, S=S: X.env_blocks(S["clean"], S["disc"], rows, pres, v)      # disc features only for rows[pres]
+        pte = np.asarray(S["pres_te"], bool)
+        out.append(dict(split=S["split"], trip=trip, t0=(t0, y[tr]), val={v: (env(va, np.asarray(S["pres_va"], bool), v), y[va]) for v in POS},
+                        test={**{v: (env(te, pte, v), y[te], S["groups"][te], S["ids"][te], pte) for v in POS},
+                              "clean": (S["clean"](te), y[te], S["groups"][te], S["ids"][te], np.zeros(len(te), bool))},
+                        n_orig=n, train_class=np.bincount(y[tr], minlength=2).tolist(), train_pres=int(ptr.sum())))
     return out
 
 
@@ -98,62 +157,311 @@ ARMS8 = {"T0": (False, False), "T1": (False, False), "T2": (True, False), "T3": 
 LAMS = (0.01, 0.1, 1.0); CS = (0.3, 1.0, 3.0, 10.0, 30.0)
 
 
-def fit8(arm, S, C, lam):
+def fit8(arm, S, C, lam, flags=None):
+    """One A8 head; flags (optional) replaces the triplet flag matrix (P4 artifact-label sensitivity)."""
     from sklearn.metrics import roc_auc_score
     import vf as VFm
     erase, pen = ARMS8[arm]
     if arm == "T0":
-        Bt, yt = S["t0"]; h = X.PairHead(C).fit(Bt, yt, np.arange(len(yt)), -np.ones(len(yt), int)); f = None
+        Bt, yt = S["t0"]; h = X.PairHead(C).fit(Bt, yt, np.arange(len(yt)), -np.ones(len(yt), int)); f = None; h.used = []
     else:
-        Bt, yt, orig, var, A = S["trip"]; f = None; used = VFm.eligible(A, yt) if erase else []
+        Bt, yt, orig, var, A = S["trip"]; A = A if flags is None else flags; f = None; used = VFm.eligible(A, yt) if erase else []
         if used:
             cut = np.cumsum([0] + [b.shape[1] for b in Bt]); fm = X.leace_dxd(np.concatenate(Bt, 1), yt, A[:, used])
             f = lambda B: (lambda Z: [Z[:, cut[i]:cut[i + 1]] for i in range(4)])(fm(np.concatenate(B, 1)))
             Bt = f(Bt)
         h = X.PairHead(C, lam if pen else 0.0).fit(Bt, yt, orig, var); h.used = used
     tf = f or (lambda B: B)
-    return h, tf, {v: float(roc_auc_score(S["val"][v][1], h.predict_proba(tf(S["val"][v][0]))[:, 1])) for v in ("inside", "outside")}
+    return h, tf, {v: float(roc_auc_score(S["val"][v][1], h.predict_proba(tf(S["val"][v][0]))[:, 1])) for v in POS}
 
 
-def a8_dev():
-    R.gate("a8", R.EST_H["a8"])
-    if R.frozen("a8"): sys.exit("refused: choices_a8 already frozen")
+def select8(S, arm, fit=fit8):
+    """Validation-only selection for one arm and split with the material-failure rule.  Returns (choice dict, grid diagnostics)."""
+    grid = [(l, c) for l in ((0.0,) if not ARMS8[arm][1] else LAMS) for c in CS]; sc, diag, failed = {}, {}, []
+    for l, c in grid:
+        h, _, v = fit(arm, S, c, l); mf = X.material_failure(h); sc[(l, c)] = (v["inside"] + v["outside"]) / 2
+        diag[f"{l}|{c}"] = {"val": v, "converged": h.converged, "n_iter": h.n_iter, "message": h.message, "material_failure": mf, **h.components}
+        if mf: failed.append((l, c)); print("material failure (excluded from selection)", S["split"], arm, c, l, mf, flush=True)
+    k = X.select_valid(sc, failed)
+    if k is None: return {"C": None, "lambda": None, "status": "stopped: material optimizer failure in every candidate", "n_failed_candidates": len(failed)}, diag
+    return {"C": k[1], "lambda": k[0], "val_mean_auroc": sc[k], "status": "ok", "n_failed_candidates": len(failed)}, diag
+
+
+def a8_dev(study="a8"):
+    assert study in ("a8", "a8_p3"), study
+    R.gate(study, R.EST_H[study])
+    if R.frozen(study): sys.exit(f"refused: choices_{study} already frozen")
     with R.Lock():
         import data as Dt; Dt.cpu_leace(); out = []
-        for ds in ("pad", "bcn"):
-            if ds == "pad" and not (PRIV / "pd/padx_outside.npz").exists(): out.append({"dataset": ds, "status": "deferred: PAD extension renders / W features missing"}); continue
+        for ds in R.STUDIES[study]:
+            need = {"pad": "padx_outside", "ham": "hamx_outside"}.get(ds)
+            if need and not (PRIV / f"pd/{need}.npz").exists(): out.append({"dataset": ds, "status": f"deferred: {ds} extension renders / W features missing (run a8_{ds}_extract)"}); continue
             for S in a8_sets(ds):
                 for arm in ARMS8:
-                    grid = [(c, l) for l in ((0.0,) if not ARMS8[arm][1] else LAMS) for c in CS]; sc = {}; diag = {}
-                    for c, l in grid:
-                        h, _, v = fit8(arm, S, c, l); sc[(l, c)] = (v["inside"] + v["outside"]) / 2; diag[f"{l}|{c}"] = {"val": v, "converged": h.converged, "n_iter": h.n_iter, **h.components}
-                        if not h.converged: print("WARN not converged", ds, S["split"], arm, c, l, h.message, flush=True)
-                    best = max(sc.values()); l, c = min(k for k, x in sc.items() if x == best)
-                    out.append({"dataset": ds, "split": S["split"], "arm": arm, "C": c, "lambda": l, "val_mean_auroc": best, "grid": diag, "n_originals": S["n_orig"],
-                                "train_class": S["train_class"], "train_pres": S["train_pres"]})
-                    print("a8", ds, S["split"], arm, c, l, round(best, 4), flush=True)
-        json.dump({"study": "a8", "protocol_sha1": R.proto_hash(), "choices": out}, open(RESX / "choices_a8.json", "w"), indent=1, default=str)
-        R.status("A8 development choices written (validation only). Not yet frozen.")
+                    c, diag = select8(S, arm)
+                    out.append({"dataset": ds, "split": S["split"], "arm": arm, **c, "grid": diag, "n_originals": S["n_orig"], "train_class": S["train_class"], "train_pres": S["train_pres"]})
+                    print("a8", ds, S["split"], arm, c, flush=True)
+        RESX.mkdir(parents=True, exist_ok=True)
+        json.dump({"study": study, "protocol_sha1": R.proto_hash(), "choices": out}, open(RESX / f"choices_{study}.json", "w"), indent=1, default=str)
+        R.status(f"{study} development choices written (validation only; materially failed candidates excluded from selection). Not yet frozen.")
 
 
-# ------------------------------------------------------------------ scores (one-time, frozen choices only)
+# ================================================================== one-time scores (frozen choices only; per-unit verified checkpoints)
 def score(study):
-    R.gate(study, R.EST_H[study]); ch = R.frozen(study)
+    R.gate(study, R.EST_H.get(study, 1.0)); ch = R.frozen(study)
     if ch is None: sys.exit(f"refused: choices_{study} not frozen on the remote")
     if ch["protocol_sha1"] != R.proto_hash(): sys.exit("refused: protocol changed after the freeze")
     with R.Lock():
         mk = R.Marker(R.marker_key(study, "all", "all", "all", ch)); st = mk.begin({"study": study})
-        if st == "resume": print("resuming an interrupted score with identical frozen inputs", flush=True)
-        {"b2": _score_b2, "a7": _score_a7, "a8": _score_a8}[study](ch); mk.finish({"study": study}); R.status(f"{study} scored once (marker {mk.done.name}).")
+        if st == "resume": print("resuming an interrupted score: verified per-unit checkpoints are reused, nothing completed is recomputed", flush=True)
+        ck = R.Checkpoints(study)
+        {"b2": _score_b2, "a7": _score_a7, "a7_p3": _score_a7, "a8": _score_a8, "a8_p3": _score_a8}[study](ch, study, ck)
+        mk.finish({"study": study, "units_computed": len(ck.computed), "units_reused": len(ck.reused)})
+        R.status(f"{study} scored once (marker {mk.done.name}; {len(ck.computed)} units computed, {len(ck.reused)} reused from verified checkpoints).")
 
 
-def _score_b2(ch):
+def unit_meta(features, split, config):
+    """Checkpoint verification record of one scoring unit: protocol, input-feature hash, split hash, frozen-configuration hash."""
+    return {"protocol": R.proto_hash(), "features": features, "split": split, "config": X.hash_arrays(json.loads(json.dumps(config, sort_keys=True, default=str)))}
+
+
+class Ev:
+    """Paired evaluation over the test folds of one dataset: point values (equal split means) and the shared FoldBoot draws."""
+    def __init__(self, folds, P, FB=None):
+        import boot
+        self.folds, self.P = folds, dict(P); FB = FB or boot.FoldBoot(folds)
+        self.D = {k: FB.dist(p) for k, p in self.P.items()}; self.pts = {k: X.binary_point(folds, p) for k, p in self.P.items()}
+
+    def has(self, k): return k in self.D
+
+    def pt(self, k, m="auroc"): return self.pts[k][m]
+
+    def d(self, k, m="auroc"): return self.D[k][X.BIN_METRICS[m]]
+
+    def alias(self, new, old): self.P[new], self.D[new], self.pts[new] = self.P[old], self.D[old], self.pts[old]
+
+
+def arm_rows(base, E, info=None):
+    """AUROC / BACC / sensitivity / specificity (threshold 0.5) per (arm, position, test), 95 % intervals; clean - reversed degradation."""
+    rows = []
+    for k in E.P:
+        r = {**base, "kind": "arm", "arm": k[0], "position": k[1], "test": k[2], **(info(k) if info else {})}
+        for m in X.BIN_METRICS:
+            iv = X.interval(E.d(k, m)); r[m] = E.pt(k, m); r[f"{m}_lo95"] = iv["lo95"]; r[f"{m}_hi95"] = iv["hi95"]
+        rows.append(r)
+    for k in E.P:
+        c = (k[0], k[1], "clean")
+        if k[2] == "reversed" and E.has(c):
+            for m in X.BIN_METRICS:
+                rows.append({**base, "kind": "degradation (clean - reversed)", "arm": k[0], "position": k[1], "metric": m, "diff": E.pt(c, m) - E.pt(k, m), **X.interval(E.d(c, m) - E.d(k, m))})
+    return rows
+
+
+def contrast(base, E, a, b, v, w, k=1, primary=False, status=None):
+    """Paired a - b at position v, test w: AUROC with its interval (Bonferroni k), plus point differences of BACC / sensitivity / specificity."""
+    if status or not (E.has((a, v, w)) and E.has((b, v, w))):
+        return {**base, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "status": status or "unavailable (missing predictions)"}
+    out = {**base, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "primary": bool(primary), "diff": E.pt((a, v, w)) - E.pt((b, v, w)),
+           **X.interval(E.d((a, v, w)) - E.d((b, v, w)), k)}
+    for m in ("bacc", "sensitivity", "specificity"): out[f"diff_{m}"] = E.pt((a, v, w), m) - E.pt((b, v, w), m)
+    return out
+
+
+def interactions(base, E, arms, ref, a0="A0"):
+    """(gain over A0 with the disc outside) - (gain over A0 inside), reversed AUROC, per arm; each arm's paired difference from ref's."""
+    rows, it = [], {}
+    for a in arms:
+        if not all(E.has((x, v, "reversed")) for x in (a, a0) for v in POS): continue
+        p = lambda v: E.pt((a, v, "reversed")) - E.pt((a0, v, "reversed")); g = lambda v: E.d((a, v, "reversed")) - E.d((a0, v, "reversed"))
+        it[a] = (p("outside") - p("inside"), g("outside") - g("inside"))
+        rows.append({**base, "kind": "interaction (outside - inside gain over A0)", "arm": a, "diff": it[a][0], **X.interval(it[a][1])})
+    for a in it:
+        if a != ref and ref in it: rows.append({**base, "kind": f"interaction difference vs {ref}", "arm": f"{a} - {ref}", "diff": it[a][0] - it[ref][0], **X.interval(it[a][1] - it[ref][1])})
+    return rows
+
+
+def worse(base, E, arms):
+    return [{**base, "kind": "worse position (reversed)", "arm": a, "auroc": min(E.pt((a, v, "reversed")) for v in POS),
+             **X.interval(np.minimum(E.d((a, "inside", "reversed")), E.d((a, "outside", "reversed"))))} for a in arms if all(E.has((a, v, "reversed")) for v in POS)]
+
+
+# ------------------------------------------------------------------ A7 (P1: PAD / BCN; P3: corrected HAM / rebuilt CBDebug)
+A7_CONTRASTS = (("A7", "A1", "inside", True), ("A7", "A4", "outside", True), ("A7", "A1", "outside", False), ("A7", "A4", "inside", False), ("A7", "A0", "inside", False),
+                ("A7", "A0", "outside", False), ("A7", "A5", "inside", False), ("A7", "A5", "outside", False), ("A7", "A6", "inside", False), ("A7", "A6", "outside", False),
+                ("A7", "A7@A1", "inside", False), ("A7", "A7@A1", "outside", False), ("A7@A1", "A1", "inside", False), ("A7@A1", "A1", "outside", False))
+
+
+def _score_a7(ch, study, ck):
+    import data as Dt, ablate
+    VFm = Dt.cpu_leace(); from probe import BlockProbe
+    C = {(c["dataset"], c["position"], c["split"]): c for c in ch["choices"]}; rows, saved = [], []
+    for ds in R.STUDIES[study]:
+        D_, meta = Dt.LOC[ds](); P = {}; folds = None; status = {}; conv = {}; frames = []
+        href, hpub = Dt.ham_saved_references() if ds == "ham" else ({}, {})
+        for v in POS:
+            fl = []
+            for s, S in enumerate(D_[v]):
+                B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; c = C[(ds, v, S["split"])]; ev = {"reversed": ix["test"], "clean": ix["clean"]}
+                fh = X.hash_arrays(B, A, yy); sh = X.hash_arrays(S["split_ids"], S["y_test"], S["groups_test"], S["pres_test"]); here = {}
+                def unit(name, cfg, make):
+                    def fn():
+                        m = make(); inner = getattr(m, "m", m)
+                        return ({w: m.predict_proba([b[r] for b in B])[:, 1] for w, r in ev.items()},
+                                {"converged": bool(getattr(inner, "converged", True)), "n_iter": int(getattr(inner, "n_iter", -1)), "message": str(getattr(inner, "message", ""))})
+                    arr, info = ck.run((ds, S["split"], v, name), unit_meta(fh, sh, cfg), fn); conv[(name, v, S["split"])] = info; here[name] = {w: arr[w] for w in TESTS}
+                for name in ("A7", "A7@A1"):
+                    cfg = c[name]; unit(name, {"arm": name, **cfg}, lambda cfg=cfg: X.A7(cfg["alpha"], cfg["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr]))
+                if ds == "ham":                                      # saved am. 16 predictions (A1 / A3 / A4 / A6); A2 / A5 not refitted (am. 16 restriction)
+                    for arm in ("A1", "A3", "A4", "A6"):
+                        here[arm] = {}
+                        for w in TESTS:
+                            g = href[(arm, v, w)].set_index("image").loc[S["test_ids"]]; assert (g.y.to_numpy() == S["y_test"]).all(); here[arm][w] = g.p1.to_numpy()
+                else:
+                    for arm in ablate.ARMS:                          # declared locked-setting control refits (CPU float64; accepted if |dAUROC| <= 0.005)
+                        (a_, c_) = Dt.locked(ds, arm, v)[0][s]
+                        unit(arm, {"arm": arm, "alpha": a_, "C": c_}, lambda arm=arm, a_=a_, c_=c_: ablate.Arm(arm, a_, c_).fit([b[tr] for b in B], yy[tr], A[tr]))
+                here["A0"] = {w: np.asarray(S["A0"][w], float) for w in TESTS}
+                for arm, pw in here.items():
+                    for w in TESTS:
+                        P.setdefault((arm, v, w), []).append(np.c_[1 - pw[w], pw[w]])
+                        frames.append(pd.DataFrame({"dataset": ds, "split": S["split"], "image": np.asarray(S["test_ids"]).astype(str), "group": np.asarray(S["groups_test"]).astype(str),
+                                                    "label": S["y_test"], "position": v, "intervened": (S["pres_test"] if w == "reversed" else np.zeros(len(S["y_test"]), bool)).astype(int),
+                                                    "arm": arm, "test": w, "p1": pw[w]}))
+                fl.append((S["y_test"], S["groups_test"]))
+            if folds is None: folds = fl
+            else: assert all((a[0] == b[0]).all() and (np.asarray(a[1]) == np.asarray(b[1])).all() for a, b in zip(folds, fl)), "test folds differ between positions"
+        X.check_aligned_by_split(pd.concat(frames)); saved += frames                     # within each split: every arm / position / test lists the same images
+        E = Ev(folds, P)
+        if ds == "ham":
+            for arm in ("A1", "A3", "A4", "A6"):
+                d_ = max(abs(E.pt((arm, v, w)) - hpub[(arm, v, w)]) for v in POS for w in TESTS); assert d_ < 1e-9, ("HAM saved predictions != am. 16 rows", arm, d_)
+                status[arm] = ("accepted (saved am. 16 predictions)", {(v, w): {"published": hpub[(arm, v, w)], "refit": hpub[(arm, v, w)], "delta": 0.0} for v in POS for w in TESTS})
+            for arm in ("A2", "A5"): status[arm] = ("unavailable (not refitted; am. 16 restriction)", {})
+        else:
+            ref = pd.read_csv(ROOT / f"results/final/ablation_rows/{ds}.csv")
+            for arm in ablate.ARMS:
+                pub = {(v, w): float(ref[(ref.kind == "arm") & (ref.arm == arm) & (ref.position == v) & (ref.test == w)].value.iloc[0]) for v in POS for w in TESTS}
+                ok, rr = X.ref_accept(pub, {k: E.pt((arm,) + k) for k in pub})
+                status[arm] = ("accepted" if ok else "unavailable (|delta AUROC| > 0.005 vs published)", {(r["position"], r["test"]): r for r in rr})
+        avail = lambda a: a in ("A0", "A7", "A7@A1") or status.get(a, ("",))[0].startswith("accepted")
+        base = {"mark": "*", "study": study, "dataset": ds}
+        def info(k):
+            st = status.get(k[0]); r = st[1].get((k[1], k[2]), {}) if st else {}
+            cv = [conv[(k[0], k[1], S_["split"])]["converged"] for S_ in D_[k[1]] if (k[0], k[1], S_["split"]) in conv]
+            return {"published": r.get("published"), "delta_vs_published": r.get("delta"), "reference_status": st[0] if st else "new arm / saved predictions",
+                    "fits_converged": "" if not cv else f"{sum(cv)}/{len(cv)}"}
+        rows += arm_rows(base, E, info)
+        prim_ok = study == "a7" and ds in ("pad", "bcn")
+        for a, b, v, prim in A7_CONTRASTS:
+            for w in TESTS:
+                if not (avail(a) and avail(b)): rows.append(contrast(base, E, a, b, v, w, status=f"unavailable ({status.get(b, status.get(a, ('missing',)))[0]})")); continue
+                pr = prim and prim_ok and w == "reversed"; rows.append(contrast(base, E, a, b, v, w, 4 if pr else 1, pr))
+        rows += worse(base, E, [a for a in ("A7", "A7@A1", "A1", "A4", "A6") if avail(a)])
+        rows += interactions(base, E, [a for a in ("A7", "A7@A1", "A1", "A4", "A5", "A6") if avail(a)], ref="A1")
+        for a in [a for a in ("A7", "A1", "A4") if avail(a)]:            # paired clean -> position decision flips / probability shifts
+            for v in POS:
+                pc = np.concatenate([p[:, 1] for p in P[(a, v, "clean")]]); pv = np.concatenate([p[:, 1] for p in P[(a, v, "reversed")]])
+                rows += X.sensitivity_rows(pc, pv, np.concatenate([f[0] for f in folds]), np.concatenate([S_["pres_test"] for S_ in D_[v]]), **base, kind="clean -> position change", arm=a, test=v)
+    PRIV.mkdir(parents=True, exist_ok=True); pd.concat(saved).to_csv(PRIV / f"{study}_predictions.csv.gz", index=False)
+    pd.DataFrame(rows).to_csv(RESX / f"{study}_results.csv", index=False); print(pd.DataFrame(rows).round(4).head(60).to_string(), flush=True)
+
+
+def accepted_reference_predictions(ds):
+    """The only route by which A8 or P4 comparisons may use A1 / A4 / A5 / A6: the A7 stage's saved per-image predictions, and only where
+    its results mark the reference accepted (same-device refit, every |dAUROC| <= 0.005; HAM: the saved am. 16 predictions).  A0 and A7
+    come from the same file.  Others -> None ('unavailable')."""
+    study = "a7" if ds in ("pad", "bcn") else "a7_p3"; f = RESX / f"{study}_results.csv"; p = PRIV / f"{study}_predictions.csv.gz"
+    if not (f.exists() and p.exists()): return {}
+    r = pd.read_csv(f); r = r[(r.dataset == ds) & (r.kind == "arm")]; P = pd.read_csv(p, dtype={"image": str, "group": str, "split": str}); P = P[P.dataset == ds]; out = {}
+    for arm in ("A0", "A1", "A4", "A5", "A6", "A7"):
+        st = set(r[r.arm == arm].reference_status.astype(str))
+        ok = arm in ("A0", "A7") or (len(st) == 1 and next(iter(st)).startswith("accepted"))
+        out[arm] = P[P.arm == arm] if ok and (P.arm == arm).any() else None
+    return out
+
+
+# ------------------------------------------------------------------ A8
+def _score_a8(ch, study, ck):
+    import data as Dt
+    Dt.cpu_leace(); C = {(c["dataset"], c["split"], c["arm"]): c for c in ch["choices"] if "arm" in c}; rows = []
+    for ds in R.STUDIES[study]:
+        base = {"mark": "*", "study": study, "dataset": ds}
+        if not any(k[0] == ds for k in C): rows.append({**base, "status": "deferred (no frozen choices)"}); continue
+        P, folds, IV, frames, stopped = {}, [], {}, [], {}
+        sets = a8_sets(ds)
+        for S in sets:
+            fh = X.hash_arrays(S["trip"], S["t0"], {v: S["val"][v] for v in POS}, {k: S["test"][k][0] for k in S["test"]})
+            sh = X.hash_arrays([S["test"][k][1:] for k in ("inside", "outside", "clean")], S["n_orig"], S["train_class"], S["train_pres"])
+            for arm in ARMS8:
+                c = C[(ds, S["split"], arm)]
+                if c.get("status", "ok") != "ok": stopped[arm] = f"{S['split']}: {c['status']}"; continue
+                def fn(arm=arm, c=c):
+                    h, tf, _ = fit8(arm, S, c["C"], c["lambda"]); mf = X.material_failure(h)
+                    info = {"converged": h.converged, "n_iter": h.n_iter, "message": h.message, "material_failure": mf, **h.components}
+                    if mf: return {}, info
+                    return {v: h.predict_proba(tf(S["test"][v][0]))[:, 1] for v in ("inside", "outside", "clean")}, info
+                arr, info = ck.run((ds, S["split"], "all", arm), unit_meta(fh, sh, {"arm": arm, "C": c["C"], "lambda": c["lambda"]}), fn)
+                if info.get("material_failure"): stopped[arm] = f"{S['split']}: stopped at scoring: {info['material_failure']}"; continue
+                for v in POS: P.setdefault((arm, v, "reversed"), []).append(np.c_[1 - arr[v], arr[v]]); P.setdefault((arm, v, "clean"), []).append(np.c_[1 - arr["clean"], arr["clean"]])
+                for v in ("inside", "outside", "clean"):
+                    _, yv, gv, iv, ivm = S["test"][v]
+                    frames.append(pd.DataFrame({"dataset": ds, "split": S["split"], "image": np.asarray(iv).astype(str), "group": np.asarray(gv).astype(str), "label": yv, "arm": arm,
+                                                "position": v, "test": "reversed" if v != "clean" else "clean", "intervened": ivm.astype(int), "p1": arr[v]}))
+            folds.append((S["test"]["clean"][1], S["test"]["clean"][2])); IV[S["split"]] = {v: S["test"][v][4] for v in POS}
+            for v in POS: assert (S["test"][v][1] == S["test"]["clean"][1]).all() and (np.asarray(S["test"][v][3]) == np.asarray(S["test"]["clean"][3])).all()
+        P = {k: p for k, p in P.items() if k[0] not in stopped}                         # an arm stopped in any split is stopped for the dataset
+        frames = [f for f in frames if f.arm.iloc[0] not in stopped]
+        X.check_aligned_by_split(pd.concat(frames))                                     # within each split, across every arm, position and test
+        PRIV.mkdir(parents=True, exist_ok=True); pd.concat(frames).to_csv(PRIV / f"{study}_predictions_{ds}.csv.gz", index=False)
+        for arm, df in accepted_reference_predictions(ds).items():                     # A0 / A1 / A4 / A5 / A7 aligned to the A8 folds by (split, image)
+            if df is None: continue
+            for v in POS:
+                for w in TESTS:
+                    L = []
+                    for S, f in zip(sets, folds):
+                        g = df[(df.split == S["split"]) & (df.position == v) & (df.test == w)].set_index("image").loc[np.asarray(S["test"]["clean"][3]).astype(str)]
+                        assert (g.label.to_numpy() == f[0]).all(), ("reference labels differ", arm, v, w); L.append(np.c_[1 - g.p1.to_numpy(), g.p1.to_numpy()])
+                    P[(f"ref:{arm}", v, w)] = L
+        E = Ev(folds, P); live = [a for a in ARMS8 if a not in stopped]
+        rows += arm_rows(base, E, lambda k: {"note": "reference (A7 stage predictions)" if k[0].startswith("ref:") else "one frozen head scores both positions and the clean test"})
+        prim_ok = study == "a8" and ds in ("pad", "bcn")
+        for a, b, prim in (("T3", "T1", True), ("T4", "T2", True), ("T4", "T3", False), ("T2", "T1", False), ("T1", "T0", False)):
+            if a in stopped or b in stopped:
+                rows.append({**base, "kind": "worse-position contrast", "arm": f"{a} - {b}", "status": f"unavailable ({stopped.get(a) or stopped.get(b)})"}); continue
+            pr = prim and prim_ok
+            rows.append({**base, "kind": "worse-position contrast", "arm": f"{a} - {b}", "primary": pr,
+                         "diff": min(E.pt((a, v, "reversed")) for v in POS) - min(E.pt((b, v, "reversed")) for v in POS),
+                         **X.worse_position_contrast(E.d((a, "inside", "reversed")), E.d((a, "outside", "reversed")), E.d((b, "inside", "reversed")), E.d((b, "outside", "reversed")), 4 if pr else 1)})
+            for v in POS:
+                for w in TESTS: rows.append(contrast(base, E, a, b, v, w))
+        for a in live:                                                                 # A8 vs A0 / A1 / A4 / A5 / A7 (descriptive)
+            for r_ in ("A0", "A1", "A4", "A5", "A7"):
+                for v in POS:
+                    for w in TESTS:
+                        rows.append(contrast(base, E, a, f"ref:{r_}", v, w, status=None if E.has((f"ref:{r_}", v, w)) else "unavailable (reference not accepted or not saved)"))
+        if all(E.has(("ref:A0", v, "reversed")) for v in POS): rows += interactions(base, E, live + [f"ref:{a}" for a in ("A1", "A4", "A7") if E.has((f"ref:{a}", "inside", "reversed"))], ref="T1", a0="ref:A0")
+        rows += worse(base, E, live)
+        for arm in live:                                                               # sensitivity: intervened images (primary) + full population
+            for v in POS:
+                pc = np.concatenate([p[:, 1] for p in P[(arm, v, "clean")]]); pv = np.concatenate([p[:, 1] for p in P[(arm, v, "reversed")]])
+                rows += X.sensitivity_rows(pc, pv, np.concatenate([f[0] for f in folds]), np.concatenate([IV[S["split"]][v] for S in sets]), **base, kind="sensitivity", arm=arm, test=v)
+        for a, st in stopped.items(): rows.append({**base, "kind": "arm status", "arm": a, "status": st})
+        for a in ARMS8:                                                                # transparency: dev-time candidates excluded by the material-failure rule
+            nf = sum(int(C[(ds, S["split"], a)].get("n_failed_candidates", 0)) for S in sets)
+            rows.append({**base, "kind": "arm status", "arm": a, "n_failed_dev_candidates": nf,
+                         "status": stopped.get(a, "ok") + ("" if nf == 0 else f"; {nf} development candidate(s) failed materially and were excluded "
+                                                           "(under the stricter reading of §6 'a material failure stops that arm', this arm would be stopped)")})
+    pd.DataFrame(rows).to_csv(RESX / f"{study}_results.csv", index=False)
+
+
+# ------------------------------------------------------------------ PAD B0-B3
+def _score_b2(ch, study, ck):
     import data as Dt, padgroup as PG, d7
-    P = Dt.pad_sixclass(); y, g, fo = P["y"], P["g"], P["fo"]; K = 6; dec = {}; scores = {}
+    P = Dt.pad_sixclass(ck); y, g, fo = P["y"], P["g"], P["fo"]; K = 6; CL = P["classes"]; dec = {}; scores = {}; probs = {}
     C = {(c["fold"], c["method"]): c for c in ch["choices"]}
     for F in P["folds"]:
         for m, Pt in F["test"].items():
-            c = C[(F["k"], m)]
+            c = C[(F["k"], m)]; probs.setdefault(m, np.zeros((len(y), K)))[F["te"]] = Pt
             for rule, b in (("B0", np.zeros(K)), ("B1", X.center(-c["B1"]["tau"] * np.log(F["prior"]))), ("B2", np.array(c["B2"]["b"])), ("B3", np.array(c["B3"]["b"]))):
                 key = (m, rule); dec.setdefault(key, np.full(len(y), -1)); scores.setdefault(key, np.zeros((len(y), K)))
                 if rule == "B1": dec[key][F["te"]] = d7.la_decide(Pt, F["prior"], c["B1"]["tau"]); s = d7.la_scores(Pt, F["prior"], c["B1"]["tau"])
@@ -164,127 +472,155 @@ def _score_b2(ch):
     la = pd.read_csv(ROOT / "results/final/padgroup_la_star.csv"); r1 = la[(la.method == "vF-img-PD-LA") & la.subset.str.startswith("all")].iloc[0]
     assert abs(d7.acc_bacc(y, dec[("vF-img-PD", "B1")], K)[1] - r1.bacc) < 1e-9, "B1 parity with the am. 15 * row"
     PRIV.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame({"image": P["d"].image, "patient": g, "fold": fo, "label": y, **{f"{m}|{r}": v for (m, r), v in dec.items()}}).to_csv(PRIV / "b2_decisions.csv.gz", index=False)
-    rows = []
-    for keep_name, keep in (("all 2,298", np.ones(len(y), bool)), ("without the 32 byte-identical images", ~P["dup"])):
-        for (m, r), v in dec.items():
-            a, b = d7.acc_bacc(y[keep], v[keep], K); rec, pre, cm = d7.per_class(y[keep], v[keep], P["classes"])
-            rows.append({"mark": "*", "subset": keep_name, "method": m, "rule": r, "n": int(keep.sum()), "accuracy": a, "bacc": b, **rec, **pre,
-                         "scc_to_bcc_ack": int(cm[4, 1] + cm[4, 2]), "mel_errors": int(cm[5].sum() - cm[5, 5]), "absent_predicted": [P["classes"][c] for c in range(K) if cm[:, c].sum() == 0],
-                         "confusion": json.dumps(cm.tolist())})
-    pd.DataFrame(rows).to_csv(RESX / "b2_results.csv", index=False)
+    pd.DataFrame({"image": P["d"].image, "patient": g, "fold": fo, "label": y, **{f"{m}|{r}": v for (m, r), v in dec.items()},
+                  **{f"{m}|p{j}": probs[m][:, j] for m in probs for j in range(K)}}).to_csv(PRIV / "b2_decisions.csv.gz", index=False)
+    rows, prows = b2_tables(y, g, fo, P["dup"], CL, dec, probs)
+    pd.DataFrame(rows).to_csv(RESX / "b2_results.csv", index=False); pd.DataFrame(prows).to_csv(RESX / "b2_probability_metrics.csv", index=False)
     fam = [("vF-img-PD", "B2", "vF-img-PD", "B0"), ("vF-img-PD", "B2", "vF-img-PD", "B1")] + [("vF-img-PD", "B2", m, "B2") for m in ("PanDerm-L probe", "DermLIP_ViT-B-16 probe", "DermLIP_PanDerm-B probe")]
     out = []
-    for keep_name, keep in (("all 2,298", np.ones(len(y), bool)),):
+    for sname, keep in (("all 2,298", np.ones(len(y), bool)), ("without the 32 byte-identical images", ~P["dup"])):
         D = {k: PG._pooled_boot(y, scores[k], g, fo, keep) for k in {x for f in fam for x in ((f[0], f[1]), (f[2], f[3]))}}
         for a1, r1_, a2, r2 in fam:
             for met in ("accuracy", "bacc"):
                 da = D[(a1, r1_)]["err" if met == "accuracy" else "bacc"]; db = D[(a2, r2)]["err" if met == "accuracy" else "bacc"]
                 d = (db - da) if met == "accuracy" else (da - db); d = d.cpu().numpy() if hasattr(d, "cpu") else np.asarray(d)
                 pa = d7.acc_bacc(y[keep], dec[(a1, r1_)][keep], K); pb = d7.acc_bacc(y[keep], dec[(a2, r2)][keep], K); j = 0 if met == "accuracy" else 1
-                out.append({"mark": "*", "family": "PAD B2 (k = 10)", "subset": keep_name, "a": f"{a1} {r1_}", "b": f"{a2} {r2}", "metric": met, "val_a": pa[j], "val_b": pb[j], "diff": pa[j] - pb[j], **X.interval(d, 10)})
-    pd.DataFrame(out).to_csv(RESX / "b2_contrasts.csv", index=False); print(pd.DataFrame(out)[["a", "b", "metric", "diff", "lo", "hi"]].round(4).to_string(), flush=True)
+                out.append({"mark": "*", "family": "PAD B2 (k = 10)" if sname.startswith("all") else "PAD B2 (k = 10), duplicate-excluded sensitivity (no retuning)",
+                            "subset": sname, "a": f"{a1} {r1_}", "b": f"{a2} {r2}", "metric": met, "val_a": pa[j], "val_b": pb[j], "diff": pa[j] - pb[j], **X.interval(d, 10)})
+    pd.DataFrame(out).to_csv(RESX / "b2_contrasts.csv", index=False); print(pd.DataFrame(out)[["subset", "a", "b", "metric", "diff", "lo", "hi"]].round(4).to_string(), flush=True)
 
 
-def _score_a7(ch):
-    import data as Dt, boot
-    VFm = Dt.cpu_leace(); from probe import BlockProbe; import ablate
-    C = {(c["dataset"], c["position"], c["split"]): c for c in ch["choices"]}; rows, saved = [], []
-    for ds, (D, meta) in (("pad", Dt.pad_e5()), ("bcn", Dt.bcn_e2())):
-        P = {}; folds = None
-        for v in ("inside", "outside"):
-            fl = []
-            for s, S in enumerate(D[v]):
-                B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; c = C[(ds, v, S["split"])]
-                ev = {"reversed": ix["test"], "clean": ix["clean"]}
-                for name, (a, cc, erase) in (("A7", (c["A7"]["alpha"], c["A7"]["C"], True)), ("A7@A1", (c["A7@A1"]["alpha"], c["A7@A1"]["C"], True))):
-                    m = X.A7(a, cc, erase, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr])
-                    for w, r in ev.items(): P.setdefault((name, v, w), []).append(m.predict_proba([b[r] for b in B]))
-                for arm in ablate.ARMS:                                   # declared locked-setting control refits (references)
-                    (a, cc) = Dt.locked(ds, arm, v)[0][s]; m = ablate.Arm(arm, a, cc).fit([b[tr] for b in B], yy[tr], A[tr])
-                    for w, r in ev.items(): P.setdefault((arm, v, w), []).append(m.predict_proba([b[r] for b in B]))
-                for w in ev: P.setdefault(("A0", v, w), []).append(np.c_[1 - S["A0"][w], S["A0"][w]])
-                fl.append((S["y_test"], S["groups_test"]))
-            folds = folds or fl
-        FB = boot.FoldBoot(folds); pt = lambda k: float(np.mean([boot.point(f[0], p)["auroc"] for f, p in zip(folds, P[k])]))
-        ref = pd.read_csv(ROOT / f"results/final/ablation_rows/{ds}.csv"); avail, refrows = {}, {}
-        for arm in list(ablate.ARMS):                         # am. 17 correction: same-device (CPU) refit accepted if every |dAUROC| <= 0.005
-            pub = {(v, w): ref[(ref.kind == "arm") & (ref.arm == arm) & (ref.position == v) & (ref.test == w)].value.iloc[0] for v in ("inside", "outside") for w in ("reversed", "clean")}
-            avail[arm], rr = X.ref_accept(pub, {k: pt((arm,) + k) for k in pub}); refrows[arm] = {(r["position"], r["test"]): r for r in rr}
-        Dd = {k: FB.dist(p)["auroc"] for k, p in P.items() if k[0] in ("A0", "A7", "A7@A1") or avail.get(k[0])}
-        for k in P:
-            rr = refrows.get(k[0], {}).get((k[1], k[2]), {})
-            rows.append({"mark": "*", "dataset": ds, "kind": "arm", "arm": k[0], "position": k[1], "test": k[2], "auroc": pt(k), "published": rr.get("published"),
-                         "delta_vs_published": rr.get("delta"), "reference_status": ("accepted" if avail[k[0]] else "unavailable (|delta| > 0.005)") if k[0] in avail else "new arm / saved predictions"})
-        for a, b, v, prim in (("A7", "A1", "inside", True), ("A7", "A4", "outside", True), ("A7", "A1", "outside", False), ("A7", "A4", "inside", False), ("A7", "A0", "inside", False),
-                              ("A7", "A0", "outside", False), ("A7", "A5", "inside", False), ("A7", "A5", "outside", False), ("A7", "A6", "inside", False), ("A7", "A6", "outside", False),
-                              ("A7", "A7@A1", "inside", False), ("A7", "A7@A1", "outside", False), ("A7@A1", "A1", "inside", False), ("A7@A1", "A1", "outside", False)):
-            for w in ("reversed", "clean"):
-                if (b, v, w) not in Dd: rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "status": "unavailable (reference refit |dAUROC| > 0.005 vs published)"}); continue
-                rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "position": v, "test": w, "primary": prim and w == "reversed",
-                             "diff": pt((a, v, w)) - pt((b, v, w)), **X.interval(Dd[(a, v, w)] - Dd[(b, v, w)], 4 if (prim and w == "reversed") else 1)})
-        for a in ("A7", "A1", "A4"):
-            if (a, "inside", "reversed") in Dd:
-                rows.append({"mark": "*", "dataset": ds, "kind": "worse position", "arm": a, "test": "reversed", "auroc": min(pt((a, "inside", "reversed")), pt((a, "outside", "reversed"))),
-                             **X.interval(np.minimum(Dd[(a, "inside", "reversed")], Dd[(a, "outside", "reversed")]))})
-                go = Dd[(a, "outside", "reversed")] - Dd[("A0", "outside", "reversed")]; gi = Dd[(a, "inside", "reversed")] - Dd[("A0", "inside", "reversed")]
-                rows.append({"mark": "*", "dataset": ds, "kind": "interaction", "arm": a, "diff": (pt((a, "outside", "reversed")) - pt(("A0", "outside", "reversed"))) - (pt((a, "inside", "reversed")) - pt(("A0", "inside", "reversed"))), **X.interval(go - gi)})
-        for k, p in P.items(): saved.append(pd.DataFrame({"dataset": ds, "arm": k[0], "position": k[1], "test": k[2], "fold": np.concatenate([[i] * len(q) for i, q in enumerate(p)]), "p1": np.concatenate([q[:, 1] for q in p])}))
-    PRIV.mkdir(parents=True, exist_ok=True); pd.concat(saved).to_csv(PRIV / "a7_predictions.csv.gz", index=False)
-    pd.DataFrame(rows).to_csv(RESX / "a7_results.csv", index=False); print(pd.DataFrame(rows).round(4).head(60).to_string(), flush=True)
+def b2_tables(y, g, fo, dup, CL, dec, probs):
+    """Decision metrics per (subset, fold | pooled, method, rule) and original-probability metrics per (subset, fold | pooled, method)."""
+    rows, prows = [], []
+    for sname, keep in (("all 2,298", np.ones(len(y), bool)), ("without the 32 byte-identical images", ~np.asarray(dup, bool))):
+        for fold in ["pooled"] + sorted(set(int(f) for f in fo)):
+            sel = keep & ((np.asarray(fo) == fold) if fold != "pooled" else True)
+            for (m, r), v in dec.items(): rows.append({"mark": "*", "subset": sname, "fold": fold, "method": m, "rule": r, **X.mc_metrics(y[sel], v[sel], CL, g[sel], dec[(m, "B0")][sel])})
+            for m, Pm in probs.items(): prows.append({"mark": "*", "subset": sname, "fold": fold, "method": m, "rule": "original probabilities (B0-B3)", **X.prob_metrics(y[sel], Pm[sel], CL)})
+    return rows, prows
 
 
-def _score_a8(ch):
-    import data as Dt, boot
-    Dt.cpu_leace(); C = {(c["dataset"], c["split"], c["arm"]): c for c in ch["choices"] if "arm" in c}; rows = []
-    for ds in ("pad", "bcn"):
-        if not any(k[0] == ds for k in C): rows.append({"mark": "*", "dataset": ds, "status": "deferred (no frozen choices)"}); continue
-        P = {}; folds = {}; IV = {}; frames = []
-        for S in a8_sets(ds):
-            for arm in ARMS8:
-                c = C[(ds, S["split"], arm)]; h, tf, _ = fit8(arm, S, c["C"], c["lambda"])
-                pc = h.predict_proba(tf(S["test"]["clean"][0]))
-                for v in ("inside", "outside", "clean"):
-                    p = h.predict_proba(tf(S["test"][v][0])) if v != "clean" else pc; P.setdefault((arm, v), []).append(p); _, yv, gv, iv, ivm = S["test"][v]
-                    frames.append(pd.DataFrame({"split": S["split"], "image": iv, "group": gv, "arm": arm, "position": v, "intervened": ivm.astype(int), "label": yv, "p1": p[:, 1]}))
-            for v in ("inside", "outside", "clean"): folds.setdefault(v, []).append((S["test"][v][1], S["test"][v][2])); IV.setdefault(v, []).append(S["test"][v][4])
-        X.check_aligned([f for f in frames])                                                    # same split / image / group order for every arm and position
-        PRIV.mkdir(parents=True, exist_ok=True); pd.concat(frames).to_csv(PRIV / f"a8_predictions_{ds}.csv.gz", index=False)
-        FB = boot.FoldBoot(folds["clean"]); assert all((a[0] == b[0]).all() and (a[1] == b[1]).all() for a, b in zip(folds["clean"], folds["inside"]))
-        pt = lambda k: float(np.mean([boot.point(f[0], p)["auroc"] for f, p in zip(folds["clean"], P[k])])); Dd = {k: FB.dist(p)["auroc"] for k, p in P.items()}
-        for k in P: rows.append({"mark": "*", "dataset": ds, "kind": "arm", "arm": k[0], "test": k[1], "auroc": pt(k)})
-        for a, b, prim in (("T3", "T1", True), ("T4", "T2", True), ("T4", "T3", False), ("T2", "T1", False), ("T1", "T0", False)):
-            rows.append({"mark": "*", "dataset": ds, "kind": "worse-position contrast", "arm": f"{a} - {b}", "primary": prim,
-                         "diff": min(pt((a, "inside")), pt((a, "outside"))) - min(pt((b, "inside")), pt((b, "outside"))),
-                         **X.worse_position_contrast(Dd[(a, "inside")], Dd[(a, "outside")], Dd[(b, "inside")], Dd[(b, "outside")], 4 if prim else 1)})
-            for v in ("inside", "outside", "clean"):
-                rows.append({"mark": "*", "dataset": ds, "kind": "contrast", "arm": f"{a} - {b}", "test": v, "diff": pt((a, v)) - pt((b, v)), **X.interval(Dd[(a, v)] - Dd[(b, v)])})
-        for arm in ARMS8:                                               # sensitivity clean -> position, by class: intervened images (primary) + full population
-            for v in ("inside", "outside"):
-                pc = np.concatenate([p[:, 1] for p in P[(arm, "clean")]]); pv = np.concatenate([p[:, 1] for p in P[(arm, v)]])
-                yy = np.concatenate([f[0] for f in folds["clean"]]); iv = np.concatenate(IV[v])
-                rows += X.sensitivity_rows(pc, pv, yy, iv, mark="*", dataset=ds, kind="sensitivity", arm=arm, test=v)
-    pd.DataFrame(rows).to_csv(RESX / "a8_results.csv", index=False)
+# ================================================================== report (tables + plots from saved results only)
+def _md(df, cols, fmt=4):
+    cols = [c for c in cols if c in df.columns]; d = df[cols].copy()
+    for c in cols:
+        if pd.api.types.is_float_dtype(d[c]): d[c] = d[c].map(lambda x: "" if pd.isna(x) else f"{x:.{fmt}f}")
+    return "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n" + "\n".join("| " + " | ".join("" if (isinstance(x, float) and np.isnan(x)) else str(x) for x in r) + " |" for r in d.itertuples(index=False))
+
+
+def build_report(resx=None):
+    """REPORT.md + plots from the aggregate result CSVs only (no data access).  Every row is marked '*'."""
+    resx = Path(resx or RESX); figs = []
+    parts = ["# A73 am. 17 extension results (*)\n", "Rows marked * are A73 am. 17 extension rows (no confirmatory win, fresh-test or clinical claim). HAM rows use only "
+             "the am. 16 corrected inputs. Generated by `run.py report` from the aggregate CSVs in this folder.\n"]
+    for study in ("a7", "a7_p3", "a8", "a8_p3"):
+        f = resx / f"{study}_results.csv"
+        if not f.exists(): parts.append(f"\n## {study}\n\nnot scored yet\n"); continue
+        r = pd.read_csv(f); parts.append(f"\n## {study}\n"); a = r[r.kind == "arm"] if "kind" in r else r.iloc[:0]
+        if len(a): parts.append("\n### Arms\n\n" + _md(a, ["mark", "dataset", "arm", "position", "test", "auroc", "auroc_lo95", "auroc_hi95", "bacc", "sensitivity", "specificity",
+                                                         "published", "delta_vs_published", "reference_status", "fits_converged"]))
+        for kind in ("contrast", "worse-position contrast", "worse position (reversed)", "interaction (outside - inside gain over A0)", "degradation (clean - reversed)", "arm status"):
+            c = r[r.kind == kind] if "kind" in r else r.iloc[:0]
+            if len(c): parts.append(f"\n### {kind}\n\n" + _md(c, ["mark", "dataset", "arm", "position", "test", "metric", "primary", "diff", "lo", "hi", "lo95", "hi95", "p", "auroc", "status"]))
+        c = r[r.kind.astype(str).str.startswith("interaction difference")] if "kind" in r else r.iloc[:0]
+        if len(c): parts.append("\n### interaction differences\n\n" + _md(c, ["mark", "dataset", "kind", "arm", "diff", "lo95", "hi95", "p"]))
+        s = r[r.kind.isin(["sensitivity", "clean -> position change"])] if "kind" in r else r.iloc[:0]
+        if len(s): parts.append("\n### clean -> position change (intervened images, then full population)\n\n" + _md(s, ["mark", "dataset", "arm", "test", "population", "class", "n", "n_intervened",
+                                                                                                                         "n_class_total", "mean_abs_dp", "flip_rate", "margin_shift"]))
+        if len(a):
+            try:
+                import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+                for ds, gq in a[a.test == "reversed"].groupby("dataset"):
+                    fig, ax = plt.subplots(figsize=(7, 3.2)); arms = list(dict.fromkeys(gq.arm)); xs = np.arange(len(arms))
+                    for j, v in enumerate(POS):
+                        h = gq[gq.position == v].set_index("arm").reindex(arms)
+                        ax.errorbar(xs + (j - 0.5) * 0.25, h.auroc, yerr=[h.auroc - h.auroc_lo95, h.auroc_hi95 - h.auroc], fmt="o", capsize=2, label=f"disc {v}")
+                    ax.set_xticks(xs, arms, rotation=30); ax.set_ylabel("reversed AUROC (*)"); ax.set_title(f"{study} {ds} (*)"); ax.legend(frameon=False, fontsize=8); fig.tight_layout()
+                    p = resx / "plots" / f"{study}_{ds}.png"; p.parent.mkdir(exist_ok=True); fig.savefig(p, dpi=120); plt.close(fig); figs.append(p); parts.append(f"\n![{study} {ds}](plots/{p.name})\n")
+            except ImportError: parts.append("\n(matplotlib unavailable: no plots)\n")
+    for name, cols in (("b2_results.csv", ["mark", "subset", "fold", "method", "rule", "accuracy", "bacc", "weighted_f1", "macro_f1", "recall_SCC", "recall_MEL", "scc_to_bcc_ack", "fixes_vs_B0", "breaks_vs_B0", "absent_predicted"]),
+                       ("b2_contrasts.csv", ["mark", "family", "subset", "a", "b", "metric", "diff", "lo", "hi", "p"]),
+                       ("b2_probability_metrics.csv", ["mark", "subset", "fold", "method", "auroc_ovr_macro", "ap_ovr_macro", "log_loss", "brier", "ece_top_label"]),
+                       ("p4_results.csv", ["mark", "experiment", "dataset", "arm", "position", "variant", "metric", "value", "lo95", "hi95", "status"])):
+        f = resx / name
+        if f.exists():
+            d = pd.read_csv(f)
+            if "fold" in d: d = d[d.fold.astype(str) == "pooled"]
+            parts.append(f"\n## {name} (pooled rows; per-fold rows in the CSV)\n\n" + _md(d, cols))
+    if (resx / "REGISTRY.md").exists(): parts.append("\n## Registry\n\nEvery registered experiment, its status, dependency, cost and resume command: [REGISTRY.md](REGISTRY.md).\n")
+    (resx / "REPORT.md").write_text("\n".join(parts) + "\n"); return resx / "REPORT.md", figs
 
 
 def report():
-    R.gate("report", R.EST_H["report"]); R.status("report stage: tables and plots from saved predictions only.")
+    R.gate("report", R.EST_H["report"])
+    with R.Lock():
+        registry(write=True); f, figs = build_report()
+        R.status(f"report: {f.relative_to(ROOT)} and {len(figs)} plot(s) rebuilt from the aggregate results.")
+        r = subprocess.run([str(R.HERE / "push.sh"), "A73 am. 17: extension report (*)", str(f.relative_to(ROOT)), str((RESX / "REGISTRY.md").relative_to(ROOT)),
+                            str((RESX / "registry.json").relative_to(ROOT)), *[str(p.relative_to(ROOT)) for p in figs], str(R.STATUS.relative_to(ROOT))], cwd=ROOT)
+        assert r.returncode == 0, "report push failed"
 
 
-def resume():
-    """Next unfinished stage in budget order; prints the exact blocker otherwise."""
-    for st, ok in (("b2_dev", (RESX / "choices_b2.json").exists()), ("a7_dev", (RESX / "choices_a7.json").exists())):
-        if not ok: print("next:", st); return
-    print("next: freeze / score per study (see run.py docstring)")
+# ================================================================== registry and safe resume
+def _score_state(study):
+    ch = R.frozen(study)
+    return None if ch is None else R.Marker(R.marker_key(study, "all", "all", "all", ch)).state()
 
 
-def accepted_reference_predictions(ds):
-    """The only route by which A8 or transfer comparisons may use A1 / A4 / A5 / A6: the A7 stage's same-device CPU refits, and only
-    where a7_results.csv marks the reference 'accepted' (every |dAUROC| <= 0.005 vs published).  Others return None (-> 'unavailable')."""
-    f = RESX / "a7_results.csv"; p = PRIV / "a7_predictions.csv.gz"
-    if not (f.exists() and p.exists()): return {}
-    r = pd.read_csv(f); r = r[(r.dataset == ds) & (r.kind == "arm")]; P = pd.read_csv(p); P = P[P.dataset == ds]; out = {}
-    for arm in ("A1", "A4", "A5", "A6"):
-        st = set(r[r.arm == arm].reference_status)
-        out[arm] = P[P.arm == arm] if st == {"accepted"} else None
-    return out
+def plan():
+    """Every registered experiment in budget order: (id, description, run.py argv, done(), dependency, est. hours)."""
+    ex = lambda p: (PRIV / p).exists(); ch = lambda s: (RESX / f"choices_{s}.json").exists(); fr = lambda s: R.frozen(s) is not None; sc = lambda s: _score_state(s) == "done"
+    E = R.EST_H; import p4
+    steps = [("B2-dev", "PAD B2 / B3 development (validation only)", ["b2_dev"], lambda: ch("b2"), "original queue finished", E["b2"] / 2),
+             ("A7-dev", "A7 PAD E5 / BCN E2 development", ["a7_dev", "a7"], lambda: ch("a7"), "original queue finished", E["a7"] / 2),
+             ("B2-freeze", "freeze B2 choices (commit + push)", ["freeze", "b2"], lambda: fr("b2"), "B2-dev", 0.02),
+             ("A7-freeze", "freeze A7 choices (commit + push)", ["freeze", "a7"], lambda: fr("a7"), "A7-dev", 0.02),
+             ("A7-score", "A7 PAD E5 / BCN E2 one-time score (P1; primary family k = 4)", ["score", "a7"], lambda: sc("a7"), "A7-freeze", E["a7"] / 2),
+             ("B2-score", "PAD B2 one-time score (P1; primary family k = 10)", ["score", "b2"], lambda: sc("b2"), "B2-freeze", E["b2"] / 2),
+             ("A8-PAD-extract", "PAD E5 renders + W features for 772 training originals without a disc (GPU)", ["a8_pad_extract"], lambda: ex("pd/padx_outside.npz"),
+              "original queue and exclusive timing finished", E["a8_pad_extract"]),
+             ("A8-dev", "A8 PAD E5 / BCN E2 development", ["a8_dev", "a8"], lambda: ch("a8"), "A8-PAD-extract", E["a8"] / 2),
+             ("A8-freeze", "freeze A8 choices (commit + push)", ["freeze", "a8"], lambda: fr("a8"), "A8-dev", 0.02),
+             ("A8-score", "A8 PAD E5 / BCN E2 one-time score (P2; primary family k = 4)", ["score", "a8"], lambda: sc("a8"), "A8-freeze; A7-score (references)", E["a8"] / 2),
+             ("A7-P3-dev", "A7 corrected HAM / rebuilt CBDebug development", ["a7_dev", "a7_p3"], lambda: ch("a7_p3"), "P1 / P2 secured", E["a7_p3"] / 2),
+             ("A7-P3-freeze", "freeze A7 P3 choices", ["freeze", "a7_p3"], lambda: fr("a7_p3"), "A7-P3-dev", 0.02),
+             ("A7-P3-score", "A7 HAM / CBDebug one-time score (descriptive)", ["score", "a7_p3"], lambda: sc("a7_p3"), "A7-P3-freeze", E["a7_p3"] / 2),
+             ("A8-HAM-extract", "HAM renders + W features for 5,803 training originals without a disc (GPU)", ["a8_ham_extract"], lambda: ex("pd/hamx_outside.npz"), "P1 / P2 secured", E["a8_ham_extract"]),
+             ("A8-P3-dev", "A8 HAM / CBDebug development", ["a8_dev", "a8_p3"], lambda: ch("a8_p3"), "A8-HAM-extract", E["a8_p3"] / 2),
+             ("A8-P3-freeze", "freeze A8 P3 choices", ["freeze", "a8_p3"], lambda: fr("a8_p3"), "A8-P3-dev", 0.02),
+             ("A8-P3-score", "A8 HAM / CBDebug one-time score (descriptive)", ["score", "a8_p3"], lambda: sc("a8_p3"), "A8-P3-freeze; A7-P3-score (references)", E["a8_p3"] / 2)]
+    return steps + p4.plan_steps() + [("report", "REPORT.md + plots + registry (push)", ["report"], lambda: False, "any scored study", E["report"])]
+
+
+def registry(write=False):
+    """REGISTRY.md / registry.json: every registered experiment with its status, dependency, estimated cost and exact resume command."""
+    import p4
+    rows = []
+    for sid, desc, argv, done, dep, h in plan():
+        try: d = bool(done())
+        except Exception as e: d = False; dep = f"{dep} (state unreadable: {type(e).__name__})"
+        rows.append({"id": sid, "experiment": desc, "status": "completed" if d else "pending", "dependency": dep, "est_hours": round(h, 2), "est_usd": round(h * R.RATE, 2),
+                     "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py " + " ".join(argv) + " --go"})
+    for sid, desc, dep, h in p4.deferred():
+        rows.append({"id": sid, "experiment": desc, "status": "deferred", "dependency": dep, "est_hours": round(h, 2), "est_usd": round(h * R.RATE, 2), "command": "(not runnable now: see dependency)"})
+    df = pd.DataFrame(rows); print(df[["id", "status", "dependency", "est_hours", "est_usd"]].to_string(index=False), flush=True)
+    if write:
+        RESX.mkdir(parents=True, exist_ok=True); json.dump(rows, open(RESX / "registry.json", "w"), indent=1)
+        (RESX / "REGISTRY.md").write_text("# A73 am. 17 extension — registered experiments\n\nGenerated by `run.py registry --write` "
+                                          f"({time.strftime('%F %H:%M UTC', time.gmtime())}; spend so far US$ {R.spend():.2f} of {R.CAP}). Every stage refuses to run while the "
+                                          "original queue is active and checks the budget margin; `run.py resume --go` runs the next pending step.\n\n" + _md(df, list(df.columns)) + "\n")
+    return df
+
+
+def resume(*_):
+    """Safe resume: runs the next pending registered step (each in its own process, after its own queue / budget / lock checks), repeating
+    until every step is completed or one fails or is blocked.  Completed steps are never rerun; an interrupted score resumes from its
+    verified checkpoints."""
+    while True:
+        nxt = next(((sid, argv) for sid, desc, argv, done, dep, h in plan() if sid != "report" and not done()), None)
+        if nxt is None:
+            r = subprocess.run([sys.executable, str(R.HERE / "run.py"), "report", "--go"]); print("resume: every registered step completed; report rc", r.returncode, flush=True); return
+        print("resume: running", nxt[0], *nxt[1], flush=True)
+        r = subprocess.run([sys.executable, str(R.HERE / "run.py"), *nxt[1], "--go"])
+        if r.returncode != 0: print("resume: stopped at", nxt[0], "rc", r.returncode, flush=True); sys.exit(r.returncode)

@@ -3,7 +3,7 @@
   A8        paired counterfactual consistency head (two-logit, BlockProbe convention)
   A7        masked-only arm with within-class LEACE (ablate.Arm convention (False, "masked", True))
   boot      paired-bootstrap helpers (finite-draw p, per-draw worse position)"""
-import hashlib, itertools
+import hashlib, itertools, json
 import numpy as np
 from scipy.optimize import minimize
 
@@ -273,10 +273,115 @@ def sensitivity_rows(pc, pv, y, intervened, **key):
 
 
 def check_aligned(frames, keys=("split", "image", "group")):
-    """Identical row order (split, image, group) across every arm / position before any paired analysis."""
+    """Identical row order across a list of frames that all belong to ONE dataset and ONE split (see check_aligned_by_split)."""
     ref = None
     for f in frames:
         k = f[list(keys)].astype(str).to_numpy()
         if ref is None: ref = k
         elif k.shape != ref.shape or not (k == ref).all(): raise ValueError("prediction rows are not identically ordered")
     return True
+
+
+def check_aligned_by_split(df, unit=("dataset", "split"), across=("arm", "position", "test"), keys=("image", "group", "label")):
+    """Per-image prediction table (long format): within every (dataset, split), every (arm, position, test) block must list the same
+    images, groups and labels in the same order, with no repeated image.  Different splits are never compared with each other.
+    Returns {(dataset, split): n_images}."""
+    unit = [c for c in unit if c in df.columns]; across = [c for c in across if c in df.columns]; out = {}
+    for u, g in df.groupby(unit, sort=False):
+        ref = None
+        for a, h in g.groupby(across, sort=False):
+            k = h[list(keys)].astype(str).to_numpy()
+            if len(set(h["image"].astype(str))) != len(h): raise ValueError(f"repeated image within {u} {a}")
+            if ref is None: ref, ra = k, a
+            elif k.shape != ref.shape or not (k == ref).all(): raise ValueError(f"prediction rows not identically ordered within {u}: {a} vs {ra}")
+        out[u if isinstance(u, tuple) else (u,)] = len(ref)
+    return out
+
+
+# ======================================================================== optimizer convergence (A8; registered retry, then the material-failure rule)
+def material_failure(h):
+    """None if the fit is usable, else the reason.  The registered retry (x4 iterations when the iteration limit was hit, as BlockProbe)
+    has already run inside PairHead.fit; a fit that still did not converge, or has non-finite weights / objective, is a material failure:
+    it cannot be selected, and at scoring time it stops that arm for that split."""
+    if not np.isfinite(np.asarray(h.W)).all(): return "non-finite weights"
+    if not all(np.isfinite(v) for v in h.components.values()): return "non-finite objective"
+    if not h.converged: return f"not converged after the registered retry ({h.message})"
+    return None
+
+
+def select_valid(scores, failed=()):
+    """scores {(lam, C): mean validation AUROC}; failed: keys with a material failure (never selected).  Highest score; ties -> smaller
+    lambda, then smaller C.  None if no candidate is usable."""
+    ok = {k: v for k, v in scores.items() if k not in set(failed) and np.isfinite(v)}
+    if not ok: return None
+    best = max(ok.values()); return min(k for k, v in ok.items() if v == best)
+
+
+# ======================================================================== hashes for checkpoint verification
+def hash_arrays(*objs):
+    """sha1 over shapes, dtypes and bytes of arrays (lists / tuples / dicts of arrays are walked in order; other objects via repr)."""
+    h = hashlib.sha1()
+    def walk(o):
+        if isinstance(o, dict):
+            for k in sorted(o, key=str): h.update(str(k).encode()); walk(o[k])
+        elif isinstance(o, (list, tuple)):
+            h.update(b"[%d" % len(o)); [walk(x) for x in o]; h.update(b"]")
+        elif isinstance(o, np.ndarray) or hasattr(o, "__array__"):
+            a = np.ascontiguousarray(np.asarray(o))
+            if a.dtype == object: a = np.array([str(x) for x in a.ravel()]).reshape(a.shape)
+            h.update(f"{a.dtype.str}{a.shape}".encode()); h.update(a.tobytes())
+        else: h.update(repr(o).encode())
+    for o in objs: walk(o)
+    return h.hexdigest()
+
+
+# ======================================================================== PAD six-class reporting (B0-B3)
+def mc_metrics(y, pr, classes, g=None, ref=None):
+    """Decision metrics: accuracy, BACC, weighted / macro F1, per class support, patients, recall, precision, FP, FN; SCC -> BCC/ACK and MEL
+    errors; absent predicted classes; confusion; fixes / breaks vs ref (B0 decisions on the same rows)."""
+    y = np.asarray(y); pr = np.asarray(pr); K = len(classes); cm = np.zeros((K, K), int); np.add.at(cm, (y, pr), 1)
+    sup = cm.sum(1); pp = cm.sum(0); tp = np.diag(cm); rec = np.where(sup > 0, tp / np.maximum(sup, 1), np.nan); pre = np.where(pp > 0, tp / np.maximum(pp, 1), np.nan)
+    f1 = np.where(sup + pp > 0, 2 * tp / np.maximum(sup + pp, 1), 0.0); present = sup > 0
+    out = {"n": int(len(y)), "accuracy": float((pr == y).mean()), "bacc": float(np.nanmean(rec[present])), "weighted_f1": float((f1 * sup).sum() / sup.sum()),
+           "macro_f1": float(f1[present].mean())}
+    for c, n in enumerate(classes):
+        out.update({f"support_{n}": int(sup[c]), f"recall_{n}": float(rec[c]), f"precision_{n}": float(pre[c]), f"fp_{n}": int(pp[c] - tp[c]), f"fn_{n}": int(sup[c] - tp[c]), f"f1_{n}": float(f1[c])})
+        if g is not None: out[f"patients_{n}"] = int(len(set(np.asarray(g)[y == c])))
+    if "SCC" in classes and "BCC" in classes and "ACK" in classes:
+        i = classes.index; out["scc_to_bcc_ack"] = int(cm[i("SCC"), i("BCC")] + cm[i("SCC"), i("ACK")])
+    if "MEL" in classes: out["mel_errors"] = int(sup[classes.index("MEL")] - tp[classes.index("MEL")])
+    out["absent_predicted"] = ";".join(classes[c] for c in range(K) if pp[c] == 0); out["confusion"] = json.dumps(cm.tolist())
+    if ref is not None:
+        ref = np.asarray(ref); out["fixes_vs_B0"] = int(((ref != y) & (pr == y)).sum()); out["breaks_vs_B0"] = int(((ref == y) & (pr != y)).sum())
+    return out
+
+
+def prob_metrics(y, P, classes, bins=15):
+    """From the ORIGINAL probabilities (unchanged by B1-B3): one-vs-rest AUROC / AP per class, macro and support-weighted; log loss;
+    multi-class Brier; top-label ECE (equal-width bins).  Descriptive; no calibration claim."""
+    from sklearn.metrics import roc_auc_score, average_precision_score
+    y = np.asarray(y); P = np.asarray(P, float); K = len(classes); out = {"n": int(len(y))}; au, ap, w = [], [], []
+    for c, n in enumerate(classes):
+        t = (y == c).astype(int)
+        if 0 < t.sum() < len(t):
+            a, p = float(roc_auc_score(t, P[:, c])), float(average_precision_score(t, P[:, c])); au.append(a); ap.append(p); w.append(t.sum())
+        else: a = p = float("nan")
+        out[f"auroc_ovr_{n}"] = a; out[f"ap_ovr_{n}"] = p
+    w = np.asarray(w, float)
+    out.update(auroc_ovr_macro=float(np.mean(au)), auroc_ovr_weighted=float(np.dot(au, w) / w.sum()), ap_ovr_macro=float(np.mean(ap)), ap_ovr_weighted=float(np.dot(ap, w) / w.sum()))
+    Pc = np.clip(P, 1e-15, 1); out["log_loss"] = float(-np.log(Pc[np.arange(len(y)), y]).mean())
+    out["brier"] = float(((P - np.eye(K)[y]) ** 2).sum(1).mean())
+    conf = P.max(1); hit = (P.argmax(1) == y).astype(float); e = np.minimum((conf * bins).astype(int), bins - 1)
+    out["ece_top_label"] = float(sum(abs(hit[e == b].mean() - conf[e == b].mean()) * (e == b).mean() for b in range(bins) if (e == b).any()))
+    return out
+
+
+# ======================================================================== binary location metrics (A7 / A8 reporting)
+BIN_METRICS = {"auroc": "auroc", "bacc": "bacc", "sensitivity": "recall_1", "specificity": "recall_0"}
+
+
+def binary_point(folds, probs):
+    """Equal split means of AUROC, BACC, sensitivity and specificity at the registered threshold (argmax = P(class 1) > 0.5); folds: [(y, groups)]."""
+    import boot
+    pts = [boot.point(f[0], p) for f, p in zip(folds, probs)]
+    return {k: float(np.mean([q[m] for q in pts])) for k, m in BIN_METRICS.items()}

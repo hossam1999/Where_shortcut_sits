@@ -36,3 +36,9 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
    - `core.check_aligned` asserts identical (split, image, group) order across every arm and position before any paired analysis.
    - Tested.
 5. Test suite: 45 passed (CPU, CUDA hidden).
+
+## 2026-12-18 ~04:30 UTC — engineering review fixes (no extension fit or score has run; no new P1 score seen)
+- P0: per-split alignment checks (A7 + A8); the material-failure rule in selection and again at scoring; private A7 per-image predictions; verified per-unit checkpoints with feature, split and configuration hashes (interrupted scores resume without recomputation).
+- P1: full PAD B2 metrics (per fold, duplicate-excluded subset, probability metrics); location BACC / sensitivity / specificity / degradation / references / interactions; real `report` and `resume`.
+- P2 / P3: `a7_p3` / `a8_p3` (corrected HAM, rebuilt CBDebug), `a8_ham_extract`. P4: `p4_extract` / `p4_score`. Registry of every experiment (`run.py registry --write`).
+- Details: PROTOCOL.md §4, "Engineering review fixes". 64 tests passed. Real-data work still waits for the original queue.
