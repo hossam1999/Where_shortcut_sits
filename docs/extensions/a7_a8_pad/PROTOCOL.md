@@ -156,6 +156,38 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
    - Tested.
 5. Test suite: 45 passed (CPU, CUDA hidden).
 
+### Engineering review fixes, 2026-12-18 ~03:15 UTC (before any real-data extension work; no extension score, fit or dev stage has run; no new P1 score seen)
+Author's instructions from an independent repository review. Engineering only: hypotheses, arms, grids, splits, endpoints, selection rules, budget and queue isolation are unchanged.
+1. **A8 alignment (P0).** The old `check_aligned(frames)` compared frames from different BCN splits.
+   - Now `core.check_aligned_by_split` groups by (dataset, split). Within each group it requires the same (image, group, label) sequence in every (arm, position, test) block, with no repeated image.
+   - Used by both the A7 and the A8 scorers before any paired analysis.
+   - Integration test: 5 folds with distinct image and group IDs × 5 arms through the real `_score_a8` passes; a block shuffled within one fold fails; a permuted test-ID vector fails.
+2. **Material failure (P0), as operationalized here.** The registered retry (×4 iterations when the limit is hit) runs inside the head. A fit is a material failure if it is still unconverged after the retry, or has non-finite weights or objective.
+   - A failed development candidate is never selected (`core.select_valid`). An arm stops for a split only if every candidate fails.
+   - At scoring, the frozen fit is checked again. A failure there stops that arm (for the dataset), and its contrasts are reported "unavailable".
+   - Each arm reports `n_failed_dev_candidates`, so the stricter reading of §6 ("a material failure stops that arm") can be applied by the reader.
+3. **A7 per-image predictions (P0)** go to `PRIV/<study>_predictions.csv.gz`, never committed. Columns: dataset, split, image, group, label, position, intervened, arm, test, P(class 1).
+4. **Interrupted-score recovery (P0).** `run.Checkpoints` stores one verified unit per (dataset, split, position, arm) under `PRIV/checkpoints/<study>/`.
+   - Each unit carries the protocol hash, input-feature hash, split hash (IDs, labels, groups, presence) and frozen-configuration hash, plus a SHA-1 of its arrays.
+   - On resume a unit is reused only if all of these match. A mismatch or corruption refuses the run.
+   - The PAD six-class vF refits are checkpointed per fold.
+   - Tested with a simulated crash after 12 of 25 units: the rerun reuses 12 and computes 13.
+5. **HAM inputs.** The extension reads only the am. 16 corrected HAM rows and predictions. The canonical aggregate tables are `results/final/canonical/` (main checkout, `canon.py`).
+6. **Reporting (P1).**
+   - B2: per-fold and pooled metrics on the full set and on the set without the 32 byte-identical images. The metrics are weighted and macro F1; per-class support, patients, FP / FN, recall and precision; fixes and breaks vs B0; OvR AUROC / AP; log loss, Brier and top-label ECE on the original probabilities. The k = 10 family is repeated on the duplicate-excluded subset as a labelled sensitivity analysis (no retuning).
+   - Location: AUROC, BACC, sensitivity and specificity with 95 % intervals; clean − reversed degradation; A8 vs A0 / A1 / A4 / A5 / A7 (only references accepted in the A7 stage); interactions and interaction differences.
+   - `report` builds REPORT.md and plots from the aggregate CSVs. `resume` runs the next pending registered step in its own gated process, so completed steps are never rerun.
+7. **P3.** Studies `a7_p3` / `a8_p3` cover the corrected HAM (T2) and the rebuilt CBDebug (5 splits), with A4 kept as the registered reference model. HAM A2 / A5 were not refitted under am. 16, so contrasts against them are "unavailable".
+   - A8 HAM needs renders and W features for the 5,803 training originals without a disc (`a8_ham_extract`, GPU). CBDebug needs no extraction (registered disc renders cover every feasible image).
+8. **P4** (`p4.py`, §7) runs on PAD E5:
+   - square (equal area, centred on the disc placement) and neutral-disc renders for each position, plus one no-change render, with a pixel audit before any score;
+   - frozen heads A1 / A4 / A7 / T1–T4, each asserted to reproduce its scored predictions;
+   - DermLIP transfer, and artifact-label sensitivity with the am. 12 generators;
+   - A7 timing, measured after the official timing.
+   - Deferred, with cost and dependency in `REGISTRY.md`: P4.1 / P4.2 on BCN E2 (~3.5 h) and the masked-only DermLIP arms (~0.7 h).
+9. **Registry.** `run.py registry --write` writes `results/extensions/a7_a8_pad/REGISTRY.md` / `registry.json`: every registered experiment with status, dependency, estimated hours and US$, and the exact resume command. About 16 h ≈ US$ 3.3 in total if everything runs.
+10. Test suite: 64 passed (CPU, CUDA hidden, 1 thread). None of the new code has run on real data: it waits for the original queue, as before.
+
 ## 5. PAD — constrained class-specific decision adjustment (B0–B3)
 
 - **Methods.** vF-img-PD (image-only, the registered patient-fold fits), PanDerm-L, DermLIP ViT-B/16 and DermLIP PanDerm-B (their code).

@@ -11,10 +11,16 @@ docs/extensions/a7_a8_pad/PROTOCOL.md.  The default invocation is a read-only pr
     python run.py score --go <study>   # one-time score (markers); refuses unfrozen / changed choices or completed markers
     python run.py report --go          # tables + plots from saved predictions only
     python run.py resume --go          # the next unfinished stage in budget order, after every check
+    python run.py a7_dev --go a7_p3    # P3: A7 on corrected HAM + rebuilt CBDebug (then freeze / score a7_p3)
+    python run.py a8_ham_extract --go  # P3: HAM renders + W features for the training originals without a disc (GPU)
+    python run.py a8_dev --go a8_p3    # P3: A8 on HAM + CBDebug (then freeze / score a8_p3)
+    python run.py p4_extract --go      # P4 renders + features (GPU), A7 timing;  p4_score --go: P4.1-P4.4 (CPU)
+    python run.py registry [--write]   # every registered experiment: status, dependency, cost, resume command (read-only unless --write)
 Every stage with --go first checks: the original queue is finished (orchestrators, workers, sentinels, GPU), spend + margin < cap,
-and the exclusive nonblocking lock; it exits 2 with the exact blocker otherwise.  CUDA is hidden except in a8_pad_extract."""
+and the exclusive nonblocking lock; it exits 2 with the exact blocker otherwise.  CUDA is hidden except in the feature-extraction stages."""
 import os, sys
-if "a8_pad_extract" not in sys.argv: os.environ["CUDA_VISIBLE_DEVICES"] = ""
+GPU_STAGES = ("a8_pad_extract", "a8_ham_extract", "p4_extract")                       # the only stages that see the GPU (feature extraction)
+if not any(s in sys.argv for s in GPU_STAGES): os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import fcntl, hashlib, json, subprocess, time
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -27,11 +33,15 @@ QUEUE_PATTERNS = ("/workspace/orch/", "scripts/replication/final/", "linear_eval
                   "cbdrerun.py", "ham16.py", "a3feat.py", "pdfeat.py", "dlsame.py", "d7.py", "ablate.py", "a3.py", "padgroup.py")
 SENTINELS = ("AFTER_DONE", "LANE_G_DONE", "CBD_DONE", "HAM16_DONE", "AM12_DONE", "AM12B_DONE", "EFF_BCN_FIX_DONE", "D7_DONE", "PADSTAR_DONE")
 # AM12_DONE was logged although the first BCN am. 12 run failed: completion also requires these success lines and validated outputs
-REQUIRED_OK = ("abl12 bcn2 exit 0", "effic bcn2 exit 0", "effic perf2 exit 0", "effeat cost exit 0", "a3 loc_ham_am16 (3) exit 0", "ablate ham_am16 exit 0", "a3 loc_cbdebug3 exit 0")
+REQUIRED_OK = ("abl12 bcn2 exit 0", "effic bcn2 exit 0", "effic perf2 exit 0", ("effeat cost exit 0", "effeat cost2 exit 0"), "a3 loc_ham_am16 (3) exit 0",
+               "ablate ham_am16 exit 0", "a3 loc_cbdebug3 exit 0")          # a tuple = any one of (effeat cost crashed at 07:55 on an import clash; rerun as cost2)
 REQUIRED_FILES = ("results/final/ablation_rows/bcn_am12.csv", "results/final/ablation_rows/pad_am12.csv", "results/final/complete_rows/loc_ham_am16.csv",
                   "results/final/ablation_rows/ham_am16.csv", "results/final/complete_rows/loc_cbdebug.csv")
 # hours of machine time per stage, from observed throughput on this rental (refined in the manifest as stages run); includes reporting
-EST_H = {"b2": 0.5, "a7": 1.0, "a8_pad_extract": 0.3, "a8": 4.0, "report": 0.5, "p3": 3.0}
+EST_H = {"b2": 0.5, "a7": 1.0, "a8_pad_extract": 0.3, "a8": 4.0, "report": 0.5, "p3": 3.0, "a7_p3": 1.0, "a8_ham_extract": 1.0, "a8_p3": 4.0,
+         "p4_extract": 1.5, "p4": 2.0}
+# studies: dev stage, freeze, one-time score; P3 studies are separate so the P1 / P2 freezes are never touched
+STUDIES = {"b2": ("pad6",), "a7": ("pad", "bcn"), "a8": ("pad", "bcn"), "a7_p3": ("ham", "cbd"), "a8_p3": ("ham", "cbd")}
 
 
 # ------------------------------------------------------------------ guards
@@ -66,7 +76,9 @@ def queue_blockers(ps_text=None, log_text=None, gpu_apps=None, me=os.getpid(), f
     for s in SENTINELS:
         if s not in log_text: out.append(f"sentinel missing in {LOG}: {s}")
     for s in REQUIRED_OK:
-        if s not in log_text: out.append(f"success line missing in {LOG}: {s}")
+        alt = s if isinstance(s, tuple) else (s,)
+        if not any(x in log_text for x in alt): out.append(f"success line missing in {LOG}: {' or '.join(alt)}")
+    if "COSTFIX_START" in log_text and "COSTFIX_DONE" not in log_text: out.append("final-lane rerun (fixcost.sh) not finished")
     if "AM12B_DONE" in log_text and "abl12 bcn2 exit 0" not in log_text: out.append("BCN am. 12 rerun did not succeed")
     for f in REQUIRED_FILES:
         p = Path(files_root) / f
@@ -107,6 +119,44 @@ class Marker:
         fd = os.open(self.start, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, json.dumps({**meta, "t": time.strftime("%F %H:%M:%S UTC", time.gmtime())}).encode()); os.close(fd); return "new"
     def finish(self, meta):
         fd = os.open(self.done, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, json.dumps({**meta, "t": time.strftime("%F %H:%M:%S UTC", time.gmtime())}).encode()); os.close(fd)
+
+
+class Checkpoints:
+    """Verified per-unit score checkpoints, PRIV/checkpoints/<study>/<dataset>__<split>__<position>__<arm>.{npz,json} (private).
+    meta holds the protocol hash, the frozen-configuration hash, the input-feature hash and the split hash of the unit.  A stored unit is
+    reused only if its meta equals the current meta exactly and its array file still has the recorded sha1; any mismatch refuses (an
+    interrupted score is never recomputed for a completed unit, and a unit is never reused with different inputs).  Writes are atomic
+    (temporary file + rename; the json record is written last and is the commit point)."""
+    def __init__(self, study, root=None): self.dir = Path(root or PRIV / "checkpoints") / study; self.reused = []; self.computed = []
+
+    def _p(self, unit):
+        n = "__".join(str(u).replace("/", "_") for u in unit); return self.dir / f"{n}.npz", self.dir / f"{n}.json"
+
+    @staticmethod
+    def _norm(meta): return json.loads(json.dumps(meta, sort_keys=True, default=str))
+
+    def get(self, unit, meta):
+        a, j = self._p(unit)
+        if not j.exists(): return None
+        rec = json.load(open(j))
+        if rec["meta"] != self._norm(meta):
+            diff = sorted(k for k in set(rec["meta"]) | set(self._norm(meta)) if rec["meta"].get(k) != self._norm(meta).get(k))
+            raise SystemExit(f"refused: checkpoint {j.name} was made with different inputs ({', '.join(diff)})")
+        if not a.exists() or _sha(a) != rec["sha1"]: raise SystemExit(f"refused: checkpoint {a.name} is missing or corrupted")
+        with np.load(a, allow_pickle=False) as z: arrays = {k: z[k] for k in z.files}
+        return arrays, rec.get("info", {})
+
+    def put(self, unit, meta, arrays, info=None):
+        self.dir.mkdir(parents=True, exist_ok=True); a, j = self._p(unit); tmp = a.with_name(a.stem + ".tmp.npz")
+        np.savez(tmp, **arrays); os.replace(tmp, a)
+        rec = {"unit": [str(u) for u in unit], "meta": self._norm(meta), "sha1": _sha(a), "info": self._norm(info or {}), "t": time.strftime("%F %H:%M:%S UTC", time.gmtime())}
+        tj = j.with_name(j.stem + ".tmp.json"); json.dump(rec, open(tj, "w"), indent=1); os.replace(tj, j)
+
+    def run(self, unit, meta, fn):
+        """(arrays, info) from a verified checkpoint, else from fn() (then stored)."""
+        r = self.get(unit, meta)
+        if r is not None: self.reused.append(unit); return r
+        arrays, info = fn(); self.put(unit, meta, arrays, info); self.computed.append(unit); return arrays, info
 
 
 def frozen(study):
@@ -190,12 +240,15 @@ def b2_dev():
         status("PAD B2 development choices written (validation rows only; B1 parity with am. 15 verified for 4 methods x 5 folds). Not yet frozen.")
 
 
-def a7_dev():
-    gate("a7", EST_H["a7"]); import data as Dt
-    if frozen("a7"): sys.exit("refused: choices_a7 already frozen")
+def a7_dev(study="a7"):
+    """A7 development (validation only): study 'a7' = PAD E5 + BCN E2 (P1); 'a7_p3' = corrected HAM + rebuilt CBDebug (P3)."""
+    assert study in ("a7", "a7_p3"), study
+    gate(study, EST_H[study]); import data as Dt
+    if frozen(study): sys.exit(f"refused: choices_{study} already frozen")
     with Lock():
         VFm = Dt.cpu_leace(); from probe import BlockProbe; out = []
-        for ds, (D, meta) in (("pad", Dt.pad_e5()), ("bcn", Dt.bcn_e2())):
+        for ds in STUDIES[study]:
+            D, meta = Dt.LOC[ds]()
             for v in ("inside", "outside"):
                 l1, _ = Dt.locked(ds, "A1", v)
                 for s, S in enumerate(D[v]):
@@ -206,17 +259,18 @@ def a7_dev():
                             m = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At)
                             sc[(a, c)] = VFm.score("auroc", yy[va], m.predict_proba([b[va] for b in B]))
                     best = max(sc.values()); a, c = min(k for k, x in sc.items() if x == best)
-                    used = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At).used
+                    mb = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At); used = mb.used
+                    conv = {"converged": bool(getattr(mb.m, "converged", True)), "n_iter": int(getattr(mb.m, "n_iter", -1)), "message": str(getattr(mb.m, "message", ""))}
                     import ablate                                     # real-data identity: A7 without erasure == ablate.Arm("A1") (validation rows)
                     pa = X.A7(l1[s][0], l1[s][1], False, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], At).predict_proba([b[va] for b in B])
                     pb = ablate.Arm("A1", l1[s][0], l1[s][1]).fit([b[tr] for b in B], yy[tr], At).predict_proba([b[va] for b in B])
                     assert np.abs(pa - pb).max() < 1e-10, ("A7(no erasure) != A1", ds, v, s)
                     sup = {j: {"train_with": int(At[:, j].sum()), "eligible": j in used} for j in range(At.shape[1])}
                     out.append({"dataset": ds, "position": v, "split": S["split"], "A7": {"alpha": a, "C": c}, "A7@A1": {"alpha": l1[s][0], "C": l1[s][1]},
-                                "val_auroc": {f"{k[0]}|{k[1]}": x for k, x in sc.items()}, "flags_used": used, "flag_support": sup})
+                                "val_auroc": {f"{k[0]}|{k[1]}": x for k, x in sc.items()}, "flags_used": used, "flag_support": sup, "selected_fit": conv})
                     print("a7", ds, v, S["split"], a, c, "flags", used, flush=True)
-        RESX.mkdir(parents=True, exist_ok=True); json.dump({"study": "a7", "protocol_sha1": proto_hash(), "choices": out}, open(RESX / "choices_a7.json", "w"), indent=1, default=str)
-        status("A7 development choices written (training-environment validation AUROC only). Not yet frozen.")
+        RESX.mkdir(parents=True, exist_ok=True); json.dump({"study": study, "protocol_sha1": proto_hash(), "choices": out}, open(RESX / f"choices_{study}.json", "w"), indent=1, default=str)
+        status(f"{study} development choices written (training-environment validation AUROC only; datasets {', '.join(STUDIES[study])}). Not yet frozen.")
 
 
 def freeze(study):
@@ -232,10 +286,13 @@ if __name__ == "__main__":
     cmd = a[0] if a else "preflight"
     if cmd in ("preflight",): preflight()
     elif cmd == "audit": audit("--write" in sys.argv)
+    elif cmd == "registry": import stages; stages.registry("--write" in sys.argv)
     elif not go: print("dry run:", cmd, "(add --go to execute after the checks)"); preflight()
     elif cmd == "b2_dev": b2_dev()
-    elif cmd == "a7_dev": a7_dev()
+    elif cmd == "a7_dev": a7_dev(*(a[1:] or ["a7"]))
     elif cmd == "freeze": freeze(a[1])
-    elif cmd in ("score", "a8_pad_extract", "a8_dev", "report", "resume"):
+    elif cmd in ("score", "a8_pad_extract", "a8_ham_extract", "a8_dev", "report", "resume"):
         import stages; getattr(stages, cmd)(*a[1:])
+    elif cmd in ("p4_extract", "p4_score"):
+        import p4; getattr(p4, cmd)(*a[1:])
     else: sys.exit(f"unknown stage {cmd}")

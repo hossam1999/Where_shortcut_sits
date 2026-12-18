@@ -1,0 +1,200 @@
+[
+ {
+  "id": "B2-dev",
+  "experiment": "PAD B2 / B3 development (validation only)",
+  "status": "pending",
+  "dependency": "original queue finished",
+  "est_hours": 0.25,
+  "est_usd": 0.05,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py b2_dev --go"
+ },
+ {
+  "id": "A7-dev",
+  "experiment": "A7 PAD E5 / BCN E2 development",
+  "status": "pending",
+  "dependency": "original queue finished",
+  "est_hours": 0.5,
+  "est_usd": 0.09,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a7_dev a7 --go"
+ },
+ {
+  "id": "B2-freeze",
+  "experiment": "freeze B2 choices (commit + push)",
+  "status": "pending",
+  "dependency": "B2-dev",
+  "est_hours": 0.02,
+  "est_usd": 0.0,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze b2 --go"
+ },
+ {
+  "id": "A7-freeze",
+  "experiment": "freeze A7 choices (commit + push)",
+  "status": "pending",
+  "dependency": "A7-dev",
+  "est_hours": 0.02,
+  "est_usd": 0.0,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a7 --go"
+ },
+ {
+  "id": "A7-score",
+  "experiment": "A7 PAD E5 / BCN E2 one-time score (P1; primary family k = 4)",
+  "status": "pending",
+  "dependency": "A7-freeze",
+  "est_hours": 0.5,
+  "est_usd": 0.09,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a7 --go"
+ },
+ {
+  "id": "B2-score",
+  "experiment": "PAD B2 one-time score (P1; primary family k = 10)",
+  "status": "pending",
+  "dependency": "B2-freeze",
+  "est_hours": 0.25,
+  "est_usd": 0.05,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score b2 --go"
+ },
+ {
+  "id": "A8-PAD-extract",
+  "experiment": "PAD E5 renders + W features for 772 training originals without a disc (GPU)",
+  "status": "pending",
+  "dependency": "original queue and exclusive timing finished",
+  "est_hours": 0.3,
+  "est_usd": 0.06,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_pad_extract --go"
+ },
+ {
+  "id": "A8-dev",
+  "experiment": "A8 PAD E5 / BCN E2 development",
+  "status": "pending",
+  "dependency": "A8-PAD-extract",
+  "est_hours": 2.0,
+  "est_usd": 0.37,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_dev a8 --go"
+ },
+ {
+  "id": "A8-freeze",
+  "experiment": "freeze A8 choices (commit + push)",
+  "status": "pending",
+  "dependency": "A8-dev",
+  "est_hours": 0.02,
+  "est_usd": 0.0,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a8 --go"
+ },
+ {
+  "id": "A8-score",
+  "experiment": "A8 PAD E5 / BCN E2 one-time score (P2; primary family k = 4)",
+  "status": "pending",
+  "dependency": "A8-freeze; A7-score (references)",
+  "est_hours": 2.0,
+  "est_usd": 0.37,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a8 --go"
+ },
+ {
+  "id": "A7-P3-dev",
+  "experiment": "A7 corrected HAM / rebuilt CBDebug development",
+  "status": "pending",
+  "dependency": "P1 / P2 secured",
+  "est_hours": 0.5,
+  "est_usd": 0.09,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a7_dev a7_p3 --go"
+ },
+ {
+  "id": "A7-P3-freeze",
+  "experiment": "freeze A7 P3 choices",
+  "status": "pending",
+  "dependency": "A7-P3-dev",
+  "est_hours": 0.02,
+  "est_usd": 0.0,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a7_p3 --go"
+ },
+ {
+  "id": "A7-P3-score",
+  "experiment": "A7 HAM / CBDebug one-time score (descriptive)",
+  "status": "pending",
+  "dependency": "A7-P3-freeze",
+  "est_hours": 0.5,
+  "est_usd": 0.09,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a7_p3 --go"
+ },
+ {
+  "id": "A8-HAM-extract",
+  "experiment": "HAM renders + W features for 5,803 training originals without a disc (GPU)",
+  "status": "pending",
+  "dependency": "P1 / P2 secured",
+  "est_hours": 1.0,
+  "est_usd": 0.19,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_ham_extract --go"
+ },
+ {
+  "id": "A8-P3-dev",
+  "experiment": "A8 HAM / CBDebug development",
+  "status": "pending",
+  "dependency": "A8-HAM-extract",
+  "est_hours": 2.0,
+  "est_usd": 0.37,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_dev a8_p3 --go"
+ },
+ {
+  "id": "A8-P3-freeze",
+  "experiment": "freeze A8 P3 choices",
+  "status": "pending",
+  "dependency": "A8-P3-dev",
+  "est_hours": 0.02,
+  "est_usd": 0.0,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a8_p3 --go"
+ },
+ {
+  "id": "A8-P3-score",
+  "experiment": "A8 HAM / CBDebug one-time score (descriptive)",
+  "status": "pending",
+  "dependency": "A8-P3-freeze; A7-P3-score (references)",
+  "est_hours": 2.0,
+  "est_usd": 0.37,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a8_p3 --go"
+ },
+ {
+  "id": "P4-extract",
+  "experiment": "P4.1 / P4.2 PAD E5 renders (square, neutral disc, no-change) + W and lesion features; DermLIP features of the PAD extension renders (GPU)",
+  "status": "pending",
+  "dependency": "A8-score (P1 / P2 secured); A8-PAD-extract",
+  "est_hours": 1.5,
+  "est_usd": 0.28,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_extract --go"
+ },
+ {
+  "id": "P4-score",
+  "experiment": "P4.1-P4.4 frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity; A7 timing",
+  "status": "pending",
+  "dependency": "P4-extract; A7-score; A8-score",
+  "est_hours": 2.0,
+  "est_usd": 0.37,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_score --go"
+ },
+ {
+  "id": "report",
+  "experiment": "REPORT.md + plots + registry (push)",
+  "status": "pending",
+  "dependency": "any scored study",
+  "est_hours": 0.5,
+  "est_usd": 0.09,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py report --go"
+ },
+ {
+  "id": "P4.1/4.2-BCN",
+  "experiment": "P4.1 square and P4.2 neutral / no-change controls on BCN E2 (frozen A1 / A4 / A7 / T1-T4 heads)",
+  "status": "deferred",
+  "dependency": "cost: ~6,000 disc-present test images x 5 renders, W + lesion features (~3 GPU-h); run only if the budget allows after PAD",
+  "est_hours": 3.5,
+  "est_usd": 0.65,
+  "command": "(not runnable now: see dependency)"
+ },
+ {
+  "id": "P4.3-masked",
+  "experiment": "DermLIP masked-only arms (PAD E5)",
+  "status": "deferred",
+  "dependency": "new DermLIP masked-view extraction for every PAD E5 image and render (cost item, ~0.5 GPU-h); run only if the budget allows",
+  "est_hours": 0.7,
+  "est_usd": 0.13,
+  "command": "(not runnable now: see dependency)"
+ }
+]
