@@ -222,3 +222,4 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
   - **Public:** `results/extensions/a7_a8_pad/inventory/` (summary, environment, dataset-level image listing, digest of the hash list).
   - **Private:** the per-file hash list, the re-open log, the pip freeze and the per-folder image listing.
   - **Recoverability: not achieved for private data.** /workspace is not a host volume, and no persistent off-instance storage has been authorized. Private predictions, checkpoints, features and masks therefore survive only while this instance exists. Code, frozen settings and aggregate results are recoverable from git. Nothing was uploaded; this needs the author's decision.
+- 2026-12-18 18:18 — Correction: the two entries above stamped 18:25 were written at 18:17.
