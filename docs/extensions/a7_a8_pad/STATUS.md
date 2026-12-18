@@ -65,3 +65,23 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - Every P4 score now has a one-time marker (PAD, BCN, masked DermLIP). Every P4 reselection follows the author's grid-failure rule.
 - Read-only smoke check on real data (no features, no scores): the shared geometry equals the registered renders for PAD (169 images) and BCN (4,392 images). 71 tests passed.
 - PROTOCOL.md is left unchanged after development started: an edit would invalidate the development choices against the protocol hash.
+
+## 2026-12-18 10:40 UTC — live status audit (author's request)
+- **Original queue: FINISHED.**
+  - AFTER_DONE at 07:56. The final lane was repaired and rerun (effeat cost2 / p1pd cost2 / p1pd summary2 at 10:11, effic table3 at 10:15). Exclusive cost timing finished with the GPU alone (LANE_G_DONE; COSTFIX_DONE).
+  - Pushed: 8d417df / 4c4b0d6.
+  - Note: from 03:14 to 10:16 the queue ran without pushing; the crash at 07:55 left the machine idle until about 10:05 (≈ US$0.40).
+- **Preflight:** no blockers ("original queue: FINISHED"; GPU free; budget margin OK).
+- **Machine now:** 1 extension stage running (A7 development, PAD done, BCN rs0…); GPU idle (next GPU stage: a8_pad_extract); RAM 179 / 441 GB; CPU quota 6.72 cores, BLAS 6 threads.
+- **Extension progress** (`run.py resume`, every registered step in order, each gated and locked; a second pass adds the BCN P4 and masked-DermLIP steps):
+  - Completed: B2 development (10:25–10:31, choices_b2.json, not yet frozen).
+  - Running: A7 development (PAD E5 + BCN E2), under the author's grid-failure rule.
+  - Next, in order:
+    - freeze B2 / A7 → A7 score → B2 score;
+    - A8 PAD extraction → A8 development → freeze → score;
+    - A7 / A8 P3 (HAM, CBDebug; HAM extraction) → P4 PAD → report;
+    - pass 2: P4 BCN → masked DermLIP → report.
+  - Deferred: none.
+- **Estimate:** ≈ 19 h of machine time left, finishing around **06:00 UTC on 2026-12-19** (A8 development on BCN is the least certain step).
+- **Spend:** US$12.88 now; ≈ US$16.5 projected at the end, cap US$25 (margin max(US$1, 15 %) kept by every gate).
+- Every score and the report push all aggregate result files (tables, grid reports, render audits, REPORT.md, REGISTRY.md, plots) as soon as they exist. Per-image predictions, checkpoints and features stay private under /workspace/data/extensions.
