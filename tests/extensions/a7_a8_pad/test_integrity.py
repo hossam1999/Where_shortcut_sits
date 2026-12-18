@@ -190,10 +190,16 @@ def test_report_from_aggregates(tmp_path):
 
 def test_registry_lists_every_registered_experiment(monkeypatch, tmp_path):
     monkeypatch.setattr(R, "frozen", lambda s: None); monkeypatch.setattr(St, "PRIV", tmp_path); monkeypatch.setattr(St, "RESX", tmp_path); monkeypatch.setattr(p4, "P4", tmp_path / "p4")
+    monkeypatch.setattr(St, "LANE_STATUS", tmp_path / "lanes")
     df = St.registry(write=False); ids = set(df.id)
     assert {"B2-score", "A7-score", "A8-PAD-extract", "A8-score", "A7-P3-score", "A8-HAM-extract", "A8-P3-score", "P4-extract", "P4-score", "P4-BCN-extract", "P4-BCN-score",
             "P4.3-masked-extract", "P4.3-masked-score"} <= ids
-    assert df.command.str.contains("run.py").all() and (df.est_usd >= 0).all() and (df.status == "pending").all() and len(df) == len(set(df.id))
+    pl = df[df.command.str.contains("run.py")]; other = df[~df.command.str.contains("run.py")]
+    assert (pl.est_usd >= 0).all() and (pl.status == "pending").all() and len(df) == len(set(df.id))
+    assert dict(zip(other.id, other.status.str.split(" ").str[0])) == {"P4.3-BCN": "deferred", "P4.3-BCN-masked": "deferred", "A9": "not", "A10": "not", "A11": "not", "B4": "not"}
+    (tmp_path / "lanes").mkdir(); (tmp_path / "lanes" / "cpu.json").write_text(json.dumps({"failed": ["A8-score"]}))           # a failed step blocks its dependants
+    st = St.registry(write=False).set_index("id").status
+    assert st["A8-score"].startswith("failed") and st["P4-timing"].startswith("blocked") and st["A7-dev"] == "pending"
     assert "p4_extract bcn --go" in df.set_index("id").command["P4-BCN-extract"]
 
 
@@ -341,3 +347,13 @@ def test_p4_saved_statistics_regenerate(tmp_path, monkeypatch):
         p4._Ev(folds, P)
     f = p4.save_evlog("syn"); assert f.exists() and not p4.EVLOG
     n, ok, mx = p4.regen_evlog("syn"); assert n == 2 and ok == 2 and mx == 0
+
+
+def test_report_and_section10_figures_from_aggregates(a8_env, monkeypatch):
+    """REPORT.md and every agent-prompt §10 figure are built from aggregate CSVs only (synthetic A8 scores; B2 / A7 absent -> placeholders)."""
+    priv, resx, ch, sets = a8_env; St._score_a8(ch, "a8_test", R.Checkpoints("a8_test")); (resx / "a8_test_results.csv").rename(resx / "a8_results.csv")
+    f, figs = St.build_report(resx); txt = f.read_text()
+    names = {p.name for p in figs}
+    assert {"location_a8_syn.png", "a8_aug_vs_consistency.png", "b2_accuracy_vs_bacc.png", "b2_per_class.png"} <= names and all(p.exists() and p.stat().st_size > 1000 for p in figs)
+    assert "## Figures (agent prompt §10" in txt and "plots/a8_aug_vs_consistency.png" in txt
+    assert not [p for p in figs if str(priv) in str(p)]

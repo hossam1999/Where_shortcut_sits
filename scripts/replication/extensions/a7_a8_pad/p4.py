@@ -55,21 +55,36 @@ def plan_steps():
     E = R.EST_H
     return [("P4-extract", "P4.1 / P4.2 PAD E5 square / neutral-disc / no-change renders (on the fly) + W and lesion features; DermLIP features of the PAD extension renders; A7 timing (GPU)",
              ["p4_extract", "pad"], lambda: _done("extract_pad"), "A8-score (P1 / P2 secured); A8-PAD-extract", E["p4_extract"]),
-            ("P4-score", "P4.1-P4.4 on PAD E5: frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity, A7 timing",
+            ("P4-score", "P4.1-P4.4 on PAD E5: frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity, A7 timing "
+             "(P4.3 / P4.4 reselections on validation only, frozen and pushed as choices_p4_pad.json before any P4 held-out evaluation; checkpointed units)",
              ["p4_score", "pad"], lambda: _done("score_pad"), "P4-extract; A7-score; A8-score", E["p4"]),
             ("P4-BCN-extract", "P4.1 / P4.2 on BCN E2: all 12,131 feasible images (label-free superset of the disc-present test images) x (square, neutral) x 2 positions + no-change, W + lesion features (GPU)",
              ["p4_extract", "bcn"], lambda: _done("extract_bcn"), "P4-score (PAD first); budget margin", P4_BCN_EXTRACT_H),
             ("P4-BCN-score", "P4.1 / P4.2 on BCN E2 with the frozen A1 / A4 / A7 / T1-T4 heads (5 splits)", ["p4_score", "bcn"], lambda: _done("score_bcn"), "P4-BCN-extract", 1.5),
             ("P4.3-masked-extract", "DermLIP PanDerm-B masked-view features, PAD E5 clean + inside + outside images (GPU)", ["p4_dlm_extract"], lambda: _done("extract_dlm"),
              "P4-score; budget margin", 0.4),
-            ("P4.3-masked-score", "DermLIP masked-only arms (with / without within-class LEACE) beside the official and matched whole-image probes", ["p4_dlm_score"],
+            ("P4.3-masked-score", "DermLIP masked-only arms (with / without within-class LEACE) beside the official and matched whole-image probes (selection frozen as "
+             "choices_p4_dlm.json before scoring; checkpointed units)", ["p4_dlm_score"],
              lambda: _done("score_dlm"), "P4.3-masked-extract", 0.3)]
 
 
+BCN_DERMLIP_DECISION = (
+    "P4.3 on BCN E2 (agent prompt §8.3 'then BCN E2 if feasible'): NOT RUN in this extension, decision 2026-12-18 ~22:00 UTC, before any "
+    "P4 score.  Feasible in principle (DermLIP PanDerm-B weights cached offline; no licence step; BCN originals, placements and the "
+    "registered renderer present), but: (1) the registration of record (PROTOCOL.md §7.3) restricts P4.3 to PAD E5, so a BCN run "
+    "needs an author amendment first; (2) BCN20000 is in DermLIP's pretraining sources (am. 13: 17,639 BCN20000 images in Derm1M), so "
+    "every BCN row would carry 'encoder may have seen these images' and could not support a transfer claim, whereas PAD-UFES-20 is "
+    "an evaluation set only; (3) no native DermLIP features or official-probe predictions exist for BCN E2 (only the 1,536-d v8 pooled "
+    "'dl' features, a different extractor), so it needs about 36,700 new native extractions (12,413 clean + 12,131 x 2 renders) plus "
+    "about 36,700 masked views for the masked-only arms, written to disk for Derm1M's dataloader (~50 GB at native size vs 70 GB "
+    "free), and 10 official-probe fits (5 splits x 2 positions).")
+
+
 def deferred():
-    """Registered items not runnable within the current scope / budget: (id, description, dependency, est. hours).  None at present:
-    the two former deferred items (BCN P4.1 / P4.2; DermLIP masked-only) are plan steps since 2026-12-18 (author: run if affordable)."""
-    return []
+    """Registered or prompt-named items not run within the current scope / budget: (id, description, dependency, est. hours)."""
+    return [("P4.3-BCN", "DermLIP transfer on BCN E2 (official probe, matched whole-image probe +/- within-class LEACE, triplets +/- A8 penalty): "
+             + BCN_DERMLIP_DECISION, "author amendment to PROTOCOL.md §7.3; ~50 GB render storage or an on-the-fly loader; GPU after P4-BCN-extract", 4.5),
+            ("P4.3-BCN-masked", "masked-only DermLIP arms on BCN E2 (+/- within-class LEACE)", "P4.3-BCN; masked-view extraction of ~36,700 images", 1.5)]
 
 
 # ------------------------------------------------------------------ per-dataset P4 setup (pure lookups; renders are made on the fly, never stored)
@@ -350,32 +365,50 @@ def control_rows(base, folds, P, IV):
     return rows
 
 
-def frozen_controls(ds, a7, a8):
+def frozen_controls(ds, a7, a8, ck=None):
     """P4.1 / P4.2 rows for one dataset: the frozen A1 / A4 / A7 heads (5 blocks) and T1-T4 heads (W), each asserted to reproduce its scored
-    test predictions, applied to the variant renders of the disc-present reversed-test rows of every split."""
+    test predictions, applied to the variant renders of the disc-present reversed-test rows of every split.  One verified checkpoint per
+    (dataset, split, position, A-heads) and (dataset, split, both, T-heads) unit (refits + predictions)."""
     import data as Dt, stages as St, ablate
     VFm = Dt.cpu_leace(); from probe import BlockProbe
+    ck = ck or R.Checkpoints(f"p4_{ds}")
     cfg = setup(ds); FV = {(var, v): VarFeats(cfg, tag) for var, v, tag in variant_tags(cfg)}; base = {"mark": "*", "dataset": ds}; rows = []
+    VARS = ("square", "neutral", "nochange")
     saved7 = St.accepted_reference_predictions(ds); D, _ = Dt.LOC[ds](); P, IV, folds, skip = {}, {v: [] for v in POS}, None, {}
     for v in POS:
         fl = []
         for s, S in enumerate(D[v]):
             B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr = ix["train"]; pres = np.asarray(S["pres_test"], bool); ids = np.asarray(S["test_ids"]).astype(str); pn = list(ids[pres]); SCORED.setdefault(v, set()).update(pn)
-            c7 = next(c for c in a7["choices"] if c["dataset"] == ds and c["position"] == v and c["split"] == S["split"]); heads = {}
-            if c7["A7"] is not None: heads["A7"] = X.A7(c7["A7"]["alpha"], c7["A7"]["C"], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr])
+            c7 = next(c for c in a7["choices"] if c["dataset"] == ds and c["position"] == v and c["split"] == S["split"]); plan = []
+            if c7["A7"] is not None: plan.append(("A7", (c7["A7"]["alpha"], c7["A7"]["C"])))
             else: skip[("A7", v)] = "stopped in development"
             for arm in ("A1", "A4"):
                 if saved7.get(arm) is None: skip[(arm, v)] = "reference not accepted"; continue
-                a_, c_ = Dt.locked(ds, arm, v)[0][s]; heads[arm] = ablate.Arm(arm, a_, c_).fit([b[tr] for b in B], yy[tr], A[tr])
+                plan.append((arm, tuple(Dt.locked(ds, arm, v)[0][s])))
+            refs = {}
+            for arm, _ in plan:
+                ref = saved7.get(arm)
+                if ref is not None and ((ref.split == S["split"]) & (ref.position == v)).any():
+                    refs[arm] = ref[(ref.split == S["split"]) & (ref.position == v) & (ref.test == "reversed")].set_index("image").loc[ids].p1.to_numpy()
+            vb = {var: FV[(var, v if var != "nochange" else "any")] for var in VARS}; vb = {var: f.w(pn) + [f.l(pn)] for var, f in vb.items()}
             Bt = [b[ix["test"]] for b in B]; Bc = [b[ix["clean"]] for b in B]
-            for arm, h in heads.items():
-                pdisc = h.predict_proba(Bt)[:, 1]; ref = saved7.get(arm)
-                if ref is None or not ((ref.split == S["split"]) & (ref.position == v)).any(): skip[(arm, v)] = "no saved scored predictions"; continue
-                q = ref[(ref.split == S["split"]) & (ref.position == v) & (ref.test == "reversed")].set_index("image").loc[ids].p1.to_numpy()
-                assert np.abs(pdisc - q).max() < 1e-9, ("P4 head != scored head", ds, arm, v, S["split"], float(np.abs(pdisc - q).max()))
-                P.setdefault((arm, v, "disc"), []).append(pdisc); P.setdefault((arm, v, "clean"), []).append(h.predict_proba(Bc)[:, 1])
-                for var in ("square", "neutral", "nochange"):
-                    f = FV[(var, v if var != "nochange" else "any")]; P.setdefault((arm, v, var), []).append(h.predict_proba(variant_blocks(Bt, pres, f.w(pn) + [f.l(pn)]))[:, 1])
+            def fn(B=B, yy=yy, A=A, tr=tr, plan=plan, refs=refs, vb=vb, Bt=Bt, Bc=Bc, pres=pres, S=S):
+                arrays, sk = {}, {}
+                for arm, (a_, c_) in plan:
+                    h = (X.A7(a_, c_, True, VFm.eligible, VFm.leace_map, BlockProbe) if arm == "A7" else ablate.Arm(arm, a_, c_)).fit([b[tr] for b in B], yy[tr], A[tr])
+                    pdisc = h.predict_proba(Bt)[:, 1]
+                    if arm not in refs: sk[arm] = "no saved scored predictions"; continue
+                    assert np.abs(pdisc - refs[arm]).max() < 1e-9, ("P4 head != scored head", ds, arm, v, S["split"], float(np.abs(pdisc - refs[arm]).max()))
+                    arrays[f"{arm}|disc"] = pdisc; arrays[f"{arm}|clean"] = h.predict_proba(Bc)[:, 1]
+                    for var in VARS: arrays[f"{arm}|{var}"] = h.predict_proba(variant_blocks(Bt, pres, vb[var]))[:, 1]
+                return arrays, {"skip": sk}
+            meta = _meta(X.hash_arrays(B, A, yy, vb), X.hash_arrays(S["split_ids"], S["y_test"], S["groups_test"], S["pres_test"], ids),
+                         {"plan": [[a, list(c)] for a, c in plan], "refs": X.hash_arrays(refs)})
+            arrays, info = ck.run((ds, S["split"], v, "A-heads"), meta, fn)
+            for arm, why in info.get("skip", {}).items(): skip[(arm, v)] = why
+            for arm, _ in plan:
+                if f"{arm}|disc" not in arrays: continue
+                for w in ("disc", "clean") + VARS: P.setdefault((arm, v, w), []).append(arrays[f"{arm}|{w}"])
             IV[v].append(pres); fl.append((S["y_test"], S["groups_test"]))
         folds = folds or fl
     n_split = len(folds); P = {k: p for k, p in P.items() if len(p) == n_split}           # an arm missing in any split is reported unavailable, not partially
@@ -384,20 +417,36 @@ def frozen_controls(ds, a7, a8):
     C8 = {(c["split"], c["arm"]): c for c in a8["choices"] if c.get("dataset") == ds and "arm" in c}; P8, IV8, f8 = {}, {v: [] for v in POS}, []
     r8f = PRIV / f"a8_predictions_{ds}.csv.gz"; r8 = pd.read_csv(r8f, dtype={"image": str, "split": str}) if r8f.exists() else None
     for S8 in St.a8_sets(ds):
-        ids8 = np.asarray(S8["test"]["clean"][3]).astype(str)
+        ids8 = np.asarray(S8["test"]["clean"][3]).astype(str); plan8 = []
         for arm in ("T1", "T2", "T3", "T4"):
             c = C8.get((S8["split"], arm))
             if c is None or c.get("status") != "ok": skip[(arm, "both")] = "A8 arm stopped or not frozen"; continue
-            h, tf, _ = St.fit8(arm, S8, c["C"], c["lambda"]); mf = X.material_failure(h)
-            if mf: skip[(arm, "both")] = f"stopped at scoring: {mf}"; continue
+            plan8.append((arm, c))
+        vb8, ref8 = {}, {}
+        for v in POS:
+            pres = S8["test"][v][4]; pn = list(ids8[pres])
+            for var in VARS: vb8[(v, var)] = FV[(var, v if var != "nochange" else "any")].w(pn)
+            if r8 is not None:
+                for arm, _ in plan8: ref8[(arm, v)] = r8[(r8.split == S8["split"]) & (r8.arm == arm) & (r8.position == v)].set_index("image").loc[ids8].p1.to_numpy()
+        def fn8(S8=S8, plan8=plan8, vb8=vb8, ref8=ref8):
+            arrays, sk = {}, {}
+            for arm, c in plan8:
+                h, tf, _ = St.fit8(arm, S8, c["C"], c["lambda"]); mf = X.material_failure(h)
+                if mf: sk[arm] = f"stopped at scoring: {mf}"; continue
+                for v in POS:
+                    pres = S8["test"][v][4]; pdisc = h.predict_proba(tf(S8["test"][v][0]))[:, 1]
+                    if (arm, v) in ref8: assert np.abs(ref8[(arm, v)] - pdisc).max() < 1e-9, ("P4 A8 head != scored head", ds, arm, v, S8["split"])
+                    arrays[f"{arm}|{v}|disc"] = pdisc; arrays[f"{arm}|{v}|clean"] = h.predict_proba(tf(S8["test"]["clean"][0]))[:, 1]
+                    for var in VARS: arrays[f"{arm}|{v}|{var}"] = h.predict_proba(tf(variant_blocks(S8["test"][v][0], pres, vb8[(v, var)])))[:, 1]
+            return arrays, {"skip": sk}
+        fh = X.hash_arrays(S8["trip"], S8["t0"], {v: S8["val"][v] for v in POS}, {k: S8["test"][k][0] for k in S8["test"]}, {f"{v}|{w}": b for (v, w), b in vb8.items()})
+        sh = X.hash_arrays([S8["test"][k][1:] for k in ("inside", "outside", "clean")], S8["n_orig"], S8["train_class"], S8["train_pres"])
+        arrays, info = ck.run((ds, S8["split"], "both", "T-heads"), _meta(fh, sh, {"plan": [[a, c] for a, c in plan8], "refs": X.hash_arrays({f"{a}|{v}": q for (a, v), q in ref8.items()})}), fn8)
+        for arm, why in info.get("skip", {}).items(): skip[(arm, "both")] = why
+        for arm, _ in plan8:
             for v in POS:
-                pres = S8["test"][v][4]; pn = list(ids8[pres]); pdisc = h.predict_proba(tf(S8["test"][v][0]))[:, 1]
-                if r8 is not None:
-                    q = r8[(r8.split == S8["split"]) & (r8.arm == arm) & (r8.position == v)].set_index("image").loc[ids8].p1.to_numpy()
-                    assert np.abs(q - pdisc).max() < 1e-9, ("P4 A8 head != scored head", ds, arm, v, S8["split"])
-                P8.setdefault((arm, v, "disc"), []).append(pdisc); P8.setdefault((arm, v, "clean"), []).append(h.predict_proba(tf(S8["test"]["clean"][0]))[:, 1])
-                for var in ("square", "neutral", "nochange"):
-                    f = FV[(var, v if var != "nochange" else "any")]; P8.setdefault((arm, v, var), []).append(h.predict_proba(tf(variant_blocks(S8["test"][v][0], pres, f.w(pn))))[:, 1])
+                if f"{arm}|{v}|disc" not in arrays: continue
+                for w in ("disc", "clean") + VARS: P8.setdefault((arm, v, w), []).append(arrays[f"{arm}|{v}|{w}"])
         for v in POS: IV8[v].append(S8["test"][v][4])
         f8.append((S8["test"]["clean"][1], S8["test"]["clean"][2]))
     P8 = {k: p for k, p in P8.items() if len(p) == len(f8) and k[0] not in {a for a, _ in skip if _ == "both"}}
@@ -414,42 +463,113 @@ def p4_score(ds="pad"):
         a7 = R.frozen("a7"); a8 = R.frozen("a8")
         if a7 is None or a8 is None: sys.exit("refused: P4 needs the frozen A7 and A8 choices")
         if not (P4 / f"extract_{ds}.done").exists(): sys.exit(f"refused: P4 renders / features missing (p4_extract {ds})")
-        mk = R.Marker(R.marker_key("p4", ds, "all", "all", {"a7": a7, "a8": a8, "renders": (P4 / f"extract_{ds}.done").read_text()}))   # one-time P4 score
+        ch = frozen_or_select("p4_pad", p4_pad_select) if ds == "pad" else None       # phase 1 (validation only), pushed before any P4 held-out evaluation
+        mk = R.Marker(R.marker_key("p4", ds, "all", "all", {"a7": a7, "a8": a8, "renders": (P4 / f"extract_{ds}.done").read_text(), **({"p4_choices": ch} if ch else {})}))
         if mk.begin({"study": f"p4_{ds}"}) == "resume": print("resuming an interrupted P4 score (same frozen inputs)", flush=True)
-        ov = overlap_for_scoring(ds); rows = frozen_controls(ds, a7, a8); overlap_scored_subset(ds, ov)
+        ck = R.Checkpoints(f"p4_{ds}")
+        ov = overlap_for_scoring(ds); rows = frozen_controls(ds, a7, a8, ck); overlap_scored_subset(ds, ov)
         if ds == "pad":
             import stages as St
             D, _ = Dt.pad_e5(); S8 = St.a8_sets("pad")[0]
-            rows += dermlip_transfer(D, S8); rows += label_sensitivity(D, S8, a7, VFm, BlockProbe); rows += a7_timing()
+            rows += dermlip_transfer(D, S8, ch, ck); rows += label_sensitivity(D, S8, a7, VFm, BlockProbe, ch["label"], ck); rows += a7_timing()
+            write_valrep("p4_pad")
         out = RESX / ("p4_results.csv" if ds == "pad" else f"p4_results_{ds}.csv"); pd.DataFrame(rows).to_csv(out, index=False)
         save_evlog(ds)
-        (P4 / f"score_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": f"p4_{ds}", "rows": len(rows)})
+        (P4 / f"score_{ds}.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": f"p4_{ds}", "rows": len(rows), "units_reused": len(ck.reused), "units_computed": len(ck.computed)})
         if ds == "pad": (P4 / "score.done").write_text((P4 / "score_pad.done").read_text())        # legacy name (see p4_extract)
-        R.status(f"P4 scored (*) on {ds}: {len(rows)} rows in {out.relative_to(ROOT)}.")
+        R.status(f"P4 scored (*) on {ds}: {len(rows)} rows in {out.relative_to(ROOT)}; checkpoint units reused {len(ck.reused)}, computed {len(ck.computed)}.")
         import stages as St; St.push_results("A73 am. 17: P4 scored (*), aggregate results")
 
 
-# ------------------------------------------------------------------ P4.3 DermLIP transfer (PAD E5)
-def _dl(set_, keys, root=Path("/workspace/data/final/loc")):
+# ------------------------------------------------------------------ P4 phases (author, 2026-12-18 ~21:30 UTC, before any P4 score)
+# Phase 1, validation only: every P4 reselection (P4.3 DermLIP probes and triplets, P4.4 artifact-label sensitivity, masked-only DermLIP)
+# is made from training and validation rows alone and written to RESX/choices_<study>.json, committed, pushed and verified on the remote
+# (run.freeze) before any P4 held-out evaluation.  Phase 2, scoring: the frozen settings are refitted by the same code in the same order
+# and evaluated; every refit + prediction is a verified per-unit checkpoint (run.Checkpoints; protocol, input, split and frozen-config hashes).
+# Grids, the author's grid-failure rule, flags, generators, splits and endpoints are unchanged.
+DL_LOC = Path("/workspace/data/final/loc")
+TRIP = (("triplet augmentation", False), ("triplet augmentation + A8 penalty", True))
+
+
+def _jsonable(o): return json.loads(json.dumps(o, sort_keys=True, default=str))
+
+
+def write_choices(study, body):
+    RESX.mkdir(parents=True, exist_ok=True); f = RESX / f"choices_{study}.json"
+    json.dump({"study": study, "protocol_sha1": R.proto_hash(), "created": time.strftime("%F %H:%M UTC", time.gmtime()), "validation_only": True,
+               **_jsonable(body)}, open(f, "w"), indent=1)
+    return f
+
+
+def frozen_or_select(study, select):
+    """The frozen choices of a P4 study.  If none are frozen: select (validation only), write, freeze (commit + push + verify the remote).
+    A choices file written but not yet pushed (interrupted freeze) is pushed as it is, never reselected."""
+    c = R.frozen(study)
+    if c is not None: return c
+    if not (RESX / f"choices_{study}.json").exists(): write_choices(study, select())
+    R.freeze(study); c = R.frozen(study); assert c is not None, f"{study}: freeze not visible on the remote"; return c
+
+
+def _meta(features, split, config):
+    import stages as St; return St.unit_meta(features, split, config)
+
+
+VALREP = []                         # P4 frozen validation value vs the scoring refit's (report-only)
+
+
+def _valrep(study, unit, frozen_val, scoring_val):
+    VALREP.append({"mark": "*", "study": study, "unit": unit, "val_frozen": frozen_val, "val_scoring": scoring_val,
+                   "exact": frozen_val == scoring_val, "abs_diff": abs(frozen_val - scoring_val) if frozen_val is not None else None})
+
+
+def write_valrep(study):
+    if not VALREP: return None
+    D = pd.DataFrame(VALREP); VALREP.clear(); out = RESX / f"{study}_val_reproduction.csv"; D.to_csv(out, index=False)
+    R.status(f"{study} validation reproduction: {int(D.exact.sum())} / {len(D)} frozen validation values reproduced exactly by the scoring refits "
+             f"(max |diff| {np.nanmax(D.abs_diff.to_numpy(float)) if D.abs_diff.notna().any() else 'n/a'}; results/extensions/a7_a8_pad/{out.name}).")
+    return D
+
+
+def _dl(set_, keys, root=DL_LOC):
     z = np.load(root / f"feat_DermLIP_PanDerm-B_{set_}.npz"); pos = {str(k): i for i, k in enumerate(z["keys"])}; return np.asarray(z["X"][[pos[str(k)] for k in keys]], np.float64)
 
 
-def probe_select(Xtr, ytr, Xva, yva, A=None, erase=False):
-    """One-block probe (BlockProbe, as the registered heads), C on validation AUROC under the author's grid-failure rule; optional
-    within-class LEACE over the eligible training flags.  Returns (predict(X) or None, report)."""
-    import data as Dt; VFm = Dt.cpu_leace(); from probe import BlockProbe
+def _probe_t(Xtr, ytr, A, erase):
+    import data as Dt; VFm = Dt.cpu_leace()
+    f = VFm.leace_map(Xtr, ytr, A) if (erase and A is not None and VFm.eligible(A, ytr)) else None
+    return f, ((lambda Z: f(Z).astype(np.float64)) if f else (lambda Z: Z))
+
+
+def probe_choose(Xtr, ytr, Xva, yva, A=None, erase=False):
+    """Validation only.  One-block probe (BlockProbe, as the registered heads), C on validation AUROC under the author's grid-failure rule;
+    optional within-class LEACE over the eligible training flags; the chosen refit must pass the material-failure check.  Returns the record."""
+    from probe import BlockProbe
     from sklearn.metrics import roc_auc_score
-    f = VFm.leace_map(Xtr, ytr, A) if (erase and A is not None and VFm.eligible(A, ytr)) else None; t = (lambda Z: f(Z).astype(np.float64)) if f else (lambda Z: Z)
-    sc, fails, ms = {}, {}, {}
+    f, t = _probe_t(Xtr, ytr, A, erase); sc, fails, ms = {}, {}, {}
     for c in (0.3, 1.0, 3.0, 10.0, 30.0):
         m = BlockProbe([1.0], c, maxiter=500, device="cpu").fit([t(Xtr)], ytr); sc[(0.0, c)] = roc_auc_score(yva, m.predict_proba([t(Xva)])[:, 1]); ms[c] = X.fit_message(m)["message"]
         if X.material_failure(m): fails[(0.0, c)] = f"{X.material_failure(m)} | {ms[c]}"
     k, st, guard = X.guarded_select(sc, fails); rep = {"grid": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": st,
                                                         "failed": json.dumps({str(q[1]): r for q, r in fails.items()}), "erased": bool(f)}
-    if k is None: return None, rep
+    if k is None: return rep
     m = BlockProbe([1.0], k[1], maxiter=500, device="cpu").fit([t(Xtr)], ytr)
-    if X.material_failure(m): return None, {**rep, "status": f"stopped at scoring: {X.material_failure(m)}"}
-    return (lambda Z: m.predict_proba([t(Z)])[:, 1]), {**rep, "C": k[1]}
+    if X.material_failure(m): return {**rep, "status": f"stopped at scoring: {X.material_failure(m)}", "C_chosen": k[1]}
+    return {**rep, "C": k[1], "val_auroc": float(sc[k])}
+
+
+def probe_fit(Xtr, ytr, A, erase, ch):
+    """Scoring: the frozen C refitted with the same transform.  (predict(X) or None, status)."""
+    from probe import BlockProbe
+    if ch.get("C") is None: return None, ch["status"]
+    f, t = _probe_t(Xtr, ytr, A, erase); m = BlockProbe([1.0], ch["C"], maxiter=500, device="cpu").fit([t(Xtr)], ytr)
+    if X.material_failure(m): return None, f"stopped at scoring: {X.material_failure(m)}"
+    return (lambda Z: m.predict_proba([t(Z)])[:, 1]), ch["status"]
+
+
+def probe_select(Xtr, ytr, Xva, yva, A=None, erase=False):
+    """probe_choose + probe_fit in one call (kept for the tests): (predict(X) or None, report)."""
+    ch = probe_choose(Xtr, ytr, Xva, yva, A, erase); f, _ = probe_fit(Xtr, ytr, A, erase, ch)
+    return f, {k: ch[k] for k in ("grid", "status", "failed", "erased", "C") if k in ch}
 
 
 def _e5():
@@ -458,21 +578,48 @@ def _e5():
     return d, st, d.pres.to_numpy().astype(bool), d.mal.to_numpy().astype(int), idx
 
 
-def dl_arms(root, label, rows, base):
-    """Per position: predictions of the whole-image (root = loc) or masked-only (root = masked features) DermLIP probe, with and without
-    within-class LEACE (presence flag of the correlated training environment), selected on that position's validation environment."""
+def _dl_env(root, st, pres, rows, v):
+    """DermLIP features of rows in position v's environment (disc-present rows replaced by their registered render's features)."""
+    o = _dl("clean", st[rows], root); pr = pres[rows]
+    if pr.any(): o[pr] = _dl(v, st[rows][pr], root)
+    return o
+
+
+def _dl_name(label, erase): return label + (" + within-class LEACE" if erase else "")
+
+
+def dl_select(root, label):
+    """Validation only (P4.3): per position, the DermLIP probe with and without within-class LEACE (presence flag of the correlated
+    training environment), selected on that position's validation environment.  No test row is read."""
+    d, st, pres, y, idx = _e5(); tr, va = idx["train"], idx["val"]; out = {}
+    for v in POS:
+        Xtr, Xva = _dl_env(root, st, pres, tr, v), _dl_env(root, st, pres, va, v)
+        for erase in (False, True): out[f"{_dl_name(label, erase)}|{v}"] = probe_choose(Xtr, y[tr], Xva, y[va], pres[tr][:, None].astype(int), erase)
+    return out
+
+
+def dl_arms(root, label, rows, base, chosen, ck, study):
+    """Scoring (P4.3): per position, the frozen probes refitted and applied to the reversed and clean test images (checkpointed units)."""
+    from sklearn.metrics import roc_auc_score
     d, st, pres, y, idx = _e5(); Xc = _dl("clean", st, root); preds = {}
     def env(r, v):
         o = Xc[r].copy(); pr = pres[r]
         if pr.any(): o[pr] = _dl(v, st[r][pr], root)
         return o
+    tr, va, te = idx["train"], idx["val"], idx["test"]; sh = X.hash_arrays(y, d.patient_id.to_numpy().astype(str), pres, tr, va, te)
     for v in POS:
-        tr, va, te = idx["train"], idx["val"], idx["test"]
         for erase in (False, True):
-            name = label + (" + within-class LEACE" if erase else "")
-            f, rep = probe_select(env(tr, v), y[tr], env(va, v), y[va], pres[tr][:, None].astype(int), erase)
-            rows.append({**base, "arm": name, "position": v, "metric": "selection", "value": rep.get("C"), **{k: rep[k] for k in ("grid", "status", "failed", "erased")}})
-            if f is not None: preds[(name, v, "reversed")] = f(env(te, v)); preds[(name, v, "clean")] = f(Xc[te])
+            name = _dl_name(label, erase); ch = chosen[f"{name}|{v}"]
+            rows.append({**base, "arm": name, "position": v, "metric": "selection", "value": ch.get("C"), **{k: ch[k] for k in ("grid", "status", "failed", "erased")}})
+            if ch.get("C") is None: continue
+            Xtr, Xva, Xte = env(tr, v), env(va, v), env(te, v); A = pres[tr][:, None].astype(int)
+            def fn(Xtr=Xtr, Xva=Xva, Xte=Xte, A=A, erase=erase, ch=ch):
+                f, s_ = probe_fit(Xtr, y[tr], A, erase, ch)
+                return ({} if f is None else {"reversed": f(Xte), "clean": f(Xc[te]), "val": f(Xva)}), {"status": s_}
+            arr, info = ck.run(("pad", "E5", v, name), _meta(X.hash_arrays(Xtr, Xva, Xte, Xc[te], A), sh, ch), fn)
+            if "reversed" not in arr: rows.append({**base, "arm": name, "position": v, "status": info["status"]}); continue
+            preds[(name, v, "reversed")] = arr["reversed"]; preds[(name, v, "clean")] = arr["clean"]
+            _valrep(study, f"{name} | {v}", ch.get("val_auroc"), float(roc_auc_score(y[va], arr["val"])))
     return preds
 
 
@@ -480,7 +627,7 @@ def official_probe():
     d, st, pres, y, idx = _e5(); te = idx["test"]; out = {}
     for v in POS:
         for w in TESTS4:
-            q = pd.read_csv(Path("/workspace/data/final/loc") / f"probe_DermLIP_PanDerm-B_{v}_{w}.csv").set_index("image").loc[st[te]]; out[("official probe", v, w)] = q.p1.to_numpy()
+            q = pd.read_csv(DL_LOC / f"probe_DermLIP_PanDerm-B_{v}_{w}.csv").set_index("image").loc[st[te]]; out[("official probe", v, w)] = q.p1.to_numpy()
     return out
 
 
@@ -488,7 +635,6 @@ TESTS4 = ("reversed", "clean")
 
 
 def dl_rows(base, preds, pairs):
-    import stages as St
     d, st, pres, y, idx = _e5(); te = idx["test"]; folds = [(y[te], d.patient_id.to_numpy()[te])]; rows = []
     E = _Ev(folds, {k: [np.c_[1 - p, p]] for k, p in preds.items()})
     for k in preds: rows.append({**base, "arm": k[0], "position": k[1], "variant": k[2], "metric": "auroc", "value": E.pt(k), **{q: X.interval(E.d(k))[q] for q in ("lo95", "hi95")}})
@@ -502,9 +648,40 @@ def dl_rows(base, preds, pairs):
     return rows
 
 
-def dermlip_transfer(D, S8):
-    """P4.3 (PAD E5, DermLIP PanDerm-B): official probe (saved), matched whole-image probe with / without within-class LEACE, triplet
-    augmentation with / without the A8 penalty.  Selections on validation under the author's grid-failure rule."""
+def _padx_ready(): return all((PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz").exists() for v in POS)
+
+
+def _trip_inputs():
+    """Training triplets on DermLIP features: every training original clean / inside / outside (registered renders for disc-present
+    images, the P4-extract extension renders otherwise).  Training rows only."""
+    d, st, pres, y, idx = _e5(); tr = idx["train"]; n = len(tr); Xtr = _dl("clean", st[tr])
+    def disc(v):
+        o = np.zeros((n, Xtr.shape[1])); pr = pres[tr]; o[pr] = _dl(v, st[tr][pr]); o[~pr] = _dl(v, st[tr][~pr], PRIV / "padx"); return o
+    return [np.concatenate([Xtr, disc("inside"), disc("outside")])], np.tile(y[tr], 3), np.tile(np.arange(n), 3), np.repeat([0, 1, 2], n)
+
+
+def trip_select():
+    """Validation only (P4.3 triplets): (lambda, C) of triplet augmentation with / without the A8 penalty, mean validation AUROC over the
+    two positions, author's grid-failure rule."""
+    from sklearn.metrics import roc_auc_score
+    if not _padx_ready(): return {"deferred": "DermLIP features of the PAD extension renders missing (P4-extract)"}
+    d, st, pres, y, idx = _e5(); va = idx["val"]; Bt, yt, orig, var = _trip_inputs(); val = {v: _dl_env(DL_LOC, st, pres, va, v) for v in POS}; out = {}
+    for name, pen in TRIP:
+        sc, fails = {}, {}
+        for l in ((0.0,) if not pen else (0.01, 0.1, 1.0)):
+            for c in (0.3, 1.0, 3.0, 10.0, 30.0):
+                h = X.PairHead(c, l).fit(Bt, yt, orig, var); mf = X.material_failure(h)
+                if mf: fails[(l, c)] = f"{mf} | {h.message}"
+                sc[(l, c)] = np.mean([roc_auc_score(y[va], h.predict_proba([val[v]])[:, 1]) for v in POS])
+        k, gst, guard = X.guarded_select(sc, fails)                                    # author's grid-failure rule
+        out[name] = {"grid": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": gst,
+                     "failed": json.dumps({str(q): r for q, r in fails.items()}), **({} if k is None else {"lambda": k[0], "C": k[1], "val_mean_auroc": float(sc[k])})}
+    return out
+
+
+def dermlip_transfer(D, S8, chosen, ck, study="p4_pad"):
+    """P4.3 scoring (PAD E5, DermLIP PanDerm-B): official probe (saved), matched whole-image probe with / without within-class LEACE,
+    triplet augmentation with / without the A8 penalty, all with the frozen validation-only choices."""
     from sklearn.metrics import roc_auc_score
     d, st, pres, y, idx = _e5(); te = idx["test"]; rows = []; base = {"mark": "*", "experiment": "P4.3 DermLIP transfer", "dataset": "pad"}
     Xc = _dl("clean", st); folds = [(y[te], d.patient_id.to_numpy()[te])]
@@ -512,30 +689,27 @@ def dermlip_transfer(D, S8):
         o = Xc[rows_].copy(); pr = pres[rows_]
         if pr.any(): o[pr] = _dl(v, st[rows_][pr])
         return o
-    preds = {**official_probe(), **dl_arms(Path("/workspace/data/final/loc"), "matched whole-image probe", rows, base)}
+    preds = {**official_probe(), **dl_arms(DL_LOC, "matched whole-image probe", rows, base, chosen["probes"], ck, study)}
     rows += dl_rows(base, preds, [("matched whole-image probe", "official probe"), ("matched whole-image probe + within-class LEACE", "official probe")])
-    if not all((PRIV / "padx" / f"feat_DermLIP_PanDerm-B_{v}.npz").exists() for v in POS):
+    if "deferred" in chosen["triplets"] or not _padx_ready():
         return rows + [{**base, "arm": "triplet augmentation (+/- A8 penalty)", "status": "deferred: DermLIP features of the PAD extension renders missing (P4-extract)"}]
-    # triplets on DermLIP features: every training original clean / inside / outside (registered renders for disc-present, extension renders otherwise)
-    tr = idx["train"]; n = len(tr)
-    def disc(v):
-        o = np.zeros((n, Xc.shape[1])); pr = pres[tr]; o[pr] = _dl(v, st[tr][pr]); o[~pr] = _dl(v, st[tr][~pr], PRIV / "padx"); return o
-    Bt = [np.concatenate([Xc[tr], disc("inside"), disc("outside")])]; yt = np.tile(y[tr], 3); orig = np.tile(np.arange(n), 3); var = np.repeat([0, 1, 2], n)
-    val = {v: env(idx["val"], v) for v in POS}; tst = {v: env(te, v) for v in POS}; P = {}
-    for name, pen in (("triplet augmentation", False), ("triplet augmentation + A8 penalty", True)):
-        sc, fails = {}, {}
-        for l in ((0.0,) if not pen else (0.01, 0.1, 1.0)):
-            for c in (0.3, 1.0, 3.0, 10.0, 30.0):
-                h = X.PairHead(c, l).fit(Bt, yt, orig, var); mf = X.material_failure(h)
-                if mf: fails[(l, c)] = f"{mf} | {h.message}"
-                sc[(l, c)] = np.mean([roc_auc_score(y[idx["val"]], h.predict_proba([val[v]])[:, 1]) for v in POS])
-        k, gst, guard = X.guarded_select(sc, fails)                                    # author's grid-failure rule
-        rows.append({**base, "arm": name, "metric": "grid", "value": f"{len(fails)} of {len(sc)} failed; guard {'fired' if guard else 'not fired'}", "status": gst, "failed": json.dumps({str(q): r for q, r in fails.items()})})
-        if k is None: continue
-        h = X.PairHead(k[1], k[0]).fit(Bt, yt, orig, var); rows.append({**base, "arm": name, "metric": "selected (lambda, C)", "value": str(k)})
-        if X.material_failure(h): rows.append({**base, "arm": name, "status": f"stopped at scoring: {X.material_failure(h)}"}); continue
+    Bt, yt, orig, var = _trip_inputs(); va = idx["val"]; val = {v: env(va, v) for v in POS}; tst = {v: env(te, v) for v in POS}; P = {}
+    fh = X.hash_arrays(Bt, yt, orig, var, val, tst, Xc[te]); sh = X.hash_arrays(y, d.patient_id.to_numpy().astype(str), pres, idx["train"], va, te)
+    for name, pen in TRIP:
+        ch = chosen["triplets"][name]
+        rows.append({**base, "arm": name, "metric": "grid", "value": ch["grid"], "status": ch["status"], "failed": ch["failed"]})
+        if ch.get("C") is None: continue
+        k = (ch["lambda"], ch["C"]); rows.append({**base, "arm": name, "metric": "selected (lambda, C)", "value": str(k)})
+        def fn(k=k):
+            h = X.PairHead(k[1], k[0]).fit(Bt, yt, orig, var); mf = X.material_failure(h)
+            if mf: return {}, {"stopped": mf}
+            return {**{f"{v}|reversed": h.predict_proba([tst[v]])[:, 1] for v in POS}, "clean": h.predict_proba([Xc[te]])[:, 1],
+                    **{f"{v}|val": h.predict_proba([val[v]])[:, 1] for v in POS}}, {}
+        arr, info = ck.run(("pad", "E5", "both", name), _meta(fh, sh, ch), fn)
+        if "stopped" in info: rows.append({**base, "arm": name, "status": f"stopped at scoring: {info['stopped']}"}); continue
         for v in POS:
-            p = h.predict_proba([tst[v]])[:, 1]; q = h.predict_proba([Xc[te]])[:, 1]; P[(name, v, "reversed")] = [np.c_[1 - p, p]]; P[(name, v, "clean")] = [np.c_[1 - q, q]]
+            p = arr[f"{v}|reversed"]; q = arr["clean"]; P[(name, v, "reversed")] = [np.c_[1 - p, p]]; P[(name, v, "clean")] = [np.c_[1 - q, q]]
+        _valrep(study, name, ch.get("val_mean_auroc"), float(np.mean([roc_auc_score(y[va], arr[f"{v}|val"]) for v in POS])))
     E = _Ev(folds, P)
     for k_ in P: rows.append({**base, "arm": k_[0], "position": k_[1], "variant": k_[2], "metric": "auroc", "value": E.pt(k_), **{q: X.interval(E.d(k_))[q] for q in ("lo95", "hi95")}})
     if all(("triplet augmentation + A8 penalty", v, "reversed") in P and ("triplet augmentation", v, "reversed") in P for v in POS):
@@ -566,29 +740,65 @@ def predicted_flags(Xw, At, seed, k):
     return Ap, accs
 
 
-def label_sensitivity(D, S8, a7, VFm, BlockProbe):
+def flag_settings(Xw, At):
+    """True flags, then for seeds 0-2: 10 % noisy flags and the 10 %-labelled detector's flags (am. 12 generators; training rows only)."""
+    settings = [("true flags", 0, At, {})]
+    for seed in range(3):
+        An, sh = noisy_flags(At, 0.1, seed, 0); settings.append(("noisy flags p=0.1", seed, An, {"flags_flipped_share": sh}))
+        Ap, acc = predicted_flags(Xw, At, seed, 0); settings.append(("predicted flags (10 % labelled)", seed, Ap, {"detector": json.dumps(acc)}))
+    return settings
+
+
+def _a7_flag_settings(S):
+    B, ix, A = S["B"], S["ix"], S["A"]; tr = ix["train"]; return flag_settings(np.concatenate([b[tr] for b in B[:4]], 1), A[tr])
+
+
+def _t4_flag_settings(S8): return flag_settings(np.concatenate(S8["trip"][0], 1), S8["trip"][4])
+
+
+def label_select(D, S8, VFm, BlockProbe):
+    """Validation only (P4.4): A7 (alpha, C) per position and T4 (lambda, C) for every flag setting, author's grid-failure rule."""
     import stages as St
-    from sklearn.metrics import roc_auc_score
-    rows = []; base = {"mark": "*", "experiment": "P4.4 artifact-label sensitivity", "dataset": "pad"}
-    for v in POS:                                                                      # A7: flags of the correlated training environment, reselected on validation
-        S = D[v][0]; B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr, va = ix["train"], ix["val"]; At = A[tr]; y = S["y_test"]; folds = [(y, S["groups_test"])]
-        Xw = np.concatenate([b[tr] for b in B[:4]], 1); settings = [("true flags", 0, At, {})]
-        for seed in range(3):
-            An, sh = noisy_flags(At, 0.1, seed, 0); settings.append(("noisy flags p=0.1", seed, An, {"flags_flipped_share": sh}))
-            Ap, acc = predicted_flags(Xw, At, seed, 0); settings.append(("predicted flags (10 % labelled)", seed, Ap, {"detector": json.dumps(acc)}))
-        P = {}
-        for name, seed, Af, extra in settings:
+    out = {"A7": {}, "T4": {}}
+    for v in POS:
+        S = D[v][0]; B, yy, ix = S["B"], S["yy"], S["ix"]; tr, va = ix["train"], ix["val"]
+        for name, seed, Af, extra in _a7_flag_settings(S):
             sc, fails = {}, {}
             for a in VFm.ALPHAS:
                 for c in VFm.CS:
                     m = X.A7(a, c, True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af); sc[(a, c)] = VFm.score("auroc", yy[va], m.predict_proba([b[va] for b in B]))
                     if X.material_failure(m): fails[(a, c)] = X.material_failure(m)
             k, st, guard = X.guarded_select(sc, fails)                                 # author's grid-failure rule
-            if k is None: rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": st, "failed": json.dumps({str(q): r for q, r in fails.items()})}); continue
-            m = X.A7(k[0], k[1], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af)
-            if X.material_failure(m): rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": f"stopped at scoring: {X.material_failure(m)}"}); continue
-            for w, r in (("reversed", ix["test"]), ("clean", ix["clean"])): P[(f"A7 | {name} | {seed}", v, w)] = [m.predict_proba([b[r] for b in B])]
-            rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "metric": "selected (alpha, C); flags used", "value": f"{k}; {m.used}", **extra})
+            out["A7"][f"{v}|{name}|{seed}"] = {"flags_sha1": X.hash_arrays(Af), "status": st, "failed": json.dumps({str(q): r for q, r in fails.items()}),
+                                               **({} if k is None else {"alpha": k[0], "C": k[1], "val_auroc": float(sc[k])})}
+    for name, seed, Af, extra in _t4_flag_settings(S8):
+        c, diag = St.select8(S8, "T4", fit=lambda arm, S, C, lam, Af=Af: St.fit8(arm, S, C, lam, flags=Af))
+        out["T4"][f"{name}|{seed}"] = {"flags_sha1": X.hash_arrays(Af), **c}
+    return out
+
+
+def label_sensitivity(D, S8, a7, VFm, BlockProbe, chosen, ck, study="p4_pad"):
+    """P4.4 scoring with the frozen validation-only choices (checkpointed units)."""
+    import stages as St
+    rows = []; base = {"mark": "*", "experiment": "P4.4 artifact-label sensitivity", "dataset": "pad"}
+    for v in POS:                                                                      # A7: flags of the correlated training environment
+        S = D[v][0]; B, yy, ix, A = S["B"], S["yy"], S["ix"], S["A"]; tr, va = ix["train"], ix["val"]; y = S["y_test"]; folds = [(y, S["groups_test"])]
+        fh = X.hash_arrays(B, yy); sh = X.hash_arrays(S["split_ids"] if "split_ids" in S else ix, y, S["groups_test"], S["pres_test"] if "pres_test" in S else ())
+        P = {}
+        for name, seed, Af, extra in _a7_flag_settings(S):
+            ch = chosen["A7"][f"{v}|{name}|{seed}"]; assert ch["flags_sha1"] == X.hash_arrays(Af), ("P4.4 flags differ from the frozen ones", v, name, seed)
+            if ch.get("C") is None: rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": ch["status"], "failed": ch["failed"]}); continue
+            k = (ch["alpha"], ch["C"])
+            def fn(k=k, Af=Af):
+                m = X.A7(k[0], k[1], True, VFm.eligible, VFm.leace_map, BlockProbe).fit([b[tr] for b in B], yy[tr], Af); mf = X.material_failure(m)
+                if mf: return {}, {"stopped": mf}
+                return {"reversed": m.predict_proba([b[ix["test"]] for b in B]), "clean": m.predict_proba([b[ix["clean"]] for b in B]),
+                        "val": m.predict_proba([b[va] for b in B])}, {"used": str(m.used)}
+            arr, info = ck.run(("pad", "E5", v, f"A7|{name}|{seed}"), _meta(fh, sh, ch), fn)
+            if "stopped" in info: rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "status": f"stopped at scoring: {info['stopped']}"}); continue
+            for w in ("reversed", "clean"): P[(f"A7 | {name} | {seed}", v, w)] = [arr[w]]
+            rows.append({**base, "arm": "A7", "position": v, "variant": f"{name} (seed {seed})", "metric": "selected (alpha, C); flags used", "value": f"{k}; {info['used']}", **extra})
+            _valrep(study, f"A7 | {v} | {name} | {seed}", ch.get("val_auroc"), VFm.score("auroc", yy[va], arr["val"]))
         E = _Ev(folds, P)
         for key in P:
             rows.append({**base, "arm": "A7", "position": v, "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc", "value": E.pt(key), **{q: X.interval(E.d(key))[q] for q in ("lo95", "hi95")}})
@@ -596,18 +806,22 @@ def label_sensitivity(D, S8, a7, VFm, BlockProbe):
             if key != t0 and t0 in P: rows.append({**base, "arm": "A7", "position": v, "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc difference vs true flags", "value": E.pt(key) - E.pt(t0),
                                        **{q: X.interval(E.d(key) - E.d(t0))[q] for q in ("lo95", "hi95", "p")}})
     # T4: triplet flags (presence 0 / 1 / 1), the same generators on the triplet rows
-    At = S8["trip"][4]; Xw = np.concatenate(S8["trip"][0], 1); settings = [("true flags", 0, At, {})]
-    for seed in range(3):
-        An, sh = noisy_flags(At, 0.1, seed, 0); settings.append(("noisy flags p=0.1", seed, An, {"flags_flipped_share": sh}))
-        Ap, acc = predicted_flags(Xw, At, seed, 0); settings.append(("predicted flags (10 % labelled)", seed, Ap, {"detector": json.dumps(acc)}))
     y8 = S8["test"]["clean"][1]; folds = [(y8, S8["test"]["clean"][2])]; P = {}
-    for name, seed, Af, extra in settings:
-        c, diag = St.select8(S8, "T4", fit=lambda arm, S, C, lam, Af=Af: St.fit8(arm, S, C, lam, flags=Af))
+    fh = X.hash_arrays(S8["trip"], S8["t0"], {v: S8["val"][v] for v in POS}, {k: S8["test"][k][0] for k in S8["test"]})
+    sh = X.hash_arrays([S8["test"][k][1:] for k in ("inside", "outside", "clean")], S8["n_orig"], S8["train_class"], S8["train_pres"])
+    for name, seed, Af, extra in _t4_flag_settings(S8):
+        c = chosen["T4"][f"{name}|{seed}"]; assert c["flags_sha1"] == X.hash_arrays(Af), ("P4.4 T4 flags differ from the frozen ones", name, seed)
         if c["status"] != "ok": rows.append({**base, "arm": "T4", "variant": f"{name} (seed {seed})", "status": c["status"]}); continue
-        h, tf, _ = St.fit8("T4", S8, c["C"], c["lambda"], flags=Af)
-        for v in POS: P[(f"T4 | {name} | {seed}", v, "reversed")] = [h.predict_proba(tf(S8["test"][v][0]))]
-        P[(f"T4 | {name} | {seed}", "both", "clean")] = [h.predict_proba(tf(S8["test"]["clean"][0]))]
+        def fn(c=c, Af=Af):
+            h, tf, vv = St.fit8("T4", S8, c["C"], c["lambda"], flags=Af); mf = X.material_failure(h)
+            if mf: return {}, {"stopped": mf}
+            return {**{f"{v}|reversed": h.predict_proba(tf(S8["test"][v][0])) for v in POS}, "clean": h.predict_proba(tf(S8["test"]["clean"][0]))}, {"val": vv}
+        arr, info = ck.run(("pad", S8["split"], "both", f"T4|{name}|{seed}"), _meta(fh, sh, c), fn)
+        if "stopped" in info: rows.append({**base, "arm": "T4", "variant": f"{name} (seed {seed})", "status": f"stopped at scoring: {info['stopped']}"}); continue
+        for v in POS: P[(f"T4 | {name} | {seed}", v, "reversed")] = [arr[f"{v}|reversed"]]
+        P[(f"T4 | {name} | {seed}", "both", "clean")] = [arr["clean"]]
         rows.append({**base, "arm": "T4", "variant": f"{name} (seed {seed})", "metric": "selected (lambda, C)", "value": f"({c['lambda']}, {c['C']})", **extra})
+        _valrep(study, f"T4 | {name} | {seed}", c.get("val_mean_auroc"), (info["val"]["inside"] + info["val"]["outside"]) / 2)
     E = _Ev(folds, P)
     for key in P:
         rows.append({**base, "arm": "T4", "position": key[1], "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc", "value": E.pt(key), **{q: X.interval(E.d(key))[q] for q in ("lo95", "hi95")}})
@@ -615,6 +829,14 @@ def label_sensitivity(D, S8, a7, VFm, BlockProbe):
         if key != t0 and t0 in P: rows.append({**base, "arm": "T4", "position": key[1], "variant": key[0].split(" | ", 1)[1], "test": key[2], "metric": "auroc difference vs true flags",
                                                "value": E.pt(key) - E.pt(t0), **{q: X.interval(E.d(key) - E.d(t0))[q] for q in ("lo95", "hi95", "p")}})
     return rows
+
+
+def p4_pad_select():
+    """Phase 1 for PAD (validation only): P4.3 probes + triplets and P4.4 settings."""
+    import data as Dt, stages as St
+    VFm = Dt.cpu_leace(); from probe import BlockProbe
+    D, _ = Dt.pad_e5(); S8 = St.a8_sets("pad")[0]
+    return {"probes": dl_select(DL_LOC, "matched whole-image probe"), "triplets": trip_select(), "label": label_select(D, S8, VFm, BlockProbe)}
 
 
 # ------------------------------------------------------------------ A7 timing (after the official timing; separate from it)
@@ -653,21 +875,31 @@ def p4_dlm_extract():
         R.status(f"P4.3 masked-only DermLIP extraction: masked views of {n_img} PAD E5 images (clean / inside / outside), DermLIP PanDerm-B features (private).")
 
 
+def p4_dlm_select():
+    """Phase 1 for the masked-only DermLIP arms (validation only)."""
+    return {"probes": dl_select(DLM, "masked-only probe")}
+
+
 def p4_dlm_score():
     R.gate("p4", 0.3)
     with R.Lock():
         if not (P4 / "extract_dlm.done").exists(): sys.exit("refused: masked DermLIP features missing (p4_dlm_extract)")
-        mk = R.Marker(R.marker_key("p4", "pad", "dlm", "all", {"features": (P4 / "extract_dlm.done").read_text(), "protocol": R.proto_hash()}))   # one-time score
+        pad = R.frozen("p4_pad")
+        if pad is None: sys.exit("refused: the P4.3 whole-image probe choices are not frozen (P4-score)")
+        ch = frozen_or_select("p4_dlm", p4_dlm_select)                                 # phase 1 (validation only), pushed before the masked-only score
+        mk = R.Marker(R.marker_key("p4", "pad", "dlm", "all", {"features": (P4 / "extract_dlm.done").read_text(), "protocol": R.proto_hash(), "p4_choices": ch,
+                                                               "p4_pad_probes": pad["probes"]}))   # one-time score
         if mk.begin({"study": "p4_dlm"}) == "resume": print("resuming an interrupted masked-DermLIP score", flush=True)
-        rows = []; base = {"mark": "*", "experiment": "P4.3 DermLIP masked-only", "dataset": "pad"}
-        preds = {**official_probe(), **dl_arms(Path("/workspace/data/final/loc"), "matched whole-image probe", rows, base), **dl_arms(DLM, "masked-only probe", rows, base)}
+        ck = R.Checkpoints("p4_dlm"); rows = []; base = {"mark": "*", "experiment": "P4.3 DermLIP masked-only", "dataset": "pad"}
+        preds = {**official_probe(), **dl_arms(DL_LOC, "matched whole-image probe", rows, base, pad["probes"], ck, "p4_dlm"),
+                 **dl_arms(DLM, "masked-only probe", rows, base, ch["probes"], ck, "p4_dlm")}
         rows += dl_rows(base, preds, [("masked-only probe", "official probe"), ("masked-only probe + within-class LEACE", "official probe"),
                                       ("masked-only probe", "matched whole-image probe"), ("masked-only probe + within-class LEACE", "matched whole-image probe + within-class LEACE"),
                                       ("masked-only probe + within-class LEACE", "masked-only probe")])
         pd.DataFrame(rows).to_csv(RESX / "p4_dermlip_masked.csv", index=False)
-        save_evlog("dlm")
-        (P4 / "score_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": "p4_dlm", "rows": len(rows)})
-        R.status(f"P4.3 masked-only DermLIP scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv.")
+        write_valrep("p4_dlm"); save_evlog("dlm")
+        (P4 / "score_dlm.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); mk.finish({"study": "p4_dlm", "rows": len(rows), "units_reused": len(ck.reused), "units_computed": len(ck.computed)})
+        R.status(f"P4.3 masked-only DermLIP scored (*): {len(rows)} rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv; checkpoint units reused {len(ck.reused)}, computed {len(ck.computed)}.")
         import stages as St; St.push_results("A73 am. 17: P4 scored (*), aggregate results")
 
 

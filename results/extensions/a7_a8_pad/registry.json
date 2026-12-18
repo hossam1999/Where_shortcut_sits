@@ -2,8 +2,10 @@
  {
   "id": "B2-dev",
   "experiment": "PAD B2 / B3 development (validation only)",
-  "status": "pending",
+  "status": "completed",
+  "lane": "cpu",
   "dependency": "original queue finished",
+  "needs": "",
   "est_hours": 0.25,
   "est_usd": 0.05,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py b2_dev --go"
@@ -11,8 +13,10 @@
  {
   "id": "A7-dev",
   "experiment": "A7 PAD E5 / BCN E2 development",
-  "status": "pending",
+  "status": "completed",
+  "lane": "cpu",
   "dependency": "original queue finished",
+  "needs": "",
   "est_hours": 0.5,
   "est_usd": 0.09,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a7_dev a7 --go"
@@ -20,8 +24,10 @@
  {
   "id": "B2-freeze",
   "experiment": "freeze B2 choices (commit + push)",
-  "status": "pending",
+  "status": "completed",
+  "lane": "cpu",
   "dependency": "B2-dev",
+  "needs": "B2-dev",
   "est_hours": 0.02,
   "est_usd": 0.0,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze b2 --go"
@@ -29,8 +35,10 @@
  {
   "id": "A7-freeze",
   "experiment": "freeze A7 choices (commit + push)",
-  "status": "pending",
+  "status": "completed",
+  "lane": "cpu",
   "dependency": "A7-dev",
+  "needs": "A7-dev",
   "est_hours": 0.02,
   "est_usd": 0.0,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a7 --go"
@@ -38,8 +46,10 @@
  {
   "id": "A7-score",
   "experiment": "A7 PAD E5 / BCN E2 one-time score (P1; primary family k = 4)",
-  "status": "pending",
+  "status": "completed",
+  "lane": "cpu",
   "dependency": "A7-freeze",
+  "needs": "A7-freeze",
   "est_hours": 0.5,
   "est_usd": 0.09,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a7 --go"
@@ -47,8 +57,10 @@
  {
   "id": "B2-score",
   "experiment": "PAD B2 one-time score (P1; primary family k = 10)",
-  "status": "pending",
+  "status": "completed",
+  "lane": "cpu",
   "dependency": "B2-freeze",
+  "needs": "B2-freeze",
   "est_hours": 0.25,
   "est_usd": 0.05,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score b2 --go"
@@ -56,8 +68,10 @@
  {
   "id": "A8-PAD-extract",
   "experiment": "PAD E5 renders + W features for 772 training originals without a disc (GPU)",
-  "status": "pending",
+  "status": "completed",
+  "lane": "gpu",
   "dependency": "original queue and exclusive timing finished",
+  "needs": "",
   "est_hours": 0.3,
   "est_usd": 0.06,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_pad_extract --go"
@@ -65,8 +79,10 @@
  {
   "id": "A8-dev",
   "experiment": "A8 PAD E5 / BCN E2 development",
-  "status": "pending",
+  "status": "running",
+  "lane": "cpu",
   "dependency": "A8-PAD-extract",
+  "needs": "A8-PAD-extract",
   "est_hours": 2.0,
   "est_usd": 0.37,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_dev a8 --go"
@@ -75,7 +91,9 @@
   "id": "A8-freeze",
   "experiment": "freeze A8 choices (commit + push)",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A8-dev",
+  "needs": "A8-dev",
   "est_hours": 0.02,
   "est_usd": 0.0,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a8 --go"
@@ -84,16 +102,31 @@
   "id": "A8-score",
   "experiment": "A8 PAD E5 / BCN E2 one-time score (P2; primary family k = 4)",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A8-freeze; A7-score (references)",
+  "needs": "A8-freeze, A7-score",
   "est_hours": 2.0,
   "est_usd": 0.37,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a8 --go"
  },
  {
+  "id": "P4-timing",
+  "experiment": "A7 timing (masked-only vs masked + ring lesion features), alone with both lanes idle",
+  "status": "pending",
+  "lane": "both",
+  "dependency": "A8-score; both lanes idle",
+  "needs": "A8-score",
+  "est_hours": 0.15,
+  "est_usd": 0.03,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_timing --go"
+ },
+ {
   "id": "A7-P3-dev",
   "experiment": "A7 corrected HAM / rebuilt CBDebug development",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "P1 / P2 secured",
+  "needs": "A8-score",
   "est_hours": 0.5,
   "est_usd": 0.09,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a7_dev a7_p3 --go"
@@ -102,7 +135,9 @@
   "id": "A7-P3-freeze",
   "experiment": "freeze A7 P3 choices",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A7-P3-dev",
+  "needs": "A7-P3-dev",
   "est_hours": 0.02,
   "est_usd": 0.0,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a7_p3 --go"
@@ -111,7 +146,9 @@
   "id": "A7-P3-score",
   "experiment": "A7 HAM / CBDebug one-time score (descriptive)",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A7-P3-freeze",
+  "needs": "A7-P3-freeze",
   "est_hours": 0.5,
   "est_usd": 0.09,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a7_p3 --go"
@@ -120,7 +157,9 @@
   "id": "A8-HAM-extract",
   "experiment": "HAM renders + W features for 5,803 training originals without a disc (GPU)",
   "status": "pending",
+  "lane": "gpu",
   "dependency": "P1 / P2 secured",
+  "needs": "A8-score, P4-timing",
   "est_hours": 1.0,
   "est_usd": 0.19,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_ham_extract --go"
@@ -129,7 +168,9 @@
   "id": "A8-P3-dev",
   "experiment": "A8 HAM / CBDebug development",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A8-HAM-extract",
+  "needs": "A8-HAM-extract, A7-P3-score",
   "est_hours": 2.0,
   "est_usd": 0.37,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py a8_dev a8_p3 --go"
@@ -138,7 +179,9 @@
   "id": "A8-P3-freeze",
   "experiment": "freeze A8 P3 choices",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A8-P3-dev",
+  "needs": "A8-P3-dev",
   "est_hours": 0.02,
   "est_usd": 0.0,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py freeze a8_p3 --go"
@@ -147,54 +190,134 @@
   "id": "A8-P3-score",
   "experiment": "A8 HAM / CBDebug one-time score (descriptive)",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "A8-P3-freeze; A7-P3-score (references)",
+  "needs": "A8-P3-freeze, A7-P3-score",
   "est_hours": 2.0,
   "est_usd": 0.37,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py score a8_p3 --go"
  },
  {
   "id": "P4-extract",
-  "experiment": "P4.1 / P4.2 PAD E5 renders (square, neutral disc, no-change) + W and lesion features; DermLIP features of the PAD extension renders (GPU)",
+  "experiment": "P4.1 / P4.2 PAD E5 square / neutral-disc / no-change renders (on the fly) + W and lesion features; DermLIP features of the PAD extension renders; A7 timing (GPU)",
   "status": "pending",
+  "lane": "gpu",
   "dependency": "A8-score (P1 / P2 secured); A8-PAD-extract",
+  "needs": "A8-score, P4-timing",
   "est_hours": 1.5,
   "est_usd": 0.28,
-  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_extract --go"
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_extract pad --go"
  },
  {
   "id": "P4-score",
-  "experiment": "P4.1-P4.4 frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity; A7 timing",
+  "experiment": "P4.1-P4.4 on PAD E5: frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity, A7 timing (P4.3 / P4.4 reselections on validation only, frozen and pushed as choices_p4_pad.json before any P4 held-out evaluation; checkpointed units)",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "P4-extract; A7-score; A8-score",
+  "needs": "P4-extract, P4-timing, A8-P3-score",
   "est_hours": 2.0,
   "est_usd": 0.37,
-  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_score --go"
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_score pad --go"
+ },
+ {
+  "id": "P4-BCN-extract",
+  "experiment": "P4.1 / P4.2 on BCN E2: all 12,131 feasible images (label-free superset of the disc-present test images) x (square, neutral) x 2 positions + no-change, W + lesion features (GPU)",
+  "status": "pending",
+  "lane": "gpu",
+  "dependency": "P4-score (PAD first); budget margin",
+  "needs": "A8-score, P4-timing",
+  "est_hours": 5.3,
+  "est_usd": 0.99,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_extract bcn --go"
+ },
+ {
+  "id": "P4-BCN-score",
+  "experiment": "P4.1 / P4.2 on BCN E2 with the frozen A1 / A4 / A7 / T1-T4 heads (5 splits)",
+  "status": "pending",
+  "lane": "cpu",
+  "dependency": "P4-BCN-extract",
+  "needs": "P4-BCN-extract, P4-score",
+  "est_hours": 1.5,
+  "est_usd": 0.28,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_score bcn --go"
+ },
+ {
+  "id": "P4.3-masked-extract",
+  "experiment": "DermLIP PanDerm-B masked-view features, PAD E5 clean + inside + outside images (GPU)",
+  "status": "pending",
+  "lane": "gpu",
+  "dependency": "P4-score; budget margin",
+  "needs": "A8-score, P4-timing",
+  "est_hours": 0.4,
+  "est_usd": 0.07,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_dlm_extract --go"
+ },
+ {
+  "id": "P4.3-masked-score",
+  "experiment": "DermLIP masked-only arms (with / without within-class LEACE) beside the official and matched whole-image probes (selection frozen as choices_p4_dlm.json before scoring; checkpointed units)",
+  "status": "pending",
+  "lane": "cpu",
+  "dependency": "P4.3-masked-extract",
+  "needs": "P4.3-masked-extract, P4-score",
+  "est_hours": 0.3,
+  "est_usd": 0.06,
+  "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py p4_dlm_score --go"
  },
  {
   "id": "report",
   "experiment": "REPORT.md + plots + registry (push)",
   "status": "pending",
+  "lane": "cpu",
   "dependency": "any scored study",
+  "needs": "",
   "est_hours": 0.5,
   "est_usd": 0.09,
   "command": "cd /workspace/wt_ext && python scripts/replication/extensions/a7_a8_pad/run.py report --go"
  },
  {
-  "id": "P4.1/4.2-BCN",
-  "experiment": "P4.1 square and P4.2 neutral / no-change controls on BCN E2 (frozen A1 / A4 / A7 / T1-T4 heads)",
+  "id": "P4.3-BCN",
+  "experiment": "DermLIP transfer on BCN E2 (official probe, matched whole-image probe +/- within-class LEACE, triplets +/- A8 penalty): P4.3 on BCN E2 (agent prompt \u00a78.3 'then BCN E2 if feasible'): NOT RUN in this extension, decision 2026-12-18 ~22:00 UTC, before any P4 score.  Feasible in principle (DermLIP PanDerm-B weights cached offline; no licence step; BCN originals, placements and the registered renderer present), but: (1) the registration of record (PROTOCOL.md \u00a77.3) restricts P4.3 to PAD E5, so a BCN run needs an author amendment first; (2) BCN20000 is in DermLIP's pretraining sources (am. 13: 17,639 BCN20000 images in Derm1M), so every BCN row would carry 'encoder may have seen these images' and could not support a transfer claim, whereas PAD-UFES-20 is an evaluation set only; (3) no native DermLIP features or official-probe predictions exist for BCN E2 (only the 1,536-d v8 pooled 'dl' features, a different extractor), so it needs about 36,700 new native extractions (12,413 clean + 12,131 x 2 renders) plus about 36,700 masked views for the masked-only arms, written to disk for Derm1M's dataloader (~50 GB at native size vs 70 GB free), and 10 official-probe fits (5 splits x 2 positions).",
   "status": "deferred",
-  "dependency": "cost: ~6,000 disc-present test images x 5 renders, W + lesion features (~3 GPU-h); run only if the budget allows after PAD",
-  "est_hours": 3.5,
-  "est_usd": 0.65,
+  "dependency": "author amendment to PROTOCOL.md \u00a77.3; ~50 GB render storage or an on-the-fly loader; GPU after P4-BCN-extract",
+  "est_hours": 4.5,
+  "est_usd": 0.84,
   "command": "(not runnable now: see dependency)"
  },
  {
-  "id": "P4.3-masked",
-  "experiment": "DermLIP masked-only arms (PAD E5)",
+  "id": "P4.3-BCN-masked",
+  "experiment": "masked-only DermLIP arms on BCN E2 (+/- within-class LEACE)",
   "status": "deferred",
-  "dependency": "new DermLIP masked-view extraction for every PAD E5 image and render (cost item, ~0.5 GPU-h); run only if the budget allows",
-  "est_hours": 0.7,
-  "est_usd": 0.13,
+  "dependency": "P4.3-BCN; masked-view extraction of ~36,700 images",
+  "est_hours": 1.5,
+  "est_usd": 0.28,
   "command": "(not runnable now: see dependency)"
+ },
+ {
+  "id": "A9",
+  "experiment": "subsequent extension (not registered here)",
+  "status": "not launched (author, 2026-12-18)",
+  "dependency": "a later registration",
+  "command": "(none in this extension)"
+ },
+ {
+  "id": "A10",
+  "experiment": "subsequent extension (not registered here)",
+  "status": "not launched (author, 2026-12-18)",
+  "dependency": "a later registration",
+  "command": "(none in this extension)"
+ },
+ {
+  "id": "A11",
+  "experiment": "subsequent extension (not registered here)",
+  "status": "not launched (author, 2026-12-18)",
+  "dependency": "a later registration",
+  "command": "(none in this extension)"
+ },
+ {
+  "id": "B4",
+  "experiment": "subsequent extension (not registered here)",
+  "status": "not launched (author, 2026-12-18)",
+  "dependency": "a later registration",
+  "command": "(none in this extension)"
  }
 ]

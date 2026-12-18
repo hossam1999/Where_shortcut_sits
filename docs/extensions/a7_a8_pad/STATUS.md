@@ -223,3 +223,25 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
   - **Private:** the per-file hash list, the re-open log, the pip freeze and the per-folder image listing.
   - **Recoverability: not achieved for private data.** /workspace is not a host volume, and no persistent off-instance storage has been authorized. Private predictions, checkpoints, features and masks therefore survive only while this instance exists. Code, frozen settings and aggregate results are recoverable from git. Nothing was uploaded; this needs the author's decision.
 - 2026-12-18 18:18 — Correction: the two entries above stamped 18:25 were written at 18:17.
+
+### 2026-12-18 21:30 UTC — Author's engineering requests (before any P4 score; A7 and B2 scores had been seen, no A8 or P4 score exists)
+Nothing running was interrupted, restarted, retuned or rescored. The lane schedulers keep their loaded plan; every change below takes effect in the fresh subprocess of a later step (P4-score, P4.3-masked-score, report). No arm, grid, flag, generator, split, endpoint, validation rule, scoring order or budget ceiling changed, so this is not a deviation and no A71 line is added.
+1. **P4 two phases (validation-only selection frozen before scoring).** `p4_score pad` first makes every P4.3 / P4.4 reselection (DermLIP probes with and without within-class LEACE; triplets with and without the A8 penalty; A7 and T4 for each of the 7 flag settings) from training and validation rows only. It writes `choices_p4_pad.json`, then commits, pushes and verifies it on the remote (`run.freeze`) before any P4 held-out evaluation. The masked-only arms freeze `choices_p4_dlm.json` the same way. Scoring then refits the frozen settings with the same code in the same order.
+   - Each unit is a verified checkpoint (`run.Checkpoints`; protocol, input, split and frozen-config hashes). Units: per (dataset, split, position) A1 / A4 / A7 heads and per (dataset, split) T1–T4 heads for P4.1 / P4.2, each probe, triplet arm and flag setting for P4.3 / P4.4.
+   - Each refit's validation value is compared with the frozen one (`p4_pad_val_reproduction.csv`, report-only).
+   - Tests (`test_p4_phases.py`, synthetic): the old single-pass code (p4.py at 028c439, loaded from git) and the new path give identical rows and statistics digests for P4.1 / P4.2, P4.3 and P4.4. Held-out label shuffling and feature changes leave every P4 choice unchanged. A crash mid-score resumes from the finished units (5 reused + 16 computed; 5 reused + 1 computed) with identical rows. A different frozen config is refused.
+2. **BCN DermLIP transfer: not run in this extension (decision recorded, deferred).** The agent prompt (§8.3) says "then BCN E2 if feasible", but the registration of record (PROTOCOL §7.3) restricts P4.3 to PAD E5.
+   - BCN20000 is in DermLIP's pretraining sources (am. 13; 17,639 images), so BCN rows could not support a transfer claim. PAD-UFES-20 is an evaluation set only.
+   - BCN E2 has no native DermLIP features or official-probe predictions (only the 1,536-d v8 pooled features, a different extractor). Running it would need about 36,700 native extractions plus about 36,700 masked views, about 50 GB of render storage (70 GB free), 10 official-probe fits, and about 4.5 h + 1.5 h ≈ US$1.1.
+   - Weights are cached offline and no licence step is needed. Listed as deferred in the registry, with dependency and cost. Running it needs an author amendment.
+3. **Figures (agent prompt §10 item 4)** from the aggregate CSVs only (`figures.py`, called by `report`):
+   - inside / outside reversed AUROC with 95 % intervals and the clean AUROC, plus paired contrasts with ordinary and Bonferroni-adjusted intervals;
+   - PAD accuracy vs balanced accuracy for B0–B3;
+   - B0 / B2 confusion matrices and per-class recall / precision;
+   - A8 augmentation vs consistency.
+   Missing inputs give an explicit "not scored yet" panel.
+4. **Registry.** It now shows each step's actual status (completed / running / pending / failed or skipped / blocked / deferred) and lists A9, A10, A11 and B4 as "not launched (subsequent extension)". Nothing launches them.
+5. **Private-backup plan.** `backup_manifest.py` tiers every private file: 1 indispensable (~0.04 GB: checkpoints, markers, per-image predictions, cohort tables), 2 expensive to regenerate (~68.5 GB: features, masks), 3 re-obtainable from source (~86 GB: weights, archives, raw images), 4 scratch.
+   - Public: `inventory/backup_manifest_summary.csv` and `inventory/BACKUP_PLAN.md`. The per-file list stays private.
+   - Nothing was uploaded. The destination is the author's decision.
+6. Test suite: 115 passed (1 thread, CUDA hidden). Spend US$14.91 at 21:29 UTC.
