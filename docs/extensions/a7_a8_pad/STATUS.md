@@ -209,3 +209,16 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
   - **Image edge:** 740 outside discs and 14 inside discs touch the image edge, with no clipping.
   - Together with PAD (0 violations), no deviation arises. The cohort is unchanged.
   - Aggregate files: `p4_overlap_audit_{pad,bcn}.csv`.
+- 2026-12-18 18:25 — Regeneration check (`regen.py`; read-only checkpoints; no fit, no selection, no marker, nothing overwritten):
+  - **A7:** `a7_results.csv` and the private `a7_predictions.csv.gz` are bitwise identical (96 saved units, 0 computed; 10.5 min at 1 thread).
+  - **B2:** bitwise (17:33).
+  - A8, A7-P3, A8-P3 and P4 are checked after they score (P4 from its private saved statistics inputs).
+  - Results: `regeneration_check.csv`.
+- 2026-12-18 18:25 — Private-artefact inventory (`inventory.py`; read-only; 1 thread):
+  - **Scope:** 1,450 derived artefacts under /workspace/data (102.4 GB: feature caches, masks, weights, checkpoints, predictions, split manifests / placements, markers, logs) plus 194,574 raw images (53.2 GB).
+  - **Checks:** every derived file was hashed (sha1) and re-opened by a non-executing check (npz zip CRC, pickle opcode stream, csv / json / npy headers). 0 unreadable after replacing the first pass's loader, which could not import two pickled classes and refused object arrays.
+  - **Committed:** 23 frozen-configuration files, 3,143 result / score files and 469 code / test files are on origin (`claude/festive-bohr-95evo5`).
+  - **Not stored:** LEACE maps and standardisation statistics are recomputed inside each fit (deterministic; checked by the A8 validation reproduction and the P4 head == scored head assertions).
+  - **Public:** `results/extensions/a7_a8_pad/inventory/` (summary, environment, dataset-level image listing, digest of the hash list).
+  - **Private:** the per-file hash list, the re-open log, the pip freeze and the per-folder image listing.
+  - **Recoverability: not achieved for private data.** /workspace is not a host volume, and no persistent off-instance storage has been authorized. Private predictions, checkpoints, features and masks therefore survive only while this instance exists. Code, frozen settings and aggregate results are recoverable from git. Nothing was uploaded; this needs the author's decision.

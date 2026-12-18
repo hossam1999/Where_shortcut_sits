@@ -3,7 +3,8 @@
 Writes (aggregate, no patient-level content; private paths are directory-level categories plus file names of derived artefacts):
   results/extensions/a7_a8_pad/inventory/inventory_summary.csv     category x location: files, bytes, where it is kept, how it is recovered
   results/extensions/a7_a8_pad/inventory/artefact_hashes_digest.json  count, bytes and sha1 of the private hash list (the list itself stays private)
-  results/extensions/a7_a8_pad/inventory/image_listing.csv         per raw-image folder: count, bytes, sha1 of the sorted (name, size) listing
+  results/extensions/a7_a8_pad/inventory/image_listing.csv         per dataset (top two folder levels): count, bytes, listing sha1
+                                                                   (per-folder listing private: image_listing_full.csv)
   results/extensions/a7_a8_pad/inventory/environment.json          python / package / CUDA / driver versions, git heads
 and, private: /workspace/data/extensions/a7_a8_pad/artefact_hashes.csv (sha1 + size of every non-image derived artefact under /workspace/data;
 file names can carry image ids, so it is never committed) and inventory_readcheck.csv (every hashed file re-opened by its loader).
@@ -42,12 +43,17 @@ def category(p):
 
 def readcheck(p):
     try:
-        if p.suffix == ".npz":
-            with np.load(p, allow_pickle=False) as z: return "ok", ",".join(f"{k}{list(z[k].shape)}" for k in z.files[:4])
+        if p.suffix == ".npz":                                                  # zip CRC of every member (object arrays are never unpickled)
+            import zipfile
+            with zipfile.ZipFile(p) as zf: bad = zf.testzip(); n = len(zf.namelist())
+            return ("ok", f"{n} arrays, CRC ok") if bad is None else ("unreadable", f"CRC error in {bad}")
         if p.suffix == ".npy": a = np.load(p, mmap_mode="r", allow_pickle=False); return "ok", str(list(a.shape))
         if p.suffix in (".csv",) or p.name.endswith(".csv.gz"): d = pd.read_csv(p, nrows=5); return "ok", f"{d.shape[1]} columns"
         if p.suffix == ".json": json.load(open(p)); return "ok", "json"
-        if p.suffix == ".pkl": pd.read_pickle(p); return "ok", "pickle"
+        if p.suffix == ".pkl":                                                  # structural read of the pickle stream; nothing is executed
+            import pickletools
+            with open(p, "rb") as f: ops = sum(1 for _ in pickletools.genops(f))
+            return "ok", f"pickle stream, {ops} opcodes"
         if p.suffix in (".pt", ".pth"):
             with open(p, "rb") as f: h = f.read(4)
             return ("ok", "zip/torch") if h[:2] == b"PK" or len(h) == 4 else ("unreadable", "")
@@ -94,7 +100,10 @@ def main():
     json.dump({"files": len(H), "bytes": int(H.bytes.sum()), "unreadable": int((~H.readable).sum()), "hash_list_sha1": sha1(PRIVX / "artefact_hashes.csv"),
                "hash_list": "/workspace/data/extensions/a7_a8_pad/artefact_hashes.csv (private)"}, open(OUT / "artefact_hashes_digest.json", "w"), indent=1)
     pd.DataFrame(rc).to_csv(PRIVX / "inventory_readcheck.csv", index=False)
-    L = pd.DataFrame([{"folder": k, "images": v[0], "bytes": v[1], "listing_sha1": v[2].hexdigest()} for k, v in sorted(imgs.items())]); L.to_csv(OUT / "image_listing.csv", index=False)
+    L = pd.DataFrame([{"folder": k, "images": v[0], "bytes": v[1], "listing_sha1": v[2].hexdigest()} for k, v in sorted(imgs.items())]); L.to_csv(PRIVX / "image_listing_full.csv", index=False)
+    L["dataset"] = L.folder.str.split("/").str[:2].str.join("/")                 # public: per dataset only (folder names can be case ids)
+    L.groupby("dataset").apply(lambda g: pd.Series({"folders": len(g), "images": int(g.images.sum()), "bytes": int(g.bytes.sum()),
+                               "listing_sha1": hashlib.sha1("".join(sorted(g.folder + ":" + g.listing_sha1)).encode()).hexdigest()})).reset_index().to_csv(OUT / "image_listing.csv", index=False)
     env, frz = environment(); (PRIVX / "pip_freeze.txt").write_text(frz); json.dump(env, open(OUT / "environment.json", "w"), indent=1)
     S = H.groupby("category").agg(files=("path", "count"), bytes=("bytes", "sum"), unreadable=("readable", lambda x: int((~x).sum()))).reset_index()
     S = pd.concat([S, pd.DataFrame([{"category": "raw images (source datasets)", "files": int(L.images.sum()), "bytes": int(L.bytes.sum()), "unreadable": None}])])

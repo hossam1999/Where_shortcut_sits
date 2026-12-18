@@ -1,0 +1,14 @@
+mark,category,files,bytes,unreadable,kept,recovery
+*,feature caches,411,63039967919.0,0.0,this instance's container disk only (/workspace is not a host volume),private only; regenerable on a GPU from the raw images with the committed extraction scripts
+*,lesion masks,54,6235398742.0,0.0,this instance's container disk only (/workspace is not a host volume),private only; regenerable with the shared U-Net (committed code)
+*,model weights / fitted heads,88,13087420318.0,0.0,this instance's container disk only (/workspace is not a host volume),foundation weights: re-downloadable from their sources (some need an account / licence: not done by the agent); heads: refit deterministically from features + frozen settings
+*,one-time markers,2,175.0,0.0,this instance's container disk only (/workspace is not a host volume),private only; the marker keys are recorded in STATUS
+*,"other derived (logs, csv, json)",498,18753003096.0,0.0,this instance's container disk only (/workspace is not a host volume),regenerable by the committed scripts from the raw images and weights
+*,private predictions,8,5090113.0,0.0,this instance's container disk only (/workspace is not a host volume),private only; aggregate tables pushed; regenerable by refitting the frozen settings
+*,score checkpoints (per-unit predictions + verification meta),204,1221702348.0,0.0,this instance's container disk only (/workspace is not a host volume),private only; regenerable by refitting the frozen settings (deterministic; reproduction checked)
+*,split manifests / placements,185,36406834.0,0.0,this instance's container disk only (/workspace is not a host volume),private copies; split / placement rules are committed (seeded) and regenerate them
+*,raw images (source datasets),194574,53157611427.0,,this instance's container disk only (/workspace is not a host volume),public datasets (several need an account / licence acceptance to re-download: the author's decision)
+*,frozen configurations (choices / frozen settings),23,,0.0,git: pushed to origin/claude/festive-bohr-95evo5 (and this disk),clone the branch
+*,aggregate results + per-image score files (committed),3143,,0.0,git: pushed to origin/claude/festive-bohr-95evo5 (and this disk),clone the branch
+*,code and tests (committed),469,,0.0,git: pushed to origin/claude/festive-bohr-95evo5 (and this disk),clone the branch
+*,preprocessing / LEACE parameters,0,0.0,0.0,not stored: recomputed inside every fit from the training features,deterministic refit from features + frozen settings (A8 validation reproduction and P4 head == scored head assertions check it)

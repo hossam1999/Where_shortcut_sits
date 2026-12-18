@@ -3,3 +3,5 @@ mark,study,table,identical,max_abs_diff,note,units_reused,units_computed
 *,b2,b2_contrasts.csv,True,0.0,,5.0,0.0
 *,b2,b2_probability_metrics.csv,True,0.0,,5.0,0.0
 *,b2,(private) b2_decisions.csv.gz,True,0.0,,,
+*,a7,a7_results.csv,True,0.0,,96.0,0.0
+*,a7,(private) a7_predictions.csv.gz,True,0.0,,,
