@@ -1,0 +1,7 @@
+benchmark,arm,arm_name,quantity,metric,value,lo95,hi95,p,p_text,n_draws_usable,bootstrap_unit,label
+HAM10000 (DermLIP split) location test,A1,masking alone,"A1 - A0, disc outside",reversed-test auroc,0.194254835039818,0.1713801789709601,0.2179642190191827,0.0,< 1e-4,10000,lesion,reported (Amendment 16 correction)
+HAM10000 (DermLIP split) location test,A1,masking alone,"A1 - A0, disc inside",reversed-test auroc,0.17854168865744807,0.15586727432759548,0.20141899785644893,0.0,< 1e-4,10000,lesion,reported (Amendment 16 correction)
+HAM10000 (DermLIP split) location test,A1,masking alone,interaction (A1 - A0) outside - (A1 - A0) inside,reversed-test auroc,0.015713146382369925,-0.00960887353086709,0.04089534420473709,0.2222,0.2222,10000,lesion,reported (Amendment 16 correction)
+HAM10000 (DermLIP split) location test,A4,vF-img-PD,"A4 - A0, disc outside",reversed-test auroc,0.1304375872300999,0.1097733437292568,0.1511055630249254,0.0,< 1e-4,10000,lesion,reported (Amendment 16 correction)
+HAM10000 (DermLIP split) location test,A4,vF-img-PD,"A4 - A0, disc inside",reversed-test auroc,0.3366642036991427,0.31067398886400893,0.36376220004778786,0.0,< 1e-4,10000,lesion,reported (Amendment 16 correction)
+HAM10000 (DermLIP split) location test,A4,vF-img-PD,interaction (A4 - A0) outside - (A4 - A0) inside,reversed-test auroc,-0.20622661646904278,-0.22845802045026897,-0.1841356644419233,0.0,< 1e-4,10000,lesion,reported (Amendment 16 correction)

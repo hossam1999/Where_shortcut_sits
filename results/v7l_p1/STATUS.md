@@ -424,3 +424,28 @@ Budget: US$12 for Parts 1 and 2. Spend is logged here every 2 h.
   - Their one-time markers were moved aside to /workspace/data/final/*.started.killed_*.
   - Both were restarted with the same code and steps, capped at 3 threads each (OMP / MKL / OpenBLAS): /workspace/orch/cap3.sh.
 - 2026-12-18 00:39 UTC — effic bcn exited 1 at 00:30, as expected (BCN lesion features still being re-extracted). fixeff.sh reruns it once the features exist.
+
+- 2026-12-18 01:15 UTC — **A73 am. 16 results (HAM10000 location test; corrected rows; originals superseded: pipeline mismatch).** Scored once: a3 loc_ham_am16 00:52, ablate ham_am16 01:14 (3-thread restart).
+  - **vF-img-PD, reversed AUROC** (originals → corrected):
+    - Inside: 0.811 → 0.813 (α 1, C 3).
+    - Outside: 0.857 → 0.887 (α 1, C 10).
+  - **vF-img-PD, clean AUROC:** inside 0.942 → 0.942; outside 0.945 → 0.951.
+  - **vs DermLIP probes (unchanged: 0.541 / 0.614 inside, 0.849 / 0.844 outside reversed):**
+    - Inside: +0.271 [0.242, 0.302] and +0.199 [0.173, 0.226].
+    - Outside: +0.039 [0.018, 0.060] and +0.044 [0.025, 0.063].
+  - **Ablation, reversed AUROC** (originals → corrected):
+
+    | Arm | Inside | Outside |
+    |---|---|---|
+    | A1 masking alone | 0.649 → 0.655 | **0.718 → 0.951** (= its clean value: the masked view removes the outside disc completely) |
+    | A3 | 0.658 → 0.659 | 0.762 → 0.827 |
+    | A4 | 0.811 → 0.813 | 0.857 → 0.887 |
+    | A6 | 0.809 → 0.812 | 0.881 → 0.913 |
+
+  - **Interactions:**
+    - A1: −0.212 → **+0.016 [−0.010, 0.041]**.
+    - A4: −0.235 → −0.206 [−0.228, −0.184].
+  - **Contrasts:** A1 − A0 outside −0.039 → +0.194 [0.171, 0.218]; A4 − A3 outside 0.096 → 0.061.
+  - **Conclusion:** the mismatch caused HAM's anomalous masking-alone drop. HAM now matches PAD and BCN, where masking alone protects fully against the outside disc.
+  - **Not rerun (unchanged):** A0, A2, A5 and the DermLIP probes. A3 − A2 and A4 − A5 are not re-formed (A2 / A5 per-image predictions never saved).
+  - **Files:** complete_rows/loc_ham_am16.csv, ablation_rows/ham_am16.csv, ham_am16_interaction.csv; per-image scores in loc_ham_am16_scores.csv.gz and ablation_ham_am16_scores.csv.gz.
