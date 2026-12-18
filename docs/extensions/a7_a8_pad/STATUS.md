@@ -123,3 +123,8 @@ Author's instructions, implemented and tested. Registrations, selection rules, b
 - 2026-12-18 11:28 — A8 pad extraction: 772 training originals without a disc x 2 positions rendered (P27.render on the registered source; audit of 300: source == clean copy, 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).
 - 2026-12-18 12:45 — a7 scored once (marker 83e721dada27bdbf6151.done; 96 units computed, 0 reused from verified checkpoints).
 - 2026-12-18 12:45 — b2 scored once (marker 7fa940f65a87d113a638.done; 5 units computed, 0 reused from verified checkpoints).
+- 2026-12-18 14:55 UTC — Scheduling review (no change). Spend US$13.68.
+  - A8 development is slower than its 2 h estimate: BCN settings with λ > 0 take about 3 min each, so a BCN split takes about 1.9–2 h. A8 development should end about 22:50 and A8 scoring about 00:15 on 12-19.
+  - P4 BCN extraction, recomputed for 12,131 images × 5 variants, takes about 5.3 h (4.7–5.9 h). That is GPU-bound at about 0.28–0.35 s per image-variant, from the measured 10.5 ms per PanDerm pass: 8 W passes plus 16 lesion passes.
+  - It may become critical by about 0–1.2 h at P4-BCN-score. Starting the HAM extraction now would save at most about 0.5 h (≤ US$0.09), and nothing if the CPU P3 steps overrun as A8 has. The current schedule is kept and no amendment is made.
+  - Projected finish about 08:50 UTC on 12-19 (07:30–10:30); total spend about US$17.0 (16.8–17.3).
