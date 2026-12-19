@@ -369,3 +369,4 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
   - The setup precedes the selection.
   - Full suite: 154 passed.
 - **Resume:** through lane_cpu.sh; its normal resume clears the failure list. Failure records are kept: the lane logs, and the 07:44 lines above.
+- 2026-12-19 07:52 — FREEZE p4_dlm: choices_p4_dlm.json committed before any p4_dlm test evaluation (sha1 dc6356f03d2f33c42096a9b647eda244dadfff0d).

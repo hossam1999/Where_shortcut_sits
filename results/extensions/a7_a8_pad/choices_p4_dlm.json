@@ -1,0 +1,40 @@
+{
+ "study": "p4_dlm",
+ "protocol_sha1": "e299838fedc1cecc489b6775be2afae49c387d1f",
+ "created": "2026-12-19 07:52 UTC",
+ "validation_only": true,
+ "probes": {
+  "masked-only probe + within-class LEACE|inside": {
+   "C": 30.0,
+   "erased": true,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.8963598246617116
+  },
+  "masked-only probe + within-class LEACE|outside": {
+   "C": 1.0,
+   "erased": true,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.8699066133028398
+  },
+  "masked-only probe|inside": {
+   "C": 1.0,
+   "erased": false,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.9544882790165808
+  },
+  "masked-only probe|outside": {
+   "C": 1.0,
+   "erased": false,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.8725748046502765
+  }
+ }
+}
