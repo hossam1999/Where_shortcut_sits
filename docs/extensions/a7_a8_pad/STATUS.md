@@ -247,3 +247,5 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 6. Test suite: 115 passed (1 thread, CUDA hidden). Spend US$14.91 at 21:29 UTC.
 - 2026-12-18 23:32 — a8 development choices written (validation only; author's grid-failure rule incl. the more-than-half guard; a8_grid_report.csv). Not yet frozen.
 - 2026-12-18 23:32 — FREEZE a8: choices_a8.json committed before any a8 test evaluation (sha1 352e8df7f3db61e29cd058275e57e9b1a1746703).
+- 2026-12-19 00:14 — a8 scoring reproduces the frozen development validation AUROC (mean of inside / outside) for 30 / 30 selected settings exactly (max |diff| 0); per setting: results/extensions/a7_a8_pad/a8_val_reproduction.csv. Report-only; no score changed.
+- 2026-12-19 00:14 — a8 scored once (marker c9e4d26a4607f17e05ff.done; 30 units computed, 0 reused from verified checkpoints).
