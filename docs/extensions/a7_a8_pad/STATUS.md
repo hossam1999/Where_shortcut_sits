@@ -311,3 +311,5 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 02:28 — A8 ham extraction: 5803 training originals without a disc x 2 positions rendered (P27.render on the registered source; audit of 300: source == clean copy, 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).
 - 2026-12-19 03:37 — a8_p3 development choices written (validation only; author's grid-failure rule incl. the more-than-half guard; a8_p3_grid_report.csv). Not yet frozen.
 - 2026-12-19 03:38 — FREEZE a8_p3: choices_a8_p3.json committed before any a8_p3 test evaluation (sha1 80aec20fc6818bc9d73b10582783bf667e5cd393).
+- 2026-12-19 03:52 — a8_p3 scoring reproduces the frozen development validation AUROC (mean of inside / outside) for 30 / 30 selected settings exactly (max |diff| 0); per setting: results/extensions/a7_a8_pad/a8_p3_val_reproduction.csv. Report-only; no score changed.
+- 2026-12-19 03:52 — a8_p3 scored once (marker 69857bbc57a9c45d2c65.done; 30 units computed, 0 reused from verified checkpoints).

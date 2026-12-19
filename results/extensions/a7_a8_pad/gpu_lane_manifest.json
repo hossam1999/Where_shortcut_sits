@@ -18,5 +18,106 @@
    "pixels_changed_outside_disc": 0
   },
   "t": "2026-12-18 11:28 UTC"
+ },
+ {
+  "stage": "p4_extract pad",
+  "images": 329,
+  "files": {
+   "p4_square_inside.npz": {
+    "bytes": 2723300,
+    "sha1": "bdfeade89c39deb1ac5fbb8195acc89acb5efc04"
+   },
+   "p4_square_outside.npz": {
+    "bytes": 2723300,
+    "sha1": "c4021fbbdae22f8d7b3c7963e6cc966855c70313"
+   },
+   "p4_neutral_inside.npz": {
+    "bytes": 2723300,
+    "sha1": "0d314220f14c05d72bd43743579d68e7c30f5ded"
+   },
+   "p4_neutral_outside.npz": {
+    "bytes": 2723300,
+    "sha1": "2007a7224fe9cfa3af356fac6e2be2938a4ba350"
+   },
+   "p4_nochange_any.npz": {
+    "bytes": 2723300,
+    "sha1": "8edc21ffd13a3ae4b7b795a71e9638cee0c23223"
+   },
+   "p4_square_inside_pd_masked.npy": {
+    "bytes": 1347712,
+    "sha1": "4068813c7cfec9964fdf43d21802d6c33c5e3305"
+   },
+   "p4_square_inside_pd_ring.npy": {
+    "bytes": 1347712,
+    "sha1": "27fe9398e29b9d4b9282a571573145a7519f08b3"
+   },
+   "p4_square_outside_pd_masked.npy": {
+    "bytes": 1347712,
+    "sha1": "0a2addb3e00e58dc113788f78ffbd3d04822f220"
+   },
+   "p4_square_outside_pd_ring.npy": {
+    "bytes": 1347712,
+    "sha1": "19bfd6b0bc9b141405beec81ca5f661485be2e33"
+   },
+   "p4_neutral_inside_pd_masked.npy": {
+    "bytes": 1347712,
+    "sha1": "f3000ad78fa63cc6b821aecd26d4f2ec4d9200f7"
+   },
+   "p4_neutral_inside_pd_ring.npy": {
+    "bytes": 1347712,
+    "sha1": "e57440c02655d1b87f1fbc40ae59204087ead2fe"
+   },
+   "p4_neutral_outside_pd_masked.npy": {
+    "bytes": 1347712,
+    "sha1": "ac7b5489baa35fe9a817784482df4804f307e08a"
+   },
+   "p4_neutral_outside_pd_ring.npy": {
+    "bytes": 1347712,
+    "sha1": "a4fb80678f74dcf26c2f844dd97ee89463662435"
+   },
+   "p4_nochange_any_pd_masked.npy": {
+    "bytes": 1347712,
+    "sha1": "ac7b5489baa35fe9a817784482df4804f307e08a"
+   },
+   "p4_nochange_any_pd_ring.npy": {
+    "bytes": 1347712,
+    "sha1": "d666a6bef5c7085fcf7e9014749bab23f2b4f14f"
+   },
+   "feat_DermLIP_PanDerm-B_inside.npz": {
+    "bytes": 2436928,
+    "sha1": "9de8bb751ace542478d379b3c729600162862641"
+   },
+   "feat_DermLIP_PanDerm-B_outside.npz": {
+    "bytes": 2436928,
+    "sha1": "9e58e9e2b228d757e85deed278b230c9fedca03a"
+   }
+  },
+  "render_audit": {
+   "p4_render_audit_pad.csv": {
+    "bytes": 298,
+    "sha1": "a278da54912cbb14ea5677c127c813225913f37c"
+   }
+  },
+  "t": "2026-12-19 01:16 UTC"
+ },
+ {
+  "stage": "a8_ham_extract",
+  "images": 5803,
+  "files": {
+   "hamx_inside.npz": {
+    "bytes": 47910064,
+    "sha1": "d248da0bec86e1feea6d91f72f67a5a83492656e"
+   },
+   "hamx_outside.npz": {
+    "bytes": 47910064,
+    "sha1": "7607654d592b8046a50a2fc36f115e36b1457b81"
+   }
+  },
+  "render_audit": {
+   "audited": 300,
+   "source_mismatch": 0,
+   "pixels_changed_outside_disc": 0
+  },
+  "t": "2026-12-19 02:28 UTC"
  }
 ]
