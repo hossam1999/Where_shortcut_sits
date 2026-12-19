@@ -21,3 +21,6 @@
 - 2026-12-19 09:57 UTC — Correction (appended): the implementation-notes heading in AMENDMENT_X1 says "~10:05 UTC"; the notes were committed at 09:54 UTC (654117b). Their content is unchanged.
 - 2026-12-19 10:41 UTC — FREEZE x1_p1b: choices_p1b.json (validation only) committed before any P1B test prediction (sha1 6e5b50f1853cbd7f851e47dadc1cbca3d0bc84fc).
 - 2026-12-19 11:02 UTC — X1-P1B scored (x): 732 rows (results/extensions/x1_followup/p1b_mechanism.csv); units computed 36, reused 0.
+- 2026-12-19 12:56 UTC — A10 extraction (GPU lane): perturbed-mask lesion views for PAD / BCN, 77834 image-views; invalid masks excluded 0 (results/extensions/x1_followup/a10_extraction_log.csv). Renders unchanged (registered geometry, checked).
+- 2026-12-19 14:13 UTC — A9 extraction (GPU lane, label-free): {'recipients_disc_present_test': 4392, 'assigned': 4392, 'coverage': 1.0, 'donors_eligible': 389, 'donors_used': 389, 'recipients_per_donor_median': 11.0, 'recipients_per_donor_max': 22, 'instance_hair_px_median': 216.0}; render audit 0 changed pixels outside the window; no-change render identical; W + lesion features (private).
+- 2026-12-19 14:13 UTC — X1-A10 scored (x): 1210 rows (a10_masks.csv, a10_mask_stats.csv); every refit head reproduced its scored predictions (< 1e-9); T1 / T4 controls identical by construction.

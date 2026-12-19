@@ -1,0 +1,10 @@
+{
+ "recipients_disc_present_test": 4392,
+ "assigned": 4392,
+ "coverage": 1.0,
+ "donors_eligible": 389,
+ "donors_used": 389,
+ "recipients_per_donor_median": 11.0,
+ "recipients_per_donor_max": 22,
+ "instance_hair_px_median": 216.0
+}
