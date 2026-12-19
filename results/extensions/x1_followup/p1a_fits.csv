@@ -1,0 +1,13 @@
+dataset,split,position,A3_setting,A4_setting,eligible_flags
+pad,E5,inside,"(1.0, 1.0)","(0.5, 30.0)",1
+pad,E5,outside,"(0.5, 3.0)","(0.5, 30.0)",1
+bcn,rs0,inside,"(0.5, 1.0)","(1.0, 3.0)",4
+bcn,rs1,inside,"(1.0, 0.3)","(1.0, 3.0)",4
+bcn,rs2,inside,"(1.0, 0.3)","(0.5, 30.0)",4
+bcn,rs3,inside,"(1.0, 0.3)","(1.0, 30.0)",4
+bcn,rs4,inside,"(1.0, 1.0)","(1.0, 3.0)",4
+bcn,rs0,outside,"(0.5, 1.0)","(1.0, 3.0)",4
+bcn,rs1,outside,"(0.5, 1.0)","(0.5, 3.0)",4
+bcn,rs2,outside,"(0.5, 1.0)","(1.0, 30.0)",4
+bcn,rs3,outside,"(1.0, 1.0)","(1.0, 30.0)",4
+bcn,rs4,outside,"(1.0, 1.0)","(1.0, 3.0)",4

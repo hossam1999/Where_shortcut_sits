@@ -15,3 +15,4 @@
   - Hair masks are binary {0, 255}.
   - Result: 389 / 500 donors eligible. Excluded: 7 ids in HAM, 31 with pHash Hamming ≤ 8 to a BCN image, 22 without an ISIC 2018 lesion mask, 12 with empty hair, 84 with a hair window fraction < 0.10 (categories overlap).
   - Two earlier attempts stopped on code errors before any output (a non-image file in the BCN folder; mask size mismatch).
+- 2026-12-19 09:41 UTC — X1-P1A scored (x): 1416 rows (results/extensions/x1_followup/p1a_attribution.csv); A3 refits reproduce the A7 stage's saved A3 predictions (< 1e-9); units computed 12, reused 0.
