@@ -255,3 +255,11 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 00:27 — a7_p3 development choices written (training-environment validation AUROC only; author's grid-failure rule incl. the more-than-half guard; a7_p3_grid_report.csv; datasets ham, cbd). Not yet frozen.
 - 2026-12-19 00:28 — FREEZE a7_p3: choices_a7_p3.json committed before any a7_p3 test evaluation (sha1 a54cc05c4d035d7b067c9d01f922935fcbb8bf2f).
 - 2026-12-19 00:36 — a7_p3 scored once (marker 842a2794a6c451512d87.done; 84 units computed, 0 reused from verified checkpoints).
+- 2026-12-19 01:06 — gpu lane: A8-HAM-extract failed (rc 1); the other lane continues
+- 2026-12-19 01:06 — A8-P3-dev skipped: dependency failed or skipped: A8-HAM-extract
+- 2026-12-19 01:07 — A8-P3-freeze skipped: dependency failed or skipped: A8-P3-dev
+- 2026-12-19 01:07 — A8-P3-score skipped: dependency failed or skipped: A8-P3-freeze
+- 2026-12-19 01:07 — P4-score skipped: dependency failed or skipped: A8-P3-score
+- 2026-12-19 01:07 — P4-BCN-score skipped: dependency failed or skipped: P4-score
+- 2026-12-19 01:08 — P4.3-masked-score skipped: dependency failed or skipped: P4-score
+- 2026-12-19 01:09 — report: results/extensions/a7_a8_pad/REPORT.md and 19 plot(s) rebuilt from the aggregate results.

@@ -1,0 +1,6 @@
+dataset,variant,position,images,changed_px,footprint_px,outside
+pad,neutral,inside,60,2616.1666666666665,2616.1666666666665,0
+pad,neutral,outside,60,2622.85,2622.85,0
+pad,nochange,any,60,0.0,0.0,0
+pad,square,inside,60,2637.95,2637.95,0
+pad,square,outside,60,2628.4666666666667,2628.4666666666667,0
