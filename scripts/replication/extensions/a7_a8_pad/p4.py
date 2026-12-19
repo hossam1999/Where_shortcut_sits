@@ -906,6 +906,7 @@ def p4_dlm_score():
         if not (P4 / "extract_dlm.done").exists(): sys.exit("refused: masked DermLIP features missing (p4_dlm_extract)")
         pad = R.frozen("p4_pad")
         if pad is None: sys.exit("refused: the P4.3 whole-image probe choices are not frozen (P4-score)")
+        import data as Dt; Dt.cpu_leace()                          # as p4_score: puts src/ (probe) on sys.path, CPU float64 probes (2026-12-19 07:44 import failure)
         ch = frozen_or_select("p4_dlm", p4_dlm_select)                                 # phase 1 (validation only), pushed before the masked-only score
         mk = R.Marker(R.marker_key("p4", "pad", "dlm", "all", {"features": (P4 / "extract_dlm.done").read_text(), "protocol": R.proto_hash(), "p4_choices": ch,
                                                                "p4_pad_probes": pad["probes"]}))   # one-time score

@@ -356,3 +356,16 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 05:58 — P4 mask-overlap audit (bcn, before any P4 score): 12131 images per position / shape; violations of the registered thresholds (inside >= 0.95, outside <= 0.02) on the 224 grid: 0, at native resolution: 0; cohort unchanged (results/extensions/a7_a8_pad/p4_overlap_audit_bcn.csv).
 - 2026-12-19 06:07 — P4.3 masked-only DermLIP extraction: masked views of {'clean': 2166, 'inside': 1073, 'outside': 1073} PAD E5 images (clean / inside / outside), DermLIP PanDerm-B features (private).
 - 2026-12-19 07:43 — P4 scored (*) on bcn: 308 rows in results/extensions/a7_a8_pad/p4_results_bcn.csv; checkpoint units reused 0, computed 15.
+- 2026-12-19 07:44 — cpu lane: P4.3-masked-score failed (rc 1); the other lane continues
+
+## 2026-12-19 08:00 UTC — P4.3-masked-score stop: missing import (engineering; nothing computed)
+**Scores seen:** P4 is now scored on PAD (04:48) and BCN (e75a528), in addition to the earlier stages. **No P4.3 masked-only DermLIP choice or score exists.** The step stopped in phase 1, before its marker, before any selection fit and before any choice file or checkpoint.
+- **Failure (07:44):** `ModuleNotFoundError: No module named 'probe'` in `probe_choose`, called from `p4_dlm_select`.
+- **Cause:** `p4_score` imports `data` before its DermLIP selection; that import puts src/ (`probe`) on sys.path and forces CPU float64 probes through `cpu_leace()`. `p4_dlm_score` did not import it, and it runs in its own fresh process.
+- **Fix:** `p4_dlm_score` calls `import data as Dt; Dt.cpu_leace()` before the selection, the same setup as `p4_score`. Nothing else changed: selection, grids, rules, features, scoring.
+- **Tests:** `tests/extensions/a7_a8_pad/test_p4_dlm_imports.py`.
+  - A fresh lane process without the setup reproduces the error.
+  - With it, the selection runs (synthetic data).
+  - The setup precedes the selection.
+  - Full suite: 154 passed.
+- **Resume:** through lane_cpu.sh; its normal resume clears the failure list. Failure records are kept: the lane logs, and the 07:44 lines above.
