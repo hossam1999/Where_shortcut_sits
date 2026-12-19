@@ -308,3 +308,6 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
   - **Lost work:** under 1 min of the square-outside W pass.
   - **Records kept:** /workspace/logs/ext_lane_gpu.until_restart_0209.log and the extension's lanes/history/*.until_restart_0209.json.
   - **Next:** resume the GPU lane through lane_gpu.sh, whose normal resume clears its failure list. A8-HAM-extract is first in the registered order. Once it is confirmed running, resume the CPU lane through lane_cpu.sh.
+- 2026-12-19 02:28 — A8 ham extraction: 5803 training originals without a disc x 2 positions rendered (P27.render on the registered source; audit of 300: source == clean copy, 0 pixels changed outside the disc) and PanDerm-L W features extracted (pdfeat code path, 8-view mean).
+- 2026-12-19 03:37 — a8_p3 development choices written (validation only; author's grid-failure rule incl. the more-than-half guard; a8_p3_grid_report.csv). Not yet frozen.
+- 2026-12-19 03:38 — FREEZE a8_p3: choices_a8_p3.json committed before any a8_p3 test evaluation (sha1 80aec20fc6818bc9d73b10582783bf667e5cd393).
