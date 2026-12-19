@@ -274,3 +274,24 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
   - Consequence: no HAM W features were extracted. A8-P3-dev, A8-P3-freeze and A8-P3-score were skipped, and so were P4-score, P4-BCN-score and P4.3-masked-score (registered order: P4-score needs A8-P3-score).
   - The CPU lane finished at 01:09 (report rc 0, commit bd761ee). The GPU lane continues with its independent extractions (P4-extract, then P4-BCN-extract and P4.3-masked-extract if the budget gate allows); nothing will score them unless the author decides otherwise.
   - No A8-P3 or P4 test score exists. This is a failure report, not a deviation: no arm, grid, flag, split, endpoint or validation was changed.
+- 2026-12-19 01:16 — P4 extraction (pad, GPU lane): 329 images (label-free superset of the disc-present test images) x (square, neutral) x 2 positions + no-change, rendered on the fly (geometry == registered disc render; audit: 0 changed pixels outside the shape footprint), PanDerm-L W + lesion features (private).
+- 2026-12-19 01:29 — **A8 HAM render-audit correction (author-approved 2026-12-19 ~01:15).**
+  - **Original failure (records kept):** 01:06, A8-HAM-extract rc 1, "ham: render audit: 373 changed pixels outside the disc". Then, 01:06–01:08, A8-P3-dev, A8-P3-freeze, A8-P3-score, P4-score, P4-BCN-score and P4.3-masked-score were skipped as dependents. The lines above are unchanged. Private copies of the lane logs and lane-state files as they stood: /workspace/logs/ext_lane_{gpu,cpu}.until_hamfix_0130.log and the extension's lanes/history/{gpu,cpu}.until_hamfix_0130.json. The launcher overwrites the live logs on resume.
+  - **Diagnosis:** `stages.disc_footprint` computed the ellipse box as `x * W / 224`, whereas the registered `P27.render` computes `sx = Wd / 224; x * sx` for all four coordinates. When an edge lands on an integer pixel boundary (600 × 450 HAM; e.g. x = 57, 84, 141, 168), the two round differently and PIL's outline moves by one row or column.
+  - **Correction:** only the audit's footprint arithmetic changed, to P27.render's operations in P27.render's order (`stages.disc_footprint`). Unchanged: the renderer, images, placements, masks, hypotheses, thresholds, grids, scoring rules and existing results. The guard still requires 0 changed pixels outside the footprint (no tolerance).
+  - **Regression tests** (tests/extensions/a7_a8_pad/test_render_audit.py, 31 tests):
+    - 600 × 450 HAM at x = 57, 84, 141, 168 × 6 y values: footprint == render exactly;
+    - the old arithmetic fails on those cases;
+    - full 600 × 450 grid;
+    - PAD 512 × 512 geometry: unchanged and equal to the old footprint;
+    - a deliberately corrupted pixel, far from the disc or directly next to the outline, still fails;
+    - the guard expression and the zero-tolerance assert are pinned.
+  - Full suite: 147 passed.
+  - **Verification before recovery** (all HAM training originals without a disc; counts in results/extensions/a7_a8_pad/ham_render_verification.json):
+    - 5,803 originals, 11,606 renders expected and present, 0 missing;
+    - 11,606 / 11,606 bitwise equal to P27.render on the registered source and placement;
+    - source == lossless clean copy for 5,803 / 5,803;
+    - corrected audit: 0 changed pixels outside the footprint in 0 renders;
+    - the old arithmetic would flag 6,672 pixels in 208 renders.
+  - **No A8-P3 or P4 test score exists**: no a8_p3 or p4 marker, choices or results file was ever written. No P1 score is affected.
+  - **Recovery plan:** let the GPU lane finish (P4-BCN-extract, P4.3-masked-extract). Then resume the GPU lane first through lane_gpu.sh; its stale failure list is cleared by the normal resume. Confirm A8-HAM-extract is pending or running, then resume the CPU lane through lane_cpu.sh. Completed stages are never rerun.

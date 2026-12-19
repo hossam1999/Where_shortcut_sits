@@ -33,8 +33,10 @@ def _extract_spec(ds):
 def disc_footprint(shape, xy, d224=27):
     """Boolean footprint of the registered disc (P27.render's ellipse on the 224 grid, scaled to the image)."""
     from PIL import Image, ImageDraw
-    H, W = shape[:2]; x, y = xy; im = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(im).ellipse([x * W / 224, y * H / 224, (x + d224) * W / 224 - 1, (y + d224) * H / 224 - 1], fill=255); return np.asarray(im) > 127
+    # Same floating-point operations, in the same order, as P27.render (sx, sy = Wd / 224, H / 224; x * sx, ...) for all four coordinates.
+    # The earlier version computed x * W / 224, which rounds differently when an edge falls on an integer (600 x 450 HAM, x = 57, 84; A8-HAM-extract audit failure 2026-12-19 01:06).
+    H, Wd = shape[:2]; x, y = xy; sx, sy = Wd / 224, H / 224; im = Image.new("L", (Wd, H), 0)
+    ImageDraw.Draw(im).ellipse([x * sx, y * sy, (x + d224) * sx - 1, (y + d224) * sy - 1], fill=255); return np.asarray(im) > 127
 
 
 def _extract(ds, stage):

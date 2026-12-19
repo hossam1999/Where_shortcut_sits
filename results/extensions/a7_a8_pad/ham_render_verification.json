@@ -1,0 +1,20 @@
+{
+ "originals": 5803,
+ "renders_expected": 11606,
+ "renders_present": 11606,
+ "renders_bitwise_equal": 11606,
+ "renders_differ": 0,
+ "missing": 0,
+ "source_equals_clean": 5803,
+ "source_differs_clean": 0,
+ "outside_changed_pixels_new_audit": 0,
+ "renders_failing_new_audit": 0,
+ "outside_changed_pixels_old_audit": 6672,
+ "renders_failing_old_audit": 208,
+ "seconds": 541,
+ "mark": "*",
+ "check": "A8 HAM saved renders vs registered P27.render (bitwise) and the render audit, all training originals without a disc x 2 positions; counts only",
+ "date": "2026-12-19 01:30 UTC",
+ "new_audit": "stages.disc_footprint with P27.render's arithmetic (x * (W / 224))",
+ "old_audit": "pre-fix x * W / 224"
+}
