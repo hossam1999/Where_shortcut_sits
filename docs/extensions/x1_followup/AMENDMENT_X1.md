@@ -266,3 +266,17 @@ from am. 17, and the PanDerm-L rows are the saved am. 17 A8 predictions, read as
   - It is reported as stopped, never replaced.
   - Negative transfer (contrasts < 0) is reported as found.
 - **Deliverables:** `p6_cross_encoder.csv` (one summary table) and `p6_cross_encoder.png` (contrasts by encoder with 95 % CIs).
+
+### Addendum B, implementation notes (appended 2026-12-19 ~10:05 UTC, before any P6 extraction, fit or score; before any A9 / A11 render, fit or score)
+
+1. **P6 cache-check tolerance.** The cached features are float16 with values up to about 26 (DermLIP) and 15 (DINOv2), where one fp16
+   step is 0.008–0.016. An absolute 2e-3 is therefore below the storage precision. The check is applied as
+   max |Δ| / max(1, |cached|) ≤ 2e-3. This is the same bound for |x| ≤ 1 and fp16-relative above that.
+2. **Addendum B timing.** Addendum B was committed at 09:39 UTC (f9c9665). The "~09:45" in its heading is approximate.
+3. **PAD DermFM-Zero** is extracted from the registered E5 PNGs, as Addendum B states. The am. 3 cache `final/loc/feat_dfz_*` covers the
+   E5 clean and present renders but not the 772 extension renders, so it is not used.
+4. **A9 native window.** One fixed native size, round(27 · H/224) × round(27 · W/224), at both positions, so the transferred pixel set is
+   identical inside and outside: translation only, as Addendum A requires. The 224-grid instance mask is resized to it with
+   nearest-neighbour.
+5. **A9 family.** Addendum A lists 7 contrasts under "k = 8". k = 8 is applied as frozen, which is conservative.
+6. **A11 placement** runs inside the GPU lane's lock when the CPU lane is busy. It is label-free geometry and has no other change.

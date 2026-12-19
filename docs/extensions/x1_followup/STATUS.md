@@ -16,3 +16,5 @@
   - Result: 389 / 500 donors eligible. Excluded: 7 ids in HAM, 31 with pHash Hamming ≤ 8 to a BCN image, 22 without an ISIC 2018 lesion mask, 12 with empty hair, 84 with a hair window fraction < 0.10 (categories overlap).
   - Two earlier attempts stopped on code errors before any output (a non-image file in the BCN folder; mask size mismatch).
 - 2026-12-19 09:41 UTC — X1-P1A scored (x): 1416 rows (results/extensions/x1_followup/p1a_attribution.csv); A3 refits reproduce the A7 stage's saved A3 predictions (< 1e-9); units computed 12, reused 0.
+- 2026-12-19 09:55 UTC — Implementation notes appended to AMENDMENT_X1 (P6 cache-check tolerance made fp16-relative; A9 fixed native window; A9 k = 8 kept as frozen; A11 placement may run in the GPU lane). All were written before any P6, A9 or A11 render, fit or score.
+  - P1A was scored at 09:41 (exploratory). Primary A4 − A3 on worst-position reversed square AUROC: PAD +0.123 (adj. 97.5 % CI 0.092–0.157), BCN +0.191 (0.165–0.222).

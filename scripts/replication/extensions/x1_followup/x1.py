@@ -19,7 +19,7 @@ import numpy as np, pandas as pd
 import core as X
 PRIVX = Path("/workspace/data/extensions/x1_followup"); RESX1 = R.ROOT / "results/extensions/x1_followup"; STATUS1 = R.ROOT / "docs/extensions/x1_followup/STATUS.md"
 POS = ("inside", "outside"); PERTS = ("ero5", "ero10", "dil5", "dil10", "tr10"); FAMILY_PERTS = ("ero5", "ero10", "dil5", "dil10")
-EST = {"names": 0.1, "a10_extract": 4.0, "p1a": 1.5, "p1b": 3.0, "a10_score": 1.5, "a11_place": 0.3, "a11_extract": 2.5, "a11_score": 2.0, "a9_extract": 2.0, "a9_score": 1.5}
+EST = {"names": 0.1, "a10_extract": 4.0, "p1a": 1.5, "p1b": 3.0, "a10_score": 1.5, "a11_place": 0.3, "a11_extract": 2.5, "a11_score": 2.0, "a9_extract": 2.0, "a9_score": 1.5, "p6_extract": 5.0, "p6_score": 4.0}
 
 
 def status(msg):
@@ -54,6 +54,13 @@ def x1_gpu_pids():
     d = json.loads(R.GPU_PIDS.read_text()); return set(map(str, d.get("host_pids", []))) if d.get("lane_pid") == st.get("pid") else set()
 
 
+def _other_hours(lane):
+    other = sum(R.lane_remaining_hours(l) for l in ("cpu", "gpu") if l != lane)
+    o = _x1_lane("gpu" if lane == "cpu" else "cpu")
+    if o: other += max(0.0, float(o.get("hours", 0)) - (time.time() - float(o.get("t0", time.time()))) / 3600)
+    return other
+
+
 def gate(stage, hours):
     R._GATED.update(stage=stage, hours=float(hours)); lane = "gpu" if CMD in GPU_CMDS else "cpu"
     blk = lambda: R.queue_blockers(lane_pids=R.lane_gpu_pids() | x1_gpu_pids())
@@ -62,10 +69,7 @@ def gate(stage, hours):
         if not b or not all(str(x).startswith("GPU busy") for x in b): break
         time.sleep(R.GPU_RECHECK_S); b = blk()
     if b: print("BLOCKED", stage, *b, sep="\n  "); sys.exit(2)
-    other = sum(R.lane_remaining_hours(l) for l in ("cpu", "gpu") if l != lane)
-    o = _x1_lane("gpu" if lane == "cpu" else "cpu")
-    if o: other += max(0.0, float(o.get("hours", 0)) - (time.time() - float(o.get("t0", time.time()))) / 3600)
-    ok, info = R.budget_ok(hours, other_hours=other)
+    ok, info = R.budget_ok(hours, other_hours=_other_hours(lane))
     if not ok: print("BLOCKED", stage, "budget", info); sys.exit(2)
     print("gate ok", stage, info, flush=True); return info
 
@@ -606,9 +610,9 @@ def a10_rows(ds, folds, P, IV, excl):
 # ------------------------------------------------------------------ shared: frozen A- / T-heads on new render variants (A9, A11)
 class TagFeats:
     """W (pdfeat npz, 4 blocks) and lesion (v8feats masked || ring) features of one render tag, by image name."""
-    def __init__(self, cfg, tag, root=None):
+    def __init__(self, cfg, tag, root=None, names_csv=None):
         root = root or PRIVX; z = np.load(root / "pd" / f"{tag}.npz"); kp = {str(k): i for i, k in enumerate(z["keys"])}; self.F = z["F"]
-        nm = list(pd.read_csv(root / f"{tag}_names.csv").name.astype(str)); self.wi = {n: kp[str(cfg["wkey"](n))] for n in nm}; self.li = {n: i for i, n in enumerate(nm)}
+        nm = list(pd.read_csv(names_csv or (root / f"{tag}_names.csv")).name.astype(str)); self.wi = {n: kp[str(cfg["wkey"](n))] for n in nm}; self.li = {n: i for i, n in enumerate(nm)}
         self.L = [np.load(root / "v8" / f"{tag}_pd_{v}.npy", mmap_mode="r") for v in ("masked", "ring")]
     def w(self, names): F = self.F[[self.wi[n] for n in names]].astype(np.float64); return [F[:, j] for j in range(4)]
     def l(self, names): ix = [self.li[n] for n in names]; return np.concatenate([np.asarray(a[ix], np.float64) for a in self.L], 1)
@@ -628,8 +632,9 @@ def score_variants(ds, getters, elig, ck, study, a_arms=("A1", "A3", "A4", "A7")
             keep = ~pres | np.array([i in elig for i in ids]); excl += int((~keep).sum()) if v == "inside" else 0
             Bt = [b[ix["test"]][keep] for b in B]; Bc = [b[ix["clean"]][keep] for b in B]; pk = pres[keep]; pn = list(ids[keep][pk])
             vb = {lab: g(pn, v) for lab, g in getters.items()}; c7 = next(c for c in a7["choices"] if c["dataset"] == ds and c["position"] == v and c["split"] == S["split"])
-            Bfull = [b[ix["test"]] for b in B]
-            def fn(B=B, yy=yy, A=A, tr=tr, Bt=Bt, Bc=Bc, pk=pk, vb=vb, S=S, v=v, s=s, c7=c7, ids=ids, Bfull=Bfull):
+            Bfull = [b[ix["test"]] for b in B]; So = D["outside" if v == "inside" else "inside"][s]
+            assert (np.asarray(So["test_ids"]).astype(str) == ids).all(); Bother = [b[So["ix"]["test"]][keep] for b in So["B"]]
+            def fn(B=B, yy=yy, A=A, tr=tr, Bt=Bt, Bc=Bc, pk=pk, vb=vb, S=S, v=v, s=s, c7=c7, ids=ids, Bfull=Bfull, Bother=Bother):
                 out = {}
                 with p4.ref_threads(p4.A7_SCORE_THREADS):
                     for arm, mkh in _a_heads_plan(ds, v, s, S, c7):
@@ -637,10 +642,12 @@ def score_variants(ds, getters, elig, ck, study, a_arms=("A1", "A3", "A4", "A7")
                         h = mkh(VFm, BlockProbe).fit([b[tr] for b in B], yy[tr], A[tr]); ref = _refs(ds, arm, S, v, ids, saved7, a3)
                         assert ref is not None and np.abs(h.predict_proba(Bfull)[:, 1] - ref).max() < 1e-9, (f"{study} head != scored head", ds, arm, v, S["split"])
                         out[f"{arm}|disc"] = h.predict_proba(Bt)[:, 1]; out[f"{arm}|clean"] = h.predict_proba(Bc)[:, 1]
+                        if cross:                                                     # A11: the same head on the other position's registered render
+                            out[f"{arm}|L{100 if v == 'inside' else 0}"] = out[f"{arm}|disc"]; out[f"{arm}|L{0 if v == 'inside' else 100}"] = h.predict_proba(Bother)[:, 1]
                         for lab, (w4, l1) in vb.items(): out[f"{arm}|{lab}"] = h.predict_proba(p4.variant_blocks(Bt, pk, w4 + [l1]))[:, 1]
                 return out, {}
             meta = {"protocol": R.proto_hash(), "features": X.hash_arrays(B, A, yy, vb), "split": X.hash_arrays(S["split_ids"], S["y_test"], S["groups_test"], S["pres_test"], ids, keep),
-                    "config": X.hash_arrays(json.loads(json.dumps({"c7": c7.get("A7"), "arms": list(a_arms), "threads": p4.A7_SCORE_THREADS}, default=str)))}
+                    "config": X.hash_arrays(json.loads(json.dumps({"c7": c7.get("A7"), "arms": list(a_arms), "threads": p4.A7_SCORE_THREADS, "cross": cross}, default=str)))}
             arr, _ = ck.run((ds, S["split"], v, "A-heads"), meta, fn)
             for k, a in arr.items(): arm, lab = k.split("|", 1); P.setdefault((arm, v, lab), []).append(a)
             IV[v].append(pk); fl.append((S["y_test"][keep], np.asarray(S["groups_test"])[keep])); IDS.setdefault(v, []).append(ids[keep])
@@ -669,12 +676,11 @@ def score_variants(ds, getters, elig, ck, study, a_arms=("A1", "A3", "A4", "A7")
         for k, a in arr.items():
             parts = k.split("|")
             if len(parts) == 2: [P.setdefault((parts[0], v, "clean"), []).append(a) for v in POS]
-            elif cross: [P.setdefault((parts[0], hv, parts[2] if parts[2] == "disc" else parts[2]), None) for hv in ()]; P.setdefault((parts[0], parts[1], parts[2]), []).append(a)
             else: P.setdefault((parts[0], parts[1], parts[2]), []).append(a)
-    if cross:                                                                         # A11: position-free labels; the shared T-head sees each label once
+    if cross:                                                                         # A11 endpoints: level 1 = registered inside disc, level 0 = registered outside disc
         for arm in t_arms:
-            for lab in getters:
-                if (arm, "inside", lab) in P: P[(arm, "outside", lab)] = P[(arm, "inside", lab)]
+            for hv in POS:
+                if (arm, "inside", "disc") in P: P[(arm, hv, "L100")] = P[(arm, "inside", "disc")]; P[(arm, hv, "L0")] = P[(arm, "outside", "disc")]
     assert all((a == b).all() for a, b in zip(IDS["inside"], IDS["outside"])), "test rows differ between positions"
     P = {k: p for k, p in P.items() if p is not None and len(p) == len(folds)}
     return folds, P, IV, excl, IDS["inside"]
@@ -704,8 +710,8 @@ def a9_instances():
 
 def rbox(shape, xy):
     """Recipient native box of the registered disc's 224-grid box (top-left xy, side 27), as render_disc / P27.render."""
-    H, W = shape[:2]; x, y = xy; sx, sy = W / 224, H / 224
-    return int(round(y * sy)), int(round(x * sx)), int(round((y + D224) * sy)), int(round((x + D224) * sx))
+    H, W = shape[:2]; x, y = xy; sx, sy = W / 224, H / 224; h, w = int(round(D224 * sy)), int(round(D224 * sx)); r0, c0 = int(round(y * sy)), int(round(x * sx))
+    return r0, c0, min(r0 + h, H), min(c0 + w, W)                                     # fixed native size: the same instance pixels at both positions
 
 
 def paste(a, xy, inst, kind):
@@ -848,6 +854,488 @@ def donor_cluster(base, folds, P, IV, don, B=10000):
                              "mean_shift": float(sh.mean()), "shift_lo95": float(np.quantile(bs, 0.025)), "shift_hi95": float(np.quantile(bs, 0.975)),
                              "flip_rate": float(fl.mean()), "flip_lo95": float(np.quantile(bf, 0.025)), "flip_hi95": float(np.quantile(bf, 0.975))})
     return rows
+
+
+# ------------------------------------------------------------------ X1-P4 (A11): intermediate overlap
+LEVELS = (0, 25, 50, 75, 100); MID = (25, 50, 75); TOL = 0.05
+
+
+def _kernel():
+    import p4
+    K = p4.footprint("disc", (224, 224), (0, 0))[:D224, :D224]; assert p4.footprint("disc", (224, 224), (0, 0)).sum() == K.sum(); return K
+
+
+def a11_place():
+    """CPU, label-free: overlap of the registered endpoints and the geometry-only placements for 0.25 / 0.5 / 0.75."""
+    gate("x1_a11_place", EST["a11_place"])
+    with R.Lock(): _a11_place()
+
+
+def _a11_place():
+    if True:
+        import p4
+        from scipy.signal import correlate2d
+        K = _kernel().astype(float); ks = K.sum(); rr, cc = np.where(K > 0); rows = []
+        for ds in ("pad", "bcn"):
+            cfg = p4.setup(ds); nm = json.load(open(PRIVX / f"names_{ds}.json"))
+            for n in nm["present"]["inside"]:
+                M = np.asarray(cfg["M"][n]).astype(float); O = correlate2d(M, K, mode="valid") / ks      # O[y, x] = overlap of the disc with top-left (x, y)
+                ys, xs = np.mgrid[0:O.shape[0], 0:O.shape[1]]
+                ok = (ys + rr.min() >= 1) & (xs + cc.min() >= 1) & (ys + rr.max() <= 222) & (xs + cc.max() <= 222)
+                xi, yi = map(int, cfg["place"](n, "inside")); xo, yo = map(int, cfg["place"](n, "outside"))
+                assert (xi, yi) == tuple(cfg["place"](n, "inside")) and (xo, yo) == tuple(cfg["place"](n, "outside")), ("non-integer registered placement", ds, n)
+                r = {"dataset": ds, "image": n, "ov_0": float(O[yo, xo]), "ov_100": float(O[yi, xi]), "x_0": int(xo), "y_0": int(yo), "x_100": int(xi), "y_100": int(yi)}
+                dist = np.hypot(xs - xi, ys - yi)
+                for t in MID:
+                    key = np.where(ok, np.abs(O - t / 100), np.inf)
+                    cand = np.lexsort((xs.ravel(), ys.ravel(), dist.ravel(), np.round(key.ravel(), 12)))[0]; y_, x_ = np.unravel_index(cand, O.shape)
+                    r.update({f"x_{t}": int(x_), f"y_{t}": int(y_), f"ov_{t}": float(O[y_, x_])})
+                r["eligible"] = bool(r["ov_0"] <= 0.02 and r["ov_100"] >= 0.95 and all(abs(r[f"ov_{t}"] - t / 100) <= TOL for t in MID))
+                rows.append(r)
+        T = pd.DataFrame(rows); T.to_csv(PRIVX / "a11_place.csv", index=False)
+        agg = T.groupby("dataset").agg(present=("image", "size"), eligible=("eligible", "sum"), **{f"ov_{t}_median": (f"ov_{t}", "median") for t in LEVELS},
+                                        **{f"ov_{t}_min": (f"ov_{t}", "min") for t in LEVELS}, **{f"ov_{t}_max": (f"ov_{t}", "max") for t in LEVELS}).reset_index()
+        agg["coverage"] = agg.eligible / agg.present; RESX1.mkdir(parents=True, exist_ok=True); agg.to_csv(RESX1 / "a11_overlap_distribution.csv", index=False)
+        status(f"A11 placement (label-free): {agg[['dataset', 'present', 'eligible', 'coverage']].to_dict('records')}")
+        for r in agg.itertuples():
+            if r.coverage < 0.5: status(f"A11 {r.dataset} STOPPED (registered rule): coverage {r.coverage:.3f} < 0.50")
+
+
+def a11_extract():
+    """GPU lane, label-free: disc and neutral renders at 0.25 / 0.5 / 0.75 (P27 geometry), W + lesion features (original masks)."""
+    gate("x1_a11_extract", EST["a11_extract"])
+    with R.Lock():
+        sys.path[:0] = [str(R.ROOT / "scripts/replication/final"), str(R.ROOT / "scripts/replication/v8"), str(R.ROOT / "scripts/replication/v7l_p1")]
+        import pdfeat, v8feats as VF, p4
+        R.gpu_lane_start()
+        if not (PRIVX / "a11_place.csv").exists(): _a11_place()                       # label-free geometry, run inside the GPU lane's lock
+        T = pd.read_csv(PRIVX / "a11_place.csv"); cov = T.groupby("dataset").eligible.mean().to_dict(); log = []
+        pdfeat.OUT = PRIVX / "pd"; pdfeat.OUT.mkdir(parents=True, exist_ok=True); VF.OUT = PRIVX / "v8"; VF.OUT.mkdir(parents=True, exist_ok=True); orig = pdfeat.loaders; lds, keysd = {}, {}
+        for ds in ("pad", "bcn"):
+            if cov.get(ds, 0) < 0.5: continue
+            cfg = p4.setup(ds); E = T[(T.dataset == ds) & T.eligible].set_index("image"); names = list(E.index)
+            for n in names[:20]:                                                     # endpoint geometry = registered renders
+                for v, t in (("inside", 100), ("outside", 0)): assert tuple(map(int, cfg["place"](n, v))) == (int(E.loc[n, f"x_{t}"]), int(E.loc[n, f"y_{t}"])), ("endpoint != registered placement", ds, n, v)
+            for kind, fill in (("disc", (0, 0, 0)), ("neut", p4.MEAN_RGB)):
+                for t in MID:
+                    tag = f"x11_{ds}_{kind}_{t}"; xy = {n: (int(E.loc[n, f"x_{t}"]), int(E.loc[n, f"y_{t}"])) for n in names}
+                    lds[tag] = (lambda n, cfg=cfg, xy=xy, fill=fill: p4.render_disc(cfg["src"](n), xy[n], fill)); keysd[tag] = (cfg, names)
+                    pd.DataFrame({"name": names}).to_csv(PRIVX / f"{tag}_names.csv", index=False)
+        def ldr(name):
+            if name not in lds: return orig(name)
+            cfg, names = keysd[name]; keys = [cfg["wkey"](n) for n in names]; byk = dict(zip(keys, names)); return keys, (lambda k, f=lds[name]: f(byk[k]))
+        pdfeat.loaders = ldr
+        for tag in lds:
+            cfg, names = keysd[tag]; pdfeat.run(tag); VF.run(None, "pd", ["masked", "ring"], names=names, loader=lds[tag], M=cfg["M"], tag=tag)
+            log.append({"tag": tag, "images": len(names)}); print("X11_DONE", tag, len(names), flush=True)
+        pd.DataFrame(log).to_csv(RESX1 / "a11_extraction_log.csv", index=False)
+        manifest_add({"stage": "x1 a11_extract", "files": R.file_hashes(sorted((PRIVX / "pd").glob("x11_*.npz")) + sorted((PRIVX / "v8").glob("x11_*.npy")))})
+        (PRIVX / "a11_extract.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        status(f"A11 extraction (GPU lane, label-free): {log}")
+
+
+A11_FAMILY = [("A4", "A1"), ("A7", "A1"), ("T3", "T1"), ("T4", "T2")]
+
+
+def a11_score():
+    gate("x1_a11_score", EST["a11_score"])
+    if not (PRIVX / "a11_extract.done").exists(): sys.exit("refused: A11 features missing")
+    with R.Lock():
+        import p4
+        T = pd.read_csv(PRIVX / "a11_place.csv"); rows = []
+        mk = R.Marker(R.marker_key("x1_a11", "pad+bcn", "all", "all", {"amendment": R._sha(R.ROOT / "docs/extensions/x1_followup/AMENDMENT_X1.md"), "features": (PRIVX / "a11_extract.done").read_text()}), root=PRIVX / "markers")
+        if mk.begin({"study": "x1_a11"}) == "resume": print("resuming an interrupted X1-A11 score", flush=True)
+        ck = R.Checkpoints("x1_a11", root=PRIVX / "checkpoints")
+        for ds in ("pad", "bcn"):
+            E = T[(T.dataset == ds) & T.eligible]
+            if len(E) / max((T.dataset == ds).sum(), 1) < 0.5: rows.append({"mark": "x", "study": "x1_a11", "dataset": ds, "status": "stopped: coverage < 0.50"}); continue
+            cfg = p4.setup(ds); elig = set(E.image); p4r = R.PRIV / "p4"; ptag = cfg["tag"]
+            F = {(k, t): TagFeats(cfg, f"x11_{ds}_{k}_{t}") for k in ("disc", "neut") for t in MID}
+            NE = {v: TagFeats(cfg, f"{ptag}_neutral_{v}", root=p4r, names_csv=p4r / f"{ptag}_names.csv") for v in POS}
+            getters = {f"{'L' if k == 'disc' else 'N'}{t}": (lambda names, v, k=k, t=t: (F[(k, t)].w(names), F[(k, t)].l(names))) for k in ("disc", "neut") for t in MID}
+            getters["N0"] = lambda names, v: (NE["outside"].w(names), NE["outside"].l(names)); getters["N100"] = lambda names, v: (NE["inside"].w(names), NE["inside"].l(names))
+            folds, P, IV, excl, ids = score_variants(ds, getters, elig, ck, "x1_a11", cross=True)
+            save_P(f"a11_{ds}", folds, P, IV, {"excluded_test_images": excl}); rows += a11_rows(ds, folds, P, IV, excl)
+        pd.DataFrame(rows).to_csv(RESX1 / "a11_overlap.csv", index=False)
+        mk.finish({"study": "x1_a11", "rows": len(rows), "units_reused": len(ck.reused), "units_computed": len(ck.computed)})
+        status(f"X1-A11 scored (x): {len(rows)} rows (a11_overlap.csv); refit heads reproduced their scored predictions (< 1e-9).")
+
+
+def a11_rows(ds, folds, P, IV, excl):
+    base = {"study": "x1_a11", "dataset": ds}; E = Ev(folds, P); rows = counts({**base, "excluded_test_images": excl}, folds)
+    tests = [f"L{t}" for t in LEVELS] + [f"N{t}" for t in LEVELS] + ["clean"]
+    for a in sorted({k[0] for k in P}):
+        for hv in POS:
+            for t in tests:
+                if (a, hv, t) not in P: continue
+                r = {"mark": "x", **base, "kind": "arm", "arm": a, "head": hv, "test": t}
+                for m in X.BIN_METRICS:
+                    d, pt = _d(E, a, hv, t, m); iv = X.interval(d); r.update({m: pt, f"{m}_lo95": iv["lo95"], f"{m}_hi95": iv["hi95"]})
+                rows.append(r)
+            for t in tests[:-1]:
+                if (a, hv, t) in P and (a, hv, "clean") in P:
+                    pc = np.concatenate(P[(a, hv, "clean")]); pv = np.concatenate(P[(a, hv, t)]); iv_ = np.concatenate(IV[hv]); y = np.concatenate([f[0] for f in folds])
+                    rows += [{"mark": "x", **r_} for r_ in X.sensitivity_rows(pc, pv, y, iv_, **base, kind=f"clean -> {t} shift", arm=a, test=t, position=hv)]
+    def dd(a, hv="inside", lev=("L0", "L100")):
+        d0, p0 = _d(E, a, hv, lev[0]); d1, p1 = _d(E, a, hv, lev[1]); return d0 - d1, p0 - p1
+    for a, b in A11_FAMILY:
+        if not all((x, "inside", l) in P for x in (a, b) for l in ("L0", "L100")): continue
+        da, pa = dd(a); db, pb = dd(b); iv = X.interval(da - db, 4)
+        rows.append({"mark": "x", **base, "family": "frozen (k = 4 per dataset)", "contrast": f"[AUROC(0) - AUROC(1)] {a} - {b} (inside-trained / shared heads)", "a": a, "b": b,
+                     "value": pa - pb, "a_value": pa, "b_value": pb, "lo95": iv["lo95"], "hi95": iv["hi95"], "lo_adj": iv["lo"], "hi_adj": iv["hi"], "p": iv["p"],
+                     "p_adj": min(1.0, 4 * iv["p"]), "k": 4, "n_usable": iv["n_usable"], "n_undefined": iv["n_undefined"]})
+    for a in sorted({k[0] for k in P}):                                               # descriptive: degradation profile and outside-trained heads
+        for hv in POS:
+            if all((a, hv, l) in P for l in ("L0", "L100")):
+                d_, p_ = dd(a, hv); iv = X.interval(d_)
+                rows.append({"mark": "x", **base, "family": "descriptive", "contrast": f"{a} ({hv} head): AUROC(0) - AUROC(1)", "value": p_, "lo95": iv["lo95"], "hi95": iv["hi95"], "p": iv["p"]})
+    return rows
+
+
+# ------------------------------------------------------------------ X1-P6 cross-encoder generalisation (Addendum B)
+P6 = PRIVX / "p6"; P6_VIEWS = ("whole", "masked"); P6_TOL = 2e-3
+P6_CELLS = [("pad", "dino"), ("pad", "r34"), ("pad", "dfz"), ("bcn", "dl"), ("bcn", "dfz"), ("bcn", "dino"), ("bcn", "r34")]
+P6_NAME = {"dino": "DINOv2 ViT-L/14", "r34": "ResNet-34 ImageNet", "dfz": "DermFM-Zero", "dl": "DermLIP PanDerm-B", "panderm": "PanDerm-L (am. 17 reference)"}
+P6_SEEN = {"dl", "dfz"}
+P6_CELL_H = {("pad", "dino"): 0.6, ("pad", "r34"): 0.2, ("pad", "dfz"): 0.3, ("bcn", "dl"): 0.4, ("bcn", "dfz"): 0.1, ("bcn", "dino"): 2.4, ("bcn", "r34"): 0.6, ("bcn", "dfz_masked"): 1.0}                                                               # BCN20000 in the encoder's pretraining data (Derm1M)
+
+
+def p6_sources(ds):
+    """Label-free image sources per part: names, loader, masks.  PAD: registered E5 PNGs (+ am. 17 padx extension renders for training
+    originals without a disc); BCN: registered LOC renderer on the fly."""
+    from PIL import Image
+    import p4
+    cfg = p4.setup(ds)
+    if ds == "pad":
+        d = pd.read_csv("/workspace/data/final/loc/table_e5.csv"); st = [Path(n).stem + ".png" for n in d.img_id]; idm = dict(zip(st, d.img_id)); pres = dict(zip(st, d.pres.astype(bool)))
+        L = Path("/workspace/data/final/loc"); PX = R.PRIV / "padx"; M = {k: cfg["M"][idm[k]] for k in st}
+        ext = {v: set(f.name for f in (PX / v).glob("*.png")) for v in POS}
+        def ld(part):
+            if part == "clean": return lambda k: np.asarray(Image.open(L / "clean" / k).convert("RGB"))
+            return lambda k, v=part: np.asarray(Image.open((L / v / k) if pres[k] else (PX / v / k)).convert("RGB"))
+        names = {"clean": st, **{v: [k for k in st if pres[k] or k in ext[v]] for v in POS}}
+        reg = lambda k, v: p4.render_disc(cfg["src"](idm[k]), cfg["place"](idm[k], v)); pres_ = pres
+        return dict(names=names, loader=ld, M=M, registered=reg, present=pres_)
+    sys.path[:0] = [str(R.ROOT / "scripts/replication/v7l_p1")]; import common as C
+    nm = cfg["names"]; ld = lambda part: (cfg["src"] if part == "clean" else (lambda k, v=part: cfg["registered"](k, cfg["place"](k, v))))
+    return dict(names={"clean": nm, **{v: nm for v in POS}}, loader=ld, M=cfg["M"], registered=lambda k, v: cfg["registered"](k, cfg["place"](k, v)), present={k: True for k in nm})
+
+
+def p6_cached(ds, enc, part, view):
+    """(names, array) of a reusable cache (Addendum B list), else None."""
+    V = Path("/workspace/data/v8/feats")
+    if ds != "bcn": return None
+    if enc == "dfz" and view == "whole":
+        z = np.load(f"/workspace/data/final/a3/dfz_bcn{'' if part == 'clean' else 'loc_' + part}.npz"); return [str(k) for k in z["keys"]], z["F"][:, :, 6].astype(np.float32).mean(1)
+    if enc in ("dl", "dino") and part == "clean":
+        sys.path[:0] = [str(R.ROOT / "scripts/replication/v7l_p1")]; import common as C
+        return list(C.load_df().image), np.load(V / f"bcn_{enc}_{view}.npy").astype(np.float32)
+    if enc == "dl" and part in POS:
+        return list(pd.read_csv(V / f"bcnloc_{part}_new_names.csv").name.astype(str)), np.load(V / f"bcnloc_{part}_new_dl_{view}.npy").astype(np.float32)
+    return None
+
+
+def p6_encoder(enc):
+    """(feats(x) -> (b, d) 8-view mean, tf).  dino / dl: v8feats pools with armv3.D4; dfz: v17 / a3feat model, G, F17.views; r34: torchvision
+    ResNet-34 with the local smp-hub ImageNet weights, layer-4 global average pool, DINOv2's ImageNet transform."""
+    import torch
+    sys.path[:0] = [str(R.ROOT / "scripts/replication/v8"), str(R.ROOT / "scripts/replication/arm_v3"), str(R.ROOT / "scripts/replication/v17")]
+    import v8feats as VF, armv3
+    if enc in ("dino", "dl"):
+        pool, tf = VF.encoder(enc); return (lambda x: sum(pool(T(x)) for T in armv3.D4) / 8), tf
+    if enc == "dfz":
+        import v17feat as F17
+        cwd = os.getcwd(); os.chdir("/workspace/third_party/DermFM-Zero"); sys.path[:0] = ["/workspace/third_party/DermFM-Zero/src", "/workspace/third_party/DermFM-Zero/linear_probe"]
+        m, tf = F17.R.model(); os.chdir(cwd)
+        def feats(x):
+            v = F17.views(x); bs = v.shape[0]; g, _ = m.visual(v.flatten(0, 1)); return g.float().view(bs, 8, -1).mean(1)
+        return feats, tf
+    if enc == "r34":
+        import torchvision, torchvision.transforms as T
+        from safetensors.torch import load_file
+        m = torchvision.models.resnet34(); m.load_state_dict(load_file(str(next(Path("/workspace/.hf_home/hub/models--smp-hub--resnet34.imagenet/snapshots").glob("*/model.safetensors"))))); m.fc = torch.nn.Identity(); m = m.cuda().eval()
+        tf = T.Compose([T.Resize(256, interpolation=T.InterpolationMode.BICUBIC), T.CenterCrop(224), T.ToTensor(), T.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))])
+        return (lambda x: sum(m(T_(x)) for T_ in armv3.D4) / 8), tf
+    raise KeyError(enc)
+
+
+def p6_run(feats, tf, names, load, M, views, bs=32):
+    import torch, v8feats as VF
+    class D(torch.utils.data.Dataset):
+        def __len__(self): return len(names)
+        def __getitem__(self, i): a = load(names[i]); m = M[names[i]]; return torch.stack([tf(VF.VIEWS[v](a, m)) for v in views])
+    out = {v: [] for v in views}
+    with torch.inference_mode():
+        for x in torch.utils.data.DataLoader(D(), batch_size=bs, num_workers=4, pin_memory=True):
+            x = x.cuda(non_blocking=True)
+            for j, v in enumerate(views): f = feats(x[:, j]).float(); assert torch.isfinite(f).all(); out[v].append(f.cpu().numpy())
+    return {v: np.concatenate(o) for v, o in out.items()}
+
+
+def p6_store(ds, enc, part, view): return P6 / f"{enc}_{ds}_{part}_{view}.npy", P6 / f"{enc}_{ds}_{part}_names.csv"
+
+
+def p6_extract():
+    """GPU lane, label-free.  Cells in the frozen order; caches reused after the 16-image check; the rest extracted."""
+    gate("x1_p6_extract", EST["p6_extract"])
+    with R.Lock():
+        sys.path[:0] = [str(R.ROOT / "scripts/replication/final"), str(R.ROOT / "scripts/replication/v8"), str(R.ROOT / "scripts/replication/v7l_p1")]
+        import torch
+        R.gpu_lane_start(); P6.mkdir(parents=True, exist_ok=True); log = []; srcs = {}
+        for ds, enc in P6_CELLS:
+            if (P6 / f"{enc}_{ds}.done").exists() or (P6 / f"{enc}_{ds}.stopped").exists(): continue
+            ok, info = R.budget_ok(P6_CELL_H[(ds, enc)], other_hours=_other_hours("gpu"))
+            if not ok: status(f"P6 cell {enc}/{ds}: not run (budget gate {info})"); break
+            S = srcs.setdefault(ds, p6_sources(ds)); feats, tf = p6_encoder(enc); t0 = time.time(); stop = None
+            for k in S["names"]["clean"][:20]:
+                if not S["present"].get(k, True): continue
+                for v in POS:
+                    if ds == "pad" and not S["present"][k]: continue
+                    assert (S["loader"](v)(k) == S["registered"](k, v)).all(), ("P6 render != registered", ds, k, v)
+            cviews = ("whole",) if (ds, enc) == ("bcn", "dfz") else P6_VIEWS             # DermFM-Zero BCN masked view: last, if the gate allows
+            for part in ("clean",) + POS:
+                names = S["names"][part]; got = {}
+                for view in cviews:
+                    c = p6_cached(ds, enc, part, view)
+                    if c is None: continue
+                    pos_ = {n: i for i, n in enumerate(c[0])}; have = [n for n in names if n in pos_]
+                    chk = [have[i] for i in np.random.default_rng(20261215).permutation(len(have))[:16]]
+                    new = p6_run(feats, tf, chk, S["loader"](part), S["M"], [view])[view]; old = c[1][[pos_[n] for n in chk]]
+                    err = float(np.max(np.abs(new - old) / np.maximum(1.0, np.abs(old))))
+                    log.append({"dataset": ds, "encoder": enc, "part": part, "view": view, "cache_rows_used": len(have), "check_images": len(chk), "max_rel_err": err})
+                    if err > P6_TOL: stop = f"cache check failed ({part}/{view}: {err:.2e} > {P6_TOL})"; break
+                    got[view] = (have, c[1][[pos_[n] for n in have]])
+                if stop: break
+                for view in cviews:
+                    have, arr = got.get(view, ([], np.zeros((0, 1), np.float32))); hs = set(have); todo = [n for n in names if n not in hs]
+                    if todo:
+                        new = p6_run(feats, tf, todo, S["loader"](part), S["M"], [view])[view]
+                        arr = np.concatenate([arr.reshape(len(have), -1), new]) if len(have) else new; have = list(have) + todo
+                    o = {n: i for i, n in enumerate(have)}; A_ = arr[[o[n] for n in names]].astype(np.float16)
+                    f, fn = p6_store(ds, enc, part, view); np.save(f, A_); pd.DataFrame({"name": names}).to_csv(fn, index=False)
+                    log.append({"dataset": ds, "encoder": enc, "part": part, "view": view, "images": len(names), "extracted": len(todo), "reused": len(names) - len(todo)})
+                    print("X6_DONE", ds, enc, part, view, len(names), "extracted", len(todo), flush=True)
+            if stop: (P6 / f"{enc}_{ds}.stopped").write_text(stop); status(f"P6 cell {enc}/{ds} STOPPED: {stop}")
+            else: (P6 / f"{enc}_{ds}.done").write_text(f"{time.strftime('%F %H:%M UTC', time.gmtime())} {time.time() - t0:.0f}s")
+            del feats; torch.cuda.empty_cache(); RESX1.mkdir(parents=True, exist_ok=True); pd.DataFrame(log).to_csv(RESX1 / "p6_extraction_log.csv", index=False)
+        if (P6 / "dfz_bcn.done").exists() and not (P6 / "dfz_bcn_masked.done").exists() and all((P6 / f"{e}_{d}.done").exists() or (P6 / f"{e}_{d}.stopped").exists() for d, e in P6_CELLS):
+            ok, info = R.budget_ok(P6_CELL_H[("bcn", "dfz_masked")], other_hours=_other_hours("gpu"))
+            if ok:
+                S = srcs.setdefault("bcn", p6_sources("bcn")); feats, tf = p6_encoder("dfz")
+                for part in ("clean",) + POS:
+                    names = S["names"][part]; A_ = p6_run(feats, tf, names, S["loader"](part), S["M"], ["masked"])["masked"].astype(np.float16)
+                    f, fn = p6_store("bcn", "dfz", part, "masked"); np.save(f, A_); log.append({"dataset": "bcn", "encoder": "dfz", "part": part, "view": "masked", "images": len(names), "extracted": len(names), "reused": 0})
+                (P6 / "dfz_bcn_masked.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime())); pd.DataFrame(log).to_csv(RESX1 / "p6_extraction_log.csv", index=False)
+            else: status(f"P6 DermFM-Zero BCN masked view: not run (budget gate {info}); its masking arms are reported as not run")
+        manifest_add({"stage": "x1 p6_extract", "files": R.file_hashes(sorted(P6.glob("*.npy")))})
+        (PRIVX / "p6_extract.done").write_text(time.strftime("%F %H:%M UTC", time.gmtime()))
+        status(f"P6 extraction (GPU lane, label-free): cells done {sorted(f.stem for f in P6.glob('*.done'))}, stopped {sorted(f.stem for f in P6.glob('*.stopped'))} (p6_extraction_log.csv).")
+
+
+
+class P6Feats:
+    def __init__(self, ds, enc):
+        self.d = {}
+        for part in ("clean",) + POS:
+            for view in P6_VIEWS:
+                f, fn = p6_store(ds, enc, part, view)
+                if f.exists(): nm = list(pd.read_csv(fn).name.astype(str)); self.d[(part, view)] = ({n: i for i, n in enumerate(nm)}, np.load(f, mmap_mode="r"))
+    def has(self, view): return all((p, view) in self.d for p in ("clean",) + POS)
+    def get(self, part, view, keys):
+        ix, A = self.d[(part, view)]; return np.asarray(A[[ix[str(k)] for k in keys]], np.float64)
+
+
+def p6_raw(ds, F, view):
+    """am. 17 A8 raw splits with the W blocks replaced by the encoder's single block (same rows, presence vectors, groups, flags)."""
+    import stages as St
+    raw = St.a8_raw_splits(ds); out = []
+    for S in raw:
+        key = (lambda r, S=S: [Path(str(n)).stem + ".png" for n in S["ids"][r]]) if ds == "pad" else (lambda r, S=S: [str(n) for n in S["ids"][r]])
+        S2 = dict(S); S2["clean"] = lambda r, key=key: [F.get("clean", view, key(np.asarray(r, int)))]
+        S2["disc"] = lambda r, v, key=key: [F.get(v, view, key(np.asarray(r, int)))]
+        out.append(S2)
+    return out
+
+
+def fit8p(arm, S, C, lam, flags=None):
+    """stages.fit8 for any number of blocks (P6: one block); identical objective, flags, LEACE (core.leace_dxd) and validation."""
+    from sklearn.metrics import roc_auc_score
+    import stages as St, vf as VFm
+    erase, pen = St.ARMS8[arm]
+    if arm == "T0":
+        Bt, yt = S["t0"]; h = X.PairHead(C).fit(Bt, yt, np.arange(len(yt)), -np.ones(len(yt), int)); h.used = []; return h, (lambda B: B), {v: float(roc_auc_score(S["val"][v][1], h.predict_proba(S["val"][v][0])[:, 1])) for v in POS}
+    Bt, yt, orig, var, A = S["trip"]; used = VFm.eligible(A, yt) if erase else []; f = None; Vb = {v: S["val"][v][0] for v in POS}
+    if used:
+        cut = np.cumsum([0] + [b.shape[1] for b in Bt]); fm = X.leace_dxd(np.concatenate(Bt, 1), yt, A[:, used]); nb = len(Bt)
+        f = lambda B: (lambda Z: [Z[:, cut[i]:cut[i + 1]] for i in range(nb)])(fm(np.concatenate(B, 1))); Bt = f(Bt); Vb = {v: f(S["val"][v][0]) for v in POS}
+    h = X.PairHead(C, lam if pen else 0.0).fit(Bt, yt, orig, var); h.used = used
+    return h, (f or (lambda B: B)), {v: float(roc_auc_score(S["val"][v][1], h.predict_proba(Vb[v])[:, 1])) for v in POS}
+
+
+class A7one(X.A7):
+    def _sel(self, B): return [B[0]]
+
+
+def m_sets(Sr, F, v):
+    """Position-specific masked-view sets (registered location task): training / validation with the training presence, test reversed + clean."""
+    env = lambda rows, pres: X.env_blocks(Sr["clean"], Sr["disc"], rows, np.asarray(pres, bool), v)
+    tr, va, te = Sr["tr"], Sr["va"], Sr["te"]; A = np.c_[np.asarray(Sr["pres_tr"]).astype(int), Sr["nat"][tr]] if Sr["nat"].shape[1] else np.asarray(Sr["pres_tr"]).astype(int)[:, None]
+    return dict(tr=(env(tr, Sr["pres_tr"]), Sr["y"][tr], A), va=(env(va, Sr["pres_va"]), Sr["y"][va]), te=(env(te, Sr["pres_te"]), Sr["y"][te]), cl=(Sr["clean"](te), Sr["y"][te]))
+
+
+def m_select(M, erase):
+    from sklearn.metrics import roc_auc_score
+    import vf as VFm
+    from probe import BlockProbe
+    sc = {}
+    for a in (0.5, 1.0):
+        for c in CS6:
+            h = A7one(a, c, erase, VFm.eligible, VFm.leace_map, BlockProbe).fit(M["tr"][0], M["tr"][1], M["tr"][2]); sc[(a, c)] = float(roc_auc_score(M["va"][1], h.predict_proba(M["va"][0])[:, 1]))
+    best = max(sc.values()); k = sorted([q for q, x in sc.items() if x == best], key=lambda q: (q[1], q[0]))[0]
+    return {"alpha": k[0], "C": k[1], "val_auroc": best}
+
+
+CS6 = (0.3, 1.0, 3.0, 10.0, 30.0); P6_SHARED = ("C0", "T0", "C2", "T1", "T2", "T3", "T4"); P6_FAMILY = [("T1", "T0"), ("T1", "C2"), ("T3", "T1"), ("T4", "T2")]
+P6_DESC = [("M2", "M1"), ("T4", "M2"), ("C2", "T0"), ("C0", "T0")]
+
+
+def p6_cells():
+    return [(ds, enc) for ds, enc in P6_CELLS if (P6 / f"{enc}_{ds}.done").exists()]
+
+
+def p6_score():
+    gate("x1_p6_score", EST["p6_score"])
+    if not (PRIVX / "p6_extract.done").exists(): sys.exit("refused: P6 features missing")
+    with R.Lock():
+        import data as Dt, stages as St
+        Dt.cpu_leace(); import vf as VFm
+        from probe import BlockProbe
+        chf = RESX1 / "choices_p6.json"; ck = R.Checkpoints("x1_p6", root=PRIVX / "checkpoints"); cells = p6_cells(); prepared = {}
+        for ds, enc in cells:
+            F = P6Feats(ds, enc); raw = {view: p6_raw(ds, F, view) for view in P6_VIEWS if F.has(view)}
+            prepared[(ds, enc)] = (F, raw, St.a8_sets(ds, raw["whole"]))
+        if not chf.exists():                                                         # phase 1: validation only, frozen and pushed before any P6 test prediction
+            choices = []
+            for (ds, enc), (F, raw, sets) in prepared.items():
+                for Sr, S in zip(raw["whole"], sets):
+                    ids_tr = np.asarray(Sr["ids"])[Sr["tr"]].astype(str)
+                    for arm in P6_SHARED:
+                        fit = (lambda _a, S_, C_, l_, arm=arm, ids_tr=ids_tr: fit_c(arm, S_, C_, ids_tr)) if arm in ("C0", "C2") else fit8p
+                        c, _ = St.select8(S, "T1" if arm in ("C0", "C2") else arm, fit=fit); choices.append({"dataset": ds, "encoder": enc, "split": S["split"], "arm": arm, **c})
+                        print("p6 dev", ds, enc, S["split"], arm, c.get("C"), c.get("lambda"), c.get("val_mean_auroc"), flush=True)
+                    if "masked" in raw:
+                        Srm = raw["masked"][[x["split"] for x in raw["whole"]].index(Sr["split"])]
+                        for v in POS:
+                            M = m_sets(Srm, F, v)
+                            for arm, er in (("M1", False), ("M2", True)): c = m_select(M, er); choices.append({"dataset": ds, "encoder": enc, "split": S["split"], "arm": arm, "position": v, **c, "status": "ok"})
+            json.dump({"study": "x1_p6", "amendment_sha1": R._sha(R.ROOT / "docs/extensions/x1_followup/AMENDMENT_X1.md"), "cells": cells, "choices": choices}, open(chf, "w"), indent=1)
+            status(f"FREEZE x1_p6: choices_p6.json (validation only; cells {cells}) committed before any P6 test prediction (sha1 {R._sha(chf)}).")
+            assert push("A73 X1-P6: freeze cross-encoder choices (validation only, before any test prediction)", [chf, STATUS1]) == 0, "push of the frozen P6 choices failed"
+        CH = json.load(open(chf)); C = {(c["dataset"], c["encoder"], c["split"], c["arm"], c.get("position")): c for c in CH["choices"]}
+        mk = R.Marker(R.marker_key("x1_p6", "all", "all", "all", {"choices": R._sha(chf)}), root=PRIVX / "markers")
+        if mk.begin({"study": "x1_p6"}) == "resume": print("resuming an interrupted X1-P6 score", flush=True)
+        rows = []; allP = {}
+        for (ds, enc), (F, raw, sets) in prepared.items():
+            if (ds, enc) not in {tuple(x) for x in CH["cells"]}: continue
+            P, IV, folds = {}, {v: [] for v in POS}, []
+            for j, (Sr, S) in enumerate(zip(raw["whole"], sets)):
+                ids_tr = np.asarray(Sr["ids"])[Sr["tr"]].astype(str)
+                def fn(S=S, ids_tr=ids_tr, Sr=Sr, j=j):
+                    out = {}
+                    for arm in P6_SHARED:
+                        c = C[(ds, enc, S["split"], arm, None)]
+                        if c.get("status") != "ok": continue
+                        h, tf, vv = (fit_c(arm, S, c["C"], ids_tr) if arm in ("C0", "C2") else fit8p(arm, S, c["C"], c["lambda"]))
+                        if X.material_failure(h): continue
+                        assert abs((vv["inside"] + vv["outside"]) / 2 - c["val_mean_auroc"]) < 1e-12, ("P6 scoring fit != development fit", ds, enc, arm)
+                        for v in POS: out[f"{arm}|{v}|reversed"] = h.predict_proba(tf(S["test"][v][0]))[:, 1]
+                        out[f"{arm}|clean"] = h.predict_proba(tf(S["test"]["clean"][0]))[:, 1]
+                    if "masked" in raw:
+                        for v in POS:
+                            M = m_sets(raw["masked"][j], F, v)
+                            for arm, er in (("M1", False), ("M2", True)):
+                                c = C[(ds, enc, S["split"], arm, v)]; h = A7one(c["alpha"], c["C"], er, VFm.eligible, VFm.leace_map, BlockProbe).fit(M["tr"][0], M["tr"][1], M["tr"][2])
+                                out[f"{arm}|{v}|reversed"] = h.predict_proba(M["te"][0])[:, 1]; out[f"{arm}|{v}|clean"] = h.predict_proba(M["cl"][0])[:, 1]
+                    return out, {}
+                meta = {"protocol": R.proto_hash(), "features": X.hash_arrays(S["trip"], {k: S["test"][k][0] for k in S["test"]}), "split": X.hash_arrays([S["test"][k][1:] for k in ("inside", "outside", "clean")]),
+                        "config": X.hash_arrays(json.loads(json.dumps([C[k] for k in sorted(C, key=repr) if k[0] == ds and k[1] == enc and k[2] == S["split"]], default=str)))}
+                arr, _ = ck.run((ds, enc, S["split"], "all"), meta, fn)
+                for k, a in arr.items():
+                    parts = k.split("|")
+                    if len(parts) == 2: [P.setdefault((parts[0], v, "clean"), []).append(a) for v in POS]
+                    else: P.setdefault((parts[0], parts[1], parts[2]), []).append(a)
+                for v in POS: IV[v].append(S["test"][v][4])
+                folds.append((S["test"]["clean"][1], S["test"]["clean"][2]))
+            P = {k: p for k, p in P.items() if len(p) == len(folds)}; save_P(f"p6_{ds}_{enc}", folds, P, IV); allP[(ds, enc)] = (folds, P, IV)
+        rows = p6_rows(allP)
+        pd.DataFrame(rows).to_csv(RESX1 / "p6_cross_encoder_full.csv", index=False); p6_summary(rows)
+        mk.finish({"study": "x1_p6", "rows": len(rows), "units_reused": len(ck.reused), "units_computed": len(ck.computed)})
+        status(f"X1-P6 scored (x): cells {sorted(allP)}; {len(rows)} rows (p6_cross_encoder_full.csv, p6_cross_encoder.csv, p6_cross_encoder.png).")
+
+
+def p6_reference(ds):
+    """PanDerm-L: saved am. 17 A8 T0-T4, X1-P1B C0 / C2 (same test rows and order), saved A1 / A7 as M1 / M2 analogues."""
+    import stages as St
+    sv = _saved8(ds); Pb = load_P(f"p1b_{ds}")[1]; P = {}
+    for S in St.a8_raw_splits(ds):
+        sp = S["split"]
+        for t in ("T0", "T1", "T2", "T3", "T4"):
+            for v in POS: P.setdefault((t, v, "reversed"), []).append(sv[(sv.split == sp) & (sv.arm == t) & (sv.position == v)].p1.to_numpy())
+            for v in POS: P.setdefault((t, v, "clean"), []).append(sv[(sv.split == sp) & (sv.arm == t) & (sv.position == "clean")].p1.to_numpy())
+    for (a, v, t), arrs in Pb.items():
+        if a in ("C0", "C2"): P[(a, v, t)] = arrs
+    return P
+
+
+def p6_rows(allP):
+    rows = []; K = 4 * len(allP)
+    for (ds, enc), (folds, P, IV) in allP.items():
+        base = {"study": "x1_p6", "dataset": ds, "encoder": enc, "encoder_name": P6_NAME[enc], "pretraining_may_include_test_images": bool(ds == "bcn" and enc in P6_SEEN)}
+        E = Ev(folds, P); rows += counts(base, folds) + metric_rows(base, E, folds, P, IV, ("reversed", "clean"))
+        for a, b in P6_FAMILY:
+            if all((x, v, "reversed") in P for x in (a, b) for v in POS): rows.append(contrast_row(base, E, a, b, "worst", "reversed", K, f"exploratory (k = {K}: 4 x cells)"))
+        for a, b in P6_FAMILY + P6_DESC:
+            if not all((x, v, "reversed") in P for x in (a, b) for v in POS): continue
+            for pos in ("inside", "outside", "interaction"): rows.append(contrast_row(base, E, a, b, pos, "reversed"))
+            rows.append(contrast_row(base, E, a, b, "inside", "clean", label=f"{a} - {b} (clean)"))
+            if (a, b) in P6_DESC: rows.append(contrast_row(base, E, a, b, "worst", "reversed"))
+            for m in ("bacc", "sensitivity", "specificity"): rows.append(contrast_row(base, E, a, b, "worst", "reversed", m=m))
+        Pr = p6_reference(ds); Pj = {**{(f"{a}@{enc}", v, t): p for (a, v, t), p in P.items()}, **{(f"{a}@panderm", v, t): p for (a, v, t), p in Pr.items()}}; Ej = Ev(folds, Pj)
+        for a, b in P6_FAMILY:                                                        # encoder x method interaction vs PanDerm-L, shared draws
+            ks = [(f"{x}@{e}", v, "reversed") for x in (a, b) for e in (enc, "panderm") for v in POS]
+            if not all(k in Pj for k in ks): continue
+            de = _d(Ej, f"{a}@{enc}", "worst", "reversed")[0] - _d(Ej, f"{b}@{enc}", "worst", "reversed")[0]; dp = _d(Ej, f"{a}@panderm", "worst", "reversed")[0] - _d(Ej, f"{b}@panderm", "worst", "reversed")[0]
+            pe = _d(Ej, f"{a}@{enc}", "worst", "reversed")[1] - _d(Ej, f"{b}@{enc}", "worst", "reversed")[1]; pp = _d(Ej, f"{a}@panderm", "worst", "reversed")[1] - _d(Ej, f"{b}@panderm", "worst", "reversed")[1]
+            iv = X.interval(de - dp)
+            rows.append({"mark": "x", **base, "family": "descriptive (encoder x method)", "contrast": f"({a} - {b})[{enc}] - ({a} - {b})[PanDerm-L]", "a": a, "b": b, "position": "worst", "test": "reversed",
+                         "metric": "auroc", "value": pe - pp, "a_value": pe, "b_value": pp, "lo95": iv["lo95"], "hi95": iv["hi95"], "p": iv["p"], "n_usable": iv["n_usable"], "n_undefined": iv["n_undefined"]})
+    for ds in sorted({d for d, _ in allP}):                                           # PanDerm-L reference rows (saved predictions, same draws)
+        folds = next(v[0] for k, v in allP.items() if k[0] == ds); Pr = p6_reference(ds); E = Ev(folds, Pr); base = {"study": "x1_p6", "dataset": ds, "encoder": "panderm", "encoder_name": P6_NAME["panderm"], "pretraining_may_include_test_images": False}
+        for a, b in P6_FAMILY:
+            if all((x, v, "reversed") in Pr for x in (a, b) for v in POS): rows.append(contrast_row(base, E, a, b, "worst", "reversed", 1, "reference (saved am. 17 / X1-P1B)"))
+        rows += metric_rows(base, E, folds, Pr, {}, ("reversed", "clean"))
+    return rows
+
+
+def p6_summary(rows):
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    D = pd.DataFrame(rows); A = D[(D.get("kind") == "arm") & (D.position.isin(["inside", "outside", "worst"]))]
+    T = A.pivot_table(index=["dataset", "encoder", "arm"], columns=["test", "position"], values="auroc").reset_index()
+    T.columns = ["_".join([c for c in col if c]) if isinstance(col, tuple) else col for col in T.columns]
+    W = A[(A.position == "worst") & (A.test == "reversed")][["dataset", "encoder", "arm", "bacc", "sensitivity", "specificity"]]
+    T = T.merge(W, on=["dataset", "encoder", "arm"], how="left").rename(columns={"bacc": "worst_reversed_bacc", "sensitivity": "worst_reversed_sensitivity", "specificity": "worst_reversed_specificity"})
+    Cn = D[D.family.astype(str).str.startswith(("exploratory", "reference")) & (D.position == "worst")]
+    Cw = Cn.pivot_table(index=["dataset", "encoder"], columns="contrast", values="value").add_prefix("d_worst_reversed_auroc: ").reset_index()
+    T = T.merge(Cw, on=["dataset", "encoder"], how="left"); T.insert(0, "mark", "x"); T.to_csv(RESX1 / "p6_cross_encoder.csv", index=False)
+    cs = [f"{a} - {b}" for a, b in P6_FAMILY]; dss = sorted(Cn.dataset.unique()); fig, axs = plt.subplots(1, len(dss), figsize=(6 * len(dss), 4), squeeze=False)
+    for ax, ds in zip(axs[0], dss):
+        Q = Cn[Cn.dataset == ds]; encs = list(dict.fromkeys(["panderm"] + [e for e in Q.encoder if e != "panderm"])); w = 0.8 / max(len(encs), 1)
+        for i, e in enumerate(encs):
+            q = Q[Q.encoder == e].set_index("contrast").reindex(cs); x = np.arange(len(cs)) + i * w
+            ax.errorbar(x, q.value, yerr=[q.value - q.lo95, q.hi95 - q.value], fmt="o", capsize=3, label=P6_NAME[e] + (" *" if ds == "bcn" and e in P6_SEEN else ""))
+        ax.axhline(0, color="grey", lw=0.8); ax.set_xticks(np.arange(len(cs)) + 0.4 - w / 2); ax.set_xticklabels(cs); ax.set_title(f"{ds.upper()}: worst-position reversed AUROC difference (95 % CI)")
+        ax.legend(fontsize=7)
+    fig.text(0.01, 0.01, "Exploratory. * encoder pretraining may include BCN20000 images.", fontsize=7); fig.tight_layout(); fig.savefig(RESX1 / "p6_cross_encoder.png", dpi=150); plt.close(fig)
 
 if __name__ == "__main__":
     fn = globals().get(CMD)
