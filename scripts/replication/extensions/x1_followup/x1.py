@@ -1157,6 +1157,26 @@ def p6_raw(ds, F, view):
     return out
 
 
+def p6_sets(raw):
+    """stages.a8_sets for any number of blocks (its T0 loop assumes the four PanDerm blocks; P6 encoders give one).  Body otherwise identical."""
+    import stages as St
+    out = []
+    for S in raw:
+        tr, va, te, y = S["tr"], S["va"], S["te"], S["y"]; c = S["clean"](tr); di, do = S["disc"](tr, "inside"), S["disc"](tr, "outside"); n = len(tr)
+        trip = ([np.concatenate([a, b, e]) for a, b, e in zip(c, di, do)], np.tile(y[tr], 3), np.tile(np.arange(n), 3), np.repeat([0, 1, 2], n),
+                np.c_[np.repeat([0, 1, 1], n), np.tile(S["nat"][tr], (3, 1))] if S["nat"].shape[1] else np.repeat([0, 1, 1], n)[:, None])
+        side = np.array([X.t0_position(i) for i in S["ids"][tr]]); t0 = [a.copy() for a in c]; ptr = np.asarray(S["pres_tr"], bool)
+        for j in range(len(c)):
+            m_in, m_out = ptr & (side == "inside"), ptr & (side == "outside"); t0[j][m_in] = di[j][m_in]; t0[j][m_out] = do[j][m_out]
+        env = lambda rows, pres, v, S=S: X.env_blocks(S["clean"], S["disc"], rows, pres, v)
+        pte = np.asarray(S["pres_te"], bool)
+        out.append(dict(split=S["split"], trip=trip, t0=(t0, y[tr]), val={v: (env(va, np.asarray(S["pres_va"], bool), v), y[va]) for v in POS},
+                        test={**{v: (env(te, pte, v), y[te], S["groups"][te], S["ids"][te], pte) for v in POS},
+                              "clean": (S["clean"](te), y[te], S["groups"][te], S["ids"][te], np.zeros(len(te), bool))},
+                        n_orig=n, train_class=np.bincount(y[tr], minlength=2).tolist(), train_pres=int(ptr.sum())))
+    return out
+
+
 def fit8p(arm, S, C, lam, flags=None):
     """stages.fit8 for any number of blocks (P6: one block); identical objective, flags, LEACE (core.leace_dxd) and validation."""
     from sklearn.metrics import roc_auc_score
@@ -1213,7 +1233,7 @@ def p6_score():
         chf = RESX1 / "choices_p6.json"; ck = R.Checkpoints("x1_p6", root=PRIVX / "checkpoints"); cells = p6_cells(); prepared = {}
         for ds, enc in cells:
             F = P6Feats(ds, enc); raw = {view: p6_raw(ds, F, view) for view in P6_VIEWS if F.has(view)}
-            prepared[(ds, enc)] = (F, raw, St.a8_sets(ds, raw["whole"]))
+            prepared[(ds, enc)] = (F, raw, p6_sets(raw["whole"]))
         if not chf.exists():                                                         # phase 1: validation only, frozen and pushed before any P6 test prediction
             choices = []
             for (ds, enc), (F, raw, sets) in prepared.items():
@@ -1336,6 +1356,205 @@ def p6_summary(rows):
         ax.axhline(0, color="grey", lw=0.8); ax.set_xticks(np.arange(len(cs)) + 0.4 - w / 2); ax.set_xticklabels(cs); ax.set_title(f"{ds.upper()}: worst-position reversed AUROC difference (95 % CI)")
         ax.legend(fontsize=7)
     fig.text(0.01, 0.01, "Exploratory. * encoder pretraining may include BCN20000 images.", fontsize=7); fig.tight_layout(); fig.savefig(RESX1 / "p6_cross_encoder.png", dpi=150); plt.close(fig)
+
+
+
+# ------------------------------------------------------------------ X1-P5 B4 (author brief B4_AGENT.md, authorised 2026-12-19 ~09:40; CPU only)
+B4DIR = HERE / "B4"; B4_ARMS = ("ce", "b4", "uniform", "sqrt_weight"); B4_SEED = 20261215
+
+
+def _b4_head():
+    sys.path.insert(0, str(B4DIR)); import b4_head as BH; return BH
+
+
+def b4_pad_data():
+    import data as Dt
+    import padgroup as PG, vfpd
+    d, y, g, fo, spl, sha = PG.folds(); CLS = list(PG.pad_classes(d)); dup = PG.dup32(d)
+    S = pd.read_csv(R.ROOT / "results/final/padgroup_vfimgpd_scores.csv.gz")
+    ch = json.load(open(R.ROOT / "results/final/padgroup_vfimgpd.json"))["choices"]; c2 = json.load(open(R.RESX / "choices_b2.json"))
+    tau_ref = {(r["fold"], r["method"]): r["tau"] for r in json.load(open(R.ROOT / "results/final/padgroup_la_star_tau.json"))}
+    assert (S.image.to_numpy() == d.image.to_numpy()).all() and (S.label.to_numpy() == y).all()
+    taus = {}
+    for r in c2["choices"]:
+        if r.get("method") == "vF-img-PD": taus[r["fold"]] = r["B1"]["tau"]
+    assert all(taus[k] == tau_ref[(k, "vF-img-PD-LA")] for k in range(5)), "B1 tau != am. 15 record"
+    return dict(d=d, y=y, g=g, fo=fo, spl=spl, sha=sha, classes=CLS, dup=dup, saved=S[[f"vF-img-PD|p{j}" for j in range(6)]].to_numpy(), choices=ch, tau=taus,
+                blocks=lambda: vfpd.blocks("pad", "pad_e7", list(d.image)))
+
+
+def b4_ham_split():
+    """Their HAM_clean split if lesion-disjoint, else the first prespecified lesion-disjoint E6 re-split (rs0: StratifiedGroupKFold(10, shuffle, 0), test fold 0, val fold 1)."""
+    sys.path[:0] = [str(R.ROOT / "scripts/replication/v7l_p1")]; import e6
+    from sklearn.model_selection import StratifiedGroupKFold
+    df = pd.read_csv(e6.CSV); Y = df.label.to_numpy(); les = df.lesion_id.to_numpy(); rep = {}
+    their = {s: np.flatnonzero((df.split == s).to_numpy()) for s in ("train", "val", "test")}
+    def overl(i): L = {s: set(les[v]) for s, v in i.items()}; return {"train&val": len(L["train"] & L["val"]), "train&test": len(L["train"] & L["test"]), "val&test": len(L["val"] & L["test"])}
+    rep["their"] = {"n": {s: len(v) for s, v in their.items()}, "lesion_overlaps": overl(their), "rows_outside_splits": int((~df.split.isin(["train", "val", "test"])).sum())}
+    if sum(rep["their"]["lesion_overlaps"].values()) == 0: return df, their, "their (HAM_clean)", rep
+    fo = np.empty(len(df), int)
+    for f, (_, te) in enumerate(StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=0).split(np.zeros(len(df)), Y, les)): fo[te] = f
+    rs0 = {"test": np.flatnonzero(fo == 0), "val": np.flatnonzero(fo == 1), "train": np.flatnonzero((fo != 0) & (fo != 1))}
+    rep["rs0"] = {"n": {s: len(v) for s, v in rs0.items()}, "lesion_overlaps": overl(rs0)}
+    if sum(rep["rs0"]["lesion_overlaps"].values()) != 0: return df, None, None, rep
+    return df, rs0, "E6 rs0 (first lesion-disjoint re-split)", rep
+
+
+def b4_preflight():
+    """CPU, no fit on real data: identities, counts, maps, parity of saved B0 / B1 decisions, HAM split choice, timing on synthetic fixtures."""
+    gate("x1_b4_preflight", 0.3)
+    with R.Lock():
+        import subprocess, d7
+        BH = _b4_head(); out = {"code": {f.name: R._sha(f) for f in (B4DIR / "b4_head.py", B4DIR / "test_b4.py")}}
+        t = subprocess.run([sys.executable, "-m", "unittest", "-v"], cwd=B4DIR, capture_output=True, text=True); out["unittest"] = t.stderr.strip().splitlines()[-1]; assert t.returncode == 0, t.stderr
+        P = b4_pad_data(); y, K = P["y"], 6; dec0 = P["saved"].argmax(1); dec1 = np.zeros(len(y), int)
+        for k, (tr, va, te) in enumerate(P["spl"]):
+            prior = np.bincount(y[tr], minlength=K) / len(tr); dec1[te] = d7.la_decide(P["saved"][te], prior, P["tau"][k])
+            for nm_, rows in (("train", tr), ("val", va), ("test", te)): assert set(np.unique(y[rows])) == set(range(K)), ("class missing", k, nm_)
+        a0, b0 = d7.acc_bacc(y, dec0, K); a1, b1 = d7.acc_bacc(y, dec1, K)
+        out["pad"] = {"images": len(y), "patients": len(set(P["g"])), "fold_hash": P["sha"][:12], "classes": P["classes"], "counts": np.bincount(y, minlength=K).tolist(),
+                      "B0_bacc": b0, "B1_bacc": b1, "B1_acc": a1, "B0_acc": a0, "taus": P["tau"], "choices": [{"alpha": c["alpha"], "C": c["C"]} for c in P["choices"]], "dup32": int(P["dup"].sum())}
+        assert abs(b0 - 0.636164) < 5e-7 and abs(b1 - 0.680648) < 5e-7 and abs(a1 - 0.751523) < 5e-7, ("B0 / B1 parity", b0, b1, a1)
+        df, sp, which, rep = b4_ham_split(); out["ham"] = {"split_audit": rep, "split_used": which}
+        if sp is not None:
+            yh = df.label.to_numpy(); out["ham"].update({"classes_train_val_test_all_present": all(set(np.unique(yh[v])) == set(range(7)) for v in sp.values()),
+                                                       "duplicate_image_ids": int(df.image.duplicated().sum()), "counts_train": np.bincount(yh[sp["train"]], minlength=7).tolist(),
+                                                       "test_images": len(sp["test"]), "test_lesions": int(len(set(df.lesion_id.to_numpy()[sp["test"]])))})
+            out["ham"]["alpha_C_source"] = "frozen (0.5, 10) for HAM_clean (results/final/complete_rows/panderm_ham.csv)" if which.startswith("their") else "none frozen for rs0: vF-img-PD grid on rs0 train / val by weighted F1, once, for CE"
+        rng = np.random.default_rng(0); tm = {}
+        for nm_, n, D, K_ in (("pad", 1400, 8192, 6), ("ham", 8000, 8192, 7)):
+            Xs = rng.normal(size=(n, D)) / np.sqrt(D); ys = np.arange(n) % K_; t0 = time.time(); BH.fit(Xs, ys, K_, 10.0, "b4"); tm[nm_] = time.time() - t0
+        out["timing_synthetic_s_per_fit"] = tm
+        est = (5 * 4 * tm["pad"] + 4 * tm["ham"] + (60 * 30 if which and not which.startswith("their") else 0)) / 3600 + 0.3; out["estimate_hours"] = est
+        RESX1.mkdir(parents=True, exist_ok=True); json.dump(out, open(RESX1 / "b4_preflight.json", "w"), indent=1, default=str)
+        status(f"B4 preflight (no real-data fit): PAD parity B0 {b0:.6f} / B1 {b1:.6f} (acc {a1:.6f}); HAM split: {which}; unittest {out['unittest']}; estimate {est:.2f} h (b4_preflight.json).")
+
+
+
+def b4_draws(groups, strata, draws=10000, seed=B4_SEED):
+    """The b4_head.paired_bacc resampling schedule (same rng calls), as per-draw group multiplicities, for any metric."""
+    groups = np.asarray(groups); strata = np.asarray(strata); _, first, idx = np.unique(groups, return_index=True, return_inverse=True)
+    pools = [np.flatnonzero(strata[first] == f) for f in np.unique(strata)]; n = idx.max() + 1; rng = np.random.default_rng(seed); W = np.zeros((draws, n), np.int32)
+    for i in range(draws):
+        sample = np.concatenate([pool[rng.integers(len(pool), size=len(pool))] for pool in pools]); W[i] = np.bincount(sample, minlength=n)
+    return idx, W
+
+
+def b4_boot(y, a, b, idx, W, K):
+    """Paired per-draw differences (a - b) in BACC (macro recall, missing-class draws undefined) and accuracy."""
+    n = idx.max() + 1; ct = np.zeros((n, K)); dr = np.zeros((n, K)); ca = np.zeros(n); da = np.zeros(n)
+    np.add.at(ct, (idx, y), 1); np.add.at(dr, (idx, y), (a == y).astype(float) - (b == y).astype(float)); np.add.at(ca, idx, 1); np.add.at(da, idx, (a == y).astype(float) - (b == y).astype(float))
+    den = W @ ct; ok = den.min(1) > 0; bacc = np.full(len(W), np.nan); bacc[ok] = np.mean((W[ok] @ dr) / den[ok], 1); acc = (W @ da) / (W @ ca)
+    return bacc, acc
+
+
+def b4_ci(pt, d, k=2):
+    d = d[np.isfinite(d)]; q = (0.0125, 0.9875) if k == 2 else (0.025, 0.975)
+    return {"value_pp": 100 * pt, "lo95_pp": 100 * float(np.quantile(d, 0.025)), "hi95_pp": 100 * float(np.quantile(d, 0.975)), "lo_adj_pp": 100 * float(np.quantile(d, q[0])),
+            "hi_adj_pp": 100 * float(np.quantile(d, q[1])), "p": X.p_two_sided(d), "n_usable": int(len(d)), "n_undefined": int(10000 - len(d))}
+
+
+def b4_fit_fold(BH, m, Btr, ytr, Bva, Bte, K, C):
+    """Exact final feature matrices of the fitted VF object (training-only transforms), and the four heads."""
+    f = lambda B: m.m.features(m._t(B)); Xtr, Xva, Xte = f(Btr), f(Bva), f(Bte); out = {"_ref_val": m.predict_proba(Bva), "_ref_test": m.predict_proba(Bte)}; info = {}
+    for arm in B4_ARMS:
+        h = BH.fit(Xtr, ytr, K, C, arm); out[f"{arm}|val_logits"] = h.logits(Xva); out[f"{arm}|test_logits"] = h.logits(Xte); info[arm] = {"iterations": h.iterations}
+        if arm == "ce": info["ce_prior"] = h.prior.tolist()
+    return out, info
+
+
+def b4_score():
+    gate("x1_b4_score", 2.0)
+    reg = R.ROOT / "docs/extensions/x1_followup/AMENDMENT_X1.md"
+    if "Addendum C" not in reg.read_text(): sys.exit("refused: B4 registration (Addendum C) not frozen")
+    with R.Lock():
+        import d7, vf as VFm
+        from scipy.special import softmax
+        BH = _b4_head(); ck = R.Checkpoints("x1_b4", root=PRIVX / "checkpoints"); rows, res = [], {}
+        mk = R.Marker(R.marker_key("x1_b4", "pad+ham", "all", "all", {"registration": R._sha(reg), "code": R._sha(B4DIR / "b4_head.py")}), root=PRIVX / "markers")
+        if mk.begin({"study": "x1_b4"}) == "resume": print("resuming an interrupted X1-B4 score", flush=True)
+        # PAD: five patient folds, saved (alpha, C), saved B1 tau per fold
+        P = b4_pad_data(); y, K = P["y"], 6; Bk = P["blocks"](); n = len(y); Z = {a: np.zeros((n, K)) for a in B4_ARMS}; dec = {}; prior_of = np.zeros((n, K)); tau_of = np.zeros(n); parity = []
+        for k, (tr, va, te) in enumerate(P["spl"]):
+            c = P["choices"][k]
+            def fn(c=c, tr=tr, va=va, te=te):
+                m = VFm.VF(c["alpha"], c["C"], True).fit([b[tr] for b in Bk], y[tr]); return b4_fit_fold(BH, m, [b[tr] for b in Bk], y[tr], [b[va] for b in Bk], [b[te] for b in Bk], K, c["C"])
+            meta = {"protocol": R.proto_hash(), "features": X.hash_arrays([b[np.r_[tr, va, te]] for b in Bk]), "split": X.hash_arrays(tr, va, te, y[np.r_[tr, va, te]], P["g"][np.r_[tr, va, te]]),
+                    "config": X.hash_arrays(json.loads(json.dumps({**c, "arms": list(B4_ARMS)}, sort_keys=True, default=str))), "fold_sha": P["sha"]}
+            arr, info = ck.run(("pad6", f"fold{k}", "all", "b4"), meta, fn)
+            dev = float(np.abs(arr["_ref_test"] - P["saved"][te]).max()); parity.append({"cohort": "pad", "fold": k, "refit_vs_saved_max_abs": dev,
+                                                                                         "ce_vs_blockprobe_test_max_abs": float(np.abs(softmax(arr["ce|test_logits"], 1) - arr["_ref_test"]).max())})
+            if dev >= 1e-8: status(f"B4 STOPPED: PAD fold {k} parity {dev:.2e} >= 1e-8"); sys.exit("B4 stopped: parity")
+            for a in B4_ARMS: Z[a][te] = arr[f"{a}|test_logits"]
+            prior_of[te] = np.bincount(y[tr], minlength=K) / len(tr); tau_of[te] = P["tau"][k]
+        fo = P["fo"]; res["pad"] = dict(y=y, Z=Z, prior=prior_of, tau=tau_of, groups=P["g"], strata=fo, classes=P["classes"], dup=P["dup"], saved=P["saved"])
+        # HAM: lesion-disjoint split (preflight), alpha / C frozen or grid once for CE, tau from CE validation (B1 rule)
+        df, sp, which, _ = b4_ham_split()
+        if sp is None: rows.append({"mark": "x", "cohort": "ham", "status": "stopped: no lesion-disjoint split"})
+        else:
+            import vfpd
+            yh = df.label.to_numpy(); Bh = vfpd.blocks("ham", "ham", list(df.image)); tr, va, te = sp["train"], sp["val"], sp["test"]
+            def fnh():
+                if which.startswith("their"): a_, c_, sc = 0.5, 10.0, None
+                else: a_, c_, sc = VFm.grid(lambda a, c: VFm.score("wf1", yh[va], VFm.VF(a, c, True).fit([b[tr] for b in Bh], yh[tr]).predict_proba([b[va] for b in Bh])))
+                m = VFm.VF(a_, c_, True).fit([b[tr] for b in Bh], yh[tr]); o, inf = b4_fit_fold(BH, m, [b[tr] for b in Bh], yh[tr], [b[va] for b in Bh], [b[te] for b in Bh], 7, c_)
+                inf.update({"alpha": a_, "C": c_, "grid": sc}); return o, inf
+            meta = {"protocol": R.proto_hash(), "features": X.hash_arrays([b[np.r_[tr, va, te]] for b in Bh]), "split": X.hash_arrays(tr, va, te, yh[np.r_[tr, va, te]]), "config": X.hash_arrays([which, list(B4_ARMS)])}
+            arr, info = ck.run(("ham7", which.split()[0], "all", "b4"), meta, fnh)
+            prior = np.bincount(yh[tr], minlength=7) / len(tr); zv = arr["ce|val_logits"]; base = np.mean(zv.argmax(1) == yh[va]); cand = []
+            for t_ in (0.0, 0.5, 1.0):                                                 # b4_head.b1_tau rule on the CE validation logits
+                okk = np.argmax(zv - t_ * np.log(prior), 1) == yh[va]
+                if okk.mean() >= base - 0.010 - 1e-12: cand.append((np.mean(np.bincount(yh[va], weights=okk, minlength=7) / np.bincount(yh[va], minlength=7)), -t_))
+            tau_h = -max(cand)[1]; parity.append({"cohort": "ham", "split": which, "alpha": info.get("alpha"), "C": info.get("C"), "tau": tau_h,
+                                                  "ce_vs_blockprobe_test_max_abs": float(np.abs(softmax(arr["ce|test_logits"], 1) - arr["_ref_test"]).max())})
+            classes_h = [str(i) for i in range(7)]
+            res["ham"] = dict(y=yh[te], Z={a: arr[f"{a}|test_logits"] for a in B4_ARMS}, prior=np.tile(prior, (len(te), 1)), tau=np.full(len(te), tau_h), groups=df.lesion_id.to_numpy()[te].astype(str),
+                              strata=np.zeros(len(te), int), classes=classes_h, dup=None, saved=None)
+        save = {}
+        for coh, r in res.items():
+            for a, z in r["Z"].items(): save[f"{coh}|{a}"] = z
+            save[f"{coh}|y"] = r["y"]; save[f"{coh}|tau"] = r["tau"]; save[f"{coh}|prior"] = r["prior"]
+        np.savez_compressed(PRIVX / "preds_b4.npz", **save); json.dump(parity, open(PRIVX / "b4_parity.json", "w"), indent=1)
+        rows += b4_rows(res, parity); pd.DataFrame(rows).to_csv(RESX1 / "b4_results.csv", index=False); json.dump(parity, open(RESX1 / "b4_parity.json", "w"), indent=1)
+        mk.finish({"study": "x1_b4", "rows": len(rows), "units_reused": len(ck.reused), "units_computed": len(ck.computed)})
+        status(f"X1-B4 scored (x): {len(rows)} rows (b4_results.csv, b4_parity.json).")
+
+
+def b4_rows(res, parity):
+    from scipy.special import softmax, log_softmax
+    rows = []; prim = {}
+    for coh, r in res.items():
+        y, Zs, K = r["y"], r["Z"], len(r["classes"]); lp = np.log(r["prior"]); idx, W = b4_draws(r["groups"], r["strata"])
+        D = {}
+        for a, z in Zs.items(): D[f"{a}|raw"] = z.argmax(1); D[f"{a}|tau"] = np.argmax(z - r["tau"][:, None] * lp, 1)
+        base = {"mark": "x", "study": "x1_b4", "cohort": coh}
+        for key, pr in D.items():
+            rows.append({**base, "kind": "decision metrics", "arm": key, **X.mc_metrics(y, pr, r["classes"], g=r["groups"], ref=D["ce|raw"])})
+            rows[-1]["worst_recall"] = float(np.nanmin([rows[-1][f"recall_{c}"] for c in r["classes"]]))
+        for a, z in Zs.items(): rows.append({**base, "kind": "raw probability metrics (not the shifted decisions)", "arm": a, **X.prob_metrics(y, softmax(z, 1), r["classes"])})
+        pairs = [("b4|tau", "ce|tau", "primary (k = 2: PAD, HAM)"), ("b4|raw", "ce|raw", "descriptive (raw B4 vs B0)"), ("uniform|tau", "ce|tau", "descriptive control"),
+                 ("sqrt_weight|tau", "ce|tau", "descriptive control"), ("b4|tau", "uniform|tau", "descriptive control"), ("b4|tau", "ce|raw", "descriptive (vs B0)")]
+        for a, b, fam in pairs:
+            bb, aa = b4_boot(y, D[a], D[b], idx, W, K); ptb = X.mc_metrics(y, D[a], r["classes"])["bacc"] - X.mc_metrics(y, D[b], r["classes"])["bacc"]; pta = float((D[a] == y).mean() - (D[b] == y).mean())
+            rows.append({**base, "kind": "paired contrast", "family": fam, "contrast": f"{a} - {b}", "metric": "bacc", **b4_ci(ptb, bb, 2 if fam.startswith("primary") else 1)})
+            rows.append({**base, "kind": "paired contrast", "family": "descriptive", "contrast": f"{a} - {b}", "metric": "accuracy", **b4_ci(pta, aa, 1)})
+            if fam.startswith("primary"):
+                BH = _b4_head(); ref = BH.paired_bacc(y, D[a].astype(int), D[b].astype(int), r["groups"], K, strata=r["strata"])
+                assert abs(ref[0] - ptb) < 1e-12 and np.allclose(ref[1], bb, equal_nan=True), "b4_boot != b4_head.paired_bacc"
+                prim[coh] = rows[-2]
+        if r.get("dup") is not None:                                                   # PAD without the 32 byte-identical images (no refit)
+            m = ~r["dup"]
+            for key in ("ce|raw", "ce|tau", "b4|tau", "b4|raw"): rows.append({**base, "kind": "decision metrics excluding 32 byte-identical images", "arm": key, **X.mc_metrics(y[m], D[key][m], r["classes"])})
+    # consistent-benefit rule (brief §4), descriptive
+    def g(coh, arm, met): return next(x[met] for x in rows if x.get("cohort") == coh and x.get("kind") == "decision metrics" and x.get("arm") == arm)
+    if all(c in res for c in ("pad", "ham")):
+        crit = {c: {"bacc_gain_vs_B1": g(c, "b4|tau", "bacc") - g(c, "ce|tau", "bacc"), "acc_loss_vs_B0_le_1pp": g(c, "b4|tau", "accuracy") >= g(c, "ce|raw", "accuracy") - 0.01,
+                    "macro_f1_ge_B1": g(c, "b4|tau", "macro_f1") >= g(c, "ce|tau", "macro_f1"), "primary_ci_excludes_0": bool(prim[c]["lo_adj_pp"] > 0 or prim[c]["hi_adj_pp"] < 0)} for c in ("pad", "ham")}
+        rows.append({"mark": "x", "study": "x1_b4", "kind": "consistent-benefit rule", "detail": json.dumps(crit),
+                     "consistent_practical_benefit": all(v["bacc_gain_vs_B1"] > 0 and v["acc_loss_vs_B0_le_1pp"] and v["macro_f1_ge_B1"] for v in crit.values()),
+                     "evidence": "inconclusive" if not all(v["primary_ci_excludes_0"] for v in crit.values()) else "intervals exclude 0"})
+    rows.append({"mark": "x", "study": "x1_b4", "kind": "secondary robustness", "detail": "multiclass shortcut robustness untested (no paired multiclass clean / inside / outside cached views)"})
+    return rows
 
 if __name__ == "__main__":
     fn = globals().get(CMD)
