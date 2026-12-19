@@ -296,3 +296,15 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
   - **No A8-P3 or P4 test score exists**: no a8_p3 or p4 marker, choices or results file was ever written. No P1 score is affected.
   - **Recovery plan:** let the GPU lane finish (P4-BCN-extract, P4.3-masked-extract). Then resume the GPU lane first through lane_gpu.sh; its stale failure list is cleared by the normal resume. Confirm A8-HAM-extract is pending or running, then resume the CPU lane through lane_cpu.sh. Completed stages are never rerun.
 - 2026-12-19 01:30 — A7-P3 regeneration check (regen.py a7_p3, 01:12–01:18, 1 thread, no fitting): a7_p3_results.csv and the private A7-P3 predictions were rebuilt identically from the verified checkpoints (max |Δ| 0.0; 84 units reused, 0 computed); rows in regeneration_check.csv.
+- 2026-12-19 02:12 — **Controlled scheduling restart of the GPU lane (author-approved; scheduling only).** It moves A8-HAM-extract ahead of the remaining P4-BCN-extract variants so that A8-P3 (CPU) runs alongside the BCN extraction (GPU).
+  - Not changed: every scientific setting, validation rule, safety check, the scoring order and the budget gate.
+  - No lane state was edited, no lock was bypassed and no completed stage will be rerun.
+  - **Stop:** at the V8FEATS_DONE boundary of p4b_square_inside (02:09:43 save, 02:09:44 stop). The scheduler (PID 181387) was stopped first, so no failure was recorded, then the extraction process and its DataLoader workers.
+  - **After the stop:** no extension process remained, no GPU compute process remained, and run.lock and run_gpu.lock were both free.
+  - **Kept and verified** (variant 1 of 5, p4b_square_inside):
+    - W features: 12,131 × 4 × 1,024, float16, finite, keys equal to the registered name list in order.
+    - Masked and ring lesion features: 12,131 × 2,048 each, finite, rows equal to the name list, columns equal to PAD's.
+    - No partial or temporary file exists for the other 4 variants. p4_extract skips completed files and recomputes the other 4.
+  - **Lost work:** under 1 min of the square-outside W pass.
+  - **Records kept:** /workspace/logs/ext_lane_gpu.until_restart_0209.log and the extension's lanes/history/*.until_restart_0209.json.
+  - **Next:** resume the GPU lane through lane_gpu.sh, whose normal resume clears its failure list. A8-HAM-extract is first in the registered order. Once it is confirmed running, resume the CPU lane through lane_cpu.sh.
