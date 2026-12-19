@@ -143,3 +143,62 @@ substitute is used.
 ## X1-P5 — B4 minority class: deferred
 
 Not run unless every study above is terminal, a genuinely new training hypothesis is documented and the budget allows.
+
+## Addendum A (2026-12-19 09:20 UTC, author-supplied donor data; appended before any A9 fit, render or score)
+
+The author supplied a donor dataset at 09:14. It is downloaded once, read-only, to `/workspace/data/x1_donors/mendeley_j5ywpd2p27_v2/`
+(zip sha256 `3516674e2527…`). Only its data are used; its code is not run. **X1-P2 (A9) is therefore unblocked and replaces "not run" above.**
+
+- **Donor source.** Hossain et al., "A skin lesion hair mask dataset with fine-grained annotations", Mendeley Data v2,
+  doi:10.17632/j5ywpd2p27.2, CC BY 4.0. It holds 500 CC0 ISIC 2018 dermoscopic images with manual binary hair masks.
+- **Donor lesion masks.** These come from the ISIC 2018 Task 1 ground truth already on this machine. A donor without one is excluded.
+- **Recipients.** BCN E2 (dermoscopic; modality-compatible) only.
+  - PAD (smartphone) is excluded: dermoscopic hair is not taken to represent PAD artifacts.
+  - HAM is excluded: its A1 / A3 / A4 heads exist only as saved am. 16 predictions (no verified refit path).
+- **Donor eligibility (no outcome or test information used).**
+  - Exclude: donor id among the BCN or HAM image ids, or in the ISIC 2019 metadata with a lesion id that BCN uses.
+  - Exclude: perceptual hash (64-bit pHash, 8 × 8 DCT) within Hamming 8 of any BCN image.
+  - Exclude: empty hair mask, or no lesion mask.
+  - Patient overlap cannot be verified (no patient identifiers); it is not claimed.
+- **Instance.**
+  1. Donor image and masks are resized to a 224 grid, with nearest-neighbour masks.
+  2. Hair pixels within 2 px (224 grid) of the donor lesion are removed, so no donor lesion tissue is transferred.
+  3. Candidate windows are every 27 × 27 window (the disc's box) that does not intersect the dilated donor lesion.
+  4. The instance is the window with the most hair pixels, ties → smallest (y, x).
+  5. The donor is eligible if that window's hair fraction is ≥ 0.10.
+  6. The transferred pixels are exactly the instance's hair pixels: opacity 1, no blending, no rotation or scaling beyond the 224 → native
+     window resize. The donor window's native RGB is resized (bilinear) and the mask (nearest) to the recipient's native window.
+- **Placement.**
+  - The instance window is centred on the registered disc centre for inside and for outside: the same instance, size, orientation and
+    pixel count, translated only.
+  - Required on the 224 grid: inside ≥ 0.95 of the instance hair pixels in the recipient lesion mask; outside ≤ 0.02.
+  - **Donor assignment:** eligible donors are ordered by sha1(recipient id + donor id). The recipient gets the first donor meeting both
+    position requirements.
+  - A recipient with none is excluded and reported. Coverage < 50 % of BCN disc-present test rows stops A9.
+- **Variants on the disc-present reversed-test rows.**
+  - real hair inside / outside;
+  - matched neutral paste inside / outside (the same instance pixels in MEAN_RGB);
+  - clean (existing);
+  - the registered disc (existing synthetic baseline);
+  - no-change check: rendering with an empty instance must equal the source bitwise (pixel audit; 0 changed pixels outside the
+    instance for all renders).
+  Ineligible present rows are dropped from the reversed test for every arm and variant.
+- **Arms.**
+  - A1, A3, A4, A7: refit at 6 threads, reproduction < 1e-9.
+  - T1–T4: refit at 4 threads, reproduction < 1e-9.
+  - The lesion views use the original masks. Features follow the P4 path (pdfeat W, v8feats lesion).
+- **Primary exploratory family (k = 8):** for every arm, worst-position reversed real-hair AUROC, and arm − A1 for A3, A4, A7, and T2 − T1,
+  T3 − T1, T4 − T2, T4 − A4 (worst position, real hair).
+- **Descriptive:**
+  - inside / outside AUROC, BACC, sensitivity, specificity;
+  - outside − inside interaction;
+  - hair − neutral paste;
+  - hair − registered disc;
+  - clean → hair shifts and flips by class.
+- **Donor clustering.**
+  - Intervals are lesion-grouped (registered).
+  - In addition, for the shift / flip metrics, a donor-cluster bootstrap (10,000 draws, seed 20261215, donors resampled).
+  - For the primary contrasts, a donor-block check: recomputed with each of 10 donor blocks (sha1(donor id) mod 10) removed; the range is
+    reported.
+  - Recipients per donor are reported.
+- Natural-hair analyses (if any) are kept separate from this controlled transplantation.
