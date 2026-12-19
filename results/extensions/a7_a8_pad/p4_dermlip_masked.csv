@@ -1,0 +1,49 @@
+mark,experiment,dataset,arm,position,metric,value,grid,status,failed,erased,variant,lo95,hi95,p
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe,inside,selection,0.3,0 of 5 failed; guard not fired,ok,{},False,,,,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe + within-class LEACE,inside,selection,10.0,0 of 5 failed; guard not fired,ok,{},True,,,,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe,outside,selection,1.0,0 of 5 failed; guard not fired,ok,{},False,,,,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe + within-class LEACE,outside,selection,3.0,0 of 5 failed; guard not fired,ok,{},True,,,,
+*,P4.3 DermLIP masked-only,pad,masked-only probe,inside,selection,1.0,0 of 5 failed; guard not fired,ok,{},False,,,,
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE,inside,selection,30.0,0 of 5 failed; guard not fired,ok,{},True,,,,
+*,P4.3 DermLIP masked-only,pad,masked-only probe,outside,selection,1.0,0 of 5 failed; guard not fired,ok,{},False,,,,
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE,outside,selection,1.0,0 of 5 failed; guard not fired,ok,{},True,,,,
+*,P4.3 DermLIP masked-only,pad,official probe,inside,auroc,0.5070958681351172,,,,,reversed,0.43498065015479875,0.578514828830989,
+*,P4.3 DermLIP masked-only,pad,official probe,inside,auroc,0.8299578682829477,,,,,clean,0.7809459758166655,0.8751233807699325,
+*,P4.3 DermLIP masked-only,pad,official probe,outside,auroc,0.5924680316357455,,,,,reversed,0.5227022719109196,0.6610883026878092,
+*,P4.3 DermLIP masked-only,pad,official probe,outside,auroc,0.8404168822529381,,,,,clean,0.7921494747995501,0.884942182223932,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe,inside,auroc,0.35834134082341634,,,,,reversed,0.2929400401374769,0.42522815128895547,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe,inside,auroc,0.8351319387981373,,,,,clean,0.78401266183015,0.8801631405869464,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe + within-class LEACE,inside,auroc,0.7449922388942272,,,,,reversed,0.6814851330184907,0.8032154002538127,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe + within-class LEACE,inside,auroc,0.8369059058319166,,,,,clean,0.7873161632169756,0.8815951050463157,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe,outside,auroc,0.5514450439795994,,,,,reversed,0.480301498408832,0.6215104876436024,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe,outside,auroc,0.8533890161874492,,,,,clean,0.8058105089239063,0.8961749867777827,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe + within-class LEACE,outside,auroc,0.812329070884766,,,,,reversed,0.7567686235987878,0.8623235387779434,
+*,P4.3 DermLIP masked-only,pad,matched whole-image probe + within-class LEACE,outside,auroc,0.8718308818094463,,,,,clean,0.8265164777507786,0.9118454204081498,
+*,P4.3 DermLIP masked-only,pad,masked-only probe,inside,auroc,0.31413999556508243,,,,,reversed,0.25588476374156216,0.37547111630700586,
+*,P4.3 DermLIP masked-only,pad,masked-only probe,inside,auroc,0.8196836425456427,,,,,clean,0.7665919525960903,0.8673379457636331,
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE,inside,auroc,0.6660507058910489,,,,,reversed,0.5999848829295452,0.7286601969123098,
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE,inside,auroc,0.8163204967107694,,,,,clean,0.7645465467032119,0.8628672800515023,
+*,P4.3 DermLIP masked-only,pad,masked-only probe,outside,auroc,0.8393820681499002,,,,,reversed,0.7894174486190312,0.8839811980134055,
+*,P4.3 DermLIP masked-only,pad,masked-only probe,outside,auroc,0.8393820681499002,,,,,clean,0.7894174486190312,0.8839811980134055,
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE,outside,auroc,0.8406755857786976,,,,,reversed,0.790378164456774,0.8851504063288733,
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE,outside,auroc,0.8406755857786976,,,,,clean,0.790378164456774,0.8851504063288733,
+*,P4.3 DermLIP masked-only,pad,masked-only probe - official probe,inside,auroc difference,-0.19295587257003477,,,,,reversed,-0.24790719204711464,-0.135400390615788,0.00019998000199980003
+*,P4.3 DermLIP masked-only,pad,masked-only probe - official probe,inside,auroc difference,-0.010274225737304965,,,,,clean,-0.05646675502859711,0.03501561577235327,0.6515348465153484
+*,P4.3 DermLIP masked-only,pad,masked-only probe - official probe,outside,auroc difference,0.24691403651415478,,,,,reversed,0.1901217223786202,0.3038795193187028,0.00019998000199980003
+*,P4.3 DermLIP masked-only,pad,masked-only probe - official probe,outside,auroc difference,-0.001034814103037851,,,,,clean,-0.04051206744283925,0.03964357821462108,0.9475052494750525
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - official probe,inside,auroc difference,0.15895483775593167,,,,,reversed,0.09404901445160029,0.2219462484477795,0.00019998000199980003
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - official probe,inside,auroc difference,-0.013637371572178258,,,,,clean,-0.06372539339964134,0.03461261530973745,0.5897410258974103
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - official probe,outside,auroc difference,0.24820755414295215,,,,,reversed,0.19087059081940255,0.3057754238082413,0.00019998000199980003
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - official probe,outside,auroc difference,0.00025870352575951827,,,,,clean,-0.040843779716318106,0.04223266107002375,0.9949005099490051
+*,P4.3 DermLIP masked-only,pad,masked-only probe - matched whole-image probe,inside,auroc difference,-0.04420134525833391,,,,,reversed,-0.08825665906857011,0.000790029735129578,0.05419458054194581
+*,P4.3 DermLIP masked-only,pad,masked-only probe - matched whole-image probe,inside,auroc difference,-0.015448296252494553,,,,,clean,-0.05480114969473728,0.02508301940261632,0.44315568443155684
+*,P4.3 DermLIP masked-only,pad,masked-only probe - matched whole-image probe,outside,auroc difference,0.28793702417030087,,,,,reversed,0.23141433009665494,0.3457671828772418,0.00019998000199980003
+*,P4.3 DermLIP masked-only,pad,masked-only probe - matched whole-image probe,outside,auroc difference,-0.014006948037548983,,,,,clean,-0.05104037863697751,0.026025452273037725,0.46855314468553144
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE,inside,auroc difference,-0.0789415330031783,,,,,reversed,-0.1405852875537712,-0.017271217422989992,0.014598540145985401
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE,inside,auroc difference,-0.020585409121147147,,,,,clean,-0.07442520636092174,0.032085874059821974,0.44655534446555345
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE,outside,auroc difference,0.028346514893931585,,,,,reversed,-0.014921955624355004,0.07401405385970451,0.21397860213978603
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE,outside,auroc difference,-0.031155296030748736,,,,,clean,-0.07186724845430752,0.010017837908644637,0.1381861813818618
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - masked-only probe,inside,auroc difference,0.35191071032596644,,,,,reversed,0.3046401940451501,0.39934186423029455,0.00019998000199980003
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - masked-only probe,inside,auroc difference,-0.0033631458348732934,,,,,clean,-0.033902696184879205,0.027780940095957097,0.8351164883511649
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - masked-only probe,outside,auroc difference,0.0012935176287973693,,,,,reversed,-0.005459590128699471,0.008010202855101215,0.718928107189281
+*,P4.3 DermLIP masked-only,pad,masked-only probe + within-class LEACE - masked-only probe,outside,auroc difference,0.0012935176287973693,,,,,clean,-0.005459590128699471,0.008010202855101215,0.718928107189281
