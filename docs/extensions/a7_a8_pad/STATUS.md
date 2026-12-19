@@ -264,3 +264,13 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 01:08 — P4.3-masked-score skipped: dependency failed or skipped: P4-score
 - 2026-12-19 01:09 — report: results/extensions/a7_a8_pad/REPORT.md and 19 plot(s) rebuilt from the aggregate results.
 - 2026-12-19 01:12 — Reporting note (author's instruction; no rerun, no rescoring; p4_timing.json unchanged): the A7 timing wall times remain the result of record (masked 0.4225 s/image, masked + ring 0.1854 s/image, 96 PAD E5 images). The first (masked) run alone included the one-off PanDerm-L encoder load and first-call start-up. Loop-only measurements from the same runs, reported separately: 0.102 and 0.185 s/image. No end-to-end speed-up is claimed. Details: results/extensions/a7_a8_pad/p4_timing_note.md. P4-score, which would copy the timing into the P4 table, has not run (skipped at 01:07).
+- 2026-12-19 01:15 — A8 regeneration check (regen.py a8, 00:15–00:29, 1 thread, no fitting): a8_results.csv and both private A8 prediction files were rebuilt identically from the verified checkpoints (max |Δ| 0.0; 30 units reused, 0 computed). Rows are in regeneration_check.csv, pushed with the 00:36 aggregate commit 6498c6f. That diff was checked: aggregate rows only, no private data.
+- 2026-12-19 01:15 — A8-HAM-extract failure (01:06), diagnosed read-only. Nothing was changed, rerun or resumed; awaiting the author.
+  - Cause: the guard `stages._extract` reported "ham: render audit: 373 changed pixels outside the disc".
+  - Re-rendering the 600 audited HAM renders (300 originals × 2 positions) with the registered `P27.render` reproduces every saved file exactly (0 differing pixels).
+  - All 373 pixels lie in 13 renders, each exactly 1 px outside the audit footprint.
+  - The audit footprint (`disc_footprint`) computes the ellipse box as `x*W/224`; the renderer computes `x*(W/224)`. On 600 × 450 HAM images the floating-point difference occasionally moves the rasterised outline by one row or column. PAD passed the same audit (0 pixels).
+  - The renders are correct; the failure is in the audit's own arithmetic.
+  - Consequence: no HAM W features were extracted. A8-P3-dev, A8-P3-freeze and A8-P3-score were skipped, and so were P4-score, P4-BCN-score and P4.3-masked-score (registered order: P4-score needs A8-P3-score).
+  - The CPU lane finished at 01:09 (report rc 0, commit bd761ee). The GPU lane continues with its independent extractions (P4-extract, then P4-BCN-extract and P4.3-masked-extract if the budget gate allows); nothing will score them unless the author decides otherwise.
+  - No A8-P3 or P4 test score exists. This is a failure report, not a deviation: no arm, grid, flag, split, endpoint or validation was changed.
