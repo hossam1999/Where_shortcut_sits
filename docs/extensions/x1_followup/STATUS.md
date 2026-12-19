@@ -20,3 +20,4 @@
   - P1A was scored at 09:41 (exploratory). Primary A4 − A3 on worst-position reversed square AUROC: PAD +0.123 (adj. 97.5 % CI 0.092–0.157), BCN +0.191 (0.165–0.222).
 - 2026-12-19 09:57 UTC — Correction (appended): the implementation-notes heading in AMENDMENT_X1 says "~10:05 UTC"; the notes were committed at 09:54 UTC (654117b). Their content is unchanged.
 - 2026-12-19 10:41 UTC — FREEZE x1_p1b: choices_p1b.json (validation only) committed before any P1B test prediction (sha1 6e5b50f1853cbd7f851e47dadc1cbca3d0bc84fc).
+- 2026-12-19 11:02 UTC — X1-P1B scored (x): 732 rows (results/extensions/x1_followup/p1b_mechanism.csv); units computed 36, reused 0.
