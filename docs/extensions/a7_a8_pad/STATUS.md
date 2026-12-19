@@ -263,3 +263,4 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 01:07 — P4-BCN-score skipped: dependency failed or skipped: P4-score
 - 2026-12-19 01:08 — P4.3-masked-score skipped: dependency failed or skipped: P4-score
 - 2026-12-19 01:09 — report: results/extensions/a7_a8_pad/REPORT.md and 19 plot(s) rebuilt from the aggregate results.
+- 2026-12-19 01:12 — Reporting note (author's instruction; no rerun, no rescoring; p4_timing.json unchanged): the A7 timing wall times remain the result of record (masked 0.4225 s/image, masked + ring 0.1854 s/image, 96 PAD E5 images). The first (masked) run alone included the one-off PanDerm-L encoder load and first-call start-up. Loop-only measurements from the same runs, reported separately: 0.102 and 0.185 s/image. No end-to-end speed-up is claimed. Details: results/extensions/a7_a8_pad/p4_timing_note.md. P4-score, which would copy the timing into the P4 table, has not run (skipped at 01:07).
