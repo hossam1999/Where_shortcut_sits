@@ -156,7 +156,7 @@
  {
   "id": "A8-HAM-extract",
   "experiment": "HAM renders + W features for 5,803 training originals without a disc (GPU)",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "gpu",
   "dependency": "P1 / P2 secured",
   "needs": "A8-score, P4-timing",
@@ -167,7 +167,7 @@
  {
   "id": "A8-P3-dev",
   "experiment": "A8 HAM / CBDebug development",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "cpu",
   "dependency": "A8-HAM-extract",
   "needs": "A8-HAM-extract, A7-P3-score",
@@ -178,7 +178,7 @@
  {
   "id": "A8-P3-freeze",
   "experiment": "freeze A8 P3 choices",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "cpu",
   "dependency": "A8-P3-dev",
   "needs": "A8-P3-dev",
@@ -189,7 +189,7 @@
  {
   "id": "A8-P3-score",
   "experiment": "A8 HAM / CBDebug one-time score (descriptive)",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "cpu",
   "dependency": "A8-P3-freeze; A7-P3-score (references)",
   "needs": "A8-P3-freeze, A7-P3-score",
@@ -200,7 +200,7 @@
  {
   "id": "P4-extract",
   "experiment": "P4.1 / P4.2 PAD E5 square / neutral-disc / no-change renders (on the fly) + W and lesion features; DermLIP features of the PAD extension renders; A7 timing (GPU)",
-  "status": "running",
+  "status": "completed",
   "lane": "gpu",
   "dependency": "A8-score (P1 / P2 secured); A8-PAD-extract",
   "needs": "A8-score, P4-timing",
@@ -211,7 +211,7 @@
  {
   "id": "P4-score",
   "experiment": "P4.1-P4.4 on PAD E5: frozen-head stress tests, occlusion / identity controls, DermLIP transfer, artifact-label sensitivity, A7 timing (P4.3 / P4.4 reselections on validation only, frozen and pushed as choices_p4_pad.json before any P4 held-out evaluation; checkpointed units)",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "cpu",
   "dependency": "P4-extract; A7-score; A8-score",
   "needs": "P4-extract, P4-timing, A8-P3-score",
@@ -222,7 +222,7 @@
  {
   "id": "P4-BCN-extract",
   "experiment": "P4.1 / P4.2 on BCN E2: all 12,131 feasible images (label-free superset of the disc-present test images) x (square, neutral) x 2 positions + no-change, W + lesion features (GPU)",
-  "status": "pending",
+  "status": "completed",
   "lane": "gpu",
   "dependency": "P4-score (PAD first); budget margin",
   "needs": "A8-score, P4-timing",
@@ -233,7 +233,7 @@
  {
   "id": "P4-BCN-score",
   "experiment": "P4.1 / P4.2 on BCN E2 with the frozen A1 / A4 / A7 / T1-T4 heads (5 splits)",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "cpu",
   "dependency": "P4-BCN-extract",
   "needs": "P4-BCN-extract, P4-score",
@@ -244,7 +244,7 @@
  {
   "id": "P4.3-masked-extract",
   "experiment": "DermLIP PanDerm-B masked-view features, PAD E5 clean + inside + outside images (GPU)",
-  "status": "pending",
+  "status": "completed",
   "lane": "gpu",
   "dependency": "P4-score; budget margin",
   "needs": "A8-score, P4-timing",
@@ -255,7 +255,7 @@
  {
   "id": "P4.3-masked-score",
   "experiment": "DermLIP masked-only arms (with / without within-class LEACE) beside the official and matched whole-image probes (selection frozen as choices_p4_dlm.json before scoring; checkpointed units)",
-  "status": "failed or skipped (see STATUS)",
+  "status": "completed",
   "lane": "cpu",
   "dependency": "P4.3-masked-extract",
   "needs": "P4.3-masked-extract, P4-score",

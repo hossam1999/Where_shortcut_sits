@@ -372,3 +372,4 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 07:52 — FREEZE p4_dlm: choices_p4_dlm.json committed before any p4_dlm test evaluation (sha1 dc6356f03d2f33c42096a9b647eda244dadfff0d).
 - 2026-12-19 07:52 — p4_dlm validation reproduction: 8 / 8 frozen validation values reproduced exactly by the scoring refits (max |diff| 0.0; results/extensions/a7_a8_pad/p4_dlm_val_reproduction.csv).
 - 2026-12-19 07:52 — P4.3 masked-only DermLIP scored (*): 48 rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv; checkpoint units reused 0, computed 8.
+- 2026-12-19 07:54 — report: results/extensions/a7_a8_pad/REPORT.md and 24 plot(s) rebuilt from the aggregate results.

@@ -1469,7 +1469,688 @@ Rows marked * are A73 am. 17 extension rows (no confirmatory win, fresh-test or 
 
 ## a8_p3
 
-not scored yet
+
+### Arms
+
+| mark | dataset | arm | position | test | auroc | auroc_lo95 | auroc_hi95 | bacc | sensitivity | specificity |
+|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T0 | inside | reversed | 0.7332 | 0.7032 | 0.7623 | 0.6391 | 0.5017 | 0.7765 |
+| * | ham | T0 | inside | clean | 0.9487 | 0.9363 | 0.9604 | 0.7178 | 0.4467 | 0.9889 |
+| * | ham | T0 | outside | reversed | 0.8104 | 0.7858 | 0.8342 | 0.6714 | 0.4742 | 0.8686 |
+| * | ham | T0 | outside | clean | 0.9487 | 0.9363 | 0.9604 | 0.7178 | 0.4467 | 0.9889 |
+| * | ham | T1 | inside | reversed | 0.9574 | 0.9463 | 0.9675 | 0.8606 | 0.7698 | 0.9514 |
+| * | ham | T1 | inside | clean | 0.9592 | 0.9485 | 0.9690 | 0.8683 | 0.7801 | 0.9565 |
+| * | ham | T1 | outside | reversed | 0.9591 | 0.9487 | 0.9689 | 0.8644 | 0.7801 | 0.9488 |
+| * | ham | T1 | outside | clean | 0.9592 | 0.9485 | 0.9690 | 0.8683 | 0.7801 | 0.9565 |
+| * | ham | T2 | inside | reversed | 0.9575 | 0.9465 | 0.9675 | 0.8619 | 0.7732 | 0.9505 |
+| * | ham | T2 | inside | clean | 0.9590 | 0.9482 | 0.9689 | 0.8691 | 0.7835 | 0.9548 |
+| * | ham | T2 | outside | reversed | 0.9590 | 0.9484 | 0.9689 | 0.8670 | 0.7835 | 0.9505 |
+| * | ham | T2 | outside | clean | 0.9590 | 0.9482 | 0.9689 | 0.8691 | 0.7835 | 0.9548 |
+| * | ham | T3 | inside | reversed | 0.9614 | 0.9510 | 0.9711 | 0.8545 | 0.7491 | 0.9599 |
+| * | ham | T3 | inside | clean | 0.9616 | 0.9511 | 0.9712 | 0.8562 | 0.7560 | 0.9565 |
+| * | ham | T3 | outside | reversed | 0.9612 | 0.9508 | 0.9709 | 0.8545 | 0.7560 | 0.9531 |
+| * | ham | T3 | outside | clean | 0.9616 | 0.9511 | 0.9712 | 0.8562 | 0.7560 | 0.9565 |
+| * | ham | T4 | inside | reversed | 0.9612 | 0.9507 | 0.9709 | 0.8541 | 0.7491 | 0.9590 |
+| * | ham | T4 | inside | clean | 0.9615 | 0.9511 | 0.9711 | 0.8562 | 0.7560 | 0.9565 |
+| * | ham | T4 | outside | reversed | 0.9613 | 0.9509 | 0.9709 | 0.8541 | 0.7560 | 0.9522 |
+| * | ham | T4 | outside | clean | 0.9615 | 0.9511 | 0.9711 | 0.8562 | 0.7560 | 0.9565 |
+| * | ham | ref:A0 | inside | reversed | 0.4760 | 0.4416 | 0.5104 | 0.4228 | 0.1340 | 0.7116 |
+| * | ham | ref:A0 | inside | clean | 0.9118 | 0.8946 | 0.9274 | 0.5189 | 0.0412 | 0.9966 |
+| * | ham | ref:A0 | outside | reversed | 0.7570 | 0.7294 | 0.7834 | 0.6046 | 0.3883 | 0.8208 |
+| * | ham | ref:A0 | outside | clean | 0.9329 | 0.9181 | 0.9469 | 0.6753 | 0.3643 | 0.9863 |
+| * | ham | ref:A1 | inside | reversed | 0.6545 | 0.6227 | 0.6857 | 0.5493 | 0.3333 | 0.7654 |
+| * | ham | ref:A1 | inside | clean | 0.9425 | 0.9289 | 0.9551 | 0.6323 | 0.2715 | 0.9932 |
+| * | ham | ref:A1 | outside | reversed | 0.9513 | 0.9389 | 0.9627 | 0.8476 | 0.7354 | 0.9599 |
+| * | ham | ref:A1 | outside | clean | 0.9513 | 0.9389 | 0.9627 | 0.8476 | 0.7354 | 0.9599 |
+| * | ham | ref:A4 | inside | reversed | 0.8127 | 0.7896 | 0.8351 | 0.6470 | 0.4399 | 0.8541 |
+| * | ham | ref:A4 | inside | clean | 0.9421 | 0.9284 | 0.9548 | 0.6895 | 0.3918 | 0.9872 |
+| * | ham | ref:A4 | outside | reversed | 0.8875 | 0.8694 | 0.9047 | 0.7486 | 0.5979 | 0.8993 |
+| * | ham | ref:A4 | outside | clean | 0.9515 | 0.9396 | 0.9624 | 0.7754 | 0.5739 | 0.9770 |
+| * | ham | ref:A6 | inside | reversed | 0.8122 | 0.7894 | 0.8346 | 0.6530 | 0.4536 | 0.8524 |
+| * | ham | ref:A6 | inside | clean | 0.9411 | 0.9273 | 0.9539 | 0.6890 | 0.3883 | 0.9898 |
+| * | ham | ref:A6 | outside | reversed | 0.9126 | 0.8968 | 0.9277 | 0.7804 | 0.6495 | 0.9113 |
+| * | ham | ref:A6 | outside | clean | 0.9514 | 0.9397 | 0.9622 | 0.7931 | 0.6186 | 0.9676 |
+| * | ham | ref:A7 | inside | reversed | 0.7957 | 0.7716 | 0.8196 | 0.6419 | 0.4502 | 0.8336 |
+| * | ham | ref:A7 | inside | clean | 0.9264 | 0.9099 | 0.9415 | 0.6895 | 0.3918 | 0.9872 |
+| * | ham | ref:A7 | outside | reversed | 0.9513 | 0.9389 | 0.9626 | 0.8412 | 0.7216 | 0.9608 |
+| * | ham | ref:A7 | outside | clean | 0.9513 | 0.9389 | 0.9626 | 0.8412 | 0.7216 | 0.9608 |
+| * | cbd | T0 | inside | reversed | 0.1193 | 0.1064 | 0.1330 | 0.2316 | 0.0361 | 0.4270 |
+| * | cbd | T0 | inside | clean | 0.3929 | 0.3677 | 0.4177 | 0.4844 | 0.0033 | 0.9654 |
+| * | cbd | T0 | outside | reversed | 0.1285 | 0.1151 | 0.1426 | 0.2490 | 0.0263 | 0.4718 |
+| * | cbd | T0 | outside | clean | 0.3929 | 0.3677 | 0.4177 | 0.4844 | 0.0033 | 0.9654 |
+| * | cbd | T1 | inside | reversed | 0.4270 | 0.4014 | 0.4529 | 0.4579 | 0.1838 | 0.7319 |
+| * | cbd | T1 | inside | clean | 0.4559 | 0.4308 | 0.4815 | 0.4693 | 0.1887 | 0.7499 |
+| * | cbd | T1 | outside | reversed | 0.4519 | 0.4265 | 0.4775 | 0.4680 | 0.1887 | 0.7472 |
+| * | cbd | T1 | outside | clean | 0.4559 | 0.4308 | 0.4815 | 0.4693 | 0.1887 | 0.7499 |
+| * | cbd | T2 | inside | reversed | 0.6852 | 0.6623 | 0.7076 | 0.5631 | 0.2397 | 0.8864 |
+| * | cbd | T2 | inside | clean | 0.6872 | 0.6649 | 0.7088 | 0.5605 | 0.2463 | 0.8747 |
+| * | cbd | T2 | outside | reversed | 0.6749 | 0.6523 | 0.6968 | 0.5549 | 0.2446 | 0.8653 |
+| * | cbd | T2 | outside | clean | 0.6872 | 0.6649 | 0.7088 | 0.5605 | 0.2463 | 0.8747 |
+| * | cbd | T3 | inside | reversed | 0.4373 | 0.4121 | 0.4630 | 0.4643 | 0.1855 | 0.7431 |
+| * | cbd | T3 | inside | clean | 0.4535 | 0.4281 | 0.4790 | 0.4709 | 0.1838 | 0.7579 |
+| * | cbd | T3 | outside | reversed | 0.4540 | 0.4286 | 0.4796 | 0.4717 | 0.1854 | 0.7579 |
+| * | cbd | T3 | outside | clean | 0.4535 | 0.4281 | 0.4790 | 0.4709 | 0.1838 | 0.7579 |
+| * | cbd | T4 | inside | reversed | 0.6819 | 0.6589 | 0.7044 | 0.5418 | 0.1901 | 0.8935 |
+| * | cbd | T4 | inside | clean | 0.6854 | 0.6629 | 0.7075 | 0.5406 | 0.1950 | 0.8863 |
+| * | cbd | T4 | outside | reversed | 0.6799 | 0.6571 | 0.7020 | 0.5391 | 0.1950 | 0.8832 |
+| * | cbd | T4 | outside | clean | 0.6854 | 0.6629 | 0.7075 | 0.5406 | 0.1950 | 0.8863 |
+| * | cbd | ref:A0 | inside | reversed | 0.1025 | 0.0907 | 0.1153 | 0.2132 | 0.0362 | 0.3902 |
+| * | cbd | ref:A0 | inside | clean | 0.3625 | 0.3394 | 0.3862 | 0.4867 | 0.0066 | 0.9668 |
+| * | cbd | ref:A0 | outside | reversed | 0.1187 | 0.1056 | 0.1327 | 0.2468 | 0.0410 | 0.4526 |
+| * | cbd | ref:A0 | outside | clean | 0.3788 | 0.3556 | 0.4025 | 0.4808 | 0.0065 | 0.9551 |
+| * | cbd | ref:A1 | inside | reversed | 0.1148 | 0.0997 | 0.1307 | 0.3127 | 0.0410 | 0.5845 |
+| * | cbd | ref:A1 | inside | clean | 0.6416 | 0.6163 | 0.6660 | 0.5000 | 0.0000 | 1.0000 |
+| * | cbd | ref:A1 | outside | reversed | 0.5439 | 0.5183 | 0.5695 | 0.4963 | 0.0608 | 0.9318 |
+| * | cbd | ref:A1 | outside | clean | 0.5439 | 0.5183 | 0.5695 | 0.4963 | 0.0608 | 0.9318 |
+| * | cbd | ref:A4 | inside | reversed | 0.4044 | 0.3828 | 0.4256 | 0.3878 | 0.1034 | 0.6721 |
+| * | cbd | ref:A4 | inside | clean | 0.6653 | 0.6429 | 0.6873 | 0.5081 | 0.0853 | 0.9309 |
+| * | cbd | ref:A4 | outside | reversed | 0.4448 | 0.4228 | 0.4670 | 0.4163 | 0.1328 | 0.6999 |
+| * | cbd | ref:A4 | outside | clean | 0.6641 | 0.6418 | 0.6863 | 0.5139 | 0.1130 | 0.9147 |
+| * | cbd | ref:A5 | inside | reversed | 0.4265 | 0.4049 | 0.4480 | 0.3950 | 0.1215 | 0.6686 |
+| * | cbd | ref:A5 | inside | clean | 0.6541 | 0.6315 | 0.6763 | 0.5095 | 0.1034 | 0.9156 |
+| * | cbd | ref:A5 | outside | reversed | 0.4366 | 0.4146 | 0.4583 | 0.4095 | 0.1377 | 0.6814 |
+| * | cbd | ref:A5 | outside | clean | 0.6560 | 0.6334 | 0.6780 | 0.5138 | 0.1197 | 0.9080 |
+| * | cbd | ref:A6 | inside | reversed | 0.6636 | 0.6427 | 0.6838 | 0.4851 | 0.0717 | 0.8985 |
+| * | cbd | ref:A6 | inside | clean | 0.7898 | 0.7714 | 0.8073 | 0.5228 | 0.0668 | 0.9788 |
+| * | cbd | ref:A6 | outside | reversed | 0.7593 | 0.7396 | 0.7785 | 0.5113 | 0.0636 | 0.9591 |
+| * | cbd | ref:A6 | outside | clean | 0.7760 | 0.7564 | 0.7950 | 0.5184 | 0.0619 | 0.9748 |
+| * | cbd | ref:A7 | inside | reversed | 0.5876 | 0.5649 | 0.6097 | 0.4887 | 0.1546 | 0.8228 |
+| * | cbd | ref:A7 | inside | clean | 0.7961 | 0.7766 | 0.8147 | 0.5602 | 0.1464 | 0.9740 |
+| * | cbd | ref:A7 | outside | reversed | 0.7987 | 0.7800 | 0.8167 | 0.5216 | 0.0657 | 0.9775 |
+| * | cbd | ref:A7 | outside | clean | 0.7987 | 0.7800 | 0.8167 | 0.5216 | 0.0657 | 0.9775 |
+
+### contrast
+
+| mark | dataset | arm | position | test | metric | primary | diff | lo | hi | lo95 | hi95 | p | auroc | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T3 - T1 | inside | reversed |  | False | 0.0040 | 0.0014 | 0.0069 | 0.0014 | 0.0069 | 0.0018 |  |  |
+| * | ham | T3 - T1 | inside | clean |  | False | 0.0024 | -0.0003 | 0.0052 | -0.0003 | 0.0052 | 0.0836 |  |  |
+| * | ham | T3 - T1 | outside | reversed |  | False | 0.0021 | -0.0006 | 0.0048 | -0.0006 | 0.0048 | 0.1274 |  |  |
+| * | ham | T3 - T1 | outside | clean |  | False | 0.0024 | -0.0003 | 0.0052 | -0.0003 | 0.0052 | 0.0836 |  |  |
+| * | ham | T4 - T2 | inside | reversed |  | False | 0.0037 | 0.0010 | 0.0065 | 0.0010 | 0.0065 | 0.0072 |  |  |
+| * | ham | T4 - T2 | inside | clean |  | False | 0.0025 | -0.0003 | 0.0054 | -0.0003 | 0.0054 | 0.0798 |  |  |
+| * | ham | T4 - T2 | outside | reversed |  | False | 0.0023 | -0.0005 | 0.0051 | -0.0005 | 0.0051 | 0.0976 |  |  |
+| * | ham | T4 - T2 | outside | clean |  | False | 0.0025 | -0.0003 | 0.0054 | -0.0003 | 0.0054 | 0.0798 |  |  |
+| * | ham | T4 - T3 | inside | reversed |  | False | -0.0002 | -0.0008 | 0.0003 | -0.0008 | 0.0003 | 0.4778 |  |  |
+| * | ham | T4 - T3 | inside | clean |  | False | -0.0001 | -0.0006 | 0.0005 | -0.0006 | 0.0005 | 0.8635 |  |  |
+| * | ham | T4 - T3 | outside | reversed |  | False | 0.0001 | -0.0004 | 0.0007 | -0.0004 | 0.0007 | 0.6621 |  |  |
+| * | ham | T4 - T3 | outside | clean |  | False | -0.0001 | -0.0006 | 0.0005 | -0.0006 | 0.0005 | 0.8635 |  |  |
+| * | ham | T2 - T1 | inside | reversed |  | False | 0.0001 | -0.0003 | 0.0006 | -0.0003 | 0.0006 | 0.6043 |  |  |
+| * | ham | T2 - T1 | inside | clean |  | False | -0.0002 | -0.0007 | 0.0003 | -0.0007 | 0.0003 | 0.5093 |  |  |
+| * | ham | T2 - T1 | outside | reversed |  | False | -0.0001 | -0.0006 | 0.0004 | -0.0006 | 0.0004 | 0.7271 |  |  |
+| * | ham | T2 - T1 | outside | clean |  | False | -0.0002 | -0.0007 | 0.0003 | -0.0007 | 0.0003 | 0.5093 |  |  |
+| * | ham | T1 - T0 | inside | reversed |  | False | 0.2242 | 0.1999 | 0.2496 | 0.1999 | 0.2496 | 0.0002 |  |  |
+| * | ham | T1 - T0 | inside | clean |  | False | 0.0105 | 0.0027 | 0.0189 | 0.0027 | 0.0189 | 0.0086 |  |  |
+| * | ham | T1 - T0 | outside | reversed |  | False | 0.1487 | 0.1298 | 0.1688 | 0.1298 | 0.1688 | 0.0002 |  |  |
+| * | ham | T1 - T0 | outside | clean |  | False | 0.0105 | 0.0027 | 0.0189 | 0.0027 | 0.0189 | 0.0086 |  |  |
+| * | ham | T0 - ref:A0 | inside | reversed |  | False | 0.2572 | 0.2363 | 0.2783 | 0.2363 | 0.2783 | 0.0002 |  |  |
+| * | ham | T0 - ref:A0 | inside | clean |  | False | 0.0369 | 0.0266 | 0.0478 | 0.0266 | 0.0478 | 0.0002 |  |  |
+| * | ham | T0 - ref:A0 | outside | reversed |  | False | 0.0534 | 0.0409 | 0.0658 | 0.0409 | 0.0658 | 0.0002 |  |  |
+| * | ham | T0 - ref:A0 | outside | clean |  | False | 0.0158 | 0.0085 | 0.0230 | 0.0085 | 0.0230 | 0.0002 |  |  |
+| * | ham | T0 - ref:A1 | inside | reversed |  | False | 0.0787 | 0.0606 | 0.0967 | 0.0606 | 0.0967 | 0.0002 |  |  |
+| * | ham | T0 - ref:A1 | inside | clean |  | False | 0.0062 | -0.0021 | 0.0148 | -0.0021 | 0.0148 | 0.1506 |  |  |
+| * | ham | T0 - ref:A1 | outside | reversed |  | False | -0.1409 | -0.1604 | -0.1226 | -0.1604 | -0.1226 | 0.0002 |  |  |
+| * | ham | T0 - ref:A1 | outside | clean |  | False | -0.0026 | -0.0107 | 0.0055 | -0.0107 | 0.0055 | 0.5225 |  |  |
+| * | ham | T0 - ref:A4 | inside | reversed |  | False | -0.0794 | -0.0963 | -0.0638 | -0.0963 | -0.0638 | 0.0002 |  |  |
+| * | ham | T0 - ref:A4 | inside | clean |  | False | 0.0066 | -0.0015 | 0.0150 | -0.0015 | 0.0150 | 0.1074 |  |  |
+| * | ham | T0 - ref:A4 | outside | reversed |  | False | -0.0771 | -0.0921 | -0.0629 | -0.0921 | -0.0629 | 0.0002 |  |  |
+| * | ham | T0 - ref:A4 | outside | clean |  | False | -0.0028 | -0.0115 | 0.0058 | -0.0115 | 0.0058 | 0.5331 |  |  |
+| * | ham | T0 - ref:A5 | inside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T0 - ref:A5 | inside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T0 - ref:A5 | outside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T0 - ref:A5 | outside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T0 - ref:A7 | inside | reversed |  | False | -0.0625 | -0.0835 | -0.0421 | -0.0835 | -0.0421 | 0.0002 |  |  |
+| * | ham | T0 - ref:A7 | inside | clean |  | False | 0.0223 | 0.0100 | 0.0351 | 0.0100 | 0.0351 | 0.0006 |  |  |
+| * | ham | T0 - ref:A7 | outside | reversed |  | False | -0.1409 | -0.1602 | -0.1226 | -0.1602 | -0.1226 | 0.0002 |  |  |
+| * | ham | T0 - ref:A7 | outside | clean |  | False | -0.0026 | -0.0106 | 0.0054 | -0.0106 | 0.0054 | 0.5135 |  |  |
+| * | ham | T1 - ref:A0 | inside | reversed |  | False | 0.4814 | 0.4491 | 0.5138 | 0.4491 | 0.5138 | 0.0002 |  |  |
+| * | ham | T1 - ref:A0 | inside | clean |  | False | 0.0474 | 0.0338 | 0.0618 | 0.0338 | 0.0618 | 0.0002 |  |  |
+| * | ham | T1 - ref:A0 | outside | reversed |  | False | 0.2021 | 0.1789 | 0.2262 | 0.1789 | 0.2262 | 0.0002 |  |  |
+| * | ham | T1 - ref:A0 | outside | clean |  | False | 0.0262 | 0.0145 | 0.0383 | 0.0145 | 0.0383 | 0.0002 |  |  |
+| * | ham | T1 - ref:A1 | inside | reversed |  | False | 0.3028 | 0.2755 | 0.3307 | 0.2755 | 0.3307 | 0.0002 |  |  |
+| * | ham | T1 - ref:A1 | inside | clean |  | False | 0.0167 | 0.0068 | 0.0270 | 0.0068 | 0.0270 | 0.0014 |  |  |
+| * | ham | T1 - ref:A1 | outside | reversed |  | False | 0.0078 | -0.0010 | 0.0168 | -0.0010 | 0.0168 | 0.0820 |  |  |
+| * | ham | T1 - ref:A1 | outside | clean |  | False | 0.0079 | -0.0011 | 0.0170 | -0.0011 | 0.0170 | 0.0898 |  |  |
+| * | ham | T1 - ref:A4 | inside | reversed |  | False | 0.1447 | 0.1271 | 0.1630 | 0.1271 | 0.1630 | 0.0002 |  |  |
+| * | ham | T1 - ref:A4 | inside | clean |  | False | 0.0171 | 0.0090 | 0.0257 | 0.0090 | 0.0257 | 0.0002 |  |  |
+| * | ham | T1 - ref:A4 | outside | reversed |  | False | 0.0716 | 0.0603 | 0.0838 | 0.0603 | 0.0838 | 0.0002 |  |  |
+| * | ham | T1 - ref:A4 | outside | clean |  | False | 0.0077 | 0.0018 | 0.0138 | 0.0018 | 0.0138 | 0.0084 |  |  |
+| * | ham | T1 - ref:A5 | inside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T1 - ref:A5 | inside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T1 - ref:A5 | outside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T1 - ref:A5 | outside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T1 - ref:A7 | inside | reversed |  | False | 0.1616 | 0.1410 | 0.1824 | 0.1410 | 0.1824 | 0.0002 |  |  |
+| * | ham | T1 - ref:A7 | inside | clean |  | False | 0.0327 | 0.0197 | 0.0464 | 0.0197 | 0.0464 | 0.0002 |  |  |
+| * | ham | T1 - ref:A7 | outside | reversed |  | False | 0.0079 | -0.0010 | 0.0169 | -0.0010 | 0.0169 | 0.0818 |  |  |
+| * | ham | T1 - ref:A7 | outside | clean |  | False | 0.0079 | -0.0011 | 0.0171 | -0.0011 | 0.0171 | 0.0852 |  |  |
+| * | ham | T2 - ref:A0 | inside | reversed |  | False | 0.4815 | 0.4492 | 0.5140 | 0.4492 | 0.5140 | 0.0002 |  |  |
+| * | ham | T2 - ref:A0 | inside | clean |  | False | 0.0472 | 0.0335 | 0.0616 | 0.0335 | 0.0616 | 0.0002 |  |  |
+| * | ham | T2 - ref:A0 | outside | reversed |  | False | 0.2020 | 0.1788 | 0.2262 | 0.1788 | 0.2262 | 0.0002 |  |  |
+| * | ham | T2 - ref:A0 | outside | clean |  | False | 0.0261 | 0.0142 | 0.0382 | 0.0142 | 0.0382 | 0.0002 |  |  |
+| * | ham | T2 - ref:A1 | inside | reversed |  | False | 0.3030 | 0.2755 | 0.3308 | 0.2755 | 0.3308 | 0.0002 |  |  |
+| * | ham | T2 - ref:A1 | inside | clean |  | False | 0.0165 | 0.0066 | 0.0268 | 0.0066 | 0.0268 | 0.0014 |  |  |
+| * | ham | T2 - ref:A1 | outside | reversed |  | False | 0.0077 | -0.0012 | 0.0167 | -0.0012 | 0.0167 | 0.0872 |  |  |
+| * | ham | T2 - ref:A1 | outside | clean |  | False | 0.0077 | -0.0015 | 0.0169 | -0.0015 | 0.0169 | 0.0972 |  |  |
+| * | ham | T2 - ref:A4 | inside | reversed |  | False | 0.1448 | 0.1273 | 0.1632 | 0.1273 | 0.1632 | 0.0002 |  |  |
+| * | ham | T2 - ref:A4 | inside | clean |  | False | 0.0169 | 0.0088 | 0.0256 | 0.0088 | 0.0256 | 0.0002 |  |  |
+| * | ham | T2 - ref:A4 | outside | reversed |  | False | 0.0716 | 0.0602 | 0.0837 | 0.0602 | 0.0837 | 0.0002 |  |  |
+| * | ham | T2 - ref:A4 | outside | clean |  | False | 0.0075 | 0.0016 | 0.0136 | 0.0016 | 0.0136 | 0.0100 |  |  |
+| * | ham | T2 - ref:A5 | inside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T2 - ref:A5 | inside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T2 - ref:A5 | outside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T2 - ref:A5 | outside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T2 - ref:A7 | inside | reversed |  | False | 0.1618 | 0.1412 | 0.1825 | 0.1412 | 0.1825 | 0.0002 |  |  |
+| * | ham | T2 - ref:A7 | inside | clean |  | False | 0.0326 | 0.0194 | 0.0462 | 0.0194 | 0.0462 | 0.0002 |  |  |
+| * | ham | T2 - ref:A7 | outside | reversed |  | False | 0.0078 | -0.0012 | 0.0168 | -0.0012 | 0.0168 | 0.0868 |  |  |
+| * | ham | T2 - ref:A7 | outside | clean |  | False | 0.0077 | -0.0014 | 0.0169 | -0.0014 | 0.0169 | 0.0970 |  |  |
+| * | ham | T3 - ref:A0 | inside | reversed |  | False | 0.4854 | 0.4532 | 0.5177 | 0.4532 | 0.5177 | 0.0002 |  |  |
+| * | ham | T3 - ref:A0 | inside | clean |  | False | 0.0498 | 0.0367 | 0.0637 | 0.0367 | 0.0637 | 0.0002 |  |  |
+| * | ham | T3 - ref:A0 | outside | reversed |  | False | 0.2042 | 0.1814 | 0.2281 | 0.1814 | 0.2281 | 0.0002 |  |  |
+| * | ham | T3 - ref:A0 | outside | clean |  | False | 0.0286 | 0.0179 | 0.0398 | 0.0179 | 0.0398 | 0.0002 |  |  |
+| * | ham | T3 - ref:A1 | inside | reversed |  | False | 0.3069 | 0.2794 | 0.3351 | 0.2794 | 0.3351 | 0.0002 |  |  |
+| * | ham | T3 - ref:A1 | inside | clean |  | False | 0.0191 | 0.0101 | 0.0287 | 0.0101 | 0.0287 | 0.0002 |  |  |
+| * | ham | T3 - ref:A1 | outside | reversed |  | False | 0.0099 | 0.0018 | 0.0182 | 0.0018 | 0.0182 | 0.0176 |  |  |
+| * | ham | T3 - ref:A1 | outside | clean |  | False | 0.0103 | 0.0020 | 0.0186 | 0.0020 | 0.0186 | 0.0144 |  |  |
+| * | ham | T3 - ref:A4 | inside | reversed |  | False | 0.1487 | 0.1309 | 0.1672 | 0.1309 | 0.1672 | 0.0002 |  |  |
+| * | ham | T3 - ref:A4 | inside | clean |  | False | 0.0195 | 0.0114 | 0.0282 | 0.0114 | 0.0282 | 0.0002 |  |  |
+| * | ham | T3 - ref:A4 | outside | reversed |  | False | 0.0737 | 0.0619 | 0.0862 | 0.0619 | 0.0862 | 0.0002 |  |  |
+| * | ham | T3 - ref:A4 | outside | clean |  | False | 0.0101 | 0.0039 | 0.0168 | 0.0039 | 0.0168 | 0.0010 |  |  |
+| * | ham | T3 - ref:A5 | inside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T3 - ref:A5 | inside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T3 - ref:A5 | outside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T3 - ref:A5 | outside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T3 - ref:A7 | inside | reversed |  | False | 0.1657 | 0.1450 | 0.1864 | 0.1450 | 0.1864 | 0.0002 |  |  |
+| * | ham | T3 - ref:A7 | inside | clean |  | False | 0.0352 | 0.0227 | 0.0485 | 0.0227 | 0.0485 | 0.0002 |  |  |
+| * | ham | T3 - ref:A7 | outside | reversed |  | False | 0.0099 | 0.0019 | 0.0183 | 0.0019 | 0.0183 | 0.0178 |  |  |
+| * | ham | T3 - ref:A7 | outside | clean |  | False | 0.0103 | 0.0021 | 0.0187 | 0.0021 | 0.0187 | 0.0146 |  |  |
+| * | ham | T4 - ref:A0 | inside | reversed |  | False | 0.4852 | 0.4529 | 0.5175 | 0.4529 | 0.5175 | 0.0002 |  |  |
+| * | ham | T4 - ref:A0 | inside | clean |  | False | 0.0497 | 0.0366 | 0.0637 | 0.0366 | 0.0637 | 0.0002 |  |  |
+| * | ham | T4 - ref:A0 | outside | reversed |  | False | 0.2043 | 0.1816 | 0.2282 | 0.1816 | 0.2282 | 0.0002 |  |  |
+| * | ham | T4 - ref:A0 | outside | clean |  | False | 0.0286 | 0.0177 | 0.0397 | 0.0177 | 0.0397 | 0.0002 |  |  |
+| * | ham | T4 - ref:A1 | inside | reversed |  | False | 0.3067 | 0.2792 | 0.3348 | 0.2792 | 0.3348 | 0.0002 |  |  |
+| * | ham | T4 - ref:A1 | inside | clean |  | False | 0.0191 | 0.0099 | 0.0287 | 0.0099 | 0.0287 | 0.0002 |  |  |
+| * | ham | T4 - ref:A1 | outside | reversed |  | False | 0.0100 | 0.0019 | 0.0183 | 0.0019 | 0.0183 | 0.0172 |  |  |
+| * | ham | T4 - ref:A1 | outside | clean |  | False | 0.0102 | 0.0020 | 0.0185 | 0.0020 | 0.0185 | 0.0154 |  |  |
+| * | ham | T4 - ref:A4 | inside | reversed |  | False | 0.1485 | 0.1307 | 0.1671 | 0.1307 | 0.1671 | 0.0002 |  |  |
+| * | ham | T4 - ref:A4 | inside | clean |  | False | 0.0194 | 0.0113 | 0.0281 | 0.0113 | 0.0281 | 0.0002 |  |  |
+| * | ham | T4 - ref:A4 | outside | reversed |  | False | 0.0739 | 0.0620 | 0.0864 | 0.0620 | 0.0864 | 0.0002 |  |  |
+| * | ham | T4 - ref:A4 | outside | clean |  | False | 0.0100 | 0.0037 | 0.0168 | 0.0037 | 0.0168 | 0.0014 |  |  |
+| * | ham | T4 - ref:A5 | inside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T4 - ref:A5 | inside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T4 - ref:A5 | outside | reversed |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T4 - ref:A5 | outside | clean |  |  |  |  |  |  |  |  |  | unavailable (reference not accepted or not saved) |
+| * | ham | T4 - ref:A7 | inside | reversed |  | False | 0.1655 | 0.1449 | 0.1862 | 0.1449 | 0.1862 | 0.0002 |  |  |
+| * | ham | T4 - ref:A7 | inside | clean |  | False | 0.0351 | 0.0226 | 0.0483 | 0.0226 | 0.0483 | 0.0002 |  |  |
+| * | ham | T4 - ref:A7 | outside | reversed |  | False | 0.0101 | 0.0020 | 0.0184 | 0.0020 | 0.0184 | 0.0170 |  |  |
+| * | ham | T4 - ref:A7 | outside | clean |  | False | 0.0102 | 0.0021 | 0.0186 | 0.0021 | 0.0186 | 0.0148 |  |  |
+| * | cbd | T3 - T1 | inside | reversed |  | False | 0.0103 | 0.0065 | 0.0139 | 0.0065 | 0.0139 | 0.0002 |  |  |
+| * | cbd | T3 - T1 | inside | clean |  | False | -0.0024 | -0.0062 | 0.0013 | -0.0062 | 0.0013 | 0.2040 |  |  |
+| * | cbd | T3 - T1 | outside | reversed |  | False | 0.0021 | -0.0017 | 0.0057 | -0.0017 | 0.0057 | 0.2784 |  |  |
+| * | cbd | T3 - T1 | outside | clean |  | False | -0.0024 | -0.0062 | 0.0013 | -0.0062 | 0.0013 | 0.2040 |  |  |
+| * | cbd | T4 - T2 | inside | reversed |  | False | -0.0033 | -0.0067 | 0.0002 | -0.0067 | 0.0002 | 0.0662 |  |  |
+| * | cbd | T4 - T2 | inside | clean |  | False | -0.0017 | -0.0052 | 0.0017 | -0.0052 | 0.0017 | 0.3238 |  |  |
+| * | cbd | T4 - T2 | outside | reversed |  | False | 0.0050 | 0.0015 | 0.0085 | 0.0015 | 0.0085 | 0.0058 |  |  |
+| * | cbd | T4 - T2 | outside | clean |  | False | -0.0017 | -0.0052 | 0.0017 | -0.0052 | 0.0017 | 0.3238 |  |  |
+| * | cbd | T4 - T3 | inside | reversed |  | False | 0.2446 | 0.2273 | 0.2617 | 0.2273 | 0.2617 | 0.0002 |  |  |
+| * | cbd | T4 - T3 | inside | clean |  | False | 0.2319 | 0.2149 | 0.2490 | 0.2149 | 0.2490 | 0.0002 |  |  |
+| * | cbd | T4 - T3 | outside | reversed |  | False | 0.2259 | 0.2089 | 0.2430 | 0.2089 | 0.2430 | 0.0002 |  |  |
+| * | cbd | T4 - T3 | outside | clean |  | False | 0.2319 | 0.2149 | 0.2490 | 0.2149 | 0.2490 | 0.0002 |  |  |
+| * | cbd | T2 - T1 | inside | reversed |  | False | 0.2582 | 0.2409 | 0.2754 | 0.2409 | 0.2754 | 0.0002 |  |  |
+| * | cbd | T2 - T1 | inside | clean |  | False | 0.2312 | 0.2142 | 0.2485 | 0.2142 | 0.2485 | 0.0002 |  |  |
+| * | cbd | T2 - T1 | outside | reversed |  | False | 0.2229 | 0.2061 | 0.2400 | 0.2061 | 0.2400 | 0.0002 |  |  |
+| * | cbd | T2 - T1 | outside | clean |  | False | 0.2312 | 0.2142 | 0.2485 | 0.2142 | 0.2485 | 0.0002 |  |  |
+| * | cbd | T1 - T0 | inside | reversed |  | False | 0.3077 | 0.2867 | 0.3294 | 0.2867 | 0.3294 | 0.0002 |  |  |
+| * | cbd | T1 - T0 | inside | clean |  | False | 0.0630 | 0.0487 | 0.0774 | 0.0487 | 0.0774 | 0.0002 |  |  |
+| * | cbd | T1 - T0 | outside | reversed |  | False | 0.3234 | 0.3031 | 0.3444 | 0.3031 | 0.3444 | 0.0002 |  |  |
+| * | cbd | T1 - T0 | outside | clean |  | False | 0.0630 | 0.0487 | 0.0774 | 0.0487 | 0.0774 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A0 | inside | reversed |  | False | 0.0168 | 0.0113 | 0.0224 | 0.0113 | 0.0224 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A0 | inside | clean |  | False | 0.0304 | 0.0180 | 0.0429 | 0.0180 | 0.0429 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A0 | outside | reversed |  | False | 0.0098 | 0.0036 | 0.0162 | 0.0036 | 0.0162 | 0.0028 |  |  |
+| * | cbd | T0 - ref:A0 | outside | clean |  | False | 0.0141 | 0.0022 | 0.0259 | 0.0022 | 0.0259 | 0.0212 |  |  |
+| * | cbd | T0 - ref:A1 | inside | reversed |  | False | 0.0045 | -0.0077 | 0.0163 | -0.0077 | 0.0163 | 0.4464 |  |  |
+| * | cbd | T0 - ref:A1 | inside | clean |  | False | -0.2487 | -0.2720 | -0.2248 | -0.2720 | -0.2248 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A1 | outside | reversed |  | False | -0.4154 | -0.4387 | -0.3916 | -0.4387 | -0.3916 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A1 | outside | clean |  | False | -0.1510 | -0.1741 | -0.1279 | -0.1741 | -0.1279 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A4 | inside | reversed |  | False | -0.2850 | -0.3012 | -0.2682 | -0.3012 | -0.2682 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A4 | inside | clean |  | False | -0.2724 | -0.2901 | -0.2543 | -0.2901 | -0.2543 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A4 | outside | reversed |  | False | -0.3163 | -0.3327 | -0.2998 | -0.3327 | -0.2998 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A4 | outside | clean |  | False | -0.2712 | -0.2883 | -0.2541 | -0.2883 | -0.2541 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A5 | inside | reversed |  | False | -0.3072 | -0.3238 | -0.2903 | -0.3238 | -0.2903 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A5 | inside | clean |  | False | -0.2611 | -0.2784 | -0.2434 | -0.2784 | -0.2434 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A5 | outside | reversed |  | False | -0.3081 | -0.3244 | -0.2914 | -0.3244 | -0.2914 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A5 | outside | clean |  | False | -0.2630 | -0.2806 | -0.2454 | -0.2806 | -0.2454 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A7 | inside | reversed |  | False | -0.4682 | -0.4890 | -0.4471 | -0.4890 | -0.4471 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A7 | inside | clean |  | False | -0.4032 | -0.4265 | -0.3799 | -0.4265 | -0.3799 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A7 | outside | reversed |  | False | -0.6702 | -0.6894 | -0.6509 | -0.6894 | -0.6509 | 0.0002 |  |  |
+| * | cbd | T0 - ref:A7 | outside | clean |  | False | -0.4058 | -0.4295 | -0.3822 | -0.4295 | -0.3822 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A0 | inside | reversed |  | False | 0.3245 | 0.3012 | 0.3479 | 0.3012 | 0.3479 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A0 | inside | clean |  | False | 0.0935 | 0.0746 | 0.1126 | 0.0746 | 0.1126 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A0 | outside | reversed |  | False | 0.3332 | 0.3104 | 0.3562 | 0.3104 | 0.3562 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A0 | outside | clean |  | False | 0.0771 | 0.0591 | 0.0953 | 0.0591 | 0.0953 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A1 | inside | reversed |  | False | 0.3122 | 0.2832 | 0.3413 | 0.2832 | 0.3413 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A1 | inside | clean |  | False | -0.1857 | -0.2129 | -0.1586 | -0.2129 | -0.1586 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A1 | outside | reversed |  | False | -0.0920 | -0.1157 | -0.0681 | -0.1157 | -0.0681 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A1 | outside | clean |  | False | -0.0880 | -0.1120 | -0.0638 | -0.1120 | -0.0638 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A4 | inside | reversed |  | False | 0.0226 | 0.0049 | 0.0414 | 0.0049 | 0.0414 | 0.0128 |  |  |
+| * | cbd | T1 - ref:A4 | inside | clean |  | False | -0.2094 | -0.2267 | -0.1916 | -0.2267 | -0.1916 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A4 | outside | reversed |  | False | 0.0072 | -0.0098 | 0.0245 | -0.0098 | 0.0245 | 0.4146 |  |  |
+| * | cbd | T1 - ref:A4 | outside | clean |  | False | -0.2082 | -0.2254 | -0.1913 | -0.2254 | -0.1913 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A5 | inside | reversed |  | False | 0.0005 | -0.0165 | 0.0184 | -0.0165 | 0.0184 | 0.9523 |  |  |
+| * | cbd | T1 - ref:A5 | inside | clean |  | False | -0.1981 | -0.2148 | -0.1811 | -0.2148 | -0.1811 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A5 | outside | reversed |  | False | 0.0153 | -0.0012 | 0.0325 | -0.0012 | 0.0325 | 0.0712 |  |  |
+| * | cbd | T1 - ref:A5 | outside | clean |  | False | -0.2000 | -0.2166 | -0.1835 | -0.2166 | -0.1835 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A7 | inside | reversed |  | False | -0.1606 | -0.1863 | -0.1351 | -0.1863 | -0.1351 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A7 | inside | clean |  | False | -0.3402 | -0.3650 | -0.3158 | -0.3650 | -0.3158 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A7 | outside | reversed |  | False | -0.3467 | -0.3716 | -0.3216 | -0.3716 | -0.3216 | 0.0002 |  |  |
+| * | cbd | T1 - ref:A7 | outside | clean |  | False | -0.3428 | -0.3675 | -0.3173 | -0.3675 | -0.3173 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A0 | inside | reversed |  | False | 0.5826 | 0.5606 | 0.6044 | 0.5606 | 0.6044 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A0 | inside | clean |  | False | 0.3247 | 0.3043 | 0.3448 | 0.3043 | 0.3448 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A0 | outside | reversed |  | False | 0.5561 | 0.5348 | 0.5770 | 0.5348 | 0.5770 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A0 | outside | clean |  | False | 0.3083 | 0.2895 | 0.3275 | 0.2895 | 0.3275 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A1 | inside | reversed |  | False | 0.5704 | 0.5441 | 0.5956 | 0.5441 | 0.5956 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A1 | inside | clean |  | False | 0.0455 | 0.0245 | 0.0668 | 0.0245 | 0.0668 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A1 | outside | reversed |  | False | 0.1309 | 0.1105 | 0.1514 | 0.1105 | 0.1514 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A1 | outside | clean |  | False | 0.1432 | 0.1228 | 0.1636 | 0.1228 | 0.1636 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A4 | inside | reversed |  | False | 0.2808 | 0.2639 | 0.2978 | 0.2639 | 0.2978 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A4 | inside | clean |  | False | 0.0218 | 0.0069 | 0.0372 | 0.0069 | 0.0372 | 0.0034 |  |  |
+| * | cbd | T2 - ref:A4 | outside | reversed |  | False | 0.2301 | 0.2148 | 0.2453 | 0.2148 | 0.2453 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A4 | outside | clean |  | False | 0.0230 | 0.0096 | 0.0364 | 0.0096 | 0.0364 | 0.0016 |  |  |
+| * | cbd | T2 - ref:A5 | inside | reversed |  | False | 0.2587 | 0.2423 | 0.2750 | 0.2423 | 0.2750 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A5 | inside | clean |  | False | 0.0331 | 0.0188 | 0.0477 | 0.0188 | 0.0477 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A5 | outside | reversed |  | False | 0.2383 | 0.2224 | 0.2541 | 0.2224 | 0.2541 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A5 | outside | clean |  | False | 0.0312 | 0.0174 | 0.0451 | 0.0174 | 0.0451 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A7 | inside | reversed |  | False | 0.0976 | 0.0767 | 0.1186 | 0.0767 | 0.1186 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A7 | inside | clean |  | False | -0.1090 | -0.1283 | -0.0899 | -0.1283 | -0.0899 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A7 | outside | reversed |  | False | -0.1238 | -0.1420 | -0.1062 | -0.1420 | -0.1062 | 0.0002 |  |  |
+| * | cbd | T2 - ref:A7 | outside | clean |  | False | -0.1115 | -0.1294 | -0.0943 | -0.1294 | -0.0943 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A0 | inside | reversed |  | False | 0.3348 | 0.3117 | 0.3579 | 0.3117 | 0.3579 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A0 | inside | clean |  | False | 0.0911 | 0.0726 | 0.1098 | 0.0726 | 0.1098 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A0 | outside | reversed |  | False | 0.3353 | 0.3123 | 0.3584 | 0.3123 | 0.3584 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A0 | outside | clean |  | False | 0.0747 | 0.0573 | 0.0923 | 0.0573 | 0.0923 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A1 | inside | reversed |  | False | 0.3225 | 0.2931 | 0.3515 | 0.2931 | 0.3515 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A1 | inside | clean |  | False | -0.1881 | -0.2151 | -0.1615 | -0.2151 | -0.1615 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A1 | outside | reversed |  | False | -0.0899 | -0.1134 | -0.0665 | -0.1134 | -0.0665 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A1 | outside | clean |  | False | -0.0904 | -0.1138 | -0.0667 | -0.1138 | -0.0667 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A4 | inside | reversed |  | False | 0.0329 | 0.0150 | 0.0515 | 0.0150 | 0.0515 | 0.0006 |  |  |
+| * | cbd | T3 - ref:A4 | inside | clean |  | False | -0.2118 | -0.2296 | -0.1937 | -0.2296 | -0.1937 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A4 | outside | reversed |  | False | 0.0092 | -0.0078 | 0.0266 | -0.0078 | 0.0266 | 0.3018 |  |  |
+| * | cbd | T3 - ref:A4 | outside | clean |  | False | -0.2106 | -0.2279 | -0.1937 | -0.2279 | -0.1937 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A5 | inside | reversed |  | False | 0.0108 | -0.0063 | 0.0286 | -0.0063 | 0.0286 | 0.2238 |  |  |
+| * | cbd | T3 - ref:A5 | inside | clean |  | False | -0.2005 | -0.2176 | -0.1832 | -0.2176 | -0.1832 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A5 | outside | reversed |  | False | 0.0174 | 0.0006 | 0.0346 | 0.0006 | 0.0346 | 0.0424 |  |  |
+| * | cbd | T3 - ref:A5 | outside | clean |  | False | -0.2024 | -0.2192 | -0.1859 | -0.2192 | -0.1859 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A7 | inside | reversed |  | False | -0.1503 | -0.1759 | -0.1252 | -0.1759 | -0.1252 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A7 | inside | clean |  | False | -0.3426 | -0.3671 | -0.3181 | -0.3671 | -0.3181 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A7 | outside | reversed |  | False | -0.3447 | -0.3693 | -0.3193 | -0.3693 | -0.3193 | 0.0002 |  |  |
+| * | cbd | T3 - ref:A7 | outside | clean |  | False | -0.3451 | -0.3697 | -0.3198 | -0.3697 | -0.3198 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A0 | inside | reversed |  | False | 0.5794 | 0.5572 | 0.6012 | 0.5572 | 0.6012 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A0 | inside | clean |  | False | 0.3230 | 0.3023 | 0.3436 | 0.3023 | 0.3436 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A0 | outside | reversed |  | False | 0.5611 | 0.5394 | 0.5826 | 0.5394 | 0.5826 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A0 | outside | clean |  | False | 0.3066 | 0.2874 | 0.3259 | 0.2874 | 0.3259 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A1 | inside | reversed |  | False | 0.5671 | 0.5409 | 0.5921 | 0.5409 | 0.5921 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A1 | inside | clean |  | False | 0.0438 | 0.0228 | 0.0649 | 0.0228 | 0.0649 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A1 | outside | reversed |  | False | 0.1360 | 0.1153 | 0.1561 | 0.1153 | 0.1561 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A1 | outside | clean |  | False | 0.1415 | 0.1211 | 0.1617 | 0.1211 | 0.1617 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A4 | inside | reversed |  | False | 0.2776 | 0.2599 | 0.2951 | 0.2599 | 0.2951 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A4 | inside | clean |  | False | 0.0201 | 0.0044 | 0.0362 | 0.0044 | 0.0362 | 0.0092 |  |  |
+| * | cbd | T4 - ref:A4 | outside | reversed |  | False | 0.2351 | 0.2190 | 0.2510 | 0.2190 | 0.2510 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A4 | outside | clean |  | False | 0.0213 | 0.0071 | 0.0357 | 0.0071 | 0.0357 | 0.0036 |  |  |
+| * | cbd | T4 - ref:A5 | inside | reversed |  | False | 0.2554 | 0.2385 | 0.2725 | 0.2385 | 0.2725 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A5 | inside | clean |  | False | 0.0314 | 0.0161 | 0.0468 | 0.0161 | 0.0468 | 0.0004 |  |  |
+| * | cbd | T4 - ref:A5 | outside | reversed |  | False | 0.2433 | 0.2268 | 0.2598 | 0.2268 | 0.2598 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A5 | outside | clean |  | False | 0.0295 | 0.0148 | 0.0444 | 0.0148 | 0.0444 | 0.0004 |  |  |
+| * | cbd | T4 - ref:A7 | inside | reversed |  | False | 0.0943 | 0.0732 | 0.1156 | 0.0732 | 0.1156 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A7 | inside | clean |  | False | -0.1107 | -0.1305 | -0.0911 | -0.1305 | -0.0911 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A7 | outside | reversed |  | False | -0.1188 | -0.1368 | -0.1012 | -0.1368 | -0.1012 | 0.0002 |  |  |
+| * | cbd | T4 - ref:A7 | outside | clean |  | False | -0.1133 | -0.1311 | -0.0959 | -0.1311 | -0.0959 | 0.0002 |  |  |
+
+### worse-position contrast
+
+| mark | dataset | arm | position | test | metric | primary | diff | lo | hi | lo95 | hi95 | p | auroc | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T3 - T1 |  |  |  | False | 0.0038 | 0.0008 | 0.0066 | 0.0008 | 0.0066 | 0.0156 |  |  |
+| * | ham | T4 - T2 |  |  |  | False | 0.0037 | 0.0007 | 0.0064 | 0.0007 | 0.0064 | 0.0144 |  |  |
+| * | ham | T4 - T3 |  |  |  | False | -0.0000 | -0.0007 | 0.0006 | -0.0007 | 0.0006 | 0.9071 |  |  |
+| * | ham | T2 - T1 |  |  |  | False | 0.0001 | -0.0003 | 0.0006 | -0.0003 | 0.0006 | 0.6529 |  |  |
+| * | ham | T1 - T0 |  |  |  | False | 0.2242 | 0.1999 | 0.2495 | 0.1999 | 0.2495 | 0.0002 |  |  |
+| * | cbd | T3 - T1 |  |  |  | False | 0.0103 | 0.0065 | 0.0139 | 0.0065 | 0.0139 | 0.0002 |  |  |
+| * | cbd | T4 - T2 |  |  |  | False | 0.0050 | 0.0014 | 0.0085 | 0.0014 | 0.0085 | 0.0094 |  |  |
+| * | cbd | T4 - T3 |  |  |  | False | 0.2426 | 0.2254 | 0.2599 | 0.2254 | 0.2599 | 0.0002 |  |  |
+| * | cbd | T2 - T1 |  |  |  | False | 0.2479 | 0.2306 | 0.2655 | 0.2306 | 0.2655 | 0.0002 |  |  |
+| * | cbd | T1 - T0 |  |  |  | False | 0.3077 | 0.2867 | 0.3294 | 0.2867 | 0.3294 | 0.0002 |  |  |
+
+### worse position (reversed)
+
+| mark | dataset | arm | position | test | metric | primary | diff | lo | hi | lo95 | hi95 | p | auroc | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T0 |  |  |  |  |  | 0.7032 | 0.7623 | 0.7032 | 0.7623 | 0.0002 | 0.7332 |  |
+| * | ham | T1 |  |  |  |  |  | 0.9462 | 0.9674 | 0.9462 | 0.9674 | 0.0002 | 0.9574 |  |
+| * | ham | T2 |  |  |  |  |  | 0.9464 | 0.9674 | 0.9464 | 0.9674 | 0.0002 | 0.9575 |  |
+| * | ham | T3 |  |  |  |  |  | 0.9506 | 0.9706 | 0.9506 | 0.9706 | 0.0002 | 0.9612 |  |
+| * | ham | T4 |  |  |  |  |  | 0.9504 | 0.9706 | 0.9504 | 0.9706 | 0.0002 | 0.9612 |  |
+| * | cbd | T0 |  |  |  |  |  | 0.1064 | 0.1330 | 0.1064 | 0.1330 | 0.0002 | 0.1193 |  |
+| * | cbd | T1 |  |  |  |  |  | 0.4014 | 0.4529 | 0.4014 | 0.4529 | 0.0002 | 0.4270 |  |
+| * | cbd | T2 |  |  |  |  |  | 0.6523 | 0.6968 | 0.6523 | 0.6968 | 0.0002 | 0.6749 |  |
+| * | cbd | T3 |  |  |  |  |  | 0.4121 | 0.4630 | 0.4121 | 0.4630 | 0.0002 | 0.4373 |  |
+| * | cbd | T4 |  |  |  |  |  | 0.6570 | 0.7020 | 0.6570 | 0.7020 | 0.0002 | 0.6799 |  |
+
+### interaction (outside - inside gain over A0)
+
+| mark | dataset | arm | position | test | metric | primary | diff | lo | hi | lo95 | hi95 | p | auroc | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T0 |  |  |  |  | -0.2039 | -0.2211 | -0.1870 | -0.2211 | -0.1870 | 0.0002 |  |  |
+| * | ham | T1 |  |  |  |  | -0.2793 | -0.3019 | -0.2571 | -0.3019 | -0.2571 | 0.0002 |  |  |
+| * | ham | T2 |  |  |  |  | -0.2795 | -0.3020 | -0.2573 | -0.3020 | -0.2573 | 0.0002 |  |  |
+| * | ham | T3 |  |  |  |  | -0.2812 | -0.3036 | -0.2590 | -0.3036 | -0.2590 | 0.0002 |  |  |
+| * | ham | T4 |  |  |  |  | -0.2809 | -0.3033 | -0.2587 | -0.3033 | -0.2587 | 0.0002 |  |  |
+| * | ham | ref:A1 |  |  |  |  | 0.0157 | -0.0096 | 0.0409 | -0.0096 | 0.0409 | 0.2224 |  |  |
+| * | ham | ref:A4 |  |  |  |  | -0.2062 | -0.2285 | -0.1841 | -0.2285 | -0.1841 | 0.0002 |  |  |
+| * | ham | ref:A7 |  |  |  |  | -0.1255 | -0.1500 | -0.1005 | -0.1500 | -0.1005 | 0.0002 |  |  |
+| * | cbd | T0 |  |  |  |  | -0.0070 | -0.0114 | -0.0026 | -0.0114 | -0.0026 | 0.0018 |  |  |
+| * | cbd | T1 |  |  |  |  | 0.0087 | 0.0032 | 0.0143 | 0.0032 | 0.0143 | 0.0020 |  |  |
+| * | cbd | T2 |  |  |  |  | -0.0265 | -0.0318 | -0.0211 | -0.0318 | -0.0211 | 0.0002 |  |  |
+| * | cbd | T3 |  |  |  |  | 0.0005 | -0.0047 | 0.0056 | -0.0047 | 0.0056 | 0.8443 |  |  |
+| * | cbd | T4 |  |  |  |  | -0.0182 | -0.0233 | -0.0130 | -0.0233 | -0.0130 | 0.0002 |  |  |
+| * | cbd | ref:A1 |  |  |  |  | 0.4129 | 0.3865 | 0.4397 | 0.3865 | 0.4397 | 0.0002 |  |  |
+| * | cbd | ref:A4 |  |  |  |  | 0.0242 | 0.0163 | 0.0323 | 0.0163 | 0.0323 | 0.0002 |  |  |
+| * | cbd | ref:A7 |  |  |  |  | 0.1949 | 0.1770 | 0.2129 | 0.1770 | 0.2129 | 0.0002 |  |  |
+
+### degradation (clean - reversed)
+
+| mark | dataset | arm | position | test | metric | primary | diff | lo | hi | lo95 | hi95 | p | auroc | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T0 | inside |  | auroc |  | 0.2155 | 0.1937 | 0.2383 | 0.1937 | 0.2383 | 0.0002 |  |  |
+| * | ham | T0 | inside |  | bacc |  | 0.0787 | 0.0602 | 0.0959 | 0.0602 | 0.0959 | 0.0002 |  |  |
+| * | ham | T0 | inside |  | sensitivity |  | -0.0550 | -0.0827 | -0.0303 | -0.0827 | -0.0303 | 0.0002 |  |  |
+| * | ham | T0 | inside |  | specificity |  | 0.2125 | 0.1881 | 0.2361 | 0.1881 | 0.2361 | 0.0002 |  |  |
+| * | ham | T0 | outside |  | auroc |  | 0.1383 | 0.1223 | 0.1549 | 0.1223 | 0.1549 | 0.0002 |  |  |
+| * | ham | T0 | outside |  | bacc |  | 0.0464 | 0.0326 | 0.0592 | 0.0326 | 0.0592 | 0.0002 |  |  |
+| * | ham | T0 | outside |  | sensitivity |  | -0.0275 | -0.0475 | -0.0103 | -0.0475 | -0.0103 | 0.0010 |  |  |
+| * | ham | T0 | outside |  | specificity |  | 0.1203 | 0.1014 | 0.1392 | 0.1014 | 0.1392 | 0.0002 |  |  |
+| * | ham | T1 | inside |  | auroc |  | 0.0018 | -0.0005 | 0.0042 | -0.0005 | 0.0042 | 0.1240 |  |  |
+| * | ham | T1 | inside |  | bacc |  | 0.0077 | -0.0005 | 0.0167 | -0.0005 | 0.0167 | 0.0728 |  |  |
+| * | ham | T1 | inside |  | sensitivity |  | 0.0103 | -0.0035 | 0.0261 | -0.0035 | 0.0261 | 0.2500 |  |  |
+| * | ham | T1 | inside |  | specificity |  | 0.0051 | -0.0026 | 0.0135 | -0.0026 | 0.0135 | 0.2580 |  |  |
+| * | ham | T1 | outside |  | auroc |  | 0.0000 | -0.0014 | 0.0014 | -0.0014 | 0.0014 | 0.9563 |  |  |
+| * | ham | T1 | outside |  | bacc |  | 0.0038 | -0.0021 | 0.0098 | -0.0021 | 0.0098 | 0.2008 |  |  |
+| * | ham | T1 | outside |  | sensitivity |  | 0.0000 | -0.0102 | 0.0102 | -0.0102 | 0.0102 | 1.0000 |  |  |
+| * | ham | T1 | outside |  | specificity |  | 0.0077 | 0.0009 | 0.0147 | 0.0009 | 0.0147 | 0.0308 |  |  |
+| * | ham | T2 | inside |  | auroc |  | 0.0015 | -0.0008 | 0.0039 | -0.0008 | 0.0039 | 0.2098 |  |  |
+| * | ham | T2 | inside |  | bacc |  | 0.0073 | -0.0011 | 0.0165 | -0.0011 | 0.0165 | 0.0976 |  |  |
+| * | ham | T2 | inside |  | sensitivity |  | 0.0103 | -0.0035 | 0.0261 | -0.0035 | 0.0261 | 0.2500 |  |  |
+| * | ham | T2 | inside |  | specificity |  | 0.0043 | -0.0043 | 0.0129 | -0.0043 | 0.0129 | 0.3850 |  |  |
+| * | ham | T2 | outside |  | auroc |  | -0.0000 | -0.0016 | 0.0014 | -0.0016 | 0.0014 | 0.9507 |  |  |
+| * | ham | T2 | outside |  | bacc |  | 0.0021 | -0.0037 | 0.0080 | -0.0037 | 0.0080 | 0.4640 |  |  |
+| * | ham | T2 | outside |  | sensitivity |  | 0.0000 | -0.0102 | 0.0102 | -0.0102 | 0.0102 | 1.0000 |  |  |
+| * | ham | T2 | outside |  | specificity |  | 0.0043 | -0.0017 | 0.0104 | -0.0017 | 0.0104 | 0.2104 |  |  |
+| * | ham | T3 | inside |  | auroc |  | 0.0002 | -0.0014 | 0.0018 | -0.0014 | 0.0018 | 0.8283 |  |  |
+| * | ham | T3 | inside |  | bacc |  | 0.0017 | -0.0054 | 0.0095 | -0.0054 | 0.0095 | 0.6753 |  |  |
+| * | ham | T3 | inside |  | sensitivity |  | 0.0069 | -0.0067 | 0.0215 | -0.0067 | 0.0215 | 0.4720 |  |  |
+| * | ham | T3 | inside |  | specificity |  | -0.0034 | -0.0094 | 0.0018 | -0.0094 | 0.0018 | 0.3104 |  |  |
+| * | ham | T3 | outside |  | auroc |  | 0.0004 | -0.0006 | 0.0013 | -0.0006 | 0.0013 | 0.4568 |  |  |
+| * | ham | T3 | outside |  | bacc |  | 0.0017 | -0.0004 | 0.0043 | -0.0004 | 0.0043 | 0.2040 |  |  |
+| * | ham | T3 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | T3 | outside |  | specificity |  | 0.0034 | -0.0009 | 0.0085 | -0.0009 | 0.0085 | 0.2040 |  |  |
+| * | ham | T4 | inside |  | auroc |  | 0.0003 | -0.0013 | 0.0020 | -0.0013 | 0.0020 | 0.6993 |  |  |
+| * | ham | T4 | inside |  | bacc |  | 0.0022 | -0.0047 | 0.0099 | -0.0047 | 0.0099 | 0.5973 |  |  |
+| * | ham | T4 | inside |  | sensitivity |  | 0.0069 | -0.0067 | 0.0215 | -0.0067 | 0.0215 | 0.4720 |  |  |
+| * | ham | T4 | inside |  | specificity |  | -0.0026 | -0.0077 | 0.0026 | -0.0077 | 0.0026 | 0.4060 |  |  |
+| * | ham | T4 | outside |  | auroc |  | 0.0002 | -0.0008 | 0.0011 | -0.0008 | 0.0011 | 0.7193 |  |  |
+| * | ham | T4 | outside |  | bacc |  | 0.0021 | 0.0000 | 0.0046 | 0.0000 | 0.0046 | 0.0694 |  |  |
+| * | ham | T4 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | T4 | outside |  | specificity |  | 0.0043 | 0.0000 | 0.0092 | 0.0000 | 0.0092 | 0.0694 |  |  |
+| * | ham | ref:A0 | inside |  | auroc |  | 0.4358 | 0.4087 | 0.4628 | 0.4087 | 0.4628 | 0.0002 |  |  |
+| * | ham | ref:A0 | inside |  | bacc |  | 0.0961 | 0.0747 | 0.1169 | 0.0747 | 0.1169 | 0.0002 |  |  |
+| * | ham | ref:A0 | inside |  | sensitivity |  | -0.0928 | -0.1270 | -0.0608 | -0.1270 | -0.0608 | 0.0002 |  |  |
+| * | ham | ref:A0 | inside |  | specificity |  | 0.2850 | 0.2589 | 0.3118 | 0.2589 | 0.3118 | 0.0002 |  |  |
+| * | ham | ref:A0 | outside |  | auroc |  | 0.1759 | 0.1586 | 0.1942 | 0.1586 | 0.1942 | 0.0002 |  |  |
+| * | ham | ref:A0 | outside |  | bacc |  | 0.0707 | 0.0562 | 0.0847 | 0.0562 | 0.0847 | 0.0002 |  |  |
+| * | ham | ref:A0 | outside |  | sensitivity |  | -0.0241 | -0.0427 | -0.0074 | -0.0427 | -0.0074 | 0.0026 |  |  |
+| * | ham | ref:A0 | outside |  | specificity |  | 0.1655 | 0.1436 | 0.1877 | 0.1436 | 0.1877 | 0.0002 |  |  |
+| * | ham | ref:A1 | inside |  | auroc |  | 0.2879 | 0.2634 | 0.3127 | 0.2634 | 0.3127 | 0.0002 |  |  |
+| * | ham | ref:A1 | inside |  | bacc |  | 0.0830 | 0.0639 | 0.1008 | 0.0639 | 0.1008 | 0.0002 |  |  |
+| * | ham | ref:A1 | inside |  | sensitivity |  | -0.0619 | -0.0909 | -0.0353 | -0.0909 | -0.0353 | 0.0002 |  |  |
+| * | ham | ref:A1 | inside |  | specificity |  | 0.2278 | 0.2030 | 0.2519 | 0.2030 | 0.2519 | 0.0002 |  |  |
+| * | ham | ref:A1 | outside |  | auroc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A1 | outside |  | bacc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A1 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A1 | outside |  | specificity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A4 | inside |  | auroc |  | 0.1294 | 0.1142 | 0.1454 | 0.1142 | 0.1454 | 0.0002 |  |  |
+| * | ham | ref:A4 | inside |  | bacc |  | 0.0425 | 0.0261 | 0.0575 | 0.0261 | 0.0575 | 0.0002 |  |  |
+| * | ham | ref:A4 | inside |  | sensitivity |  | -0.0481 | -0.0739 | -0.0251 | -0.0739 | -0.0251 | 0.0002 |  |  |
+| * | ham | ref:A4 | inside |  | specificity |  | 0.1331 | 0.1133 | 0.1524 | 0.1133 | 0.1524 | 0.0002 |  |  |
+| * | ham | ref:A4 | outside |  | auroc |  | 0.0640 | 0.0548 | 0.0735 | 0.0548 | 0.0735 | 0.0002 |  |  |
+| * | ham | ref:A4 | outside |  | bacc |  | 0.0268 | 0.0145 | 0.0381 | 0.0145 | 0.0381 | 0.0002 |  |  |
+| * | ham | ref:A4 | outside |  | sensitivity |  | -0.0241 | -0.0432 | -0.0074 | -0.0432 | -0.0074 | 0.0022 |  |  |
+| * | ham | ref:A4 | outside |  | specificity |  | 0.0776 | 0.0622 | 0.0932 | 0.0622 | 0.0932 | 0.0002 |  |  |
+| * | ham | ref:A6 | inside |  | auroc |  | 0.1289 | 0.1141 | 0.1449 | 0.1141 | 0.1449 | 0.0002 |  |  |
+| * | ham | ref:A6 | inside |  | bacc |  | 0.0360 | 0.0181 | 0.0527 | 0.0181 | 0.0527 | 0.0004 |  |  |
+| * | ham | ref:A6 | inside |  | sensitivity |  | -0.0653 | -0.0949 | -0.0385 | -0.0949 | -0.0385 | 0.0002 |  |  |
+| * | ham | ref:A6 | inside |  | specificity |  | 0.1374 | 0.1176 | 0.1576 | 0.1176 | 0.1576 | 0.0002 |  |  |
+| * | ham | ref:A6 | outside |  | auroc |  | 0.0389 | 0.0319 | 0.0464 | 0.0319 | 0.0464 | 0.0002 |  |  |
+| * | ham | ref:A6 | outside |  | bacc |  | 0.0127 | 0.0001 | 0.0241 | 0.0001 | 0.0241 | 0.0480 |  |  |
+| * | ham | ref:A6 | outside |  | sensitivity |  | -0.0309 | -0.0521 | -0.0130 | -0.0521 | -0.0130 | 0.0004 |  |  |
+| * | ham | ref:A6 | outside |  | specificity |  | 0.0563 | 0.0430 | 0.0699 | 0.0430 | 0.0699 | 0.0002 |  |  |
+| * | ham | ref:A7 | inside |  | auroc |  | 0.1307 | 0.1146 | 0.1474 | 0.1146 | 0.1474 | 0.0002 |  |  |
+| * | ham | ref:A7 | inside |  | bacc |  | 0.0476 | 0.0300 | 0.0639 | 0.0300 | 0.0639 | 0.0002 |  |  |
+| * | ham | ref:A7 | inside |  | sensitivity |  | -0.0584 | -0.0861 | -0.0331 | -0.0861 | -0.0331 | 0.0002 |  |  |
+| * | ham | ref:A7 | inside |  | specificity |  | 0.1536 | 0.1323 | 0.1750 | 0.1323 | 0.1750 | 0.0002 |  |  |
+| * | ham | ref:A7 | outside |  | auroc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A7 | outside |  | bacc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A7 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | ham | ref:A7 | outside |  | specificity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | T0 | inside |  | auroc |  | 0.2736 | 0.2547 | 0.2925 | 0.2547 | 0.2925 | 0.0002 |  |  |
+| * | cbd | T0 | inside |  | bacc |  | 0.2528 | 0.2401 | 0.2652 | 0.2401 | 0.2652 | 0.0002 |  |  |
+| * | cbd | T0 | inside |  | sensitivity |  | -0.0328 | -0.0475 | -0.0194 | -0.0475 | -0.0194 | 0.0002 |  |  |
+| * | cbd | T0 | inside |  | specificity |  | 0.5384 | 0.5178 | 0.5591 | 0.5178 | 0.5591 | 0.0002 |  |  |
+| * | cbd | T0 | outside |  | auroc |  | 0.2644 | 0.2463 | 0.2825 | 0.2463 | 0.2825 | 0.0002 |  |  |
+| * | cbd | T0 | outside |  | bacc |  | 0.2353 | 0.2234 | 0.2471 | 0.2234 | 0.2471 | 0.0002 |  |  |
+| * | cbd | T0 | outside |  | sensitivity |  | -0.0230 | -0.0354 | -0.0118 | -0.0354 | -0.0118 | 0.0002 |  |  |
+| * | cbd | T0 | outside |  | specificity |  | 0.4936 | 0.4730 | 0.5142 | 0.4730 | 0.5142 | 0.0002 |  |  |
+| * | cbd | T1 | inside |  | auroc |  | 0.0289 | 0.0252 | 0.0327 | 0.0252 | 0.0327 | 0.0002 |  |  |
+| * | cbd | T1 | inside |  | bacc |  | 0.0114 | 0.0062 | 0.0168 | 0.0062 | 0.0168 | 0.0002 |  |  |
+| * | cbd | T1 | inside |  | sensitivity |  | 0.0049 | 0.0000 | 0.0111 | 0.0000 | 0.0111 | 0.0996 |  |  |
+| * | cbd | T1 | inside |  | specificity |  | 0.0180 | 0.0086 | 0.0271 | 0.0086 | 0.0271 | 0.0002 |  |  |
+| * | cbd | T1 | outside |  | auroc |  | 0.0040 | 0.0017 | 0.0063 | 0.0017 | 0.0063 | 0.0008 |  |  |
+| * | cbd | T1 | outside |  | bacc |  | 0.0014 | -0.0025 | 0.0053 | -0.0025 | 0.0053 | 0.5051 |  |  |
+| * | cbd | T1 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | T1 | outside |  | specificity |  | 0.0027 | -0.0050 | 0.0106 | -0.0050 | 0.0106 | 0.5051 |  |  |
+| * | cbd | T2 | inside |  | auroc |  | 0.0020 | -0.0014 | 0.0054 | -0.0014 | 0.0054 | 0.2440 |  |  |
+| * | cbd | T2 | inside |  | bacc |  | -0.0026 | -0.0072 | 0.0024 | -0.0072 | 0.0024 | 0.3008 |  |  |
+| * | cbd | T2 | inside |  | sensitivity |  | 0.0065 | 0.0015 | 0.0136 | 0.0015 | 0.0136 | 0.0328 |  |  |
+| * | cbd | T2 | inside |  | specificity |  | -0.0117 | -0.0189 | -0.0045 | -0.0189 | -0.0045 | 0.0014 |  |  |
+| * | cbd | T2 | outside |  | auroc |  | 0.0123 | 0.0103 | 0.0143 | 0.0103 | 0.0143 | 0.0002 |  |  |
+| * | cbd | T2 | outside |  | bacc |  | 0.0055 | 0.0025 | 0.0087 | 0.0025 | 0.0087 | 0.0006 |  |  |
+| * | cbd | T2 | outside |  | sensitivity |  | 0.0016 | 0.0000 | 0.0054 | 0.0000 | 0.0054 | 0.7175 |  |  |
+| * | cbd | T2 | outside |  | specificity |  | 0.0094 | 0.0040 | 0.0150 | 0.0040 | 0.0150 | 0.0006 |  |  |
+| * | cbd | T3 | inside |  | auroc |  | 0.0163 | 0.0133 | 0.0194 | 0.0133 | 0.0194 | 0.0002 |  |  |
+| * | cbd | T3 | inside |  | bacc |  | 0.0066 | 0.0013 | 0.0118 | 0.0013 | 0.0118 | 0.0160 |  |  |
+| * | cbd | T3 | inside |  | sensitivity |  | -0.0017 | -0.0076 | 0.0035 | -0.0076 | 0.0035 | 0.6161 |  |  |
+| * | cbd | T3 | inside |  | specificity |  | 0.0148 | 0.0063 | 0.0235 | 0.0063 | 0.0235 | 0.0014 |  |  |
+| * | cbd | T3 | outside |  | auroc |  | -0.0005 | -0.0025 | 0.0016 | -0.0025 | 0.0016 | 0.6619 |  |  |
+| * | cbd | T3 | outside |  | bacc |  | -0.0008 | -0.0045 | 0.0027 | -0.0045 | 0.0027 | 0.6645 |  |  |
+| * | cbd | T3 | outside |  | sensitivity |  | -0.0017 | -0.0055 | 0.0000 | -0.0055 | 0.0000 | 0.7291 |  |  |
+| * | cbd | T3 | outside |  | specificity |  | 0.0000 | -0.0064 | 0.0064 | -0.0064 | 0.0064 | 0.9919 |  |  |
+| * | cbd | T4 | inside |  | auroc |  | 0.0035 | 0.0008 | 0.0064 | 0.0008 | 0.0064 | 0.0142 |  |  |
+| * | cbd | T4 | inside |  | bacc |  | -0.0012 | -0.0051 | 0.0030 | -0.0051 | 0.0030 | 0.5749 |  |  |
+| * | cbd | T4 | inside |  | sensitivity |  | 0.0049 | 0.0000 | 0.0111 | 0.0000 | 0.0111 | 0.0924 |  |  |
+| * | cbd | T4 | inside |  | specificity |  | -0.0072 | -0.0132 | -0.0013 | -0.0132 | -0.0013 | 0.0154 |  |  |
+| * | cbd | T4 | outside |  | auroc |  | 0.0055 | 0.0038 | 0.0073 | 0.0038 | 0.0073 | 0.0002 |  |  |
+| * | cbd | T4 | outside |  | bacc |  | 0.0016 | -0.0008 | 0.0040 | -0.0008 | 0.0040 | 0.1958 |  |  |
+| * | cbd | T4 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | T4 | outside |  | specificity |  | 0.0032 | -0.0016 | 0.0079 | -0.0016 | 0.0079 | 0.1958 |  |  |
+| * | cbd | ref:A0 | inside |  | auroc |  | 0.2600 | 0.2411 | 0.2790 | 0.2411 | 0.2790 | 0.0002 |  |  |
+| * | cbd | ref:A0 | inside |  | bacc |  | 0.2735 | 0.2614 | 0.2854 | 0.2614 | 0.2854 | 0.0002 |  |  |
+| * | cbd | ref:A0 | inside |  | sensitivity |  | -0.0296 | -0.0436 | -0.0168 | -0.0436 | -0.0168 | 0.0002 |  |  |
+| * | cbd | ref:A0 | inside |  | specificity |  | 0.5766 | 0.5563 | 0.5966 | 0.5563 | 0.5966 | 0.0002 |  |  |
+| * | cbd | ref:A0 | outside |  | auroc |  | 0.2601 | 0.2421 | 0.2783 | 0.2421 | 0.2783 | 0.0002 |  |  |
+| * | cbd | ref:A0 | outside |  | bacc |  | 0.2340 | 0.2212 | 0.2466 | 0.2212 | 0.2466 | 0.0002 |  |  |
+| * | cbd | ref:A0 | outside |  | sensitivity |  | -0.0345 | -0.0498 | -0.0206 | -0.0498 | -0.0206 | 0.0002 |  |  |
+| * | cbd | ref:A0 | outside |  | specificity |  | 0.5025 | 0.4821 | 0.5229 | 0.4821 | 0.5229 | 0.0002 |  |  |
+| * | cbd | ref:A1 | inside |  | auroc |  | 0.5268 | 0.5020 | 0.5515 | 0.5020 | 0.5515 | 0.0002 |  |  |
+| * | cbd | ref:A1 | inside |  | bacc |  | 0.1873 | 0.1746 | 0.1998 | 0.1746 | 0.1998 | 0.0002 |  |  |
+| * | cbd | ref:A1 | inside |  | sensitivity |  | -0.0410 | -0.0575 | -0.0261 | -0.0575 | -0.0261 | 0.0002 |  |  |
+| * | cbd | ref:A1 | inside |  | specificity |  | 0.4155 | 0.3957 | 0.4359 | 0.3957 | 0.4359 | 0.0002 |  |  |
+| * | cbd | ref:A1 | outside |  | auroc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A1 | outside |  | bacc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A1 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A1 | outside |  | specificity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A4 | inside |  | auroc |  | 0.2610 | 0.2494 | 0.2727 | 0.2494 | 0.2727 | 0.0002 |  |  |
+| * | cbd | ref:A4 | inside |  | bacc |  | 0.1203 | 0.1101 | 0.1309 | 0.1101 | 0.1309 | 0.0002 |  |  |
+| * | cbd | ref:A4 | inside |  | sensitivity |  | -0.0181 | -0.0294 | -0.0082 | -0.0294 | -0.0082 | 0.0002 |  |  |
+| * | cbd | ref:A4 | inside |  | specificity |  | 0.2588 | 0.2409 | 0.2770 | 0.2409 | 0.2770 | 0.0002 |  |  |
+| * | cbd | ref:A4 | outside |  | auroc |  | 0.2193 | 0.2093 | 0.2296 | 0.2093 | 0.2296 | 0.0002 |  |  |
+| * | cbd | ref:A4 | outside |  | bacc |  | 0.0975 | 0.0874 | 0.1076 | 0.0874 | 0.1076 | 0.0002 |  |  |
+| * | cbd | ref:A4 | outside |  | sensitivity |  | -0.0198 | -0.0315 | -0.0095 | -0.0315 | -0.0095 | 0.0002 |  |  |
+| * | cbd | ref:A4 | outside |  | specificity |  | 0.2149 | 0.1983 | 0.2320 | 0.1983 | 0.2320 | 0.0002 |  |  |
+| * | cbd | ref:A5 | inside |  | auroc |  | 0.2276 | 0.2166 | 0.2388 | 0.2166 | 0.2388 | 0.0002 |  |  |
+| * | cbd | ref:A5 | inside |  | bacc |  | 0.1145 | 0.1041 | 0.1247 | 0.1041 | 0.1247 | 0.0002 |  |  |
+| * | cbd | ref:A5 | inside |  | sensitivity |  | -0.0181 | -0.0294 | -0.0082 | -0.0294 | -0.0082 | 0.0002 |  |  |
+| * | cbd | ref:A5 | inside |  | specificity |  | 0.2470 | 0.2296 | 0.2647 | 0.2296 | 0.2647 | 0.0002 |  |  |
+| * | cbd | ref:A5 | outside |  | auroc |  | 0.2194 | 0.2087 | 0.2300 | 0.2087 | 0.2300 | 0.0002 |  |  |
+| * | cbd | ref:A5 | outside |  | bacc |  | 0.1043 | 0.0941 | 0.1144 | 0.0941 | 0.1144 | 0.0002 |  |  |
+| * | cbd | ref:A5 | outside |  | sensitivity |  | -0.0181 | -0.0291 | -0.0082 | -0.0291 | -0.0082 | 0.0002 |  |  |
+| * | cbd | ref:A5 | outside |  | specificity |  | 0.2266 | 0.2098 | 0.2442 | 0.2098 | 0.2442 | 0.0002 |  |  |
+| * | cbd | ref:A6 | inside |  | auroc |  | 0.1262 | 0.1181 | 0.1346 | 0.1181 | 0.1346 | 0.0002 |  |  |
+| * | cbd | ref:A6 | inside |  | bacc |  | 0.0377 | 0.0317 | 0.0438 | 0.0317 | 0.0438 | 0.0002 |  |  |
+| * | cbd | ref:A6 | inside |  | sensitivity |  | -0.0049 | -0.0110 | 0.0000 | -0.0110 | 0.0000 | 0.1012 |  |  |
+| * | cbd | ref:A6 | inside |  | specificity |  | 0.0803 | 0.0697 | 0.0913 | 0.0697 | 0.0913 | 0.0002 |  |  |
+| * | cbd | ref:A6 | outside |  | auroc |  | 0.0167 | 0.0141 | 0.0194 | 0.0141 | 0.0194 | 0.0002 |  |  |
+| * | cbd | ref:A6 | outside |  | bacc |  | 0.0070 | 0.0039 | 0.0101 | 0.0039 | 0.0101 | 0.0002 |  |  |
+| * | cbd | ref:A6 | outside |  | sensitivity |  | -0.0017 | -0.0056 | 0.0000 | -0.0056 | 0.0000 | 0.7381 |  |  |
+| * | cbd | ref:A6 | outside |  | specificity |  | 0.0157 | 0.0107 | 0.0210 | 0.0107 | 0.0210 | 0.0002 |  |  |
+| * | cbd | ref:A7 | inside |  | auroc |  | 0.2086 | 0.1967 | 0.2207 | 0.1967 | 0.2207 | 0.0002 |  |  |
+| * | cbd | ref:A7 | inside |  | bacc |  | 0.0715 | 0.0632 | 0.0796 | 0.0632 | 0.0796 | 0.0002 |  |  |
+| * | cbd | ref:A7 | inside |  | sensitivity |  | -0.0082 | -0.0171 | 0.0000 | -0.0171 | 0.0000 | 0.0520 |  |  |
+| * | cbd | ref:A7 | inside |  | specificity |  | 0.1512 | 0.1372 | 0.1655 | 0.1372 | 0.1655 | 0.0002 |  |  |
+| * | cbd | ref:A7 | outside |  | auroc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A7 | outside |  | bacc |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A7 | outside |  | sensitivity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+| * | cbd | ref:A7 | outside |  | specificity |  | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |  |  |
+
+### arm status
+
+| mark | dataset | arm | position | test | metric | primary | diff | lo | hi | lo95 | hi95 | p | auroc | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T0 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | ham | T1 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | ham | T2 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | ham | T3 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | ham | T4 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | cbd | T0 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | cbd | T1 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | cbd | T2 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | cbd | T3 |  |  |  |  |  |  |  |  |  |  |  | ok |
+| * | cbd | T4 |  |  |  |  |  |  |  |  |  |  |  | ok |
+
+### interaction differences
+
+| mark | dataset | kind | arm | diff | lo95 | hi95 | p |
+|---|---|---|---|---|---|---|---|
+| * | ham | interaction difference vs T1 | T0 - T1 | 0.0754 | 0.0629 | 0.0882 | 0.0002 |
+| * | ham | interaction difference vs T1 | T2 - T1 | -0.0002 | -0.0007 | 0.0003 | 0.3894 |
+| * | ham | interaction difference vs T1 | T3 - T1 | -0.0019 | -0.0035 | -0.0005 | 0.0106 |
+| * | ham | interaction difference vs T1 | T4 - T1 | -0.0016 | -0.0031 | -0.0002 | 0.0264 |
+| * | ham | interaction difference vs T1 | ref:A1 - T1 | 0.2950 | 0.2692 | 0.3213 | 0.0002 |
+| * | ham | interaction difference vs T1 | ref:A4 - T1 | 0.0731 | 0.0615 | 0.0852 | 0.0002 |
+| * | ham | interaction difference vs T1 | ref:A7 - T1 | 0.1538 | 0.1354 | 0.1727 | 0.0002 |
+| * | cbd | interaction difference vs T1 | T0 - T1 | -0.0158 | -0.0208 | -0.0109 | 0.0002 |
+| * | cbd | interaction difference vs T1 | T2 - T1 | -0.0352 | -0.0390 | -0.0315 | 0.0002 |
+| * | cbd | interaction difference vs T1 | T3 - T1 | -0.0082 | -0.0100 | -0.0065 | 0.0002 |
+| * | cbd | interaction difference vs T1 | T4 - T1 | -0.0270 | -0.0305 | -0.0235 | 0.0002 |
+| * | cbd | interaction difference vs T1 | ref:A1 - T1 | 0.4042 | 0.3775 | 0.4315 | 0.0002 |
+| * | cbd | interaction difference vs T1 | ref:A4 - T1 | 0.0155 | 0.0084 | 0.0227 | 0.0002 |
+| * | cbd | interaction difference vs T1 | ref:A7 - T1 | 0.1862 | 0.1687 | 0.2039 | 0.0002 |
+
+### clean -> position change (intervened images, then full population)
+
+| mark | dataset | arm | test | population | class | n | n_intervened | n_class_total | mean_abs_dp | flip_rate | margin_shift |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | ham | T0 | inside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.2384 | 0.2347 | 3.8234 |
+| * | ham | T0 | inside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.4083 | 0.5161 | 3.0652 |
+| * | ham | T0 | inside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.2159 | 0.2125 | 3.4613 |
+| * | ham | T0 | inside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0435 | 0.0550 | 0.3265 |
+| * | ham | T0 | outside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.1460 | 0.1329 | 2.5354 |
+| * | ham | T0 | outside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.2181 | 0.2581 | 1.6559 |
+| * | ham | T0 | outside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.1321 | 0.1203 | 2.2952 |
+| * | ham | T0 | outside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0232 | 0.0275 | 0.1764 |
+| * | ham | T1 | inside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0242 | 0.0207 | 0.2967 |
+| * | ham | T1 | inside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0976 | 0.1613 | -0.2226 |
+| * | ham | T1 | inside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0219 | 0.0188 | 0.2686 |
+| * | ham | T1 | inside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0104 | 0.0172 | -0.0237 |
+| * | ham | T1 | outside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0135 | 0.0160 | -0.1654 |
+| * | ham | T1 | outside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0196 | 0.0645 | -0.0905 |
+| * | ham | T1 | outside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0123 | 0.0145 | -0.1497 |
+| * | ham | T1 | outside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0021 | 0.0069 | -0.0096 |
+| * | ham | T2 | inside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0245 | 0.0236 | 0.1249 |
+| * | ham | T2 | inside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0981 | 0.1613 | -0.2522 |
+| * | ham | T2 | inside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0222 | 0.0213 | 0.1131 |
+| * | ham | T2 | inside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0105 | 0.0172 | -0.0269 |
+| * | ham | T2 | outside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0141 | 0.0123 | -0.1107 |
+| * | ham | T2 | outside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0230 | 0.0645 | -0.1429 |
+| * | ham | T2 | outside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0128 | 0.0111 | -0.1002 |
+| * | ham | T2 | outside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0025 | 0.0069 | -0.0152 |
+| * | ham | T3 | inside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0162 | 0.0113 | 0.0359 |
+| * | ham | T3 | inside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0601 | 0.1290 | -0.0696 |
+| * | ham | T3 | inside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0147 | 0.0102 | 0.0325 |
+| * | ham | T3 | inside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0064 | 0.0137 | -0.0074 |
+| * | ham | T3 | outside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0092 | 0.0075 | -0.0128 |
+| * | ham | T3 | outside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0123 | 0.0000 | -0.0040 |
+| * | ham | T3 | outside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0083 | 0.0068 | -0.0115 |
+| * | ham | T3 | outside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0013 | 0.0000 | -0.0004 |
+| * | ham | T4 | inside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0164 | 0.0085 | 0.0354 |
+| * | ham | T4 | inside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0593 | 0.1290 | -0.0639 |
+| * | ham | T4 | inside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0148 | 0.0077 | 0.0321 |
+| * | ham | T4 | inside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0063 | 0.0137 | -0.0068 |
+| * | ham | T4 | outside | intervened | 0.0000 | 1061.0000 | 1061.0000 | 1172.0000 | 0.0092 | 0.0066 | -0.0009 |
+| * | ham | T4 | outside | intervened | 1.0000 | 31.0000 | 31.0000 | 291.0000 | 0.0141 | 0.0000 | -0.0358 |
+| * | ham | T4 | outside | full population | 0.0000 | 1172.0000 | 1061.0000 | 1172.0000 | 0.0083 | 0.0060 | -0.0008 |
+| * | ham | T4 | outside | full population | 1.0000 | 291.0000 | 31.0000 | 291.0000 | 0.0015 | 0.0000 | -0.0038 |
+| * | cbd | T0 | inside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.4656 | 0.6068 | 3.2989 |
+| * | cbd | T0 | inside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.3576 | 0.3704 | 3.1207 |
+| * | cbd | T0 | inside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.4131 | 0.5384 | 2.9271 |
+| * | cbd | T0 | inside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0317 | 0.0328 | 0.2767 |
+| * | cbd | T0 | outside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.4327 | 0.5562 | 3.1048 |
+| * | cbd | T0 | outside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.3034 | 0.2593 | 2.8656 |
+| * | cbd | T0 | outside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.3840 | 0.4935 | 2.7549 |
+| * | cbd | T0 | outside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0269 | 0.0230 | 0.2541 |
+| * | cbd | T1 | inside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0567 | 0.0557 | 0.3048 |
+| * | cbd | T1 | inside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0513 | 0.0556 | -0.3362 |
+| * | cbd | T1 | inside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0503 | 0.0494 | 0.2705 |
+| * | cbd | T1 | inside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0046 | 0.0049 | -0.0298 |
+| * | cbd | T1 | outside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0354 | 0.0405 | 0.0553 |
+| * | cbd | T1 | outside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0249 | 0.0000 | 0.1199 |
+| * | cbd | T1 | outside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0315 | 0.0359 | 0.0490 |
+| * | cbd | T1 | outside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0022 | 0.0000 | 0.0106 |
+| * | cbd | T2 | inside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0345 | 0.0334 | 0.0182 |
+| * | cbd | T2 | inside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0272 | 0.0741 | -0.1524 |
+| * | cbd | T2 | inside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0306 | 0.0296 | 0.0161 |
+| * | cbd | T2 | inside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0024 | 0.0066 | -0.0135 |
+| * | cbd | T2 | outside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0195 | 0.0197 | 0.0822 |
+| * | cbd | T2 | outside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0252 | 0.0185 | 0.0801 |
+| * | cbd | T2 | outside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0173 | 0.0175 | 0.0730 |
+| * | cbd | T2 | outside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0022 | 0.0016 | 0.0071 |
+| * | cbd | T3 | inside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0479 | 0.0521 | 0.1262 |
+| * | cbd | T3 | inside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0479 | 0.0556 | -0.2613 |
+| * | cbd | T3 | inside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0425 | 0.0463 | 0.1120 |
+| * | cbd | T3 | inside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0042 | 0.0049 | -0.0232 |
+| * | cbd | T3 | outside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0312 | 0.0273 | 0.0028 |
+| * | cbd | T3 | outside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0242 | 0.0185 | 0.0835 |
+| * | cbd | T3 | outside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0277 | 0.0242 | 0.0025 |
+| * | cbd | T3 | outside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0021 | 0.0016 | 0.0074 |
+| * | cbd | T4 | inside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0256 | 0.0223 | 0.0196 |
+| * | cbd | T4 | inside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0232 | 0.0556 | -0.1124 |
+| * | cbd | T4 | inside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0227 | 0.0198 | 0.0174 |
+| * | cbd | T4 | inside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0021 | 0.0049 | -0.0100 |
+| * | cbd | T4 | outside | intervened | 0.0000 | 1976.0000 | 1976.0000 | 2227.0000 | 0.0147 | 0.0147 | 0.0390 |
+| * | cbd | T4 | outside | intervened | 1.0000 | 54.0000 | 54.0000 | 609.0000 | 0.0193 | 0.0000 | 0.0512 |
+| * | cbd | T4 | outside | full population | 0.0000 | 2227.0000 | 1976.0000 | 2227.0000 | 0.0130 | 0.0130 | 0.0346 |
+| * | cbd | T4 | outside | full population | 1.0000 | 609.0000 | 54.0000 | 609.0000 | 0.0017 | 0.0000 | 0.0045 |
+
+![a8_p3 cbd](plots/a8_p3_cbd.png)
+
+
+![a8_p3 ham](plots/a8_p3_ham.png)
 
 
 ## b2_results.csv (pooled rows; per-fold rows in the CSV)
@@ -1547,6 +2228,836 @@ not scored yet
 | * | without the 32 byte-identical images | pooled | DermLIP_ViT-B-16 probe | 0.9264 | 0.7241 | 0.7030 | 0.3647 | 0.0490 |
 | * | without the 32 byte-identical images | pooled | DermLIP_PanDerm-B probe | 0.9128 | 0.6911 | 1.1539 | 0.4522 | 0.1680 |
 
+## p4_results.csv (pooled rows; per-fold rows in the CSV)
+
+| mark | experiment | dataset | arm | position | variant | metric | value | lo95 | hi95 | p | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | auroc | 0.6367063345406164 | 0.5685 | 0.7014 |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | auroc difference vs registered disc | 0.2124695099416069 | 0.1821 | 0.2433 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | auroc difference vs clean | -0.20474536181535963 | -0.2418 | -0.1703 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | auroc | 0.6496784684751276 | 0.5822 | 0.7147 |  |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | auroc difference vs registered disc | 0.22544164387611804 | 0.1930 | 0.2594 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | auroc difference vs clean | -0.1917732278808485 | -0.2252 | -0.1592 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | auroc | 0.841451696355976 | 0.7911 | 0.8875 |  |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | auroc difference vs registered disc | 0.41721487175696653 | 0.3619 | 0.4730 | 0.0002 |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 1.1420943800022343e-05 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | auroc | 0.8430039175105329 | 0.7907 | 0.8900 |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | auroc difference vs registered disc | 0.08171335649345846 | 0.0640 | 0.1009 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | auroc difference vs clean | -0.03540542538251168 | -0.0485 | -0.0233 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | auroc | 0.864069776036662 | 0.8150 | 0.9076 |  |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | auroc difference vs registered disc | 0.10277921501958753 | 0.0816 | 0.1252 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | auroc difference vs clean | -0.014339566856382602 | -0.0266 | -0.0031 | 0.0148 |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | auroc | 0.8784093428930446 | 0.8334 | 0.9179 |  |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | auroc difference vs registered disc | 0.11711878187597013 | 0.0913 | 0.1443 | 0.0002 |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 1.6569309095881835e-06 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | auroc | 0.8152487249611945 | 0.7648 | 0.8623 |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | auroc difference vs registered disc | 0.1165644171779141 | 0.0918 | 0.1429 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | auroc difference vs clean | -0.009608988099637839 | -0.0243 | 0.0055 | 0.2192 |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | auroc | 0.7932958829181758 | 0.7374 | 0.8453 |  |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | auroc difference vs registered disc | 0.09461157513489538 | 0.0734 | 0.1185 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | auroc difference vs clean | -0.031561830142656566 | -0.0451 | -0.0180 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | auroc | 0.8248577130608323 | 0.7731 | 0.8717 |  |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | auroc difference vs registered disc | 0.12617340527755194 | 0.0990 | 0.1553 | 0.0002 |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 2.81901526820727e-05 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | auroc | 0.8551629832212285 | 0.8078 | 0.8987 |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | auroc difference vs registered disc | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A1 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | auroc | 0.8551629832212285 | 0.8078 | 0.8987 |  |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | auroc difference vs registered disc | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | auroc | 0.8551629832212285 | 0.8078 | 0.8987 |  |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | auroc difference vs registered disc | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A1 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 4.534431763944524e-06 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | auroc | 0.8220489319240151 | 0.7692 | 0.8705 |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | auroc difference vs registered disc | 0.044053514672185656 | 0.0339 | 0.0554 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | auroc difference vs clean | -0.06619114494788969 | -0.0846 | -0.0490 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A4 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | auroc | 0.8345036588070072 | 0.7830 | 0.8814 |  |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | auroc difference vs registered disc | 0.05650824155517775 | 0.0436 | 0.0707 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | auroc difference vs clean | -0.053736418064897595 | -0.0692 | -0.0395 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | auroc | 0.8882400768719048 | 0.8463 | 0.9253 |  |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | auroc difference vs registered disc | 0.11024465962007535 | 0.0857 | 0.1364 | 0.0002 |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A4 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 1.76094278236949e-06 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | auroc | 0.8551999408677655 | 0.8076 | 0.8983 |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | auroc difference vs registered disc | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | A7 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | auroc | 0.8551999408677655 | 0.8076 | 0.8983 |  |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | auroc difference vs registered disc | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | A7 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | auroc | 0.8551999408677655 | 0.8076 | 0.8983 |  |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | auroc difference vs registered disc | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | A7 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 6.868087822756164e-06 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | auroc | 0.9246064010643802 | 0.8902 | 0.9544 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | auroc difference vs registered disc | 0.010791632788824002 | 0.0064 | 0.0156 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | auroc difference vs clean | 0.007465444600487814 | 0.0026 | 0.0128 | 0.0032 |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | auroc | 0.9271195210289008 | 0.8936 | 0.9564 |  |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | auroc difference vs registered disc | 0.01330475275334464 | 0.0076 | 0.0196 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | auroc difference vs clean | 0.009978564565008452 | 0.0041 | 0.0163 | 0.0010 |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | auroc | 0.9171409564638924 | 0.8812 | 0.9485 |  |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | auroc difference vs registered disc | 0.0033261881883361877 | -0.0012 | 0.0083 | 0.1486 |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | auroc | 0.9254194692881957 | 0.8919 | 0.9547 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | auroc difference vs registered disc | 0.011752531598787752 | 0.0068 | 0.0173 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | auroc difference vs clean | 0.009128538694655908 | 0.0038 | 0.0150 | 0.0010 |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | auroc | 0.9281912927784759 | 0.8953 | 0.9567 |  |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | auroc difference vs registered disc | 0.014524355089067909 | 0.0084 | 0.0213 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | auroc difference vs clean | 0.011900362184936064 | 0.0057 | 0.0185 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | auroc | 0.9162909305935398 | 0.8803 | 0.9477 |  |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | auroc difference vs registered disc | 0.0026239929041318444 | -0.0018 | 0.0074 | 0.2516 |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | auroc | 0.9249759775297509 | 0.8907 | 0.9547 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | auroc difference vs registered disc | 0.01016335279769387 | 0.0061 | 0.0149 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | auroc difference vs clean | 0.007206741074728407 | 0.0025 | 0.0123 | 0.0024 |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | auroc | 0.9269347327962155 | 0.8936 | 0.9561 |  |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | auroc difference vs registered disc | 0.012122108064158477 | 0.0067 | 0.0182 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | auroc difference vs clean | 0.009165496341193013 | 0.0037 | 0.0150 | 0.0014 |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | auroc | 0.9177692364550225 | 0.8821 | 0.9490 |  |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | auroc difference vs registered disc | 0.002956611722965463 | -0.0012 | 0.0077 | 0.1718 |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | auroc | 0.9251607657624362 | 0.8914 | 0.9545 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | auroc difference vs registered disc | 0.01023726809076797 | 0.0059 | 0.0152 | 0.0002 |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | auroc difference vs clean | 0.008315470470840358 | 0.0031 | 0.0139 | 0.0022 |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | inside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | auroc | 0.927230393968512 | 0.8944 | 0.9561 |  |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | auroc difference vs registered disc | 0.012306896296843783 | 0.0068 | 0.0183 | 0.0002 |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | auroc difference vs clean | 0.010385098676916171 | 0.0045 | 0.0167 | 0.0006 |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | inside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | auroc | 0.9168452952915959 | 0.8810 | 0.9482 |  |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | auroc difference vs registered disc | 0.0019217976199276121 | -0.0021 | 0.0062 | 0.3422 |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | auroc | 0.914221302387464 | 0.8772 | 0.9463 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | auroc difference vs registered disc | -0.003437061127947283 | -0.0061 | -0.0010 | 0.0048 |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | auroc difference vs clean | -0.0029196540764283574 | -0.0084 | 0.0016 | 0.2288 |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T1 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | auroc | 0.9171039988173553 | 0.8808 | 0.9483 |  |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | auroc difference vs registered disc | -0.0005543646980560313 | -0.0039 | 0.0024 | 0.7725 |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | auroc difference vs clean | -3.695764653710576e-05 | -0.0050 | 0.0044 | 0.9803 |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T1 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | auroc | 0.9171409564638924 | 0.8812 | 0.9485 |  |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | auroc difference vs registered disc | -0.0005174070515189255 | -0.0047 | 0.0043 | 0.8437 |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T1 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | auroc | 0.9175474905758001 | 0.8814 | 0.9487 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | auroc difference vs registered disc | -0.0018109246803164059 | -0.0046 | 0.0008 | 0.1736 |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | auroc difference vs clean | 0.0012565599822602636 | -0.0033 | 0.0055 | 0.5785 |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T2 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | auroc | 0.9188410082045976 | 0.8835 | 0.9492 |  |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | auroc difference vs registered disc | -0.0005174070515189255 | -0.0039 | 0.0025 | 0.7687 |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | auroc difference vs clean | 0.002550077611057744 | -0.0018 | 0.0067 | 0.2438 |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T2 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | auroc | 0.9162909305935398 | 0.8803 | 0.9477 |  |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | auroc difference vs registered disc | -0.0030674846625766694 | -0.0067 | 0.0007 | 0.1102 |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T2 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | auroc | 0.9144430482666864 | 0.8775 | 0.9464 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | auroc difference vs registered disc | -0.003547934067558489 | -0.0063 | -0.0012 | 0.0038 |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | auroc difference vs clean | -0.0033261881883360767 | -0.0087 | 0.0010 | 0.1442 |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T3 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | auroc | 0.9172148717569665 | 0.8809 | 0.9483 |  |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | auroc difference vs registered disc | -0.0007761105772784438 | -0.0041 | 0.0022 | 0.6713 |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | auroc difference vs clean | -0.0005543646980560313 | -0.0053 | 0.0037 | 0.7981 |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T3 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | auroc | 0.9177692364550225 | 0.8821 | 0.9490 |  |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | auroc difference vs registered disc | -0.0002217458792224125 | -0.0041 | 0.0043 | 0.9455 |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T3 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | auroc | 0.9168452952915959 | 0.8807 | 0.9482 |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | auroc difference vs registered disc | -0.002513119964520638 | -0.0053 | -0.0001 | 0.0440 |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | auroc difference vs clean | 0.0 | -0.0044 | 0.0038 | 1.0000 |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | shift |  |  |  |  |  |
+| * | P4.1 unseen artifact (square) | pad | T4 | outside | square | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | auroc | 0.9186192623253752 | 0.8832 | 0.9494 |  |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | auroc difference vs registered disc | -0.000739152930741338 | -0.0040 | 0.0021 | 0.6503 |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | auroc difference vs clean | 0.0017739670337793 | -0.0021 | 0.0055 | 0.3582 |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 neutral occluder | pad | T4 | outside | neutral | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | auroc | 0.9168452952915959 | 0.8810 | 0.9482 |  |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | auroc difference vs registered disc | -0.002513119964520638 | -0.0059 | 0.0011 | 0.1596 |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | auroc difference vs clean | 0.0 | 0.0000 | 0.0000 | 1.0000 |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | shift |  |  |  |  |  |
+| * | P4.2 no-change render | pad | T4 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0 |  |  |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe | inside |  | selection | 0.3 |  |  |  | ok |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE | inside |  | selection | 10.0 |  |  |  | ok |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe | outside |  | selection | 1.0 |  |  |  | ok |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE | outside |  | selection | 3.0 |  |  |  | ok |
+| * | P4.3 DermLIP transfer | pad | official probe | inside | reversed | auroc | 0.5070958681351172 | 0.4350 | 0.5785 |  |  |
+| * | P4.3 DermLIP transfer | pad | official probe | inside | clean | auroc | 0.8299578682829477 | 0.7809 | 0.8751 |  |  |
+| * | P4.3 DermLIP transfer | pad | official probe | outside | reversed | auroc | 0.5924680316357455 | 0.5227 | 0.6611 |  |  |
+| * | P4.3 DermLIP transfer | pad | official probe | outside | clean | auroc | 0.8404168822529381 | 0.7921 | 0.8849 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe | inside | reversed | auroc | 0.35834134082341634 | 0.2929 | 0.4252 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe | inside | clean | auroc | 0.8351319387981373 | 0.7840 | 0.8802 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE | inside | reversed | auroc | 0.7449922388942272 | 0.6815 | 0.8032 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE | inside | clean | auroc | 0.8369059058319166 | 0.7873 | 0.8816 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe | outside | reversed | auroc | 0.5514450439795994 | 0.4803 | 0.6215 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe | outside | clean | auroc | 0.8533890161874492 | 0.8058 | 0.8962 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE | outside | reversed | auroc | 0.812329070884766 | 0.7568 | 0.8623 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE | outside | clean | auroc | 0.8718308818094463 | 0.8265 | 0.9118 |  |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe - official probe | inside | reversed | auroc difference | -0.14875452731170086 | -0.1849 | -0.1129 | 0.0002 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe - official probe | inside | clean | auroc difference | 0.005174070515189588 | -0.0242 | 0.0339 | 0.7393 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe - official probe | outside | reversed | auroc difference | -0.04102298765614609 | -0.0698 | -0.0144 | 0.0044 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe - official probe | outside | clean | auroc difference | 0.012972133934511132 | -0.0079 | 0.0339 | 0.2322 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE - official probe | inside | reversed | auroc difference | 0.23789637075910997 | 0.2008 | 0.2763 | 0.0002 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE - official probe | inside | clean | auroc difference | 0.006948037548968888 | -0.0145 | 0.0285 | 0.5211 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE - official probe | outside | reversed | auroc difference | 0.21986103924902056 | 0.1815 | 0.2599 | 0.0002 |  |
+| * | P4.3 DermLIP transfer | pad | matched whole-image probe + within-class LEACE - official probe | outside | clean | auroc difference | 0.031413999556508254 | 0.0100 | 0.0534 | 0.0054 |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation |  |  | grid | 0 of 5 failed; guard not fired |  |  |  | ok |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation |  |  | selected (lambda, C) | (0.0, 0.3) |  |  |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty |  |  | grid | 0 of 15 failed; guard not fired |  |  |  | ok |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty |  |  | selected (lambda, C) | (0.01, 0.3) |  |  |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation | inside | reversed | auroc | 0.8845073545716609 | 0.8423 | 0.9210 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation | inside | clean | auroc | 0.8897183827333875 | 0.8481 | 0.9254 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation | outside | reversed | auroc | 0.8864661098381255 | 0.8442 | 0.9228 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation | outside | clean | auroc | 0.8897183827333875 | 0.8481 | 0.9254 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty | inside | reversed | auroc | 0.8860226180796806 | 0.8442 | 0.9221 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty | inside | clean | auroc | 0.8902727474314436 | 0.8490 | 0.9257 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty | outside | reversed | auroc | 0.8869465592431074 | 0.8446 | 0.9231 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty | outside | clean | auroc | 0.8902727474314436 | 0.8490 | 0.9257 |  |  |
+| * | P4.3 DermLIP transfer | pad | triplet augmentation + A8 penalty - triplet augmentation |  |  | worse-position reversed AUROC difference | 0.0015152635080197818 | 0.0000 | 0.0027 | 0.0542 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | true flags (seed 0) | selected (alpha, C); flags used | (1.0, 30.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 (seed 0) | selected (alpha, C); flags used | (1.0, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) (seed 0) | selected (alpha, C); flags used | (1.0, 30.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 (seed 1) | selected (alpha, C); flags used | (1.0, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) (seed 1) | selected (alpha, C); flags used | (1.0, 30.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 (seed 2) | selected (alpha, C); flags used | (1.0, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) (seed 2) | selected (alpha, C); flags used | (1.0, 30.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | true flags | 0 | auroc | 0.6986843077832804 | 0.6339 | 0.7603 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | true flags | 0 | auroc | 0.8248577130608323 | 0.7731 | 0.8717 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 0 | auroc | 0.557727843890901 | 0.4881 | 0.6256 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 0 | auroc difference vs true flags | -0.14095646389237937 | -0.1762 | -0.1090 | 0.0002 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 0 | auroc | 0.8273338753788159 | 0.7750 | 0.8745 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 0 | auroc difference vs true flags | 0.0024761623179835324 | -0.0200 | 0.0243 | 0.8213 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 0 | auroc | 0.6735161504915367 | 0.6073 | 0.7369 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | -0.02516815729174371 | -0.0357 | -0.0149 | 0.0002 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 0 | auroc | 0.8170596496415108 | 0.7637 | 0.8653 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | -0.007798063419321544 | -0.0146 | -0.0012 | 0.0204 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 1 | auroc | 0.5665976790597975 | 0.4978 | 0.6346 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 1 | auroc difference vs true flags | -0.13208662872348287 | -0.1660 | -0.0986 | 0.0002 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 1 | auroc | 0.8255599083450366 | 0.7749 | 0.8715 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 1 | auroc difference vs true flags | 0.0007021952842042323 | -0.0211 | 0.0222 | 0.9341 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 1 | auroc | 0.6765097198610392 | 0.6100 | 0.7396 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | -0.02217458792224114 | -0.0304 | -0.0144 | 0.0002 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 1 | auroc | 0.8186118707960677 | 0.7654 | 0.8666 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | -0.006245842264764656 | -0.0117 | -0.0011 | 0.0176 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 2 | auroc | 0.5319314066080272 | 0.4599 | 0.6029 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 2 | auroc difference vs true flags | -0.1667529011752532 | -0.1996 | -0.1359 | 0.0002 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 2 | auroc | 0.825190331879666 | 0.7720 | 0.8727 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | noisy flags p=0.1 | 2 | auroc difference vs true flags | 0.00033261881883361877 | -0.0165 | 0.0176 | 0.9657 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 2 | auroc | 0.686636115012196 | 0.6211 | 0.7492 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | -0.012048192771084376 | -0.0209 | -0.0032 | 0.0080 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 2 | auroc | 0.8210510754675142 | 0.7689 | 0.8685 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | inside | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | -0.0038066375933181185 | -0.0104 | 0.0028 | 0.2622 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | true flags (seed 0) | selected (alpha, C); flags used | (0.5, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 (seed 0) | selected (alpha, C); flags used | (0.5, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) (seed 0) | selected (alpha, C); flags used | (0.5, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 (seed 1) | selected (alpha, C); flags used | (1.0, 3.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) (seed 1) | selected (alpha, C); flags used | (0.5, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 (seed 2) | selected (alpha, C); flags used | (0.5, 10.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) (seed 2) | selected (alpha, C); flags used | (1.0, 3.0); [0] |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | true flags | 0 | auroc | 0.8551999408677655 | 0.8076 | 0.8983 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | true flags | 0 | auroc | 0.8551999408677655 | 0.8076 | 0.8983 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 0 | auroc | 0.8546086185231725 | 0.8076 | 0.8981 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 0 | auroc difference vs true flags | -0.000591322344593026 | -0.0040 | 0.0026 | 0.7613 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 0 | auroc | 0.8546086185231725 | 0.8076 | 0.8981 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 0 | auroc difference vs true flags | -0.000591322344593026 | -0.0040 | 0.0026 | 0.7613 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 0 | auroc | 0.8535738044201345 | 0.8060 | 0.8966 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | -0.001626136447630988 | -0.0044 | 0.0010 | 0.2340 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 0 | auroc | 0.8535738044201345 | 0.8060 | 0.8966 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | -0.001626136447630988 | -0.0044 | 0.0010 | 0.2340 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 1 | auroc | 0.8551629832212285 | 0.8079 | 0.8978 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 1 | auroc difference vs true flags | -3.695764653699474e-05 | -0.0047 | 0.0047 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 1 | auroc | 0.8551629832212285 | 0.8079 | 0.8978 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 1 | auroc difference vs true flags | -3.695764653699474e-05 | -0.0047 | 0.0047 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 1 | auroc | 0.8533520585409121 | 0.8058 | 0.8966 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | -0.0018478823268534006 | -0.0044 | 0.0007 | 0.1636 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 1 | auroc | 0.8533520585409121 | 0.8058 | 0.8966 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | -0.0018478823268534006 | -0.0044 | 0.0007 | 0.1636 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 2 | auroc | 0.8551629832212285 | 0.8075 | 0.8987 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 2 | auroc difference vs true flags | -3.695764653699474e-05 | -0.0034 | 0.0032 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 2 | auroc | 0.8551629832212285 | 0.8075 | 0.8987 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | noisy flags p=0.1 | 2 | auroc difference vs true flags | -3.695764653699474e-05 | -0.0034 | 0.0032 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 2 | auroc | 0.8487693103703157 | 0.7998 | 0.8932 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | -0.006430630497449852 | -0.0110 | -0.0020 | 0.0034 |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 2 | auroc | 0.8487693103703157 | 0.7998 | 0.8932 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | A7 | outside | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | -0.006430630497449852 | -0.0110 | -0.0020 | 0.0034 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | true flags (seed 0) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | noisy flags p=0.1 (seed 0) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | predicted flags (10 % labelled) (seed 0) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | noisy flags p=0.1 (seed 1) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | predicted flags (10 % labelled) (seed 1) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | noisy flags p=0.1 (seed 2) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 |  | predicted flags (10 % labelled) (seed 2) | selected (lambda, C) | (0.01, 3.0) |  |  |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | true flags | 0 | auroc | 0.9149234976716683 | 0.8789 | 0.9466 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | true flags | 0 | auroc | 0.9193584152561165 | 0.8837 | 0.9502 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | true flags | 0 | auroc | 0.9168452952915959 | 0.8810 | 0.9482 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | noisy flags p=0.1 | 0 | auroc | 0.9138147682755562 | 0.8776 | 0.9459 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | noisy flags p=0.1 | 0 | auroc difference vs true flags | -0.0011087293961120626 | -0.0026 | 0.0003 | 0.1194 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | noisy flags p=0.1 | 0 | auroc | 0.9176583635154113 | 0.8815 | 0.9492 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | noisy flags p=0.1 | 0 | auroc difference vs true flags | -0.0017000517407051996 | -0.0031 | -0.0004 | 0.0120 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | noisy flags p=0.1 | 0 | auroc | 0.9168083376450588 | 0.8812 | 0.9481 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | noisy flags p=0.1 | 0 | auroc difference vs true flags | -3.695764653710576e-05 | -0.0015 | 0.0015 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | predicted flags (10 % labelled) | 0 | auroc | 0.9150343706112795 | 0.8790 | 0.9467 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | 0.00011087293961120626 | -0.0006 | 0.0008 | 0.7979 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | predicted flags (10 % labelled) | 0 | auroc | 0.9193214576095794 | 0.8836 | 0.9502 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | -3.695764653710576e-05 | -0.0005 | 0.0004 | 0.9463 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | predicted flags (10 % labelled) | 0 | auroc | 0.9171779141104295 | 0.8815 | 0.9486 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | predicted flags (10 % labelled) | 0 | auroc difference vs true flags | 0.00033261881883361877 | -0.0003 | 0.0010 | 0.3100 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | noisy flags p=0.1 | 1 | auroc | 0.9124103777071476 | 0.8761 | 0.9446 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | noisy flags p=0.1 | 1 | auroc difference vs true flags | -0.002513119964520638 | -0.0045 | -0.0009 | 0.0038 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | noisy flags p=0.1 | 1 | auroc | 0.9169561682312071 | 0.8807 | 0.9483 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | noisy flags p=0.1 | 1 | auroc difference vs true flags | -0.002402247024909432 | -0.0041 | -0.0010 | 0.0018 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | noisy flags p=0.1 | 1 | auroc | 0.9168822529381329 | 0.8812 | 0.9482 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | noisy flags p=0.1 | 1 | auroc difference vs true flags | 3.695764653699474e-05 | -0.0016 | 0.0017 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | predicted flags (10 % labelled) | 1 | auroc | 0.9156626506024096 | 0.8798 | 0.9471 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | 0.000739152930741338 | 0.0000 | 0.0016 | 0.0618 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | predicted flags (10 % labelled) | 1 | auroc | 0.9193584152561165 | 0.8838 | 0.9502 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | 0.0 | -0.0007 | 0.0007 | 1.0000 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | predicted flags (10 % labelled) | 1 | auroc | 0.9168083376450588 | 0.8809 | 0.9482 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | predicted flags (10 % labelled) | 1 | auroc difference vs true flags | -3.695764653710576e-05 | -0.0007 | 0.0006 | 0.9613 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | noisy flags p=0.1 | 2 | auroc | 0.913149530637889 | 0.8768 | 0.9452 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | noisy flags p=0.1 | 2 | auroc difference vs true flags | -0.0017739670337793 | -0.0034 | -0.0003 | 0.0248 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | noisy flags p=0.1 | 2 | auroc | 0.9171409564638924 | 0.8812 | 0.9484 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | noisy flags p=0.1 | 2 | auroc difference vs true flags | -0.002217458792224125 | -0.0040 | -0.0007 | 0.0034 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | noisy flags p=0.1 | 2 | auroc | 0.9169931258777441 | 0.8814 | 0.9482 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | noisy flags p=0.1 | 2 | auroc difference vs true flags | 0.000147830586148201 | -0.0012 | 0.0016 | 0.8437 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | predicted flags (10 % labelled) | 2 | auroc | 0.9157735235420208 | 0.8799 | 0.9472 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | inside | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | 0.0008500258703525443 | -0.0000 | 0.0019 | 0.0678 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | predicted flags (10 % labelled) | 2 | auroc | 0.9200236528937837 | 0.8846 | 0.9507 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | outside | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | 0.0006652376376672375 | 0.0000 | 0.0015 | 0.0524 |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | predicted flags (10 % labelled) | 2 | auroc | 0.9170670411708183 | 0.8812 | 0.9485 |  |  |
+| * | P4.4 artifact-label sensitivity | pad | T4 | both | predicted flags (10 % labelled) | 2 | auroc difference vs true flags | 0.0002217458792224125 | -0.0005 | 0.0010 | 0.5719 |  |
+| * | A7 timing |  | A7 (masked only) |  |  | s per image (lesion features) | 0.422538277489366 |  |  |  |  |
+| * | A7 timing |  | A1-A6 lesion block (masked + ring) |  |  | s per image (lesion features) | 0.18544840834510978 |  |  |  |  |
+
+## p4_results_bcn.csv (pooled rows; per-fold rows in the CSV)
+
+| mark | experiment | dataset | arm | position | variant | metric | value | lo95 | hi95 | p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | auroc | 0.6526 | 0.6035 | 0.6938 |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | auroc difference vs registered disc | 0.2021 | 0.1875 | 0.2176 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | auroc difference vs clean | -0.1962 | -0.2201 | -0.1754 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | auroc | 0.6228 | 0.5742 | 0.6636 |  |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | auroc difference vs registered disc | 0.1724 | 0.1599 | 0.1858 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | auroc difference vs clean | -0.2259 | -0.2498 | -0.2051 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | auroc | 0.8488 | 0.8179 | 0.8748 |  |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | auroc difference vs registered disc | 0.3983 | 0.3695 | 0.4307 | 0.0002 |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | auroc difference vs clean | -0.0000 | -0.0000 | 0.0000 | 0.8749 |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0002 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | auroc | 0.8448 | 0.8177 | 0.8681 |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | auroc difference vs registered disc | 0.0860 | 0.0776 | 0.0958 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | auroc difference vs clean | -0.0050 | -0.0106 | 0.0003 | 0.0676 |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | auroc | 0.8355 | 0.8077 | 0.8593 |  |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | auroc difference vs registered disc | 0.0767 | 0.0689 | 0.0857 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | auroc difference vs clean | -0.0144 | -0.0193 | -0.0097 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | auroc | 0.8499 | 0.8221 | 0.8738 |  |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | auroc difference vs registered disc | 0.0911 | 0.0807 | 0.1029 | 0.0002 |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0002 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | auroc | 0.7897 | 0.7565 | 0.8184 |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | auroc difference vs registered disc | 0.0405 | 0.0342 | 0.0469 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | auroc difference vs clean | -0.0406 | -0.0489 | -0.0331 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | auroc | 0.7471 | 0.7117 | 0.7778 |  |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | auroc difference vs registered disc | -0.0021 | -0.0091 | 0.0045 | 0.5195 |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | auroc difference vs clean | -0.0832 | -0.0938 | -0.0741 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | auroc | 0.8303 | 0.7997 | 0.8566 |  |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | auroc difference vs registered disc | 0.0811 | 0.0706 | 0.0927 | 0.0002 |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | auroc difference vs clean | -0.0000 | -0.0000 | 0.0000 | 0.1590 |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0003 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | auroc | 0.8523 | 0.8215 | 0.8783 |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | auroc difference vs registered disc | -0.0000 | -0.0000 | 0.0000 | 0.8437 |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | auroc difference vs clean | -0.0000 | -0.0000 | 0.0000 | 0.8437 |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A1 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | auroc | 0.8523 | 0.8215 | 0.8783 |  |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | auroc difference vs registered disc | 0.0000 | -0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | auroc difference vs clean | 0.0000 | -0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | auroc | 0.8523 | 0.8215 | 0.8783 |  |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | auroc difference vs registered disc | 0.0000 | -0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | auroc difference vs clean | 0.0000 | -0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A1 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0002 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | auroc | 0.8426 | 0.8134 | 0.8678 |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | auroc difference vs registered disc | 0.0516 | 0.0461 | 0.0581 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | auroc difference vs clean | -0.0181 | -0.0218 | -0.0149 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A4 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | auroc | 0.8452 | 0.8163 | 0.8702 |  |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | auroc difference vs registered disc | 0.0543 | 0.0485 | 0.0610 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | auroc difference vs clean | -0.0155 | -0.0192 | -0.0121 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | auroc | 0.8607 | 0.8327 | 0.8847 |  |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | auroc difference vs registered disc | 0.0697 | 0.0619 | 0.0790 | 0.0002 |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | auroc difference vs clean | -0.0000 | -0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A4 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | auroc | 0.8527 | 0.8233 | 0.8777 |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | auroc difference vs registered disc | 0.0000 | -0.0000 | 0.0000 | 0.6637 |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | auroc difference vs clean | 0.0000 | -0.0000 | 0.0000 | 0.8149 |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | A7 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | auroc | 0.8527 | 0.8233 | 0.8777 |  |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | auroc difference vs registered disc | 0.0000 | -0.0000 | 0.0000 | 0.3258 |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | auroc difference vs clean | 0.0000 | -0.0000 | 0.0000 | 0.4668 |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | A7 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | auroc | 0.8527 | 0.8233 | 0.8777 |  |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | auroc difference vs registered disc | 0.0000 | -0.0000 | 0.0000 | 0.3258 |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | auroc difference vs clean | 0.0000 | -0.0000 | 0.0000 | 0.4668 |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | A7 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0003 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | auroc | 0.8990 | 0.8741 | 0.9193 |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | auroc difference vs registered disc | 0.0249 | 0.0202 | 0.0304 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | auroc difference vs clean | 0.0236 | 0.0192 | 0.0287 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | auroc | 0.9045 | 0.8806 | 0.9239 |  |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | auroc difference vs registered disc | 0.0304 | 0.0254 | 0.0363 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | auroc difference vs clean | 0.0291 | 0.0241 | 0.0348 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | auroc | 0.8754 | 0.8475 | 0.8984 |  |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | auroc difference vs registered disc | 0.0013 | -0.0008 | 0.0035 | 0.2238 |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | auroc | 0.8959 | 0.8712 | 0.9166 |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | auroc difference vs registered disc | 0.0197 | 0.0155 | 0.0248 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | auroc difference vs clean | 0.0220 | 0.0177 | 0.0272 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | auroc | 0.9061 | 0.8832 | 0.9253 |  |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | auroc difference vs registered disc | 0.0300 | 0.0252 | 0.0354 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | auroc difference vs clean | 0.0322 | 0.0271 | 0.0380 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | auroc | 0.8739 | 0.8468 | 0.8969 |  |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | auroc difference vs registered disc | -0.0022 | -0.0044 | -0.0001 | 0.0400 |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | auroc | 0.9102 | 0.8874 | 0.9287 |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | auroc difference vs registered disc | 0.0266 | 0.0222 | 0.0319 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | auroc difference vs clean | 0.0268 | 0.0223 | 0.0322 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | auroc | 0.9027 | 0.8786 | 0.9225 |  |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | auroc difference vs registered disc | 0.0191 | 0.0159 | 0.0229 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | auroc difference vs clean | 0.0193 | 0.0160 | 0.0232 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | auroc | 0.8834 | 0.8565 | 0.9056 |  |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | auroc difference vs registered disc | -0.0002 | -0.0013 | 0.0009 | 0.6993 |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | auroc | 0.9156 | 0.8941 | 0.9333 |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | auroc difference vs registered disc | 0.0339 | 0.0286 | 0.0401 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | auroc difference vs clean | 0.0345 | 0.0291 | 0.0409 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | inside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | auroc | 0.9016 | 0.8781 | 0.9213 |  |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | auroc difference vs registered disc | 0.0199 | 0.0167 | 0.0236 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | auroc difference vs clean | 0.0204 | 0.0171 | 0.0243 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | inside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | auroc | 0.8811 | 0.8548 | 0.9032 |  |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | auroc difference vs registered disc | -0.0006 | -0.0017 | 0.0005 | 0.3212 |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | inside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | auroc | 0.8942 | 0.8688 | 0.9150 |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | auroc difference vs registered disc | 0.0204 | 0.0172 | 0.0241 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | auroc difference vs clean | 0.0188 | 0.0157 | 0.0224 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T1 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | auroc | 0.8852 | 0.8586 | 0.9069 |  |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | auroc difference vs registered disc | 0.0114 | 0.0092 | 0.0138 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | auroc difference vs clean | 0.0098 | 0.0076 | 0.0123 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T1 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | auroc | 0.8754 | 0.8475 | 0.8984 |  |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | auroc difference vs registered disc | 0.0016 | 0.0003 | 0.0028 | 0.0118 |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T1 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | auroc | 0.8937 | 0.8687 | 0.9148 |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | auroc difference vs registered disc | 0.0190 | 0.0161 | 0.0224 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | auroc difference vs clean | 0.0198 | 0.0167 | 0.0234 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T2 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | auroc | 0.8871 | 0.8615 | 0.9086 |  |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | auroc difference vs registered disc | 0.0124 | 0.0103 | 0.0147 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | auroc difference vs clean | 0.0132 | 0.0108 | 0.0158 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T2 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | auroc | 0.8739 | 0.8468 | 0.8969 |  |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | auroc difference vs registered disc | -0.0008 | -0.0021 | 0.0004 | 0.2158 |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T2 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | auroc | 0.8988 | 0.8740 | 0.9190 |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | auroc difference vs registered disc | 0.0161 | 0.0135 | 0.0191 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | auroc difference vs clean | 0.0154 | 0.0129 | 0.0184 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T3 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | auroc | 0.8910 | 0.8653 | 0.9121 |  |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | auroc difference vs registered disc | 0.0082 | 0.0066 | 0.0101 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | auroc difference vs clean | 0.0076 | 0.0059 | 0.0094 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T3 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | auroc | 0.8834 | 0.8565 | 0.9056 |  |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | auroc difference vs registered disc | 0.0006 | -0.0001 | 0.0014 | 0.0864 |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T3 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | auroc | 0.9033 | 0.8800 | 0.9229 |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | auroc difference vs registered disc | 0.0222 | 0.0188 | 0.0260 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | auroc difference vs clean | 0.0222 | 0.0189 | 0.0261 | 0.0002 |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | shift |  |  |  |  |
+| * | P4.1 unseen artifact (square) | bcn | T4 | outside | square | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | auroc | 0.8903 | 0.8651 | 0.9115 |  |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | auroc difference vs registered disc | 0.0092 | 0.0075 | 0.0112 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | auroc difference vs clean | 0.0092 | 0.0074 | 0.0112 | 0.0002 |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 neutral occluder | bcn | T4 | outside | neutral | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | auroc | 0.8811 | 0.8548 | 0.9032 |  |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | auroc difference vs registered disc | -0.0000 | -0.0007 | 0.0007 | 0.9499 |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | auroc difference vs clean | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | shift |  |  |  |  |
+| * | P4.2 no-change render | bcn | T4 | outside | nochange | max |p(no-change) - p(clean)| on intervened images | 0.0000 |  |  |  |
+
+## p4_dermlip_masked.csv (pooled rows; per-fold rows in the CSV)
+
+| mark | experiment | dataset | arm | position | variant | metric | value | lo95 | hi95 | p | status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe | inside |  | selection | 0.3000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe + within-class LEACE | inside |  | selection | 10.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe | outside |  | selection | 1.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe + within-class LEACE | outside |  | selection | 3.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe | inside |  | selection | 1.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE | inside |  | selection | 30.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe | outside |  | selection | 1.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE | outside |  | selection | 1.0000 |  |  |  | ok |
+| * | P4.3 DermLIP masked-only | pad | official probe | inside | reversed | auroc | 0.5071 | 0.4350 | 0.5785 |  |  |
+| * | P4.3 DermLIP masked-only | pad | official probe | inside | clean | auroc | 0.8300 | 0.7809 | 0.8751 |  |  |
+| * | P4.3 DermLIP masked-only | pad | official probe | outside | reversed | auroc | 0.5925 | 0.5227 | 0.6611 |  |  |
+| * | P4.3 DermLIP masked-only | pad | official probe | outside | clean | auroc | 0.8404 | 0.7921 | 0.8849 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe | inside | reversed | auroc | 0.3583 | 0.2929 | 0.4252 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe | inside | clean | auroc | 0.8351 | 0.7840 | 0.8802 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe + within-class LEACE | inside | reversed | auroc | 0.7450 | 0.6815 | 0.8032 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe + within-class LEACE | inside | clean | auroc | 0.8369 | 0.7873 | 0.8816 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe | outside | reversed | auroc | 0.5514 | 0.4803 | 0.6215 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe | outside | clean | auroc | 0.8534 | 0.8058 | 0.8962 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe + within-class LEACE | outside | reversed | auroc | 0.8123 | 0.7568 | 0.8623 |  |  |
+| * | P4.3 DermLIP masked-only | pad | matched whole-image probe + within-class LEACE | outside | clean | auroc | 0.8718 | 0.8265 | 0.9118 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe | inside | reversed | auroc | 0.3141 | 0.2559 | 0.3755 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe | inside | clean | auroc | 0.8197 | 0.7666 | 0.8673 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE | inside | reversed | auroc | 0.6661 | 0.6000 | 0.7287 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE | inside | clean | auroc | 0.8163 | 0.7645 | 0.8629 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe | outside | reversed | auroc | 0.8394 | 0.7894 | 0.8840 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe | outside | clean | auroc | 0.8394 | 0.7894 | 0.8840 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE | outside | reversed | auroc | 0.8407 | 0.7904 | 0.8852 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE | outside | clean | auroc | 0.8407 | 0.7904 | 0.8852 |  |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - official probe | inside | reversed | auroc difference | -0.1930 | -0.2479 | -0.1354 | 0.0002 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - official probe | inside | clean | auroc difference | -0.0103 | -0.0565 | 0.0350 | 0.6515 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - official probe | outside | reversed | auroc difference | 0.2469 | 0.1901 | 0.3039 | 0.0002 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - official probe | outside | clean | auroc difference | -0.0010 | -0.0405 | 0.0396 | 0.9475 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - official probe | inside | reversed | auroc difference | 0.1590 | 0.0940 | 0.2219 | 0.0002 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - official probe | inside | clean | auroc difference | -0.0136 | -0.0637 | 0.0346 | 0.5897 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - official probe | outside | reversed | auroc difference | 0.2482 | 0.1909 | 0.3058 | 0.0002 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - official probe | outside | clean | auroc difference | 0.0003 | -0.0408 | 0.0422 | 0.9949 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - matched whole-image probe | inside | reversed | auroc difference | -0.0442 | -0.0883 | 0.0008 | 0.0542 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - matched whole-image probe | inside | clean | auroc difference | -0.0154 | -0.0548 | 0.0251 | 0.4432 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - matched whole-image probe | outside | reversed | auroc difference | 0.2879 | 0.2314 | 0.3458 | 0.0002 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe - matched whole-image probe | outside | clean | auroc difference | -0.0140 | -0.0510 | 0.0260 | 0.4686 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE | inside | reversed | auroc difference | -0.0789 | -0.1406 | -0.0173 | 0.0146 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE | inside | clean | auroc difference | -0.0206 | -0.0744 | 0.0321 | 0.4466 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE | outside | reversed | auroc difference | 0.0283 | -0.0149 | 0.0740 | 0.2140 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - matched whole-image probe + within-class LEACE | outside | clean | auroc difference | -0.0312 | -0.0719 | 0.0100 | 0.1382 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - masked-only probe | inside | reversed | auroc difference | 0.3519 | 0.3046 | 0.3993 | 0.0002 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - masked-only probe | inside | clean | auroc difference | -0.0034 | -0.0339 | 0.0278 | 0.8351 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - masked-only probe | outside | reversed | auroc difference | 0.0013 | -0.0055 | 0.0080 | 0.7189 |  |
+| * | P4.3 DermLIP masked-only | pad | masked-only probe + within-class LEACE - masked-only probe | outside | clean | auroc difference | 0.0013 | -0.0055 | 0.0080 | 0.7189 |  |
+
 ## Figures (agent prompt §10; aggregate results only, every panel *)
 
 ![location_a7_bcn](plots/location_a7_bcn.png)
@@ -1555,6 +3066,8 @@ not scored yet
 ![location_a8_pad](plots/location_a8_pad.png)
 ![location_a7_p3_cbd](plots/location_a7_p3_cbd.png)
 ![location_a7_p3_ham](plots/location_a7_p3_ham.png)
+![location_a8_p3_cbd](plots/location_a8_p3_cbd.png)
+![location_a8_p3_ham](plots/location_a8_p3_ham.png)
 ![b2_accuracy_vs_bacc](plots/b2_accuracy_vs_bacc.png)
 ![b2_confusion_vF-img-PD](plots/b2_confusion_vF-img-PD.png)
 ![b2_confusion_PanDerm-L_probe](plots/b2_confusion_PanDerm-L_probe.png)
@@ -1562,6 +3075,7 @@ not scored yet
 ![b2_confusion_DermLIP_PanDerm-B_probe](plots/b2_confusion_DermLIP_PanDerm-B_probe.png)
 ![b2_per_class](plots/b2_per_class.png)
 ![a8_aug_vs_consistency](plots/a8_aug_vs_consistency.png)
+![a8_p3_aug_vs_consistency](plots/a8_p3_aug_vs_consistency.png)
 
 
 ## Registry
