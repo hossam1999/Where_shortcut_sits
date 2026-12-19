@@ -295,3 +295,4 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
     - the old arithmetic would flag 6,672 pixels in 208 renders.
   - **No A8-P3 or P4 test score exists**: no a8_p3 or p4 marker, choices or results file was ever written. No P1 score is affected.
   - **Recovery plan:** let the GPU lane finish (P4-BCN-extract, P4.3-masked-extract). Then resume the GPU lane first through lane_gpu.sh; its stale failure list is cleared by the normal resume. Confirm A8-HAM-extract is pending or running, then resume the CPU lane through lane_cpu.sh. Completed stages are never rerun.
+- 2026-12-19 01:30 — A7-P3 regeneration check (regen.py a7_p3, 01:12–01:18, 1 thread, no fitting): a7_p3_results.csv and the private A7-P3 predictions were rebuilt identically from the verified checkpoints (max |Δ| 0.0; 84 units reused, 0 computed); rows in regeneration_check.csv.

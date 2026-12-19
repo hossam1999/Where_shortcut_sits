@@ -8,3 +8,5 @@ mark,study,table,identical,max_abs_diff,note,units_reused,units_computed
 *,a8,a8_results.csv,True,0.0,,30.0,0.0
 *,a8,(private) a8_predictions_pad.csv.gz,True,0.0,,,
 *,a8,(private) a8_predictions_bcn.csv.gz,True,0.0,,,
+*,a7_p3,a7_p3_results.csv,True,0.0,,84.0,0.0
+*,a7_p3,(private) a7_p3_predictions.csv.gz,True,0.0,,,
