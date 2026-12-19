@@ -119,5 +119,33 @@
    "pixels_changed_outside_disc": 0
   },
   "t": "2026-12-19 02:28 UTC"
+ },
+ {
+  "stage": "p4_overlap_audit pad",
+  "files": {
+   "overlap_audit_pad.csv.gz": {
+    "bytes": 10263,
+    "sha1": "1375596a9246788e1ef96b84c29100cae64b96e4"
+   },
+   "p4_overlap_audit_pad.csv": {
+    "bytes": 950,
+    "sha1": "9e052998ed357e9ced966551da16e65a78e58a16"
+   }
+  },
+  "t": "2026-12-19 04:08 UTC"
+ },
+ {
+  "stage": "p4_overlap_audit pad",
+  "files": {
+   "overlap_audit_pad.csv.gz": {
+    "bytes": 10263,
+    "sha1": "1375596a9246788e1ef96b84c29100cae64b96e4"
+   },
+   "p4_overlap_audit_pad.csv": {
+    "bytes": 950,
+    "sha1": "9e052998ed357e9ced966551da16e65a78e58a16"
+   }
+  },
+  "t": "2026-12-19 04:32 UTC"
  }
 ]

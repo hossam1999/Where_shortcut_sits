@@ -1,5 +1,9 @@
 mark,cohort,dataset,registered_feasible,position,shape,images,box_violations,violations224,violations_native,overlap224_mean,overlap224_min,overlap224_max,overlap_native_min,overlap_native_max,boundary_frac_mean,boundary_frac_max,touches_edge,fp_px224,threshold
-*,extraction superset (every applicable image),pad,True,inside,disc,329,0,0,0,1.0,1.0,1.0,1.0,1.0,0.00016559740599676281,0.019332161687170474,0,569.0,>= 0.95
-*,extraction superset (every applicable image),pad,True,inside,square,329,0,0,0,0.9999419537318474,0.9861111111111112,1.0,0.9867768595041322,1.0,0.0003535545423843296,0.034722222222222224,0,576.0,>= 0.95
-*,extraction superset (every applicable image),pad,True,outside,disc,329,0,0,0,0.0,0.0,0.0,0.0,0.0017311021350259665,0.00023504147947927629,0.029876977152899824,12,569.0,<= 0.02
-*,extraction superset (every applicable image),pad,True,outside,square,329,0,0,0,0.0,0.0,0.0,0.0,0.0,7.38770685579196e-05,0.013888888888888888,0,576.0,<= 0.02
+*,extraction superset (every applicable image),pad,True,inside,disc,329,0,0,0,1.0,1.0,1.0,1.0,1.0,0.0001655974059967,0.0193321616871704,0,569.0,>= 0.95
+*,extraction superset (every applicable image),pad,True,inside,square,329,0,0,0,0.9999419537318474,0.9861111111111112,1.0,0.9867768595041322,1.0,0.0003535545423843,0.0347222222222222,0,576.0,>= 0.95
+*,extraction superset (every applicable image),pad,True,outside,disc,329,0,0,0,0.0,0.0,0.0,0.0,0.0017311021350259,0.0002350414794792,0.0298769771528998,12,569.0,<= 0.02
+*,extraction superset (every applicable image),pad,True,outside,square,329,0,0,0,0.0,0.0,0.0,0.0,0.0,7.387706855791915e-05,0.0138888888888888,0,576.0,<= 0.02
+*,scored disc-present reversed-test images,pad,True,inside,disc,169,0,0,0,1.0,1.0,1.0,1.0,1.0,0.00013518994186832367,0.0123022847100175,0,569.0,>= 0.95
+*,scored disc-present reversed-test images,pad,True,inside,square,169,0,0,0,0.9998869986850756,0.9861111111111112,1.0,0.9867768595041322,1.0,0.0005033694937541084,0.0347222222222222,0,576.0,>= 0.95
+*,scored disc-present reversed-test images,pad,True,outside,disc,169,0,0,0,0.0,0.0,0.0,0.0,0.0017311021350259,0.000280779110034213,0.0298769771528998,5,569.0,<= 0.02
+*,scored disc-present reversed-test images,pad,True,outside,square,169,0,0,0,0.0,0.0,0.0,0.0,0.0,0.00014381985535831597,0.0138888888888888,0,576.0,<= 0.02

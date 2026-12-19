@@ -1,0 +1,460 @@
+mark,dataset,experiment,arm,position,variant,metric,value,lo95,hi95,p,population,class,n,n_intervened,n_class_total,mean_abs_dp,flip_rate,margin_shift,reference,grid,status,failed,erased,flags_flipped_share,detector,test
+*,pad,P4.1 unseen artifact (square),A1,inside,square,auroc,0.6367063345406164,0.5685461367079345,0.701374764604141,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,inside,square,auroc difference vs registered disc,0.2124695099416069,0.18208464622286946,0.24333557751866133,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,inside,square,auroc difference vs clean,-0.20474536181535963,-0.24175162135807754,-0.17026053015263276,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.21437884003529167,0.19333333333333333,2.1855309578206317,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.30846734056466335,0.42105263157894735,1.8718904002102799,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.19371581930899856,0.1746987951807229,1.9748773715246672,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.03595631577134113,0.049079754601226995,0.21819581352144365,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,auroc,0.6496784684751276,0.5821530231830611,0.7147122633698988,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,auroc difference vs registered disc,0.22544164387611804,0.1930450550681852,0.2594052180250266,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,auroc difference vs clean,-0.1917732278808485,-0.2252386124817688,-0.1592373940017913,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.19707737791206853,0.15333333333333332,2.130528442454325,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.3095375440321847,0.47368421052631576,2.013084615409732,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.17808196799283302,0.13855421686746988,1.9251763034225824,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.036081063414794536,0.05521472392638037,0.2346540349250608,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,auroc,0.841451696355976,0.7911207106940734,0.8874943975161038,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,auroc difference vs registered disc,0.41721487175696653,0.36187422575769856,0.47303475661301697,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,1.03893419703902e-07,0.0,-2.1820825028440182e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,9.387959611798373e-08,0.0,-1.971761297750619e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,inside,nochange,max |p(no-change) - p(clean)| on intervened images,1.1420943800022343e-05,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,auroc,0.8430039175105329,0.7907498969805739,0.8900328527504208,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,auroc difference vs registered disc,0.08171335649345846,0.06398125931394663,0.10092868004476205,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,auroc difference vs clean,-0.03540542538251168,-0.04850032083831189,-0.023287147977889888,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.07045129459152845,0.03333333333333333,1.3480915376075195,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.16423722434021096,0.15789473684210525,1.0483668874005205,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.06366080836583897,0.030120481927710843,1.2181550038622164,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.019144216334135017,0.018404907975460124,0.12220227521846559,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,auroc,0.864069776036662,0.8150089662547139,0.9075904752247064,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,auroc difference vs registered disc,0.10277921501958753,0.08164502414544819,0.1251536142200623,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,auroc difference vs clean,-0.014339566856382602,-0.026626077688121925,-0.003066991110960441,0.014798520147985201,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.05555816639414623,0.02,0.6669406707625276,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.16525147551531977,0.15789473684210525,0.547458556478064,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.050203162404349,0.018072289156626505,0.6026572326167419,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.019262441931233595,0.018404907975460124,0.06381418756492771,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,auroc,0.8784093428930446,0.8333979291204828,0.9178892785088183,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,auroc difference vs registered disc,0.11711878187597013,0.09131142420463562,0.14434745063790677,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,1.6484101229804618e-08,0.0,-1.968690892121631e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,1.4895272195606582e-08,0.0,-1.7789375531219557e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,inside,nochange,max |p(no-change) - p(clean)| on intervened images,1.6569309095881835e-06,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,auroc,0.8152487249611945,0.7648253931329353,0.8622524572313641,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,auroc difference vs registered disc,0.1165644171779141,0.09178504853211168,0.14293110106202042,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,auroc difference vs clean,-0.009608988099637839,-0.024268678143274863,0.0054575040193611335,0.2191780821917808,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.06333146502324541,0.06,0.2520728038858155,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.08739482447047212,0.10526315789473684,-0.5440051564534332,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.05722722743064344,0.05421686746987952,0.22777663001730317,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.010187126778766688,0.012269938650306749,-0.06341164400377441,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,auroc,0.7932958829181758,0.7373513038587975,0.845311420403186,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,auroc difference vs registered disc,0.09461157513489538,0.07338515975106939,0.11854219419655662,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,auroc difference vs clean,-0.031561830142656566,-0.045065823922166404,-0.017972137295574824,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.06478961778208434,0.05333333333333334,0.742084945688116,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.11547158290728125,0.10526315789473684,0.19815488386053404,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.05854483534525693,0.04819277108433735,0.6705586858627555,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.013459877762198428,0.012269938650306749,0.023097808548160417,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,auroc,0.8248577130608323,0.7730923381374948,0.8716955151494168,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,auroc difference vs registered disc,0.12617340527755194,0.09900198848295982,0.1553153227978809,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,2.8595896636502785e-07,0.0,6.851218077661795e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,2.5839665635394085e-07,0.0,6.190859708730538e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,inside,nochange,max |p(no-change) - p(clean)| on intervened images,2.81901526820727e-05,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,auroc,0.8551629832212285,0.8078340548340548,0.898718117011521,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,auroc difference vs registered disc,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,6.075891577241495e-08,0.0,-1.0174445472688198e-07,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,9.455316446603159e-05,0.0,0.0004447433625518179,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,5.49026347341099e-08,0.0,-9.193776029537528e-08,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A1,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,1.102153450831043e-05,0.0,5.1841250849598404e-05,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,auroc,0.8551629832212285,0.8078340548340548,0.898718117011521,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,auroc difference vs registered disc,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,6.075891577241495e-08,0.0,-1.0174445472688198e-07,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,5.49026347341099e-08,0.0,-9.193776029537528e-08,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A1,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,auroc,0.8551629832212285,0.8078340548340548,0.898718117011521,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,auroc difference vs registered disc,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,6.075891577241495e-08,0.0,-1.0174445472688198e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,5.49026347341099e-08,0.0,-9.193776029537528e-08,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A1,outside,nochange,max |p(no-change) - p(clean)| on intervened images,4.534431763944524e-06,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,auroc,0.8220489319240151,0.7691566850034479,0.870462001923267,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,auroc difference vs registered disc,0.044053514672185656,0.03393269058042163,0.05541428691471236,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,auroc difference vs clean,-0.06619114494788969,-0.08463331921225953,-0.04901991652087578,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.11398695765662824,0.1,2.078175749503465,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.2260636635959215,0.2631578947368421,2.1985408656029706,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.10300026294273637,0.09036144578313253,1.8778696531657815,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A4,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.026350979192162623,0.03067484662576687,0.256271634640837,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,auroc,0.8345036588070072,0.7829607991971458,0.8814228921004696,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,auroc difference vs registered disc,0.05650824155517775,0.04355884347171353,0.07072079471088369,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,auroc difference vs clean,-0.053736418064897595,-0.06920710089578423,-0.03950163709403963,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.09709373111239943,0.10666666666666667,1.6979378431281138,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.1987768919891183,0.2631578947368421,1.76556372345558,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.08773529919795128,0.0963855421686747,1.5342811835495005,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A4,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.023170312563148766,0.03067484662576687,0.20580190641506763,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,auroc,0.8882400768719048,0.8463094055647931,0.9253056100084295,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,auroc difference vs registered disc,0.11024465962007535,0.0857250624108386,0.1364105679816761,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,1.545485665408935e-08,0.0,-2.0212470925225676e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,1.3965231916345798e-08,0.0,-1.8264280956529224e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A4,outside,nochange,max |p(no-change) - p(clean)| on intervened images,1.76094278236949e-06,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,auroc,0.8551999408677655,0.8076280012627569,0.8983168059129597,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,auroc difference vs registered disc,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,1.1072869752446849e-07,0.0,1.1244279728243415e-07,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.00010317325978170226,0.0,0.0004963077034771946,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,1.0005605197994141e-07,0.0,1.0160493730340435e-07,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),A7,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,1.202633089479965e-05,0.0,5.7851818196728196e-05,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,auroc,0.8551999408677655,0.8076280012627569,0.8983168059129597,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,auroc difference vs registered disc,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,1.1072869752446849e-07,0.0,1.1244279728243415e-07,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,1.0005605197994141e-07,0.0,1.0160493730340435e-07,clean,,,,,,,
+*,pad,P4.2 neutral occluder,A7,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,auroc,0.8551999408677655,0.8076280012627569,0.8983168059129597,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,auroc difference vs registered disc,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,1.1072869752446849e-07,0.0,1.1244279728243415e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,1.0005605197994141e-07,0.0,1.0160493730340435e-07,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,A7,outside,nochange,max |p(no-change) - p(clean)| on intervened images,6.868087822756164e-06,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,auroc,0.9246064010643802,0.8901845262497803,0.954420207896542,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,auroc difference vs registered disc,0.010791632788824002,0.006439362268166643,0.015568978843750131,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,auroc difference vs clean,0.007465444600487814,0.0025621358530063866,0.012782904807390201,0.0031996800319968005,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.03877637932901658,0.02666666666666667,-0.2091461289256266,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.06064491287047489,0.10526315789473684,-0.49514073504297806,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.035038896984051125,0.024096385542168676,-0.18898746589665055,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.007069038923552289,0.012269938650306749,-0.05771579120132872,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,auroc,0.9271195210289008,0.8936433665895679,0.9563656990288902,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,auroc difference vs registered disc,0.01330475275334464,0.007642238397302945,0.019632972548897967,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,auroc difference vs clean,0.009978564565008452,0.004143219845768179,0.016286394839967508,0.000999900009999,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.04584863826272273,0.04666666666666667,-0.3741612484123666,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0800362992319295,0.10526315789473684,-0.6289887987222015,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.041429492406074755,0.04216867469879518,-0.3380975136256325,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.009329384573046995,0.012269938650306749,-0.07331771273448973,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,auroc,0.9171409564638924,0.8811829387224211,0.9485361413788377,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,auroc difference vs registered disc,0.0033261881883361877,-0.0011658677833668474,0.008258823216384532,0.14858514148585142,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,inside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,auroc,0.9254194692881957,0.8918793534066525,0.9547494753590721,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,auroc difference vs registered disc,0.011752531598787752,0.006837162916264461,0.017263948448085303,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,auroc difference vs clean,0.009128538694655908,0.003806237918182978,0.014995039115225876,0.000999900009999,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.04056827789159063,0.02666666666666667,-0.22267295956546207,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.06892816063977049,0.10526315789473684,-0.5867660761762347,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.036658082432160205,0.024096385542168676,-0.20121050563144163,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.008034570872120488,0.012269938650306749,-0.06839604568925436,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,auroc,0.9281912927784759,0.8952604166666667,0.9567462342079689,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,auroc difference vs registered disc,0.014524355089067909,0.00841728559339886,0.021270906335935685,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,auroc difference vs clean,0.011900362184936064,0.0056914971330881085,0.018509814672185692,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.04676309046921787,0.04666666666666667,-0.3590641542986546,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.08461585249657018,0.10526315789473684,-0.6968367442427105,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.04225580464085952,0.04216867469879518,-0.3244555611132421,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.00986319753027505,0.012269938650306749,-0.08122636896080676,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,auroc,0.9162909305935398,0.8802978591984263,0.9477025536378897,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,auroc difference vs registered disc,0.0026239929041318444,-0.0018319771729394779,0.007400521753079418,0.2515748425157484,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,inside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,auroc,0.9249759775297509,0.8906631287000575,0.9546584130583186,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,auroc difference vs registered disc,0.01016335279769387,0.006072465442305821,0.014865777619468034,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,auroc difference vs clean,0.007206741074728407,0.002493645334424191,0.012287471165640248,0.0023997600239976003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.037372009719900054,0.02666666666666667,-0.20459554975110422,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.06193943294779703,0.10526315789473684,-0.4992352767121961,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.033769888301114506,0.024096385542168676,-0.184875496763046,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.007219933901890452,0.012269938650306749,-0.0581930690646118,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,auroc,0.9269347327962155,0.8936061809987306,0.9561042394435252,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,auroc difference vs registered disc,0.012122108064158477,0.0067455145807189115,0.018225134754694977,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,auroc difference vs clean,0.009165496341193013,0.0037168823239098064,0.014991997819445968,0.0013998600139986002,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.04339404230859648,0.04666666666666667,-0.34181595875742343,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.07786231373580181,0.10526315789473684,-0.6044317952955177,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.03921148401379201,0.04216867469879518,-0.30886984225068387,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.009075975220737635,0.012269938650306749,-0.07045523994242231,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,auroc,0.9177692364550225,0.8820855548776988,0.9489753361872502,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,auroc difference vs registered disc,0.002956611722965463,-0.0011986792069294317,0.007709270703456719,0.17178282171782822,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,inside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,auroc,0.9251607657624362,0.8913922884047709,0.9544643408289241,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,auroc difference vs registered disc,0.01023726809076797,0.00591715976331364,0.01517743801743492,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,auroc difference vs clean,0.008315470470840358,0.0031432517953492974,0.013936267829565328,0.0021997800219978004,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.038393953192716546,0.02666666666666667,-0.19630472615391759,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.066270001251863,0.10526315789473684,-0.5573404551777004,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.03469333119823785,0.024096385542168676,-0.17738378869329904,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,inside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0077247240723030495,0.012269938650306749,-0.06496606532746202,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,auroc,0.927230393968512,0.8943586393331832,0.9560647551383559,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,auroc difference vs registered disc,0.012306896296843783,0.00681102670289687,0.018310046157268424,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,auroc difference vs clean,0.010385098676916171,0.004475575127444014,0.016669498090784333,0.0005999400059994001,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.04404737724102654,0.04666666666666667,-0.32292289180951206,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.08114625655548167,0.10526315789473684,-0.6556143354258039,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.03980184690454205,0.04216867469879518,-0.291797793803776,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,inside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.009458766101559213,0.012269938650306749,-0.0764213029023943,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,auroc,0.9168452952915959,0.8810103400287584,0.9482040921792823,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,auroc difference vs registered disc,0.0019217976199276121,-0.0020884281876299925,0.006217320656421356,0.3421657834216578,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,inside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,auroc,0.914221302387464,0.8771884398695302,0.9462789212752001,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,auroc difference vs registered disc,-0.003437061127947283,-0.006108855108987473,-0.0010478937376643906,0.0047995200479952005,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,auroc difference vs clean,-0.0029196540764283574,-0.008414808035360318,0.0016066158499034265,0.22877712228777122,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.02588056048989477,0.013333333333333334,-0.009582748925462027,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0271728595461056,0.05263157894736842,-0.050082708787173275,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.023386048635447083,0.012048192771084338,-0.00865911047481508,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T1,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.003167388536049119,0.006134969325153374,-0.00583786176046805,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,auroc,0.9171039988173553,0.8808121545739063,0.9483432087148821,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,auroc difference vs registered disc,-0.0005543646980560313,-0.003907575099005148,0.002435409195525331,0.7725227477252274,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,auroc difference vs clean,-3.695764653710576e-05,-0.004966198875434519,0.004411886488124862,0.9803019698030196,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.029348454857893246,0.03333333333333333,-0.14041345111655754,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.03516336670905631,0.05263157894736842,-0.16507519769526574,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.026519688124602328,0.030120481927710843,-0.1268796245029134,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T1,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.004098797346454416,0.006134969325153374,-0.019241894209877604,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,auroc,0.9171409564638924,0.8811829387224211,0.9485361413788377,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,auroc difference vs registered disc,-0.0005174070515189255,-0.00470601410165554,0.0042766404791403445,0.8437156284371563,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T1,outside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,auroc,0.9175474905758001,0.8814200270419517,0.9487328862736782,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,auroc difference vs registered disc,-0.0018109246803164059,-0.004645863025992799,0.0007671208197989127,0.1735826417358264,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,auroc difference vs clean,0.0012565599822602636,-0.0032830943789847714,0.005489194955342532,0.5785421457854215,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.025720577466652378,0.006666666666666667,-0.0543105548039501,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.028684318953657167,0.0,-0.18280624541697085,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.023241485662637697,0.006024096385542169,-0.04907580253368986,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T2,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0033435709209784425,0.0,-0.021308703453511938,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,auroc,0.9188410082045976,0.8834994918278863,0.9492491980622549,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,auroc difference vs registered disc,-0.0005174070515189255,-0.0038743755848628797,0.002485820054362623,0.7687231276872313,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,auroc difference vs clean,0.002550077611057744,-0.0018157593375617562,0.006690605688047629,0.24377562243775622,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.028812935716215425,0.02666666666666667,-0.16138249945549532,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.03673945816179015,0.05263157894736842,-0.25569515865535797,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.026035785285736836,0.024096385542168676,-0.14582755974894154,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T2,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.00428251352806143,0.006134969325153374,-0.02980495714387608,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,auroc,0.9162909305935398,0.8802978591984263,0.9477025536378897,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,auroc difference vs registered disc,-0.0030674846625766694,-0.006700920691941126,0.0007355737206277402,0.11018898110188981,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T2,outside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,auroc,0.9144430482666864,0.8775131519901395,0.9464209277479313,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,auroc difference vs registered disc,-0.003547934067558489,-0.006312031408948878,-0.0011504140745323837,0.0037996200379962005,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,auroc difference vs clean,-0.0033261881883360767,-0.0086562960269594,0.0009967286574525294,0.1441855814418558,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.024872546339121004,0.013333333333333334,0.002667040557194297,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.026120359631989425,0.0,-0.04369628000422668,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.02247519247510934,0.012048192771084338,0.0024099764071032832,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T3,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0030447044969803623,0.0,-0.005093431411535625,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,auroc,0.9172148717569665,0.8808878607654156,0.9483316131778698,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,auroc difference vs registered disc,-0.0007761105772784438,-0.004123078990230505,0.0022427909949116224,0.6713328667133287,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,auroc difference vs clean,-0.0005543646980560313,-0.005269434885584947,0.003698495791856743,0.7981201879812019,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.027454005100288757,0.02666666666666667,-0.11200992753054606,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.031951211134522095,0.05263157894736842,-0.13996770371232317,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.024807835933995864,0.024096385542168676,-0.10121378993724042,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T3,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.003724374304024048,0.006134969325153374,-0.016315253806957912,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,auroc,0.9177692364550225,0.8820855548776988,0.9489753361872502,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,auroc difference vs registered disc,-0.0002217458792224125,-0.004117521930395057,0.004291615982516605,0.9455054494550545,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T3,outside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,auroc,0.9168452952915959,0.8807186469100787,0.9482161531279177,,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,auroc difference vs registered disc,-0.002513119964520638,-0.005277309016482298,-9.378800725665223e-05,0.043995600439956005,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,auroc difference vs clean,0.0,-0.0044273665911954835,0.0038389765987650063,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.02445412154975039,0.006666666666666667,-0.014975798150341725,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.026092533492099935,0.0,-0.14102924335823427,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,shift,,,,,full population,0.0,166.0,150.0,166.0,0.022097097785919027,0.006024096385542169,-0.013532347726212403,clean,,,,,,,
+*,pad,P4.1 unseen artifact (square),T4,outside,square,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0030414609592018327,0.0,-0.016438991557094794,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,auroc,0.9186192623253752,0.8831990893531253,0.949368116243593,,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,auroc difference vs registered disc,-0.000739152930741338,-0.003953672327406538,0.002068130649790448,0.6503349665033497,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,auroc difference vs clean,0.0017739670337793,-0.0020646811289268927,0.005451365091251552,0.3581641835816418,,,,,,,,,,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.026909923054269935,0.02666666666666667,-0.12222074233991423,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.033606236292948954,0.05263157894736842,-0.21130252591275897,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,shift,,,,,full population,0.0,166.0,150.0,166.0,0.024316195530966814,0.024096385542168676,-0.11044042982522369,clean,,,,,,,
+*,pad,P4.2 neutral occluder,T4,outside,neutral,shift,,,,,full population,1.0,163.0,19.0,163.0,0.00391729134703086,0.006134969325153374,-0.024630355781241845,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,auroc,0.9168452952915959,0.8810103400287584,0.9482040921792823,,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,auroc difference vs registered disc,-0.002513119964520638,-0.0059423239613097725,0.0010656091307089657,0.15958404159584041,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,auroc difference vs clean,0.0,0.0,0.0,1.0,,,,,,,,,,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,shift,,,,,intervened,0.0,150.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,shift,,,,,intervened,1.0,19.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,shift,,,,,full population,0.0,166.0,150.0,166.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,shift,,,,,full population,1.0,163.0,19.0,163.0,0.0,0.0,0.0,clean,,,,,,,
+*,pad,P4.2 no-change render,T4,outside,nochange,max |p(no-change) - p(clean)| on intervened images,0.0,,,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe,inside,,selection,0.3,,,,,,,,,,,,,0 of 5 failed; guard not fired,ok,{},False,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE,inside,,selection,10.0,,,,,,,,,,,,,0 of 5 failed; guard not fired,ok,{},True,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe,outside,,selection,1.0,,,,,,,,,,,,,0 of 5 failed; guard not fired,ok,{},False,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE,outside,,selection,3.0,,,,,,,,,,,,,0 of 5 failed; guard not fired,ok,{},True,,,
+*,pad,P4.3 DermLIP transfer,official probe,inside,reversed,auroc,0.5070958681351172,0.43498065015479875,0.578514828830989,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,official probe,inside,clean,auroc,0.8299578682829477,0.7809459758166655,0.8751233807699325,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,official probe,outside,reversed,auroc,0.5924680316357455,0.5227022719109196,0.6610883026878092,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,official probe,outside,clean,auroc,0.8404168822529381,0.7921494747995501,0.884942182223932,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe,inside,reversed,auroc,0.35834134082341634,0.2929400401374769,0.42522815128895547,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe,inside,clean,auroc,0.8351319387981373,0.78401266183015,0.8801631405869464,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE,inside,reversed,auroc,0.7449922388942272,0.6814851330184907,0.8032154002538127,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE,inside,clean,auroc,0.8369059058319166,0.7873161632169756,0.8815951050463157,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe,outside,reversed,auroc,0.5514450439795994,0.480301498408832,0.6215104876436024,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe,outside,clean,auroc,0.8533890161874492,0.8058105089239063,0.8961749867777827,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE,outside,reversed,auroc,0.812329070884766,0.7567686235987878,0.8623235387779434,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE,outside,clean,auroc,0.8718308818094463,0.8265164777507786,0.9118454204081498,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe - official probe,inside,reversed,auroc difference,-0.14875452731170086,-0.18489710171462345,-0.1128632243613417,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe - official probe,inside,clean,auroc difference,0.005174070515189588,-0.02416286006539171,0.03394220656433806,0.7393260673932607,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe - official probe,outside,reversed,auroc difference,-0.04102298765614609,-0.0698215467753584,-0.014408868205301033,0.004399560043995601,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe - official probe,outside,clean,auroc difference,0.012972133934511132,-0.007860050426870982,0.03391031269441633,0.23217678232176783,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE - official probe,inside,reversed,auroc difference,0.23789637075910997,0.20081686393191284,0.2762903465277002,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE - official probe,inside,clean,auroc difference,0.006948037548968888,-0.01446185121421564,0.02853321331434747,0.5211478852114788,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE - official probe,outside,reversed,auroc difference,0.21986103924902056,0.18146198150706624,0.2599496809581419,0.00019998000199980003,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,matched whole-image probe + within-class LEACE - official probe,outside,clean,auroc difference,0.031413999556508254,0.009984773651571136,0.053411127972827925,0.0053994600539946005,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation,,,grid,0 of 5 failed; guard not fired,,,,,,,,,,,,,,ok,{},,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation,,,"selected (lambda, C)","(0.0, 0.3)",,,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty,,,grid,0 of 15 failed; guard not fired,,,,,,,,,,,,,,ok,{},,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty,,,"selected (lambda, C)","(0.01, 0.3)",,,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation,inside,reversed,auroc,0.8845073545716609,0.842340634196905,0.9209548371570151,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation,inside,clean,auroc,0.8897183827333875,0.8481261119347665,0.9253690315532421,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation,outside,reversed,auroc,0.8864661098381255,0.8442119898475545,0.9227835933991918,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation,outside,clean,auroc,0.8897183827333875,0.8481261119347665,0.9253690315532421,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty,inside,reversed,auroc,0.8860226180796806,0.8441618133378634,0.92214722934147,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty,inside,clean,auroc,0.8902727474314436,0.8490194418590883,0.9256830618212197,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty,outside,reversed,auroc,0.8869465592431074,0.8446495783423007,0.9231195139234679,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty,outside,clean,auroc,0.8902727474314436,0.8490194418590883,0.9256830618212197,,,,,,,,,,,,,,,,,
+*,pad,P4.3 DermLIP transfer,triplet augmentation + A8 penalty - triplet augmentation,,,worse-position reversed AUROC difference,0.0015152635080197818,0.0,0.002730604851571658,0.05419458054194581,,,,,,,,,,,,,,,,
+*,pad,P4.4 artifact-label sensitivity,A7,inside,true flags (seed 0),"selected (alpha, C); flags used","(1.0, 30.0); [0]",,,,,,,,,,,,,,,,,,,
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 (seed 0),"selected (alpha, C); flags used","(1.0, 10.0); [0]",,,,,,,,,,,,,,,,,0.1130204890945142,,
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) (seed 0),"selected (alpha, C); flags used","(1.0, 30.0); [0]",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9919177075679647, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 (seed 1),"selected (alpha, C); flags used","(1.0, 10.0); [0]",,,,,,,,,,,,,,,,,0.09583608724388631,,
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) (seed 1),"selected (alpha, C); flags used","(1.0, 30.0); [0]",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9963262307127112, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 (seed 2),"selected (alpha, C); flags used","(1.0, 10.0); [0]",,,,,,,,,,,,,,,,,0.10773298083278256,,
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) (seed 2),"selected (alpha, C); flags used","(1.0, 30.0); [0]",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9926524614254225, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,A7,inside,true flags | 0,auroc,0.6986843077832804,0.6339075400424945,0.760294978753965,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,true flags | 0,auroc,0.8248577130608323,0.7730923381374948,0.8716955151494168,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 0,auroc,0.557727843890901,0.48814076696910236,0.6256109099845604,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 0,auroc difference vs true flags,-0.14095646389237937,-0.17618242694843375,-0.10896628671002373,0.00019998000199980003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 0,auroc,0.8273338753788159,0.7749910665368618,0.874514077257743,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 0,auroc difference vs true flags,0.0024761623179835324,-0.01999678682265044,0.024348766575531422,0.8213178682131786,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 0,auroc,0.6735161504915367,0.6073341228419515,0.7368622719228328,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 0,auroc difference vs true flags,-0.02516815729174371,-0.03571574828473422,-0.014850390657093183,0.00019998000199980003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 0,auroc,0.8170596496415108,0.7636644074611281,0.865300658520404,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 0,auroc difference vs true flags,-0.007798063419321544,-0.014635745624030647,-0.0012411422511555078,0.020397960203979604,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 1,auroc,0.5665976790597975,0.49776469849327504,0.6345651051415662,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 1,auroc difference vs true flags,-0.13208662872348287,-0.16602570188895205,-0.09861393648062251,0.00019998000199980003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 1,auroc,0.8255599083450366,0.7749340494573855,0.8715162225238535,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 1,auroc difference vs true flags,0.0007021952842042323,-0.021102497846683832,0.022193670700717757,0.9341065893410659,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 1,auroc,0.6765097198610392,0.6100199564085974,0.7395632276015425,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 1,auroc difference vs true flags,-0.02217458792224114,-0.030372532560032563,-0.014440590255807682,0.00019998000199980003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 1,auroc,0.8186118707960677,0.7653863705925067,0.8665981918671732,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 1,auroc difference vs true flags,-0.006245842264764656,-0.011662044514979644,-0.001108692975364634,0.017598240175982403,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 2,auroc,0.5319314066080272,0.4598658506163287,0.6029189503615313,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 2,auroc difference vs true flags,-0.1667529011752532,-0.19961283373025682,-0.1359353231921356,0.00019998000199980003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 2,auroc,0.825190331879666,0.7720411217022314,0.8727156387779341,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,noisy flags p=0.1 | 2,auroc difference vs true flags,0.00033261881883361877,-0.016547954879214753,0.017587037975830742,0.9657034296570343,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 2,auroc,0.686636115012196,0.6210884451004742,0.7492069541337965,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 2,auroc difference vs true flags,-0.012048192771084376,-0.020892455311406828,-0.00319833623387136,0.007999200079992,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 2,auroc,0.8210510754675142,0.7689159878813022,0.8685068895394854,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,inside,predicted flags (10 % labelled) | 2,auroc difference vs true flags,-0.0038066375933181185,-0.010446464018118176,0.0027888315643053293,0.26217378262173785,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,true flags (seed 0),"selected (alpha, C); flags used","(0.5, 10.0); [0]",,,,,,,,,,,,,,,,,,,
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 (seed 0),"selected (alpha, C); flags used","(0.5, 10.0); [0]",,,,,,,,,,,,,,,,,0.1130204890945142,,
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) (seed 0),"selected (alpha, C); flags used","(0.5, 10.0); [0]",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9808963997060984, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 (seed 1),"selected (alpha, C); flags used","(1.0, 3.0); [0]",,,,,,,,,,,,,,,,,0.09583608724388631,,
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) (seed 1),"selected (alpha, C); flags used","(0.5, 10.0); [0]",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9853049228508449, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 (seed 2),"selected (alpha, C); flags used","(0.5, 10.0); [0]",,,,,,,,,,,,,,,,,0.10773298083278256,,
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) (seed 2),"selected (alpha, C); flags used","(1.0, 3.0); [0]",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9794268919911829, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,A7,outside,true flags | 0,auroc,0.8551999408677655,0.8076280012627569,0.8983168059129597,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,true flags | 0,auroc,0.8551999408677655,0.8076280012627569,0.8983168059129597,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 0,auroc,0.8546086185231725,0.8075776418908647,0.898129914866872,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 0,auroc difference vs true flags,-0.000591322344593026,-0.003963315085489513,0.0026255881989715388,0.7613238676132387,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 0,auroc,0.8546086185231725,0.8075776418908647,0.898129914866872,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 0,auroc difference vs true flags,-0.000591322344593026,-0.003963315085489513,0.0026255881989715388,0.7613238676132387,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 0,auroc,0.8535738044201345,0.8060080066837917,0.8965796367516906,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 0,auroc difference vs true flags,-0.001626136447630988,-0.004449350715216513,0.0010430038798807195,0.23397660233976603,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 0,auroc,0.8535738044201345,0.8060080066837917,0.8965796367516906,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 0,auroc difference vs true flags,-0.001626136447630988,-0.004449350715216513,0.0010430038798807195,0.23397660233976603,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 1,auroc,0.8551629832212285,0.8079446132836025,0.897802322046137,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 1,auroc difference vs true flags,-3.695764653699474e-05,-0.004683862868878563,0.004743610345883012,1.0,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 1,auroc,0.8551629832212285,0.8079446132836025,0.897802322046137,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 1,auroc difference vs true flags,-3.695764653699474e-05,-0.004683862868878563,0.004743610345883012,1.0,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 1,auroc,0.8533520585409121,0.805776616385459,0.8965858188169294,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 1,auroc difference vs true flags,-0.0018478823268534006,-0.004447179275540827,0.0006849418013934702,0.1635836416358364,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 1,auroc,0.8533520585409121,0.805776616385459,0.8965858188169294,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 1,auroc difference vs true flags,-0.0018478823268534006,-0.004447179275540827,0.0006849418013934702,0.1635836416358364,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 2,auroc,0.8551629832212285,0.8075242945498808,0.8987470345324459,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 2,auroc difference vs true flags,-3.695764653699474e-05,-0.0033930522880821516,0.0032177803146431175,1.0,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 2,auroc,0.8551629832212285,0.8075242945498808,0.8987470345324459,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,noisy flags p=0.1 | 2,auroc difference vs true flags,-3.695764653699474e-05,-0.0033930522880821516,0.0032177803146431175,1.0,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 2,auroc,0.8487693103703157,0.7998142791314335,0.8932176401267663,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 2,auroc difference vs true flags,-0.006430630497449852,-0.01100489914184792,-0.0020361089950115597,0.0033996600339966003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 2,auroc,0.8487693103703157,0.7998142791314335,0.8932176401267663,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,A7,outside,predicted flags (10 % labelled) | 2,auroc difference vs true flags,-0.006430630497449852,-0.01100489914184792,-0.0020361089950115597,0.0033996600339966003,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,,true flags (seed 0),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,,,
+*,pad,P4.4 artifact-label sensitivity,T4,,noisy flags p=0.1 (seed 0),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,0.10310641110376735,,
+*,pad,P4.4 artifact-label sensitivity,T4,,predicted flags (10 % labelled) (seed 0),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9951040391676866, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,T4,,noisy flags p=0.1 (seed 1),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,0.09539546155540868,,
+*,pad,P4.4 artifact-label sensitivity,T4,,predicted flags (10 % labelled) (seed 1),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9929008567931457, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,T4,,noisy flags p=0.1 (seed 2),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,0.09980171844018507,,
+*,pad,P4.4 artifact-label sensitivity,T4,,predicted flags (10 % labelled) (seed 2),"selected (lambda, C)","(0.01, 3.0)",,,,,,,,,,,,,,,,,,"[{""flag"": 0, ""acc_heldout"": 0.9931456548347614, ""note"": """"}]",
+*,pad,P4.4 artifact-label sensitivity,T4,inside,true flags | 0,auroc,0.9149234976716683,0.8788993869320356,0.9466298209312212,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,true flags | 0,auroc,0.9193584152561165,0.8836652093341117,0.9501791891283042,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,true flags | 0,auroc,0.9168452952915959,0.8810103400287584,0.9482040921792823,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,inside,noisy flags p=0.1 | 0,auroc,0.9138147682755562,0.8776185317581104,0.9458735445816167,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,inside,noisy flags p=0.1 | 0,auroc difference vs true flags,-0.0011087293961120626,-0.0025931468301341075,0.0002506419147548703,0.11938806119388061,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,noisy flags p=0.1 | 0,auroc,0.9176583635154113,0.8815014499800263,0.9491615581199175,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,noisy flags p=0.1 | 0,auroc difference vs true flags,-0.0017000517407051996,-0.0031036919720034916,-0.00039868664675743514,0.011998800119988001,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,noisy flags p=0.1 | 0,auroc,0.9168083376450588,0.8811880998661427,0.9481068177901363,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,both,noisy flags p=0.1 | 0,auroc difference vs true flags,-3.695764653710576e-05,-0.0015034083859803288,0.0014884773292865136,1.0,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,inside,predicted flags (10 % labelled) | 0,auroc,0.9150343706112795,0.8790219237378182,0.9467411580285889,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,inside,predicted flags (10 % labelled) | 0,auroc difference vs true flags,0.00011087293961120626,-0.0005723058390936203,0.0008461262032496834,0.797920207979202,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,predicted flags (10 % labelled) | 0,auroc,0.9193214576095794,0.8835949626964213,0.950240333949417,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,predicted flags (10 % labelled) | 0,auroc difference vs true flags,-3.695764653710576e-05,-0.0004931862270982218,0.00041669277360073217,0.9463053694630537,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,predicted flags (10 % labelled) | 0,auroc,0.9171779141104295,0.8815018511822192,0.9485691901698828,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,both,predicted flags (10 % labelled) | 0,auroc difference vs true flags,0.00033261881883361877,-0.0002606728668931163,0.0010417894471885874,0.30996900309969005,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,inside,noisy flags p=0.1 | 1,auroc,0.9124103777071476,0.8760828195910039,0.9446118126889737,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,inside,noisy flags p=0.1 | 1,auroc difference vs true flags,-0.002513119964520638,-0.004470052111829987,-0.0008982844639261247,0.0037996200379962005,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,noisy flags p=0.1 | 1,auroc,0.9169561682312071,0.8806722637546557,0.9483415688948781,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,noisy flags p=0.1 | 1,auroc difference vs true flags,-0.002402247024909432,-0.0040995154077116125,-0.0009524419463003864,0.0017998200179982,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,noisy flags p=0.1 | 1,auroc,0.9168822529381329,0.8811830335796466,0.9481608750266414,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,both,noisy flags p=0.1 | 1,auroc difference vs true flags,3.695764653699474e-05,-0.0016110935817958776,0.0017322727702191968,1.0,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,inside,predicted flags (10 % labelled) | 1,auroc,0.9156626506024096,0.8798074902206362,0.9471094633436566,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,inside,predicted flags (10 % labelled) | 1,auroc difference vs true flags,0.000739152930741338,0.0,0.0016081024541331646,0.06179382061793821,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,predicted flags (10 % labelled) | 1,auroc,0.9193584152561165,0.8837971538970794,0.9502167514662321,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,predicted flags (10 % labelled) | 1,auroc difference vs true flags,0.0,-0.000661877711097783,0.000690618339962301,1.0,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,predicted flags (10 % labelled) | 1,auroc,0.9168083376450588,0.8809195005413719,0.9481707794605791,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,both,predicted flags (10 % labelled) | 1,auroc difference vs true flags,-3.695764653710576e-05,-0.0006975167389855957,0.0006484558644727079,0.9613038696130387,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,inside,noisy flags p=0.1 | 2,auroc,0.913149530637889,0.8768200170436787,0.9452352056142255,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,inside,noisy flags p=0.1 | 2,auroc difference vs true flags,-0.0017739670337793,-0.0033947329502646536,-0.00025110808950589455,0.024797520247975203,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,noisy flags p=0.1 | 2,auroc,0.9171409564638924,0.881244879509563,0.9483757696508086,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,noisy flags p=0.1 | 2,auroc difference vs true flags,-0.002217458792224125,-0.003968277730253764,-0.0006682205449422055,0.0033996600339966003,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,noisy flags p=0.1 | 2,auroc,0.9169931258777441,0.8814136888475926,0.9481673007931725,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,both,noisy flags p=0.1 | 2,auroc difference vs true flags,0.000147830586148201,-0.0011868841446802086,0.0016092231661945895,0.8437156284371563,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,inside,predicted flags (10 % labelled) | 2,auroc,0.9157735235420208,0.8799435571145156,0.9471572428306223,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,inside,predicted flags (10 % labelled) | 2,auroc difference vs true flags,0.0008500258703525443,-3.908876612253864e-05,0.0018743784979125039,0.06779322067793221,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,predicted flags (10 % labelled) | 2,auroc,0.9200236528937837,0.8846097863685173,0.9506512899258224,,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,outside,predicted flags (10 % labelled) | 2,auroc difference vs true flags,0.0006652376376672375,0.0,0.0015246279234586073,0.052394760523947606,,,,,,,,,,,,,,,,reversed
+*,pad,P4.4 artifact-label sensitivity,T4,both,predicted flags (10 % labelled) | 2,auroc,0.9170670411708183,0.8812038502062589,0.948481487813328,,,,,,,,,,,,,,,,,clean
+*,pad,P4.4 artifact-label sensitivity,T4,both,predicted flags (10 % labelled) | 2,auroc difference vs true flags,0.0002217458792224125,-0.00047041718289835276,0.001013556386335484,0.571942805719428,,,,,,,,,,,,,,,,clean
+*,,A7 timing,A7 (masked only),,,s per image (lesion features),0.422538277489366,,,,,,96.0,,,,,,,,,,,,,
+*,,A7 timing,A1-A6 lesion block (masked + ring),,,s per image (lesion features),0.18544840834510978,,,,,,96.0,,,,,,,,,,,,,

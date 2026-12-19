@@ -348,3 +348,6 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
   - Full suite: 151 passed.
   - BCN check (same A7 process) in progress; it is needed only at P4-BCN-score.
 - **Resume:** the CPU lane is resumed through lane_cpu.sh. Its normal resume clears the failure list, and the P4-score marker (started, not done) resumes with the same frozen inputs. The GPU lane (P4-BCN-extract) was not touched. Original failure records are kept: the lane logs, and the 04:08 lines above.
+- 2026-12-19 04:32 — P4 mask-overlap audit (pad, before any P4 score): 329 images per position / shape; violations of the registered thresholds (inside >= 0.95, outside <= 0.02) on the 224 grid: 0, at native resolution: 0; cohort unchanged (results/extensions/a7_a8_pad/p4_overlap_audit_pad.csv).
+- 2026-12-19 04:48 — p4_pad validation reproduction: 27 / 27 frozen validation values reproduced exactly by the scoring refits (max |diff| 0.0; results/extensions/a7_a8_pad/p4_pad_val_reproduction.csv).
+- 2026-12-19 04:48 — P4 scored (*) on pad: 459 rows in results/extensions/a7_a8_pad/p4_results.csv; checkpoint units reused 0, computed 30.

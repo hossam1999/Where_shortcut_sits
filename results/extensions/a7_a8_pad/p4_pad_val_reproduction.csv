@@ -1,0 +1,28 @@
+mark,study,unit,val_frozen,val_scoring,exact,abs_diff
+*,p4_pad,matched whole-image probe | inside,0.9608919382504287,0.9608919382504287,True,0.0
+*,p4_pad,matched whole-image probe + within-class LEACE | inside,0.9003239946636172,0.9003239946636172,True,0.0
+*,p4_pad,matched whole-image probe | outside,0.955746140651801,0.955746140651801,True,0.0
+*,p4_pad,matched whole-image probe + within-class LEACE | outside,0.906194015627978,0.906194015627978,True,0.0
+*,p4_pad,triplet augmentation,0.8805984372022109,0.8805984372022109,True,0.0
+*,p4_pad,triplet augmentation + A8 penalty,0.8799504478749762,0.8799504478749762,True,0.0
+*,p4_pad,A7 | inside | true flags | 0,0.9016199733180866,0.9016199733180866,True,0.0
+*,p4_pad,A7 | inside | noisy flags p=0.1 | 0,0.9449209071850582,0.9449209071850582,True,0.0
+*,p4_pad,A7 | inside | predicted flags (10 % labelled) | 0,0.9017343243758339,0.9017343243758339,True,0.0
+*,p4_pad,A7 | inside | noisy flags p=0.1 | 1,0.9381741947779684,0.9381741947779684,True,0.0
+*,p4_pad,A7 | inside | predicted flags (10 % labelled) | 1,0.9015437392795883,0.9015437392795883,True,0.0
+*,p4_pad,A7 | inside | noisy flags p=0.1 | 2,0.9409567371831523,0.9409567371831523,True,0.0
+*,p4_pad,A7 | inside | predicted flags (10 % labelled) | 2,0.8999809414903754,0.8999809414903754,True,0.0
+*,p4_pad,A7 | outside | true flags | 0,0.8747093577282257,0.8747093577282257,True,0.0
+*,p4_pad,A7 | outside | noisy flags p=0.1 | 0,0.8745950066704783,0.8745950066704783,True,0.0
+*,p4_pad,A7 | outside | predicted flags (10 % labelled) | 0,0.873603964170002,0.873603964170002,True,0.0
+*,p4_pad,A7 | outside | noisy flags p=0.1 | 1,0.8733371450352582,0.8733371450352582,True,0.0
+*,p4_pad,A7 | outside | predicted flags (10 % labelled) | 1,0.8730703259005146,0.8730703259005146,True,0.0
+*,p4_pad,A7 | outside | noisy flags p=0.1 | 2,0.8737183152277492,0.8737183152277492,True,0.0
+*,p4_pad,A7 | outside | predicted flags (10 % labelled) | 2,0.8682675814751286,0.8682675814751286,True,0.0
+*,p4_pad,T4 | true flags | 0,0.8960739470173433,0.8960739470173433,True,0.0
+*,p4_pad,T4 | noisy flags p=0.1 | 0,0.8970649895178198,0.8970649895178198,True,0.0
+*,p4_pad,T4 | predicted flags (10 % labelled) | 0,0.8958071278825995,0.8958071278825995,True,0.0
+*,p4_pad,T4 | noisy flags p=0.1 | 1,0.89958071278826,0.89958071278826,True,0.0
+*,p4_pad,T4 | predicted flags (10 % labelled) | 1,0.8953878406708595,0.8953878406708595,True,0.0
+*,p4_pad,T4 | noisy flags p=0.1 | 2,0.8984753192300362,0.8984753192300362,True,0.0
+*,p4_pad,T4 | predicted flags (10 % labelled) | 2,0.8953497236516105,0.8953497236516105,True,0.0
