@@ -1,0 +1,16 @@
+[
+ {
+  "views": "masked",
+  "images": 96,
+  "s_per_image": 0.422538277489366,
+  "threads": 3,
+  "alone": true
+ },
+ {
+  "views": "masked+ring",
+  "images": 96,
+  "s_per_image": 0.18544840834510978,
+  "threads": 3,
+  "alone": true
+ }
+]

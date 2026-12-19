@@ -1,0 +1,13 @@
+mark,study,dataset,split,position,arm,n_tried,n_failed,guard_fired,status,failed_setting,message
+*,a7_p3,ham,T2,inside,A7,10,0,False,ok,,
+*,a7_p3,ham,T2,outside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split1,inside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split2,inside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split3,inside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split4,inside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split5,inside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split1,outside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split2,outside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split3,outside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split4,outside,A7,10,0,False,ok,,
+*,a7_p3,cbd,split5,outside,A7,10,0,False,ok,,
