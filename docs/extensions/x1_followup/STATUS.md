@@ -18,3 +18,5 @@
 - 2026-12-19 09:41 UTC — X1-P1A scored (x): 1416 rows (results/extensions/x1_followup/p1a_attribution.csv); A3 refits reproduce the A7 stage's saved A3 predictions (< 1e-9); units computed 12, reused 0.
 - 2026-12-19 09:55 UTC — Implementation notes appended to AMENDMENT_X1 (P6 cache-check tolerance made fp16-relative; A9 fixed native window; A9 k = 8 kept as frozen; A11 placement may run in the GPU lane). All were written before any P6, A9 or A11 render, fit or score.
   - P1A was scored at 09:41 (exploratory). Primary A4 − A3 on worst-position reversed square AUROC: PAD +0.123 (adj. 97.5 % CI 0.092–0.157), BCN +0.191 (0.165–0.222).
+- 2026-12-19 09:57 UTC — Correction (appended): the implementation-notes heading in AMENDMENT_X1 says "~10:05 UTC"; the notes were committed at 09:54 UTC (654117b). Their content is unchanged.
+- 2026-12-19 10:41 UTC — FREEZE x1_p1b: choices_p1b.json (validation only) committed before any P1B test prediction (sha1 6e5b50f1853cbd7f851e47dadc1cbca3d0bc84fc).
