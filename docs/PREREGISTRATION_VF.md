@@ -387,3 +387,6 @@ Bonferroni families stated in the prompt (A7: 4 contrasts; A8: 4; PAD B2: 10) ar
 only after the current queue has verifiably finished; the cap stays US$25 cumulative since P1, with the prompt's safety margin. Code,
 docs and results live under extension paths and are pushed to `claude/festive-bohr-95evo5` (no new branch).
 
+
+## Amendment 18 (2026-12-19, author; exploratory follow-up X1 after the am. 17 completion commit 54328b86f495)
+Separate document: docs/extensions/x1_followup/AMENDMENT_X1.md (frozen before any X1 fit or score; exploratory, reused evaluation data; nothing registered before is changed).
