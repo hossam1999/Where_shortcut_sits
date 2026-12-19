@@ -62,7 +62,7 @@ def main():
           "(`/workspace/data/extensions/a7_a8_pad/backup_manifest_full.csv`).\n",
           "| tier | group | files | GB | recovery |\n|---|---|---|---|---|"]
     md += [f"| {r.tier} | {r.group} | {r.files} | {r.gb} | {r.recovery} |" for r in S.itertuples()]
-    md += ["", "Cumulative size if backed up in tier order: " + "; ".join(f"tier 1-{t}: {g:.1f} GB" for t, g in cum.items()) + ".", "",
+    md += ["", "Cumulative size if backed up in tier order: " + "; ".join(f"tier 1-{t}: {g:.2f} GB" for t, g in cum.items()) + ".", "",
            "## Recovery instructions", "",
            "1. Tier 1 is the minimum: restore it to the same paths under `/workspace/data/` before any regeneration check. It holds every per-unit "
            "checkpoint, one-time score marker, per-image prediction and the saved P4 statistics inputs; `regen.py <study>` and `p4.regen_evlog(<name>)` "
