@@ -1,0 +1,15 @@
+{
+ "donors": 500,
+ "id_in_bcn": 0,
+ "id_in_ham": 7,
+ "lesion_in_bcn": 0,
+ "phash_hamming_le8_to_bcn": 31,
+ "no_lesion_mask": 22,
+ "empty_hair": 12,
+ "window_hair_frac_lt_0.10": 84,
+ "geometry_mismatch_vs_isic2018": 22,
+ "mad_vs_isic2018_median": 1.3479334115982056,
+ "eligible": 389,
+ "bcn_images_hashed": 12413,
+ "window_hair_frac_eligible_median": 0.30315500685871055
+}

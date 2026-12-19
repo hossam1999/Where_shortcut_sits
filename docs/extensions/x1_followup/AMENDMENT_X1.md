@@ -202,3 +202,67 @@ The author supplied a donor dataset at 09:14. It is downloaded once, read-only, 
     reported.
   - Recipients per donor are reported.
 - Natural-hair analyses (if any) are kept separate from this controlled transplantation.
+
+## Addendum B (2026-12-19 ~09:45 UTC, author request and approval of 09:20–09:40): X1-P6 cross-encoder generalisation (exploratory)
+
+Frozen before any P6 extraction, fit or score. No P6 prediction exists. Earlier X1 / A73 results are unchanged: P6 refits nothing
+from am. 17, and the PanDerm-L rows are the saved am. 17 A8 predictions, read as they are.
+
+- **Encoders** (local weights only, no downloads; the author approved this list at about 09:40):
+
+  | encoder | family | representation (one block; 8-view D4 mean) |
+  |---|---|---|
+  | DINOv2 ViT-L/14 | natural-image self-supervised ViT | v8feats `dino`: [CLS ‖ mean patch] averaged over the last 4 layers, 2,048-d |
+  | ResNet-34 ImageNet (`smp-hub/resnet34.imagenet`) | supervised CNN | global average pool of layer 4, 512-d; DINOv2's ImageNet transform |
+  | DermFM-Zero | dermatology vision-language | v17 / a3feat `dfz` extraction, pooled visual output (G), 1,024-d |
+  | DermLIP PanDerm-B | dermatology vision-language (PanDerm-B trunk) | v8feats `dl` pool, 1,536-d |
+
+  - Reference: PanDerm-L, the am. 17 A8 saved predictions (4 W blocks; not refit).
+  - Images, renders, masks and placements are the registered ones. Whole view plus the v8 lesion-masked view (armv3.mask_image).
+- **Cells.**
+  - PAD E5: DINOv2-L, ResNet-34, DermFM-Zero. DermLIP on PAD is not repeated: am. 17 P4.3 is the prior result and is cited as is.
+  - BCN E2 (rs0–rs4): DermLIP, DermFM-Zero, DINOv2-L, ResNet-34, in that order, each subject to the gate. BCN20000 is in the
+    pretraining data of the dermatology encoders (Derm1M), so every BCN row of DermLIP and DermFM-Zero is marked
+    "encoder may have seen these images".
+- **Features.**
+  - Cached features are reused where they exist:
+    - DermFM-Zero BCN clean and both disc renders (`final/a3/dfz_bcn*`);
+    - DermLIP BCN clean and 7,257 of the disc renders (`v8/feats/bcn_dl_*`, `bcnloc_*_new_dl_*`);
+    - DINOv2-L BCN clean (`v8/feats/bcn_dino_*`).
+  - Everything else is extracted on the GPU lane. Sources:
+    - PAD: `final/loc/{clean,inside,outside}` PNGs plus the am. 17 `padx` extension renders;
+    - BCN: the registered LOC renderer on the fly.
+  - Every reused cache is checked by recomputing 16 seeded images with the same extractor: max |Δ| ≤ 2e-3 (fp16), or the cell stops.
+    The first 20 renders must equal the registered renders bitwise.
+  - Masked-view caches that are missing (DermFM-Zero BCN) are extracted last, only if the gate allows; otherwise the masking arms of that
+    cell are reported as not run.
+- **Arms** (heads trained independently per encoder; identical cohorts, splits, presence vectors, groups and validation sets):
+  - Shared heads, A8 conventions:
+    - C0 (clean only), T0, C2 (balanced single view, as Addendum P1B), T1, T2, T3, T4;
+    - core.PairHead, per-original weight 1, ‖W‖²/(2 C N_originals), the A8 grids (C ∈ {0.3, 1, 3, 10, 30}; λ ∈ {0.01, 0.1, 1});
+    - T2 / T4 erase the eligible triplet flags (core.leace_dxd);
+    - selection by mean validation AUROC over the two positions under the author's grid-failure rule; threshold 0.5.
+  - Position-specific heads:
+    - M1, masking: the masked-view probe = core.A7 with erase off, on the encoder's masked block;
+    - M2, masking + within-class LEACE: core.A7 with erase on.
+    - Both use the A7 grid (α ∈ {0.5, 1} × C as above), the best validation AUROC at that position, and the training presence of the
+      registered location task.
+  - Choices are committed (choices_p6.json) and pushed before any P6 test prediction.
+- **Endpoints.**
+  - Clean AUROC, inside / outside / worst-position reversed AUROC;
+  - BACC, sensitivity, specificity at 0.5;
+  - clean → reversed shifts and flips.
+- **Exploratory family:**
+  - per cell, worst-position reversed AUROC for T1 − T0, T1 − C2, T3 − T1, T4 − T2;
+  - Bonferroni over all cells run (k = 4 × cells).
+- **Descriptive:**
+  - M2 − M1, T4 − M2, C2 − T0, C0 − T0;
+  - encoder × method interaction = (contrast)_encoder − (contrast)_PanDerm-L, with shared draws within a dataset (same test rows);
+  - the cross-encoder median of each contrast.
+- **Statistics.** As X1: 10,000 paired grouped draws, seed 20261215; PAD patients, BCN lesions within split; per-draw minimum for the
+  worst position; split means equal-weighted.
+- **Stop rules.**
+  - A cell stops on: a failed cache check, a render mismatch, a material optimiser failure in every grid setting, or the budget gate.
+  - It is reported as stopped, never replaced.
+  - Negative transfer (contrasts < 0) is reported as found.
+- **Deliverables:** `p6_cross_encoder.csv` (one summary table) and `p6_cross_encoder.png` (contrasts by encoder with 95 % CIs).

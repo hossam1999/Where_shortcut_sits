@@ -58,3 +58,19 @@ changed. The design will be frozen as AMENDMENT_X1 Addendum B before any P6 extr
 - **Default without further instruction:** local weights only (DINOv2 ViT-L/14, DermFM-Zero, ResNet-34, DermLIP PanDerm-B), PAD for the
   three new encoders, then BCN for DermLIP PanDerm-B, then BCN for DINOv2-L if the gate allows.
   - DINOv2 ViT-B/14 and ConvNeXt weights need a download, which needs the author's explicit permission.
+
+## Correction (appended 2026-12-19 ~09:45 UTC, before any P6 extraction, fit or score)
+
+The inventory above was incomplete. Usable cached features do exist:
+- DermFM-Zero for BCN clean (12,413) and both registered disc renders (12,131 each) (`final/a3/dfz_bcn*.npz`);
+- DermFM-Zero PAD clean (`v17/pad.npz`). Its pixel source is DermFM-Zero's own PAD release, so it is not reused; PAD is re-extracted
+  from the registered PNGs;
+- DermLIP v8 features for BCN clean (whole / masked) and 7,257 of the disc renders;
+- DINOv2-L for BCN clean (whole / masked).
+
+What this changes:
+- BCN DermLIP and DermFM-Zero need little or no extraction.
+- DINOv2-L BCN needs the disc renders: about 48,500 image-views at about 0.17 s each, ≈ 2.3 h of GPU time.
+- The frozen design is AMENDMENT_X1 Addendum B.
+- Revised cost: P6 ≈ 4.5 h of wall time overlapping the X1 queue, ≈ US$0.8–1.0. Projected X1 total incl. P6 and B4 (≤ 2 h) is
+  ≈ US$21–22.5 plus the US$1 reserve, ≤ US$25.
