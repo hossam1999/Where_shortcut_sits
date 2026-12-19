@@ -313,3 +313,4 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 03:38 — FREEZE a8_p3: choices_a8_p3.json committed before any a8_p3 test evaluation (sha1 80aec20fc6818bc9d73b10582783bf667e5cd393).
 - 2026-12-19 03:52 — a8_p3 scoring reproduces the frozen development validation AUROC (mean of inside / outside) for 30 / 30 selected settings exactly (max |diff| 0); per setting: results/extensions/a7_a8_pad/a8_p3_val_reproduction.csv. Report-only; no score changed.
 - 2026-12-19 03:52 — a8_p3 scored once (marker 69857bbc57a9c45d2c65.done; 30 units computed, 0 reused from verified checkpoints).
+- 2026-12-19 04:08 — FREEZE p4_pad: choices_p4_pad.json committed before any p4_pad test evaluation (sha1 eb53c996e28d55b1e2e346df5d795dcece41e806).

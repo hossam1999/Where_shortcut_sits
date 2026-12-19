@@ -1,0 +1,253 @@
+{
+ "study": "p4_pad",
+ "protocol_sha1": "e299838fedc1cecc489b6775be2afae49c387d1f",
+ "created": "2026-12-19 04:08 UTC",
+ "validation_only": true,
+ "label": {
+  "A7": {
+   "inside|noisy flags p=0.1|0": {
+    "C": 10.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "d334e8f14c819d872aea1a9672ff9acdaffc0951",
+    "status": "ok",
+    "val_auroc": 0.9449209071850582
+   },
+   "inside|noisy flags p=0.1|1": {
+    "C": 10.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "1af2761f2fef793ff22a52f6cb342642be3cea99",
+    "status": "ok",
+    "val_auroc": 0.9381741947779684
+   },
+   "inside|noisy flags p=0.1|2": {
+    "C": 10.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "4c54fec6babbb333add7b13ec10a37dc4e68a056",
+    "status": "ok",
+    "val_auroc": 0.9409567371831523
+   },
+   "inside|predicted flags (10 % labelled)|0": {
+    "C": 30.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "f35a2f9a2370626f423ec189849e9629dcd5bc09",
+    "status": "ok",
+    "val_auroc": 0.9017343243758339
+   },
+   "inside|predicted flags (10 % labelled)|1": {
+    "C": 30.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "ce6efe921acb4c172cd7932ab1d976e5eca5635d",
+    "status": "ok",
+    "val_auroc": 0.9015437392795883
+   },
+   "inside|predicted flags (10 % labelled)|2": {
+    "C": 30.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "49104d00eaf2e5e98d22d3fcaaab69406edeaa47",
+    "status": "ok",
+    "val_auroc": 0.8999809414903754
+   },
+   "inside|true flags|0": {
+    "C": 30.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "c3179f76d9407b7ccd90542b0638720d4f21c200",
+    "status": "ok",
+    "val_auroc": 0.9016199733180866
+   },
+   "outside|noisy flags p=0.1|0": {
+    "C": 10.0,
+    "alpha": 0.5,
+    "failed": "{}",
+    "flags_sha1": "d334e8f14c819d872aea1a9672ff9acdaffc0951",
+    "status": "ok",
+    "val_auroc": 0.8745950066704783
+   },
+   "outside|noisy flags p=0.1|1": {
+    "C": 3.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "1af2761f2fef793ff22a52f6cb342642be3cea99",
+    "status": "ok",
+    "val_auroc": 0.8733371450352582
+   },
+   "outside|noisy flags p=0.1|2": {
+    "C": 10.0,
+    "alpha": 0.5,
+    "failed": "{}",
+    "flags_sha1": "4c54fec6babbb333add7b13ec10a37dc4e68a056",
+    "status": "ok",
+    "val_auroc": 0.8737183152277492
+   },
+   "outside|predicted flags (10 % labelled)|0": {
+    "C": 10.0,
+    "alpha": 0.5,
+    "failed": "{}",
+    "flags_sha1": "e989564dc50d28ed94c866438095001690a15430",
+    "status": "ok",
+    "val_auroc": 0.873603964170002
+   },
+   "outside|predicted flags (10 % labelled)|1": {
+    "C": 10.0,
+    "alpha": 0.5,
+    "failed": "{}",
+    "flags_sha1": "8c2d1d80ca2c63851c11502a664b40dee580c2ea",
+    "status": "ok",
+    "val_auroc": 0.8730703259005146
+   },
+   "outside|predicted flags (10 % labelled)|2": {
+    "C": 3.0,
+    "alpha": 1.0,
+    "failed": "{}",
+    "flags_sha1": "c5d2cbb84169dbeb4150f270ed1fa48971bb43e5",
+    "status": "ok",
+    "val_auroc": 0.8682675814751286
+   },
+   "outside|true flags|0": {
+    "C": 10.0,
+    "alpha": 0.5,
+    "failed": "{}",
+    "flags_sha1": "c3179f76d9407b7ccd90542b0638720d4f21c200",
+    "status": "ok",
+    "val_auroc": 0.8747093577282257
+   }
+  },
+  "T4": {
+   "noisy flags p=0.1|0": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "8df782b2c824617b3ba6b1a7ddd4977c43c61095",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.8970649895178198
+   },
+   "noisy flags p=0.1|1": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "c1b3541456196876aeae1e787e5453ee280503e1",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.89958071278826
+   },
+   "noisy flags p=0.1|2": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "006eb591f1be12652cb9afe406244a201bf932b2",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.8984753192300362
+   },
+   "predicted flags (10 % labelled)|0": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "104f6865413af2ac4bc7e6a28bdcdc004efb4b8e",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.8958071278825995
+   },
+   "predicted flags (10 % labelled)|1": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "927fdf5fb391eeefdaa2425d34b8f9cdd550937d",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.8953878406708595
+   },
+   "predicted flags (10 % labelled)|2": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "5c1b6bfc00339d4a4ed297f9089585f9083ef334",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.8953497236516105
+   },
+   "true flags|0": {
+    "C": 3.0,
+    "failed": [],
+    "flags_sha1": "8a42df25d7ff7cba676ad2a4fe8dffe70f913a4c",
+    "guard_fired": false,
+    "lambda": 0.01,
+    "n_failed_candidates": 0,
+    "n_tried": 15,
+    "status": "ok",
+    "val_mean_auroc": 0.8960739470173433
+   }
+  }
+ },
+ "probes": {
+  "matched whole-image probe + within-class LEACE|inside": {
+   "C": 10.0,
+   "erased": true,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.9003239946636172
+  },
+  "matched whole-image probe + within-class LEACE|outside": {
+   "C": 3.0,
+   "erased": true,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.906194015627978
+  },
+  "matched whole-image probe|inside": {
+   "C": 0.3,
+   "erased": false,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.9608919382504287
+  },
+  "matched whole-image probe|outside": {
+   "C": 1.0,
+   "erased": false,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "status": "ok",
+   "val_auroc": 0.955746140651801
+  }
+ },
+ "triplets": {
+  "triplet augmentation": {
+   "C": 0.3,
+   "failed": "{}",
+   "grid": "0 of 5 failed; guard not fired",
+   "lambda": 0.0,
+   "status": "ok",
+   "val_mean_auroc": 0.8805984372022109
+  },
+  "triplet augmentation + A8 penalty": {
+   "C": 0.3,
+   "failed": "{}",
+   "grid": "0 of 15 failed; guard not fired",
+   "lambda": 0.01,
+   "status": "ok",
+   "val_mean_auroc": 0.8799504478749762
+  }
+ }
+}
