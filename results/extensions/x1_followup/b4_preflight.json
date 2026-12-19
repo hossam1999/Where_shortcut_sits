@@ -1,0 +1,99 @@
+{
+ "code": {
+  "b4_head.py": "08e99854ab4d50a64b2b27de717417b23e288462",
+  "test_b4.py": "72b4e54663fc18b6360833570134fcae0610a7cf"
+ },
+ "unittest": "OK",
+ "pad": {
+  "images": 2298,
+  "patients": 1373,
+  "fold_hash": "9cc2d81c00ab",
+  "classes": [
+   "NEV",
+   "BCC",
+   "ACK",
+   "SEK",
+   "SCC",
+   "MEL"
+  ],
+  "counts": [
+   244,
+   845,
+   730,
+   235,
+   192,
+   52
+  ],
+  "B0_bacc": 0.6361641471768571,
+  "B1_bacc": 0.6806484241159372,
+  "B1_acc": 0.7515230635335074,
+  "B0_acc": 0.7593559617058312,
+  "taus": {
+   "0": 0.5,
+   "1": 0.5,
+   "2": 0.5,
+   "3": 0.5,
+   "4": 0.0
+  },
+  "choices": [
+   {
+    "alpha": 0.5,
+    "C": 1.0
+   },
+   {
+    "alpha": 1.0,
+    "C": 0.3
+   },
+   {
+    "alpha": 1.0,
+    "C": 0.3
+   },
+   {
+    "alpha": 0.5,
+    "C": 3.0
+   },
+   {
+    "alpha": 0.5,
+    "C": 1.0
+   }
+  ],
+  "dup32": 32
+ },
+ "ham": {
+  "split_audit": {
+   "their": {
+    "n": {
+     "train": 8207,
+     "val": 575,
+     "test": 1232
+    },
+    "lesion_overlaps": {
+     "train&val": 0,
+     "train&test": 0,
+     "val&test": 0
+    },
+    "rows_outside_splits": 1
+   }
+  },
+  "split_used": "their (HAM_clean)",
+  "classes_train_val_test_all_present": true,
+  "duplicate_image_ids": 0,
+  "counts_train": [
+   273,
+   448,
+   941,
+   102,
+   1021,
+   5304,
+   118
+  ],
+  "test_images": 1232,
+  "test_lesions": 1154,
+  "alpha_C_source": "frozen (0.5, 10) for HAM_clean (results/final/complete_rows/panderm_ham.csv)"
+ },
+ "timing_synthetic_s_per_fit": {
+  "pad": 11.281347513198853,
+  "ham": 137.99257898330688
+ },
+ "estimate_hours": 0.5159992406103346
+}

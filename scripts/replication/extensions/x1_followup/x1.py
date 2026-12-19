@@ -1363,8 +1363,13 @@ def p6_summary(rows):
 B4DIR = HERE / "B4"; B4_ARMS = ("ce", "b4", "uniform", "sqrt_weight"); B4_SEED = 20261215
 
 
+def _b4_paths():
+    for q in ("scripts/replication/v7l_p1", "scripts/replication/v8", "scripts/replication/final"):
+        if str(R.ROOT / q) not in sys.path: sys.path.insert(0, str(R.ROOT / q))
+
+
 def _b4_head():
-    sys.path.insert(0, str(B4DIR)); import b4_head as BH; return BH
+    _b4_paths(); sys.path.insert(0, str(B4DIR)); import b4_head as BH; return BH
 
 
 def b4_pad_data():
@@ -1403,7 +1408,8 @@ def b4_ham_split():
 def b4_preflight():
     """CPU, no fit on real data: identities, counts, maps, parity of saved B0 / B1 decisions, HAM split choice, timing on synthetic fixtures."""
     gate("x1_b4_preflight", 0.3)
-    with R.Lock():
+    with R.Lock(path=PRIVX / "run_b4_preflight.lock"):                                # own lock: read-only checks, run beside P6 scoring (author's go-ahead 19 Dec)
+        _b4_paths()
         import subprocess, d7
         BH = _b4_head(); out = {"code": {f.name: R._sha(f) for f in (B4DIR / "b4_head.py", B4DIR / "test_b4.py")}}
         t = subprocess.run([sys.executable, "-m", "unittest", "-v"], cwd=B4DIR, capture_output=True, text=True); out["unittest"] = t.stderr.strip().splitlines()[-1]; assert t.returncode == 0, t.stderr
@@ -1468,6 +1474,7 @@ def b4_score():
     reg = R.ROOT / "docs/extensions/x1_followup/AMENDMENT_X1.md"
     if "Addendum C" not in reg.read_text(): sys.exit("refused: B4 registration (Addendum C) not frozen")
     with R.Lock():
+        _b4_paths()
         import d7, vf as VFm
         from scipy.special import softmax
         BH = _b4_head(); ck = R.Checkpoints("x1_b4", root=PRIVX / "checkpoints"); rows, res = [], {}

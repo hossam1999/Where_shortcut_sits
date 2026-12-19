@@ -280,3 +280,89 @@ from am. 17, and the PanDerm-L rows are the saved am. 17 A8 predictions, read as
    nearest-neighbour.
 5. **A9 family.** Addendum A lists 7 contrasts under "k = 8". k = 8 is applied as frozen, which is conservative.
 6. **A11 placement** runs inside the GPU lane's lock when the CPU lane is busy. It is label-free geometry and has no other change.
+
+## Addendum C (2026-12-19 20:50 UTC): X1-P5 B4, frequency-based training margin (exploratory; registration frozen before any B4 fit on real data)
+
+Authorisation: the author approved B4 execution under B4_AGENT.md (19 Dec), CPU only, at most 2 extra hours, within the US$25 ceiling.
+On 19 Dec ~20:30 UTC the author also approved running the preflight and pushing this addendum while P6 scoring runs.
+B4 **scoring** starts only after P6 scoring has finished or reached a documented terminal disposition.
+Everything here is exploratory. It reuses data studied before, so no fresh-cohort claim, transfer claim or clinical claim is made.
+
+**Previous outcomes seen.** PAD B0 BACC 0.636164 and B1 BACC 0.680648 (accuracy 0.751523) were known, as were the B2 / B3 offset results.
+No B4 fit or score exists.
+
+**Duplicate check.** No LDAM, true-class margin, Balanced Softmax or square-root reweighting has been fitted before on the six-class PAD
+or seven-class HAM heads. `class_weight="balanced"` appears only in earlier binary location / shortcut probes. B2 and B3 fit prediction
+offsets; B4 changes the training objective. Nothing is reused and nothing stops the study.
+
+**Code.**
+- `B4/b4_head.py` sha1 08e99854ab4d and `B4/test_b4.py` sha1 72b4e54663fc: the author's reference package, unchanged.
+- `python -m unittest -v`: OK.
+- Brief: B4_AGENT.md sha256 ca86fbb5669d.
+- Driver: `x1.py` functions b4_pad_data, b4_ham_split, b4_fit_fold, b4_score, b4_rows, b4_draws, b4_boot, b4_ci, at the commit that adds
+  this addendum.
+
+**Cohorts and identities** (preflight, b4_preflight.json; no fit on real data).
+- PAD-UFES-20, six classes: padgroup vF-img-PD folds.
+  - 2,298 images, 1,373 patients, five disjoint outer folds, fold hash 9cc2d81c00ab.
+  - Classes NEV / BCC / ACK / SEK / SCC / MEL; counts 244 / 845 / 730 / 235 / 192 / 52; every class is present in each fold's train, val
+    and test.
+  - Per-fold saved (α, C): (0.5, 1), (1, 0.3), (1, 0.3), (0.5, 3), (0.5, 1).
+  - Saved B1 τ: 0.5, 0.5, 0.5, 0.5, 0.
+  - Saved-decision parity: B0 0.636164, B1 0.680648, B1 accuracy 0.751523, all reproduced.
+- HAM10000, seven classes: the original HAM_clean split.
+  - Lesion-disjoint: zero lesion overlap between any two of train 8,207 / val 575 / test 1,232. One row lies outside all three splits and
+    is unused.
+  - No duplicate image ids; all 7 classes present in train, val and test; 1,232 test images from 1,154 lesions.
+  - This choice was locked from identity checks alone, so the E6 rs0 fallback is not used.
+  - (α, C) = (0.5, 10), frozen for HAM_clean (results/final/complete_rows/panderm_ham.csv), the same for all arms.
+- DermNet is excluded from primary evidence, as the brief requires.
+- Binary location labels are not used for either cohort.
+
+**Features and heads.**
+- Input: the exact matrix `m.m.features(m._t(blocks))` of the refitted vF-img-PD object, built from training-only transforms and not
+  normalised again; one row per original training image.
+- Arms (b4_head): ce, b4 (m[c] = 0.5 · (min n / n[c])^(1/4) on the true-class score only), uniform, sqrt_weight. There is no grid and
+  no learned scale.
+- Inference removes margins and weights. Raw argmax is recorded for each arm.
+- Main decision: argmax(z − τ log π) with the **same B1 τ** for every head in a fold.
+  - PAD: the fold's saved τ.
+  - HAM: τ from {0, 0.5, 1} on the CE validation logits, maximum BACC subject to accuracy ≥ CE raw accuracy − 0.010, ties to the smaller
+    τ.
+  - There is no B4-specific search and no fallback.
+
+**Analysis.**
+- Primary family, k = 2: B4(τ) − CE(τ) pooled image-level BACC (macro recall over the fixed class set), in percentage points, one per
+  cohort.
+  - Intervals: ordinary 95 % and Bonferroni 97.5 % percentile intervals (quantiles 0.0125 / 0.9875).
+- Bootstrap: 10,000 draws, seed 20261215, the b4_head.paired_bacc schedule.
+  - PAD: patients drawn within held-out fold.
+  - HAM: lesions drawn within the test set.
+  - The same draws are used for every arm. Undefined and usable draws are reported; draws with a missing class are excluded from macro
+    recall.
+- Descriptive only:
+  - raw B4 − B0, and the uniform and sqrt_weight controls;
+  - accuracy, macro-F1, weighted F1, per-class recall and precision, worst recall, supports, confusion matrices;
+  - paired accuracy changes vs B0 and B1;
+  - log loss, multiclass Brier and calibration on raw probabilities, kept separate from adjusted decisions;
+  - the PAD summary repeated without the 32 byte-identical images, without refitting.
+- Consistent practical benefit is described only if B4 beats B1 in BACC on both cohorts, loses at most 1 pp of accuracy vs B0 on each,
+  and keeps macro-F1 ≥ B1 on each. Intervals that include zero are called inconclusive. A PAD-only gain, or one matching the uniform
+  margin, is stated as such. B1 stays the reference whatever the outcome.
+- Secondary robustness: **not run, stated as "multiclass shortcut robustness untested".**
+  - No cached clean / inside / outside views have been verified to match the six-class or seven-class vF-img-PD feature recipe, splits
+    and labels.
+  - Establishing that would need new extraction, which the brief does not allow.
+  - The binary location tasks are not substituted.
+
+**Stop rules.** Any of the following stops the affected cohort, recorded with a failed-attempt marker, with no retuning and no switch of
+dataset:
+- refit-vs-saved PAD test probability max |Δ| ≥ 1e-8 in any fold;
+- non-finite values;
+- a missing class;
+- split leakage;
+- non-convergence;
+- the budget gate failing.
+
+**Time.** Preflight estimate 0.52 h; synthetic fits were timed beside P6 scoring. The cap is 2 h, about US$0.37. One-time markers and
+private checkpoints are used (PRIVX/markers, checkpoints/x1_b4).
