@@ -147,5 +147,115 @@
    }
   },
   "t": "2026-12-19 04:32 UTC"
+ },
+ {
+  "stage": "p4_extract bcn",
+  "images": 12131,
+  "files": {
+   "p4b_square_inside.npz": {
+    "bytes": 100154032,
+    "sha1": "fee9433aefb316c3b5797a508561cae4bc2aeb88"
+   },
+   "p4b_square_outside.npz": {
+    "bytes": 100154032,
+    "sha1": "fb9cd0ab9df997442534b6e21d28bec029b7c7bc"
+   },
+   "p4b_neutral_inside.npz": {
+    "bytes": 100154032,
+    "sha1": "acb648348ab70a42598b36433413c7ab34c918ed"
+   },
+   "p4b_neutral_outside.npz": {
+    "bytes": 100154032,
+    "sha1": "8ea3a285b7c2f74f118e98039f6614b4c06ca7c4"
+   },
+   "p4b_nochange_any.npz": {
+    "bytes": 100154032,
+    "sha1": "bfecb603975cef08b54f0dad2f30f3f1e62e5d97"
+   },
+   "p4b_square_inside_pd_masked.npy": {
+    "bytes": 49688704,
+    "sha1": "f526fdb96e7b976db4792ced9c53b09ee7811eea"
+   },
+   "p4b_square_inside_pd_ring.npy": {
+    "bytes": 49688704,
+    "sha1": "f0eba558a94244328d3f09a3699f9db02157bcc4"
+   },
+   "p4b_square_outside_pd_masked.npy": {
+    "bytes": 49688704,
+    "sha1": "d6e270b0b3a4af2e9cbd4cd30543e56a821ec012"
+   },
+   "p4b_square_outside_pd_ring.npy": {
+    "bytes": 49688704,
+    "sha1": "3cf07abfd5c69e29be02e3d7630c42ae1c4a11cc"
+   },
+   "p4b_neutral_inside_pd_masked.npy": {
+    "bytes": 49688704,
+    "sha1": "87e1ab72c61e36910e1741de18496d21a8c2fd0a"
+   },
+   "p4b_neutral_inside_pd_ring.npy": {
+    "bytes": 49688704,
+    "sha1": "54a9cc199d5d25380ff4d8bfe5bcda11c57ae712"
+   },
+   "p4b_neutral_outside_pd_masked.npy": {
+    "bytes": 49688704,
+    "sha1": "a4b00e78e60e6b60555cdbab15f5b6ade8a671ef"
+   },
+   "p4b_neutral_outside_pd_ring.npy": {
+    "bytes": 49688704,
+    "sha1": "29aa81223aefa415e24029f007f621e12f8d413e"
+   },
+   "p4b_nochange_any_pd_masked.npy": {
+    "bytes": 49688704,
+    "sha1": "1fb13a786326ea608a9ddcc58850f53682efdbd1"
+   },
+   "p4b_nochange_any_pd_ring.npy": {
+    "bytes": 49688704,
+    "sha1": "b1e5d8335a7978e7212937e22b808927d12eb938"
+   }
+  },
+  "render_audit": {
+   "p4_render_audit_bcn.csv": {
+    "bytes": 310,
+    "sha1": "51150990b350f74231fc2ac47870f750534195d3"
+   }
+  },
+  "t": "2026-12-19 05:57 UTC"
+ },
+ {
+  "stage": "p4_overlap_audit bcn",
+  "files": {
+   "overlap_audit_bcn.csv.gz": {
+    "bytes": 171801,
+    "sha1": "b4a31da0b6b327c89a359c4cb6bf83d44d35bfa3"
+   },
+   "p4_overlap_audit_bcn.csv": {
+    "bytes": 1054,
+    "sha1": "b7f1a3d8b3bb1770bfa7aff71ba24e9c4b2094cb"
+   }
+  },
+  "t": "2026-12-19 05:58 UTC"
+ },
+ {
+  "stage": "p4_dlm_extract",
+  "images": {
+   "clean": 2166,
+   "inside": 1073,
+   "outside": 1073
+  },
+  "files": {
+   "feat_DermLIP_PanDerm-B_clean.npz": {
+    "bytes": 6836392,
+    "sha1": "d222d2ef7d04f7943fbca4254686240a6f89b8c8"
+   },
+   "feat_DermLIP_PanDerm-B_inside.npz": {
+    "bytes": 3386884,
+    "sha1": "4fdd349ff5d4afe51a9e0bb51f7a124b244d86b6"
+   },
+   "feat_DermLIP_PanDerm-B_outside.npz": {
+    "bytes": 3386884,
+    "sha1": "e7a7ac864dec840f3cd51bd60afa83cff9e4f851"
+   }
+  },
+  "t": "2026-12-19 06:07 UTC"
  }
 ]
