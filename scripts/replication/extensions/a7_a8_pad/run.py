@@ -295,9 +295,15 @@ def status(msg):
     with open(STATUS, "a") as f: f.write(f"- {time.strftime('%F %H:%M', time.gmtime())} — {msg}\n")
 
 
+GPU_RECHECK_N, GPU_RECHECK_S = 12, 10
+
+
 def gate(stage, hours):
     _GATED.update(stage=stage, hours=float(hours))
     b = queue_blockers()
+    for _ in range(GPU_RECHECK_N):          # a GPU-lane CUDA process registers itself within ~60 s of starting (register_gpu_process): a block that is
+        if not b or not all(str(x).startswith("GPU busy") for x in b): break          # only "GPU busy" is re-checked for up to 2 min (2026-12-19 00:15 race)
+        time.sleep(GPU_RECHECK_S); b = queue_blockers()
     if b: print("BLOCKED", stage, *b, sep="\n  "); sys.exit(2)
     ok, info = budget_ok(hours)
     if not ok: print("BLOCKED", stage, "budget", info); sys.exit(2)

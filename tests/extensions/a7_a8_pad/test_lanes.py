@@ -128,3 +128,17 @@ def test_resume_rechecks_the_plan_after_a_lock_wait(monkeypatch, tmp_path):
     monkeypatch.setattr(St.subprocess, "run", lambda args, **k: state["launched"].append(args[2:]) or type("r", (), {"returncode": 0})())
     St.resume("cpu")
     assert state["launched"] == [["report", "--go"]]
+
+
+def test_gate_rechecks_a_transient_gpu_block(monkeypatch):
+    """A GPU-lane process not yet registered (the 00:15 race) is re-checked, not refused; a persistent or non-GPU block still refuses."""
+    seq = iter([["GPU busy: 1 compute process(es) not belonging to the extension's GPU lane"]] * 2 + [[]])
+    monkeypatch.setattr(R, "queue_blockers", lambda: next(seq)); monkeypatch.setattr(R, "GPU_RECHECK_S", 0); monkeypatch.setattr(R, "budget_ok", lambda h: (True, {}))
+    assert R.gate("x", 0.1) == {}
+    monkeypatch.setattr(R, "queue_blockers", lambda: ["GPU busy: 1 compute process(es) not belonging to the extension's GPU lane"])
+    with pytest.raises(SystemExit): R.gate("x", 0.1)
+    calls = {"n": 0}
+    def other(): calls["n"] += 1; return ["queue: original worker running"]
+    monkeypatch.setattr(R, "queue_blockers", other)
+    with pytest.raises(SystemExit): R.gate("x", 0.1)
+    assert calls["n"] == 1
