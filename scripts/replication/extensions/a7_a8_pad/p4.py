@@ -21,6 +21,23 @@ PRIV = R.PRIV; RESX = R.RESX; ROOT = R.ROOT; P4 = PRIV / "p4"
 POS = ("inside", "outside"); MEAN_RGB = (124, 116, 104); D224 = 27
 SQUARE_SIDE = D224 * math.sqrt(math.pi) / 2                                             # equal area to the 27 px disc on the 224 grid
 P4_BCN_EXTRACT_H = 5.3      # 12,131 images x 5 variants at the measured 0.28-0.35 s per image-variant (STATUS 2026-12-18 14:55); was 1.5 (4,392 images)
+# Threads of the stage whose saved predictions a P4 head must reproduce (< 1e-9). The fit's floating-point reductions depend on the BLAS /
+# OpenMP / torch thread count. The A7 score (marker 83e721dada27bdbf6151, started 2026-12-18 11:09, before the two-lane split) ran in the
+# single pre-lane process with 6 threads; A8 / A8-P3 were scored in the CPU lane with its 4. Execution only (STATUS 2026-12-19 04:35).
+A7_SCORE_THREADS = 6
+
+
+class ref_threads:
+    """Run the enclosed fits / predictions with n BLAS + OpenMP (threadpoolctl) and torch intra-op threads; restore the previous counts."""
+    def __init__(self, n): self.n = n
+    def __enter__(self):
+        import torch; from threadpoolctl import threadpool_limits
+        self.t0 = torch.get_num_threads(); torch.set_num_threads(self.n); self.lim = threadpool_limits(limits=self.n); return self
+    def __exit__(self, *e):
+        import torch
+        self.lim.restore_original_limits(); torch.set_num_threads(self.t0); return False
+
+
 
 
 # ------------------------------------------------------------------ renders (pure; tested on synthetic images)
@@ -393,6 +410,9 @@ def frozen_controls(ds, a7, a8, ck=None):
             vb = {var: FV[(var, v if var != "nochange" else "any")] for var in VARS}; vb = {var: f.w(pn) + [f.l(pn)] for var, f in vb.items()}
             Bt = [b[ix["test"]] for b in B]; Bc = [b[ix["clean"]] for b in B]
             def fn(B=B, yy=yy, A=A, tr=tr, plan=plan, refs=refs, vb=vb, Bt=Bt, Bc=Bc, pres=pres, S=S):
+                with ref_threads(A7_SCORE_THREADS):                # the references are the A7 score's saved predictions (its thread count)
+                    return _a_heads(B, yy, A, tr, plan, refs, vb, Bt, Bc, pres, S)
+            def _a_heads(B, yy, A, tr, plan, refs, vb, Bt, Bc, pres, S):
                 arrays, sk = {}, {}
                 for arm, (a_, c_) in plan:
                     h = (X.A7(a_, c_, True, VFm.eligible, VFm.leace_map, BlockProbe) if arm == "A7" else ablate.Arm(arm, a_, c_)).fit([b[tr] for b in B], yy[tr], A[tr])
@@ -403,7 +423,7 @@ def frozen_controls(ds, a7, a8, ck=None):
                     for var in VARS: arrays[f"{arm}|{var}"] = h.predict_proba(variant_blocks(Bt, pres, vb[var]))[:, 1]
                 return arrays, {"skip": sk}
             meta = _meta(X.hash_arrays(B, A, yy, vb), X.hash_arrays(S["split_ids"], S["y_test"], S["groups_test"], S["pres_test"], ids),
-                         {"plan": [[a, list(c)] for a, c in plan], "refs": X.hash_arrays(refs)})
+                         {"plan": [[a, list(c)] for a, c in plan], "refs": X.hash_arrays(refs), "threads": A7_SCORE_THREADS})
             arrays, info = ck.run((ds, S["split"], v, "A-heads"), meta, fn)
             for arm, why in info.get("skip", {}).items(): skip[(arm, v)] = why
             for arm, _ in plan:

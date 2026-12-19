@@ -314,3 +314,37 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 03:52 — a8_p3 scoring reproduces the frozen development validation AUROC (mean of inside / outside) for 30 / 30 selected settings exactly (max |diff| 0); per setting: results/extensions/a7_a8_pad/a8_p3_val_reproduction.csv. Report-only; no score changed.
 - 2026-12-19 03:52 — a8_p3 scored once (marker 69857bbc57a9c45d2c65.done; 30 units computed, 0 reused from verified checkpoints).
 - 2026-12-19 04:08 — FREEZE p4_pad: choices_p4_pad.json committed before any p4_pad test evaluation (sha1 eb53c996e28d55b1e2e346df5d795dcece41e806).
+- 2026-12-19 04:08 — P4 mask-overlap audit (pad, before any P4 score): 329 images per position / shape; violations of the registered thresholds (inside >= 0.95, outside <= 0.02) on the 224 grid: 0, at native resolution: 0; cohort unchanged (results/extensions/a7_a8_pad/p4_overlap_audit_pad.csv).
+- 2026-12-19 04:08 — cpu lane: P4-score failed (rc 1); the other lane continues
+
+## 2026-12-19 04:35 UTC — P4-score (pad) stop: thread-count mismatch in the frozen-control refits (engineering; execution only)
+**Scores seen:** B2 and A7 (P1), A7-P3, A8 and A8-P3 are scored. **No P4 score exists.** P4-score stopped inside its first checkpoint unit, before any variant prediction or P4 statistic; no P4 checkpoint unit or result file was written. The P4 validation-only choices had been frozen and pushed before (choices_p4_pad.json, 04:08).
+- **Failure (04:08):** `AssertionError: ('P4 head != scored head', 'pad', 'A7', 'inside', 'E5', 7.92e-05)`. The refit frozen A7 head for PAD E5 inside did not reproduce the A7 score's saved predictions within the registered 1e-9.
+- **Diagnosis (read-only refits of the frozen heads in separate processes, compared with the saved A7 predictions and checkpoints):**
+  - The refit is deterministic for a fixed thread count: two refits in one process are bitwise equal.
+  - The A7 score (marker 83e721dada27bdbf6151, started 2026-12-18 11:09, before the 11:15 two-lane split) ran in the single pre-lane process with 6 BLAS / OpenMP / torch threads. The CPU lane runs with 4. The fits' floating-point reductions depend on the thread count.
+  - Max |refit − saved|, PAD E5 inside, by thread count:
+
+    | threads | A7 | A1 |
+    |---|---|---|
+    | 1 | 8.6e-05 | 2.6e-05 |
+    | 2 | 8.2e-05 | 4.2e-05 |
+    | 3 | 7.0e-05 | 1.1e-16 |
+    | 4 | 7.9e-05 | 3.1e-05 |
+    | 5 | 5.7e-05 | 1.1e-16 |
+    | 6 | 1.1e-16 | 1.1e-16 |
+
+    At 6 threads the refit equals the saved checkpoints exactly (0.0).
+  - A8 was scored in the CPU lane with 4 threads. The frozen A8 T1–T4 heads (PAD E5, both positions) refit at 4 threads reproduce the saved A8 predictions to 1.1e-16.
+- **Fix (execution only):** `p4.frozen_controls` fits and applies the A1 / A4 / A7 heads inside `ref_threads(A7_SCORE_THREADS = 6)`. This sets the BLAS + OpenMP (threadpoolctl) and torch thread counts for that block only and restores them afterwards. The T-heads keep the lane's 4 threads. The thread count is recorded in the A-head checkpoint meta.
+  - Not changed: arms, settings, frozen choices, data, renders, the 1e-9 checks, scoring order, P4.3 / P4.4. P4.4 keeps 4 threads, consistent with its frozen validation-only selection.
+- **Verification:**
+  - In a 4-thread process with the new helper, the six PAD E5 refits (A7 / A1 / A4 × inside / outside) reproduce the saved predictions to 1.1e-16.
+  - New tests in `tests/extensions/a7_a8_pad/test_p4_ref_threads.py`:
+    - set and restore, including on an exception;
+    - the A-heads are wrapped and the T-heads are not;
+    - both 1e-9 checks are unchanged;
+    - a 4-thread process with `ref_threads(6)` gives an L-BFGS-B fit bitwise equal to a process started with 6 threads.
+  - Full suite: 151 passed.
+  - BCN check (same A7 process) in progress; it is needed only at P4-BCN-score.
+- **Resume:** the CPU lane is resumed through lane_cpu.sh. Its normal resume clears the failure list, and the P4-score marker (started, not done) resumes with the same frozen inputs. The GPU lane (P4-BCN-extract) was not touched. Original failure records are kept: the lane logs, and the 04:08 lines above.
