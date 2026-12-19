@@ -373,3 +373,24 @@ Nothing running was interrupted, restarted, retuned or rescored. The lane schedu
 - 2026-12-19 07:52 — p4_dlm validation reproduction: 8 / 8 frozen validation values reproduced exactly by the scoring refits (max |diff| 0.0; results/extensions/a7_a8_pad/p4_dlm_val_reproduction.csv).
 - 2026-12-19 07:52 — P4.3 masked-only DermLIP scored (*): 48 rows in results/extensions/a7_a8_pad/p4_dermlip_masked.csv; checkpoint units reused 0, computed 8.
 - 2026-12-19 07:54 — report: results/extensions/a7_a8_pad/REPORT.md and 24 plot(s) rebuilt from the aggregate results.
+- Correction (appended, not an edit): the heading "2026-12-19 08:00 UTC — P4.3-masked-score stop" above was written at about 07:50 UTC. The fix was pushed at 07:51 (809c3e9), and the resumed lane froze the P4.3 choices at 07:52 (24f5f35) and scored at 07:52 (8b1866c).
+
+## 2026-12-19 08:20 UTC — All registered work finished; final checks (report-only, nothing rescored)
+- **Report:** at 07:54 the CPU lane printed "lane finished; report rc 0". REPORT.md, the figures and the registry were pushed in 674b4ff. Both lanes are finished with empty failure lists.
+- **One-time markers:** 8 of 8 are done: b2, a7, a8, a7_p3, a8_p3, p4_pad, p4_bcn, p4_dlm. Every score ran once.
+- **Registry:** every study has a terminal status.
+  - completed: all 24 registered steps, from B2-dev to P4.3-masked-score;
+  - deferred (cost, author amendment needed): P4.3-BCN and P4.3-BCN-masked;
+  - not launched (author, 2026-12-18): A9, A10, A11, B4.
+  - The `report` row reads "pending" by design: it is a repeatable step with no done-marker, not a study.
+- **Regeneration (from saved predictions only, no fit):**
+  - a8_p3: a8_p3_results.csv and both private prediction files are identical (max |Δ| 0.0; 30 reused, 0 computed);
+  - P4 statistics: PAD 9 of 9, BCN 4 of 4 and DermLIP masked 1 of 1 saved evaluations are bitwise identical (max |Δ| 0.0).
+  - Recorded in regeneration_check.csv.
+- **Completed work before the recovery is unchanged:** `sha256sum -c` over the 442 files recorded at 01:30 passes. These are 430 checkpoint files, 8 marker files and 4 frozen-choice files of b2, a7, a8 and a7_p3.
+- **Tier-1 inventory and checksums refreshed** (inventory.py, backup_manifest.py):
+  - 1,923 derived files hashed, 0 unreadable;
+  - tier-1 is 0.06 GB;
+  - aggregate files only in results/extensions/a7_a8_pad/inventory/; the per-file lists stay private. Nothing was uploaded.
+- **Checks not run:** none of the registered checks are outstanding. The STATUS "BCN check" of the thread fix covered split rs0 only; the actual P4-BCN-score then passed its own 1e-9 check on every split.
+- **Machine:** kept running, idle, with no further experiments (author's standing order). Spend at 08:20 is US$16.9 against the US$25 ceiling. Free disk is 65 GB.

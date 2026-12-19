@@ -10,3 +10,9 @@ mark,study,table,identical,max_abs_diff,note,units_reused,units_computed
 *,a8,(private) a8_predictions_bcn.csv.gz,True,0.0,,,
 *,a7_p3,a7_p3_results.csv,True,0.0,,84.0,0.0
 *,a7_p3,(private) a7_p3_predictions.csv.gz,True,0.0,,,
+*,a8_p3,a8_p3_results.csv,True,0.0,,30.0,0.0
+*,a8_p3,(private) a8_p3_predictions_ham.csv.gz,True,0.0,,,
+*,a8_p3,(private) a8_p3_predictions_cbd.csv.gz,True,0.0,,,
+*,p4_pad,(private) p4/preds_pad.npz -> p4_results.csv statistics,True,0.0,9 of 9 saved evaluations bitwise identical (p4.regen_evlog),,
+*,p4_bcn,(private) p4/preds_bcn.npz -> p4_results_bcn.csv statistics,True,0.0,4 of 4 saved evaluations bitwise identical (p4.regen_evlog),,
+*,p4_dlm,(private) p4/preds_dlm.npz -> p4_dermlip_masked.csv statistics,True,0.0,1 of 1 saved evaluation bitwise identical (p4.regen_evlog),,
