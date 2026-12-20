@@ -1,0 +1,195 @@
+[
+ {
+  "dataset": "pad",
+  "split": "E5",
+  "C": 3.0,
+  "lambda": 0.01,
+  "converged": true,
+  "n_iter": 95,
+  "material_failure": null,
+  "used_flags": [
+   0
+  ],
+  "minutes": 1.17
+ },
+ {
+  "dataset": "bcn",
+  "split": "rs0",
+  "C": 1.0,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 288,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "minutes": 3.63
+ },
+ {
+  "dataset": "bcn",
+  "split": "rs1",
+  "C": 30.0,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 1273,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "minutes": 10.53
+ },
+ {
+  "dataset": "bcn",
+  "split": "rs2",
+  "C": 30.0,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 1309,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "minutes": 24.87
+ },
+ {
+  "dataset": "bcn",
+  "split": "rs3",
+  "C": 30.0,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 1295,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "minutes": 22.69
+ },
+ {
+  "dataset": "bcn",
+  "split": "rs4",
+  "C": 1.0,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 282,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "minutes": 4.41
+ },
+ {
+  "dataset": "cbd",
+  "split": "split1",
+  "C": 0.3,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 74,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "minutes": 1.5
+ },
+ {
+  "dataset": "cbd",
+  "split": "split2",
+  "C": 0.3,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 74,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "minutes": 1.57
+ },
+ {
+  "dataset": "cbd",
+  "split": "split3",
+  "C": 0.3,
+  "lambda": 1.0,
+  "converged": true,
+  "n_iter": 76,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "minutes": 1.51
+ },
+ {
+  "dataset": "cbd",
+  "split": "split4",
+  "C": 0.3,
+  "lambda": 0.01,
+  "converged": true,
+  "n_iter": 41,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "minutes": 1.42
+ },
+ {
+  "dataset": "cbd",
+  "split": "split5",
+  "C": 0.3,
+  "lambda": 0.01,
+  "converged": true,
+  "n_iter": 42,
+  "material_failure": null,
+  "used_flags": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "minutes": 1.46
+ }
+]
