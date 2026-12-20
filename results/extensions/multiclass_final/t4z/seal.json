@@ -1,0 +1,38 @@
+{
+ "released": {
+  "C": 30.0,
+  "lambda": 0.1,
+  "pow": 0.0,
+  "state_sha256": "6bcf5c1e9e897bf5c5ac31956a933f58d888c8db0a7a9943d961138b59f07223"
+ },
+ "rs0": {
+  "C": 3.0,
+  "lambda": 0.01,
+  "pow": 0.0,
+  "state_sha256": "97f06fa4c4f24fd69e6073a71a1af1a67669bc89bf9ed380c81ef5168c2e1572"
+ },
+ "rs1": {
+  "C": 3.0,
+  "lambda": 0.01,
+  "pow": 0.0,
+  "state_sha256": "b41520656d2535f9d447d0290c6c35d57c4957895d0bb070e37c7ed2d173dfb6"
+ },
+ "rs2": {
+  "C": 3.0,
+  "lambda": 0.1,
+  "pow": 0.0,
+  "state_sha256": "283e39d770b452b71fda8378d03e5107c4c867d0a0e75572decc76125e88ed63"
+ },
+ "rs3": {
+  "C": 0.3,
+  "lambda": 0.1,
+  "pow": 0.0,
+  "state_sha256": "77b7819cce31aa6048aa79def35c011a572a65097099cfb23bd5c30a1fb59c8b"
+ },
+ "rs4": {
+  "C": 3.0,
+  "lambda": 0.1,
+  "pow": 0.0,
+  "state_sha256": "d7ee9e5f6d529937c235049e3097e3350939c3a39c4deee776df80aa4d1e924b"
+ }
+}

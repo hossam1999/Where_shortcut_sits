@@ -57,3 +57,12 @@ After Correction A1-a (BLAS over-subscription; no result produced), the register
 remaining stages. The author authorized extending it to **2026-12-21 00:00 UTC** (cost ceiling US$26 incl. US$1 reserve unchanged).
 Applied as END_EXTENSION in milk_a1.py (only that line changes). The five running route-B dev jobs (started 20:59, no fit completed
 or scored) are stopped and relaunched once so their gates use the new deadline; their markers are moved intact to attempt2_deadline/.
+
+## Amendment A1-d (2026-12-20 22:09:03 UTC) — route Z (author instruction: if T4-9-Z passes, test MILK10k on it)
+T4Z-20261220-v1 passed its registered rule (eval sha in the T4Z record). Route Z replaces route B: the registered T4-11 design with
+one input change — the four PanDerm-L whole-image blocks plus the PanDerm-L ring-zoom view (armv7.ring_zoom crop of the MILK
+masks224 lesion box, CLS || mean of the last four blocks, D4 mean), as two extra blocks; training disc renders (place.pkl, P27.render)
+zoomed with the same rule. Within-class LEACE (disc + eligible MONET flags) on all six blocks; grid, five folds, selection, lesion
+averaging, single-positive encoding, macro F1, 10,000 lesion bootstrap, per-class report and private raw probabilities unchanged.
+Code  (wraps milk_a1.py / milk.py; outputs in route_z/). Route B processes stay paused as the integrity fallback only.
+The deadline (00:00 UTC) is insufficient for route Z; an extension is requested from the author before the fold stage.
