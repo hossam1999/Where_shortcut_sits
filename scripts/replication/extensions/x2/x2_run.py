@@ -18,7 +18,13 @@ sys.argv = ["x1.py", f"x2_{CMD}"]                                               
 import x1                                                                          # noqa: E402  (read-only reuse; x1 starts no stage on import)
 import numpy as np, pandas as pd                                                   # noqa: E402
 import core as X, run as R                                                         # noqa: E402
-import x2, evaluate as EV                                                          # noqa: E402
+import x2                                                                          # noqa: E402
+import importlib.util as _ilu                                                      # noqa: E402
+# Correction 1 (REGISTRATION.md, 2026-12-20): the adapter's evaluate.py is loaded under its own module name, never as "evaluate", so that
+# p4.setup("pad") imports P27's evaluate module (the same isolation as data.p16_data).  The adapter file itself is unchanged.
+_spec = _ilu.spec_from_file_location("x2_adapter_evaluate", HERE / "evaluate.py"); EV = _ilu.module_from_spec(_spec); _spec.loader.exec_module(EV)
+sys.modules["x2_adapter_evaluate"] = EV
+assert "evaluate" not in sys.modules, "the module name evaluate must stay free for P27"
 
 PRIV2 = Path("/workspace/data/extensions/x2"); RES2 = R.ROOT / "results/extensions/x2"; DOC2 = R.ROOT / "docs/extensions/x2"
 STATUS2 = DOC2 / "STATUS.md"; REG2 = DOC2 / "REGISTRATION.md"; LOCK2 = PRIV2 / "run_x2.lock"
@@ -549,10 +555,11 @@ def _three(base, E, test, pos="worst", k=1):
             if all((x, v, test) in E.D for x in (a, b) for v in POS)]
 
 
-def build_opt_tables():
+def build_opt_tables(ds_list=CORE_DS, rest=True, disp=None, out="x2_optional.csv"):
     import data as Dt, stages as St                                              # noqa: F401
-    rows = []; disp = json.load(open(RES2 / "x2_opt_dispositions.json")) if (RES2 / "x2_opt_dispositions.json").exists() else {}
-    for ds in CORE_DS:
+    rows = []
+    if disp is None: disp = json.load(open(RES2 / "x2_opt_dispositions.json")) if (RES2 / "x2_opt_dispositions.json").exists() else {}
+    for ds in ds_list:
         if disp.get(f"a11_square_{ds}") != "scored": continue
         fa, PA, IA, _ = load_P(f"a11_{ds}"); fs, Pa, Ia, _ = x1.load_P(f"a11_{ds}")
         assert all((fa[j][0] == fs[j][0]).all() and all((IA[v][j] == Ia[v][j]).all() for v in POS) for j in range(len(fa))), "A11 rows != saved A11 rows"
@@ -574,7 +581,7 @@ def build_opt_tables():
             for a in ARMS:
                 for r in ("T1", "T2", "T4", "A4"):
                     if all((x, v, t) in P for x in (a, r) for v in POS): rows.append(x1.contrast_row(base, E, a, r, "worst", t, label=f"{a} - {r}"))
-    names = [("cbd", "disc_cbd")] + [(f"p6_{k[3:]}", f"p6_{k[3:]}") for k in disp if k.startswith("p6_") and disp[k] == "scored"]
+    names = ([("cbd", "disc_cbd")] + [(f"p6_{k[3:]}", f"p6_{k[3:]}") for k in disp if k.startswith("p6_") and disp[k] == "scored"]) if rest else []
     for ep, nm in names:
         if not (PRIV2 / f"preds_{nm}.json").exists(): continue
         fo, P, IV, _ = load_P(nm); E = x1.Ev(fo, P); base = {"study": "x2_opt", "dataset": ep, "endpoint": f"{ep}_disc"}
@@ -583,7 +590,7 @@ def build_opt_tables():
         for a in ARMS:
             for r in DESC_REFS:
                 if all((x, v, "reversed") in P for x in (a, r) for v in POS): rows.append(x1.contrast_row(base, E, a, r, "worst", "reversed", label=f"{a} - {r}"))
-    pd.DataFrame(rows).to_csv(RES2 / "x2_optional.csv", index=False); return len(rows)
+    pd.DataFrame(rows).to_csv(RES2 / out, index=False); return len(rows)
 
 
 def regen_opt():
@@ -596,7 +603,57 @@ def regen_opt():
     print(c); status(f"X2 optional regeneration (no fit): {c}.")
 
 
+
+# ------------------------------------------------------------------ Correction 1: resume only the stopped PAD A11 / square optional item
+PAD_OPT_OUT = "x2_optional_pad.csv"; PAD_OPT_DISP = "x2_opt_dispositions_pad.json"
+
+
+def frozen_checks():
+    """Before resuming: every committed X2 result file unchanged since its commit, the PAD core unit intact (record sha1), its stored
+    numeric state rebuilding the scored predictions (< 1e-12), the saved PAD predictions equal to the unit's arrays, and the PAD item the
+    only stopped one."""
+    import subprocess
+    files = sorted(RES2.glob("x2_*")); rec = {}
+    for f in files:
+        rel = str(f.relative_to(R.ROOT)); d = subprocess.run(["git", "-C", str(R.ROOT), "status", "--porcelain", "--", rel], capture_output=True, text=True).stdout.strip()
+        if f.name not in (PAD_OPT_OUT, PAD_OPT_DISP, "x2_regen_check.csv", "x2_cbd_audit.csv"): assert not d, ("committed X2 result changed", rel, d)
+        rec[f.name] = sha_file(f)
+    disp = json.load(open(RES2 / "x2_opt_dispositions.json")); stopped = [k for k, v in disp.items() if str(v).startswith("stopped")]
+    assert stopped == ["a11_square_pad"], ("unexpected stopped items", stopped)
+    _, sets = p1b_sets("pad"); S8 = sets[0]; arr = core_unit("pad", S8["split"]); rebuilt_models("pad", S8["split"], S8)
+    fo, P, _, _ = load_P("disc_pad")
+    for m in ARMS:
+        for v in POS: assert np.array_equal(P[(m, v, "reversed")][0], arr[f"{m}|{v}|reversed"]), ("saved PAD prediction != core unit", m, v)
+        assert np.array_equal(P[(m, "inside", "clean")][0], arr[f"{m}|clean|clean"]), ("saved PAD clean != core unit", m)
+    return {"result_sha1": rec, "pad_unit": "record sha1 ok; rebuilt arms == scored (< 1e-12); saved predictions == unit arrays (exact)"}
+
+
+def score_opt_pad():
+    reg = registered(); ok, info = R.budget_ok(0.4, other_hours=0.8); print("gate opt_pad", ok, info, flush=True)
+    if not ok: status(f"X2 PAD optional item DEFERRED by the budget gate {info}"); sys.exit(2)
+    with R.Lock(path=LOCK2):
+        import data as Dt, stages as St
+        Dt.cpu_leace(); chk = frozen_checks(); json.dump(chk, open(PRIV2 / "x2_opt_pad_frozen_checks.json", "w"), indent=1)
+        status(f"X2 Correction 1 pre-checks passed: {chk['pad_unit']}; {len(chk['result_sha1'])} committed result files unchanged.")
+        mk = R.Marker(R.marker_key("x2_opt_pad", "pad", "E5", "a11_square", {"registration": reg}), root=PRIV2 / "markers"); mk.begin({"study": "x2_opt_pad"})
+        try: opt_a11_square("pad", p1b_sets("pad")[1]); d = {"a11_square_pad": "scored (after Correction 1)"}
+        except Exception as e: d = {"a11_square_pad": f"stopped again: {type(e).__name__}: {e}"[:300]}
+        json.dump(d, open(RES2 / PAD_OPT_DISP, "w"), indent=1)
+        n = build_opt_tables(("pad",), rest=False, disp={"a11_square_pad": "scored"}, out=PAD_OPT_OUT) if d["a11_square_pad"].startswith("scored") else 0
+        mk.finish({"disposition": d, "rows": n}); status(f"X2 PAD optional item (Correction 1; x, descriptive): {d}; {n} rows ({PAD_OPT_OUT}).")
+
+
+def regen_opt_pad():
+    global RES2
+    keep = RES2; RES2 = PRIV2 / "regen"; RES2.mkdir(parents=True, exist_ok=True)
+    with R.Lock(path=PRIV2 / "run_x2_regen.lock"): build_opt_tables(("pad",), rest=False, disp={"a11_square_pad": "scored"}, out=PAD_OPT_OUT)
+    RES2 = keep; c = {"checked_utc": time.strftime("%F %H:%M", time.gmtime()), "table": PAD_OPT_OUT, **x1._cmp(pd.read_csv(PRIV2 / "regen" / PAD_OPT_OUT), pd.read_csv(RES2 / PAD_OPT_OUT))}
+    f = RES2 / "x2_regen_check.csv"; d = pd.read_csv(f) if f.exists() else pd.DataFrame(); d = pd.concat([d[d.table != PAD_OPT_OUT] if len(d) else d, pd.DataFrame([c])]); d.to_csv(f, index=False)
+    print(c); status(f"X2 PAD optional regeneration (no fit): {c}.")
+
+
 if __name__ == "__main__":
-    fn = {"preflight": preflight, "parity": parity, "score": score, "regen": regen, "score_opt": score_opt, "regen_opt": regen_opt}.get(CMD)
+    fn = {"preflight": preflight, "parity": parity, "score": score, "regen": regen, "score_opt": score_opt, "regen_opt": regen_opt,
+          "score_opt_pad": score_opt_pad, "regen_opt_pad": regen_opt_pad}.get(CMD)
     if fn is None: sys.exit(__doc__)
     fn()

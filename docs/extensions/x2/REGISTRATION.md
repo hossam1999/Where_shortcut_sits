@@ -182,3 +182,53 @@ OPTIONAL SCOPE: a11_square, cbd, p6
 - **Cap.** 6 hours for X2 in total, within the author's extension window.
 - **Projected spend at the end:** ≤ US$22.4, with the reserve kept.
 - Idle rental is counted continuously.
+
+## Correction 1 (appended 2026-12-20 10:15 UTC, author-requested; after the core and optional scores)
+
+**What failed.** The optional item `a11_square` stopped for PAD at 09:03 UTC with `AttributeError: module 'evaluate' has no attribute 'W'`.
+- The runner had imported the adapter's `evaluate.py` under the module name `evaluate`. `p4.setup("pad")` then imported P27's module of
+  the same name and received the cached adapter module instead.
+- The failure came before any PAD optional prediction. BCN `a11_square`, CBDebug and all seven P6 cells were scored. Nothing else
+  failed.
+
+**Results seen before this correction:**
+- the core family and verdicts (X2-A criterion met, X2-B not met);
+- every descriptive core table;
+- the optional BCN A11 / square, CBDebug and P6 tables.
+
+**Fix: an implementation correction only.**
+- The adapter's `evaluate.py` is loaded by file path under the module name `x2_adapter_evaluate` and is never registered as `evaluate`.
+  This is the same isolation `data.p16_data` uses. The adapter files are unchanged.
+- No arm, choice, view, endpoint, family, rule, tolerance or seed changes.
+- `build_opt_tables` gains optional arguments whose defaults reproduce the original output.
+- The new commands are `score_opt_pad` and `regen_opt_pad`.
+
+**Before resuming** (`frozen_checks`, recorded privately in `x2_opt_pad_frozen_checks.json`):
+- every committed X2 result file is unchanged since its commit;
+- the PAD core checkpoint record sha1 is intact;
+- the three PAD arms rebuilt from their stored numeric state reproduce their scored predictions (< 1e-12);
+- the saved PAD predictions equal the unit's arrays exactly;
+- `a11_square_pad` is the only stopped item.
+
+**Resumed scope.** Only the PAD `a11_square` item, with no refit. The arms are rebuilt from the frozen core state.
+
+**New outputs:** `x2_optional_pad.csv` and `x2_opt_dispositions_pad.json`. Every completed file is preserved unchanged, including
+`x2_optional.csv` and `x2_opt_dispositions.json`.
+
+**CBDebug audit** (author-requested diagnostic; no fit, no new arm, no retuning). `x2_cbd_audit.py` reads the saved X2 and P1B
+CBDebug predictions, the P1B split builder and the trap-set tables. It reports:
+- label orientation and class mapping;
+- row and feature alignment and grouped splits;
+- per-artifact P(artifact | malignant) − P(artifact | benign) in training vs test;
+- the flag columns T2 / T4 erase;
+- per-arm clean AUROC, AUROC within artifact-count strata, and Spearman correlation with the artifact count.
+The output is `x2_cbd_audit.csv` (aggregates only).
+
+**Code after Correction 1 (sha1):**
+
+| file | sha1 |
+|---|---|
+| `x2_run.py` | 044db079ce67a2a102c32f82913820848a75950b |
+| `x2_cbd_audit.py` | eb5a7cb64e9dc137e5bd2681d54d9730912ab29d |
+
+The other files keep the hashes listed above.
