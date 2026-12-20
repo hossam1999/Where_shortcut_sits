@@ -1,0 +1,13 @@
+check,dataset,split,x2a_max_abs,t2_t4_max_abs,pad_identity_flags,pad_identity_max_abs,ok
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,pad,E5,1.1102230246251565e-16,0.0,[0],1.047312236934772e-11,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,bcn,rs0,1.1102230246251565e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,bcn,rs1,1.6653345369377348e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,bcn,rs2,1.6653345369377348e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,bcn,rs3,7.771561172376096e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,bcn,rs4,1.1102230246251565e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,cbd,split1,2.220446049250313e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,cbd,split2,3.3306690738754696e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,cbd,split3,2.220446049250313e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,cbd,split4,3.3306690738754696e-16,0.0,,,True
+X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions,cbd,split5,1.1102230246251565e-16,0.0,,,True
+A9 T2 / T4 hair rows == saved A9 (rows checked in hair_with_saved),bcn,all,,0.0,,,True

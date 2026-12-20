@@ -1,3 +1,6 @@
 - 2026-12-20 10:48 UTC — X2-C/D preflight (no real-label fit): ok True; synthetic BCN-size fit seconds {'X2-C': 20.9, 'X2-D': 26.6}; BCN flag missingness {'images': 12413, 'missing_any_flag_set_to_0': 0}.
 - 2026-12-20 11:03 UTC — X2-C / conditional X2-D registration frozen (exploratory, post-audit; author authorization 2026-12-20). Preflight ok; no X2-C / X2-D real-label fit yet. Spend US$21.92.
 - 2026-12-20 11:08 UTC — Correction A (reference reader layout; before any X2-C fit): parity rerun follows.
+- 2026-12-20 11:09 UTC — X2-C/D parity (registration sha1 b31d167db44c05cb30c393250a20f95b4fbc6a60): PASSED (x2cd_parity.csv).
+- 2026-12-20 11:26 UTC — X2-C scored (x): verdict failed (x2cd_family_c.csv, x2cd_verdict_c.json).
+- 2026-12-20 11:26 UTC — X2-C verdict persisted before considering X2-D: **failed** (CBDebug vs T2: clean −0.0649, reversed −0.0719, below −0.020; BCN safeguards vs X2-A −0.0024 / −0.0023 / −0.0054, within −0.010). X2-C − X2-A on CBDebug: clean +0.168 [98.75 % +0.153, +0.183], reversed +0.172 [+0.157, +0.187]. Parity passed; 10 / 10 fits converged (rank 7 CBDebug, 4 BCN); checkpoint hashes in x2cd_checkpoints_after_c.json. Spend US$21.99.
