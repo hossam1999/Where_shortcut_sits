@@ -1,0 +1,14 @@
+{
+ "decision": "incremental effect not established",
+ "k": 6,
+ "primary": [
+  "bcn_disc",
+  "cbd_disc"
+ ],
+ "refs": [
+  "T4",
+  "T4-prior",
+  "balanced"
+ ],
+ "mark": "x"
+}
