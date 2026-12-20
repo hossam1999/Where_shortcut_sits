@@ -15,10 +15,10 @@ released,T4-9b,wf1,0.8232689992839928,0.8002214141552008,0.8458011018329975,1000
 released,T4-9b,bacc,0.8285502704961208,0.7881489631576547,0.8653739295636317,10000,T4B9-20261220-v1 eval.json
 released,T4-9b,auroc_w,0.9668835896636702,0.9598900052958922,0.9732805718573001,10000,T4B9-20261220-v1 eval.json
 released,T4-9b,aupr_w,0.8956912525465076,0.8775171121512755,0.9148608257273453,10000,T4B9-20261220-v1 eval.json
-released,T4-LP,wf1,,,,,not run (see STATUS.md)
-released,T4-LP,bacc,,,,,not run (see STATUS.md)
-released,T4-LP,auroc_w,,,,,not run (see STATUS.md)
-released,T4-LP,aupr_w,,,,,not run (see STATUS.md)
+released,T4-LP,wf1,,,,,closed at validation screen (see t4lp/screen.json)
+released,T4-LP,bacc,,,,,closed at validation screen (see t4lp/screen.json)
+released,T4-LP,auroc_w,,,,,closed at validation screen (see t4lp/screen.json)
+released,T4-LP,aupr_w,,,,,closed at validation screen (see t4lp/screen.json)
 lesion_disjoint,PanDerm-L linear probe (R0),wf1,0.6516621438493788,0.6267198043799053,0.6757698802550327,10000,T4B9-20261220-v1 eval.json
 lesion_disjoint,PanDerm-L linear probe (R0),bacc,0.4095548380920798,0.38289105868055,0.4636875978177255,10000,T4B9-20261220-v1 eval.json
 lesion_disjoint,PanDerm-L linear probe (R0),auroc_w,0.9010011271631037,0.8882145235743114,0.9127359228220362,10000,T4B9-20261220-v1 eval.json
@@ -35,7 +35,7 @@ lesion_disjoint,T4-9b,wf1,0.6502808154684232,0.6247468529772922,0.67755600528003
 lesion_disjoint,T4-9b,bacc,0.4872877003853368,0.45406302670821486,0.5486606323000602,10000,T4B9-20261220-v1 eval.json
 lesion_disjoint,T4-9b,auroc_w,0.9068552856011035,0.89293535614841,0.9191860444939515,10000,T4B9-20261220-v1 eval.json
 lesion_disjoint,T4-9b,aupr_w,0.72179059316489,0.6974127318390295,0.7560333093253869,10000,T4B9-20261220-v1 eval.json
-lesion_disjoint,T4-LP,wf1,,,,,not run (see STATUS.md)
-lesion_disjoint,T4-LP,bacc,,,,,not run (see STATUS.md)
-lesion_disjoint,T4-LP,auroc_w,,,,,not run (see STATUS.md)
-lesion_disjoint,T4-LP,aupr_w,,,,,not run (see STATUS.md)
+lesion_disjoint,T4-LP,wf1,,,,,closed at validation screen (see t4lp/screen.json)
+lesion_disjoint,T4-LP,bacc,,,,,closed at validation screen (see t4lp/screen.json)
+lesion_disjoint,T4-LP,auroc_w,,,,,closed at validation screen (see t4lp/screen.json)
+lesion_disjoint,T4-LP,aupr_w,,,,,closed at validation screen (see t4lp/screen.json)

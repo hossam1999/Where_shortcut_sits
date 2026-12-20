@@ -1,0 +1,33 @@
+{"utc": "2026-12-20 19:44:12", "event": "gate hashes", "spend": 23.5383, "forecast_usd": 0.466, "ok": true}
+{"utc": "2026-12-20 19:44:20", "event": "image hashes", "n": 12413, "unique": 12366}
+{"utc": "2026-12-20 19:46:07", "event": "registration frozen", "registration": "T4LP-20261220-v1", "sha256": "9a2cfd14d7541712697f43e04802808103887bd8040055271e7565b99d4b2c1a"}
+{"utc": "2026-12-20 19:46:14", "event": "gate dev", "spend": 23.5447, "forecast_usd": 0.466, "ok": true}
+{"utc": "2026-12-20 19:46:14", "event": "gate dev", "spend": 23.5447, "forecast_usd": 0.466, "ok": true}
+{"utc": "2026-12-20 19:46:14", "event": "gate dev", "spend": 23.5447, "forecast_usd": 0.466, "ok": true}
+{"utc": "2026-12-20 19:46:14", "event": "gate dev", "spend": 23.5447, "forecast_usd": 0.466, "ok": true}
+{"utc": "2026-12-20 19:46:14", "event": "gate dev", "spend": 23.5447, "forecast_usd": 0.466, "ok": true}
+{"utc": "2026-12-20 19:46:51", "event": "gate dev", "spend": 23.5466, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:46:52", "event": "gate dev", "spend": 23.5466, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:46:59", "event": "gate dev", "spend": 23.547, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:47:25", "event": "gate dev", "spend": 23.5483, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:47:26", "event": "gate dev", "spend": 23.5484, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:55:15", "event": "gate dev", "spend": 23.5727, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:55:41", "event": "gate dev", "spend": 23.574, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:56:22", "event": "gate dev", "spend": 23.5762, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 19:56:39", "event": "gate dev", "spend": 23.577, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:01:38", "event": "gate dev", "spend": 23.5925, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:02:41", "event": "gate dev", "spend": 23.5958, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:03:03", "event": "gate dev", "spend": 23.5969, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:03:23", "event": "gate dev", "spend": 23.598, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:03:35", "event": "gate dev", "spend": 23.5986, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:07:19", "event": "dev rs1 complete", "minutes": 21.0, "n_iter": {"plain": 326, "presence": 318, "location": 293}}
+{"utc": "2026-12-20 20:08:30", "event": "dev rs0 complete", "minutes": 22.2, "n_iter": {"plain": 324, "presence": 311, "location": 306}}
+{"utc": "2026-12-20 20:08:35", "event": "dev rs3 complete", "minutes": 22.3, "n_iter": {"plain": 311, "presence": 319, "location": 296}}
+{"utc": "2026-12-20 20:08:41", "event": "dev rs2 complete", "minutes": 22.4, "n_iter": {"plain": 331, "presence": 318, "location": 313}}
+{"utc": "2026-12-20 20:11:20", "event": "gate dev", "spend": 23.6227, "forecast_usd": 0.28, "ok": true}
+{"utc": "2026-12-20 20:15:13", "event": "dev rs4 complete", "minutes": 28.9, "n_iter": {"plain": 801, "presence": 803, "location": 768}}
+{"utc": "2026-12-20 20:15:22", "event": "gate seal", "spend": 23.6352, "forecast_usd": 0.093, "ok": true}
+{"utc": "2026-12-20 20:15:23", "event": "Stage-1 SEALED before comparative output", "seal_sha256": "8729bcaa12aebea0cb756721b969b5141d10b25b0a1f02764e9fae9b59dc8f88"}
+{"utc": "2026-12-20 20:15:26", "event": "gate screen", "spend": 23.6354, "forecast_usd": 0.186, "ok": true}
+{"utc": "2026-12-20 20:15:26", "event": "screen", "passed": false, "sha256": "ddd2260ab1c028106a2af9d5d8cd13e9bf92151937729aa4d3ebe8716c5adcd8"}
+{"utc": "2026-12-20 20:15:37", "event": "TERMINAL: Stage-1 screen FAILED (mean wF1 gain, BACC loss, ahead of plain, ahead of presence); T4-LP closed, no BCN test evaluation opened; T4-9 retained permanently", "screen_sha256": "ddd2260ab1c028106a2af9d5d8cd13e9bf92151937729aa4d3ebe8716c5adcd8"}

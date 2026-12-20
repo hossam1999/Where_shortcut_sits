@@ -11,8 +11,8 @@ exploratory, adaptive and on reused test data. None is an independent confirmati
 | 3 | T4-9 on the five lesion-disjoint re-splits (T4LS-20261220-v1) | yes (method and grid fixed; registered before fitting) | **complete**, rebuild identical | wF1 vs PanDerm +0.015, adjusted 97.5 % [−0.002, 0.029] → **not established**; vs v7L tie; BACC significantly below v7L |
 | 4 | T4-9b, class-balanced T4-9 (T4B9-20261220-v1) | yes, but motivated by #3's test results (post hoc) | **complete**, rebuild identical | Released: beats PanDerm on all four metrics. Lesion-disjoint: beats PanDerm on BACC, AUROC, AP; **ties on wF1** (−0.001 [−0.020, 0.020]) |
 | 5 | Decision-rule pilot on T4-9 (validation only) | yes (protocol frozen before outputs) | **complete** | **STOP** (5 of 6 screen checks failed); T4-9 retained |
-| 6 | MILK10k (MILK-T4-20261220-v1) | registered; design conflict with #7's protocol pending | data downloaded and verified; masks, disc placement and clean features done | no model fitted, no submission |
-| 7 | T4-LP local prototypes | package received and verified (hashes, 10/10 unit tests, solver smoke) | **not started** (budget raised to US$26; started after this synchronisation) | — |
+| 6 | MILK10k (MILK-T4-20261220-v1 + addendum A1) | yes; A1 frozen before any T4-LP comparative output; author kept the registered design | route B (T4-9 / T4-11 unchanged); audit clean; disc features done; fold development running | no submission (author uploads personally) |
+| 7 | T4-LP local prototypes (T4LP-20261220-v1) | yes (registered 19:4x UTC before any fit; Stage 1 sealed before metrics) | **complete (Stage 1)** | **Screen FAILED** (3 of 6 conditions); closed without a BCN test evaluation; **T4-9 retained permanently** |
 
 Not scientific work in this period: one requested external download (DDI-2) failed with HTTP 404; nothing was saved.
 
@@ -30,3 +30,9 @@ Not scientific work in this period: one requested external download (DDI-2) fail
 ## Budget
 Machine US$0.1865/h, idle billing included. Ceiling raised by the author from US$25 to US$26 on 2026-12-20; US$1 reserve kept.
 Spend at synchronisation ≈ US$23.6.
+
+## Update 2026-12-20 ~20:20 UTC
+- T4-LP Stage 1 (validation only, 15 fits, all converged; seal `8729bcaa…`): mean wF1 / BACC — T4-9 0.6683 / 0.4450; plain 0.6700 / 0.4460;
+  presence 0.6701 / 0.4434; location (candidate) 0.6689 / 0.4398. Failed: wF1 gain ≥ 0.005 (+0.0006), BACC loss ≤ 0.005 (−0.0053),
+  ahead of plain, ahead of presence. Passed: up in ≥ 3 splits, ranking losses ≤ 0.002. Results: `results/extensions/multiclass_final/t4lp/`.
+- MILK10k route B fixed mechanically by A1; budget ceiling US$26 recorded in A1; registered 22:00 UTC deadline unchanged and sufficient for route B.

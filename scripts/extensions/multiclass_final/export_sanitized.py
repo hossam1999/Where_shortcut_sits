@@ -55,7 +55,7 @@ for ev in ("released", "lesion_disjoint"):
         for m in MET:
             iv = E["arm_intervals"][a][m]; rows.append({"evaluation": ev, "arm": ARMNAME[a], "metric": m, "value": E["points"][a][m],
                  "ci95_lo": iv["ci95"][0], "ci95_hi": iv["ci95"][1], "draws_valid": iv["valid"], "source": "T4B9-20261220-v1 eval.json"})
-    rows += [{"evaluation": ev, "arm": "T4-LP", "metric": m, "value": "", "ci95_lo": "", "ci95_hi": "", "draws_valid": "", "source": "not run (see STATUS.md)"} for m in MET]
+    rows += [{"evaluation": ev, "arm": "T4-LP", "metric": m, "value": "", "ci95_lo": "", "ci95_hi": "", "draws_valid": "", "source": "closed at validation screen (see t4lp/screen.json)"} for m in MET]
 R.mkdir(parents=True, exist_ok=True)
 def wcsv(path, rows):
     with open(path, "w", newline="") as f:

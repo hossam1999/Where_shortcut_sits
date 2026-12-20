@@ -8,7 +8,7 @@ Machine-readable sources: [`unified_comparison.csv`](../../../results/extensions
 [`t4b9_validation_trials.csv`](../../../results/extensions/multiclass_final/t4b9_validation_trials.csv), and the per-study JSON.
 Point values and arm intervals below come from the T4B9 evaluation, which scored all four arms on identical images
 (released: lesion bootstrap, one split; lesion-disjoint: crossed re-split × lesion bootstrap over rs0–rs4; 10,000 draws, seed 20261220).
-**T4-LP: not run** (no values exist).
+**T4-LP: closed at the validation screen** (no test values exist by design; see §9).
 
 ## 1. Unified comparison, arm means [95 % CI]
 
@@ -18,12 +18,12 @@ Point values and arm intervals below come from the T4B9 evaluation, which scored
 | | v7L | 0.8140 [0.7911, 0.8373] | 0.7855 [0.7387, 0.8262] | 0.9684 [0.9614, 0.9747] | 0.8945 [0.8762, 0.9141] |
 | | T4-9 | 0.8268 [0.8027, 0.8490] | 0.7522 [0.6920, 0.8023] | 0.9690 [0.9620, 0.9752] | 0.8974 [0.8794, 0.9168] |
 | | T4-9b | 0.8233 [0.8002, 0.8458] | 0.8286 [0.7881, 0.8654] | 0.9669 [0.9599, 0.9733] | 0.8957 [0.8775, 0.9149] |
-| | T4-LP | not run | not run | not run | not run |
+| | T4-LP | closed at validation screen | — | — | — |
 | Lesion-disjoint (rs0–rs4) | PanDerm-L probe | 0.6517 [0.6267, 0.6758] | 0.4096 [0.3829, 0.4637] | 0.9010 [0.8882, 0.9127] | 0.7006 [0.6774, 0.7355] |
 | | v7L | 0.6613 [0.6351, 0.6891] | 0.5302 [0.4607, 0.6104] | 0.9108 [0.8966, 0.9233] | 0.7366 [0.7092, 0.7719] |
 | | T4-9 | 0.6662 [0.6394, 0.6924] | 0.4178 [0.3897, 0.4795] | 0.9092 [0.8940, 0.9224] | 0.7266 [0.7010, 0.7617] |
 | | T4-9b | 0.6503 [0.6247, 0.6776] | 0.4873 [0.4541, 0.5487] | 0.9069 [0.8929, 0.9192] | 0.7218 [0.6974, 0.7560] |
-| | T4-LP | not run | not run | not run | not run |
+| | T4-LP | closed at validation screen | — | — | — |
 
 PanDerm's paper reports wF1 0.772 on the released split; no lesion-disjoint result exists in their paper.
 
@@ -125,3 +125,10 @@ involve a test image, rs0–rs4: exact bytes 3/0/0/0/7; pHash ≤ 2: 19/14/18/15
 ## 8. CBDebug benchmark detail (T4B)
 T4 0.6903 vs reproduced CBDebug 0.4976 (mean of three seeds); per split T4 0.684 / 0.692 / 0.676 / 0.708 / 0.691; leave-one-split-out
 differences +0.171 to +0.212; 975 unique test images (`t4b/cbd_table.json`).
+
+## 9. T4-LP validation screen (T4LP-20261220-v1) — FAILED
+Validation only, equal means of rs0–rs4 [wF1, BACC, AUROC, AP]: T4-9 [0.6683, 0.4450, 0.9091, 0.7261]; plain [0.6700, 0.4460, 0.9104, 0.7283];
+presence [0.6701, 0.4434, 0.9104, 0.7287]; location [0.6689, 0.4397, 0.9104, 0.7286]. Conditions: wF1 gain ≥ 0.005 ✗; up in ≥ 3 splits ✓;
+BACC loss ≤ 0.005 ✗; ranking losses ≤ 0.002 ✓; ahead of plain ✗; ahead of presence ✗. Every prototype had positive split-half
+reliability (medians 0.90 presence, 0.97 location); the location arm changed 32–60 validation decisions per split versus T4-9 with
+fixed ≈ broken. No BCN test evaluation was opened. Per-split values: `t4lp/screen.json`.

@@ -21,4 +21,4 @@ Binary disc-reversal and CBDebug results of the manuscript, X1–X3 conclusions 
 
 ## Method selection status
 Primary multiclass variant: **T4-9** (retained by the decision pilot's STOP). T4-9b is a documented class-balanced alternative.
-T4-LP is proposed and not run; it is adopted only if every registered requirement in its protocol passes.
+T4-LP failed its registered validation screen (2026-12-20) and is closed; T4-9 is retained permanently. T4-LP may not be described as an improvement.
