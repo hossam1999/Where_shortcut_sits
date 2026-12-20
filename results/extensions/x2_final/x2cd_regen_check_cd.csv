@@ -1,0 +1,4 @@
+checked_utc,table,same_shape,rows_new,rows_old,max_abs_diff,text_mismatches
+2026-12-20 12:26,x2cd_family_cd.csv,True,35.0,35.0,0.0,0
+2026-12-20 12:26,x2cd_results_cd.csv,True,1024.0,1024.0,0.0,0
+2026-12-20 12:26,x2cd_verdict_cd.json,True,,,0.0,0

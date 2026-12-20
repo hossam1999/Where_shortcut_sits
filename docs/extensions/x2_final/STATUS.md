@@ -11,3 +11,4 @@
   - **State at the stop:** BCN a11 / square and BCN P6 dl / dfz / dino / r34 were predicted; PAD P6 r34 / dfz passed the identity check vs X2-A; PAD P6 dino was stopped on its own (identity check max |Δ| 5.9e-5 > 1e-9; not investigated).
   - **Not produced:** no optional table (x2cd_optional.csv), so no optional results exist or will be reported. The x2cd_opt_c marker stays "started", which records the cancellation.
   - **Next:** core-only regeneration via x2cd_regen_core.py (registered build(), no fit). Spend US$22.1.
+- 2026-12-20 12:26 UTC — X2-C/D archived: core regeneration 6 / 6 identical (x2cd_regen_check_c.csv, _cd.csv); private inventory x2cd_private_inventory.json; REPORT.md final. Spend US$22.18.
