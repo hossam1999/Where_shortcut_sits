@@ -1,2 +1,3 @@
 - 2026-12-20 10:48 UTC — X2-C/D preflight (no real-label fit): ok True; synthetic BCN-size fit seconds {'X2-C': 20.9, 'X2-D': 26.6}; BCN flag missingness {'images': 12413, 'missing_any_flag_set_to_0': 0}.
 - 2026-12-20 11:03 UTC — X2-C / conditional X2-D registration frozen (exploratory, post-audit; author authorization 2026-12-20). Preflight ok; no X2-C / X2-D real-label fit yet. Spend US$21.92.
+- 2026-12-20 11:08 UTC — Correction A (reference reader layout; before any X2-C fit): parity rerun follows.

@@ -191,3 +191,17 @@ masks are never altered to obtain a pass.
 | `x2/x2_run.py` (frozen X2 runner after Correction 1; helpers only) | 044db079ce67a2a102c32f82913820848a75950b |
 
 The adapter files are byte-identical to `X2_final.zip` (zip sha256 begins acd2b6a215450c9d; brief sha256 begins ffdc26a412431b6b).
+
+## Correction A (2026-12-20 11:08 UTC; before any X2-C / X2-D fit or score)
+
+**What stopped.** Parity at 11:03 stopped on an assertion in the reference reader. It stopped before any value comparison and before any
+X2-C fit. The check expected the am. 17 A8 file to store clean rows per position, but the file stores them once, under position `clean`.
+X2-A rebuilt from its state had already reproduced its scores on PAD at that point.
+
+**The fix.** The reader selects `position == "clean"` for clean rows. Nothing else changes: same check, tolerance, arms, endpoints and
+rules.
+
+**Offline check of the corrected reader** (no fit): saved T2 / T4 equal the A8 predictions with max |Δ| 0.0 on PAD E5, BCN rs0–rs4 and
+CBDebug split1–5, and A9 T2 / T4 hair has max |Δ| 0.0.
+
+**New sha1:** `x2_final/x2cd_run.py` 7641f8c8a705d82f64f45160ebd473fc55d5f907. The other files are unchanged.

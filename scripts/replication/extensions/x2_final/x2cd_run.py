@@ -171,9 +171,10 @@ def parity():
                 e = max(e, float(np.abs(M.predict_proba(S["test"]["clean"][0])[:, 1] - P[("presence", "inside", "clean")][j]).max()))
                 idt = np.asarray(S["test"]["clean"][3]).astype(str); et = 0.0
                 for t in ("T2", "T4"):
-                    for v in POS:
+                    for v in POS:                                               # am. 17 file layout: reversed rows per position; clean rows once (position "clean")
                         for tt in ("reversed", "clean"):
-                            q = sv[(sv.split == S["split"]) & (sv.arm == t) & (sv.position == v) & (sv.test == tt)]; assert len(q) == len(idt) and (q.image.to_numpy() == idt).all(), ("A8 order", ds, t, v, tt)
+                            q = sv[(sv.split == S["split"]) & (sv.arm == t) & (sv.position == (v if tt == "reversed" else "clean")) & (sv.test == tt)]
+                            assert len(q) == len(idt) and (q.image.to_numpy() == idt).all(), ("A8 order", ds, t, v, tt)
                             et = max(et, float(np.abs(q.p1.to_numpy() - P[(t, v, tt)][j]).max()))
                 r = {"check": "X2-A rebuilt vs saved; saved T2 / T4 vs am. 17 A8 predictions", "dataset": ds, "split": S["split"], "x2a_max_abs": e, "t2_t4_max_abs": et}
                 if ds == "pad":                                                         # identity: no natural flag -> X2-C == X2-A
