@@ -1,0 +1,40 @@
+[
+ {
+  "cohort": "pad",
+  "fold": 0,
+  "refit_vs_saved_max_abs": 6.920020112488601e-12,
+  "ce_vs_blockprobe_test_max_abs": 5.956823923014554e-11
+ },
+ {
+  "cohort": "pad",
+  "fold": 1,
+  "refit_vs_saved_max_abs": 3.0703217746008704e-13,
+  "ce_vs_blockprobe_test_max_abs": 6.270706176536578e-12
+ },
+ {
+  "cohort": "pad",
+  "fold": 2,
+  "refit_vs_saved_max_abs": 9.769962616701378e-14,
+  "ce_vs_blockprobe_test_max_abs": 1.9229062786507711e-13
+ },
+ {
+  "cohort": "pad",
+  "fold": 3,
+  "refit_vs_saved_max_abs": 8.481704227847331e-11,
+  "ce_vs_blockprobe_test_max_abs": 5.466710861767865e-09
+ },
+ {
+  "cohort": "pad",
+  "fold": 4,
+  "refit_vs_saved_max_abs": 5.160538663062653e-12,
+  "ce_vs_blockprobe_test_max_abs": 2.254296749271134e-11
+ },
+ {
+  "cohort": "ham",
+  "split": "their (HAM_clean)",
+  "alpha": 0.5,
+  "C": 10.0,
+  "tau": 0.5,
+  "ce_vs_blockprobe_test_max_abs": 2.255928627103998e-05
+ }
+]
