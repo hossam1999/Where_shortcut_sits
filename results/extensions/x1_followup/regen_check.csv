@@ -1,0 +1,6 @@
+checked_utc,study,table,same_shape,rows_new,rows_old,max_abs_diff,text_mismatches
+2026-12-20 01:16,p1a,p1a_attribution.csv,True,1416,1416,0.0,0
+2026-12-20 01:16,p1b,p1b_mechanism.csv,True,732,732,0.0,0
+2026-12-20 01:16,a10,a10_masks.csv,True,1210,1210,0.0,0
+2026-12-20 01:16,a9,a9_real_artifact.csv,True,416,416,0.0,0
+2026-12-20 01:16,a11,a11_overlap.csv,True,1674,1674,0.0,0

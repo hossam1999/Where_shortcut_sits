@@ -1563,6 +1563,57 @@ def b4_rows(res, parity):
     rows.append({"mark": "x", "study": "x1_b4", "kind": "secondary robustness", "detail": "multiclass shortcut robustness untested (no paired multiclass clean / inside / outside cached views)"})
     return rows
 
+def _cmp(new, old):
+    """Row-by-row comparison of a regenerated table with the committed one: same shape and columns, non-numeric cells equal, numeric max |diff|."""
+    new = new.reset_index(drop=True); old = old.reset_index(drop=True)
+    if list(new.columns) != list(old.columns) or len(new) != len(old): return {"same_shape": False, "rows_new": len(new), "rows_old": len(old), "max_abs_diff": np.nan, "text_mismatches": np.nan}
+    num = [c for c in old.columns if pd.api.types.is_numeric_dtype(old[c]) and pd.api.types.is_numeric_dtype(new[c])]; txt = [c for c in old.columns if c not in num]
+    a, b = new[num].to_numpy(float), old[num].to_numpy(float); both = np.isnan(a) & np.isnan(b); d = np.where(both, 0.0, np.abs(a - b)); d = np.where(np.isnan(d), np.inf, d)
+    s = lambda x: x.astype(object).fillna("<NA>").astype(str)                       # empty cells compare equal (NaN != NaN otherwise)
+    tm = int(sum((s(new[c]) != s(old[c])).sum() for c in txt))
+    return {"same_shape": True, "rows_new": len(new), "rows_old": len(old), "max_abs_diff": float(d.max()) if d.size else 0.0, "text_mismatches": tm}
+
+
+def regen(*only):
+    """CPU, no fit: rebuild every X1 aggregate table from the saved private predictions (load_P) and compare with the committed table.
+    Regenerated tables go to PRIVX/regen/; the comparison to results/extensions/x1_followup/regen_check.csv."""
+    out = PRIVX / "regen"; out.mkdir(parents=True, exist_ok=True); chk = []
+    def rd(name): return pd.read_csv(RESX1 / name)
+    def done(study, table, rows):
+        new = pd.DataFrame(rows); new.to_csv(out / table, index=False); new = pd.read_csv(out / table)
+        r = {"study": study, "table": table, **_cmp(new, rd(table))}; chk.append(r); print("REGEN", r, flush=True)
+    with R.Lock(path=PRIVX / "run_regen.lock"):
+        import data as Dt, stages as St                                              # data sets the module paths (boot, vf, probe) as in the scoring stages
+        if not only or "p1a" in only:
+            rows = []
+            for ds in ("pad", "bcn"): f, P, IV, _ = load_P(f"p1a_{ds}"); rows += p1a_rows(ds, f, P, IV)
+            done("p1a", "p1a_attribution.csv", rows)
+        if not only or "p1b" in only:
+            rows = []
+            for ds in ("pad", "bcn", "ham", "cbd"):
+                if (PRIVX / f"preds_p1b_{ds}.json").exists(): f, P, IV, _ = load_P(f"p1b_{ds}"); rows += p1b_rows(ds, f, P, IV)
+            done("p1b", "p1b_mechanism.csv", rows)
+        if not only or "a10" in only:
+            rows = []
+            for ds in ("pad", "bcn"): f, P, IV, ex = load_P(f"a10_{ds}"); rows += a10_rows(ds, f, P, IV, ex["excluded_test_images"])
+            done("a10", "a10_masks.csv", rows)
+        if not only or "a9" in only:
+            f, P, IV, ex = load_P("a9_bcn")
+            with np.load(PRIVX / "preds_a9_bcn_donors.npz") as z: don = [z[f"f{j}"] for j in range(len(f))]
+            done("a9", "a9_real_artifact.csv", a9_rows(f, P, IV, ex["excluded_test_images"], don))
+        if not only or "a11" in only:
+            rows = []
+            for ds in ("pad", "bcn"): f, P, IV, ex = load_P(f"a11_{ds}"); rows += a11_rows(ds, f, P, IV, ex["excluded_test_images"])
+            done("a11", "a11_overlap.csv", rows)
+        if (not only or "p6" in only) and (RESX1 / "p6_cross_encoder_full.csv").exists():
+            allP = {(ds, enc): load_P(f"p6_{ds}_{enc}")[:3] for ds, enc in p6_cells() if (PRIVX / f"preds_p6_{ds}_{enc}.json").exists()}
+            done("p6", "p6_cross_encoder_full.csv", p6_rows(allP))
+        old = pd.read_csv(RESX1 / "regen_check.csv") if (RESX1 / "regen_check.csv").exists() and only else None
+        new = pd.DataFrame(chk); new.insert(0, "checked_utc", time.strftime("%F %H:%M", time.gmtime()))
+        if old is not None: new = pd.concat([old[~old.study.isin(new.study)], new])
+        new.to_csv(RESX1 / "regen_check.csv", index=False)
+
+
 if __name__ == "__main__":
     fn = globals().get(CMD)
     if CMD.startswith("_") or not callable(fn): sys.exit(__doc__)
