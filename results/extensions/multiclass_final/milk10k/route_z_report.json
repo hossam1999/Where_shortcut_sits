@@ -1,0 +1,101 @@
+{
+ "choice": {
+  "C": 3.0,
+  "lambda": 0.01,
+  "mean_macro_f1": 0.517923574178876,
+  "valid": true
+ },
+ "classes": [
+  {
+   "class": "AKIEC",
+   "f1": 0.5136186770428015,
+   "precision": 0.6255924170616114,
+   "predicted": 211,
+   "recall": 0.43564356435643564,
+   "support": 303
+  },
+  {
+   "class": "BCC",
+   "f1": 0.883050538222952,
+   "precision": 0.8178438661710037,
+   "predicted": 2959,
+   "recall": 0.9595559080095163,
+   "support": 2522
+  },
+  {
+   "class": "BEN_OTH",
+   "f1": 0.21052631578947367,
+   "precision": 0.46153846153846156,
+   "predicted": 13,
+   "recall": 0.13636363636363635,
+   "support": 44
+  },
+  {
+   "class": "BKL",
+   "f1": 0.5077951002227171,
+   "precision": 0.6440677966101694,
+   "predicted": 354,
+   "recall": 0.41911764705882354,
+   "support": 544
+  },
+  {
+   "class": "DF",
+   "f1": 0.6588235294117647,
+   "precision": 0.8484848484848485,
+   "predicted": 33,
+   "recall": 0.5384615384615384,
+   "support": 52
+  },
+  {
+   "class": "INF",
+   "f1": 0.21212121212121213,
+   "precision": 0.4375,
+   "predicted": 16,
+   "recall": 0.14,
+   "support": 50
+  },
+  {
+   "class": "MAL_OTH",
+   "f1": 0.0,
+   "precision": 0.0,
+   "predicted": 0,
+   "recall": 0.0,
+   "support": 9
+  },
+  {
+   "class": "MEL",
+   "f1": 0.6327014218009479,
+   "precision": 0.6776649746192893,
+   "predicted": 394,
+   "recall": 0.5933333333333334,
+   "support": 450
+  },
+  {
+   "class": "NV",
+   "f1": 0.7930591259640103,
+   "precision": 0.7617283950617284,
+   "predicted": 810,
+   "recall": 0.8270777479892761,
+   "support": 746
+  },
+  {
+   "class": "SCCKA",
+   "f1": 0.6845637583892618,
+   "precision": 0.7268408551068883,
+   "predicted": 421,
+   "recall": 0.6469344608879493,
+   "support": 473
+  },
+  {
+   "class": "VASC",
+   "f1": 0.6842105263157895,
+   "precision": 0.896551724137931,
+   "predicted": 29,
+   "recall": 0.5531914893617021,
+   "support": 47
+  }
+ ],
+ "lesions_with_multiple_positives": 0,
+ "lesions_without_positive": 0,
+ "route": "Z"
+}
