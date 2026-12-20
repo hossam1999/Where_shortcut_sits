@@ -39,3 +39,11 @@ lesion_disjoint,T4-LP,wf1,,,,,closed at validation screen (see t4lp/screen.json)
 lesion_disjoint,T4-LP,bacc,,,,,closed at validation screen (see t4lp/screen.json)
 lesion_disjoint,T4-LP,auroc_w,,,,,closed at validation screen (see t4lp/screen.json)
 lesion_disjoint,T4-LP,aupr_w,,,,,closed at validation screen (see t4lp/screen.json)
+released,T4-9-Z,wf1,0.8558138393146112,0.8332323042468046,0.8767772460239115,10000,T4Z-20261220-v1 eval.json
+released,T4-9-Z,bacc,0.7689948012254955,0.7201133240199368,0.8156488954128934,10000,T4Z-20261220-v1 eval.json
+released,T4-9-Z,auroc_w,0.9762794796580733,0.9702990187503637,0.981607585839255,10000,T4Z-20261220-v1 eval.json
+released,T4-9-Z,aupr_w,0.9208846883219743,0.9051738413944094,0.9370202248133097,10000,T4Z-20261220-v1 eval.json
+lesion_disjoint,T4-9-Z,wf1,0.6777124495312818,0.6521041799502458,0.7021309505831728,10000,T4Z-20261220-v1 eval.json
+lesion_disjoint,T4-9-Z,bacc,0.42913680027136225,0.39950243820293024,0.49165145276650046,10000,T4Z-20261220-v1 eval.json
+lesion_disjoint,T4-9-Z,auroc_w,0.9127890864580841,0.8984408469505719,0.9254640444323882,10000,T4Z-20261220-v1 eval.json
+lesion_disjoint,T4-9-Z,aupr_w,0.7351268091535961,0.7097359849839576,0.7708352505545707,10000,T4Z-20261220-v1 eval.json

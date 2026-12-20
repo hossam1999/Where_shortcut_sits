@@ -15,3 +15,6 @@ summaries are retrospective documentation of registered studies). Registrations 
 
 Earlier registrations that remain untouched: `docs/PREREGISTRATION_FINAL.md` (unrelated September registration),
 `docs/extensions/a7_a8_pad/PROTOCOL.md`, all X1–X3 documents.
+| T4LP-20261220-v1 | [T4LP_REGISTRATION.md](registrations/T4LP_REGISTRATION.md) | `…/t4_lp/t4lp.py` | `…/t4lp/` | package rules, sealed (C, λ), duplicate rule, gates | screen FAILED; closed |
+| T4Z-20261220-v1 | [T4Z_REGISTRATION.md](registrations/T4Z_REGISTRATION.md) | `…/t4z/t4z.py` | `…/t4z/` | input, grid, selection, evaluator, pass rule; adaptive (post v8/v11) | PASSED |
+| MILK A1 (a–e) | [MILK10K_ADDENDUM_A1.md](registrations/MILK10K_ADDENDUM_A1.md) | `…/milk10k/milk_a1.py`, `milk_z.py` | `…/milk10k/` | route rule, budget, audit; route Z after T4-9-Z passed | running |

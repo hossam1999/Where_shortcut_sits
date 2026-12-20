@@ -19,11 +19,13 @@ Point values and arm intervals below come from the T4B9 evaluation, which scored
 | | T4-9 | 0.8268 [0.8027, 0.8490] | 0.7522 [0.6920, 0.8023] | 0.9690 [0.9620, 0.9752] | 0.8974 [0.8794, 0.9168] |
 | | T4-9b | 0.8233 [0.8002, 0.8458] | 0.8286 [0.7881, 0.8654] | 0.9669 [0.9599, 0.9733] | 0.8957 [0.8775, 0.9149] |
 | | T4-LP | closed at validation screen | — | — | — |
+| | **T4-9-Z** | 0.8558 [0.8332, 0.8768] | 0.7690 [0.7201, 0.8156] | 0.9763 [0.9703, 0.9816] | 0.9209 [0.9052, 0.9370] |
 | Lesion-disjoint (rs0–rs4) | PanDerm-L probe | 0.6517 [0.6267, 0.6758] | 0.4096 [0.3829, 0.4637] | 0.9010 [0.8882, 0.9127] | 0.7006 [0.6774, 0.7355] |
 | | v7L | 0.6613 [0.6351, 0.6891] | 0.5302 [0.4607, 0.6104] | 0.9108 [0.8966, 0.9233] | 0.7366 [0.7092, 0.7719] |
 | | T4-9 | 0.6662 [0.6394, 0.6924] | 0.4178 [0.3897, 0.4795] | 0.9092 [0.8940, 0.9224] | 0.7266 [0.7010, 0.7617] |
 | | T4-9b | 0.6503 [0.6247, 0.6776] | 0.4873 [0.4541, 0.5487] | 0.9069 [0.8929, 0.9192] | 0.7218 [0.6974, 0.7560] |
 | | T4-LP | closed at validation screen | — | — | — |
+| | **T4-9-Z** | 0.6777 [0.6521, 0.7021] | 0.4291 [0.3995, 0.4917] | 0.9128 [0.8984, 0.9255] | 0.7351 [0.7097, 0.7708] |
 
 PanDerm's paper reports wF1 0.772 on the released split; no lesion-disjoint result exists in their paper.
 
@@ -132,3 +134,28 @@ presence [0.6701, 0.4434, 0.9104, 0.7287]; location [0.6689, 0.4397, 0.9104, 0.7
 BACC loss ≤ 0.005 ✗; ranking losses ≤ 0.002 ✓; ahead of plain ✗; ahead of presence ✗. Every prototype had positive split-half
 reliability (medians 0.90 presence, 0.97 location); the location arm changed 32–60 validation decisions per split versus T4-9 with
 fixed ≈ broken. No BCN test evaluation was opened. Per-split values: `t4lp/screen.json`.
+
+## 10. T4-9-Z (T4Z-20261220-v1) — PASSED its registered rule; current multiclass variant
+T4-9 objective unchanged; input = four whole-image PanDerm-L blocks + PanDerm-L ring-zoom view (lesion box needed at inference).
+Adaptive: zoom inputs chosen after v8 / v11 results on the same folds. Arm values [95 %]:
+
+| Evaluation | wF1 | BACC | AUROC | AP |
+|---|---|---|---|---|
+| Released | 0.8558 [0.8332, 0.8768] | 0.7690 [0.7201, 0.8156] | 0.9763 [0.9703, 0.9816] | 0.9209 [0.9052, 0.9370] |
+| Lesion-disjoint | 0.6777 [0.6521, 0.7021] | 0.4291 [0.3995, 0.4917] | 0.9128 [0.8984, 0.9255] | 0.7351 [0.7097, 0.7708] |
+
+Paired differences [95 %]:
+
+| Evaluation | Contrast | wF1 | BACC | AUROC | AP |
+|---|---|---|---|---|---|
+| Released | T4-9-Z − PanDerm | +0.0890 [0.0656, 0.1128] | +0.1223 [0.0719, 0.1745] | +0.0249 [0.0187, 0.0312] | +0.0792 [0.0614, 0.0951] |
+| Released | T4-9-Z − v7L | +0.0418 [0.0214, 0.0617] | -0.0165 [-0.0600, 0.0276] | +0.0079 [0.0033, 0.0126] | +0.0264 [0.0131, 0.0394] |
+| Released | T4-9-Z − T4-9 | +0.0290 [0.0147, 0.0440] | +0.0168 [-0.0206, 0.0608] | +0.0073 [0.0044, 0.0103] | +0.0234 [0.0143, 0.0319] |
+| Released | T4-9-Z − T4-9b | +0.0325 [0.0133, 0.0509] | -0.0596 [-0.1024, -0.0207] | +0.0094 [0.0063, 0.0126] | +0.0252 [0.0159, 0.0343] |
+| Lesion-disjoint | T4-9-Z − PanDerm | +0.0261 [0.0128, 0.0392] | +0.0196 [-0.0092, 0.0487] | +0.0118 [0.0063, 0.0174] | +0.0345 [0.0216, 0.0469] |
+| Lesion-disjoint | T4-9-Z − v7L | +0.0164 [-0.0067, 0.0348] | -0.1010 [-0.1497, -0.0417] | +0.0020 [-0.0041, 0.0081] | -0.0014 [-0.0145, 0.0130] |
+| Lesion-disjoint | T4-9-Z − T4-9 | +0.0115 [0.0007, 0.0224] | +0.0113 [-0.0205, 0.0380] | +0.0036 [0.0007, 0.0068] | +0.0085 [0.0001, 0.0185] |
+| Lesion-disjoint | T4-9-Z − T4-9b | +0.0274 [0.0083, 0.0447] | -0.0582 [-0.0990, -0.0228] | +0.0059 [0.0020, 0.0105] | +0.0133 [0.0052, 0.0236] |
+
+Lesion-disjoint T4-9-Z − PanDerm wF1 Bonferroni 97.5 %: [0.0111, 0.0413].
+Pass rule: all six conditions true (eval.json `verdict`). Per split / class: `per_split.csv`, `per_class.csv`, `t4z/eval.json`.

@@ -12,6 +12,7 @@ exploratory, adaptive and on reused test data. None is an independent confirmati
 | 4 | T4-9b, class-balanced T4-9 (T4B9-20261220-v1) | yes, but motivated by #3's test results (post hoc) | **complete**, rebuild identical | Released: beats PanDerm on all four metrics. Lesion-disjoint: beats PanDerm on BACC, AUROC, AP; **ties on wF1** (−0.001 [−0.020, 0.020]) |
 | 5 | Decision-rule pilot on T4-9 (validation only) | yes (protocol frozen before outputs) | **complete** | **STOP** (5 of 6 screen checks failed); T4-9 retained |
 | 6 | MILK10k (MILK-T4-20261220-v1 + addendum A1) | yes; A1 frozen before any T4-LP comparative output; author kept the registered design | route B (T4-9 / T4-11 unchanged); audit clean; disc features done; fold development running | no submission (author uploads personally) |
+| 8 | **T4-9-Z** (T4Z-20261220-v1): T4-9 + PanDerm-L lesion ring-zoom blocks | yes (registered 21:2x UTC before any fit; author-requested new candidate after a solution search; adaptive) | **complete** | **PASSED**: lesion-disjoint wF1 0.6777 vs PanDerm 0.6517, +0.026 [0.013, 0.039], adj. 97.5 % > 0; released 0.8558, +0.089 [0.066, 0.113]; **current multiclass variant** |
 | 7 | T4-LP local prototypes (T4LP-20261220-v1) | yes (registered 19:4x UTC before any fit; Stage 1 sealed before metrics) | **complete (Stage 1)** | **Screen FAILED** (3 of 6 conditions); closed without a BCN test evaluation; **T4-9 retained permanently** |
 
 Not scientific work in this period: one requested external download (DDI-2) failed with HTTP 404; nothing was saved.
@@ -36,3 +37,12 @@ Spend at synchronisation ≈ US$23.6.
   presence 0.6701 / 0.4434; location (candidate) 0.6689 / 0.4398. Failed: wF1 gain ≥ 0.005 (+0.0006), BACC loss ≤ 0.005 (−0.0053),
   ahead of plain, ahead of presence. Passed: up in ≥ 3 splits, ranking losses ≤ 0.002. Results: `results/extensions/multiclass_final/t4lp/`.
 - MILK10k route B fixed mechanically by A1; budget ceiling US$26 recorded in A1; registered 22:00 UTC deadline unchanged and sufficient for route B.
+
+## Update 2026-12-20 ~22:30 UTC
+- Solution search (read-only, repo + literature): earlier arms v8 / v9 / v11 / v12 already beat PanDerm on the lesion-disjoint folds
+  under the project's fold bootstrap (lesion views, second encoder, LoRA); whole-image heads plateau at 0.65–0.67.
+- T4-9-Z registered and run on the author's instruction (MILK paused; route B processes suspended intact): PASSED (see RESULTS §10).
+- MILK10k moved to route Z (addendum A1-d; deadline extended to 03:00 UTC, A1-e); zoom features + fold fits running; no submission.
+- Spending ceiling raised by the author to US$28 (US$1 reserve kept).
+- Engineering: MILK route-B attempt 1 stalled on BLAS over-subscription (Correction A1-a), attempt 2 stopped for the deadline change
+  (A1-b; 14 completed fits set aside unopened), attempt 3 paused for T4-9-Z.

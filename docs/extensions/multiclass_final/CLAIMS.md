@@ -9,8 +9,13 @@
   T4-9b also on balanced accuracy (+0.078 [0.046, 0.115]).
 - Class balancing (T4-9b) raises balanced accuracy over T4-9 by about 0.07 on both evaluations.
 
+- **T4-9-Z** (T4-9 + lesion ring-zoom view) exceeds the PanDerm probe on lesion-disjoint weighted F1, +0.026 [0.013, 0.039]
+  (Bonferroni 97.5 % lower bound > 0), AUROC and AP, and on all four metrics of the released split (wF1 +0.089); it also exceeds T4-9
+  on both evaluations (lesion-disjoint wF1 +0.012 [0.001, 0.022]). Adaptive on reused folds; needs a lesion box at inference;
+  balanced accuracy stays far below v7L on lesion-disjoint data (−0.101).
+
 ## Not supported
-- T4-9 or T4-9b beating PanDerm on lesion-disjoint **weighted F1** (T4-9: adjusted interval includes 0; T4-9b: −0.001).
+- T4-9 or T4-9b (whole-image input) beating PanDerm on lesion-disjoint **weighted F1** (T4-9: adjusted interval includes 0; T4-9b: −0.001).
 - Any advantage over v7L on lesion-disjoint data (ties on wF1, AUROC; v7L higher BACC than T4-9; higher AP than T4-9b).
 - Nine-class shortcut robustness (not tested).
 - The decision-rule pilot improving T4-9 (STOP on validation).
@@ -20,5 +25,5 @@
 Binary disc-reversal and CBDebug results of the manuscript, X1–X3 conclusions (X3: incremental effect not established).
 
 ## Method selection status
-Primary multiclass variant: **T4-9** (retained by the decision pilot's STOP). T4-9b is a documented class-balanced alternative.
+Primary multiclass variant: **T4-9-Z** (passed T4Z-20261220-v1). T4-9 remains the whole-image (mask-free) variant. T4-9b is a documented class-balanced alternative.
 T4-LP failed its registered validation screen (2026-12-20) and is closed; T4-9 is retained permanently. T4-LP may not be described as an improvement.
