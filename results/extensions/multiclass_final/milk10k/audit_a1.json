@@ -1,0 +1,185 @@
+{
+ "all_folds_have_11_classes": true,
+ "bcn20000_exact_byte_overlap_by_part": {},
+ "bcn20000_feature_cosine_ge_0.99_by_part": {
+  "test": 0,
+  "train": 0
+ },
+ "bcn20000_isic_id_overlap_by_part": {},
+ "exact_duplicate_groups": 0,
+ "exact_duplicate_groups_by_parts": {},
+ "exact_duplicate_groups_spanning_lesions": 0,
+ "folds": [
+  {
+   "all_11_in_train": true,
+   "fold": 0,
+   "train_lesions_by_class": [
+    242,
+    2017,
+    35,
+    436,
+    42,
+    40,
+    8,
+    360,
+    596,
+    379,
+    37
+   ],
+   "val_lesions_by_class": [
+    61,
+    505,
+    9,
+    108,
+    10,
+    10,
+    1,
+    90,
+    150,
+    94,
+    10
+   ]
+  },
+  {
+   "all_11_in_train": true,
+   "fold": 1,
+   "train_lesions_by_class": [
+    243,
+    2018,
+    35,
+    435,
+    41,
+    40,
+    7,
+    360,
+    597,
+    378,
+    38
+   ],
+   "val_lesions_by_class": [
+    60,
+    504,
+    9,
+    109,
+    11,
+    10,
+    2,
+    90,
+    149,
+    95,
+    9
+   ]
+  },
+  {
+   "all_11_in_train": true,
+   "fold": 2,
+   "train_lesions_by_class": [
+    242,
+    2018,
+    35,
+    435,
+    42,
+    40,
+    7,
+    360,
+    597,
+    378,
+    38
+   ],
+   "val_lesions_by_class": [
+    61,
+    504,
+    9,
+    109,
+    10,
+    10,
+    2,
+    90,
+    149,
+    95,
+    9
+   ]
+  },
+  {
+   "all_11_in_train": true,
+   "fold": 3,
+   "train_lesions_by_class": [
+    242,
+    2018,
+    35,
+    435,
+    42,
+    40,
+    7,
+    360,
+    597,
+    379,
+    37
+   ],
+   "val_lesions_by_class": [
+    61,
+    504,
+    9,
+    109,
+    10,
+    10,
+    2,
+    90,
+    149,
+    94,
+    10
+   ]
+  },
+  {
+   "all_11_in_train": true,
+   "fold": 4,
+   "train_lesions_by_class": [
+    243,
+    2017,
+    36,
+    435,
+    41,
+    40,
+    7,
+    360,
+    597,
+    378,
+    38
+   ],
+   "val_lesions_by_class": [
+    60,
+    505,
+    8,
+    109,
+    11,
+    10,
+    2,
+    90,
+    149,
+    95,
+    9
+   ]
+  }
+ ],
+ "ham10000_feature_cosine_ge_0.99_by_part": {
+  "test": 0,
+  "train": 0
+ },
+ "images": 11438,
+ "lesions_by_class": {
+  "AKIEC": 303,
+  "BCC": 2522,
+  "BEN_OTH": 44,
+  "BKL": 544,
+  "DF": 52,
+  "INF": 50,
+  "MAL_OTH": 9,
+  "MEL": 450,
+  "NV": 746,
+  "SCCKA": 473,
+  "VASC": 47
+ },
+ "note": "cosine on centred concatenated PanDerm-L blocks (clean, 8-view mean); candidates only, not confirmed duplicates; encoder pretraining exposure cannot be excluded",
+ "train_lesions": 5240,
+ "unique_bytes": 11438
+}
