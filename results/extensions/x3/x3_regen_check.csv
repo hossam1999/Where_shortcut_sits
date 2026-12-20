@@ -1,0 +1,4 @@
+checked_utc,table,same_shape,rows_new,rows_old,max_abs_diff,text_mismatches
+2026-12-20 13:02,x3_family.csv,True,84.0,84.0,0.0,0
+2026-12-20 13:02,x3_results.csv,True,875.0,875.0,0.0,0
+2026-12-20 13:02,x3_verdict.json,True,,,0.0,0

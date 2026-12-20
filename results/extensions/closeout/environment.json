@@ -1,0 +1,19 @@
+{
+ "python": "3.12.16",
+ "packages": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.0.6",
+  "sklearn": "1.9.1"
+ },
+ "cpu_quota": "672000 100000",
+ "workspace_is_volume": false,
+ "private_stores": [
+  "/workspace/data/extensions/x2",
+  "/workspace/data/extensions/x2_final",
+  "/workspace/data/extensions/x3",
+  "/workspace/data/extensions/x1_followup",
+  "/workspace/data/final"
+ ],
+ "durable_copy": "No off-instance copy of the private stores was made or verified in this session (uploads of private data are not authorized). BACKUP GAP: if the instance is recycled or destroyed, private predictions, checkpoints and markers are lost unless the owner copies them first."
+}

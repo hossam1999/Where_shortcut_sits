@@ -1,0 +1,141 @@
+split,test,n_x,n_intersection,n_x_not_in_p16_location,seed,method,n_p16,x_subset_of_p16,presence_equal_x
+1,intersection,565,560.0,5.0,,,,,
+2,intersection,570,565.0,5.0,,,,,
+3,intersection,568,563.0,5.0,,,,,
+4,intersection,567,561.0,6.0,,,,,
+5,intersection,566,560.0,6.0,,,,,
+1,P16 own test (clean),560,,,1.0,CBDebug,618.0,True,
+1,"P16 location test, disc inside",560,,,1.0,CBDebug,581.0,True,True
+1,"P16 location test, disc outside",560,,,1.0,CBDebug,581.0,True,True
+1,P16 own test (clean),560,,,2.0,CBDebug,618.0,True,
+1,"P16 location test, disc inside",560,,,2.0,CBDebug,581.0,True,True
+1,"P16 location test, disc outside",560,,,2.0,CBDebug,581.0,True,True
+1,P16 own test (clean),560,,,3.0,CBDebug,618.0,True,
+1,"P16 location test, disc inside",560,,,3.0,CBDebug,581.0,True,True
+1,"P16 location test, disc outside",560,,,3.0,CBDebug,581.0,True,True
+1,P16 own test (clean),560,,,1.0,Original,618.0,True,
+1,"P16 location test, disc inside",560,,,1.0,Original,581.0,True,True
+1,"P16 location test, disc outside",560,,,1.0,Original,581.0,True,True
+1,P16 own test (clean),560,,,2.0,Original,618.0,True,
+1,"P16 location test, disc inside",560,,,2.0,Original,581.0,True,True
+1,"P16 location test, disc outside",560,,,2.0,Original,581.0,True,True
+1,P16 own test (clean),560,,,3.0,Original,618.0,True,
+1,"P16 location test, disc inside",560,,,3.0,Original,581.0,True,True
+1,"P16 location test, disc outside",560,,,3.0,Original,581.0,True,True
+1,P16 own test (clean),560,,,1.0,Reweight,618.0,True,
+1,"P16 location test, disc inside",560,,,1.0,Reweight,581.0,True,True
+1,"P16 location test, disc outside",560,,,1.0,Reweight,581.0,True,True
+1,P16 own test (clean),560,,,2.0,Reweight,618.0,True,
+1,"P16 location test, disc inside",560,,,2.0,Reweight,581.0,True,True
+1,"P16 location test, disc outside",560,,,2.0,Reweight,581.0,True,True
+1,P16 own test (clean),560,,,3.0,Reweight,618.0,True,
+1,"P16 location test, disc inside",560,,,3.0,Reweight,581.0,True,True
+1,"P16 location test, disc outside",560,,,3.0,Reweight,581.0,True,True
+2,P16 own test (clean),565,,,1.0,CBDebug,618.0,True,
+2,"P16 location test, disc inside",565,,,1.0,CBDebug,582.0,True,True
+2,"P16 location test, disc outside",565,,,1.0,CBDebug,582.0,True,True
+2,P16 own test (clean),565,,,2.0,CBDebug,618.0,True,
+2,"P16 location test, disc inside",565,,,2.0,CBDebug,582.0,True,True
+2,"P16 location test, disc outside",565,,,2.0,CBDebug,582.0,True,True
+2,P16 own test (clean),565,,,3.0,CBDebug,618.0,True,
+2,"P16 location test, disc inside",565,,,3.0,CBDebug,582.0,True,True
+2,"P16 location test, disc outside",565,,,3.0,CBDebug,582.0,True,True
+2,P16 own test (clean),565,,,1.0,Original,618.0,True,
+2,"P16 location test, disc inside",565,,,1.0,Original,582.0,True,True
+2,"P16 location test, disc outside",565,,,1.0,Original,582.0,True,True
+2,P16 own test (clean),565,,,2.0,Original,618.0,True,
+2,"P16 location test, disc inside",565,,,2.0,Original,582.0,True,True
+2,"P16 location test, disc outside",565,,,2.0,Original,582.0,True,True
+2,P16 own test (clean),565,,,3.0,Original,618.0,True,
+2,"P16 location test, disc inside",565,,,3.0,Original,582.0,True,True
+2,"P16 location test, disc outside",565,,,3.0,Original,582.0,True,True
+2,P16 own test (clean),565,,,1.0,Reweight,618.0,True,
+2,"P16 location test, disc inside",565,,,1.0,Reweight,582.0,True,True
+2,"P16 location test, disc outside",565,,,1.0,Reweight,582.0,True,True
+2,P16 own test (clean),565,,,2.0,Reweight,618.0,True,
+2,"P16 location test, disc inside",565,,,2.0,Reweight,582.0,True,True
+2,"P16 location test, disc outside",565,,,2.0,Reweight,582.0,True,True
+2,P16 own test (clean),565,,,3.0,Reweight,618.0,True,
+2,"P16 location test, disc inside",565,,,3.0,Reweight,582.0,True,True
+2,"P16 location test, disc outside",565,,,3.0,Reweight,582.0,True,True
+3,P16 own test (clean),563,,,1.0,CBDebug,618.0,True,
+3,"P16 location test, disc inside",563,,,1.0,CBDebug,585.0,True,True
+3,"P16 location test, disc outside",563,,,1.0,CBDebug,585.0,True,True
+3,P16 own test (clean),563,,,2.0,CBDebug,618.0,True,
+3,"P16 location test, disc inside",563,,,2.0,CBDebug,585.0,True,True
+3,"P16 location test, disc outside",563,,,2.0,CBDebug,585.0,True,True
+3,P16 own test (clean),563,,,3.0,CBDebug,618.0,True,
+3,"P16 location test, disc inside",563,,,3.0,CBDebug,585.0,True,True
+3,"P16 location test, disc outside",563,,,3.0,CBDebug,585.0,True,True
+3,P16 own test (clean),563,,,1.0,Original,618.0,True,
+3,"P16 location test, disc inside",563,,,1.0,Original,585.0,True,True
+3,"P16 location test, disc outside",563,,,1.0,Original,585.0,True,True
+3,P16 own test (clean),563,,,2.0,Original,618.0,True,
+3,"P16 location test, disc inside",563,,,2.0,Original,585.0,True,True
+3,"P16 location test, disc outside",563,,,2.0,Original,585.0,True,True
+3,P16 own test (clean),563,,,3.0,Original,618.0,True,
+3,"P16 location test, disc inside",563,,,3.0,Original,585.0,True,True
+3,"P16 location test, disc outside",563,,,3.0,Original,585.0,True,True
+3,P16 own test (clean),563,,,1.0,Reweight,618.0,True,
+3,"P16 location test, disc inside",563,,,1.0,Reweight,585.0,True,True
+3,"P16 location test, disc outside",563,,,1.0,Reweight,585.0,True,True
+3,P16 own test (clean),563,,,2.0,Reweight,618.0,True,
+3,"P16 location test, disc inside",563,,,2.0,Reweight,585.0,True,True
+3,"P16 location test, disc outside",563,,,2.0,Reweight,585.0,True,True
+3,P16 own test (clean),563,,,3.0,Reweight,618.0,True,
+3,"P16 location test, disc inside",563,,,3.0,Reweight,585.0,True,True
+3,"P16 location test, disc outside",563,,,3.0,Reweight,585.0,True,True
+4,P16 own test (clean),561,,,1.0,CBDebug,618.0,True,
+4,"P16 location test, disc inside",561,,,1.0,CBDebug,581.0,True,True
+4,"P16 location test, disc outside",561,,,1.0,CBDebug,581.0,True,True
+4,P16 own test (clean),561,,,2.0,CBDebug,618.0,True,
+4,"P16 location test, disc inside",561,,,2.0,CBDebug,581.0,True,True
+4,"P16 location test, disc outside",561,,,2.0,CBDebug,581.0,True,True
+4,P16 own test (clean),561,,,3.0,CBDebug,618.0,True,
+4,"P16 location test, disc inside",561,,,3.0,CBDebug,581.0,True,True
+4,"P16 location test, disc outside",561,,,3.0,CBDebug,581.0,True,True
+4,P16 own test (clean),561,,,1.0,Original,618.0,True,
+4,"P16 location test, disc inside",561,,,1.0,Original,581.0,True,True
+4,"P16 location test, disc outside",561,,,1.0,Original,581.0,True,True
+4,P16 own test (clean),561,,,2.0,Original,618.0,True,
+4,"P16 location test, disc inside",561,,,2.0,Original,581.0,True,True
+4,"P16 location test, disc outside",561,,,2.0,Original,581.0,True,True
+4,P16 own test (clean),561,,,3.0,Original,618.0,True,
+4,"P16 location test, disc inside",561,,,3.0,Original,581.0,True,True
+4,"P16 location test, disc outside",561,,,3.0,Original,581.0,True,True
+4,P16 own test (clean),561,,,1.0,Reweight,618.0,True,
+4,"P16 location test, disc inside",561,,,1.0,Reweight,581.0,True,True
+4,"P16 location test, disc outside",561,,,1.0,Reweight,581.0,True,True
+4,P16 own test (clean),561,,,2.0,Reweight,618.0,True,
+4,"P16 location test, disc inside",561,,,2.0,Reweight,581.0,True,True
+4,"P16 location test, disc outside",561,,,2.0,Reweight,581.0,True,True
+4,P16 own test (clean),561,,,3.0,Reweight,618.0,True,
+4,"P16 location test, disc inside",561,,,3.0,Reweight,581.0,True,True
+4,"P16 location test, disc outside",561,,,3.0,Reweight,581.0,True,True
+5,P16 own test (clean),560,,,1.0,CBDebug,618.0,True,
+5,"P16 location test, disc inside",560,,,1.0,CBDebug,580.0,True,True
+5,"P16 location test, disc outside",560,,,1.0,CBDebug,580.0,True,True
+5,P16 own test (clean),560,,,2.0,CBDebug,618.0,True,
+5,"P16 location test, disc inside",560,,,2.0,CBDebug,580.0,True,True
+5,"P16 location test, disc outside",560,,,2.0,CBDebug,580.0,True,True
+5,P16 own test (clean),560,,,3.0,CBDebug,618.0,True,
+5,"P16 location test, disc inside",560,,,3.0,CBDebug,580.0,True,True
+5,"P16 location test, disc outside",560,,,3.0,CBDebug,580.0,True,True
+5,P16 own test (clean),560,,,1.0,Original,618.0,True,
+5,"P16 location test, disc inside",560,,,1.0,Original,580.0,True,True
+5,"P16 location test, disc outside",560,,,1.0,Original,580.0,True,True
+5,P16 own test (clean),560,,,2.0,Original,618.0,True,
+5,"P16 location test, disc inside",560,,,2.0,Original,580.0,True,True
+5,"P16 location test, disc outside",560,,,2.0,Original,580.0,True,True
+5,P16 own test (clean),560,,,3.0,Original,618.0,True,
+5,"P16 location test, disc inside",560,,,3.0,Original,580.0,True,True
+5,"P16 location test, disc outside",560,,,3.0,Original,580.0,True,True
+5,P16 own test (clean),560,,,1.0,Reweight,618.0,True,
+5,"P16 location test, disc inside",560,,,1.0,Reweight,580.0,True,True
+5,"P16 location test, disc outside",560,,,1.0,Reweight,580.0,True,True
+5,P16 own test (clean),560,,,2.0,Reweight,618.0,True,
+5,"P16 location test, disc inside",560,,,2.0,Reweight,580.0,True,True
+5,"P16 location test, disc outside",560,,,2.0,Reweight,580.0,True,True
+5,P16 own test (clean),560,,,3.0,Reweight,618.0,True,
+5,"P16 location test, disc inside",560,,,3.0,Reweight,580.0,True,True
+5,"P16 location test, disc outside",560,,,3.0,Reweight,580.0,True,True

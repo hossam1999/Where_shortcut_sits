@@ -1,0 +1,14 @@
+{
+ "published_cbdebug_auroc": "0.580 +/- 0.116 (paper; not on these rows; not subtracted)",
+ "reproduced_cbdebug_auroc_own_test": "0.4976 +/- 0.1103 (618 per split, 5 splits x 3 seeds)",
+ "feedback_list": "the ISIC LLM feedback list is unpublished; replaced by a fixed rule from the paper's prompt, decided before any run (results/replication/cbdebug/feedback_flags.json)",
+ "rows": "X-series CBDebug test rows (565-570 per split) are a strict subset of P16's 618 own-test images (labels equal); a few are absent from P16's location test (580-585 feasible images); the paired comparison uses the per-split intersection of all three (n in baseline_audit_checks.csv)",
+ "location": "P16 location.py: same disc renders (disc_images.npz) and presence vectors (presence.pkl, train_corr / test reversed) as the am. 17 CBDebug environment",
+ "training_information": {
+  "CBDebug (P16)": "frozen BioMedCLIP, 53 DISC texture + 8 ISIC concepts, PCBM elastic net, permutation weighting + concept Mixup; concept feedback; P16 train split rule",
+  "X-series": "frozen PanDerm-L W blocks; artifact flags (presence, natural flags for T2 / T4 / X2-C / X2-D / X3) at training; P1B / A8 CBDebug training rows"
+ },
+ "checks_all_pass": true,
+ "draws": 10000,
+ "seed": 20261215
+}

@@ -1,0 +1,232 @@
+{
+ "store": "x3",
+ "root": "/workspace/data/extensions/x3",
+ "made_utc": "2026-12-20 12:51",
+ "n_files": 34,
+ "bytes": 9492971,
+ "by_kind": {
+  "checkpoints": {
+   "files": 22,
+   "bytes": 6748149
+  },
+  "lock": {
+   "files": 2,
+   "bytes": 153
+  },
+  "markers": {
+   "files": 2,
+   "bytes": 128
+  },
+  "row-level predictions": {
+   "files": 8,
+   "bytes": 2744541
+  }
+ },
+ "files": [
+  {
+   "path": "checkpoints/x3/bcn__rs0__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1699,
+   "sha256": "16d3eb229c4684fef66a3895ffb34a9ed0d7774ea8899bc899d63f58708a2c51"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs0__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 798286,
+   "sha256": "69f57039e8f2f0ae6873a54774bbc97b6428f6a5a54031dfcf809c671c45868d"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs1__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1719,
+   "sha256": "4c69b6da2644a170b2e5c590a656ae8efb8d2014ab89857e9a98c8df61309120"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs1__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 799566,
+   "sha256": "e6b6cbb44822d58676a89b932c7236c173d284b9d42b7d206b093db6053a53aa"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs2__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1721,
+   "sha256": "885127993c518d193e4e46118f0f09c1521511c2725dde5283c0dfb5e04c9fdc"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs2__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 798286,
+   "sha256": "48fbe8c517e23e6e307359429f87b1f4cc1690c76533935add49198feecb1a97"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs3__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1718,
+   "sha256": "1cbd50980270c440026d860c293ffdbc32d4a26d0ff6d1391b230a87a4734d37"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs3__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 804686,
+   "sha256": "a90654931e7f4793e86917f1792227cfeeb0d7591b104e404d6a407657f83b85"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs4__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1699,
+   "sha256": "c23d57966a0d36536165538223335ddfa3f537e37dd49104b99d6445ca41be71"
+  },
+  {
+   "path": "checkpoints/x3/bcn__rs4__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 797006,
+   "sha256": "546760647223c88ffe809b48f184c4ddd5f222b8e46c74a37f92e0bf2b756853"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split1__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1542,
+   "sha256": "d19315c140ccf62b34ffbc90a432f0d91e971e8a10b96672737ba99c2bd547e3"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split1__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 459022,
+   "sha256": "57630641f56b1ff4dc9eeb20922873ebbb5526e1a854f70c8467577deaace2ba"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split2__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1550,
+   "sha256": "8d6d5648ecd04822da15edc73807f28043fd194b6a1dfb0d814f0ea03a1b2b03"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split2__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 459502,
+   "sha256": "a6deeddff5da8c78c6ffcf1b5a1bcff923457a94a7fd493613f950eb21659422"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split3__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1543,
+   "sha256": "0a2ddb7a13263e0a9feff01739ac65ef36ccdfec4a6c929d59e1ae02b36e2a1b"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split3__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 459310,
+   "sha256": "e4ffcd71dc6034d358cd86bea4f06c745349e94282cd935f75580eb4c288baa2"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split4__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1542,
+   "sha256": "0ec85badfa29a85331cee1d3e8937fc4fe6568cd32ec5a74af3359adf0ad6c3c"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split4__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 459214,
+   "sha256": "cc59f288e778a24764041fadcf3b6db35ebfc47560ebd678ccedacbf54b29e16"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split5__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1552,
+   "sha256": "9edb68c5a4e82d4b691df83961d85db862bebc71633e952c686c4fe6bb5ea3c6"
+  },
+  {
+   "path": "checkpoints/x3/cbd__split5__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 459118,
+   "sha256": "4c17826931fe01af31d18f2b49d6eb2929201de8631b2fc5e94d3d490f3af496"
+  },
+  {
+   "path": "checkpoints/x3/pad__E5__x3-arms.json",
+   "kind": "checkpoints",
+   "bytes": 1502,
+   "sha256": "8a1b87e4feb8e89cd8a5748b805ad3327acda2c8c1607cdb4eac96e03ba77d34"
+  },
+  {
+   "path": "checkpoints/x3/pad__E5__x3-arms.npz",
+   "kind": "checkpoints",
+   "bytes": 436366,
+   "sha256": "296d49ef62bb4cc2eeb30738852729889a239fa98efc2ab2405e9dc158c67b51"
+  },
+  {
+   "path": "markers/229d55114c4a694e1250.done",
+   "kind": "markers",
+   "bytes": 81,
+   "sha256": "f751218820db54789a8b1d5e76a36000736f1bbcc26ab2afa473e5d7490241f1"
+  },
+  {
+   "path": "markers/229d55114c4a694e1250.started",
+   "kind": "markers",
+   "bytes": 47,
+   "sha256": "f27da346c312975ea132accced44dfdcaf81ebe91bc323162c44240c7a028b09"
+  },
+  {
+   "path": "preds_disc_bcn.json",
+   "kind": "row-level predictions",
+   "bytes": 565,
+   "sha256": "c99dbd1a819c8477d6a4dc7c995e27ceffbe2965d80331f38736d1ba4f3d82de"
+  },
+  {
+   "path": "preds_disc_bcn.npz",
+   "kind": "row-level predictions",
+   "bytes": 784739,
+   "sha256": "79ae491a70a68bef680a8bffba76f5f01307e9da3e3b1c06ae5fb81412943e3a"
+  },
+  {
+   "path": "preds_disc_cbd.json",
+   "kind": "row-level predictions",
+   "bytes": 565,
+   "sha256": "c99dbd1a819c8477d6a4dc7c995e27ceffbe2965d80331f38736d1ba4f3d82de"
+  },
+  {
+   "path": "preds_disc_cbd.npz",
+   "kind": "row-level predictions",
+   "bytes": 378417,
+   "sha256": "70c68f5e2ee8883944ad8aa4aab653c34620da4fd12a029ddb6f8fceecc4a337"
+  },
+  {
+   "path": "preds_disc_pad.json",
+   "kind": "row-level predictions",
+   "bytes": 565,
+   "sha256": "4de74dca957e4f352109862960d00184ce668bcf15a8d94a2d95c08aeef41b9c"
+  },
+  {
+   "path": "preds_disc_pad.npz",
+   "kind": "row-level predictions",
+   "bytes": 45507,
+   "sha256": "527323cc44ad3169337121d9f21596ab2b275009caca18bdef4bfecac9d11438"
+  },
+  {
+   "path": "preds_hair_bcn.json",
+   "kind": "row-level predictions",
+   "bytes": 1005,
+   "sha256": "79a8668fdd07b6be6f0615d870306bdff02906fd77e3e1aa5607a542388018c4"
+  },
+  {
+   "path": "preds_hair_bcn.npz",
+   "kind": "row-level predictions",
+   "bytes": 1533178,
+   "sha256": "0038ef06db3949aa0fc5e4baefe6826baaebfaf2a3d00d7c852452124c5d74c5"
+  },
+  {
+   "path": "run_x3.lock",
+   "kind": "lock",
+   "bytes": 33,
+   "sha256": "be923864dd45774cb798efbcf6925b48be4ab7496d4d74ea720ef4ede78432cd"
+  },
+  {
+   "path": "run_x3_regen.lock",
+   "kind": "lock",
+   "bytes": 120,
+   "sha256": "fb1dc5803e5902e4eb301ee60e695f58962fc534f06623cf1d421d26510ed230"
+  }
+ ],
+ "note": "Private, not uploaded: row-level predictions, numeric model states, checkpoints, markers and logs stay on the instance. Names are split / arm / table ids; no image, feature or patient-level content."
+}
