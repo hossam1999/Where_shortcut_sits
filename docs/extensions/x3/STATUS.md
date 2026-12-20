@@ -1,0 +1,2 @@
+- 2026-12-20 12:05 UTC — X3 preflight (no real-label fit): ok True; synthetic BCN-size fits {'balanced': {'s': 7.0, 'converged': True, 'iter': 26}, 'X3': {'s': 8.0, 'converged': True, 'iter': 26}, 'T4-type PairHead': 12.5}.
+- 2026-12-20 12:08 UTC — X3 registration frozen before any real-data fit (author authorization 2026-12-20). X2-C/D closeout (core regeneration, inventory, report) is finishing in parallel, at the author's request for speed; X2-C/D scoring was complete and its optional extras were cancelled earlier.

@@ -1,0 +1,682 @@
+{
+ "t": "2026-12-20 12:04 UTC",
+ "code_sha1": {
+  "test_x3.py": "5ed9c1047f44587346203ca7c230c06a57bf0a8b",
+  "x3_eval.py": "ab7a28b8847ff41ee6342fc190cbc0900f45f9d0",
+  "x3_head.py": "f72a1a30452524e28fedd1820ec2ba0c98858094",
+  "x3_run.py": "6d4db6599e638db1bf954570a7b69a1fc37e6581"
+ },
+ "x2_run_sha1": "044db079ce67a2a102c32f82913820848a75950b",
+ "splits": [
+  {
+   "dataset": "pad",
+   "split": "E5",
+   "C": 3.0,
+   "lambda": 0.01,
+   "status": "ok",
+   "n_train_originals": 1513,
+   "train_prevalence_originals": 0.4917382683410443,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence"
+   ],
+   "support_distinct_originals": {
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": []
+  },
+  {
+   "dataset": "bcn",
+   "split": "rs0",
+   "C": 1.0,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 9715,
+   "train_prevalence_originals": 0.22871847658260422,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "mvig_in_roi",
+    "mvig_any",
+    "inkmark_in_roi"
+   ],
+   "support_distinct_originals": {
+    "mvig_in_roi": {
+     "y0_with": 232,
+     "y0_without": 7261,
+     "y1_with": 326,
+     "y1_without": 1896
+    },
+    "mvig_any": {
+     "y0_with": 4433,
+     "y0_without": 3060,
+     "y1_with": 1515,
+     "y1_without": 707
+    },
+    "inkmark_in_roi": {
+     "y0_with": 103,
+     "y0_without": 7390,
+     "y1_with": 42,
+     "y1_without": 2180
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": []
+  },
+  {
+   "dataset": "bcn",
+   "split": "rs1",
+   "C": 30.0,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 9715,
+   "train_prevalence_originals": 0.22830674215131241,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "mvig_in_roi",
+    "mvig_any",
+    "inkmark_in_roi"
+   ],
+   "support_distinct_originals": {
+    "mvig_in_roi": {
+     "y0_with": 246,
+     "y0_without": 7251,
+     "y1_with": 304,
+     "y1_without": 1914
+    },
+    "mvig_any": {
+     "y0_with": 4484,
+     "y0_without": 3013,
+     "y1_with": 1466,
+     "y1_without": 752
+    },
+    "inkmark_in_roi": {
+     "y0_with": 94,
+     "y0_without": 7403,
+     "y1_with": 43,
+     "y1_without": 2175
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": []
+  },
+  {
+   "dataset": "bcn",
+   "split": "rs2",
+   "C": 30.0,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 9699,
+   "train_prevalence_originals": 0.22765233529229817,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "mvig_in_roi",
+    "mvig_any",
+    "inkmark_in_roi"
+   ],
+   "support_distinct_originals": {
+    "mvig_in_roi": {
+     "y0_with": 253,
+     "y0_without": 7238,
+     "y1_with": 285,
+     "y1_without": 1923
+    },
+    "mvig_any": {
+     "y0_with": 4498,
+     "y0_without": 2993,
+     "y1_with": 1441,
+     "y1_without": 767
+    },
+    "inkmark_in_roi": {
+     "y0_with": 106,
+     "y0_without": 7385,
+     "y1_with": 35,
+     "y1_without": 2173
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": []
+  },
+  {
+   "dataset": "bcn",
+   "split": "rs3",
+   "C": 30.0,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 9703,
+   "train_prevalence_originals": 0.2279707307018448,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "mvig_in_roi",
+    "mvig_any",
+    "inkmark_in_roi"
+   ],
+   "support_distinct_originals": {
+    "mvig_in_roi": {
+     "y0_with": 257,
+     "y0_without": 7234,
+     "y1_with": 297,
+     "y1_without": 1915
+    },
+    "mvig_any": {
+     "y0_with": 4513,
+     "y0_without": 2978,
+     "y1_with": 1460,
+     "y1_without": 752
+    },
+    "inkmark_in_roi": {
+     "y0_with": 117,
+     "y0_without": 7374,
+     "y1_with": 29,
+     "y1_without": 2183
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": []
+  },
+  {
+   "dataset": "bcn",
+   "split": "rs4",
+   "C": 1.0,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 9705,
+   "train_prevalence_originals": 0.22761463163317877,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "mvig_in_roi",
+    "mvig_any",
+    "inkmark_in_roi"
+   ],
+   "support_distinct_originals": {
+    "mvig_in_roi": {
+     "y0_with": 247,
+     "y0_without": 7249,
+     "y1_with": 324,
+     "y1_without": 1885
+    },
+    "mvig_any": {
+     "y0_with": 4519,
+     "y0_without": 2977,
+     "y1_with": 1481,
+     "y1_without": 728
+    },
+    "inkmark_in_roi": {
+     "y0_with": 111,
+     "y0_without": 7385,
+     "y1_with": 37,
+     "y1_without": 2172
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": []
+  },
+  {
+   "dataset": "cbd",
+   "split": "split1",
+   "C": 0.3,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 1770,
+   "train_prevalence_originals": 0.20225988700564973,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "dark_corner",
+    "hair",
+    "gel_border",
+    "gel_bubble",
+    "ruler",
+    "ink",
+    "patches"
+   ],
+   "support_distinct_originals": {
+    "dark_corner": {
+     "y0_with": 368,
+     "y0_without": 1044,
+     "y1_with": 218,
+     "y1_without": 140
+    },
+    "hair": {
+     "y0_with": 1011,
+     "y0_without": 401,
+     "y1_with": 146,
+     "y1_without": 212
+    },
+    "gel_border": {
+     "y0_with": 187,
+     "y0_without": 1225,
+     "y1_with": 88,
+     "y1_without": 270
+    },
+    "gel_bubble": {
+     "y0_with": 814,
+     "y0_without": 598,
+     "y1_with": 125,
+     "y1_without": 233
+    },
+    "ruler": {
+     "y0_with": 428,
+     "y0_without": 984,
+     "y1_with": 293,
+     "y1_without": 65
+    },
+    "ink": {
+     "y0_with": 54,
+     "y0_without": 1358,
+     "y1_with": 62,
+     "y1_without": 296
+    },
+    "patches": {
+     "y0_with": 107,
+     "y0_without": 1305,
+     "y1_with": 2,
+     "y1_without": 356
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": [
+    "patches"
+   ]
+  },
+  {
+   "dataset": "cbd",
+   "split": "split2",
+   "C": 0.3,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 1766,
+   "train_prevalence_originals": 0.20271800679501698,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "dark_corner",
+    "hair",
+    "gel_border",
+    "gel_bubble",
+    "ruler",
+    "ink",
+    "patches"
+   ],
+   "support_distinct_originals": {
+    "dark_corner": {
+     "y0_with": 368,
+     "y0_without": 1040,
+     "y1_with": 218,
+     "y1_without": 140
+    },
+    "hair": {
+     "y0_with": 1011,
+     "y0_without": 397,
+     "y1_with": 146,
+     "y1_without": 212
+    },
+    "gel_border": {
+     "y0_with": 183,
+     "y0_without": 1225,
+     "y1_with": 88,
+     "y1_without": 270
+    },
+    "gel_bubble": {
+     "y0_with": 808,
+     "y0_without": 600,
+     "y1_with": 125,
+     "y1_without": 233
+    },
+    "ruler": {
+     "y0_with": 422,
+     "y0_without": 986,
+     "y1_with": 293,
+     "y1_without": 65
+    },
+    "ink": {
+     "y0_with": 52,
+     "y0_without": 1356,
+     "y1_with": 62,
+     "y1_without": 296
+    },
+    "patches": {
+     "y0_with": 109,
+     "y0_without": 1299,
+     "y1_with": 2,
+     "y1_without": 356
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": [
+    "patches"
+   ]
+  },
+  {
+   "dataset": "cbd",
+   "split": "split3",
+   "C": 0.3,
+   "lambda": 1.0,
+   "status": "ok",
+   "n_train_originals": 1766,
+   "train_prevalence_originals": 0.20271800679501698,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "dark_corner",
+    "hair",
+    "gel_border",
+    "gel_bubble",
+    "ruler",
+    "ink",
+    "patches"
+   ],
+   "support_distinct_originals": {
+    "dark_corner": {
+     "y0_with": 369,
+     "y0_without": 1039,
+     "y1_with": 218,
+     "y1_without": 140
+    },
+    "hair": {
+     "y0_with": 1009,
+     "y0_without": 399,
+     "y1_with": 146,
+     "y1_without": 212
+    },
+    "gel_border": {
+     "y0_with": 182,
+     "y0_without": 1226,
+     "y1_with": 88,
+     "y1_without": 270
+    },
+    "gel_bubble": {
+     "y0_with": 810,
+     "y0_without": 598,
+     "y1_with": 125,
+     "y1_without": 233
+    },
+    "ruler": {
+     "y0_with": 424,
+     "y0_without": 984,
+     "y1_with": 293,
+     "y1_without": 65
+    },
+    "ink": {
+     "y0_with": 53,
+     "y0_without": 1355,
+     "y1_with": 62,
+     "y1_without": 296
+    },
+    "patches": {
+     "y0_with": 106,
+     "y0_without": 1302,
+     "y1_with": 2,
+     "y1_without": 356
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": [
+    "patches"
+   ]
+  },
+  {
+   "dataset": "cbd",
+   "split": "split4",
+   "C": 0.3,
+   "lambda": 0.01,
+   "status": "ok",
+   "n_train_originals": 1768,
+   "train_prevalence_originals": 0.20248868778280543,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "dark_corner",
+    "hair",
+    "gel_border",
+    "gel_bubble",
+    "ruler",
+    "ink",
+    "patches"
+   ],
+   "support_distinct_originals": {
+    "dark_corner": {
+     "y0_with": 369,
+     "y0_without": 1041,
+     "y1_with": 218,
+     "y1_without": 140
+    },
+    "hair": {
+     "y0_with": 1011,
+     "y0_without": 399,
+     "y1_with": 146,
+     "y1_without": 212
+    },
+    "gel_border": {
+     "y0_with": 184,
+     "y0_without": 1226,
+     "y1_with": 88,
+     "y1_without": 270
+    },
+    "gel_bubble": {
+     "y0_with": 811,
+     "y0_without": 599,
+     "y1_with": 125,
+     "y1_without": 233
+    },
+    "ruler": {
+     "y0_with": 425,
+     "y0_without": 985,
+     "y1_with": 293,
+     "y1_without": 65
+    },
+    "ink": {
+     "y0_with": 53,
+     "y0_without": 1357,
+     "y1_with": 62,
+     "y1_without": 296
+    },
+    "patches": {
+     "y0_with": 108,
+     "y0_without": 1302,
+     "y1_with": 2,
+     "y1_without": 356
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": [
+    "patches"
+   ]
+  },
+  {
+   "dataset": "cbd",
+   "split": "split5",
+   "C": 0.3,
+   "lambda": 0.01,
+   "status": "ok",
+   "n_train_originals": 1769,
+   "train_prevalence_originals": 0.20237422272470323,
+   "view_codes": [
+    0,
+    1,
+    2
+   ],
+   "test_rows_equal_x2": true,
+   "iv_equal_x2": true,
+   "t4_saved_rows_equal": true,
+   "train_test_id_overlap": 0,
+   "train_test_group_overlap": 0,
+   "t4_eligible": [
+    "presence",
+    "dark_corner",
+    "hair",
+    "gel_border",
+    "gel_bubble",
+    "ruler",
+    "ink",
+    "patches"
+   ],
+   "support_distinct_originals": {
+    "dark_corner": {
+     "y0_with": 373,
+     "y0_without": 1038,
+     "y1_with": 218,
+     "y1_without": 140
+    },
+    "hair": {
+     "y0_with": 1012,
+     "y0_without": 399,
+     "y1_with": 146,
+     "y1_without": 212
+    },
+    "gel_border": {
+     "y0_with": 181,
+     "y0_without": 1230,
+     "y1_with": 88,
+     "y1_without": 270
+    },
+    "gel_bubble": {
+     "y0_with": 811,
+     "y0_without": 600,
+     "y1_with": 125,
+     "y1_without": 233
+    },
+    "ruler": {
+     "y0_with": 427,
+     "y0_without": 984,
+     "y1_with": 293,
+     "y1_without": 65
+    },
+    "ink": {
+     "y0_with": 53,
+     "y0_without": 1358,
+     "y1_with": 62,
+     "y1_without": 296
+    },
+    "patches": {
+     "y0_with": 107,
+     "y0_without": 1304,
+     "y1_with": 2,
+     "y1_without": 356
+    },
+    "presence": "per view (clean 0, disc views 1): every original has both values"
+   },
+   "x2cd_rule_would_exclude": [
+    "patches"
+   ]
+  }
+ ],
+ "machine": {
+  "mem_available_gb": 126.7,
+  "disk_free_gb": 61.1,
+  "cpu_quota": "672000 100000"
+ },
+ "a9": {
+  "recipients": 4392,
+  "donors": 389,
+  "rows": 6050
+ },
+ "timing_bcn_size_synthetic": {
+  "balanced": {
+   "s": 7.0,
+   "converged": true,
+   "iter": 26
+  },
+  "X3": {
+   "s": 8.0,
+   "converged": true,
+   "iter": 26
+  },
+  "T4-type PairHead": 12.5
+ },
+ "ok": true
+}
