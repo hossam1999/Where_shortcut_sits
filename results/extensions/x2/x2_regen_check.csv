@@ -1,0 +1,6 @@
+checked_utc,table,same_shape,rows_new,rows_old,max_abs_diff,text_mismatches
+2026-12-20 10:03,x2_family.csv,True,9.0,9.0,0.0,0
+2026-12-20 10:03,x2_results.csv,True,811.0,811.0,0.0,0
+2026-12-20 10:03,x2_verdicts.json,True,,,0.0,0
+2026-12-20 10:42,x2_optional.csv,True,3282.0,3282.0,0.0,0
+2026-12-20 10:46,x2_optional_pad.csv,True,1878.0,1878.0,0.0,0

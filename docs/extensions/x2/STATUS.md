@@ -8,3 +8,5 @@
 - 2026-12-20 10:42 UTC — X2 optional regeneration (no fit): {'checked_utc': '2026-12-20 10:42', 'table': 'x2_optional.csv', 'same_shape': True, 'rows_new': 3282, 'rows_old': 3282, 'max_abs_diff': 0.0, 'text_mismatches': 0}.
 - 2026-12-20 10:42 UTC — X2 Correction 1 pre-checks passed: record sha1 ok; rebuilt arms == scored (< 1e-12); saved predictions == unit arrays (exact); 11 committed result files unchanged.
 - 2026-12-20 10:44 UTC — X2 PAD optional item (Correction 1; x, descriptive): {'a11_square_pad': 'scored (after Correction 1)'}; 1878 rows (x2_optional_pad.csv).
+- 2026-12-20 10:46 UTC — X2 PAD optional regeneration (no fit): {'checked_utc': '2026-12-20 10:46', 'table': 'x2_optional_pad.csv', 'same_shape': True, 'rows_new': 1878, 'rows_old': 1878, 'max_abs_diff': 0.0, 'text_mismatches': 0}.
+- 2026-12-20 10:49 UTC — X2 complete: PAD a11_square regenerated exactly (x2_regen_check.csv: 5 / 5 tables identical); private inventory x2_private_inventory.json (118 files, 36 MB; names, sizes and sha256 only); REPORT.md final. Spend US$21.88.
