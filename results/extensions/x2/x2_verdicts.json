@@ -1,0 +1,16 @@
+{
+ "verdicts": {
+  "X2-A": "criterion met",
+  "X2-B": "criterion not met"
+ },
+ "clean_delta": {
+  "C2|pad": 0.0,
+  "presence|pad": -0.0007761105772784438,
+  "X2|pad": -0.0011087293961120626,
+  "C2|bcn": 0.0,
+  "presence|bcn": -0.00016583891814370144,
+  "X2|bcn": -0.0003511708766366084
+ },
+ "k": 9,
+ "mark": "x"
+}
