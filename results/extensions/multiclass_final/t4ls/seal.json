@@ -1,0 +1,27 @@
+{
+ "rs0": {
+  "C": 3.0,
+  "lambda": 0.01,
+  "state_sha256": "5313a5e627ee09d92be186a85c8190c4bac424a686a96dd678630c6a43c52caa"
+ },
+ "rs1": {
+  "C": 3.0,
+  "lambda": 0.1,
+  "state_sha256": "036709da6115a5e7034cfc384d15e3db9f018499d67cec7caa53eb708e2993e1"
+ },
+ "rs2": {
+  "C": 3.0,
+  "lambda": 0.1,
+  "state_sha256": "77496f3af02c9f0824f81d1fb3034095dca368f774d95bfc948708c86cdd04b2"
+ },
+ "rs3": {
+  "C": 3.0,
+  "lambda": 0.01,
+  "state_sha256": "4464492dec456569f5ac43f7f8cbd1dd9ef5f89745c07c5cc1e2143f55721216"
+ },
+ "rs4": {
+  "C": 30.0,
+  "lambda": 0.1,
+  "state_sha256": "50a5fd9ed46b0be2f8c0669314f9f432ccc7ccd947b48d3f6986e954407d1ca3"
+ }
+}

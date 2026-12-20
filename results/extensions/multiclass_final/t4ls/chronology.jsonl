@@ -1,0 +1,64 @@
+{"event": "registration frozen", "registration": "T4LS-20261220-v1", "registration_sha256": "0f5451867f2efcbada7bd1034dcea8b6a866282c5fe5ae94be302378be87531c", "runner_sha256": "e906109d0e21edd21036e623b19aadce883d05dc16d9d4e01bf719eaf4dd0cce", "spend": 22.619, "tests_sha256": "2622a6df8321073bddc0e54e679412793ce0163724b4ab4eca055a92ec415a9c", "utc": "2026-12-20 14:48:33"}
+{"event": "gate audit", "forecast_usd": 0.559, "ok": true, "spend": 22.6198, "utc": "2026-12-20 14:48:42"}
+{"event": "gate dev", "forecast_usd": 0.466, "ok": true, "spend": 22.6199, "utc": "2026-12-20 14:48:44"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6202, "utc": "2026-12-20 14:48:49"}
+{"event": "note", "text": "audit and rs0 development were started concurrently (for speed), not strictly 'audit before development'; development outputs are not sealed or scored unless the audit's disjointness checks pass", "utc": "2026-12-20 14:49:09"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.622, "utc": "2026-12-20 14:49:24"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6236, "utc": "2026-12-20 14:49:55"}
+{"event": "audit complete", "sha256": "294ea35a5851380a4b71f2d637b935b1d6376cd9d6d720b32d3e2348cf6d1df8", "utc": "2026-12-20 14:51:00"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6276, "utc": "2026-12-20 14:51:11"}
+{"cos099_diff_lesion_pairs": 23, "event": "audit passed disjointness (0 lesion/image crossings, test folds disjoint, E1 aligned); duplicates descriptive", "exact_diff_lesion_pairs": 10, "note": "trial file names truncate C at the decimal point (with_suffix); each trial json carries C and lambda; no collisions", "phash_le2_diff_lesion_pairs": 99, "utc": "2026-12-20 14:52:14"}
+{"event": "gate dev", "forecast_usd": 0.466, "ok": true, "spend": 22.6313, "utc": "2026-12-20 14:52:23"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6316, "utc": "2026-12-20 14:52:28"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6339, "utc": "2026-12-20 14:53:14"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6359, "utc": "2026-12-20 14:53:52"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6372, "utc": "2026-12-20 14:54:18"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6389, "utc": "2026-12-20 14:54:51"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6411, "utc": "2026-12-20 14:55:33"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6436, "utc": "2026-12-20 14:56:21"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6538, "utc": "2026-12-20 14:59:38"}
+{"choice": {"C": 3.0, "lambda": 0.01, "n_iter": 270, "wf1": 0.6712118432783252}, "event": "dev rs0 complete", "flags_used": [0, 2], "minutes": 11.4, "state_sha256": "5313a5e627ee09d92be186a85c8190c4bac424a686a96dd678630c6a43c52caa", "utc": "2026-12-20 15:00:15"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6559, "utc": "2026-12-20 15:00:19"}
+{"event": "gate dev", "forecast_usd": 0.466, "ok": true, "spend": 22.6562, "utc": "2026-12-20 15:00:24"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6565, "utc": "2026-12-20 15:00:30"}
+{"event": "MILK10k downloaded (owner-approved): 6 files, 363 MB, zips test OK, sha256 in <WORKSPACE>/data/external/milk10k/SHA256SUMS; not extracted or used", "test": "479 lesions / 958 images, no lesion shared with training", "train": "5240 lesions / 10480 images, each one clinical close-up + one dermoscopic", "utc": "2026-12-20 15:00:37"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6588, "utc": "2026-12-20 15:01:14"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6602, "utc": "2026-12-20 15:01:41"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6607, "utc": "2026-12-20 15:01:51"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.665, "utc": "2026-12-20 15:03:13"}
+{"choice": {"C": 3.0, "lambda": 0.01, "n_iter": 264, "wf1": 0.6565888149788869}, "event": "dev rs3 complete", "flags_used": [0, 2], "minutes": 13.4, "state_sha256": "4464492dec456569f5ac43f7f8cbd1dd9ef5f89745c07c5cc1e2143f55721216", "utc": "2026-12-20 15:05:54"}
+{"event": "gate dev", "forecast_usd": 0.466, "ok": true, "spend": 22.6736, "utc": "2026-12-20 15:06:00"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6739, "utc": "2026-12-20 15:06:06"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6761, "utc": "2026-12-20 15:06:49"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6764, "utc": "2026-12-20 15:06:53"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6779, "utc": "2026-12-20 15:07:23"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6782, "utc": "2026-12-20 15:07:29"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6828, "utc": "2026-12-20 15:08:58"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6831, "utc": "2026-12-20 15:09:04"}
+{"choice": {"C": 3.0, "lambda": 0.1, "n_iter": 273, "wf1": 0.6699702088882971}, "event": "dev rs1 complete", "flags_used": [0, 2], "minutes": 12.2, "state_sha256": "036709da6115a5e7034cfc384d15e3db9f018499d67cec7caa53eb708e2993e1", "utc": "2026-12-20 15:12:44"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6947, "utc": "2026-12-20 15:12:47"}
+{"event": "gate dev", "forecast_usd": 0.466, "ok": true, "spend": 22.6949, "utc": "2026-12-20 15:12:51"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6952, "utc": "2026-12-20 15:12:57"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6963, "utc": "2026-12-20 15:13:18"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.697, "utc": "2026-12-20 15:13:31"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.6989, "utc": "2026-12-20 15:14:09"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.7006, "utc": "2026-12-20 15:14:42"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.7038, "utc": "2026-12-20 15:15:44"}
+{"choice": {"C": 30.0, "lambda": 0.1, "n_iter": 669, "wf1": 0.669377372481295}, "event": "dev rs4 complete", "flags_used": [0, 2], "minutes": 12.4, "state_sha256": "50a5fd9ed46b0be2f8c0669314f9f432ccc7ccd947b48d3f6986e954407d1ca3", "utc": "2026-12-20 15:18:30"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.715, "utc": "2026-12-20 15:19:19"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.7164, "utc": "2026-12-20 15:19:47"}
+{"event": "gate dev", "forecast_usd": 0.373, "ok": true, "spend": 22.7203, "utc": "2026-12-20 15:21:01"}
+{"choice": {"C": 3.0, "lambda": 0.1, "n_iter": 268, "wf1": 0.6745661316391577}, "event": "dev rs2 complete", "flags_used": [0, 2], "minutes": 11.1, "state_sha256": "77496f3af02c9f0824f81d1fb3034095dca368f774d95bfc948708c86cdd04b2", "utc": "2026-12-20 15:24:01"}
+{"event": "gate seal", "forecast_usd": 0.28, "ok": true, "spend": 22.7303, "utc": "2026-12-20 15:24:15"}
+{"event": "five states SEALED before scoring", "seal_sha256": "ade350425cf4284302e41c6f217519ba759e1fcb513f8300aa16f6d58b5edad6", "utc": "2026-12-20 15:24:15"}
+{"event": "gate score", "forecast_usd": 0.242, "ok": true, "spend": 22.7306, "utc": "2026-12-20 15:24:21"}
+{"event": "gate eval", "forecast_usd": 0.149, "ok": true, "spend": 22.731, "utc": "2026-12-20 15:24:28"}
+{"event": "gate rebuild", "forecast_usd": 0.075, "ok": true, "spend": 22.7312, "utc": "2026-12-20 15:24:33"}
+{"event": "CORRECTION A (engineering, before any test result was saved or seen)", "runner_sha256_new": "9e71687215d5e11a4c1deca10d4bc12064001379aa119d414de111611a447517", "text": "score stage crashed in save(): lesion/id arrays had object dtype (pandas string), raised 'object arrays forbidden' before any prediction file was written; only an empty pred_rs0.npz.partial existed (kept as pred_rs0.npz.partial.failed_attempt1); eval/rebuild then failed on missing files. Fix: cast ids and lesion to numpy str. Sealed states unchanged (seal sha ade35042...). Old markers score.started / eval.started kept; rerun uses new markers score_r2 / eval_r2.", "utc": "2026-12-20 15:26:17"}
+{"event": "gate score", "forecast_usd": 0.242, "ok": true, "spend": 22.737, "utc": "2026-12-20 15:26:23"}
+{"event": "score complete", "pred_rs0": "633f06335c32cc987f688e2dd02a356aded2e27eb18303414118e408c9e527ee", "pred_rs1": "76277ba023a02f964b4d92b15179be81bdfc3d2fefea10458cb5e9b679a7516f", "pred_rs2": "3da0268161a655b0c8a93ffe214368cc947f3d6e121b119d90e01624153c76e5", "pred_rs3": "51e6f4bd68755cb2865471e17862fca5b148da5d61cef3f68fa2e6ee1f44fa44", "pred_rs4": "0f7cba2cf6ca09f097fccb3a3eeb5b62f1ce2989d486be3df92d24b9e6facf18", "utc": "2026-12-20 15:26:33"}
+{"event": "gate eval", "forecast_usd": 0.149, "ok": true, "spend": 22.7377, "utc": "2026-12-20 15:26:37"}
+{"event": "eval complete", "sha256": "a4f8bc052bee330b79803efefd49514c3838dd9c381fe2464557f1a5ee79bbb6", "utc": "2026-12-20 15:46:00"}
+{"eval_sha256": "a4f8bc052bee330b79803efefd49514c3838dd9c381fe2464557f1a5ee79bbb6", "event": "eval complete (r2)", "utc": "2026-12-20 15:46:18"}
+{"event": "gate rebuild", "forecast_usd": 0.075, "ok": true, "spend": 22.7989, "utc": "2026-12-20 15:46:19"}
+{"event": "rebuild", "identical": true, "utc": "2026-12-20 16:05:16"}

@@ -1,0 +1,170 @@
+{
+ "duplicates": {
+  "cos_ge_0.99": {
+   "by_split": [
+    {
+     "cross_partition_pairs_different_lesion": 8,
+     "involving_test": 5,
+     "split": "rs0"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 8,
+     "involving_test": 3,
+     "split": "rs1"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 5,
+     "involving_test": 5,
+     "split": "rs2"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 10,
+     "involving_test": 3,
+     "split": "rs3"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 7,
+     "involving_test": 7,
+     "split": "rs4"
+    }
+   ],
+   "different_lesion": 23,
+   "pairs": 3133,
+   "same_lesion": 3110
+  },
+  "exact": {
+   "by_split": [
+    {
+     "cross_partition_pairs_different_lesion": 3,
+     "involving_test": 3,
+     "split": "rs0"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 0,
+     "involving_test": 0,
+     "split": "rs1"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 0,
+     "involving_test": 0,
+     "split": "rs2"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 7,
+     "involving_test": 0,
+     "split": "rs3"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 7,
+     "involving_test": 7,
+     "split": "rs4"
+    }
+   ],
+   "different_lesion": 10,
+   "pairs": 47,
+   "same_lesion": 37
+  },
+  "phash_le2": {
+   "by_split": [
+    {
+     "cross_partition_pairs_different_lesion": 31,
+     "involving_test": 19,
+     "split": "rs0"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 29,
+     "involving_test": 14,
+     "split": "rs1"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 32,
+     "involving_test": 18,
+     "split": "rs2"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 39,
+     "involving_test": 15,
+     "split": "rs3"
+    },
+    {
+     "cross_partition_pairs_different_lesion": 40,
+     "involving_test": 27,
+     "split": "rs4"
+    }
+   ],
+   "different_lesion": 99,
+   "pairs": 291,
+   "same_lesion": 192
+  }
+ },
+ "n_images": 12413,
+ "note": "Descriptive only: no re-split, no exclusion (registered). pHash threshold as docs/DATA.md cohort_groups (<= 2).",
+ "splits": [
+  {
+   "classes_test": 9,
+   "classes_val": 9,
+   "e1_rows_aligned": true,
+   "image_overlap": 0,
+   "lesion_cross_train_test": 0,
+   "lesion_cross_train_val": 0,
+   "lesion_cross_val_test": 0,
+   "n_test": 1241,
+   "n_train": 9931,
+   "n_val": 1241,
+   "split": "rs0"
+  },
+  {
+   "classes_test": 9,
+   "classes_val": 9,
+   "e1_rows_aligned": true,
+   "image_overlap": 0,
+   "lesion_cross_train_test": 0,
+   "lesion_cross_train_val": 0,
+   "lesion_cross_val_test": 0,
+   "n_test": 1241,
+   "n_train": 9930,
+   "n_val": 1242,
+   "split": "rs1"
+  },
+  {
+   "classes_test": 9,
+   "classes_val": 9,
+   "e1_rows_aligned": true,
+   "image_overlap": 0,
+   "lesion_cross_train_test": 0,
+   "lesion_cross_train_val": 0,
+   "lesion_cross_val_test": 0,
+   "n_test": 1242,
+   "n_train": 9929,
+   "n_val": 1242,
+   "split": "rs2"
+  },
+  {
+   "classes_test": 9,
+   "classes_val": 9,
+   "e1_rows_aligned": true,
+   "image_overlap": 0,
+   "lesion_cross_train_test": 0,
+   "lesion_cross_train_val": 0,
+   "lesion_cross_val_test": 0,
+   "n_test": 1242,
+   "n_train": 9930,
+   "n_val": 1241,
+   "split": "rs3"
+  },
+  {
+   "classes_test": 9,
+   "classes_val": 9,
+   "e1_rows_aligned": true,
+   "image_overlap": 0,
+   "lesion_cross_train_test": 0,
+   "lesion_cross_train_val": 0,
+   "lesion_cross_val_test": 0,
+   "n_test": 1241,
+   "n_train": 9930,
+   "n_val": 1242,
+   "split": "rs4"
+  }
+ ],
+ "test_folds_disjoint": true
+}

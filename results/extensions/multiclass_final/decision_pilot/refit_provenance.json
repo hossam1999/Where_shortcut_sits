@@ -1,0 +1,62 @@
+{
+ "lp_sha256": "1be7e6f57c957fa4ff3c21d92e14eb1d30fe804a5e0b37f33da7cc8d4dc06c4d",
+ "v7_sha256": "70b564391e2bfaaadf15bfe4c718ce6849967c1d13169f2a4cdcf1cc2f269b4b",
+ "feature_order_sha256": "9551d2fc0980e18590a40f718615af4875f1f872de6ac0bc5148d6a2cd9f2194",
+ "splits": {
+  "rs0": {
+   "R7_C": 0.001,
+   "R7_C_E1": 0.001,
+   "R7_val_score": 0.7257527648972008,
+   "R7_val_score_E1": 0.7257527648972008,
+   "R7_flags": [
+    1
+   ],
+   "n_val": 1241,
+   "R7_match": true
+  },
+  "rs1": {
+   "R7_C": 0.001,
+   "R7_C_E1": 0.001,
+   "R7_val_score": 0.6696914910200914,
+   "R7_val_score_E1": 0.6696914910200914,
+   "R7_flags": [
+    1
+   ],
+   "n_val": 1242,
+   "R7_match": true
+  },
+  "rs2": {
+   "R7_C": 0.001,
+   "R7_C_E1": 0.001,
+   "R7_val_score": 0.6887344327413677,
+   "R7_val_score_E1": 0.6887344327413677,
+   "R7_flags": [
+    1
+   ],
+   "n_val": 1242,
+   "R7_match": true
+  },
+  "rs3": {
+   "R7_C": 0.01,
+   "R7_C_E1": 0.01,
+   "R7_val_score": 0.7371052772501484,
+   "R7_val_score_E1": 0.7371052772501484,
+   "R7_flags": [
+    1
+   ],
+   "n_val": 1241,
+   "R7_match": true
+  },
+  "rs4": {
+   "R7_C": 0.01,
+   "R7_C_E1": 0.01,
+   "R7_val_score": 0.7189323666989663,
+   "R7_val_score_E1": 0.7189323666989663,
+   "R7_flags": [
+    1
+   ],
+   "n_val": 1242,
+   "R7_match": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "rs0": {
+  "val_wf1_recomputed": 0.6712118432783252,
+  "val_wf1_recorded": 0.6712118432783252,
+  "match": true,
+  "C": 3.0,
+  "lambda": 0.01,
+  "n_val": 1241,
+  "lesions": 357,
+  "exact_dup_lesion_merges": 0,
+  "groups": 357
+ },
+ "rs1": {
+  "val_wf1_recomputed": 0.6699702088882971,
+  "val_wf1_recorded": 0.6699702088882971,
+  "match": true,
+  "C": 3.0,
+  "lambda": 0.1,
+  "n_val": 1242,
+  "lesions": 357,
+  "exact_dup_lesion_merges": 0,
+  "groups": 357
+ },
+ "rs2": {
+  "val_wf1_recomputed": 0.6745661316391577,
+  "val_wf1_recorded": 0.6745661316391577,
+  "match": true,
+  "C": 3.0,
+  "lambda": 0.1,
+  "n_val": 1242,
+  "lesions": 358,
+  "exact_dup_lesion_merges": 0,
+  "groups": 358
+ },
+ "rs3": {
+  "val_wf1_recomputed": 0.6565888149788869,
+  "val_wf1_recorded": 0.6565888149788869,
+  "match": true,
+  "C": 3.0,
+  "lambda": 0.01,
+  "n_val": 1241,
+  "lesions": 357,
+  "exact_dup_lesion_merges": 0,
+  "groups": 357
+ },
+ "rs4": {
+  "val_wf1_recomputed": 0.669377372481295,
+  "val_wf1_recorded": 0.669377372481295,
+  "match": true,
+  "C": 30.0,
+  "lambda": 0.1,
+  "n_val": 1242,
+  "lesions": 359,
+  "exact_dup_lesion_merges": 0,
+  "groups": 359
+ }
+}
