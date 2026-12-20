@@ -1,0 +1,13 @@
+{
+ "a11_square_pad": "stopped: AttributeError: module 'evaluate' has no attribute 'W'",
+ "a11_square_bcn": "scored",
+ "cbd": "scored",
+ "p6_pad_dino": "scored",
+ "p6_pad_r34": "scored",
+ "p6_pad_dfz": "scored",
+ "p6_bcn_dl": "scored",
+ "p6_bcn_dfz": "scored",
+ "p6_bcn_dino": "scored",
+ "p6_bcn_r34": "scored",
+ "ham": "not run: no corrected (lesion-disjoint) HAM split with a frozen C2 choice exists (P1B HAM split shares 507 lesions between training and test); no new tuning is allowed"
+}
