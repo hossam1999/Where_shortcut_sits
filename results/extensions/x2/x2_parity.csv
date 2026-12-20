@@ -1,0 +1,12 @@
+check,dataset,split,reversed_max_abs,clean_max_abs,ok,inside|hair_max_abs,inside|neut_max_abs,inside|disc_max_abs,outside|hair_max_abs,outside|neut_max_abs,outside|disc_max_abs
+C2 refit vs saved P1B C2,pad,E5,0.0,0.0,True,,,,,,
+C2 refit vs saved P1B C2,bcn,rs0,0.0,0.0,True,,,,,,
+C2 refit vs saved P1B C2,bcn,rs1,0.0,0.0,True,,,,,,
+C2 refit vs saved P1B C2,bcn,rs2,0.0,0.0,True,,,,,,
+C2 refit vs saved P1B C2,bcn,rs3,0.0,0.0,True,,,,,,
+C2 refit vs saved P1B C2,bcn,rs4,0.0,0.0,True,,,,,,
+A9 loader: refit T1 on X2 hair views vs saved A9 T1,bcn,rs0,,0.0,True,0.0,0.0,0.0,0.0,0.0,0.0
+A9 loader: refit T1 on X2 hair views vs saved A9 T1,bcn,rs1,,0.0,True,0.0,0.0,0.0,0.0,0.0,0.0
+A9 loader: refit T1 on X2 hair views vs saved A9 T1,bcn,rs2,,0.0,True,0.0,0.0,0.0,0.0,0.0,0.0
+A9 loader: refit T1 on X2 hair views vs saved A9 T1,bcn,rs3,,0.0,True,0.0,0.0,0.0,0.0,0.0,0.0
+A9 loader: refit T1 on X2 hair views vs saved A9 T1,bcn,rs4,,0.0,True,0.0,0.0,0.0,0.0,0.0,0.0
