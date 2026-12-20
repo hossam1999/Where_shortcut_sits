@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, "/workspace/milk10k_v1"); import milk as M
 M.CAP = 26.0                                    # A1 (author-authorized cumulative ceiling incl. US$1 reserve)
-END_EXTENSION = None                            # set only after the author authorizes a later deadline (dated note in the addendum)
+END_EXTENSION = 1797811200                      # A1-b: 2026-12-21 00:00 UTC, authorized by the author 2026-12-20
 if END_EXTENSION: M.END = END_EXTENSION
 M.STAGE_H.update({"audit": 0.2, "report": 0.1})
 OUT_A = M.OUT / "route_a"; LPDIR = "/workspace/t4lp_v1"

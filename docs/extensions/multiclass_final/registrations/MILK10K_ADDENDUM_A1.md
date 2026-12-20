@@ -51,3 +51,9 @@ back. **No submission**; the author uploads personally.
 28ec61c789e1f06130e00396831926dc1f60a641011c68eb6c57f4ea04d31aef  milk10k_v1/milk.py
 2ffa04359476935c714feb619495fe78efa9bdb1c08647cf29520ecefbf56a72  data/extensions/milk10k_v1_record/REGISTRATION.md
 f8a00a6681543649467d67b6cc0b002c96aec6e51d088240071c1710a78a583c  t4lp_v1/local_map.py
+
+## Amendment A1-b (2026-12-20 21:10:32 UTC) — deadline extension authorized by the author
+After Correction A1-a (BLAS over-subscription; no result produced), the registered END (2026-12-20 22:00 UTC) became infeasible for the
+remaining stages. The author authorized extending it to **2026-12-21 00:00 UTC** (cost ceiling US$26 incl. US$1 reserve unchanged).
+Applied as END_EXTENSION in milk_a1.py (only that line changes). The five running route-B dev jobs (started 20:59, no fit completed
+or scored) are stopped and relaunched once so their gates use the new deadline; their markers are moved intact to attempt2_deadline/.
