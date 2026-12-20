@@ -1,0 +1,10 @@
+{
+ "bcn_a11_square": "scored",
+ "p6_bcn_dl": "scored",
+ "p6_bcn_dfz": "scored",
+ "p6_bcn_dino": "scored",
+ "p6_bcn_r34": "scored",
+ "p6_pad_dino": "stopped: AssertionError: ('PAD P6 identity', 'dino', 5.8520561137753724e-05)",
+ "p6_pad_r34": "identity with X2-A verified (reused; no independent win)",
+ "p6_pad_dfz": "identity with X2-A verified (reused; no independent win)"
+}
