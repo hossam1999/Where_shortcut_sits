@@ -38,3 +38,4 @@
 - 2026-12-20 04:17 UTC — FREEZE x1_p6: choices_p6.json (validation only; cells [('pad', 'dino'), ('pad', 'r34'), ('pad', 'dfz'), ('bcn', 'dl'), ('bcn', 'dfz'), ('bcn', 'dino'), ('bcn', 'r34')]) committed before any P6 test prediction (sha1 a8f892314939b431f3008130a89555afd756880e).
 - 2026-12-20 06:43 UTC — X1-P6 scored (x): cells [('bcn', 'dfz'), ('bcn', 'dino'), ('bcn', 'dl'), ('bcn', 'r34'), ('pad', 'dfz'), ('pad', 'dino'), ('pad', 'r34')]; 1457 rows (p6_cross_encoder_full.csv, p6_cross_encoder.csv, p6_cross_encoder.png).
 - 2026-12-20 06:51 UTC — X1-B4 scored (x): 54 rows (b4_results.csv, b4_parity.json).
+- 2026-12-20 06:56 UTC — Final X1 report: REPORT.md (registry, reproducibility, results, cross-dataset summary, negative findings, claims, limitations, cost) and REPORT_TABLES.md regenerated with P6 and B4 sections from committed aggregates. P6 regeneration from saved predictions running (own lock, CPU). Spend US$21.15; no further experiment is planned.

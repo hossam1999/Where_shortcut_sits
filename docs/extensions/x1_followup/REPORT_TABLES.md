@@ -1,4 +1,4 @@
-# X1 — generated tables (from committed aggregates; 2026-12-20 01:17 UTC)
+# X1 — generated tables (from committed aggregates; 2026-12-20 06:53 UTC)
 
 All rows exploratory (x). Adjusted CI = the family's Bonferroni interval.
 ## P1A — A3 / A4 attribution (worst-position reversed square AUROC)
@@ -108,6 +108,46 @@ All rows exploratory (x). Adjusted CI = the family's Bonferroni interval.
 | bcn | [AUROC(0) - AUROC(1)] A7 - A1 (inside-trained / shared heads) | -0.317 | [-0.352, -0.287] |
 | bcn | [AUROC(0) - AUROC(1)] T3 - T1 (inside-trained / shared heads) | -0.001 | [-0.002, +0.001] |
 | bcn | [AUROC(0) - AUROC(1)] T4 - T2 (inside-trained / shared heads) | +0.001 | [-0.001, +0.003] |
+
+## P6 — cross-encoder (worst-position reversed AUROC)
+
+| dataset | encoder | contrast | Δ | adjusted CI |
+|---|---|---|---|---|
+| pad | dino | T1 - T0 | +0.385 | [+0.292, +0.482] |
+| pad | dino | T1 - C2 | +0.003 | [-0.009, +0.016] |
+| pad | dino | T3 - T1 | +0.002 | [-0.001, +0.006] |
+| pad | dino | T4 - T2 | +0.001 | [-0.002, +0.004] |
+| pad | r34 | T1 - T0 | +0.571 | [+0.483, +0.662] |
+| pad | r34 | T1 - C2 | +0.011 | [-0.013, +0.038] |
+| pad | r34 | T3 - T1 | +0.006 | [-0.012, +0.024] |
+| pad | r34 | T4 - T2 | +0.010 | [-0.007, +0.028] |
+| pad | dfz | T1 - T0 | +0.240 | [+0.163, +0.320] |
+| pad | dfz | T1 - C2 | +0.002 | [-0.005, +0.008] |
+| pad | dfz | T3 - T1 | -0.005 | [-0.024, +0.014] |
+| pad | dfz | T4 - T2 | -0.004 | [-0.023, +0.013] |
+| bcn | dl | T1 - T0 | +0.357 | [+0.314, +0.411] |
+| bcn | dl | T1 - C2 | -0.000 | [-0.003, +0.003] |
+| bcn | dl | T3 - T1 | +0.004 | [-0.001, +0.011] |
+| bcn | dl | T4 - T2 | +0.003 | [-0.005, +0.010] |
+| bcn | dfz | T1 - T0 | +0.122 | [+0.092, +0.159] |
+| bcn | dfz | T1 - C2 | +0.001 | [-0.000, +0.003] |
+| bcn | dfz | T3 - T1 | +0.001 | [-0.001, +0.002] |
+| bcn | dfz | T4 - T2 | -0.001 | [-0.003, +0.001] |
+| bcn | dino | T1 - T0 | +0.411 | [+0.363, +0.467] |
+| bcn | dino | T1 - C2 | -0.000 | [-0.005, +0.003] |
+| bcn | dino | T3 - T1 | +0.003 | [-0.003, +0.010] |
+| bcn | dino | T4 - T2 | +0.004 | [-0.003, +0.011] |
+| bcn | r34 | T1 - T0 | +0.442 | [+0.390, +0.498] |
+| bcn | r34 | T1 - C2 | +0.006 | [-0.001, +0.013] |
+| bcn | r34 | T3 - T1 | +0.003 | [-0.002, +0.009] |
+| bcn | r34 | T4 - T2 | +0.003 | [-0.004, +0.009] |
+
+## B4 — primary (B4(τ) − CE(τ) BACC, pp)
+
+| cohort | Δ pp | 97.5 % CI | 95 % CI |
+|---|---|---|---|
+| pad | +0.47 | [+0.04, +1.44] | [+0.04, +1.30] |
+| ham | -0.34 | [-0.98, +0.00] | [-0.88, +0.00] |
 
 ## Regeneration from saved predictions
 
