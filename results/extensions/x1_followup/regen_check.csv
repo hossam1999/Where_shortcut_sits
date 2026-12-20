@@ -4,3 +4,4 @@ checked_utc,study,table,same_shape,rows_new,rows_old,max_abs_diff,text_mismatche
 2026-12-20 01:16,a10,a10_masks.csv,True,1210,1210,0.0,0
 2026-12-20 01:16,a9,a9_real_artifact.csv,True,416,416,0.0,0
 2026-12-20 01:16,a11,a11_overlap.csv,True,1674,1674,0.0,0
+2026-12-20 07:25,p6,p6_cross_encoder_full.csv,True,1457,1457,0.0,0

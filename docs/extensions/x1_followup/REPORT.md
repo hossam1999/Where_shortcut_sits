@@ -28,7 +28,7 @@ time correction), d765582 (regeneration check, report generator, plots).
   (tolerance 2e-3, Addendum B note 1).
 - **Regeneration from saved predictions** (`x1.py regen`, no fit): every finished study's aggregate table was rebuilt from the private
   saved predictions and compared with the committed table (`regen_check.csv`): same shape, max |Δ| 0.0 and 0 text mismatches for P1A,
-  P1B, A10, A9 and A11; P6 — see `regen_check.csv` (row added when the check finishes). B4 is a single deterministic stage whose
+  P1B, A10, A9, A11 and P6 (checked 07:25 UTC, 1457 rows). B4 is a single deterministic stage whose
   parity is reported in `b4_parity.json`; it was not separately regenerated.
 - **Statistics.** Paired grouped bootstrap, 10,000 draws, seed 20261215, shared draws across arms; Bonferroni-adjusted intervals for
   the frozen families.

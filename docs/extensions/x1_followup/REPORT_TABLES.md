@@ -1,4 +1,4 @@
-# X1 — generated tables (from committed aggregates; 2026-12-20 06:53 UTC)
+# X1 — generated tables (from committed aggregates; 2026-12-20 07:25 UTC)
 
 All rows exploratory (x). Adjusted CI = the family's Bonferroni interval.
 ## P1A — A3 / A4 attribution (worst-position reversed square AUROC)
@@ -158,3 +158,4 @@ All rows exploratory (x). Adjusted CI = the family's Bonferroni interval.
 | a10 | a10_masks.csv | True | 0.0 | 0 | 2026-12-20 01:16 |
 | a9 | a9_real_artifact.csv | True | 0.0 | 0 | 2026-12-20 01:16 |
 | a11 | a11_overlap.csv | True | 0.0 | 0 | 2026-12-20 01:16 |
+| p6 | p6_cross_encoder_full.csv | True | 0.0 | 0 | 2026-12-20 07:25 |

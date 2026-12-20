@@ -39,3 +39,4 @@
 - 2026-12-20 06:43 UTC — X1-P6 scored (x): cells [('bcn', 'dfz'), ('bcn', 'dino'), ('bcn', 'dl'), ('bcn', 'r34'), ('pad', 'dfz'), ('pad', 'dino'), ('pad', 'r34')]; 1457 rows (p6_cross_encoder_full.csv, p6_cross_encoder.csv, p6_cross_encoder.png).
 - 2026-12-20 06:51 UTC — X1-B4 scored (x): 54 rows (b4_results.csv, b4_parity.json).
 - 2026-12-20 06:56 UTC — Final X1 report: REPORT.md (registry, reproducibility, results, cross-dataset summary, negative findings, claims, limitations, cost) and REPORT_TABLES.md regenerated with P6 and B4 sections from committed aggregates. P6 regeneration from saved predictions running (own lock, CPU). Spend US$21.15; no further experiment is planned.
+- 2026-12-20 07:26 UTC — P6 regeneration from saved predictions: p6_cross_encoder_full.csv identical (1457 rows, max |Δ| 0.0, 0 text mismatches); all six regenerated X1 tables match. REPORT.md reproducibility line updated. Spend US$21.24.
