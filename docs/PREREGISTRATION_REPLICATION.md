@@ -2184,3 +2184,8 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
   "superseded"; same consistency check on the CBDebug location rerun before it is scored (`docs/PREREGISTRATION_VF.md`, Amendment 16).
 - **A73 amendment 17 (2026-12-17, author):** extension studies A7 / PAD-B2 / A8 adopted; their protocol, committed under
   docs/extensions/a7_a8_pad/ before any real-data fit, is the registration of record; rows marked "*"; official model and verdicts unchanged.
+
+**A74 (2026-12-21; author's go-ahead; before any location render, fit or score on either dataset).**
+`docs/extensions/loc_confirm_20261222/PROTOCOL.md` (LOC-CONF-20261222-v1): the masked classifier's training-position × test-position
+interaction, first seen on BCN20000 and PAD-UFES-20, tested as a fixed hypothesis on HIBA and MSKCC. Patient-separated 5-fold splits; k = 2;
+97.5 % intervals; T4's smaller loss is a gatekept secondary. Clean images of both datasets were scored in A73 Step 3; no mark was ever drawn on them.
