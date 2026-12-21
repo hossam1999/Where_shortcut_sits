@@ -1,0 +1,66 @@
+{
+ "n_unique_images": 897,
+ "n_appearances": 2809,
+ "rows": [
+  {
+   "kind": "intersection-only AUROC",
+   "method": "CBDebug",
+   "test": "clean",
+   "auroc": 0.4980545723371256,
+   "lo95": 0.46090738912829293,
+   "hi95": 0.5352381744295691,
+   "delta": NaN,
+   "n_usable": NaN
+  },
+  {
+   "kind": "intersection-only AUROC",
+   "method": "CBDebug",
+   "test": "reversed",
+   "auroc": 0.3524219305628113,
+   "lo95": 0.3239266119892828,
+   "hi95": 0.37837773290779164,
+   "delta": NaN,
+   "n_usable": NaN
+  },
+  {
+   "kind": "intersection-only AUROC",
+   "method": "T4",
+   "test": "clean",
+   "auroc": 0.6863482953833496,
+   "lo95": 0.6407872722221385,
+   "hi95": 0.7306815490889975,
+   "delta": NaN,
+   "n_usable": NaN
+  },
+  {
+   "kind": "intersection-only paired difference vs reproduced CBDebug",
+   "method": "T4",
+   "test": "clean",
+   "auroc": NaN,
+   "lo95": 0.14071566436640146,
+   "hi95": 0.23608177396312938,
+   "delta": 0.18829372304622405,
+   "n_usable": 10000.0
+  },
+  {
+   "kind": "intersection-only AUROC",
+   "method": "T4",
+   "test": "reversed",
+   "auroc": 0.6808674131152803,
+   "lo95": 0.6346922669407696,
+   "hi95": 0.724943060338917,
+   "delta": NaN,
+   "n_usable": NaN
+  },
+  {
+   "kind": "intersection-only paired difference vs reproduced CBDebug",
+   "method": "T4",
+   "test": "reversed",
+   "auroc": NaN,
+   "lo95": 0.27970354770288713,
+   "hi95": 0.3769007322609181,
+   "delta": 0.328445482552469,
+   "n_usable": 10000.0
+  }
+ ]
+}

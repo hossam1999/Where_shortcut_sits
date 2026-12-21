@@ -1,0 +1,329 @@
+{
+ "utc": "2026-12-21 00:30:32",
+ "boundary": {
+  "q_eq_0.5_counts_positive": true,
+  "q_just_below_0.5_negative": true
+ },
+ "class_order_equals_ground_truth": true,
+ "oof": {
+  "n_lesions": 5240,
+  "unique": true,
+  "equals_training_lesions": true,
+  "labels_match_ground_truth": true,
+  "two_images_per_lesion": true,
+  "fold_of_each_lesion_matches": true,
+  "image_level_oof_saved": false,
+  "averaging": "lesion_probs: mean of the two image probability vectors (asserts exactly 2 images); verified by code, image-level OOF not stored",
+  "P_rows_sum_to_1": 4.440892098500626e-16
+ },
+ "score": {
+  "independent_pooled_macro_f1": 0.5254972913891754,
+  "old_scorer_pooled": 0.5254972913891754,
+  "abs_diff": 0.0,
+  "zero_division_classes": [],
+  "positives_per_row": [
+   1
+  ],
+  "values_exactly_0.5": 880,
+  "mean_of_fold_macro_f1": 0.517923574178876,
+  "per_fold": [
+   0.5060765656976345,
+   0.5567030012891548,
+   0.4790041885822342,
+   0.5344163498535246,
+   0.5134177654718324
+  ]
+ },
+ "per_class": [
+  {
+   "class": "AKIEC",
+   "support": 303,
+   "predicted": 211,
+   "precision": 0.6255924170616114,
+   "recall": 0.43564356435643564,
+   "f1": 0.5136186770428015
+  },
+  {
+   "class": "BCC",
+   "support": 2522,
+   "predicted": 2959,
+   "precision": 0.8178438661710037,
+   "recall": 0.9595559080095163,
+   "f1": 0.883050538222952
+  },
+  {
+   "class": "BEN_OTH",
+   "support": 44,
+   "predicted": 13,
+   "precision": 0.46153846153846156,
+   "recall": 0.13636363636363635,
+   "f1": 0.21052631578947367
+  },
+  {
+   "class": "BKL",
+   "support": 544,
+   "predicted": 354,
+   "precision": 0.6440677966101694,
+   "recall": 0.41911764705882354,
+   "f1": 0.5077951002227171
+  },
+  {
+   "class": "DF",
+   "support": 52,
+   "predicted": 33,
+   "precision": 0.8484848484848485,
+   "recall": 0.5384615384615384,
+   "f1": 0.6588235294117647
+  },
+  {
+   "class": "INF",
+   "support": 50,
+   "predicted": 16,
+   "precision": 0.4375,
+   "recall": 0.14,
+   "f1": 0.21212121212121213
+  },
+  {
+   "class": "MAL_OTH",
+   "support": 9,
+   "predicted": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "class": "MEL",
+   "support": 450,
+   "predicted": 394,
+   "precision": 0.6776649746192893,
+   "recall": 0.5933333333333334,
+   "f1": 0.6327014218009479
+  },
+  {
+   "class": "NV",
+   "support": 746,
+   "predicted": 810,
+   "precision": 0.7617283950617284,
+   "recall": 0.8270777479892761,
+   "f1": 0.7930591259640103
+  },
+  {
+   "class": "SCCKA",
+   "support": 473,
+   "predicted": 421,
+   "precision": 0.7268408551068883,
+   "recall": 0.6469344608879493,
+   "f1": 0.6845637583892618
+  },
+  {
+   "class": "VASC",
+   "support": 47,
+   "predicted": 29,
+   "precision": 0.896551724137931,
+   "recall": 0.5531914893617021,
+   "f1": 0.6842105263157895
+  }
+ ],
+ "mal_oth_9": {
+  "n": 9,
+  "predicted_as": {
+   "BCC": "8",
+   "BKL": "1"
+  },
+  "max_p_mal_oth": 0.00943974269765745,
+  "rank_of_mal_oth_prob": [
+   8,
+   7,
+   7,
+   10,
+   10,
+   7,
+   10,
+   10,
+   7
+  ]
+ },
+ "csv": {
+  "sha_original": "82d97fc2dcd0d9aef572a1cc87cec882820175d9ef0df759563e1a5f7dd5377d",
+  "sha_lesion_id_copy": "806f3377d064f8fd1860b3ed8c1c52191afe84a7c8bdcf1f0b3e7c780aeeda61",
+  "hashes_recorded_in_run_log": [
+   "82d97fc2dcd0d9aef572a1cc87cec882820175d9ef0df759563e1a5f7dd5377d",
+   "82d97fc2dcd0d9aef572a1cc87cec882820175d9ef0df759563e1a5f7dd5377d",
+   "806f3377d064f8fd1860b3ed8c1c52191afe84a7c8bdcf1f0b3e7c780aeeda61"
+  ],
+  "both_hashes_recorded": true,
+  "header_original": [
+   "lesion",
+   "AKIEC"
+  ],
+  "header_copy": [
+   "lesion_id",
+   "AKIEC"
+  ],
+  "rows": [
+   479,
+   479
+  ],
+  "ids_unique": true,
+  "ids_equal_test_metadata": true,
+  "n_expected_ids": 479,
+  "numeric_equal_by_id_and_class": true,
+  "class_columns_order": true,
+  "finite_in_0_1": true,
+  "positives_per_row": [
+   1
+  ],
+  "non_argmax_max": 0.474646,
+  "uploaded_copy_identity": "not verifiable locally: the author uploaded from their device; the lesion_id copy is the file sent to them",
+  "csv_equals_encoded_saved_test_probs_6dp": true
+ },
+ "frequencies": {
+  "train_lesion_share": {
+   "AKIEC": 0.0578,
+   "BCC": 0.4813,
+   "BEN_OTH": 0.0084,
+   "BKL": 0.1038,
+   "DF": 0.0099,
+   "INF": 0.0095,
+   "MAL_OTH": 0.0017,
+   "MEL": 0.0859,
+   "NV": 0.1424,
+   "SCCKA": 0.0903,
+   "VASC": 0.009
+  },
+  "oof_predicted_share": {
+   "AKIEC": 0.0403,
+   "BCC": 0.5647,
+   "BEN_OTH": 0.0025,
+   "BKL": 0.0676,
+   "DF": 0.0063,
+   "INF": 0.0031,
+   "MAL_OTH": 0.0,
+   "MEL": 0.0752,
+   "NV": 0.1546,
+   "SCCKA": 0.0803,
+   "VASC": 0.0055
+  },
+  "blind_predicted_share": {
+   "AKIEC": 0.0772,
+   "BCC": 0.3549,
+   "BEN_OTH": 0.0021,
+   "BKL": 0.1378,
+   "DF": 0.0042,
+   "INF": 0.0042,
+   "MAL_OTH": 0.0,
+   "MEL": 0.0668,
+   "NV": 0.1127,
+   "SCCKA": 0.2296,
+   "VASC": 0.0104
+  }
+ },
+ "metadata_shift": {
+  "image_type": {
+   "train": {
+    "clinical: close-up": 0.5,
+    "dermoscopic": 0.5
+   },
+   "blind": {
+    "clinical: close-up": 0.5,
+    "dermoscopic": 0.5
+   }
+  },
+  "sex": {
+   "train": {
+    "male": 0.602,
+    "female": 0.398
+   },
+   "blind": {
+    "male": 0.622,
+    "female": 0.378
+   }
+  },
+  "skin_tone_class": {
+   "train": {
+    "3": 0.606,
+    "4": 0.203,
+    "2": 0.097,
+    "5": 0.073,
+    "1": 0.02,
+    "0": 0.001
+   },
+   "blind": {
+    "3": 0.562,
+    "4": 0.236,
+    "5": 0.094,
+    "2": 0.069,
+    "1": 0.04
+   }
+  },
+  "site": {
+   "train": {
+    "trunk": 0.37,
+    "head_neck_face": 0.286,
+    "lower_extremity": 0.196,
+    "upper_extremity": 0.128,
+    "hand": 0.014,
+    "foot": 0.004,
+    "genital": 0.002
+   },
+   "blind": {
+    "head_neck_face": 0.309,
+    "trunk": 0.281,
+    "lower_extremity": 0.224,
+    "upper_extremity": 0.133,
+    "hand": 0.047,
+    "genital": 0.004,
+    "foot": 0.002
+   }
+  },
+  "age_mean": {
+   "train": 61.35536398467433,
+   "blind": 62.160751565762006
+  },
+  "monet_mean": {
+   "MONET_ulceration_crust": {
+    "train": 0.3601699887095313,
+    "blind": 0.4270414994153008
+   },
+   "MONET_hair": {
+    "train": 0.28169741507413804,
+    "blind": 0.26944168916301964
+   },
+   "MONET_vasculature_vessels": {
+    "train": 0.12077291981859596,
+    "blind": 0.10573027307295785
+   },
+   "MONET_erythema": {
+    "train": 0.3556530448834261,
+    "blind": 0.3594839933426552
+   },
+   "MONET_pigmented": {
+    "train": 0.31263726721316765,
+    "blind": 0.26697286956536337
+   },
+   "MONET_gel_water_drop_fluid_dermoscopy_liquid": {
+    "train": 0.24401788966366544,
+    "blind": 0.2598436826867348
+   },
+   "MONET_skin_markings_pen_ink_purple_pen": {
+    "train": 0.23944127681606325,
+    "blind": 0.2042730427226554
+   }
+  },
+  "feasible_disc_share_train_images": 0.9497137404580153
+ },
+ "p2_audit": {
+  "exact_duplicate_images_among_labelled": 0,
+  "cross_fold_duplicate_groups": 0,
+  "patient_identifier_available": false,
+  "supplement_columns": [
+   "isic_id",
+   "diagnosis_full",
+   "diagnosis_confirm_type",
+   "invasion_thickness_interval"
+  ],
+  "prior_isic_ids_in_supplement": "none (supplement has the image's own isic_id, diagnosis, confirmation, invasion)",
+  "patient_independence": "not claimable: no patient field",
+  "encoder_pretraining_overlap": "unknown"
+ }
+}

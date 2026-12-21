@@ -1,0 +1,193 @@
+{
+ "counts_match_audit": {
+  "exact": {
+   "pairs": [
+    47,
+    47
+   ],
+   "different_lesion": [
+    10,
+    10
+   ]
+  },
+  "phash_le2": {
+   "pairs": [
+    291,
+    291
+   ],
+   "different_lesion": [
+    99,
+    99
+   ]
+  },
+  "cos_ge_0.99": {
+   "pairs": [
+    3133,
+    3133
+   ],
+   "different_lesion": [
+    23,
+    23
+   ]
+  }
+ },
+ "by_split": {
+  "rs0": {
+   "exact": {
+    "cross_pairs_diff_lesion": 3,
+    "test_involved_pairs": 3,
+    "test_images_involved": 3,
+    "test_lesion_groups": 1,
+    "train_val_pairs_diff_lesion": 0
+   },
+   "phash_le2": {
+    "cross_pairs_diff_lesion": 31,
+    "test_involved_pairs": 19,
+    "test_images_involved": 14,
+    "test_lesion_groups": 10,
+    "train_val_pairs_diff_lesion": 12
+   },
+   "cos_ge_0.99": {
+    "cross_pairs_diff_lesion": 8,
+    "test_involved_pairs": 5,
+    "test_images_involved": 4,
+    "test_lesion_groups": 2,
+    "train_val_pairs_diff_lesion": 3
+   },
+   "n_test_images": 1241,
+   "n_test_lesions": 357
+  },
+  "rs1": {
+   "exact": {
+    "cross_pairs_diff_lesion": 0,
+    "test_involved_pairs": 0,
+    "test_images_involved": 0,
+    "test_lesion_groups": 0,
+    "train_val_pairs_diff_lesion": 0
+   },
+   "phash_le2": {
+    "cross_pairs_diff_lesion": 29,
+    "test_involved_pairs": 14,
+    "test_images_involved": 11,
+    "test_lesion_groups": 11,
+    "train_val_pairs_diff_lesion": 15
+   },
+   "cos_ge_0.99": {
+    "cross_pairs_diff_lesion": 8,
+    "test_involved_pairs": 3,
+    "test_images_involved": 3,
+    "test_lesion_groups": 2,
+    "train_val_pairs_diff_lesion": 5
+   },
+   "n_test_images": 1241,
+   "n_test_lesions": 357
+  },
+  "rs2": {
+   "exact": {
+    "cross_pairs_diff_lesion": 0,
+    "test_involved_pairs": 0,
+    "test_images_involved": 0,
+    "test_lesion_groups": 0,
+    "train_val_pairs_diff_lesion": 0
+   },
+   "phash_le2": {
+    "cross_pairs_diff_lesion": 32,
+    "test_involved_pairs": 18,
+    "test_images_involved": 13,
+    "test_lesion_groups": 12,
+    "train_val_pairs_diff_lesion": 14
+   },
+   "cos_ge_0.99": {
+    "cross_pairs_diff_lesion": 5,
+    "test_involved_pairs": 5,
+    "test_images_involved": 5,
+    "test_lesion_groups": 4,
+    "train_val_pairs_diff_lesion": 0
+   },
+   "n_test_images": 1242,
+   "n_test_lesions": 357
+  },
+  "rs3": {
+   "exact": {
+    "cross_pairs_diff_lesion": 7,
+    "test_involved_pairs": 0,
+    "test_images_involved": 0,
+    "test_lesion_groups": 0,
+    "train_val_pairs_diff_lesion": 7
+   },
+   "phash_le2": {
+    "cross_pairs_diff_lesion": 39,
+    "test_involved_pairs": 15,
+    "test_images_involved": 9,
+    "test_lesion_groups": 9,
+    "train_val_pairs_diff_lesion": 24
+   },
+   "cos_ge_0.99": {
+    "cross_pairs_diff_lesion": 10,
+    "test_involved_pairs": 3,
+    "test_images_involved": 2,
+    "test_lesion_groups": 2,
+    "train_val_pairs_diff_lesion": 7
+   },
+   "n_test_images": 1242,
+   "n_test_lesions": 358
+  },
+  "rs4": {
+   "exact": {
+    "cross_pairs_diff_lesion": 7,
+    "test_involved_pairs": 7,
+    "test_images_involved": 7,
+    "test_lesion_groups": 2,
+    "train_val_pairs_diff_lesion": 0
+   },
+   "phash_le2": {
+    "cross_pairs_diff_lesion": 40,
+    "test_involved_pairs": 27,
+    "test_images_involved": 17,
+    "test_lesion_groups": 11,
+    "train_val_pairs_diff_lesion": 13
+   },
+   "cos_ge_0.99": {
+    "cross_pairs_diff_lesion": 7,
+    "test_involved_pairs": 7,
+    "test_images_involved": 7,
+    "test_lesion_groups": 2,
+    "train_val_pairs_diff_lesion": 0
+   },
+   "n_test_images": 1241,
+   "n_test_lesions": 357
+  },
+  "released": {
+   "exact": {
+    "cross_pairs_diff_lesion": 4,
+    "test_involved_pairs": 2,
+    "test_images_involved": 2,
+    "test_lesion_groups": 2,
+    "train_val_pairs_diff_lesion": 2
+   },
+   "phash_le2": {
+    "cross_pairs_diff_lesion": 35,
+    "test_involved_pairs": 18,
+    "test_images_involved": 12,
+    "test_lesion_groups": 12,
+    "train_val_pairs_diff_lesion": 17
+   },
+   "cos_ge_0.99": {
+    "cross_pairs_diff_lesion": 6,
+    "test_involved_pairs": 4,
+    "test_images_involved": 4,
+    "test_lesion_groups": 4,
+    "train_val_pairs_diff_lesion": 2
+   },
+   "n_test_images": 1242,
+   "n_test_lesions": 1013
+  }
+ },
+ "reported_exact_test_involved_rs0_rs4": [
+  3,
+  0,
+  0,
+  0,
+  7
+ ]
+}

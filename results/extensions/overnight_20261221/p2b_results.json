@@ -1,0 +1,996 @@
+{
+ "n_lesions": 1048,
+ "n_folds": 1,
+ "support": {
+  "AKIEC": 61,
+  "BCC": 505,
+  "BEN_OTH": 9,
+  "BKL": 108,
+  "DF": 10,
+  "INF": 10,
+  "MAL_OTH": 1,
+  "MEL": 90,
+  "NV": 150,
+  "SCCKA": 94,
+  "VASC": 10
+ },
+ "points": {
+  "T4-Z adapted": {
+   "macro_f1": 0.4933233154192316,
+   "bacc": 0.4578245278312275,
+   "f1_AKIEC": 0.5346534653465347,
+   "f1_BCC": 0.8787061994609164,
+   "f1_BEN_OTH": 0.0,
+   "f1_BKL": 0.46987951807228917,
+   "f1_DF": 0.7368421052631579,
+   "f1_INF": 0.16666666666666666,
+   "f1_MAL_OTH": 0.0,
+   "f1_MEL": 0.6046511627906976,
+   "f1_NV": 0.8051948051948052,
+   "f1_SCCKA": 0.6966292134831461,
+   "f1_VASC": 0.5333333333333333,
+   "recall_AKIEC": 0.4426229508196721,
+   "recall_BCC": 0.9683168316831683,
+   "recall_BEN_OTH": 0.0,
+   "recall_BKL": 0.3611111111111111,
+   "recall_DF": 0.7,
+   "recall_INF": 0.1,
+   "recall_MAL_OTH": 0.0,
+   "recall_MEL": 0.5777777777777777,
+   "recall_NV": 0.8266666666666667,
+   "recall_SCCKA": 0.6595744680851063,
+   "recall_VASC": 0.4,
+   "n_classes_present": 11.0
+  },
+  "WZ adapted": {
+   "macro_f1": 0.5079421433339815,
+   "bacc": 0.46717494432852197,
+   "f1_AKIEC": 0.5252525252525253,
+   "f1_BCC": 0.881508078994614,
+   "f1_BEN_OTH": 0.16666666666666666,
+   "f1_BKL": 0.44047619047619047,
+   "f1_DF": 0.7368421052631579,
+   "f1_INF": 0.16666666666666666,
+   "f1_MAL_OTH": 0.0,
+   "f1_MEL": 0.6395348837209303,
+   "f1_NV": 0.8078175895765473,
+   "f1_SCCKA": 0.6892655367231638,
+   "f1_VASC": 0.5333333333333333,
+   "recall_AKIEC": 0.4262295081967213,
+   "recall_BCC": 0.9722772277227723,
+   "recall_BEN_OTH": 0.1111111111111111,
+   "recall_BKL": 0.3425925925925926,
+   "recall_DF": 0.7,
+   "recall_INF": 0.1,
+   "recall_MAL_OTH": 0.0,
+   "recall_MEL": 0.6111111111111112,
+   "recall_NV": 0.8266666666666667,
+   "recall_SCCKA": 0.648936170212766,
+   "recall_VASC": 0.4,
+   "n_classes_present": 11.0
+  },
+  "T4-Z frozen": {
+   "macro_f1": 0.5060765656976345,
+   "bacc": 0.46681828454906876,
+   "f1_AKIEC": 0.52,
+   "f1_BCC": 0.8776978417266187,
+   "f1_BEN_OTH": 0.0,
+   "f1_BKL": 0.4727272727272727,
+   "f1_DF": 0.7368421052631579,
+   "f1_INF": 0.3076923076923077,
+   "f1_MAL_OTH": 0.0,
+   "f1_MEL": 0.6081871345029239,
+   "f1_NV": 0.8064516129032258,
+   "f1_SCCKA": 0.7039106145251397,
+   "f1_VASC": 0.5333333333333333,
+   "recall_AKIEC": 0.4262295081967213,
+   "recall_BCC": 0.9663366336633663,
+   "recall_BEN_OTH": 0.0,
+   "recall_BKL": 0.3611111111111111,
+   "recall_DF": 0.7,
+   "recall_INF": 0.2,
+   "recall_MAL_OTH": 0.0,
+   "recall_MEL": 0.5777777777777777,
+   "recall_NV": 0.8333333333333334,
+   "recall_SCCKA": 0.6702127659574468,
+   "recall_VASC": 0.4,
+   "n_classes_present": 11.0
+  },
+  "WZ frozen": {
+   "macro_f1": 0.5225679830900115,
+   "bacc": 0.4769869468053654,
+   "f1_AKIEC": 0.5252525252525253,
+   "f1_BCC": 0.8819320214669052,
+   "f1_BEN_OTH": 0.16666666666666666,
+   "f1_BKL": 0.4539877300613497,
+   "f1_DF": 0.7368421052631579,
+   "f1_INF": 0.3076923076923077,
+   "f1_MAL_OTH": 0.0,
+   "f1_MEL": 0.6432748538011696,
+   "f1_NV": 0.7987012987012987,
+   "f1_SCCKA": 0.7005649717514124,
+   "f1_VASC": 0.5333333333333333,
+   "recall_AKIEC": 0.4262295081967213,
+   "recall_BCC": 0.9762376237623762,
+   "recall_BEN_OTH": 0.1111111111111111,
+   "recall_BKL": 0.3425925925925926,
+   "recall_DF": 0.7,
+   "recall_INF": 0.2,
+   "recall_MAL_OTH": 0.0,
+   "recall_MEL": 0.6111111111111112,
+   "recall_NV": 0.82,
+   "recall_SCCKA": 0.6595744680851063,
+   "recall_VASC": 0.4,
+   "n_classes_present": 11.0
+  },
+  "direct adapted head (8 clean views)": {
+   "macro_f1": 0.4678556779326858,
+   "bacc": 0.4184558910489351,
+   "f1_AKIEC": 0.42424242424242425,
+   "f1_BCC": 0.8626760563380281,
+   "f1_BEN_OTH": 0.18181818181818182,
+   "f1_BKL": 0.4065934065934066,
+   "f1_DF": 0.5333333333333333,
+   "f1_INF": 0.15384615384615385,
+   "f1_MAL_OTH": 0.0,
+   "f1_MEL": 0.4925373134328358,
+   "f1_NV": 0.7988165680473372,
+   "f1_SCCKA": 0.5866666666666667,
+   "f1_VASC": 0.7058823529411765,
+   "recall_AKIEC": 0.3442622950819672,
+   "recall_BCC": 0.9702970297029703,
+   "recall_BEN_OTH": 0.1111111111111111,
+   "recall_BKL": 0.3425925925925926,
+   "recall_DF": 0.4,
+   "recall_INF": 0.1,
+   "recall_MAL_OTH": 0.0,
+   "recall_MEL": 0.36666666666666664,
+   "recall_NV": 0.9,
+   "recall_SCCKA": 0.46808510638297873,
+   "recall_VASC": 0.6,
+   "n_classes_present": 11.0
+  }
+ },
+ "arm_ci95": {
+  "T4-Z adapted": {
+   "macro_f1": [
+    0.4368516211013804,
+    0.5383220696077762
+   ],
+   "bacc": [
+    0.41557705925909305,
+    0.5433873370030475
+   ]
+  },
+  "WZ adapted": {
+   "macro_f1": [
+    0.4450290213964423,
+    0.5609785739991077
+   ],
+   "bacc": [
+    0.42109353708328606,
+    0.5581823410768497
+   ]
+  },
+  "T4-Z frozen": {
+   "macro_f1": [
+    0.44658486871780717,
+    0.552696108854069
+   ],
+   "bacc": [
+    0.42218371065976557,
+    0.5550224653897845
+   ]
+  },
+  "WZ frozen": {
+   "macro_f1": [
+    0.45668439499255364,
+    0.5767504189776116
+   ],
+   "bacc": [
+    0.4291817773902812,
+    0.5702166663180236
+   ]
+  },
+  "direct adapted head (8 clean views)": {
+   "macro_f1": [
+    0.40276760572413906,
+    0.5209536309636492
+   ],
+   "bacc": [
+    0.3710475793437739,
+    0.5062901291813736
+   ]
+  }
+ },
+ "contrasts": {
+  "T4-Z adapted - WZ adapted": {
+   "macro_f1": {
+    "diff": -0.014618827914749888,
+    "valid": 10000,
+    "ci95": [
+     -0.04545837161610188,
+     0.010775653147809369
+    ],
+    "p": 0.41,
+    "ci99_bonf5": [
+     -0.05608650868209122,
+     0.017013519227659653
+    ]
+   },
+   "bacc": {
+    "diff": -0.009350416497294456,
+    "valid": 10000,
+    "ci95": [
+     -0.035321987998565695,
+     0.007316275997499906
+    ],
+    "p": 0.432
+   },
+   "recall_MEL": {
+    "diff": -0.03333333333333344,
+    "valid": 10000,
+    "ci95": [
+     -0.07692307692307687,
+     0.0
+    ],
+    "p": 0.0984
+   },
+   "recall_SCCKA": {
+    "diff": 0.010638297872340385,
+    "valid": 10000,
+    "ci95": [
+     -0.023255813953488413,
+     0.04854368932038833
+    ],
+    "p": 0.794
+   }
+  },
+  "T4-Z adapted - T4-Z frozen": {
+   "macro_f1": {
+    "diff": -0.012753250278402906,
+    "valid": 10000,
+    "ci95": [
+     -0.04002006796971466,
+     0.003632307361889006
+    ],
+    "p": 0.3816,
+    "ci99_bonf5": [
+     -0.05143523966180145,
+     0.0057475302350399075
+    ]
+   },
+   "bacc": {
+    "diff": -0.00899375671784125,
+    "valid": 10000,
+    "ci95": [
+     -0.031994148219368405,
+     0.003782107255841031
+    ],
+    "p": 0.3762
+   },
+   "recall_MEL": {
+    "diff": 0.0,
+    "valid": 10000,
+    "ci95": [
+     -0.03191489361702127,
+     0.03191489361702127
+    ],
+    "p": 1.0
+   },
+   "recall_SCCKA": {
+    "diff": -0.010638297872340496,
+    "valid": 10000,
+    "ci95": [
+     -0.0357142857142857,
+     0.0
+    ],
+    "p": 0.7188
+   }
+  },
+  "WZ adapted - WZ frozen": {
+   "macro_f1": {
+    "diff": -0.014625839756030046,
+    "valid": 10000,
+    "ci95": [
+     -0.04192082298873302,
+     0.003207698272120386
+    ],
+    "p": 0.2146
+   },
+   "bacc": {
+    "diff": -0.00981200247684344,
+    "valid": 10000,
+    "ci95": [
+     -0.03303910474579492,
+     0.0045266697440128414
+    ],
+    "p": 0.305
+   },
+   "recall_MEL": {
+    "diff": 0.0,
+    "valid": 10000,
+    "ci95": [
+     -0.043490205446727256,
+     0.045055282555282496
+    ],
+    "p": 1.0
+   },
+   "recall_SCCKA": {
+    "diff": -0.010638297872340385,
+    "valid": 10000,
+    "ci95": [
+     -0.04761904761904767,
+     0.02352941176470591
+    ],
+    "p": 0.7782
+   }
+  },
+  "T4-Z frozen - WZ frozen": {
+   "macro_f1": {
+    "diff": -0.016491417392377028,
+    "valid": 10000,
+    "ci95": [
+     -0.04754840077089035,
+     0.009504014212779244
+    ],
+    "p": 0.3344
+   },
+   "bacc": {
+    "diff": -0.010168662256296646,
+    "valid": 10000,
+    "ci95": [
+     -0.036692241559670165,
+     0.006941498248796703
+    ],
+    "p": 0.385
+   },
+   "recall_MEL": {
+    "diff": -0.03333333333333344,
+    "valid": 10000,
+    "ci95": [
+     -0.08333333333333337,
+     0.01176820728291318
+    ],
+    "p": 0.253
+   },
+   "recall_SCCKA": {
+    "diff": 0.010638297872340496,
+    "valid": 10000,
+    "ci95": [
+     -0.02352941176470591,
+     0.0490196078431373
+    ],
+    "p": 0.8
+   }
+  },
+  "direct adapted head (8 clean views) - T4-Z adapted": {
+   "macro_f1": {
+    "diff": -0.02546763748654579,
+    "valid": 10000,
+    "ci95": [
+     -0.07625196195668105,
+     0.02494158330656261
+    ],
+    "p": 0.3008
+   },
+   "bacc": {
+    "diff": -0.03936863678229241,
+    "valid": 10000,
+    "ci95": [
+     -0.08740393829237234,
+     0.006880483228329864
+    ],
+    "p": 0.0948
+   },
+   "recall_MEL": {
+    "diff": -0.21111111111111108,
+    "valid": 10000,
+    "ci95": [
+     -0.3085139217231416,
+     -0.11764705882352944
+    ],
+    "p": 0.0
+   },
+   "recall_SCCKA": {
+    "diff": -0.1914893617021276,
+    "valid": 10000,
+    "ci95": [
+     -0.27586206896551724,
+     -0.11578947368421055
+    ],
+    "p": 0.0
+   }
+  }
+ },
+ "per_class": {
+  "T4-Z adapted": [
+   {
+    "class": "AKIEC",
+    "support": 61,
+    "predicted": 40,
+    "precision": 0.675,
+    "recall": 0.4426229508196721,
+    "f1": 0.5346534653465347
+   },
+   {
+    "class": "BCC",
+    "support": 505,
+    "predicted": 608,
+    "precision": 0.8042763157894737,
+    "recall": 0.9683168316831683,
+    "f1": 0.8787061994609164
+   },
+   {
+    "class": "BEN_OTH",
+    "support": 9,
+    "predicted": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "BKL",
+    "support": 108,
+    "predicted": 58,
+    "precision": 0.6724137931034483,
+    "recall": 0.3611111111111111,
+    "f1": 0.46987951807228917
+   },
+   {
+    "class": "DF",
+    "support": 10,
+    "predicted": 9,
+    "precision": 0.7777777777777778,
+    "recall": 0.7,
+    "f1": 0.7368421052631579
+   },
+   {
+    "class": "INF",
+    "support": 10,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 0.1,
+    "f1": 0.16666666666666666
+   },
+   {
+    "class": "MAL_OTH",
+    "support": 1,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "MEL",
+    "support": 90,
+    "predicted": 82,
+    "precision": 0.6341463414634146,
+    "recall": 0.5777777777777777,
+    "f1": 0.6046511627906976
+   },
+   {
+    "class": "NV",
+    "support": 150,
+    "predicted": 158,
+    "precision": 0.7848101265822784,
+    "recall": 0.8266666666666667,
+    "f1": 0.8051948051948052
+   },
+   {
+    "class": "SCCKA",
+    "support": 94,
+    "predicted": 84,
+    "precision": 0.7380952380952381,
+    "recall": 0.6595744680851063,
+    "f1": 0.6966292134831461
+   },
+   {
+    "class": "VASC",
+    "support": 10,
+    "predicted": 5,
+    "precision": 0.8,
+    "recall": 0.4,
+    "f1": 0.5333333333333333
+   }
+  ],
+  "WZ adapted": [
+   {
+    "class": "AKIEC",
+    "support": 61,
+    "predicted": 38,
+    "precision": 0.6842105263157895,
+    "recall": 0.4262295081967213,
+    "f1": 0.5252525252525253
+   },
+   {
+    "class": "BCC",
+    "support": 505,
+    "predicted": 609,
+    "precision": 0.80623973727422,
+    "recall": 0.9722772277227723,
+    "f1": 0.881508078994614
+   },
+   {
+    "class": "BEN_OTH",
+    "support": 9,
+    "predicted": 3,
+    "precision": 0.3333333333333333,
+    "recall": 0.1111111111111111,
+    "f1": 0.16666666666666666
+   },
+   {
+    "class": "BKL",
+    "support": 108,
+    "predicted": 60,
+    "precision": 0.6166666666666667,
+    "recall": 0.3425925925925926,
+    "f1": 0.44047619047619047
+   },
+   {
+    "class": "DF",
+    "support": 10,
+    "predicted": 9,
+    "precision": 0.7777777777777778,
+    "recall": 0.7,
+    "f1": 0.7368421052631579
+   },
+   {
+    "class": "INF",
+    "support": 10,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 0.1,
+    "f1": 0.16666666666666666
+   },
+   {
+    "class": "MAL_OTH",
+    "support": 1,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "MEL",
+    "support": 90,
+    "predicted": 82,
+    "precision": 0.6707317073170732,
+    "recall": 0.6111111111111112,
+    "f1": 0.6395348837209303
+   },
+   {
+    "class": "NV",
+    "support": 150,
+    "predicted": 157,
+    "precision": 0.7898089171974523,
+    "recall": 0.8266666666666667,
+    "f1": 0.8078175895765473
+   },
+   {
+    "class": "SCCKA",
+    "support": 94,
+    "predicted": 83,
+    "precision": 0.7349397590361446,
+    "recall": 0.648936170212766,
+    "f1": 0.6892655367231638
+   },
+   {
+    "class": "VASC",
+    "support": 10,
+    "predicted": 5,
+    "precision": 0.8,
+    "recall": 0.4,
+    "f1": 0.5333333333333333
+   }
+  ],
+  "T4-Z frozen": [
+   {
+    "class": "AKIEC",
+    "support": 61,
+    "predicted": 39,
+    "precision": 0.6666666666666666,
+    "recall": 0.4262295081967213,
+    "f1": 0.52
+   },
+   {
+    "class": "BCC",
+    "support": 505,
+    "predicted": 607,
+    "precision": 0.8039538714991763,
+    "recall": 0.9663366336633663,
+    "f1": 0.8776978417266187
+   },
+   {
+    "class": "BEN_OTH",
+    "support": 9,
+    "predicted": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "BKL",
+    "support": 108,
+    "predicted": 57,
+    "precision": 0.6842105263157895,
+    "recall": 0.3611111111111111,
+    "f1": 0.4727272727272727
+   },
+   {
+    "class": "DF",
+    "support": 10,
+    "predicted": 9,
+    "precision": 0.7777777777777778,
+    "recall": 0.7,
+    "f1": 0.7368421052631579
+   },
+   {
+    "class": "INF",
+    "support": 10,
+    "predicted": 3,
+    "precision": 0.6666666666666666,
+    "recall": 0.2,
+    "f1": 0.3076923076923077
+   },
+   {
+    "class": "MAL_OTH",
+    "support": 1,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "MEL",
+    "support": 90,
+    "predicted": 81,
+    "precision": 0.6419753086419753,
+    "recall": 0.5777777777777777,
+    "f1": 0.6081871345029239
+   },
+   {
+    "class": "NV",
+    "support": 150,
+    "predicted": 160,
+    "precision": 0.78125,
+    "recall": 0.8333333333333334,
+    "f1": 0.8064516129032258
+   },
+   {
+    "class": "SCCKA",
+    "support": 94,
+    "predicted": 85,
+    "precision": 0.7411764705882353,
+    "recall": 0.6702127659574468,
+    "f1": 0.7039106145251397
+   },
+   {
+    "class": "VASC",
+    "support": 10,
+    "predicted": 5,
+    "precision": 0.8,
+    "recall": 0.4,
+    "f1": 0.5333333333333333
+   }
+  ],
+  "WZ frozen": [
+   {
+    "class": "AKIEC",
+    "support": 61,
+    "predicted": 38,
+    "precision": 0.6842105263157895,
+    "recall": 0.4262295081967213,
+    "f1": 0.5252525252525253
+   },
+   {
+    "class": "BCC",
+    "support": 505,
+    "predicted": 613,
+    "precision": 0.8042414355628059,
+    "recall": 0.9762376237623762,
+    "f1": 0.8819320214669052
+   },
+   {
+    "class": "BEN_OTH",
+    "support": 9,
+    "predicted": 3,
+    "precision": 0.3333333333333333,
+    "recall": 0.1111111111111111,
+    "f1": 0.16666666666666666
+   },
+   {
+    "class": "BKL",
+    "support": 108,
+    "predicted": 55,
+    "precision": 0.6727272727272727,
+    "recall": 0.3425925925925926,
+    "f1": 0.4539877300613497
+   },
+   {
+    "class": "DF",
+    "support": 10,
+    "predicted": 9,
+    "precision": 0.7777777777777778,
+    "recall": 0.7,
+    "f1": 0.7368421052631579
+   },
+   {
+    "class": "INF",
+    "support": 10,
+    "predicted": 3,
+    "precision": 0.6666666666666666,
+    "recall": 0.2,
+    "f1": 0.3076923076923077
+   },
+   {
+    "class": "MAL_OTH",
+    "support": 1,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "MEL",
+    "support": 90,
+    "predicted": 81,
+    "precision": 0.6790123456790124,
+    "recall": 0.6111111111111112,
+    "f1": 0.6432748538011696
+   },
+   {
+    "class": "NV",
+    "support": 150,
+    "predicted": 158,
+    "precision": 0.7784810126582279,
+    "recall": 0.82,
+    "f1": 0.7987012987012987
+   },
+   {
+    "class": "SCCKA",
+    "support": 94,
+    "predicted": 83,
+    "precision": 0.7469879518072289,
+    "recall": 0.6595744680851063,
+    "f1": 0.7005649717514124
+   },
+   {
+    "class": "VASC",
+    "support": 10,
+    "predicted": 5,
+    "precision": 0.8,
+    "recall": 0.4,
+    "f1": 0.5333333333333333
+   }
+  ],
+  "direct adapted head (8 clean views)": [
+   {
+    "class": "AKIEC",
+    "support": 61,
+    "predicted": 38,
+    "precision": 0.5526315789473685,
+    "recall": 0.3442622950819672,
+    "f1": 0.42424242424242425
+   },
+   {
+    "class": "BCC",
+    "support": 505,
+    "predicted": 631,
+    "precision": 0.7765451664025357,
+    "recall": 0.9702970297029703,
+    "f1": 0.8626760563380281
+   },
+   {
+    "class": "BEN_OTH",
+    "support": 9,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 0.1111111111111111,
+    "f1": 0.18181818181818182
+   },
+   {
+    "class": "BKL",
+    "support": 108,
+    "predicted": 74,
+    "precision": 0.5,
+    "recall": 0.3425925925925926,
+    "f1": 0.4065934065934066
+   },
+   {
+    "class": "DF",
+    "support": 10,
+    "predicted": 5,
+    "precision": 0.8,
+    "recall": 0.4,
+    "f1": 0.5333333333333333
+   },
+   {
+    "class": "INF",
+    "support": 10,
+    "predicted": 3,
+    "precision": 0.3333333333333333,
+    "recall": 0.1,
+    "f1": 0.15384615384615385
+   },
+   {
+    "class": "MAL_OTH",
+    "support": 1,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "class": "MEL",
+    "support": 90,
+    "predicted": 44,
+    "precision": 0.75,
+    "recall": 0.36666666666666664,
+    "f1": 0.4925373134328358
+   },
+   {
+    "class": "NV",
+    "support": 150,
+    "predicted": 188,
+    "precision": 0.7180851063829787,
+    "recall": 0.9,
+    "f1": 0.7988165680473372
+   },
+   {
+    "class": "SCCKA",
+    "support": 94,
+    "predicted": 56,
+    "precision": 0.7857142857142857,
+    "recall": 0.46808510638297873,
+    "f1": 0.5866666666666667
+   },
+   {
+    "class": "VASC",
+    "support": 10,
+    "predicted": 7,
+    "precision": 0.8571428571428571,
+    "recall": 0.6,
+    "f1": 0.7058823529411765
+   }
+  ]
+ },
+ "zero_prediction_classes": {
+  "T4-Z adapted": [
+   "MAL_OTH"
+  ],
+  "WZ adapted": [
+   "MAL_OTH"
+  ],
+  "T4-Z frozen": [
+   "MAL_OTH"
+  ],
+  "WZ frozen": [
+   "MAL_OTH"
+  ],
+  "direct adapted head (8 clean views)": [
+   "MAL_OTH"
+  ]
+ },
+ "supported_class_macro_f1": {
+  "T4-Z adapted": 0.4933233154192316,
+  "WZ adapted": 0.5079421433339815,
+  "T4-Z frozen": 0.5060765656976345,
+  "WZ frozen": 0.5225679830900115,
+  "direct adapted head (8 clean views)": 0.4678556779326858
+ },
+ "supported_classes": [
+  "AKIEC",
+  "BCC",
+  "BEN_OTH",
+  "BKL",
+  "DF",
+  "INF",
+  "MAL_OTH",
+  "MEL",
+  "NV",
+  "SCCKA",
+  "VASC"
+ ],
+ "change_in_T4Z_benefit_after_adaptation": {
+  "diff": 0.0018725894776271401,
+  "ci95": [
+   -0.0055276187494693995,
+   0.009445530433869368
+  ],
+  "valid": 10000
+ },
+ "scope": "fold 0 feasibility pilot only (not five-fold OOF); held-out = fold-0 lesions; frozen arms recomputed on the same lesions",
+ "train": {
+  "fold": 0,
+  "trainable": [
+   [
+    "blocks.23.gamma_1",
+    1024
+   ],
+   [
+    "blocks.23.gamma_2",
+    1024
+   ],
+   [
+    "blocks.23.norm1.weight",
+    1024
+   ],
+   [
+    "blocks.23.norm1.bias",
+    1024
+   ],
+   [
+    "blocks.23.attn.q_bias",
+    1024
+   ],
+   [
+    "blocks.23.attn.v_bias",
+    1024
+   ],
+   [
+    "blocks.23.attn.qkv.weight",
+    3145728
+   ],
+   [
+    "blocks.23.attn.proj.weight",
+    1048576
+   ],
+   [
+    "blocks.23.attn.proj.bias",
+    1024
+   ],
+   [
+    "blocks.23.norm2.weight",
+    1024
+   ],
+   [
+    "blocks.23.norm2.bias",
+    1024
+   ],
+   [
+    "blocks.23.mlp.fc1.weight",
+    4194304
+   ],
+   [
+    "blocks.23.mlp.fc1.bias",
+    4096
+   ],
+   [
+    "blocks.23.mlp.fc2.weight",
+    4194304
+   ],
+   [
+    "blocks.23.mlp.fc2.bias",
+    1024
+   ],
+   [
+    "norm.weight",
+    1024
+   ],
+   [
+    "norm.bias",
+    1024
+   ]
+  ],
+  "n_trainable": 12599296,
+  "n_train_images": 8384,
+  "n_train_lesions": 4192,
+  "precision": "fp32 (V100: no bf16)",
+  "drop_path": [
+   0.10000000149011612
+  ],
+  "losses": [
+   1.1072416225917467,
+   0.9040984449950793,
+   0.8414236800816223
+  ],
+  "zero_grad_params": [],
+  "steps": 786,
+  "seconds": 318.9,
+  "peak_gb": 2.03,
+  "all_trainable_changed": true,
+  "finite": true,
+  "sealed_sha256": "7fa35beed36a15df4e6f908824041281dd780ca53ad9b9e06400d4ec7c205989"
+ }
+}

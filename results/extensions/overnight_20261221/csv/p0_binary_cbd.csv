@@ -1,0 +1,9 @@
+path,kind,estimate,ci95_lo,ci95_hi,ci975_lo,ci975_hi,ci99_bonf5_lo,ci99_bonf5_hi,ci95_of_range_lo,ci95_of_range_hi,p,valid,interval_status
+n_unique_images,point,897,,,,,,,,,,,
+n_appearances,point,2809,,,,,,,,,,,
+rows/intersection-only AUROC|CBDebug|clean,auroc,0.4980545723371256,0.46090738912829293,0.5352381744295691,,,,,,,,nan,
+rows/intersection-only AUROC|CBDebug|reversed,auroc,0.3524219305628113,0.3239266119892828,0.37837773290779164,,,,,,,,nan,
+rows/intersection-only AUROC|T4|clean,auroc,0.6863482953833496,0.6407872722221385,0.7306815490889975,,,,,,,,nan,
+rows/intersection-only paired difference vs reproduced CBDebug|T4|clean,diff,0.18829372304622405,0.14071566436640146,0.23608177396312938,,,,,,,,10000.0,
+rows/intersection-only AUROC|T4|reversed,auroc,0.6808674131152803,0.6346922669407696,0.724943060338917,,,,,,,,nan,
+rows/intersection-only paired difference vs reproduced CBDebug|T4|reversed,diff,0.328445482552469,0.27970354770288713,0.3769007322609181,,,,,,,,10000.0,

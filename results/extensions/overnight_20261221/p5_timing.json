@@ -1,0 +1,82 @@
+{
+ "device": "Tesla V100-SXM2-32GB",
+ "precision": "FP32 encoder; U-Net FP16 autocast as in its original code",
+ "batch": 1,
+ "views": 8,
+ "n_images": 96,
+ "passes": 3,
+ "orders": [
+  [
+   "T4",
+   "T4-Z cached",
+   "T4-Z live"
+  ],
+  [
+   "T4-Z live",
+   "T4-Z cached",
+   "T4"
+  ],
+  [
+   "T4",
+   "T4-Z cached",
+   "T4-Z live"
+  ]
+ ],
+ "cold_startup_s": {
+  "imports_s": 7.091195106506348,
+  "panderm_load_s": 23.32272696495056,
+  "unet_load_s": 1.639012336730957
+ },
+ "head_parity_max_abs_vs_saved": {
+  "T4-9": 0.0007962861584780434,
+  "T4-9-Z": 0.005042674045579232
+ },
+ "summary": {
+  "T4": {
+   "median_ms": 107.62756248004735,
+   "p95_ms": 109.3404782237485,
+   "throughput_img_s": 9.293277524084989,
+   "peak_gpu_gb": 1.3088784217834473,
+   "median_load_preprocess_ms": 18.709030700847507,
+   "median_encoder_whole_ms": 88.55421049520373,
+   "median_head_ms": 0.410810811445117
+  },
+  "T4-Z cached": {
+   "median_ms": 331.45495201461017,
+   "p95_ms": 387.18114476650953,
+   "throughput_img_s": 2.979372366788322,
+   "peak_gpu_gb": 1.3088784217834473,
+   "median_load_preprocess_ms": 19.067768938839436,
+   "median_encoder_whole_ms": 86.84092201292515,
+   "median_head_ms": 0.5383843090385199,
+   "median_mask_lookup_ms": 0.5520337726920843,
+   "median_crop_preprocess_ms": 45.8331941626966,
+   "median_encoder_zoom_ms": 184.49003319256008
+  },
+  "T4-Z live": {
+   "median_ms": 372.7374030277133,
+   "p95_ms": 421.1263566277921,
+   "throughput_img_s": 2.6702750360386847,
+   "peak_gpu_gb": 1.3332915306091309,
+   "median_load_preprocess_ms": 18.909326987341046,
+   "median_encoder_whole_ms": 86.72463009133935,
+   "median_head_ms": 0.5386064294725657,
+   "median_crop_preprocess_ms": 50.96356454305351,
+   "median_encoder_zoom_ms": 183.71831602416933,
+   "median_segmentation_ms": 35.774152958765626
+  }
+ },
+ "paired_overhead": {
+  "T4-Z cached - T4": {
+   "median_ms": 223.17479318007827,
+   "p95_ms": 278.94283309578896,
+   "ratio_median": 3.088907745605775
+  },
+  "T4-Z live - T4": {
+   "median_ms": 264.83485847711563,
+   "p95_ms": 312.7943660132587,
+   "ratio_median": 3.4634591406211843
+  }
+ },
+ "note": "isolated run (no other GPU job); image decode from local disk included in load_preprocess; one-time weight loads reported separately for both arms"
+}

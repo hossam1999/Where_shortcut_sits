@@ -1,0 +1,77 @@
+{
+ "crossed_lesion_x_donor": {
+  "T4 - T2 worst-position AUROC, hair": {
+   "diff": 0.011293022746988512,
+   "valid": 10000,
+   "ci95": [
+    0.004779187142865219,
+    0.018020227398662804
+   ],
+   "p": 0.001
+  },
+  "T4 - T2 worst-position AUROC, neutral": {
+   "diff": 0.00562964142115574,
+   "valid": 10000,
+   "ci95": [
+    -0.0007535546625878907,
+    0.011962381684651474
+   ],
+   "p": 0.083
+  },
+  "hair gain minus neutral gain": {
+   "diff": 0.0056633813258327725,
+   "valid": 10000,
+   "ci95": [
+    0.003687352008983691,
+    0.007820163406880517
+   ],
+   "p": 0.0
+  }
+ },
+ "lesion_only (original type)": {
+  "T4 - T2 worst-position AUROC, hair": {
+   "diff": 0.011293022746988512,
+   "valid": 10000,
+   "ci95": [
+    0.005493718976314024,
+    0.01734663400103277
+   ],
+   "p": 0.0
+  },
+  "T4 - T2 worst-position AUROC, neutral": {
+   "diff": 0.00562964142115574,
+   "valid": 10000,
+   "ci95": [
+    -1.8806043615487933e-05,
+    0.011326237108580262
+   ],
+   "p": 0.0514
+  },
+  "hair gain minus neutral gain": {
+   "diff": 0.0056633813258327725,
+   "valid": 10000,
+   "ci95": [
+    0.0044065597059700645,
+    0.007151071259564779
+   ],
+   "p": 0.0
+  }
+ },
+ "points": {
+  "T2|hair": 0.8574466392089143,
+  "T2|neut": 0.8691693553403107,
+  "T2|disc": 0.8747548547144948,
+  "T4|hair": 0.8687396619559028,
+  "T4|neut": 0.8747989967614664,
+  "T4|disc": 0.8811566124400066
+ },
+ "clusters": {
+  "unique_recipient_lesions": 1778,
+  "marked_rows": 4392,
+  "unique_donors": 389,
+  "recipients_per_donor_mean": 11.290488431876607,
+  "recipients_per_donor_max": 22,
+  "kish_effective_donors": 358.75732777860435,
+  "note": "donor images are not independent patients; each donor shares one weight across recipients, positions and splits"
+ }
+}
