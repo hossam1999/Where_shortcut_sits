@@ -1,0 +1,43 @@
+{
+ "splits": [
+  {
+   "split": "rs0",
+   "n": 1206,
+   "n_marked": 898,
+   "n_lesions": 356
+  },
+  {
+   "split": "rs1",
+   "n": 1210,
+   "n_marked": 883,
+   "n_lesions": 354
+  },
+  {
+   "split": "rs2",
+   "n": 1206,
+   "n_marked": 874,
+   "n_lesions": 355
+  },
+  {
+   "split": "rs3",
+   "n": 1226,
+   "n_marked": 879,
+   "n_lesions": 358
+  },
+  {
+   "split": "rs4",
+   "n": 1202,
+   "n_marked": 858,
+   "n_lesions": 355
+  }
+ ],
+ "recomputed_wf1": {
+  "T4-9-Z|clean": 0.675765242618152,
+  "T4-9-Z|inside": 0.6713864843050196,
+  "T4-9-Z|outside": 0.674164755970904,
+  "WZ|clean": 0.6752247248399611,
+  "WZ|inside": 0.6443413368614147,
+  "WZ|outside": 0.660051978290009
+ },
+ "published_match": "exact (float equality)"
+}

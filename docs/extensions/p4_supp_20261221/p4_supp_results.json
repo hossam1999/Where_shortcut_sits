@@ -1,0 +1,266 @@
+{
+ "status": "POST HOC, EXPLORATORY (supplementary to P4; no confirmatory claim)",
+ "rows": {
+  "T4-9-Z": {
+   "clean": 0.675765242618152,
+   "inside": 0.6713864843050196,
+   "outside": 0.674164755970904,
+   "worst": 0.6713864843050196,
+   "degradation": 0.0043787583131323915,
+   "worst_position": "inside"
+  },
+  "WZ": {
+   "clean": 0.6752247248399611,
+   "inside": 0.6443413368614147,
+   "outside": 0.660051978290009,
+   "worst": 0.6443413368614147,
+   "degradation": 0.030883387978546395,
+   "worst_position": "inside"
+  }
+ },
+ "main": {
+  "endpoint": "reduction in worst-position weighted-F1 degradation, Drop(WZ) - Drop(T4-9-Z)",
+  "point": 0.026504629665414003,
+  "usable_draws": 10000,
+  "tail_le0": 58,
+  "tail_ge0": 9942,
+  "ci95": [
+   0.004832250157597812,
+   0.04915505633513436
+  ],
+  "excludes_zero_95": true,
+  "relative_reduction_pct_descriptive": 85.82163875228274,
+  "split_estimates": [
+   {
+    "split": "rs0",
+    "drop_T4-9-Z": 0.004966072090163531,
+    "drop_WZ": 0.04078760604700982,
+    "reduction": 0.035821533956846285
+   },
+   {
+    "split": "rs1",
+    "drop_T4-9-Z": 0.007076174116999012,
+    "drop_WZ": 0.06799037766350324,
+    "reduction": 0.06091420354650423
+   },
+   {
+    "split": "rs2",
+    "drop_T4-9-Z": 0.0030159674426037952,
+    "drop_WZ": 0.003146024749912768,
+    "reduction": 0.0001300573073089728
+   },
+   {
+    "split": "rs3",
+    "drop_T4-9-Z": 0.011367833701992236,
+    "drop_WZ": 0.024120369460817193,
+    "reduction": 0.012752535758824957
+   },
+   {
+    "split": "rs4",
+    "drop_T4-9-Z": 0.0006533740213533479,
+    "drop_WZ": 0.020151123604545518,
+    "reduction": 0.01949774958319217
+   }
+  ]
+ },
+ "secondary_degradation": {
+  "inside_wf1": {
+   "drop_T4-9-Z": 0.0043787583131323915,
+   "drop_WZ": 0.030883387978546395,
+   "reduction": 0.026504629665414003,
+   "usable_draws": 10000,
+   "tail_le0": 64,
+   "tail_ge0": 9936,
+   "ci95": [
+    0.004673694506652301,
+    0.04996844533182651
+   ],
+   "excludes_zero_95": true,
+   "ci_bonf6": [
+    -0.0011545984491991108,
+    0.05826529499368134
+   ],
+   "excludes_zero_bonf": false
+  },
+  "outside_wf1": {
+   "drop_T4-9-Z": 0.0016004866472479895,
+   "drop_WZ": 0.015172746549952154,
+   "reduction": 0.013572259902704165,
+   "usable_draws": 10000,
+   "tail_le0": 144,
+   "tail_ge0": 9856,
+   "ci95": [
+    0.0014312105142105073,
+    0.0266444474196868
+   ],
+   "excludes_zero_95": true,
+   "ci_bonf6": [
+    -0.002609390526885709,
+    0.03146487157644503
+   ],
+   "excludes_zero_bonf": false
+  },
+  "worst_bacc": {
+   "drop_T4-9-Z": 0.006643739928824555,
+   "drop_WZ": 0.017672923002834906,
+   "reduction": 0.011029183074010351,
+   "usable_draws": 10000,
+   "tail_le0": 1664,
+   "tail_ge0": 8336,
+   "ci95": [
+    -0.01297720624425309,
+    0.03523046965469654
+   ],
+   "excludes_zero_95": false,
+   "ci_bonf6": [
+    -0.022369932517495604,
+    0.043693515240926156
+   ],
+   "excludes_zero_bonf": false
+  },
+  "worst_macro_f1": {
+   "drop_T4-9-Z": 0.009590823472354237,
+   "drop_WZ": 0.04106525042134851,
+   "reduction": 0.03147442694899427,
+   "usable_draws": 10000,
+   "tail_le0": 330,
+   "tail_ge0": 9670,
+   "ci95": [
+    -0.002235233327800466,
+    0.0679960814849043
+   ],
+   "excludes_zero_95": false,
+   "ci_bonf6": [
+    -0.014856192454461906,
+    0.07751701631773582
+   ],
+   "excludes_zero_bonf": false
+  },
+  "worst_recall_melanoma": {
+   "drop_T4-9-Z": 0.004422103929871302,
+   "drop_WZ": 0.010299899362629872,
+   "reduction": 0.00587779543275857,
+   "usable_draws": 10000,
+   "tail_le0": 1005,
+   "tail_ge0": 8996,
+   "ci95": [
+    -0.003213750862623399,
+    0.016048023354308643
+   ],
+   "excludes_zero_95": false,
+   "ci_bonf6": [
+    -0.006425579532030097,
+    0.019482595077066876
+   ],
+   "excludes_zero_bonf": false
+  },
+  "worst_recall_scc": {
+   "drop_T4-9-Z": 0.013953488372093037,
+   "drop_WZ": 0.16279069767441856,
+   "reduction": 0.14883720930232552,
+   "usable_draws": 10000,
+   "tail_le0": 21,
+   "tail_ge0": 9979,
+   "ci95": [
+    0.03424474795352594,
+    0.2710676777194478
+   ],
+   "excludes_zero_95": true,
+   "ci_bonf6": [
+    0.008913521330473137,
+    0.3179242396918808
+   ],
+   "excludes_zero_bonf": true
+  }
+ },
+ "clean_differences": {
+  "wf1": {
+   "T4-9-Z": 0.675765242618152,
+   "WZ": 0.6752247248399611,
+   "diff_T4-9-Z_minus_WZ": 0.0005405177781908632,
+   "usable_draws": 10000,
+   "tail_le0": 4372,
+   "tail_ge0": 5628,
+   "ci95": [
+    -0.00654982321598935,
+    0.0075353140046629016
+   ],
+   "excludes_zero_95": false
+  },
+  "bacc": {
+   "T4-9-Z": 0.42972851036730786,
+   "WZ": 0.42897366906802004,
+   "diff_T4-9-Z_minus_WZ": 0.0007548412992878228,
+   "usable_draws": 10000,
+   "tail_le0": 4521,
+   "tail_ge0": 5479,
+   "ci95": [
+    -0.02824638892140869,
+    0.05059409335590372
+   ],
+   "excludes_zero_95": false
+  },
+  "macro_f1": {
+   "T4-9-Z": 0.45648996109337087,
+   "WZ": 0.45568693384727305,
+   "diff_T4-9-Z_minus_WZ": 0.0008030272460978205,
+   "usable_draws": 10000,
+   "tail_le0": 4469,
+   "tail_ge0": 5531,
+   "ci95": [
+    -0.02985839870760193,
+    0.04847160406054795
+   ],
+   "excludes_zero_95": false
+  },
+  "recall_0": {
+   "T4-9-Z": 0.7009224304342687,
+   "WZ": 0.7001640997969345,
+   "diff_T4-9-Z_minus_WZ": 0.0007583306373342147,
+   "usable_draws": 10000,
+   "tail_le0": 4566,
+   "tail_ge0": 5434,
+   "ci95": [
+    -0.019538327372706013,
+    0.0179800728709764
+   ],
+   "excludes_zero_95": false
+  },
+  "recall_1": {
+   "T4-9-Z": 0.2837209302325582,
+   "WZ": 0.2883720930232558,
+   "diff_T4-9-Z_minus_WZ": -0.004651162790697605,
+   "usable_draws": 10000,
+   "tail_le0": 5514,
+   "tail_ge0": 4488,
+   "ci95": [
+    -0.08324632190623091,
+    0.07653558899808897
+   ],
+   "excludes_zero_95": false
+  }
+ },
+ "worst_wf1_difference": {
+  "wf1": {
+   "diff_T4-9-Z_minus_WZ": 0.027045147443604867,
+   "usable_draws": 10000,
+   "tail_le0": 80,
+   "tail_ge0": 9920,
+   "ci95": [
+    0.004232560304646622,
+    0.050693924442152295
+   ],
+   "excludes_zero_95": true
+  }
+ },
+ "settings": {
+  "draws": 10000,
+  "seed": 20261221,
+  "resampling": "crossed re-split x lesion bootstrap (eval_bcn.run), equal split means, shared lesion weights, identical draws all arms/views",
+  "worst_position": "per-draw minimum of split-averaged inside/outside metric (original P4 order)",
+  "min_usable_draws": 9900,
+  "classes": "BCN nine-class; 0 = melanoma, 1 = SCC",
+  "undefined": "original eval_bcn/boot handling (macro-F1: absent class counts 0; recall undefined -> NaN draw excluded)"
+ },
+ "seconds": 298.2
+}
