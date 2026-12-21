@@ -1,0 +1,162 @@
+{
+ "hashes": {
+  "cbdebug_scores.csv.gz": "ddeabea0d68b976d6b3c45ed61f43551e518be980b2dd94a5e7014c768403014",
+  "scores_test.csv.gz": "3415b5b87d899e1884cdd6c369e70757da217c3a41fcfdcd16e3ac1979bd304f",
+  "cbd1.npz": "ac61ddbf73b46b59ef3841f4901b94f4bc0275c32513ca17423a5536f769bb95",
+  "cbd2.npz": "e42e252007651c8056e0a561ebf110f5a7489e98ec553bc58769d3cc8bc098dd",
+  "cbd3.npz": "18780fe03c04683e7367142cdc0375534fccbb51581cff79ae8e42017c0b3b1c",
+  "cbd4.npz": "ad4a566dc9261617ce7286587ef31e26390b8401e1d13cd2c6726b69c6c3f0b2",
+  "cbd5.npz": "ad22383b083490383c42c277a21e6fd1c70ec6e3b788529c96685a6f14578bbb",
+  "split1_train.csv": "2771a48c5c2f37747575ebd8021948bc5af6bb4c86c9129bbb573b8c1fbb4d81",
+  "split1_val.csv": "c3f2b5bf54cb67cf7f551d4d665d4cce68ce08607c6d756ab6982671041b4648",
+  "split1_test.csv": "f1253590a6a0fc051fc48b3d28ad504881af509b698e576a31841de3b5c9495c",
+  "split2_train.csv": "778584855b67ae555fb71ac33d6fd38be90858079b8f34e4641e381719d08243",
+  "split2_val.csv": "1dd872e0263dfcbd19cbe9cf7e001aaed935ddae336022e4f28f17d802afe5a4",
+  "split2_test.csv": "8b93abf409b4fdb2cf2068cd90497a6306a5cf3f92d65bf79cb82edd3b7802fc",
+  "split3_train.csv": "30f25a7249ec80efa2d45223340edd7e9eb8832a5af66e8cc04ee26c9cba1567",
+  "split3_val.csv": "d57b9e3018f56c1e490706d223e711abdce1b4224964cd573f751716b8d46fe2",
+  "split3_test.csv": "88228877599de03f5f2d553edd36bb3f67ecfe9977747adcc582d522511bece5",
+  "split4_train.csv": "336985834d1fe8279c2f98f279a4725f0146fc67ea5638f4932d7b2ea8b015fd",
+  "split4_val.csv": "ed09b0d69e2a5f437a0885719df0328cc98fe923f81bf9726c53eb2c6fe817d1",
+  "split4_test.csv": "49dd926ed2d867be0d29ae9565364733ab15d27828d84fe7ab7514283e2a39a4",
+  "split5_train.csv": "3d1ac3d4463c782d0c9f760d2439d57a4ea9efbe3dcc618c6a8a02e8345f2eaa",
+  "split5_val.csv": "a04728bbbb99d5aa9c7ba227188787e13757495f00248464ef7dd031c7361647",
+  "split5_test.csv": "9c63fee99dd97756a86b2f52db62bdfae5e6ae7b98c79964279386664588b0ae"
+ },
+ "n_unique_test_images": 975,
+ "per_split": {
+  "1": {
+   "Original": 0.4412343528197187,
+   "Remove": 0.40213791026799156,
+   "Retrain": 0.36508474211726244,
+   "Reweight": 0.5211962833914053,
+   "CBDebug": 0.40556308340861186,
+   "T4": 0.6840076138856627
+  },
+  "2": {
+   "Original": 0.41816856035871314,
+   "Remove": 0.5038581254625397,
+   "Retrain": 0.4183943885769013,
+   "Reweight": 0.5435930085760307,
+   "CBDebug": 0.5404695050280789,
+   "T4": 0.691556745461669
+  },
+  "3": {
+   "Original": 0.4135227614902412,
+   "Remove": 0.5599655087459966,
+   "Retrain": 0.3697188689058608,
+   "Reweight": 0.5401001888806767,
+   "CBDebug": 0.5612493498672361,
+   "T4": 0.6764720374476472
+  },
+  "4": {
+   "Original": 0.3990593112244898,
+   "Remove": 0.43633078231292516,
+   "Retrain": 0.4577859268707483,
+   "Reweight": 0.5772268282312926,
+   "CBDebug": 0.4879039115646258,
+   "T4": 0.7082270408163265
+  },
+  "5": {
+   "Original": 0.36575149481653546,
+   "Remove": 0.32593990622445906,
+   "Retrain": 0.4188282359014066,
+   "Reweight": 0.5417365681593324,
+   "CBDebug": 0.4927409988385598,
+   "T4": 0.6911536972512582
+  }
+ },
+ "means": {
+  "Original": 0.4075472961419397,
+  "Remove": 0.44564644660278246,
+  "Retrain": 0.40596243247443586,
+  "Reweight": 0.5447705754477475,
+  "CBDebug": 0.4975853697414225,
+  "T4": 0.6902834269725128
+ },
+ "p8_full_means": {
+  "DISC": 0.4894504742899165,
+  "ERM": 0.507498934700199
+ },
+ "p8_full_per_set": {
+  "DISC": [
+   0.4514083928718075,
+   0.49252008032128514,
+   0.5144616900714462,
+   0.5251355103120042,
+   0.46372669787303933
+  ],
+  "ERM": [
+   0.531559497413156,
+   0.5057396251673361,
+   0.5237579042457091,
+   0.5024292702273929,
+   0.47400837644740085
+  ]
+ },
+ "intersection": {
+  "1": {
+   "n": 464,
+   "positives": 95,
+   "disc_test_minus_common_in_cbd_val": 154,
+   "cbd_test_minus_common_in_disc_val": 154
+  },
+  "2": {
+   "n": 464,
+   "positives": 90,
+   "disc_test_minus_common_in_cbd_val": 154,
+   "cbd_test_minus_common_in_disc_val": 154
+  },
+  "3": {
+   "n": 464,
+   "positives": 92,
+   "disc_test_minus_common_in_cbd_val": 154,
+   "cbd_test_minus_common_in_disc_val": 154
+  },
+  "4": {
+   "n": 464,
+   "positives": 96,
+   "disc_test_minus_common_in_cbd_val": 154,
+   "cbd_test_minus_common_in_disc_val": 154
+  },
+  "5": {
+   "n": 464,
+   "positives": 95,
+   "disc_test_minus_common_in_cbd_val": 154,
+   "cbd_test_minus_common_in_disc_val": 154
+  }
+ },
+ "labels_consistent_across_splits": true,
+ "score_orientation": "higher = positive (malignant) for every method, as in the original analyses (AUROC computed without flipping)",
+ "seeds": {
+  "T4": "deterministic (single)",
+  "Original": [
+   1,
+   2,
+   3
+  ],
+  "Remove": [
+   1,
+   2,
+   3
+  ],
+  "Retrain": [
+   1,
+   2,
+   3
+  ],
+  "Reweight": [
+   1,
+   2,
+   3
+  ],
+  "CBDebug": [
+   1,
+   2,
+   3
+  ],
+  "DISC": "single run (their protocol)",
+  "ERM": "single run"
+ },
+ "p8_gate": "FAILED (published-value agreement: DISC 0.551, ERM 0.364; reproduced 0.489 / 0.507) \u2014 preserved"
+}
