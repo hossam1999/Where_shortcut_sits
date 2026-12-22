@@ -76,3 +76,4 @@
   - **Counts:** HIBA 647 of 1,219 test images, 180 melanomas, 405 groups, marked images kept 399 of 971 (7 melanomas). MSKCC 4,422 of 6,818, 2,238 melanomas, 2,743 groups, marked images kept 1,812 of 4,208 (103 melanomas).
     Subset sha256: HIBA d07365216043bf4187793fbccf15640502ab2b8a2a50a60ac4f378bdcf1d556e, MSKCC 4c118720569c7d49baa92e9dbf7e4ed345e34c7b9de2eec47267b802ddef00da.
   - **Wording for REPORT.md:** the crop makes T4's location loss look larger, not smaller, so it does not favour H2; robustness to outside discs cannot be claimed for images where the disc was not visible.
+- 2026-12-22 15:36 — Step 3 done: settings chosen on validation folds for all 10 dataset-folds, 0 failed settings, no arm stopped. choices.json sha256 364f220ffb221605088097def8fb7611eccdf1cf53c108ab1355ffd7c02c62a8. Scoring starts only after this copy is verified on the remote.
