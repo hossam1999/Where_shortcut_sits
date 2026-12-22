@@ -2189,3 +2189,8 @@ chosen by a rule fixed now, and is the only basis for a "beaten" claim. Cap sinc
 `docs/extensions/loc_confirm_20261222/PROTOCOL.md` (LOC-CONF-20261222-v1): the masked classifier's training-position × test-position
 interaction, first seen on BCN20000 and PAD-UFES-20, tested as a fixed hypothesis on HIBA and MSKCC. Patient-separated 5-fold splits; k = 2;
 97.5 % intervals; T4's smaller loss is a gatekept secondary. Clean images of both datasets were scored in A73 Step 3; no mark was ever drawn on them.
+
+**A75 (2026-12-22; author's request; before any CPT code, training or score of ours).**
+`docs/extensions/cpt_20261222/PROTOCOL.md` (CPT-20261222-v1): own implementation of Controllable Prompt Tuning (ICML 2024) on the ISIC trap sets. Reproduction gate on trap set 5
+(published 0.649, tolerance 0.05); primary contrast T4 − CPT over all five trap sets. The earlier exclusion (split not public) is lifted because the authors' loader shows the
+split is trap set 5's. A68's rule that the test set is never used for calibration is kept: the only open choice (two readings of the weight step) is made on validation data.
