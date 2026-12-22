@@ -57,3 +57,6 @@
 - 2026-12-22 13:42 — Schedule, on the author's request to use all hardware: selection for a dataset starts once the hashes of the features it reads are pushed, while the GPU still extracts the rest. Selection reads
   the clean / inside / outside features only, never the neutral ones or test rows. Two 4-thread fits run next to the extraction, three afterwards (CPU quota 11.5 cores). The freeze waits for all features and both datasets.
   `counts.csv` gets one more row (groups after addendum 1).
+- 2026-12-22 14:54 — Step 2, MSKCC: the six feature files that selection reads are complete (6,818 images); the neutral versions are still being extracted.
+  sha256: `pd/MSKCC_clean.npz` 48f228501a29f9a4f005ed03971e931ffc19ca57db7b8f383bc3c24ab186a03c, `pd/MSKCC_inside.npz` c260081644c25e64c4bafd316e02e25f509fb9676f3b756a8ae6a1a16a081b9e, `pd/MSKCC_outside.npz` e495c274e8b3933346d44ff1df2dc3addab084c696b2e75c0d93b54324016faa, `feats/MSKCC_clean_pd_masked.npy` 80831d3abd286e662839007a1ecf0e94e1a37f7e94263449984b2f13022166c1, `feats/MSKCC_inside_pd_masked.npy` 40296fac08bace3d2c41f61d35890f045a2d72d8ef17a8de28a3d7f4f5e16aea, `feats/MSKCC_outside_pd_masked.npy` 3ec2b0db4fa01cebf1eae597858048819c31d2e56c079348b73395ec54f7612e.
+  HIBA selection finished before this entry: five folds, no failed setting.
