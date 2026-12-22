@@ -2202,3 +2202,7 @@ three-version training control. An added comparison marked "*", not a confirmato
 **A77 (2026-12-22; author's request; before any T4-family feature, fit or score on these trap sets).**
 `docs/extensions/natural19_20261222/PROTOCOL.md` (NAT19-20261222-v1): T4 and its ablation on natural artifacts in the ISIC 2019 trap sets. Two primary contrasts, 97.5 % intervals: T4 − our saved EPVT runs
 (bias 1, split 1) and T4 − T3, the value of erasure (bias 1, splits 1–5). EPVT is not rerun. The benchmark was used before by other models of this project, so every row is marked "*". May run beside A75.
+
+**A78 (2026-12-22; author's request; before any CPT or A77 test score and before any feature or fit of its own).**
+`docs/extensions/same_encoder_20261222/PROTOCOL.md` (SAMEENC-20261222-v1): T4's training method on CPT's encoder (ViT-B/16 ImageNet-21k; ISIC 2018 trap sets) and on EPVT's starting encoder
+(ViT-B/16 ImageNet-1k; ISIC 2019 trap set, bias 1, split 1). Two contrasts, 97.5 % intervals, every row "*". Nothing already committed is rerun.
