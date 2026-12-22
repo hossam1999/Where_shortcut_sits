@@ -21,3 +21,10 @@
   (3) The chosen classifiers are saved privately as arrays, hashed in `choices.json`, and applied once at scoring instead of being refitted. (4) "Lesion not in training" compares lesion IDs with the released training file; images without a lesion ID are kept in that subset.
   (5) Subset and artifact-group rows are means over splits 1-5 at bias 1.
   **GPU order:** A77's features run beside the CPT run in progress; the start of A75's next run is held until they are done. No A75 run is stopped or changed.
+- 2026-12-22 19:11 — **Timing at real size (12,000 originals, random data):** a T4 fit takes 35-103 s with 4 threads (0.35-0.4 s per iteration), 7.8 GB peak. **Forecast:** 50 fits per set, six sets, three side by side: about 2-2.5 h on the CPU beside A75.
+  Cost: US$0.53 for the download, about US$0.2 for the 1.6 h of GPU time that A75 waits, and any time after A75 ends; about US$0.75-0.9 in all. Limit US$2, so the study goes on.
+  **Resume:** `n19_prep.py clean | discs | check`, then `n19_run.py select <bias> <split>` for every set without a `select_*.json`.
+- 2026-12-22 20:58 — **Step 2: features extracted and checked.** W features for 20,599 clean images and 17,159 images per disc position; every one of the 17,533 clean training/validation inputs equals its audited array. sha256:
+  clean ceaa6560f23640c2fe2cfd192ffd02f5c948383c63b00203466864c744a9746e, inside 26b2e54bd17e5770f5399f0e090ece4c05a23d351f98aa4ef39630a9f32e9f91,
+  outside c68046fe537f282d562dd373f66292d8b4f6712be36d9be927613334ef184048; clean inputs 840b753402428f63701f4080106aec12b8f06d7a574d5b91b6165f9553df447d. No fit on real labels and no score exists yet.
+  A75's launcher was held between two of its runs from the end of its split-1 seed-0 run until 20:57:47 and then released; its next run started at once.
