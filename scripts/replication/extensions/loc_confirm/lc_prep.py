@@ -1,11 +1,12 @@
 """A74 Step 2, label-free preparation.  Labels are used only for stratified folds, disc assignment, support counts and copies with different labels.
     python lc_prep.py table HIBA     CPU: PanDerm archive table (s3prep.table), overlap assertion, exclusions, groups, folds, clean arrays
+    python lc_prep.py regroup HIBA   CPU: addendum 1, groups that share a lesion ID merged, folds rebuilt with the same function and seed
     python lc_prep.py masks HIBA     GPU: P27.masks (unchanged) on the clean arrays
     python lc_prep.py place HIBA     CPU: placements, feasibility, assignment, support, render audit of every rendered image (0 tolerance)
     python lc_prep.py feats HIBA     GPU: pdfeat.run (W blocks) and v8feats.run (masked view); every input is checked against its audited hash"""
 import os, sys
 STAGE, DS_ = (sys.argv[1], sys.argv[2]) if __name__ == "__main__" else ("", "")
-if STAGE in ("table", "place"): os.environ["CUDA_VISIBLE_DEVICES"] = ""; os.environ["OMP_NUM_THREADS"] = "1"
+if STAGE in ("table", "regroup", "place"): os.environ["CUDA_VISIBLE_DEVICES"] = ""; os.environ["OMP_NUM_THREADS"] = "1"
 import json, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -40,6 +41,22 @@ def table(ds):
     save_json(od / "prep_table.json", {"overlap": ov, "image_type_values": types_, "counts": cnt, "patient_id_missing": int(t.cluster.astype(str).str.startswith("img_").sum()),
               "folds_all": {k: {"images": int((d.fold == k).sum()), "melanoma": int(d.y[d.fold == k].sum()), "groups": int(d.group[d.fold == k].nunique())} for k in range(5)}})
     print(json.dumps(json.load(open(od / "prep_table.json")), indent=1), flush=True)
+
+
+def regroup(ds):
+    """Protocol addendum 1 (before any fit).  Lesion IDs come from the released table; links are taken over all released images, as for byte-identical files."""
+    import shutil; sys.path[:0] = [str(lc.REP / "final"), str(lc.ROOT / "src")]; import s3prep as P; lc.check_modules("s3prep"); od = lc.PRIV / ds
+    if list(od.glob("select_fold*.json")) or (lc.RES / "choices.json").exists(): sys.exit("a fit exists: stop and ask the author")
+    if (od / "prep_regroup.json").exists(): sys.exit(f"{ds}: already regrouped")
+    r = pd.read_csv(P.S3 / P.SRC[ds][0], usecols=["image", "lesion_id", "patient_id"], dtype=str); d = pd.read_csv(od / "eligible.csv", dtype={"image": str, "group": str}); n0 = list(d.columns)
+    t = P.load_table(ds)[["image", "cluster"]].astype(str).merge(r, on="image", how="left", validate="one_to_one"); d = d.merge(r, on="image", how="left", validate="one_to_one"); before = lc.crossing(d); old_f, old_g = d.fold.to_numpy().copy(), d.group.copy()
+    link = dict(zip(d.image, d.group)); full = pd.DataFrame({"image": t.image, "group": [link.get(i, c) for i, c in zip(t.image, t.cluster)], "lesion_id": t.lesion_id}); full["merged"] = lc.merge_lesions(full.group, full.lesion_id)
+    kept_only = lc.merge_lesions(d.group, d.lesion_id); d["group"] = d.image.map(dict(zip(full.image, full.merged))); d["fold"] = lc.make_folds(d.y.to_numpy(), d.group.to_numpy()); lc.assert_separate(d.fold.to_numpy(), d.group.to_numpy()); after = lc.crossing(d)
+    assert after["lesion_ids_in_more_than_one_group"] == after["lesion_ids_in_more_than_one_fold"] == 0; no = d.patient_id.isna()
+    out = {"images": len(d), "images_without_patient_id": int(no.sum()), "images_without_patient_id_but_with_lesion_id": int((no & d.lesion_id.notna()).sum()), "images_without_either_id": int((no & d.lesion_id.isna()).sum()), "before": before, "after": after,
+           "groups_before": int(old_g.nunique()), "groups_after": int(d.group.nunique()), "groups_after_if_only_kept_images_link": int(pd.Series(kept_only).nunique()), "images_whose_fold_changed": int((d.fold != old_f).sum()),
+           "folds_all": {k: {"images": int((d.fold == k).sum()), "melanoma": int(d.y[d.fold == k].sum()), "groups": int(d.group[d.fold == k].nunique())} for k in range(5)}}
+    shutil.copy2(od / "eligible.csv", od / "eligible_before_addendum1.csv"); d[n0 + ["lesion_id", "patient_id"]].to_csv(od / "eligible.csv", index=False); save_json(od / "prep_regroup.json", out); print("REGROUP", ds, json.dumps(out, indent=1), flush=True)
 
 
 def masks(ds):
@@ -80,7 +97,7 @@ def place(ds):
     tab = {k: {"test_images": int((f.fold == k).sum()), "test_melanoma": int(f.y[f.fold == k].sum()), "test_groups": int(f.group[f.fold == k].nunique()), "test_marked": int(f.pres_rev[f.fold == k].sum()),
                "train_marked": int(f.pres_corr.to_numpy()[lc.split_rows(f.fold.to_numpy(), k)["train"]].sum())} for k in range(5)}
     save_json(od / "prep_place.json", {"empty_mask": int(d.empty_mask.sum()), "outside_not_feasible": int((~d.empty_mask & (d.ach_out > 0.02)).sum()), "inside_not_feasible": int((~d.empty_mask & (d.ach_in < 0.95)).sum()),
-              "feasible": {"images": len(f), "melanoma": int(f.y.sum()), "groups": int(f.group.nunique()), "marked_test": len(mk), "marked_test_melanoma": int(mk.y.sum())}, "folds": tab,
+              "feasible": {"images": len(f), "melanoma": int(f.y.sum()), "groups": int(f.group.nunique()), "no_patient_id": int(f.patient_id.isna().sum()), "no_patient_or_lesion_id": int((f.patient_id.isna() & f.lesion_id.isna()).sum()), "marked_test": len(mk), "marked_test_melanoma": int(mk.y.sum())}, "folds": tab,
               "support_melanoma_per_test_fold": n, "support_ok": ok, "render_audit": {"images": len(a), "renders": int(a.renders.sum()), "changed_pixels_outside_footprint": int(a.bad.sum())},
               "masked_input_clean_vs_disc_outside": {"marked_test_images": len(mk), "differ": int(mk.masked_differs.astype(bool).sum()), "all_test_images": len(f)},
               "sha256": {"fold_assignment": lc.sha_text(f"{i},{g},{k},{b}" for i, g, k, b in zip(d.image, d.group, d.fold, d.feasible)), "eligible_images": lc.sha_text(d.image), "masks224": lc.sha_file(od / "masks224.npy"),
@@ -114,4 +131,4 @@ def feats(ds):
     print("FEATS_DONE", ds, json.dumps(json.load(open(od / "prep_feats.json")), indent=1), flush=True)
 
 
-if __name__ == "__main__": {"table": table, "masks": masks, "place": place, "feats": feats}[STAGE](DS_)
+if __name__ == "__main__": {"table": table, "regroup": regroup, "masks": masks, "place": place, "feats": feats}[STAGE](DS_)

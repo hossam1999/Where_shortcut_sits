@@ -35,3 +35,8 @@
     earlier copy. File contents were not hashed earlier and cannot be compared.
   - `HAM10000_metadata.csv` (also on Dataverse) is replaced by the committed table of the earlier training, `results/replication/epvt/arms/unet_split.csv` (image, lesion ID, original row
     order). Its lesion IDs equal ISIC's official Task 3 lesion table for 10,015 of 10,015 images. The trainer uses only these two columns.
+- 2026-12-22 12:52 — U-Net stop rule, recorded while the retraining is still running (after epoch 1 or later of 25): if the final held-out Dice is below 0.93 (earlier training: 0.942), the run stops
+  and the author is asked. No mask, render, study fit or score exists yet. Correction: the entry marked 12:40 was written at 12:37.
+- 2026-12-22 12:55 — Protocol addendum 1 (lesion IDs) applied and pushed before any fit; counts there. Folds after it (images / melanomas / groups):
+  HIBA 257/40/113, 256/39/120, 255/39/121, 255/39/116, 255/39/117 (unchanged); MSKCC 1,414/491/778, 1,416/493/788, 1,412/491/786, 1,411/490/803, 1,411/490/793.
+  The support rule is evaluated after the placements. 36 synthetic tests pass (2 new: lesion merging and crossing counts). Fit timings were taken on random numbers only.

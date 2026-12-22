@@ -53,7 +53,7 @@ def write():
         if not b["support_ok"]: h1[ds] = "insufficient support"; md.append(f"### {ds}\n\nStopped before any fit: insufficient support ({b['support_melanoma_per_test_fold']} melanoma images per test fold).\n"); continue
         S = json.load(open(lc.PRIV / f"stats_{ds}.json")); h1[ds] = S["h1"]; allr += [{"dataset": ds, **r} for r in S["rows"]]; allf += [{"dataset": ds, **r} for r in S["per_fold"]]
         g = lambda q, c=None, v=None: next(r for r in S["rows"] if r["quantity"].startswith(q) and (c is None or r["classifier"] == c) and (v is None or r["version"] == v)); f = b["feasible"]; i, h = g("H1"), g("H2")
-        md.append("\n".join([f"### {ds}\n", f"{f['images']:,} images, {f['melanoma']} melanomas, {f['groups']:,} patients (groups), {f['marked_test']:,} marked test images.\n",
+        md.append("\n".join([f"### {ds}\n", f"{f['images']:,} images, {f['melanoma']} melanomas, {f['groups']:,} groups, {f['marked_test']:,} marked test images. Images without a patient ID: {f['no_patient_id']:,} of {f['images']:,}" + ("; patient separation cannot be guaranteed for them.\n" if f['no_patient_id'] else ".\n"),
             "| Label | Classifier | AUROC, disc outside | AUROC, disc inside | AUROC, clean | Location loss (outside − inside) |", "|---|---|---|---|---|---|",
             *[f"| * | {c} | {fmt(g('auroc', c, 'outside'))} | {fmt(g('auroc', c, 'inside'))} | {fmt(g('auroc', c, 'clean'))} | {fmt(g('loss ' + c))} |" for c in ("A1-in", "A1-out", "T4", "T0")], "",
             "| Label | Test | Estimate | 97.5 % interval | Valid draws | Result |", "|---|---|---|---|---|---|",

@@ -91,3 +91,26 @@ For a fixed masked classifier, **location loss = AUROC(disc outside) − AUROC(d
 - Row label: "pre-registered" for H1 and H2, "*" for everything else. The earlier BCN and PAD rows keep their own label.
 - No diagnosis-level, clinical or patient-benefit claim follows from this test.
 - Only aggregates are committed. Images, masks, features and per-image predictions stay private.
+
+## Addendum 1 — 2026-12-22 12:55 UTC (author's decision; no A74 render, feature, fit or score exists)
+- **Rule.** After the exclusions of section 2, groups that share a lesion ID are merged as well (transitively), in addition to groups that share a byte-identical file. The folds are then rebuilt
+  with the same function and seed (`StratifiedGroupKFold(5, shuffle=True, random_state=20261222)`), and the support check and everything that depends on the folds is done on the new folds.
+- **Reason.** 2,030 of the 7,064 MSKCC images left after the exclusions have no `patient_id`; each was its own group. Images of one lesion could therefore fall in different folds.
+- **Source.** `lesion_id` in the released tables. ISIC's public metadata (no login) gives the same `lesion_id` and `patient_id` for all 8,342 images.
+- **Counts, after the exclusions.**
+
+| | HIBA | MSKCC |
+|---|---|---|
+| Images | 1,278 | 7,064 |
+| Images without a patient ID | 0 | 2,030 |
+| of these, with a lesion ID / with neither | 0 / 0 | 953 / 1,077 |
+| Images with a lesion ID (lesion IDs) | 1,278 (1,200) | 2,758 (2,288) |
+| Lesion IDs in more than one group (images) | 0 (0) | 2 (5) |
+| Lesion IDs in more than one fold (images) | 0 (0) | 2 (5) |
+| Groups before / after | 587 / 587 | 3,951 / 3,948 |
+| Lesion IDs in more than one group or fold after | 0 | 0 |
+
+- **Effect on the folds.** HIBA: unchanged. MSKCC: the seeded function returns a new partition of the merged groups; 4,606 images change fold.
+- **Limit.** 1,077 MSKCC images have neither ID, and a patient's other lesions cannot be linked through a lesion ID. Patient separation therefore cannot be guaranteed for images without a patient ID.
+  Reports say "groups", not "patients", and give the number of images without a patient ID.
+- Everything else stays as registered.

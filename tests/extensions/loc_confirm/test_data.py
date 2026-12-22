@@ -92,3 +92,14 @@ def test_same_images_marked_at_both_positions(m, F):
 
 def test_t4_erases_only_the_disc_flag(m, F):
     S = m.St.a8_sets("x", raw=[lc.raw_split(F, 0, False)])[0]; n = S["n_orig"]; assert (S["trip"][4] == np.repeat([0, 1, 1], n)[:, None]).all()
+
+
+def test_groups_that_share_a_lesion_are_merged_transitively_and_no_id_links_nothing():
+    g = lc.merge_lesions(["a", "b", "c", "d", "e", "e"], ["L1", "L1", None, float("nan"), "L2", "L1"]); assert len({g[0], g[1], g[4], g[5]}) == 1 and len({g[0], g[2], g[3]}) == 3
+
+
+def test_lesion_crossing_counts_and_their_repair():
+    r = np.random.default_rng(0); n = 400; d = pd.DataFrame({"image": [f"i{k}" for k in range(n)], "group": [f"p{k // 2}" for k in range(n)], "y": (r.random(n) < .3).astype(int), "lesion_id": [f"L{r.integers(0, 60)}" if k < 200 else None for k in range(n)]})
+    d["fold"] = lc.make_folds(d.y.to_numpy(), d.group.to_numpy()); a = lc.crossing(d); assert a["images_with_lesion_id"] == 200 and a["lesion_ids_in_more_than_one_group"] >= a["lesion_ids_in_more_than_one_fold"] > 0
+    d["group"] = lc.merge_lesions(d.group, d.lesion_id); d["fold"] = lc.make_folds(d.y.to_numpy(), d.group.to_numpy()); b = lc.crossing(d); assert b["lesion_ids_in_more_than_one_group"] == b["lesion_ids_in_more_than_one_fold"] == 0; lc.assert_separate(d.fold.to_numpy(), d.group.to_numpy())
+    same = lc.merge_lesions(d.group, [None] * n); assert (same == d.group.to_numpy()).all()             # no lesion ID: nothing changes

@@ -90,6 +90,18 @@ def exclude(t, t12, i19):
     return d.reset_index(drop=True), cnt, types_
 
 
+def merge_lesions(group, lesion):
+    """Addendum 1: groups that share a lesion ID are merged (transitively).  Images without a lesion ID link nothing."""
+    les = pd.Series(list(lesion), dtype=object); key = [f"row{i}" if pd.isna(v) else f"lesion:{v}" for i, v in enumerate(les)]; return merge_groups(list(group), key)
+
+
+def crossing(d):
+    """d: image, group, fold, lesion_id.  Lesion IDs whose images fall in more than one group / fold, with their image counts."""
+    g = d[d.lesion_id.notna()].groupby("lesion_id"); a = g.agg(n=("image", "size"), g=("group", "nunique"), f=("fold", "nunique"))
+    return {"images_with_lesion_id": int(d.lesion_id.notna().sum()), "lesion_ids": len(a), "lesion_ids_in_more_than_one_group": int((a.g > 1).sum()), "their_images": int(a.n[a.g > 1].sum()),
+            "lesion_ids_in_more_than_one_fold": int((a.f > 1).sum()), "images_of_those": int(a.n[a.f > 1].sum())}
+
+
 def make_folds(y, group):
     from sklearn.model_selection import StratifiedGroupKFold
     f = np.full(len(y), -1)
