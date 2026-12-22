@@ -69,3 +69,10 @@
   - Outside disc completely unseen by the whole-image view: HIBA 437 (345 marked), MSKCC 2,282 (1,368 marked). Mean visible share on marked test images: 0.42 / 0.43.
   - Consequence: H1 uses the masked view, where the outside disc is removed anyway, so it is hardly touched (the few unseen inside discs should dilute an effect slightly). For T4 and T0 the outside disc is a weaker mark
     than the inside disc; this matters when reading their losses and H2. To be stated in REPORT.md.
+- 2026-12-22 15:25 — **Added by the author before any test score exists** (no choices.json, no start marker, no prediction): one descriptive analysis, label "*", no verdict, no effect on H1 or H2.
+  - **Rule:** keep every unmarked test image, and only those marked test images whose disc bounding box is at least half visible after the encoder's crop (Resize 256, CenterCrop 224) at **both** positions. From the saved
+    predictions, recompute on them the losses of A1-in, A1-out, T4 and T0, the interaction and the H2 contrast, with 95 % intervals (same estimate, bootstrap and seed). No refit.
+  - **Script:** `lc_visible.py` (sha256 167d4fac5ce7208495e457bf5676828476fb4f68d662d1d5caa96a8fcc992cf3), separate from the frozen code; 4 geometry tests against the real transform and 1 analysis test pass.
+  - **Counts:** HIBA 647 of 1,219 test images, 180 melanomas, 405 groups, marked images kept 399 of 971 (7 melanomas). MSKCC 4,422 of 6,818, 2,238 melanomas, 2,743 groups, marked images kept 1,812 of 4,208 (103 melanomas).
+    Subset sha256: HIBA d07365216043bf4187793fbccf15640502ab2b8a2a50a60ac4f378bdcf1d556e, MSKCC 4c118720569c7d49baa92e9dbf7e4ed345e34c7b9de2eec47267b802ddef00da.
+  - **Wording for REPORT.md:** the crop makes T4's location loss look larger, not smaller, so it does not favour H2; robustness to outside discs cannot be claimed for images where the disc was not visible.
