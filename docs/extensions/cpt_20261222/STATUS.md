@@ -1,2 +1,16 @@
 # Status (append-only, UTC)
 - 2026-12-22 13:42 — Registered. No code, training or score of ours exists.
+- 2026-12-22 15:57 — Started after A74's REPORT.md was pushed (6da29b2). The authors' repositories were not opened or downloaded.
+  - **Author's decision:** no saved T4B predictions exist. T4 is refitted as in section 4, and its acceptance check is done and recorded before any CPT test score. If it fails: "unavailable", point estimates only.
+  - **Inputs:** ViT-B/16 ImageNet-21k, 412,815,506 bytes, md5 as registered, sha256 ac7478131e1b77e5c2f0225849730bd19ee89cfffe600c2dfd2272b34a50a43d. Trap sets at f93c865. Per split 1,822 / 154 / 618; training groups 412 / 1,045 / 217 / 148
+    in all five; test IDs and labels equal `cbdebug_scores.csv.gz`. 2,594 images cached (shorter side at most 512 px, LANCZOS), sha256 over all 40ce0b8f584bc0dd9359ffec4a5e0b262517aa37977e129a03d721a46606f5c4.
+    The machine's own copies of the ISIC 2018 Task 1/2 images are used. The training code reads only the training and validation tables; the test tables are stored apart and opened by the scoring script only.
+  - **Tests:** 27 pass (weight steps 13, data 6, model and training 8). They include: 47,618 trainable parameters and nothing else changes in a step; the forward pass equals an independent ViT with prompts inserted and
+    replaced; group gradients equal separate backward passes; both weight steps equal hand-worked cases and an independent vertex solver; sampler shares; splits; the test set out of reach; resuming gives the same run.
+  - **Details the protocol leaves open, fixed now:** (1) single precision with TF32 matrix products and deterministic kernels; group gradients within about 0.1 % of double precision. (2) The last, smaller batch of an epoch is used (114 steps).
+    (3) Augmentation order as listed; bilinear resampling. (4) The matrix of inner products is divided by its largest diagonal entry before the programme is solved, which changes no constraint; the 1e-4 thresholds use unscaled values.
+    (5) Variant P, 1/K when a group is missing means 1 / (groups present), since the missing one has w = 0. (6) Equal biases start at 0 (their common value does not affect the softmax). (7) Validation AUROC uses the logit difference.
+  - **Found while testing:** with unequal losses variant C's programme always has a solution (the minimum-norm combination of the group gradients meets every bound); "no solution" can occur only for near-equal losses.
+  - **Timing (100 real-size steps, random images):** 0.107 s per step, 0.60 s per validation pass, about 0.41 h per run, 1.8 GB. Two runs at once gain 4 %, so runs go one after another. **Forecast:** 18 runs 7.3 h; with T4,
+    scoring and report about 8.5 h, about US$1.10. Limit US$3. A75's spend counts from 15:45 UTC (machine total then US$1.97).
+  - **Resume:** `python scripts/replication/extensions/cpt/cp_train.py run <split> <variant> <seed>` continues at the last finished epoch.
