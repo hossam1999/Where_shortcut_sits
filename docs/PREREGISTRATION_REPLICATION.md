@@ -2194,3 +2194,7 @@ interaction, first seen on BCN20000 and PAD-UFES-20, tested as a fixed hypothesi
 `docs/extensions/cpt_20261222/PROTOCOL.md` (CPT-20261222-v1): own implementation of Controllable Prompt Tuning (ICML 2024) on the ISIC trap sets. Reproduction gate on trap set 5
 (published 0.649, tolerance 0.05); primary contrast T4 − CPT over all five trap sets. The earlier exclusion (split not public) is lifted because the authors' loader shows the
 split is trap set 5's. A68's rule that the test set is never used for calibration is kept: the only open choice (two readings of the weight step) is made on validation data.
+
+**A76 (2026-12-22; author's request; after A74's results, before any PanDerm-probe fit or score on its folds).**
+`docs/extensions/panderm_loc_20261222/PROTOCOL.md` (PDLOC-20261222-v1): PanDerm's released linear probe (Nature Medicine 2025) against T4 in the A74 disc test on HIBA and MSKCC, with a
+three-version training control. An added comparison marked "*", not a confirmatory test; T4 uses PanDerm's encoder and that is always stated.
