@@ -24,3 +24,7 @@
 - 2026-12-22 18:46 — Scoring and analysis code written before any CPT test score (`cp_score.py`, 12 more tests on synthetic data). The bootstrap uses T4B's own weights function and equals T4B's `cbd_eval` on synthetic data to 1e-12.
   The scoring path was run once on *validation* images in place of the test tables: it returned the recorded validation AUROC of two checkpoints exactly. The hue-jitter version uses one fixed factor per test image, the same for every run.
   Splits 1-4 are queued: variant P, seeds 0-2, same settings, starting when the T4 features have left the GPU.
+- 2026-12-22 18:58 — **Step 4: T4 refit accepted** (one run, frozen settings, nothing tuned; before any CPT test score). AUROC of splits 1-5: 0.6846, 0.6886, 0.6739, 0.7082, 0.6875; mean 0.6885.
+  Committed: 0.6840, 0.6916, 0.6765, 0.7082, 0.6912; mean 0.6903. Largest split difference 0.0036 (limit 0.02), mean difference 0.0017 (limit 0.01). The paired comparison is therefore available and uses the refit.
+  The PanDerm features of the clean images are not byte-identical to T4B's (other machine); predictions sha256 224dcbc74fd1738ae3cd825b5f6cbda1c69870721883a9833db1962bbebc5429.
+  Study A77 runs beside this one from now on (author's approval). It may hold the start of a CPT run between two runs; no run is stopped or changed.
