@@ -40,3 +40,6 @@
 - 2026-12-22 12:55 — Protocol addendum 1 (lesion IDs) applied and pushed before any fit; counts there. Folds after it (images / melanomas / groups):
   HIBA 257/40/113, 256/39/120, 255/39/121, 255/39/116, 255/39/117 (unchanged); MSKCC 1,414/491/778, 1,416/493/788, 1,412/491/786, 1,411/490/803, 1,411/490/793.
   The support rule is evaluated after the placements. 36 synthetic tests pass (2 new: lesion merging and crossing counts). Fit timings were taken on random numbers only.
+- 2026-12-22 13:20 — Lesion U-Net: **a retrained copy**, not the earlier file. `scripts/data/train_lesion_unet.py` unchanged (25 epochs, 384 px, seed 0), split identical to
+  `results/replication/epvt/arms/unet_split.csv` (12,609 images, 1,253 held out). Held-out Dice mean 0.9421, median 0.9649, HAM 0.9516, ISIC 2018 0.9051 (earlier training: 0.9419 / 0.9648 /
+  0.9518 / 0.9034). The 0.93 stop rule does not trigger. sha256 e382ae8c7bf45d094f7c44a48c57cc5f65c9004e24e3375f7c0f5eda2d48626c.
