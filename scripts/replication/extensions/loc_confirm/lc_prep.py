@@ -86,12 +86,12 @@ def place(ds):
     global _M, _P27, _armv3
     _M = lc.cpu_mods(); sys.path.insert(0, str(lc.REP / "p27_padufes")); import evaluate as _P27, armv3 as _armv3; lc.check_modules("evaluate", "armv3"); from wtss.synthetic import presence_vector
     od = lc.PRIV / ds; d = pd.read_csv(od / "eligible.csv", dtype={"image": str, "group": str}); M = np.load(od / "masks224.npy"); assert len(M) == len(d)
-    import multiprocessing as mp; cx = mp.get_context("fork")
+    import multiprocessing as mp, types; cx = mp.get_context("fork")
     with ProcessPoolExecutor(WORKERS, mp_context=cx) as ex: r = list(ex.map(_place, zip(M, d.image), chunksize=16))
     d = pd.concat([d, pd.DataFrame([a for a, _ in r])], axis=1); d["feasible"] = [b for _, b in r]
     for c, env in (("pres_corr", "train_corr"), ("pres_rev", "test_rev")): d[c] = presence_vector(d.image.tolist(), d.y.tolist(), 0, env)
     n, ok = lc.support(d); f = d[d.feasible]; print("SUPPORT", ds, n, "ok" if ok else "INSUFFICIENT", flush=True); lc.assert_separate(d.fold.to_numpy(), d.group.to_numpy())
-    with ProcessPoolExecutor(WORKERS, mp_context=cx) as ex: a = pd.DataFrame(list(ex.map(_audit, [(q, M[q.Index]) for q in f.itertuples()], chunksize=8)))
+    with ProcessPoolExecutor(WORKERS, mp_context=cx) as ex: a = pd.DataFrame(list(ex.map(_audit, [(types.SimpleNamespace(**q), M[i]) for i, q in f.to_dict("index").items()], chunksize=8)))
     assert int(a.bad.sum()) == 0, f"render audit failed: {int(a.bad.sum())}"
     d = d.merge(a.drop(columns=["bad", "renders"]), on="image", how="left", validate="one_to_one"); d.to_csv(od / "table.csv", index=False); f = d[d.feasible]; mk = f[f.pres_rev]
     tab = {k: {"test_images": int((f.fold == k).sum()), "test_melanoma": int(f.y[f.fold == k].sum()), "test_groups": int(f.group[f.fold == k].nunique()), "test_marked": int(f.pres_rev[f.fold == k].sum()),
@@ -107,7 +107,7 @@ def place(ds):
 
 def feats(ds):
     import torch; assert torch.cuda.is_available(); torch.cuda.init()
-    sys.path[:0] = [str(lc.REP / "p27_padufes"), str(lc.REP / "v8"), str(lc.REP / "final"), str(lc.ROOT / "src")]; import evaluate as P27, pdfeat, v8feats
+    sys.path[:0] = [str(lc.REP / "p27_padufes"), str(lc.REP / "v8"), str(lc.REP / "final"), str(lc.ROOT / "src")]; import evaluate as P27, pdfeat, v8feats, v17feat      # noqa: F401  (pdfeat imports v17feat only when it runs)
     from wtss.utils import MEAN_RGB; lc.check_modules("evaluate", "pdfeat", "v8feats", "armv3", "common", "v17feat")
     sys.path.insert(0, str(lc.EXT)); import p4; lc.check_modules("p4", "run")          # after torch.cuda.init(): importing run hides CUDA only for processes started later
     od = lc.PRIV / ds; d = pd.read_csv(od / "table.csv", dtype={"image": str, "group": str}); f = d[d.feasible].reset_index(drop=True); M = np.load(od / "masks224.npy"); Md = {n: M[i] for i, n in enumerate(d.image)}; R = {q.image: q for q in f.itertuples()}
