@@ -14,3 +14,6 @@
   - **Timing (100 real-size steps, random images):** 0.107 s per step, 0.60 s per validation pass, about 0.41 h per run, 1.8 GB. Two runs at once gain 4 %, so runs go one after another. **Forecast:** 18 runs 7.3 h; with T4,
     scoring and report about 8.5 h, about US$1.10. Limit US$3. A75's spend counts from 15:45 UTC (machine total then US$1.97).
   - **Resume:** `python scripts/replication/extensions/cpt/cp_train.py run <split> <variant> <seed>` continues at the last finished epoch.
+- 2026-12-22 16:02 — Step 4 prepared while split 5 trains (no T4 fit or score yet). P16's code with the U-Net of A74; the 15 split tables equal the T4B inputs by sha256. Images from the machine's own ISIC 2018 files through P16's geometry
+  (tested equal to P16's download code). Lesion masks: 3 empty. Disc feasible at both positions for 2,479 of 2,594 images; split 1 keeps 1,770 training images as in T4B, test-feasible 563 (T4B 565). 3 more tests pass.
+  sha256: images224 3d52c190c70c0669ae6d82656adda966b0dee0058bb489321c1f899f314438c3, masks224 dd9dec21a894d6bfa8c06982d2bb922af01b64f8a6a05c40ba373a9a8dd8516d, disc_images 7d4d0e428a01206ef0b8fa2723d11a2605e5a1fb80f0bb3b27acd8fa3c01c7c2.
