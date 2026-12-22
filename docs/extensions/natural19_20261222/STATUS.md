@@ -28,3 +28,7 @@
   clean ceaa6560f23640c2fe2cfd192ffd02f5c948383c63b00203466864c744a9746e, inside 26b2e54bd17e5770f5399f0e090ece4c05a23d351f98aa4ef39630a9f32e9f91,
   outside c68046fe537f282d562dd373f66292d8b4f6712be36d9be927613334ef184048; clean inputs 840b753402428f63701f4080106aec12b8f06d7a574d5b91b6165f9553df447d. No fit on real labels and no score exists yet.
   A75's launcher was held between two of its runs from the end of its split-1 seed-0 run until 20:57:47 and then released; its next run started at once.
+- 2026-12-22 21:08 — **Selection running (training and validation images only).** Started 20:58 with three sets side by side. With CPT's data loading that exceeded the 11.5-core quota, and CPT's epochs went from about 14.5 s to 18 s. **Order chosen: CPT first.**
+  At 21:03 A77 went down to two sets at a time; the third fit process (set 1, split 3) was paused, not restarted, and resumes when one of the other two ends. CPT's epochs are then about 15.5-16 s. No A75 process was touched and no fit setting changed.
+- 2026-12-22 22:35 — **Forecast corrected.** On the real features a fit with disc copies takes about 200-250 s, not 35-103 s: the solver needs more iterations than on random data. N0, N1, T1 and T2 are selected for splits 1 and 2 at bias 1, with no failed candidate; T3 is running.
+  About 2.6 h per set, so all six sets end at about 05:00 UTC on 2026-12-23. Expected A77 spend about US$1.1-1.3 (limit US$2). Nothing in the fits is changed to save time; a third set runs beside the other two once A75's training has ended.
