@@ -47,7 +47,8 @@ def write():
     allr, allf, cnt, md, h1 = [], [], [], [], {}
     for ds in lc.DATASETS:
         a, b = (json.load(open(lc.PRIV / ds / f"prep_{x}.json")) for x in ("table", "place"))
-        cnt += [{"dataset": ds, "fold": "", **c} for c in a["counts"]] + [{"dataset": ds, "fold": "", "step": s, "images": n} for s, n in (("empty (or full-frame) mask", b["empty_mask"]), ("outside placement not feasible", b["outside_not_feasible"]), ("inside placement not feasible", b["inside_not_feasible"]))]
+        rg = json.load(open(lc.PRIV / ds / "prep_regroup.json")); mel = sum(v["melanoma"] for v in rg["folds_all"].values())
+        cnt += [{"dataset": ds, "fold": "", **c} for c in a["counts"]] + [{"dataset": ds, "fold": "", "step": "groups sharing a lesion ID merged (addendum 1)", "images": rg["images"], "melanoma": mel, "groups": rg["groups_after"]}] + [{"dataset": ds, "fold": "", "step": s, "images": n} for s, n in (("empty (or full-frame) mask", b["empty_mask"]), ("outside placement not feasible", b["outside_not_feasible"]), ("inside placement not feasible", b["inside_not_feasible"]))]
         cnt.append({"dataset": ds, "fold": "", "step": "4 feasible placements (eligible)", **{k: b["feasible"][k] for k in ("images", "melanoma", "groups")}, "marked": b["feasible"]["marked_test"]})
         cnt += [{"dataset": ds, "fold": k, "step": "test fold", "images": v["test_images"], "melanoma": v["test_melanoma"], "groups": v["test_groups"], "marked": v["test_marked"]} for k, v in b["folds"].items()]
         if not b["support_ok"]: h1[ds] = "insufficient support"; md.append(f"### {ds}\n\nStopped before any fit: insufficient support ({b['support_melanoma_per_test_fold']} melanoma images per test fold).\n"); continue
