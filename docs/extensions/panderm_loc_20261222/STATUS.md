@@ -6,3 +6,5 @@
   (3) probabilities are PanDerm's `predict_proba` in float32; (4) the subset repeats every "outside" contrast and every contrast with P-3v, without the location losses.
   PanDerm's code needs pycm, mlxtend and art; they are in a separate folder (/workspace/envs/pdl_extra), so the environment used by A75 is unchanged.
   GPU use: A75's launcher is held only between two of its runs (after split 5, variant C, seed 0) and released right after; no A75 run is stopped, restarted or changed.
+- 2026-12-22 17:03 — Parity passed (`linear_eval.py` unmodified): HIBA 0.94917 (earlier 0.94917), MSKCC 0.75840 (earlier 0.75835). One-view features extracted, every input equal to its audited hash. P-in, P-out, P-clean, P-3v fitted in all five folds of both datasets, training folds only.
+  `choices.json` holds the hashes of the weights, features, code and A74 inputs. A75's launcher was held from the end of its second run (16:48) and released when the fits ended. No test score exists for any probe on the A74 folds.

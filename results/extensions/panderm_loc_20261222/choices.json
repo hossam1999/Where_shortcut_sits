@@ -1,0 +1,86 @@
+{
+ "study": "A76 PDLOC-20261222-v1",
+ "frozen_utc": "2026-12-22 17:03",
+ "code_commit": "371a434d174f4f4bef2caee7e2001adc741da811",
+ "protocol_sha256": "224522203db7990b0d0d9603db6bb4a2e9c73879026d6db3ad3f4997650c2911",
+ "code_sha256": {
+  "scripts/replication/extensions/panderm_loc/pl.py": "a1a491032f6a91a7aa17ff5fb73dcc97034906a3dcbf3de71a980d14b0049320"
+ },
+ "panderm_commit": "fd7a80748ba7fc3e203fed88f909f4689d0d6f24",
+ "panderm_weights_sha256": "23405e92f853c6f7ac9da80ccf4cfde84d4feb22cd9d7b98c7e850e3875554b2",
+ "probe": {
+  "function": "train_linear_probe",
+  "max_iter": 1000,
+  "cost": 20.48,
+  "seed": 0,
+  "view": "one, Resize 256 + CenterCrop 224"
+ },
+ "datasets": {
+  "HIBA": {
+   "parity": {
+    "dataset": "HIBA",
+    "auroc": 0.9491733948481353,
+    "earlier": 0.9491733948481353,
+    "difference": 0.0,
+    "limit": 0.005,
+    "pass": true,
+    "their_printed": {
+     "Dataset": "hiba",
+     "W_F1": "0.9116",
+     "AUROC": "0.9492",
+     "BACC": "0.7733",
+     "ACC": "0.9162",
+     "AUPR": "0.7641"
+    }
+   },
+   "a74_table_sha256": "e1a8dfaa9eea61e22516b11fd7771f452f4200a652286c2d94f00b0d3d3facb6",
+   "a74_predictions_sha256": "95c6dbbaf7d715529a334940526d5db3089b18567c206da813d4c206331bcb8b",
+   "visible_subset_sha256": "d07365216043bf4187793fbccf15640502ab2b8a2a50a60ac4f378bdcf1d556e",
+   "features_sha256": {
+    "clean": "46ef309eb767e55e3eed459554a65fc94fdfbcdfe343b6c07408e8891435ab7f",
+    "outside": "f91747f1088e098aaf3d5ae00ba15edb9e9b338ba9845c47baeb81efacb53189",
+    "inside": "b468c70b42449643e2ab854e2f29872844b2a7bb46cf946ecfdf8241610edd60"
+   },
+   "weights_sha256": {
+    "fold0": "07edfac9956299f46ec7e12f1756101396a7da5f28b9543d0f5ac93d8799c3cc",
+    "fold1": "2918d3a44fcfca508a1af87eae8253be3462c48848efaa98706550307a1722d4",
+    "fold2": "2715c8ea605e7f3f34b73ff467773b483c171b3b62b1b8812667a6f5c0cfd207",
+    "fold3": "8553fb49bf6864175803a8f1984954ce4810cef00c80b65ae05ffb265d54fa34",
+    "fold4": "0e1cd77d5588a0f36251cbb008e6e341a98dd442fbf36ce63914a4098d34e25c"
+   }
+  },
+  "MSKCC": {
+   "parity": {
+    "dataset": "MSKCC",
+    "auroc": 0.758401703446707,
+    "earlier": 0.7583466044818564,
+    "difference": 5.509896485056398e-05,
+    "limit": 0.005,
+    "pass": true,
+    "their_printed": {
+     "Dataset": "mskcc",
+     "W_F1": "0.7373",
+     "AUROC": "0.7584",
+     "BACC": "0.6603",
+     "ACC": "0.7452",
+     "AUPR": "0.5848"
+    }
+   },
+   "a74_table_sha256": "59d115aa52ee48c0c57176f1937e76d967d0cd3d213fe1be48d5aaf4a43cc42d",
+   "a74_predictions_sha256": "6efb4301430f3bdbbb559104d96bf232f7bbdab712318143b556985c917f74d8",
+   "visible_subset_sha256": "4c118720569c7d49baa92e9dbf7e4ed345e34c7b9de2eec47267b802ddef00da",
+   "features_sha256": {
+    "clean": "84d15c0bb01475d641b7ddb330332a17d6510ccfdade7edec7648ff77658c322",
+    "outside": "a1298d89839ad25970de8f08154bc0b5c9475cce385dd8a1b0e875bb73768fb2",
+    "inside": "fd1206b4b4db9314cfbd038537149d94f83c5fb684a5f6eb5cf0a77f1bcdef3e"
+   },
+   "weights_sha256": {
+    "fold0": "8bcec4862aa62b6717cc6c67cfc61ec7eee1f9d6cb59de413d58717bc20cf52a",
+    "fold1": "80782e0034ff05db1a0f15d51190f54f9f2d2586e3976577c96b91f12f0715c6",
+    "fold2": "96937b645ee9abed77dc0f367757bffbdd15a7e5bf97c8d81d4c398323a5ec62",
+    "fold3": "ab8f66fa7c8072948cdec2fe29d2a10f65c916bab2e6ba05b2bd424dd25eb4de",
+    "fold4": "681088f2ddf0e309727990e9f1c3aa4b54c119aa3a8839ae6aef0d51c4e7c51b"
+   }
+  }
+ }
+}
