@@ -1,0 +1,501 @@
+dataset,images_used,label,fold,quantity,classifier,version,value
+HIBA,all,*,0,auroc,P-in,clean,0.8938720039535458
+HIBA,all,*,1,auroc,P-in,clean,0.8933537441000128
+HIBA,all,*,2,auroc,P-in,clean,0.8515851964127826
+HIBA,all,*,3,auroc,P-in,clean,0.8777386048854193
+HIBA,all,*,4,auroc,P-in,clean,0.8482051282051282
+HIBA,all,*,0,auroc,P-in,outside,0.7121324437855201
+HIBA,all,*,1,auroc,P-in,outside,0.7104222477356805
+HIBA,all,*,2,auroc,P-in,outside,0.6645193886573197
+HIBA,all,*,3,auroc,P-in,outside,0.7280282044824982
+HIBA,all,*,4,auroc,P-in,outside,0.6816666666666666
+HIBA,all,*,0,auroc,P-in,inside,0.5254509513219668
+HIBA,all,*,1,auroc,P-in,inside,0.49955351447888763
+HIBA,all,*,2,auroc,P-in,inside,0.5339143615005684
+HIBA,all,*,3,auroc,P-in,inside,0.5979602115336188
+HIBA,all,*,4,auroc,P-in,inside,0.5552564102564103
+HIBA,all,*,0,auroc,P-out,clean,0.8715097603162837
+HIBA,all,*,1,auroc,P-out,clean,0.8967980609771654
+HIBA,all,*,2,auroc,P-out,clean,0.8625742074017936
+HIBA,all,*,3,auroc,P-out,clean,0.894610929236968
+HIBA,all,*,4,auroc,P-out,clean,0.8648717948717949
+HIBA,all,*,0,auroc,P-out,outside,0.7635285396590067
+HIBA,all,*,1,auroc,P-out,outside,0.7625972700599566
+HIBA,all,*,2,auroc,P-out,outside,0.7320954907161804
+HIBA,all,*,3,auroc,P-out,outside,0.8065978342986653
+HIBA,all,*,4,auroc,P-out,outside,0.7643589743589744
+HIBA,all,*,0,auroc,P-out,inside,0.8098591549295775
+HIBA,all,*,1,auroc,P-out,inside,0.7395075902538589
+HIBA,all,*,2,auroc,P-out,inside,0.7331059744852848
+HIBA,all,*,3,auroc,P-out,inside,0.7967766305716444
+HIBA,all,*,4,auroc,P-out,inside,0.7911538461538462
+HIBA,all,*,0,auroc,P-clean,clean,0.8619965406473932
+HIBA,all,*,1,auroc,P-clean,clean,0.9105753284857763
+HIBA,all,*,2,auroc,P-clean,clean,0.8352911456359732
+HIBA,all,*,3,auroc,P-clean,clean,0.9070763031981869
+HIBA,all,*,4,auroc,P-clean,clean,0.8744871794871795
+HIBA,all,*,0,auroc,P-clean,outside,0.8653323449468743
+HIBA,all,*,1,auroc,P-clean,outside,0.8962877918101799
+HIBA,all,*,2,auroc,P-clean,outside,0.8164708854364027
+HIBA,all,*,3,auroc,P-clean,outside,0.9032989171493326
+HIBA,all,*,4,auroc,P-clean,outside,0.8798717948717949
+HIBA,all,*,0,auroc,P-clean,inside,0.9078329626884112
+HIBA,all,*,1,auroc,P-clean,inside,0.9002423778543182
+HIBA,all,*,2,auroc,P-clean,inside,0.8248073765315145
+HIBA,all,*,3,auroc,P-clean,inside,0.9083354318811383
+HIBA,all,*,4,auroc,P-clean,inside,0.9023076923076923
+HIBA,all,*,0,auroc,P-3v,clean,0.8716333086236718
+HIBA,all,*,1,auroc,P-3v,clean,0.9071310116086235
+HIBA,all,*,2,auroc,P-3v,clean,0.8453959833270178
+HIBA,all,*,3,auroc,P-3v,clean,0.9030470914127424
+HIBA,all,*,4,auroc,P-3v,clean,0.8734615384615385
+HIBA,all,*,0,auroc,P-3v,outside,0.8706449221645663
+HIBA,all,*,1,auroc,P-3v,outside,0.9045796657736956
+HIBA,all,*,2,auroc,P-3v,outside,0.8418592901351521
+HIBA,all,*,3,auroc,P-3v,outside,0.9040543943591035
+HIBA,all,*,4,auroc,P-3v,outside,0.8728205128205129
+HIBA,all,*,0,auroc,P-3v,inside,0.8849765258215962
+HIBA,all,*,1,auroc,P-3v,inside,0.911468299528001
+HIBA,all,*,2,auroc,P-3v,inside,0.8470380194518126
+HIBA,all,*,3,auroc,P-3v,inside,0.910853689247041
+HIBA,all,*,4,auroc,P-3v,inside,0.8817948717948718
+HIBA,all,*,0,auroc,T4,outside,0.8989374845564616
+HIBA,all,*,1,auroc,T4,outside,0.9508865926776374
+HIBA,all,*,2,auroc,T4,outside,0.8733105974485285
+HIBA,all,*,3,auroc,T4,outside,0.8961218836565097
+HIBA,all,*,4,auroc,T4,outside,0.8839743589743589
+HIBA,all,*,0,auroc,T4,inside,0.8986903879416852
+HIBA,all,*,1,auroc,T4,inside,0.9552238805970149
+HIBA,all,*,2,auroc,T4,inside,0.8728053555639762
+HIBA,all,*,3,auroc,T4,inside,0.8976328380760513
+HIBA,all,*,4,auroc,T4,inside,0.882051282051282
+HIBA,all,*,0,auroc,T4,clean,0.8984432913269088
+HIBA,all,*,1,auroc,T4,clean,0.9511417272611302
+HIBA,all,*,2,auroc,T4,clean,0.872426424150562
+HIBA,all,*,3,auroc,T4,clean,0.8971291866028708
+HIBA,all,*,4,auroc,T4,clean,0.8815384615384615
+HIBA,all,*,0,"T4 - P-in, disc inside",,,0.37323943661971837
+HIBA,all,*,1,"T4 - P-in, disc inside",,,0.4556703661181273
+HIBA,all,*,2,"T4 - P-in, disc inside",,,0.33889099406340784
+HIBA,all,*,3,"T4 - P-in, disc inside",,,0.29967262654243254
+HIBA,all,*,4,"T4 - P-in, disc inside",,,0.32679487179487177
+HIBA,all,*,0,"T4 - P-out, disc outside",,,0.13540894489745492
+HIBA,all,*,1,"T4 - P-out, disc outside",,,0.18828932261768083
+HIBA,all,*,2,"T4 - P-out, disc outside",,,0.14121510673234805
+HIBA,all,*,3,"T4 - P-out, disc outside",,,0.08952404935784442
+HIBA,all,*,4,"T4 - P-out, disc outside",,,0.11961538461538457
+HIBA,all,*,0,"T4 - P-clean, clean images",,,0.03644675067951564
+HIBA,all,*,1,"T4 - P-clean, clean images",,,0.04056639877535395
+HIBA,all,*,2,"T4 - P-clean, clean images",,,0.037135278514588865
+HIBA,all,*,3,"T4 - P-clean, clean images",,,-0.009947116595316108
+HIBA,all,*,4,"T4 - P-clean, clean images",,,0.007051282051282026
+HIBA,all,*,0,"T4 - P-clean, disc inside",,,-0.009142574746725973
+HIBA,all,*,1,"T4 - P-clean, disc inside",,,0.05498150274269675
+HIBA,all,*,2,"T4 - P-clean, disc inside",,,0.047997979032461724
+HIBA,all,*,3,"T4 - P-clean, disc inside",,,-0.01070259380508698
+HIBA,all,*,4,"T4 - P-clean, disc inside",,,-0.02025641025641023
+HIBA,all,*,0,"T4 - P-clean, disc outside",,,0.03360513960958733
+HIBA,all,*,1,"T4 - P-clean, disc outside",,,0.0545988008674575
+HIBA,all,*,2,"T4 - P-clean, disc outside",,,0.05683971201212579
+HIBA,all,*,3,"T4 - P-clean, disc outside",,,-0.0071770334928229484
+HIBA,all,*,4,"T4 - P-clean, disc outside",,,0.004102564102564044
+HIBA,all,*,0,"T4 - P-3v, clean images",,,0.02680998270323698
+HIBA,all,*,1,"T4 - P-3v, clean images",,,0.04401071565250669
+HIBA,all,*,2,"T4 - P-3v, clean images",,,0.02703044082354422
+HIBA,all,*,3,"T4 - P-3v, clean images",,,-0.005917904809871644
+HIBA,all,*,4,"T4 - P-3v, clean images",,,0.008076923076922982
+HIBA,all,*,0,"T4 - P-3v, disc inside",,,0.01371386212008896
+HIBA,all,*,1,"T4 - P-3v, disc inside",,,0.043755581069013894
+HIBA,all,*,2,"T4 - P-3v, disc inside",,,0.02576733611216364
+HIBA,all,*,3,"T4 - P-3v, disc inside",,,-0.0132208511709897
+HIBA,all,*,4,"T4 - P-3v, disc inside",,,0.0002564102564102111
+HIBA,all,*,0,"T4 - P-3v, disc outside",,,0.02829256239189526
+HIBA,all,*,1,"T4 - P-3v, disc outside",,,0.04630692690394178
+HIBA,all,*,2,"T4 - P-3v, disc outside",,,0.03145130731337631
+HIBA,all,*,3,"T4 - P-3v, disc outside",,,-0.00793251070259382
+HIBA,all,*,4,"T4 - P-3v, disc outside",,,0.01115384615384607
+HIBA,all,*,0,"P-3v - P-in, disc inside",,,0.3595255744996294
+HIBA,all,*,1,"P-3v - P-in, disc inside",,,0.4119147850491134
+HIBA,all,*,2,"P-3v - P-in, disc inside",,,0.3131236579512442
+HIBA,all,*,3,"P-3v - P-in, disc inside",,,0.31289347771342224
+HIBA,all,*,4,"P-3v - P-in, disc inside",,,0.32653846153846156
+HIBA,all,*,0,location loss P-in (outside - inside),,,0.18668149246355326
+HIBA,all,*,1,location loss P-in (outside - inside),,,0.2108687332567929
+HIBA,all,*,2,location loss P-in (outside - inside),,,0.13060502715675137
+HIBA,all,*,3,location loss P-in (outside - inside),,,0.13006799294887939
+HIBA,all,*,4,location loss P-in (outside - inside),,,0.12641025641025638
+HIBA,all,*,0,location loss P-out (outside - inside),,,-0.04633061527057081
+HIBA,all,*,1,location loss P-out (outside - inside),,,0.023089679806097663
+HIBA,all,*,2,location loss P-out (outside - inside),,,-0.0010104837691043977
+HIBA,all,*,3,location loss P-out (outside - inside),,,0.009821203727020889
+HIBA,all,*,4,location loss P-out (outside - inside),,,-0.026794871794871833
+HIBA,all,*,0,location loss P-clean (outside - inside),,,-0.042500617741536906
+HIBA,all,*,1,location loss P-clean (outside - inside),,,-0.003954586044138231
+HIBA,all,*,2,location loss P-clean (outside - inside),,,-0.008336491095111809
+HIBA,all,*,3,location loss P-clean (outside - inside),,,-0.0050365147318056636
+HIBA,all,*,4,location loss P-clean (outside - inside),,,-0.022435897435897356
+HIBA,all,*,0,location loss P-3v (outside - inside),,,-0.014331603657029901
+HIBA,all,*,1,location loss P-3v (outside - inside),,,-0.006888633754305373
+HIBA,all,*,2,location loss P-3v (outside - inside),,,-0.005178729316660413
+HIBA,all,*,3,location loss P-3v (outside - inside),,,-0.006799294887937513
+HIBA,all,*,4,location loss P-3v (outside - inside),,,-0.008974358974358942
+HIBA,all,*,0,location loss T4 (outside - inside),,,0.00024709661477639866
+HIBA,all,*,1,location loss T4 (outside - inside),,,-0.004337287919377486
+HIBA,all,*,2,location loss T4 (outside - inside),,,0.0005052418845522544
+HIBA,all,*,3,location loss T4 (outside - inside),,,-0.0015109544195416325
+HIBA,all,*,4,location loss T4 (outside - inside),,,0.0019230769230769162
+HIBA,visible,*,0,auroc,P-in,clean,0.8695906432748538
+HIBA,visible,*,1,auroc,P-in,clean,0.8754027926960258
+HIBA,visible,*,2,auroc,P-in,clean,0.8634453781512605
+HIBA,visible,*,3,auroc,P-in,clean,0.8693853427895981
+HIBA,visible,*,4,auroc,P-in,clean,0.8797425474254743
+HIBA,visible,*,0,auroc,P-in,outside,0.5269005847953216
+HIBA,visible,*,1,auroc,P-in,outside,0.5663265306122449
+HIBA,visible,*,2,auroc,P-in,outside,0.554921968787515
+HIBA,visible,*,3,auroc,P-in,outside,0.625
+HIBA,visible,*,4,auroc,P-in,outside,0.5911246612466124
+HIBA,visible,*,0,auroc,P-in,inside,0.5219298245614035
+HIBA,visible,*,1,auroc,P-in,inside,0.5483351235230934
+HIBA,visible,*,2,auroc,P-in,inside,0.5555222088835534
+HIBA,visible,*,3,auroc,P-in,inside,0.6013593380614657
+HIBA,visible,*,4,auroc,P-in,inside,0.5846883468834688
+HIBA,visible,*,0,auroc,P-out,clean,0.8576023391812866
+HIBA,visible,*,1,auroc,P-out,clean,0.9081632653061225
+HIBA,visible,*,2,auroc,P-out,clean,0.8883553421368547
+HIBA,visible,*,3,auroc,P-out,clean,0.8933215130023641
+HIBA,visible,*,4,auroc,P-out,clean,0.9065040650406504
+HIBA,visible,*,0,auroc,P-out,outside,0.6716374269005848
+HIBA,visible,*,1,auroc,P-out,outside,0.692266380236305
+HIBA,visible,*,2,auroc,P-out,outside,0.6917767106842737
+HIBA,visible,*,3,auroc,P-out,outside,0.7573877068557919
+HIBA,visible,*,4,auroc,P-out,outside,0.75
+HIBA,visible,*,0,auroc,P-out,inside,0.8064327485380117
+HIBA,visible,*,1,auroc,P-out,inside,0.7986036519871106
+HIBA,visible,*,2,auroc,P-out,inside,0.801920768307323
+HIBA,visible,*,3,auroc,P-out,inside,0.8223995271867612
+HIBA,visible,*,4,auroc,P-out,inside,0.8367208672086721
+HIBA,visible,*,0,auroc,P-clean,clean,0.8549707602339182
+HIBA,visible,*,1,auroc,P-clean,clean,0.9172932330827067
+HIBA,visible,*,2,auroc,P-clean,clean,0.8691476590636255
+HIBA,visible,*,3,auroc,P-clean,clean,0.900709219858156
+HIBA,visible,*,4,auroc,P-clean,clean,0.9214092140921409
+HIBA,visible,*,0,auroc,P-clean,outside,0.8605263157894737
+HIBA,visible,*,1,auroc,P-clean,outside,0.8890977443609023
+HIBA,visible,*,2,auroc,P-clean,outside,0.8397358943577431
+HIBA,visible,*,3,auroc,P-clean,outside,0.8936170212765957
+HIBA,visible,*,4,auroc,P-clean,outside,0.9237804878048781
+HIBA,visible,*,0,auroc,P-clean,inside,0.902046783625731
+HIBA,visible,*,1,auroc,P-clean,inside,0.9197099892588615
+HIBA,visible,*,2,auroc,P-clean,inside,0.8667466986794717
+HIBA,visible,*,3,auroc,P-clean,inside,0.9083924349881797
+HIBA,visible,*,4,auroc,P-clean,inside,0.9400406504065041
+HIBA,visible,*,0,auroc,P-3v,clean,0.8625730994152047
+HIBA,visible,*,1,auroc,P-3v,clean,0.9100429645542427
+HIBA,visible,*,2,auroc,P-3v,clean,0.8748499399759904
+HIBA,visible,*,3,auroc,P-3v,clean,0.8971631205673759
+HIBA,visible,*,4,auroc,P-3v,clean,0.9210704607046071
+HIBA,visible,*,0,auroc,P-3v,outside,0.8578947368421053
+HIBA,visible,*,1,auroc,P-3v,outside,0.9041353383458647
+HIBA,visible,*,2,auroc,P-3v,outside,0.8679471788715486
+HIBA,visible,*,3,auroc,P-3v,outside,0.8977541371158393
+HIBA,visible,*,4,auroc,P-3v,outside,0.9173441734417345
+HIBA,visible,*,0,auroc,P-3v,inside,0.8760233918128655
+HIBA,visible,*,1,auroc,P-3v,inside,0.9226638023630505
+HIBA,visible,*,2,auroc,P-3v,inside,0.8781512605042017
+HIBA,visible,*,3,auroc,P-3v,inside,0.9089834515366431
+HIBA,visible,*,4,auroc,P-3v,inside,0.9234417344173442
+HIBA,visible,*,0,auroc,T4,outside,0.8880116959064327
+HIBA,visible,*,1,auroc,T4,outside,0.9481740064446831
+HIBA,visible,*,2,auroc,T4,outside,0.885954381752701
+HIBA,visible,*,3,auroc,T4,outside,0.8826832151300237
+HIBA,visible,*,4,auroc,T4,outside,0.9254742547425474
+HIBA,visible,*,0,auroc,T4,inside,0.8883040935672515
+HIBA,visible,*,1,auroc,T4,inside,0.9578410311493019
+HIBA,visible,*,2,auroc,T4,inside,0.8883553421368547
+HIBA,visible,*,3,auroc,T4,inside,0.8850472813238771
+HIBA,visible,*,4,auroc,T4,inside,0.9217479674796748
+HIBA,visible,*,0,auroc,T4,clean,0.8865497076023392
+HIBA,visible,*,1,auroc,T4,clean,0.950859291084855
+HIBA,visible,*,2,auroc,T4,clean,0.8880552220888356
+HIBA,visible,*,3,auroc,T4,clean,0.8829787234042553
+HIBA,visible,*,4,auroc,T4,clean,0.9231029810298103
+HIBA,visible,*,0,"T4 - P-out, disc outside",,,0.21637426900584789
+HIBA,visible,*,1,"T4 - P-out, disc outside",,,0.25590762620837804
+HIBA,visible,*,2,"T4 - P-out, disc outside",,,0.19417767106842732
+HIBA,visible,*,3,"T4 - P-out, disc outside",,,0.12529550827423175
+HIBA,visible,*,4,"T4 - P-out, disc outside",,,0.1754742547425474
+HIBA,visible,*,0,"T4 - P-clean, disc outside",,,0.027485380116959002
+HIBA,visible,*,1,"T4 - P-clean, disc outside",,,0.059076262083780806
+HIBA,visible,*,2,"T4 - P-clean, disc outside",,,0.04621848739495793
+HIBA,visible,*,3,"T4 - P-clean, disc outside",,,-0.010933806146572023
+HIBA,visible,*,4,"T4 - P-clean, disc outside",,,0.0016937669376693165
+HIBA,visible,*,0,"T4 - P-3v, clean images",,,0.02397660818713454
+HIBA,visible,*,1,"T4 - P-3v, clean images",,,0.04081632653061229
+HIBA,visible,*,2,"T4 - P-3v, clean images",,,0.013205282112845218
+HIBA,visible,*,3,"T4 - P-3v, clean images",,,-0.014184397163120588
+HIBA,visible,*,4,"T4 - P-3v, clean images",,,0.00203252032520318
+HIBA,visible,*,0,"T4 - P-3v, disc inside",,,0.012280701754386003
+HIBA,visible,*,1,"T4 - P-3v, disc inside",,,0.0351772287862514
+HIBA,visible,*,2,"T4 - P-3v, disc inside",,,0.010204081632653073
+HIBA,visible,*,3,"T4 - P-3v, disc inside",,,-0.02393617021276595
+HIBA,visible,*,4,"T4 - P-3v, disc inside",,,-0.0016937669376694275
+HIBA,visible,*,0,"T4 - P-3v, disc outside",,,0.03011695906432743
+HIBA,visible,*,1,"T4 - P-3v, disc outside",,,0.0440386680988184
+HIBA,visible,*,2,"T4 - P-3v, disc outside",,,0.01800720288115243
+HIBA,visible,*,3,"T4 - P-3v, disc outside",,,-0.01507092198581561
+HIBA,visible,*,4,"T4 - P-3v, disc outside",,,0.008130081300812941
+HIBA,visible,*,0,"P-3v - P-in, disc inside",,,0.354093567251462
+HIBA,visible,*,1,"P-3v - P-in, disc inside",,,0.374328678839957
+HIBA,visible,*,2,"P-3v - P-in, disc inside",,,0.32262905162064826
+HIBA,visible,*,3,"P-3v - P-in, disc inside",,,0.3076241134751774
+HIBA,visible,*,4,"P-3v - P-in, disc inside",,,0.3387533875338754
+MSKCC,all,*,0,auroc,P-in,clean,0.7250258653122649
+MSKCC,all,*,1,auroc,P-in,clean,0.7118391940874641
+MSKCC,all,*,2,auroc,P-in,clean,0.7098885826678916
+MSKCC,all,*,3,auroc,P-in,clean,0.7352217622708457
+MSKCC,all,*,4,auroc,P-in,clean,0.7374475934932081
+MSKCC,all,*,0,auroc,P-in,outside,0.43826185101580134
+MSKCC,all,*,1,auroc,P-in,outside,0.4141834957397731
+MSKCC,all,*,2,auroc,P-in,outside,0.40737050385131796
+MSKCC,all,*,3,auroc,P-in,outside,0.4100272028385571
+MSKCC,all,*,4,auroc,P-in,outside,0.4353561246735823
+MSKCC,all,*,0,auroc,P-in,inside,0.19507383370955605
+MSKCC,all,*,1,auroc,P-in,inside,0.1719413453843619
+MSKCC,all,*,2,auroc,P-in,inside,0.18300002355546133
+MSKCC,all,*,3,auroc,P-in,inside,0.19470609107037257
+MSKCC,all,*,4,auroc,P-in,inside,0.19062312833904316
+MSKCC,all,*,0,auroc,P-out,clean,0.7488619262603461
+MSKCC,all,*,1,auroc,P-out,clean,0.7305630089911971
+MSKCC,all,*,2,auroc,P-out,clean,0.7463924810967423
+MSKCC,all,*,3,auroc,P-out,clean,0.7562720283855706
+MSKCC,all,*,4,auroc,P-out,clean,0.7618097314391126
+MSKCC,all,*,0,auroc,P-out,outside,0.47545617005267116
+MSKCC,all,*,1,auroc,P-out,outside,0.44025325989737796
+MSKCC,all,*,2,auroc,P-out,outside,0.4545944927331402
+MSKCC,all,*,3,auroc,P-out,outside,0.4411472501478415
+MSKCC,all,*,4,auroc,P-out,outside,0.4685680745549939
+MSKCC,all,*,0,auroc,P-out,inside,0.41627868698269377
+MSKCC,all,*,1,auroc,P-out,inside,0.36994304006025513
+MSKCC,all,*,2,auroc,P-out,inside,0.4052740677926177
+MSKCC,all,*,3,auroc,P-out,inside,0.39158367829686574
+MSKCC,all,*,4,auroc,P-out,inside,0.378299513667617
+MSKCC,all,*,0,auroc,P-clean,clean,0.7608869450714824
+MSKCC,all,*,1,auroc,P-clean,clean,0.7577484347785153
+MSKCC,all,*,2,auroc,P-clean,clean,0.7799354580359457
+MSKCC,all,*,3,auroc,P-clean,clean,0.7676238911886458
+MSKCC,all,*,4,auroc,P-clean,clean,0.7747658177810786
+MSKCC,all,*,0,auroc,P-clean,outside,0.7707957110609481
+MSKCC,all,*,1,auroc,P-clean,outside,0.7452478463493857
+MSKCC,all,*,2,auroc,P-clean,outside,0.7881115586648765
+MSKCC,all,*,3,auroc,P-clean,outside,0.7924518036664695
+MSKCC,all,*,4,auroc,P-clean,outside,0.801899810737644
+MSKCC,all,*,0,auroc,P-clean,inside,0.8091116440933033
+MSKCC,all,*,1,auroc,P-clean,inside,0.7755307630748952
+MSKCC,all,*,2,auroc,P-clean,inside,0.827121758179634
+MSKCC,all,*,3,auroc,P-clean,inside,0.8232548787699586
+MSKCC,all,*,4,auroc,P-clean,inside,0.8261828897247311
+MSKCC,all,*,0,auroc,P-3v,clean,0.7575573739653875
+MSKCC,all,*,1,auroc,P-3v,clean,0.7570564421221108
+MSKCC,all,*,2,auroc,P-3v,clean,0.7799189692130121
+MSKCC,all,*,3,auroc,P-3v,clean,0.7633684210526316
+MSKCC,all,*,4,auroc,P-3v,clean,0.7712560791547879
+MSKCC,all,*,0,auroc,P-3v,outside,0.756459273890143
+MSKCC,all,*,1,auroc,P-3v,outside,0.7534999764628348
+MSKCC,all,*,2,auroc,P-3v,outside,0.7761901396838857
+MSKCC,all,*,3,auroc,P-3v,outside,0.767330573625074
+MSKCC,all,*,4,auroc,P-3v,outside,0.7752617330682063
+MSKCC,all,*,0,auroc,P-3v,inside,0.7584391459744169
+MSKCC,all,*,1,auroc,P-3v,inside,0.7495269029798051
+MSKCC,all,*,2,auroc,P-3v,inside,0.776852048147363
+MSKCC,all,*,3,auroc,P-3v,inside,0.7640212891780012
+MSKCC,all,*,4,auroc,P-3v,inside,0.766656285187226
+MSKCC,all,*,0,auroc,T4,outside,0.7821646914973664
+MSKCC,all,*,1,auroc,T4,outside,0.7746010450501342
+MSKCC,all,*,2,auroc,T4,outside,0.7976656537818293
+MSKCC,all,*,3,auroc,T4,outside,0.793204021289178
+MSKCC,all,*,4,auroc,T4,outside,0.7894037037924343
+MSKCC,all,*,0,auroc,T4,inside,0.7808055869074492
+MSKCC,all,*,1,auroc,T4,inside,0.77041613708045
+MSKCC,all,*,2,auroc,T4,inside,0.7972275222010223
+MSKCC,all,*,3,auroc,T4,inside,0.7875127143701951
+MSKCC,all,*,4,auroc,T4,inside,0.7881411561773796
+MSKCC,all,*,0,auroc,T4,clean,0.7830441121143717
+MSKCC,all,*,1,auroc,T4,clean,0.7723532457750788
+MSKCC,all,*,2,auroc,T4,clean,0.7973947659764916
+MSKCC,all,*,3,auroc,T4,clean,0.7898072146658782
+MSKCC,all,*,4,auroc,T4,clean,0.7896001533264656
+MSKCC,all,*,0,"T4 - P-in, disc inside",,,0.5857317531978932
+MSKCC,all,*,1,"T4 - P-in, disc inside",,,0.5984747916960881
+MSKCC,all,*,2,"T4 - P-in, disc inside",,,0.614227498645561
+MSKCC,all,*,3,"T4 - P-in, disc inside",,,0.5928066232998226
+MSKCC,all,*,4,"T4 - P-in, disc inside",,,0.5975180278383364
+MSKCC,all,*,0,"T4 - P-out, disc outside",,,0.3067085214446953
+MSKCC,all,*,1,"T4 - P-out, disc outside",,,0.3343477851527562
+MSKCC,all,*,2,"T4 - P-out, disc outside",,,0.3430711610486891
+MSKCC,all,*,3,"T4 - P-out, disc outside",,,0.3520567711413365
+MSKCC,all,*,4,"T4 - P-out, disc outside",,,0.3208356292374404
+MSKCC,all,*,0,"T4 - P-clean, clean images",,,0.022157167042889392
+MSKCC,all,*,1,"T4 - P-clean, clean images",,,0.014604810996563522
+MSKCC,all,*,2,"T4 - P-clean, clean images",,,0.017459307940545954
+MSKCC,all,*,3,"T4 - P-clean, clean images",,,0.022183323477232397
+MSKCC,all,*,4,"T4 - P-clean, clean images",,,0.014834335545387045
+MSKCC,all,*,0,"T4 - P-clean, disc inside",,,-0.028306057185854105
+MSKCC,all,*,1,"T4 - P-clean, disc inside",,,-0.005114625994445232
+MSKCC,all,*,2,"T4 - P-clean, disc inside",,,-0.029894235978611627
+MSKCC,all,*,3,"T4 - P-clean, disc inside",,,-0.03574216439976352
+MSKCC,all,*,4,"T4 - P-clean, disc inside",,,-0.03804173354735152
+MSKCC,all,*,0,"T4 - P-clean, disc outside",,,0.011368980436418319
+MSKCC,all,*,1,"T4 - P-clean, disc outside",,,0.029353198700748484
+MSKCC,all,*,2,"T4 - P-clean, disc outside",,,0.009554095116952821
+MSKCC,all,*,3,"T4 - P-clean, disc outside",,,0.0007522176227084953
+MSKCC,all,*,4,"T4 - P-clean, disc outside",,,-0.01249610694520975
+MSKCC,all,*,0,"T4 - P-3v, clean images",,,0.025486738148984278
+MSKCC,all,*,1,"T4 - P-3v, clean images",,,0.015296803652968038
+MSKCC,all,*,2,"T4 - P-3v, clean images",,,0.017475796763479545
+MSKCC,all,*,3,"T4 - P-3v, clean images",,,0.026438793613246636
+MSKCC,all,*,4,"T4 - P-3v, clean images",,,0.018344074171677716
+MSKCC,all,*,0,"T4 - P-3v, disc inside",,,0.022366440933032306
+MSKCC,all,*,1,"T4 - P-3v, disc inside",,,0.020889234100644916
+MSKCC,all,*,2,"T4 - P-3v, disc inside",,,0.02037547405365936
+MSKCC,all,*,3,"T4 - P-3v, disc inside",,,0.023491425192193938
+MSKCC,all,*,4,"T4 - P-3v, disc inside",,,0.021484870990153615
+MSKCC,all,*,0,"T4 - P-3v, disc outside",,,0.025705417607223446
+MSKCC,all,*,1,"T4 - P-3v, disc outside",,,0.02110106858729932
+MSKCC,all,*,2,"T4 - P-3v, disc outside",,,0.02147551409794357
+MSKCC,all,*,3,"T4 - P-3v, disc outside",,,0.025873447664104043
+MSKCC,all,*,4,"T4 - P-3v, disc outside",,,0.014141970724227959
+MSKCC,all,*,0,"P-3v - P-in, disc inside",,,0.5633653122648608
+MSKCC,all,*,1,"P-3v - P-in, disc inside",,,0.5775855575954432
+MSKCC,all,*,2,"P-3v - P-in, disc inside",,,0.5938520245919017
+MSKCC,all,*,3,"P-3v - P-in, disc inside",,,0.5693151981076285
+MSKCC,all,*,4,"P-3v - P-in, disc inside",,,0.5760331568481828
+MSKCC,all,*,0,location loss P-in (outside - inside),,,0.24318801730624529
+MSKCC,all,*,1,location loss P-in (outside - inside),,,0.2422421503554112
+MSKCC,all,*,2,location loss P-in (outside - inside),,,0.22437048029585663
+MSKCC,all,*,3,location loss P-in (outside - inside),,,0.21532111176818453
+MSKCC,all,*,4,location loss P-in (outside - inside),,,0.24473299633453915
+MSKCC,all,*,0,location loss P-out (outside - inside),,,0.05917748306997739
+MSKCC,all,*,1,location loss P-out (outside - inside),,,0.07031021983712282
+MSKCC,all,*,2,location loss P-out (outside - inside),,,0.04932042494052247
+MSKCC,all,*,3,location loss P-out (outside - inside),,,0.04956357185097576
+MSKCC,all,*,4,location loss P-out (outside - inside),,,0.09026856088737689
+MSKCC,all,*,0,location loss P-clean (outside - inside),,,-0.03831593303235514
+MSKCC,all,*,1,location loss P-clean (outside - inside),,,-0.030282916725509534
+MSKCC,all,*,2,location loss P-clean (outside - inside),,,-0.03901019951475748
+MSKCC,all,*,3,location loss P-clean (outside - inside),,,-0.03080307510348912
+MSKCC,all,*,4,location loss P-clean (outside - inside),,,-0.024283078987087037
+MSKCC,all,*,0,location loss P-3v (outside - inside),,,-0.0019798720842738593
+MSKCC,all,*,1,location loss P-3v (outside - inside),,,0.0039730734830297765
+MSKCC,all,*,2,location loss P-3v (outside - inside),,,-0.0006619084634772454
+MSKCC,all,*,3,location loss P-3v (outside - inside),,,0.003309284447072791
+MSKCC,all,*,4,location loss P-3v (outside - inside),,,0.008605447880980388
+MSKCC,all,*,0,location loss T4 (outside - inside),,,0.0013591045899172816
+MSKCC,all,*,1,location loss T4 (outside - inside),,,0.004184907969684182
+MSKCC,all,*,2,location loss T4 (outside - inside),,,0.00043813158080696635
+MSKCC,all,*,3,location loss T4 (outside - inside),,,0.005691306918982897
+MSKCC,all,*,4,location loss T4 (outside - inside),,,0.0012625476150547321
+MSKCC,visible,*,0,auroc,P-in,clean,0.7550096731493738
+MSKCC,visible,*,1,auroc,P-in,clean,0.7488153792474703
+MSKCC,visible,*,2,auroc,P-in,clean,0.7267890945743295
+MSKCC,visible,*,3,auroc,P-in,clean,0.7504775644214506
+MSKCC,visible,*,4,auroc,P-in,clean,0.7533053853595615
+MSKCC,visible,*,0,auroc,P-in,outside,0.30825781488646775
+MSKCC,visible,*,1,auroc,P-in,outside,0.27325064436615754
+MSKCC,visible,*,2,auroc,P-in,outside,0.27322073899255106
+MSKCC,visible,*,3,auroc,P-in,outside,0.2616754551785892
+MSKCC,visible,*,4,auroc,P-in,outside,0.2851197194453402
+MSKCC,visible,*,0,auroc,P-in,inside,0.24289787190713777
+MSKCC,visible,*,1,auroc,P-in,inside,0.21651265658941776
+MSKCC,visible,*,2,auroc,P-in,inside,0.22054232121346215
+MSKCC,visible,*,3,auroc,P-in,inside,0.20821808775246245
+MSKCC,visible,*,4,auroc,P-in,inside,0.23876874395356337
+MSKCC,visible,*,0,auroc,P-out,clean,0.780943895733632
+MSKCC,visible,*,1,auroc,P-out,clean,0.7730030276767927
+MSKCC,visible,*,2,auroc,P-out,clean,0.7667822110775131
+MSKCC,visible,*,3,auroc,P-out,clean,0.7855188538453886
+MSKCC,visible,*,4,auroc,P-out,clean,0.7850139068042566
+MSKCC,visible,*,0,auroc,P-out,outside,0.3712758374910905
+MSKCC,visible,*,1,auroc,P-out,outside,0.3242427994192263
+MSKCC,visible,*,2,auroc,P-out,outside,0.34121493718809154
+MSKCC,visible,*,3,auroc,P-out,outside,0.32509700527310714
+MSKCC,visible,*,4,auroc,P-out,outside,0.3436240325701387
+MSKCC,visible,*,0,auroc,P-out,inside,0.5034925160370635
+MSKCC,visible,*,1,auroc,P-out,inside,0.4536112643083053
+MSKCC,visible,*,2,auroc,P-out,inside,0.47695257762371857
+MSKCC,visible,*,3,auroc,P-out,inside,0.45226843100189035
+MSKCC,visible,*,4,auroc,P-out,inside,0.4480107223476298
+MSKCC,visible,*,0,auroc,P-clean,clean,0.7820537623459933
+MSKCC,visible,*,1,auroc,P-clean,clean,0.7887717086677096
+MSKCC,visible,*,2,auroc,P-clean,clean,0.7909678688202179
+MSKCC,visible,*,3,auroc,P-clean,clean,0.7920256690876529
+MSKCC,visible,*,4,auroc,P-clean,clean,0.7870041921960658
+MSKCC,visible,*,0,auroc,P-clean,outside,0.7908817839323897
+MSKCC,visible,*,1,auroc,P-clean,outside,0.7624455524665998
+MSKCC,visible,*,2,auroc,P-clean,outside,0.7999754160827987
+MSKCC,visible,*,3,auroc,P-clean,outside,0.8238831957019203
+MSKCC,visible,*,4,auroc,P-clean,outside,0.8249758142534667
+MSKCC,visible,*,0,auroc,P-clean,inside,0.8272680989715915
+MSKCC,visible,*,1,auroc,P-clean,inside,0.8099091696962193
+MSKCC,visible,*,2,auroc,P-clean,inside,0.8430808565036753
+MSKCC,visible,*,3,auroc,P-clean,inside,0.8439707491791861
+MSKCC,visible,*,4,auroc,P-clean,inside,0.8361214124475975
+MSKCC,visible,*,0,auroc,P-3v,clean,0.7812900926585887
+MSKCC,visible,*,1,auroc,P-3v,clean,0.7911915990410481
+MSKCC,visible,*,2,auroc,P-3v,clean,0.7905401086609141
+MSKCC,visible,*,3,auroc,P-3v,clean,0.7867077902696249
+MSKCC,visible,*,4,auroc,P-3v,clean,0.783794542083199
+MSKCC,visible,*,0,auroc,P-3v,outside,0.775007636696874
+MSKCC,visible,*,1,auroc,P-3v,outside,0.7810224318209956
+MSKCC,visible,*,2,auroc,P-3v,outside,0.7836025272266883
+MSKCC,visible,*,3,auroc,P-3v,outside,0.7848273803601632
+MSKCC,visible,*,4,auroc,P-3v,outside,0.7856084730732021
+MSKCC,visible,*,0,auroc,P-3v,inside,0.7811017208023623
+MSKCC,visible,*,1,auroc,P-3v,inside,0.7839319279210328
+MSKCC,visible,*,2,auroc,P-3v,inside,0.7921429800624431
+MSKCC,visible,*,3,auroc,P-3v,inside,0.7865287036115809
+MSKCC,visible,*,4,auroc,P-3v,inside,0.7829782731376975
+MSKCC,visible,*,0,auroc,T4,outside,0.7991090520313614
+MSKCC,visible,*,1,auroc,T4,outside,0.8032910509077402
+MSKCC,visible,*,2,auroc,T4,outside,0.805359293949898
+MSKCC,visible,*,3,auroc,T4,outside,0.807884787583325
+MSKCC,visible,*,4,auroc,T4,outside,0.7983261447920026
+MSKCC,visible,*,0,auroc,T4,inside,0.7984013847876998
+MSKCC,visible,*,1,auroc,T4,inside,0.7978266007856202
+MSKCC,visible,*,2,auroc,T4,inside,0.8065737394596455
+MSKCC,visible,*,3,auroc,T4,inside,0.8029101581932147
+MSKCC,visible,*,4,auroc,T4,inside,0.7961695823927766
+MSKCC,visible,*,0,auroc,T4,clean,0.7997301700437838
+MSKCC,visible,*,1,auroc,T4,clean,0.799790651344446
+MSKCC,visible,*,2,auroc,T4,clean,0.804892199523072
+MSKCC,visible,*,3,auroc,T4,clean,0.805312904188638
+MSKCC,visible,*,4,auroc,T4,clean,0.798275757820058
+MSKCC,visible,*,0,"T4 - P-out, disc outside",,,0.4278332145402709
+MSKCC,visible,*,1,"T4 - P-out, disc outside",,,0.47904825148851393
+MSKCC,visible,*,2,"T4 - P-out, disc outside",,,0.4641443567618065
+MSKCC,visible,*,3,"T4 - P-out, disc outside",,,0.4827877823102179
+MSKCC,visible,*,4,"T4 - P-out, disc outside",,,0.4547021122218639
+MSKCC,visible,*,0,"T4 - P-clean, disc outside",,,0.008227268098971674
+MSKCC,visible,*,1,"T4 - P-clean, disc outside",,,0.04084549844114038
+MSKCC,visible,*,2,"T4 - P-clean, disc outside",,,0.005383877867099374
+MSKCC,visible,*,3,"T4 - P-clean, disc outside",,,-0.01599840811859521
+MSKCC,visible,*,4,"T4 - P-clean, disc outside",,,-0.026649669461464076
+MSKCC,visible,*,0,"T4 - P-3v, clean images",,,0.01844007738519504
+MSKCC,visible,*,1,"T4 - P-3v, clean images",,,0.00859905230339797
+MSKCC,visible,*,2,"T4 - P-3v, clean images",,,0.01435209086215794
+MSKCC,visible,*,3,"T4 - P-3v, clean images",,,0.018605113919013094
+MSKCC,visible,*,4,"T4 - P-3v, clean images",,,0.01448121573685901
+MSKCC,visible,*,0,"T4 - P-3v, disc inside",,,0.017299663985337554
+MSKCC,visible,*,1,"T4 - P-3v, disc inside",,,0.013894672864587343
+MSKCC,visible,*,2,"T4 - P-3v, disc inside",,,0.014430759397202397
+MSKCC,visible,*,3,"T4 - P-3v, disc inside",,,0.01638145458163376
+MSKCC,visible,*,4,"T4 - P-3v, disc inside",,,0.013191309255079053
+MSKCC,visible,*,0,"T4 - P-3v, disc outside",,,0.024101415334487397
+MSKCC,visible,*,1,"T4 - P-3v, disc outside",,,0.0222686190867446
+MSKCC,visible,*,2,"T4 - P-3v, disc outside",,,0.021756766723209697
+MSKCC,visible,*,3,"T4 - P-3v, disc outside",,,0.023057407223161852
+MSKCC,visible,*,4,"T4 - P-3v, disc outside",,,0.01271767171880045
+MSKCC,visible,*,0,"P-3v - P-in, disc inside",,,0.5382038488952245
+MSKCC,visible,*,1,"P-3v - P-in, disc inside",,,0.5674192713316151
+MSKCC,visible,*,2,"P-3v - P-in, disc inside",,,0.5716006588489809
+MSKCC,visible,*,3,"P-3v - P-in, disc inside",,,0.5783106158591185
+MSKCC,visible,*,4,"P-3v - P-in, disc inside",,,0.5442095291841341
