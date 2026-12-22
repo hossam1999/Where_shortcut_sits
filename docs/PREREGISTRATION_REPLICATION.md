@@ -2198,3 +2198,7 @@ split is trap set 5's. A68's rule that the test set is never used for calibratio
 **A76 (2026-12-22; author's request; after A74's results, before any PanDerm-probe fit or score on its folds).**
 `docs/extensions/panderm_loc_20261222/PROTOCOL.md` (PDLOC-20261222-v1): PanDerm's released linear probe (Nature Medicine 2025) against T4 in the A74 disc test on HIBA and MSKCC, with a
 three-version training control. An added comparison marked "*", not a confirmatory test; T4 uses PanDerm's encoder and that is always stated.
+
+**A77 (2026-12-22; author's request; before any T4-family feature, fit or score on these trap sets).**
+`docs/extensions/natural19_20261222/PROTOCOL.md` (NAT19-20261222-v1): T4 and its ablation on natural artifacts in the ISIC 2019 trap sets. Two primary contrasts, 97.5 % intervals: T4 − our saved EPVT runs
+(bias 1, split 1) and T4 − T3, the value of erasure (bias 1, splits 1–5). EPVT is not rerun. The benchmark was used before by other models of this project, so every row is marked "*". May run beside A75.
