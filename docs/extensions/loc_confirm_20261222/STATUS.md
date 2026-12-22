@@ -77,3 +77,6 @@
     Subset sha256: HIBA d07365216043bf4187793fbccf15640502ab2b8a2a50a60ac4f378bdcf1d556e, MSKCC 4c118720569c7d49baa92e9dbf7e4ed345e34c7b9de2eec47267b802ddef00da.
   - **Wording for REPORT.md:** the crop makes T4's location loss look larger, not smaller, so it does not favour H2; robustness to outside discs cannot be claimed for images where the disc was not visible.
 - 2026-12-22 15:36 — Step 3 done: settings chosen on validation folds for all 10 dataset-folds, 0 failed settings, no arm stopped. choices.json sha256 364f220ffb221605088097def8fb7611eccdf1cf53c108ab1355ffd7c02c62a8. Scoring starts only after this copy is verified on the remote.
+- 2026-12-22 15:46 — Steps 4 and 5 done. HIBA scored once (marker 15:38:36 UTC), MSKCC once (marker 15:41:54 UTC); every refit had the frozen weights. **H1 and H2 pass in both datasets**: "the interaction was confirmed in two further
+  cohorts". Statistics recomputed from the saved predictions are identical and the CSV files rebuild byte for byte. 41 tests pass. REPORT.md, results and manifest.json written.
+  Spend about US$1.97 (3.71 h at 0.1268, 28.1 GB at 0.0533). A74 is complete.

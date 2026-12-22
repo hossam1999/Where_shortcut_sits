@@ -1,0 +1,33 @@
+dataset,fold,step,images,melanoma,groups,marked
+HIBA,,released,1635,261.0,628.0,
+HIBA,,groups sharing a byte-identical file merged,1635,261.0,626.0,
+HIBA,,1 image_type dermoscopic,1280,196.0,587.0,
+HIBA,,2 not in ISIC 2018 Task 1/2 or ISIC 2019,1280,196.0,587.0,
+HIBA,,3a copies with different labels dropped,1280,196.0,587.0,
+HIBA,,3b byte-identical copies dropped (first by image ID kept),1278,196.0,587.0,
+HIBA,,groups sharing a lesion ID merged (addendum 1),1278,196.0,587.0,
+HIBA,,empty (or full-frame) mask,0,,,
+HIBA,,outside placement not feasible,11,,,
+HIBA,,inside placement not feasible,48,,,
+HIBA,,4 feasible placements (eligible),1219,193.0,581.0,971.0
+HIBA,0,test fold,251,38.0,112.0,206.0
+HIBA,1,test fold,240,39.0,120.0,182.0
+HIBA,2,test fold,242,39.0,119.0,191.0
+HIBA,3,test fold,247,38.0,115.0,200.0
+HIBA,4,test fold,239,39.0,115.0,192.0
+MSKCC,,released,8984,2858.0,5551.0,
+MSKCC,,groups sharing a byte-identical file merged,8984,2858.0,5551.0,
+MSKCC,,1 image_type dermoscopic,8984,2858.0,5551.0,
+MSKCC,,2 not in ISIC 2018 Task 1/2 or ISIC 2019,7076,2459.0,3951.0,
+MSKCC,,3a copies with different labels dropped,7074,2458.0,3951.0,
+MSKCC,,3b byte-identical copies dropped (first by image ID kept),7064,2455.0,3951.0,
+MSKCC,,groups sharing a lesion ID merged (addendum 1),7064,2455.0,3948.0,
+MSKCC,,empty (or full-frame) mask,8,,,
+MSKCC,,outside placement not feasible,71,,,
+MSKCC,,inside placement not feasible,167,,,
+MSKCC,,4 feasible placements (eligible),6818,2386.0,3821.0,4208.0
+MSKCC,0,test fold,1366,480.0,751.0,839.0
+MSKCC,1,test fold,1361,485.0,762.0,837.0
+MSKCC,2,test fold,1367,477.0,761.0,832.0
+MSKCC,3,test fold,1365,475.0,781.0,868.0
+MSKCC,4,test fold,1359,469.0,766.0,832.0

@@ -1,0 +1,74 @@
+{
+ "study": "A74 LOC-CONF-20261222-v1",
+ "written_utc": "2026-12-22 15:45",
+ "overall": "the interaction was confirmed in two further cohorts",
+ "freeze_commit": "b0d10b269a20b6a0337def2b0c5708a08534ac11",
+ "code_commit": "513b954d0069223a0537d023411656e283fde207",
+ "code_sha256": {
+  "gpu_cpu_check.py": "00531c34fb3f33a465ee7c7f232035554eee2d42e065d9e075df008d66f662e5",
+  "lc.py": "705b031d98323eeea5736e8dfbb95dccadffb0b99955eb9547f8eb4b695466c8",
+  "lc_fit.py": "1a2ee3e8f3eb309511e376ac1634e52449bda35c9c3bbfa48044b401fe33febf",
+  "lc_prep.py": "32ff51b4b66a8d62d0aac2a708800e77c5117d7666513f8b88f3334234faa9ec",
+  "lc_report.py": "a5cc4d0803f41bd35e4166bee03a30cdfab021046d9bf939be22fe4df55d8971",
+  "lc_score.py": "47631d57275d1efaf770992d484828540b3f051ee843ad9af352bd289ad257e6",
+  "lc_visible.py": "167d4fac5ce7208495e457bf5676828476fb4f68d662d1d5caa96a8fcc992cf3"
+ },
+ "protocol_sha256": "9f45980d0d1ae1e7af8bb0bca7dd3bea7997978533864536801b8a90c1549ec3",
+ "results_sha256": {
+  "choices.json": "364f220ffb221605088097def8fb7611eccdf1cf53c108ab1355ffd7c02c62a8",
+  "counts.csv": "e14e42968562bde2b55d77a87d5e7073e85f3081076f11dc2e080a23c032d1d3",
+  "per_fold.csv": "0621dc98d34141defe15a69d39b8ede269749dc277276caa5643c095f459266d",
+  "results.csv": "9df4ac8baf2ae81631b3ea0e31d5027a7a2b2c9ffc17b4dcc30e2f2cd548f583",
+  "visible_subset.csv": "29b9bf115f69154f15f5715ba5325449492f7475e4d0f85099b6fe2f3e0f9479"
+ },
+ "start_markers": {
+  "HIBA": "2026-12-22 15:38:36 UTC",
+  "MSKCC": "2026-12-22 15:41:54 UTC"
+ },
+ "private_sha256": {
+  "HIBA/predictions.csv.gz": "95c6dbbaf7d715529a334940526d5db3089b18567c206da813d4c206331bcb8b",
+  "HIBA/table.csv": "e1a8dfaa9eea61e22516b11fd7771f452f4200a652286c2d94f00b0d3d3facb6",
+  "HIBA/masks224.npy": "8ba98b1d4354902ed5699ff39f5a7b708eb1c469a97b96a5ebd2075d4abbbfd3",
+  "HIBA/visible_subset.csv": "d07365216043bf4187793fbccf15640502ab2b8a2a50a60ac4f378bdcf1d556e",
+  "MSKCC/predictions.csv.gz": "6efb4301430f3bdbbb559104d96bf232f7bbdab712318143b556985c917f74d8",
+  "MSKCC/table.csv": "59d115aa52ee48c0c57176f1937e76d967d0cd3d213fe1be48d5aaf4a43cc42d",
+  "MSKCC/masks224.npy": "2e8f58f0baaa22faabcb803c9f88e0221fe615b9c3dc648f76c363ac7e0af0a2",
+  "MSKCC/visible_subset.csv": "4c118720569c7d49baa92e9dbf7e4ed345e34c7b9de2eec47267b802ddef00da"
+ },
+ "feature_sha256": {
+  "HIBA": {
+   "pd/HIBA_clean.npz": "8a9be58f6dea2fa296de663b55d0665d163c409318e8a8a8122fdd83615bccab",
+   "pd/HIBA_inside.npz": "f98352c25b773fbd04cd8d4135f27599cb9cb38c79961c2e893cb32ee2ce8484",
+   "pd/HIBA_outside.npz": "4860eb56f94ab0a2dd31fe1d30c1570976d65535c87ede271dce87396b652709",
+   "feats/HIBA_clean_pd_masked.npy": "55cd03195326e1827991a146d083564c9e1b0c4aaf5d3595451b818c0b864151",
+   "feats/HIBA_inside_pd_masked.npy": "466fefe0c5fbf97bfc173332a2ceb2b938dc12ead5553d536f983bf09c65782a",
+   "feats/HIBA_neutral_inside_pd_masked.npy": "0319552456892603c40009f2c7353d185d4af2b4ae66a0652a78645be120149e",
+   "feats/HIBA_neutral_outside_pd_masked.npy": "e62fd08826e071567c2983cde8271142b8294e762777c0a51990423fa848d2d5",
+   "feats/HIBA_outside_pd_masked.npy": "fccd6bbf79b6f8780e4ce8391ec34b9055b59fa3a7a729a518d99265cfd0820d"
+  },
+  "MSKCC": {
+   "pd/MSKCC_clean.npz": "48f228501a29f9a4f005ed03971e931ffc19ca57db7b8f383bc3c24ab186a03c",
+   "pd/MSKCC_inside.npz": "c260081644c25e64c4bafd316e02e25f509fb9676f3b756a8ae6a1a16a081b9e",
+   "pd/MSKCC_outside.npz": "e495c274e8b3933346d44ff1df2dc3addab084c696b2e75c0d93b54324016faa",
+   "feats/MSKCC_clean_pd_masked.npy": "80831d3abd286e662839007a1ecf0e94e1a37f7e94263449984b2f13022166c1",
+   "feats/MSKCC_inside_pd_masked.npy": "40296fac08bace3d2c41f61d35890f045a2d72d8ef17a8de28a3d7f4f5e16aea",
+   "feats/MSKCC_neutral_inside_pd_masked.npy": "c535b21e495c723d44291bd94c9c00d2bba0823969d0d9c1c7226c2ef7065a39",
+   "feats/MSKCC_neutral_outside_pd_masked.npy": "ab11ffe1c4275cff72d36b6c7d6cc61948907e61bdd023c3402232f24dc9fb13",
+   "feats/MSKCC_outside_pd_masked.npy": "3ec2b0db4fa01cebf1eae597858048819c31d2e56c079348b73395ec54f7612e"
+  }
+ },
+ "weights_sha256": {
+  "lesion U-Net (retrained)": "e382ae8c7bf45d094f7c44a48c57cc5f65c9004e24e3375f7c0f5eda2d48626c",
+  "PanDerm-L": "23405e92f853c6f7ac9da80ccf4cfde84d4feb22cd9d7b98c7e850e3875554b2"
+ },
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.6"
+ },
+ "regenerated_identical": true
+}
