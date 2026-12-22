@@ -23,3 +23,15 @@
   - MSKCC: released 8,984 / 2,858 / 5,551 (no merge); dermoscopic only 8,984; earlier ISIC data 7,076 / 2,459 / 3,951; copies with different labels 7,074 / 2,458 / 3,951;
     byte-identical copies 7,064 / 2,455 / 3,951. 3,522 released images have no `patient_id` and are their own group.
   - No render, location feature, fit or score exists yet.
+- 2026-12-22 12:40 — HAM10000 lesion masks: source and check, recorded before any training.
+  - Source: Kaggle dataset `tschandl/ham10000-lesion-segmentations` (the dataset author's own; CC BY-NC 4.0; no acceptance prompt), approved by the author today, because Harvard
+    Dataverse still answered 404 / 504. Downloaded 12:36 UTC with the author's token. `~/.kaggle/kaggle.json` does not exist on this machine; the same author's token in `/workspace/.env`
+    was used. Archive 10,766,207 bytes, sha256 d202bafd346e4ce16477575e871bc574528a8d044a0fbf654910ed49224bec7b.
+  - Against `results/extensions/a7_a8_pad/inventory/image_listing.csv`: files 10,015 = 10,015; bytes 10,965,060 = 10,965,060; `listing_sha1` **differs**
+    (b95891487446a79c89b71d0ab131fd903c0323ac here).
+  - File order explains the difference. `inventory.py` hashes "name, size" in raw directory order. `docs/DATA_MANIFEST.md` holds a second hash of the same folder in **sorted** order
+    (SHA-256 346a3ee1…, 10,018 files, 11,655,513 bytes), and it is reproduced exactly with these 10,015 masks plus the earlier copy's three other files (the `__MACOSX` entry, identified
+    from its own listing row; the 2-byte `.unzipped` marker; a metadata table of 690,218 bytes). Changing one mask size by one byte breaks the match. So every mask name and size equals the
+    earlier copy. File contents were not hashed earlier and cannot be compared.
+  - `HAM10000_metadata.csv` (also on Dataverse) is replaced by the committed table of the earlier training, `results/replication/epvt/arms/unet_split.csv` (image, lesion ID, original row
+    order). Its lesion IDs equal ISIC's official Task 3 lesion table for 10,015 of 10,015 images. The trainer uses only these two columns.
