@@ -1,0 +1,181 @@
+part,encoder,label,fold,quantity,value
+HIBA,"PanDerm-L (A74, A79)",*,0,loss A1-in,0.46664195700518907
+HIBA,"PanDerm-L (A74, A79)",*,0,loss A1-out,0.005189028910303928
+HIBA,"PanDerm-L (A74, A79)",*,0,I,0.46145292809488514
+HIBA,"PanDerm-L (A74, A79)",*,1,loss A1-in,0.43487689756346476
+HIBA,"PanDerm-L (A74, A79)",*,1,loss A1-out,-0.009057277713994116
+HIBA,"PanDerm-L (A74, A79)",*,1,I,0.4439341752774589
+HIBA,"PanDerm-L (A74, A79)",*,2,loss A1-in,0.40911961601616775
+HIBA,"PanDerm-L (A74, A79)",*,2,loss A1-out,-0.01338890994063413
+HIBA,"PanDerm-L (A74, A79)",*,2,I,0.4225085259568019
+HIBA,"PanDerm-L (A74, A79)",*,3,loss A1-in,0.3995215311004785
+HIBA,"PanDerm-L (A74, A79)",*,3,loss A1-out,0.005162427600100661
+HIBA,"PanDerm-L (A74, A79)",*,3,I,0.39435910350037784
+HIBA,"PanDerm-L (A74, A79)",*,4,loss A1-in,0.37423076923076926
+HIBA,"PanDerm-L (A74, A79)",*,4,loss A1-out,0.01025641025641022
+HIBA,"PanDerm-L (A74, A79)",*,4,I,0.36397435897435904
+HIBA,DermLIP PanDerm-B,*,0,loss A1-in,0.45156906350382997
+HIBA,DermLIP PanDerm-B,*,0,loss A1-out,-0.00728935013590315
+HIBA,DermLIP PanDerm-B,*,0,I,0.4588584136397331
+HIBA,DermLIP PanDerm-B,*,1,loss A1-in,0.3699451460645491
+HIBA,DermLIP PanDerm-B,*,1,loss A1-out,0.00038270187523914423
+HIBA,DermLIP PanDerm-B,*,1,I,0.36956244418930995
+HIBA,DermLIP PanDerm-B,*,2,loss A1-in,0.32209170140204624
+HIBA,DermLIP PanDerm-B,*,2,loss A1-out,0.008462801566249789
+HIBA,DermLIP PanDerm-B,*,2,I,0.31362889983579645
+HIBA,DermLIP PanDerm-B,*,3,loss A1-in,0.32712163183077303
+HIBA,DermLIP PanDerm-B,*,3,loss A1-out,0.011080332409972304
+HIBA,DermLIP PanDerm-B,*,3,I,0.3160412994208007
+HIBA,DermLIP PanDerm-B,*,4,loss A1-in,0.3335897435897436
+HIBA,DermLIP PanDerm-B,*,4,loss A1-out,0.0032051282051281937
+HIBA,DermLIP PanDerm-B,*,4,I,0.3303846153846154
+HIBA,DINOv2-L,*,0,loss A1-in,0.49431677786014333
+HIBA,DINOv2-L,*,0,loss A1-out,0.002100321225599222
+HIBA,DINOv2-L,*,0,I,0.4922164566345441
+HIBA,DINOv2-L,*,1,loss A1-in,0.44954713611430036
+HIBA,DINOv2-L,*,1,loss A1-out,-0.011353488965429204
+HIBA,DINOv2-L,*,1,I,0.46090062507972956
+HIBA,DINOv2-L,*,2,loss A1-in,0.41101427308323857
+HIBA,DINOv2-L,*,2,loss A1-out,-0.01705191360363767
+HIBA,DINOv2-L,*,2,I,0.42806618668687624
+HIBA,DINOv2-L,*,3,loss A1-in,0.3878116343490305
+HIBA,DINOv2-L,*,3,loss A1-out,0.011583983883152849
+HIBA,DINOv2-L,*,3,I,0.37622765046587764
+HIBA,DINOv2-L,*,4,loss A1-in,0.4152564102564103
+HIBA,DINOv2-L,*,4,loss A1-out,-0.011538461538461497
+HIBA,DINOv2-L,*,4,I,0.4267948717948718
+hair,"PanDerm-L (A74, A79)",*,0,I = interaction of M0,0.6197283025366949
+hair,"PanDerm-L (A74, A79)",*,0,I of N0,0.40256143586780607
+hair,"PanDerm-L (A74, A79)",*,0,"loss of M0, trained with hair inside",0.3677134931128865
+hair,"PanDerm-L (A74, A79)",*,0,"loss of M0, trained with hair outside",-0.2520148094238084
+hair,"PanDerm-L (A74, A79)",*,0,"loss of N0, trained with hair inside",0.17614623495816628
+hair,"PanDerm-L (A74, A79)",*,0,"loss of N0, trained with hair outside",-0.2264152009096398
+hair,"PanDerm-L (A74, A79)",*,0,"M0 - N0, hair inside",0.020596302921884302
+hair,"PanDerm-L (A74, A79)",*,0,"M0 - N0, hair outside",0.2023550724637681
+hair,"PanDerm-L (A74, A79)",*,0,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.1817587695418838
+hair,"PanDerm-L (A74, A79)",*,1,I = interaction of M0,0.4881766774266343
+hair,"PanDerm-L (A74, A79)",*,1,I of N0,0.4292272000831077
+hair,"PanDerm-L (A74, A79)",*,1,"loss of M0, trained with hair inside",0.31826774500253185
+hair,"PanDerm-L (A74, A79)",*,1,"loss of M0, trained with hair outside",-0.16990893242410243
+hair,"PanDerm-L (A74, A79)",*,1,"loss of N0, trained with hair inside",0.16260360080520875
+hair,"PanDerm-L (A74, A79)",*,1,"loss of N0, trained with hair outside",-0.26662359927789897
+hair,"PanDerm-L (A74, A79)",*,1,"M0 - N0, hair inside",-0.014574114435418228
+hair,"PanDerm-L (A74, A79)",*,1,"M0 - N0, hair outside",0.12611607142857145
+hair,"PanDerm-L (A74, A79)",*,1,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.14069018586398968
+hair,"PanDerm-L (A74, A79)",*,2,I = interaction of M0,0.5492251948651604
+hair,"PanDerm-L (A74, A79)",*,2,I of N0,0.41278808673914996
+hair,"PanDerm-L (A74, A79)",*,2,"loss of M0, trained with hair inside",0.30030299382119674
+hair,"PanDerm-L (A74, A79)",*,2,"loss of M0, trained with hair outside",-0.24892220104396368
+hair,"PanDerm-L (A74, A79)",*,2,"loss of N0, trained with hair inside",0.17438275872397146
+hair,"PanDerm-L (A74, A79)",*,2,"loss of N0, trained with hair outside",-0.2384053280151785
+hair,"PanDerm-L (A74, A79)",*,2,"M0 - N0, hair inside",-0.007525173368830185
+hair,"PanDerm-L (A74, A79)",*,2,"M0 - N0, hair outside",0.12780246913580245
+hair,"PanDerm-L (A74, A79)",*,2,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.13532764250463264
+hair,"PanDerm-L (A74, A79)",*,3,I = interaction of M0,0.5866956153399863
+hair,"PanDerm-L (A74, A79)",*,3,I of N0,0.3752191727745959
+hair,"PanDerm-L (A74, A79)",*,3,"loss of M0, trained with hair inside",0.38979968802886034
+hair,"PanDerm-L (A74, A79)",*,3,"loss of M0, trained with hair outside",-0.19689592731112593
+hair,"PanDerm-L (A74, A79)",*,3,"loss of N0, trained with hair inside",0.16080118765846996
+hair,"PanDerm-L (A74, A79)",*,3,"loss of N0, trained with hair outside",-0.21441798511612592
+hair,"PanDerm-L (A74, A79)",*,3,"M0 - N0, hair inside",-0.022331833703723714
+hair,"PanDerm-L (A74, A79)",*,3,"M0 - N0, hair outside",0.23555555555555557
+hair,"PanDerm-L (A74, A79)",*,3,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.2578873892592793
+hair,"PanDerm-L (A74, A79)",*,4,I = interaction of M0,0.28984475266203547
+hair,"PanDerm-L (A74, A79)",*,4,I of N0,0.21808354655499157
+hair,"PanDerm-L (A74, A79)",*,4,"loss of M0, trained with hair inside",0.17189281978255233
+hair,"PanDerm-L (A74, A79)",*,4,"loss of M0, trained with hair outside",-0.11795193287948313
+hair,"PanDerm-L (A74, A79)",*,4,"loss of N0, trained with hair inside",0.05307027705259415
+hair,"PanDerm-L (A74, A79)",*,4,"loss of N0, trained with hair outside",-0.16501326950239742
+hair,"PanDerm-L (A74, A79)",*,4,"M0 - N0, hair inside",-0.013923339729489337
+hair,"PanDerm-L (A74, A79)",*,4,"M0 - N0, hair outside",0.19530395374277215
+hair,"PanDerm-L (A74, A79)",*,4,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.2092272934722615
+hair,DermLIP PanDerm-B,*,0,I = interaction of M0,0.6534385752434286
+hair,DermLIP PanDerm-B,*,0,I of N0,0.4603859857702122
+hair,DermLIP PanDerm-B,*,0,"loss of M0, trained with hair inside",0.3647431360348449
+hair,DermLIP PanDerm-B,*,0,"loss of M0, trained with hair outside",-0.28869543920858376
+hair,DermLIP PanDerm-B,*,0,"loss of N0, trained with hair inside",0.24112994774016
+hair,DermLIP PanDerm-B,*,0,"loss of N0, trained with hair outside",-0.21925603803005222
+hair,DermLIP PanDerm-B,*,0,"M0 - N0, hair inside",0.014585569469290405
+hair,DermLIP PanDerm-B,*,0,"M0 - N0, hair outside",0.08850931677018636
+hair,DermLIP PanDerm-B,*,0,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.07392374730089596
+hair,DermLIP PanDerm-B,*,1,I = interaction of M0,0.5750206737225634
+hair,DermLIP PanDerm-B,*,1,I of N0,0.4529023962942782
+hair,DermLIP PanDerm-B,*,1,"loss of M0, trained with hair inside",0.30365127695495664
+hair,DermLIP PanDerm-B,*,1,"loss of M0, trained with hair outside",-0.27136939676760674
+hair,DermLIP PanDerm-B,*,1,"loss of N0, trained with hair inside",0.19563382847070865
+hair,DermLIP PanDerm-B,*,1,"loss of N0, trained with hair outside",-0.25726856782356955
+hair,DermLIP PanDerm-B,*,1,"M0 - N0, hair inside",-0.015135504039803571
+hair,DermLIP PanDerm-B,*,1,"M0 - N0, hair outside",0.09371899801587302
+hair,DermLIP PanDerm-B,*,1,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.1088545020556766
+hair,DermLIP PanDerm-B,*,2,I = interaction of M0,0.5983945994645266
+hair,DermLIP PanDerm-B,*,2,I of N0,0.4462131158360627
+hair,DermLIP PanDerm-B,*,2,"loss of M0, trained with hair inside",0.33643298857036674
+hair,DermLIP PanDerm-B,*,2,"loss of M0, trained with hair outside",-0.2619616108941598
+hair,DermLIP PanDerm-B,*,2,"loss of N0, trained with hair inside",0.21292418846052608
+hair,DermLIP PanDerm-B,*,2,"loss of N0, trained with hair outside",-0.23328892737553664
+hair,DermLIP PanDerm-B,*,2,"M0 - N0, hair inside",-0.03881744208514937
+hair,DermLIP PanDerm-B,*,2,"M0 - N0, hair outside",0.08120987654320988
+hair,DermLIP PanDerm-B,*,2,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.12002731862835925
+hair,DermLIP PanDerm-B,*,3,I = interaction of M0,0.5657000780931618
+hair,DermLIP PanDerm-B,*,3,I of N0,0.4430749433372881
+hair,DermLIP PanDerm-B,*,3,"loss of M0, trained with hair inside",0.3438856467177785
+hair,DermLIP PanDerm-B,*,3,"loss of M0, trained with hair outside",-0.22181443137538326
+hair,DermLIP PanDerm-B,*,3,"loss of N0, trained with hair inside",0.24870321185731237
+hair,DermLIP PanDerm-B,*,3,"loss of N0, trained with hair outside",-0.19437173147997572
+hair,DermLIP PanDerm-B,*,3,"M0 - N0, hair inside",-0.04574773700471563
+hair,DermLIP PanDerm-B,*,3,"M0 - N0, hair outside",0.1237037037037037
+hair,DermLIP PanDerm-B,*,3,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.16945144070841933
+hair,DermLIP PanDerm-B,*,4,I = interaction of M0,0.3485006077748859
+hair,DermLIP PanDerm-B,*,4,I of N0,0.23040025186459834
+hair,DermLIP PanDerm-B,*,4,"loss of M0, trained with hair inside",0.14756535910390411
+hair,DermLIP PanDerm-B,*,4,"loss of M0, trained with hair outside",-0.20093524867098178
+hair,DermLIP PanDerm-B,*,4,"loss of N0, trained with hair inside",0.08230192546655946
+hair,DermLIP PanDerm-B,*,4,"loss of N0, trained with hair outside",-0.14809832639803888
+hair,DermLIP PanDerm-B,*,4,"M0 - N0, hair inside",-0.009395329246033701
+hair,DermLIP PanDerm-B,*,4,"M0 - N0, hair outside",0.10450851695577434
+hair,DermLIP PanDerm-B,*,4,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.11390384620180805
+hair,DINOv2-L,*,0,I = interaction of M0,0.6068242610103076
+hair,DINOv2-L,*,0,I of N0,0.4136845594580681
+hair,DINOv2-L,*,0,"loss of M0, trained with hair inside",0.38139632107023413
+hair,DINOv2-L,*,0,"loss of M0, trained with hair outside",-0.22542793994007349
+hair,DINOv2-L,*,0,"loss of N0, trained with hair inside",0.21520865046648668
+hair,DINOv2-L,*,0,"loss of N0, trained with hair outside",-0.1984759089915814
+hair,DINOv2-L,*,0,"M0 - N0, hair inside",0.03896243291592133
+hair,DINOv2-L,*,0,"M0 - N0, hair outside",0.23517080745341606
+hair,DINOv2-L,*,0,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.19620837453749473
+hair,DINOv2-L,*,1,I = interaction of M0,0.6357896364451928
+hair,DINOv2-L,*,1,I of N0,0.35265023535708784
+hair,DINOv2-L,*,1,"loss of M0, trained with hair inside",0.3358746360599254
+hair,DINOv2-L,*,1,"loss of M0, trained with hair outside",-0.2999150003852674
+hair,DINOv2-L,*,1,"loss of N0, trained with hair inside",0.1284665464082072
+hair,DINOv2-L,*,1,"loss of N0, trained with hair outside",-0.22418368894888063
+hair,DINOv2-L,*,1,"M0 - N0, hair inside",-0.028278625366003896
+hair,DINOv2-L,*,1,"M0 - N0, hair outside",0.06786334325396826
+hair,DINOv2-L,*,1,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.09614196861997215
+hair,DINOv2-L,*,2,I = interaction of M0,0.5580480420448072
+hair,DINOv2-L,*,2,I of N0,0.3257224699203788
+hair,DINOv2-L,*,2,"loss of M0, trained with hair inside",0.28293991391395684
+hair,DINOv2-L,*,2,"loss of M0, trained with hair outside",-0.27510812813085034
+hair,DINOv2-L,*,2,"loss of N0, trained with hair inside",0.14518008649953607
+hair,DINOv2-L,*,2,"loss of N0, trained with hair outside",-0.18054238342084272
+hair,DINOv2-L,*,2,"M0 - N0, hair inside",0.05698091332631977
+hair,DINOv2-L,*,2,"M0 - N0, hair outside",0.15565432098765436
+hair,DINOv2-L,*,2,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.09867340766133459
+hair,DINOv2-L,*,3,I = interaction of M0,0.6495165852610703
+hair,DINOv2-L,*,3,I of N0,0.3526782943168656
+hair,DINOv2-L,*,3,"loss of M0, trained with hair inside",0.39834749650186807
+hair,DINOv2-L,*,3,"loss of M0, trained with hair outside",-0.2511690887592022
+hair,DINOv2-L,*,3,"loss of N0, trained with hair inside",0.19537835032712808
+hair,DINOv2-L,*,3,"loss of N0, trained with hair outside",-0.1572999439897375
+hair,DINOv2-L,*,3,"M0 - N0, hair inside",0.008726760258008504
+hair,DINOv2-L,*,3,"M0 - N0, hair outside",0.22167641325536053
+hair,DINOv2-L,*,3,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.21294965299735202
+hair,DINOv2-L,*,4,I = interaction of M0,0.3454755308687759
+hair,DINOv2-L,*,4,I of N0,0.1875665946277219
+hair,DINOv2-L,*,4,"loss of M0, trained with hair inside",0.17498374484950652
+hair,DINOv2-L,*,4,"loss of M0, trained with hair outside",-0.1704917860192694
+hair,DINOv2-L,*,4,"loss of N0, trained with hair inside",0.0620583581057943
+hair,DINOv2-L,*,4,"loss of N0, trained with hair outside",-0.1255082365219276
+hair,DINOv2-L,*,4,"M0 - N0, hair inside",0.01662610567697853
+hair,DINOv2-L,*,4,"M0 - N0, hair outside",0.2320675105485232
+hair,DINOv2-L,*,4,(M0 - N0) with hair outside minus (M0 - N0) with hair inside,0.21544140487154467

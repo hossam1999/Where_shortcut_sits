@@ -102,7 +102,7 @@ def score(part, enc):
 def publish(enc):
     f = L.PRED / "manifest.json"; M = json.load(open(f)) if f.exists() else {"script": X + "encoder_location/el_run.py", "files": {}}
     for part in L.PARTS:
-        k = f"{part}/{enc}.csv.gz"; assert k not in M["files"]; d = L.public(part, enc, pd.read_csv(raw_file(part, enc), dtype={"image": str}, float_precision="round_trip")); h = fo.write_gz(d, L.pred_file(part, enc)); M["files"][k] = {"rows": len(d), "images": int(d.image.nunique()), "columns": list(d.columns), "sha256": h, "bytes": L.pred_file(part, enc).stat().st_size}; print("PUBLISHED", k, len(d))
+        k = f"{part}/{enc}.csv.gz"; assert k not in M["files"]; q = pd.read_csv(raw_file(part, enc), dtype={"image": str}, float_precision="round_trip"); q["image"] = q.image.str.replace(r"\.\w+$", "", regex=True); d = L.public(part, enc, q); h = fo.write_gz(d, L.pred_file(part, enc)); M["files"][k] = {"rows": len(d), "images": int(d.image.nunique()), "columns": list(d.columns), "sha256": h, "bytes": L.pred_file(part, enc).stat().st_size}; print("PUBLISHED", k, len(d))
     f.write_text(json.dumps(M, indent=1))
 
 

@@ -1,0 +1,2908 @@
+{
+ "HIBA": {
+  "PD": {
+   "rows": [
+    {
+     "label": "*",
+     "kind": "primary",
+     "quantity": "I = loss(A1-in) - loss(A1-out)",
+     "estimate": 0.41724581836077657,
+     "lo95": 0.3730267918653596,
+     "hi95": 0.46506793621724357,
+     "n_valid": 10000,
+     "lo9875": 0.3601441812043722,
+     "hi9875": 0.47581764933826165
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss A1-in",
+     "estimate": 0.41687815418321394,
+     "lo95": 0.3743123164441342,
+     "hi95": 0.46355701913252256,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss A1-out",
+     "estimate": -0.00036766417756262104,
+     "lo95": -0.005357256835900157,
+     "hi95": 0.004523064626756914,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, disc outside",
+     "estimate": 0.8837437188978026,
+     "lo95": 0.8432756247931962,
+     "hi95": 0.9112923141073486,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, disc outside",
+     "estimate": 0.5804065484136183,
+     "lo95": 0.550529034403069,
+     "hi95": 0.6124924123578829,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, disc inside",
+     "estimate": 0.4668655647145886,
+     "lo95": 0.39904003911012675,
+     "hi95": 0.5227736600644715,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, disc inside",
+     "estimate": 0.5322001856407168,
+     "lo95": 0.4931915380803664,
+     "hi95": 0.5683804633413029,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, unmodified",
+     "estimate": 0.8837437188978026,
+     "lo95": 0.8432756247931962,
+     "hi95": 0.9112923141073486,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, unmodified",
+     "estimate": 0.5804065484136183,
+     "lo95": 0.550529034403069,
+     "hi95": 0.6124924123578829,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, disc outside",
+     "estimate": 0.9038105566595631,
+     "lo95": 0.8681681581591455,
+     "hi95": 0.9283139271857659,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, disc outside",
+     "estimate": 0.7137744543163265,
+     "lo95": 0.6685916215355907,
+     "hi95": 0.7579868319495727,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, disc inside",
+     "estimate": 0.9041782208371257,
+     "lo95": 0.8681385547720765,
+     "hi95": 0.9298385456119119,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, disc inside",
+     "estimate": 0.7161047289069067,
+     "lo95": 0.6710701896736704,
+     "hi95": 0.7608352692056132,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, unmodified",
+     "estimate": 0.9038105566595631,
+     "lo95": 0.8681681581591455,
+     "hi95": 0.9283139271857659,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, unmodified",
+     "estimate": 0.7137744543163265,
+     "lo95": 0.6685916215355907,
+     "hi95": 0.7579868319495727,
+     "n_valid": 10000
+    }
+   ],
+   "per_fold": [
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss A1-in",
+     "value": 0.46664195700518907
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss A1-out",
+     "value": 0.005189028910303928
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I",
+     "value": 0.46145292809488514
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss A1-in",
+     "value": 0.43487689756346476
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss A1-out",
+     "value": -0.009057277713994116
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I",
+     "value": 0.4439341752774589
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss A1-in",
+     "value": 0.40911961601616775
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss A1-out",
+     "value": -0.01338890994063413
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I",
+     "value": 0.4225085259568019
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss A1-in",
+     "value": 0.3995215311004785
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss A1-out",
+     "value": 0.005162427600100661
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I",
+     "value": 0.39435910350037784
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss A1-in",
+     "value": 0.37423076923076926
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss A1-out",
+     "value": 0.01025641025641022
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I",
+     "value": 0.36397435897435904
+    }
+   ],
+   "uninformative": []
+  },
+  "DINO": {
+   "rows": [
+    {
+     "label": "*",
+     "kind": "primary",
+     "quantity": "I = loss(A1-in) - loss(A1-out)",
+     "estimate": 0.43684115813237967,
+     "lo95": 0.3922767092283582,
+     "hi95": 0.4886840080124995,
+     "n_valid": 10000,
+     "lo9875": 0.37833095668636585,
+     "hi9875": 0.5010106817015804,
+     "result": "The location effect also appeared with DINOv2-L in HIBA"
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss A1-in",
+     "estimate": 0.4315892463326245,
+     "lo95": 0.388358666527269,
+     "hi95": 0.48171893120985554,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss A1-out",
+     "estimate": -0.005251911799755149,
+     "lo95": -0.012111135654491617,
+     "hi95": 0.0008145304360613304,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, disc outside",
+     "estimate": 0.881050213383117,
+     "lo95": 0.84215886468496,
+     "hi95": 0.9086835906157888,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, disc outside",
+     "estimate": 0.5767543246227456,
+     "lo95": 0.5417847461262313,
+     "hi95": 0.6122085039074021,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, disc inside",
+     "estimate": 0.44946096705049243,
+     "lo95": 0.37955683792975425,
+     "hi95": 0.5058897467462871,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, disc inside",
+     "estimate": 0.5099880224683917,
+     "lo95": 0.4648040748610812,
+     "hi95": 0.5482021551253659,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, unmodified",
+     "estimate": 0.881050213383117,
+     "lo95": 0.84215886468496,
+     "hi95": 0.9086835906157888,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, unmodified",
+     "estimate": 0.5767543246227456,
+     "lo95": 0.5417847461262313,
+     "hi95": 0.6122085039074021,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, disc outside",
+     "estimate": 0.8961073861088288,
+     "lo95": 0.8603345060382941,
+     "hi95": 0.9227910262639611,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, disc outside",
+     "estimate": 0.7409939653269364,
+     "lo95": 0.695658474018773,
+     "hi95": 0.7857225398209181,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, disc inside",
+     "estimate": 0.9013592979085839,
+     "lo95": 0.8662002157849362,
+     "hi95": 0.928094149632191,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, disc inside",
+     "estimate": 0.7412852972798527,
+     "lo95": 0.6957236874021261,
+     "hi95": 0.7860909350795641,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, unmodified",
+     "estimate": 0.8961073861088288,
+     "lo95": 0.8603345060382941,
+     "hi95": 0.9227910262639611,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, unmodified",
+     "estimate": 0.7409939653269364,
+     "lo95": 0.695658474018773,
+     "hi95": 0.7857225398209181,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "encoder difference",
+     "quantity": "I(PanDerm-L) - I",
+     "estimate": -0.019595339771603104,
+     "lo95": -0.0493703524320757,
+     "hi95": 0.007962061545036484,
+     "n_valid": 10000
+    }
+   ],
+   "per_fold": [
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss A1-in",
+     "value": 0.49431677786014333
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss A1-out",
+     "value": 0.002100321225599222
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I",
+     "value": 0.4922164566345441
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss A1-in",
+     "value": 0.44954713611430036
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss A1-out",
+     "value": -0.011353488965429204
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I",
+     "value": 0.46090062507972956
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss A1-in",
+     "value": 0.41101427308323857
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss A1-out",
+     "value": -0.01705191360363767
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I",
+     "value": 0.42806618668687624
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss A1-in",
+     "value": 0.3878116343490305
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss A1-out",
+     "value": 0.011583983883152849
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I",
+     "value": 0.37622765046587764
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss A1-in",
+     "value": 0.4152564102564103
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss A1-out",
+     "value": -0.011538461538461497
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I",
+     "value": 0.4267948717948718
+    }
+   ],
+   "uninformative": []
+  },
+  "DL": {
+   "rows": [
+    {
+     "label": "*",
+     "kind": "primary",
+     "quantity": "I = loss(A1-in) - loss(A1-out)",
+     "estimate": 0.3576951344940511,
+     "lo95": 0.31689270933302005,
+     "hi95": 0.4054061429925884,
+     "n_valid": 10000,
+     "lo9875": 0.3046385700074091,
+     "hi9875": 0.4170667006107381,
+     "result": "The location effect also appeared with DermLIP PanDerm-B in HIBA"
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss A1-in",
+     "estimate": 0.36086345727818836,
+     "lo95": 0.3203344225595978,
+     "hi95": 0.4083993471023213,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss A1-out",
+     "estimate": 0.0031683227841372563,
+     "lo95": -0.0019724843883626828,
+     "hi95": 0.00854912031339444,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, disc outside",
+     "estimate": 0.9153314706425897,
+     "lo95": 0.8830392228940188,
+     "hi95": 0.9379691692320813,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, disc outside",
+     "estimate": 0.6014242705268114,
+     "lo95": 0.5664835937122165,
+     "hi95": 0.6391771469755464,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, disc inside",
+     "estimate": 0.5544680133644013,
+     "lo95": 0.48945100106134004,
+     "hi95": 0.6074748903977472,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, disc inside",
+     "estimate": 0.5508439367265581,
+     "lo95": 0.5104400426102345,
+     "hi95": 0.5912464978544614,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-in, unmodified",
+     "estimate": 0.9153314706425897,
+     "lo95": 0.8830392228940188,
+     "hi95": 0.9379691692320813,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-in, unmodified",
+     "estimate": 0.6014242705268114,
+     "lo95": 0.5664835937122165,
+     "hi95": 0.6391771469755464,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, disc outside",
+     "estimate": 0.9302177237615374,
+     "lo95": 0.9018612022731248,
+     "hi95": 0.9514008564528025,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, disc outside",
+     "estimate": 0.7534381089342299,
+     "lo95": 0.7084974820448998,
+     "hi95": 0.7958501582351268,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, disc inside",
+     "estimate": 0.9270494009774002,
+     "lo95": 0.8974578459475102,
+     "hi95": 0.9489639782264525,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, disc inside",
+     "estimate": 0.7478414931133462,
+     "lo95": 0.7025378391041033,
+     "hi95": 0.7901836462631949,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "A1-out, unmodified",
+     "estimate": 0.9302177237615374,
+     "lo95": 0.9018612022731248,
+     "hi95": 0.9514008564528025,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "A1-out, unmodified",
+     "estimate": 0.7534381089342299,
+     "lo95": 0.7084974820448998,
+     "hi95": 0.7958501582351268,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "encoder difference",
+     "quantity": "I(PanDerm-L) - I",
+     "estimate": 0.05955068386672546,
+     "lo95": 0.02505035038348587,
+     "hi95": 0.09428724154831016,
+     "n_valid": 10000
+    }
+   ],
+   "per_fold": [
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss A1-in",
+     "value": 0.45156906350382997
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss A1-out",
+     "value": -0.00728935013590315
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I",
+     "value": 0.4588584136397331
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss A1-in",
+     "value": 0.3699451460645491
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss A1-out",
+     "value": 0.00038270187523914423
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I",
+     "value": 0.36956244418930995
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss A1-in",
+     "value": 0.32209170140204624
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss A1-out",
+     "value": 0.008462801566249789
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I",
+     "value": 0.31362889983579645
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss A1-in",
+     "value": 0.32712163183077303
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss A1-out",
+     "value": 0.011080332409972304
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I",
+     "value": 0.3160412994208007
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss A1-in",
+     "value": 0.3335897435897436
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss A1-out",
+     "value": 0.0032051282051281937
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I",
+     "value": 0.3303846153846154
+    }
+   ],
+   "uninformative": []
+  }
+ },
+ "hair": {
+  "PD": {
+   "rows": [
+    {
+     "label": "*",
+     "kind": "primary",
+     "quantity": "I = interaction of M0",
+     "estimate": 0.5067341085661022,
+     "lo95": 0.45765067187111536,
+     "hi95": 0.5559654132759656,
+     "n_valid": 10000,
+     "lo9875": 0.4429247827642338,
+     "hi9875": 0.5692508417969615
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "I of N0",
+     "estimate": 0.3675758884039302,
+     "lo95": 0.327458841225013,
+     "hi95": 0.404872758968302,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of M0, trained with hair inside",
+     "estimate": 0.3095953479496055,
+     "lo95": 0.272026565277049,
+     "hi95": 0.34721575062280685,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of M0, trained with hair outside",
+     "estimate": -0.1971387606164967,
+     "lo95": -0.22896031631190475,
+     "hi95": -0.16428877181350654,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of N0, trained with hair inside",
+     "estimate": 0.14540081183968212,
+     "lo95": 0.10740717737257498,
+     "hi95": 0.18201419524678855,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of N0, trained with hair outside",
+     "estimate": -0.22217507656424806,
+     "lo95": -0.25425742917279215,
+     "hi95": -0.18878777417983963,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "M0 - N0, hair inside",
+     "estimate": -0.0075516316631154545,
+     "lo95": -0.026120693957558692,
+     "hi95": 0.010911440328709214,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "M0 - N0, hair outside",
+     "estimate": 0.1774266244652939,
+     "lo95": 0.14784667204294744,
+     "hi95": 0.20806181066103843,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "estimate": 0.18497825612840935,
+     "lo95": 0.15257311324711476,
+     "hi95": 0.21779214600394056,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, rev_inside",
+     "estimate": 0.4894202805174298,
+     "lo95": 0.44693688523858893,
+     "hi95": 0.5299315510330099,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, rev_outside",
+     "estimate": 0.7990156284670353,
+     "lo95": 0.7614571002195197,
+     "hi95": 0.8334660547366447,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, corr_inside",
+     "estimate": 0.9460994526257162,
+     "lo95": 0.9349355965329986,
+     "hi95": 0.9556442624329867,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, corr_outside",
+     "estimate": 0.6679335373972484,
+     "lo95": 0.6240951396291547,
+     "hi95": 0.7068980226145032,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, clean",
+     "estimate": 0.7361325853659989,
+     "lo95": 0.7117562918228912,
+     "hi95": 0.759615625265848,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, rev_inside",
+     "estimate": 0.7459982978407667,
+     "lo95": 0.712219713734168,
+     "hi95": 0.7792854038155312,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, rev_outside",
+     "estimate": 0.5488595372242699,
+     "lo95": 0.5080877758674632,
+     "hi95": 0.5906281365346372,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, corr_inside",
+     "estimate": 0.7162360491264043,
+     "lo95": 0.6883445297476501,
+     "hi95": 0.7422716337530788,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, corr_outside",
+     "estimate": 0.8929544880907972,
+     "lo95": 0.8695054963332157,
+     "hi95": 0.9138721584953695,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, clean",
+     "estimate": 0.6235105619321649,
+     "lo95": 0.5973387684833698,
+     "hi95": 0.6486993837803533,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, rev_inside",
+     "estimate": 0.49697191218054526,
+     "lo95": 0.45334434446099503,
+     "hi95": 0.5387967510578923,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, rev_outside",
+     "estimate": 0.6423727240202274,
+     "lo95": 0.5908724523168054,
+     "hi95": 0.6908754617986944,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, corr_inside",
+     "estimate": 0.9538354466100069,
+     "lo95": 0.9434139740296751,
+     "hi95": 0.9625734272216604,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, corr_outside",
+     "estimate": 0.810691228571066,
+     "lo95": 0.776107644742595,
+     "hi95": 0.8411417095994974,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, clean",
+     "estimate": 0.7227294953503864,
+     "lo95": 0.6975513872695313,
+     "hi95": 0.7477405120126298,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, rev_inside",
+     "estimate": 0.5936079893232241,
+     "lo95": 0.5537477849993485,
+     "hi95": 0.6331134491115028,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, rev_outside",
+     "estimate": 0.37143291275897605,
+     "lo95": 0.33512296813965714,
+     "hi95": 0.4086604757863448,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, corr_inside",
+     "estimate": 0.8652518778835676,
+     "lo95": 0.8442846970811669,
+     "hi95": 0.8837802125076214,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, corr_outside",
+     "estimate": 0.9332618265376178,
+     "lo95": 0.9153494010348758,
+     "hi95": 0.9484442527474763,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, clean",
+     "estimate": 0.6314831329108258,
+     "lo95": 0.6072621440967969,
+     "hi95": 0.6562442004583801,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, unmodified, no hair",
+     "estimate": 0.5735286307872236,
+     "lo95": 0.557474470193049,
+     "hi95": 0.5896486941107348,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, unmodified, no hair",
+     "estimate": 0.541603992426665,
+     "lo95": 0.5295762363400726,
+     "hi95": 0.5542795773068511,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, unmodified, no hair",
+     "estimate": 0.5688668132167412,
+     "lo95": 0.552705722802107,
+     "hi95": 0.5860509096215513,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, unmodified, no hair",
+     "estimate": 0.5227518474507467,
+     "lo95": 0.5100924071456328,
+     "hi95": 0.5363642906700141,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, correlated, hair inside",
+     "estimate": 0.815332972538851,
+     "lo95": 0.794687674690021,
+     "hi95": 0.8341110319966883,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, correlated, hair inside",
+     "estimate": 0.5394047580799095,
+     "lo95": 0.5278911354456648,
+     "hi95": 0.5509501633379764,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, correlated, hair inside",
+     "estimate": 0.8189365854540114,
+     "lo95": 0.798153558352933,
+     "hi95": 0.8371084324890414,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, correlated, hair inside",
+     "estimate": 0.6132462559949939,
+     "lo95": 0.5959513223708764,
+     "hi95": 0.6302854648019681,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, correlated, hair outside",
+     "estimate": 0.5355168882264705,
+     "lo95": 0.5157017417302832,
+     "hi95": 0.5568088608788918,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, correlated, hair outside",
+     "estimate": 0.6947310733167374,
+     "lo95": 0.6595953897205781,
+     "hi95": 0.7293163631358048,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, correlated, hair outside",
+     "estimate": 0.5537442239252442,
+     "lo95": 0.529454238842455,
+     "hi95": 0.5791768408499859,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, correlated, hair outside",
+     "estimate": 0.7513056447116051,
+     "lo95": 0.7144411524760044,
+     "hi95": 0.7868147852084392,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, reversed, hair inside",
+     "estimate": 0.5099863073620428,
+     "lo95": 0.4844885078071082,
+     "hi95": 0.5352625239808014,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, reversed, hair inside",
+     "estimate": 0.5599449912150523,
+     "lo95": 0.5428479771011909,
+     "hi95": 0.578547142031005,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, reversed, hair inside",
+     "estimate": 0.5176376681445555,
+     "lo95": 0.4898729481214436,
+     "hi95": 0.5448801657537692,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, reversed, hair inside",
+     "estimate": 0.5210296052694726,
+     "lo95": 0.5080500464570357,
+     "hi95": 0.5349629884825712,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, reversed, hair outside",
+     "estimate": 0.5605533405826412,
+     "lo95": 0.5374188099984195,
+     "hi95": 0.5846391769492972,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, reversed, hair outside",
+     "estimate": 0.5393209358586459,
+     "lo95": 0.5142763356198841,
+     "hi95": 0.5663721959435845,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, reversed, hair outside",
+     "estimate": 0.5657372619303211,
+     "lo95": 0.5350203291498533,
+     "hi95": 0.5951696457044376,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, reversed, hair outside",
+     "estimate": 0.41920724602191817,
+     "lo95": 0.3981435750850159,
+     "hi95": 0.4414873371115043,
+     "n_valid": 10000
+    }
+   ],
+   "per_fold": [
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I = interaction of M0",
+     "value": 0.6197283025366949
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I of N0",
+     "value": 0.40256143586780607
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.3677134931128865
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.2520148094238084
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.17614623495816628
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.2264152009096398
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "M0 - N0, hair inside",
+     "value": 0.020596302921884302
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.2023550724637681
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.1817587695418838
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I = interaction of M0",
+     "value": 0.4881766774266343
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I of N0",
+     "value": 0.4292272000831077
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.31826774500253185
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.16990893242410243
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.16260360080520875
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.26662359927789897
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.014574114435418228
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.12611607142857145
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.14069018586398968
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I = interaction of M0",
+     "value": 0.5492251948651604
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I of N0",
+     "value": 0.41278808673914996
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.30030299382119674
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.24892220104396368
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.17438275872397146
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.2384053280151785
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.007525173368830185
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.12780246913580245
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.13532764250463264
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I = interaction of M0",
+     "value": 0.5866956153399863
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I of N0",
+     "value": 0.3752191727745959
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.38979968802886034
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.19689592731112593
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.16080118765846996
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.21441798511612592
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.022331833703723714
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.23555555555555557
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.2578873892592793
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I = interaction of M0",
+     "value": 0.28984475266203547
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I of N0",
+     "value": 0.21808354655499157
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.17189281978255233
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.11795193287948313
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.05307027705259415
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.16501326950239742
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.013923339729489337
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.19530395374277215
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.2092272934722615
+    }
+   ],
+   "uninformative": []
+  },
+  "DINO": {
+   "rows": [
+    {
+     "label": "*",
+     "kind": "primary",
+     "quantity": "I = interaction of M0",
+     "estimate": 0.5591308111260307,
+     "lo95": 0.5105106152976242,
+     "hi95": 0.6089548249330472,
+     "n_valid": 10000,
+     "lo9875": 0.4944868862765989,
+     "hi9875": 0.622749819775229,
+     "result": "The location effect also appeared with DINOv2-L in ISIC 2019 (natural hair)"
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "I of N0",
+     "estimate": 0.32646043073602454,
+     "lo95": 0.2859869132134138,
+     "hi95": 0.3647272565529004,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of M0, trained with hair inside",
+     "estimate": 0.3147084224790982,
+     "lo95": 0.2750273553312354,
+     "hi95": 0.35363251755950925,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of M0, trained with hair outside",
+     "estimate": -0.24442238864693255,
+     "lo95": -0.2764991573901278,
+     "hi95": -0.2128933803267546,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of N0, trained with hair inside",
+     "estimate": 0.14925839836143057,
+     "lo95": 0.10966115423004051,
+     "hi95": 0.1862943214121535,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of N0, trained with hair outside",
+     "estimate": -0.17720203237459398,
+     "lo95": -0.20984838349710583,
+     "hi95": -0.14473481587288875,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "M0 - N0, hair inside",
+     "estimate": 0.01860351736224486,
+     "lo95": -0.0032978775363326474,
+     "hi95": 0.03879558079222793,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "M0 - N0, hair outside",
+     "estimate": 0.18248647909978455,
+     "lo95": 0.15181141178349025,
+     "hi95": 0.212936131963503,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "estimate": 0.1638829617375397,
+     "lo95": 0.1282326319623226,
+     "hi95": 0.2001402437925014,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, rev_inside",
+     "estimate": 0.4668568641785174,
+     "lo95": 0.4244359507237845,
+     "hi95": 0.5067638914846782,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, rev_outside",
+     "estimate": 0.7815652866576156,
+     "lo95": 0.7419142259426555,
+     "hi95": 0.8189895435573377,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, corr_inside",
+     "estimate": 0.9464800416250428,
+     "lo95": 0.9355610834821778,
+     "hi95": 0.9555853115572254,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, corr_outside",
+     "estimate": 0.673668491311681,
+     "lo95": 0.6319611566065707,
+     "hi95": 0.7120286010361991,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, clean",
+     "estimate": 0.7356130520746357,
+     "lo95": 0.710857238454491,
+     "hi95": 0.7592133152068616,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, rev_inside",
+     "estimate": 0.7711494341834026,
+     "lo95": 0.73725189997004,
+     "hi95": 0.802568885336753,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, rev_outside",
+     "estimate": 0.5267270455364701,
+     "lo95": 0.4830719542520943,
+     "hi95": 0.5682612259205073,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, corr_inside",
+     "estimate": 0.7436096571925489,
+     "lo95": 0.7195374189322218,
+     "hi95": 0.766132628603486,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, corr_outside",
+     "estimate": 0.8884675897614104,
+     "lo95": 0.8642425526701957,
+     "hi95": 0.9098545296737555,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, clean",
+     "estimate": 0.6452197859872524,
+     "lo95": 0.6192733199462991,
+     "hi95": 0.6696724088565283,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, rev_inside",
+     "estimate": 0.44825334681627255,
+     "lo95": 0.4079789042380722,
+     "hi95": 0.4879147020014735,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, rev_outside",
+     "estimate": 0.5975117451777031,
+     "lo95": 0.5489684434327559,
+     "hi95": 0.6444781669430676,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, corr_inside",
+     "estimate": 0.9463191785011812,
+     "lo95": 0.9351459361283354,
+     "hi95": 0.9558625664350159,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, corr_outside",
+     "estimate": 0.7787612025745558,
+     "lo95": 0.7397431341918089,
+     "hi95": 0.8137759897778661,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, clean",
+     "estimate": 0.7037048688738144,
+     "lo95": 0.6783234209298025,
+     "hi95": 0.7290755264274246,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, rev_inside",
+     "estimate": 0.5214425988112795,
+     "lo95": 0.4828864060949369,
+     "hi95": 0.5619626188738011,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, rev_outside",
+     "estimate": 0.34424056643668555,
+     "lo95": 0.306148025348314,
+     "hi95": 0.38240790930058993,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, corr_inside",
+     "estimate": 0.8748147995987443,
+     "lo95": 0.856081504176709,
+     "hi95": 0.8912407413330885,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, corr_outside",
+     "estimate": 0.9348341528682976,
+     "lo95": 0.9173830141893089,
+     "hi95": 0.9502702246123592,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, clean",
+     "estimate": 0.6263412119196647,
+     "lo95": 0.6013331950169173,
+     "hi95": 0.6519718353962611,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, unmodified, no hair",
+     "estimate": 0.5798015752920351,
+     "lo95": 0.5630028722196252,
+     "hi95": 0.5962673437722,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, unmodified, no hair",
+     "estimate": 0.5410529018686624,
+     "lo95": 0.5289529726107353,
+     "hi95": 0.5535839474483452,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, unmodified, no hair",
+     "estimate": 0.5682622780215887,
+     "lo95": 0.5529655856266483,
+     "hi95": 0.5842096818250082,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, unmodified, no hair",
+     "estimate": 0.5328372569521139,
+     "lo95": 0.518135334896022,
+     "hi95": 0.5486828603309158,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, correlated, hair inside",
+     "estimate": 0.8187538637974067,
+     "lo95": 0.7982612551379206,
+     "hi95": 0.8365834678527324,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, correlated, hair inside",
+     "estimate": 0.5312792918270741,
+     "lo95": 0.5213093326928268,
+     "hi95": 0.5414528172314385,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, correlated, hair inside",
+     "estimate": 0.8157960338374888,
+     "lo95": 0.7948545992478255,
+     "hi95": 0.834672976201394,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, correlated, hair inside",
+     "estimate": 0.6305351131615934,
+     "lo95": 0.611764244893574,
+     "hi95": 0.6487639383379967,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, correlated, hair outside",
+     "estimate": 0.5309166340393301,
+     "lo95": 0.5119780388574678,
+     "hi95": 0.5517376494816325,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, correlated, hair outside",
+     "estimate": 0.6948831388745503,
+     "lo95": 0.6584501474394463,
+     "hi95": 0.7297066727367374,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, correlated, hair outside",
+     "estimate": 0.5595837153431479,
+     "lo95": 0.5352264526881141,
+     "hi95": 0.5851540374531942,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, correlated, hair outside",
+     "estimate": 0.7678594270623403,
+     "lo95": 0.7336674208121311,
+     "hi95": 0.7997943217760178,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, reversed, hair inside",
+     "estimate": 0.5031419427871243,
+     "lo95": 0.4771954478816322,
+     "hi95": 0.5288432654704247,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, reversed, hair inside",
+     "estimate": 0.5606779650124435,
+     "lo95": 0.5428911002060317,
+     "hi95": 0.5787924318680965,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, reversed, hair inside",
+     "estimate": 0.48011222353512106,
+     "lo95": 0.45724732124307244,
+     "hi95": 0.5044182791904994,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, reversed, hair inside",
+     "estimate": 0.5104133382074727,
+     "lo95": 0.4943549704549716,
+     "hi95": 0.5287615605633935,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, reversed, hair outside",
+     "estimate": 0.5661159647330619,
+     "lo95": 0.5415403324718653,
+     "hi95": 0.5909337523956157,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, reversed, hair outside",
+     "estimate": 0.5346961144328365,
+     "lo95": 0.5077289080609835,
+     "hi95": 0.5619234452592919,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, reversed, hair outside",
+     "estimate": 0.5403157836584137,
+     "lo95": 0.5191348720824205,
+     "hi95": 0.5629718250254446,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, reversed, hair outside",
+     "estimate": 0.40312394185737227,
+     "lo95": 0.38038699151090316,
+     "hi95": 0.42712303247103606,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "encoder difference",
+     "quantity": "I(PanDerm-L) - I",
+     "estimate": -0.052396702559928454,
+     "lo95": -0.08052274627245809,
+     "hi95": -0.024909539515940413,
+     "n_valid": 10000
+    }
+   ],
+   "per_fold": [
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I = interaction of M0",
+     "value": 0.6068242610103076
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I of N0",
+     "value": 0.4136845594580681
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.38139632107023413
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.22542793994007349
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.21520865046648668
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.1984759089915814
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "M0 - N0, hair inside",
+     "value": 0.03896243291592133
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.23517080745341606
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.19620837453749473
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I = interaction of M0",
+     "value": 0.6357896364451928
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I of N0",
+     "value": 0.35265023535708784
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.3358746360599254
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.2999150003852674
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.1284665464082072
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.22418368894888063
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.028278625366003896
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.06786334325396826
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.09614196861997215
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I = interaction of M0",
+     "value": 0.5580480420448072
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I of N0",
+     "value": 0.3257224699203788
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.28293991391395684
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.27510812813085034
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.14518008649953607
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.18054238342084272
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "M0 - N0, hair inside",
+     "value": 0.05698091332631977
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.15565432098765436
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.09867340766133459
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I = interaction of M0",
+     "value": 0.6495165852610703
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I of N0",
+     "value": 0.3526782943168656
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.39834749650186807
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.2511690887592022
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.19537835032712808
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.1572999439897375
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "M0 - N0, hair inside",
+     "value": 0.008726760258008504
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.22167641325536053
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.21294965299735202
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I = interaction of M0",
+     "value": 0.3454755308687759
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I of N0",
+     "value": 0.1875665946277219
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.17498374484950652
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.1704917860192694
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.0620583581057943
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.1255082365219276
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "M0 - N0, hair inside",
+     "value": 0.01662610567697853
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.2320675105485232
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.21544140487154467
+    }
+   ],
+   "uninformative": []
+  },
+  "DL": {
+   "rows": [
+    {
+     "label": "*",
+     "kind": "primary",
+     "quantity": "I = interaction of M0",
+     "estimate": 0.5482109068597132,
+     "lo95": 0.4954853698549317,
+     "hi95": 0.5997194357537453,
+     "n_valid": 10000,
+     "lo9875": 0.48144801154842043,
+     "hi9875": 0.6132947101555506,
+     "result": "The location effect also appeared with DermLIP PanDerm-B in ISIC 2019 (natural hair)"
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "I of N0",
+     "estimate": 0.40659533862048797,
+     "lo95": 0.363251876725983,
+     "hi95": 0.4478726907736985,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of M0, trained with hair inside",
+     "estimate": 0.29925568147637005,
+     "lo95": 0.26132931828359207,
+     "hi95": 0.33688636578458586,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of M0, trained with hair outside",
+     "estimate": -0.24895522538334314,
+     "lo95": -0.281957454513137,
+     "hi95": -0.2155337433269837,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of N0, trained with hair inside",
+     "estimate": 0.1961386203990534,
+     "lo95": 0.15649587036077264,
+     "hi95": 0.2335503944669777,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "loss",
+     "quantity": "loss of N0, trained with hair outside",
+     "estimate": -0.21045671822143458,
+     "lo95": -0.2424571670406149,
+     "hi95": -0.17734190278753878,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "M0 - N0, hair inside",
+     "estimate": -0.018902088581282284,
+     "lo95": -0.038344703933101625,
+     "hi95": -0.00031445426888489046,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "M0 - N0, hair outside",
+     "estimate": 0.09833008239774949,
+     "lo95": 0.06563029040195123,
+     "hi95": 0.13013334449718883,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "contrast",
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "estimate": 0.11723217097903177,
+     "lo95": 0.08152584816178175,
+     "hi95": 0.15310208393985553,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, rev_inside",
+     "estimate": 0.5029874925051743,
+     "lo95": 0.4602784979275445,
+     "hi95": 0.5429501219594632,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, rev_outside",
+     "estimate": 0.8022431739815443,
+     "lo95": 0.7643343911661212,
+     "hi95": 0.8362297184883871,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, corr_inside",
+     "estimate": 0.942757299294423,
+     "lo95": 0.9317278287263566,
+     "hi95": 0.9521126620741294,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, corr_outside",
+     "estimate": 0.6324825009017698,
+     "lo95": 0.5896974082940591,
+     "hi95": 0.6718304831523179,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained inside, clean",
+     "estimate": 0.7445529673218931,
+     "lo95": 0.7201330824543927,
+     "hi95": 0.7680065645571079,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, rev_inside",
+     "estimate": 0.805523971696954,
+     "lo95": 0.7749970193807579,
+     "hi95": 0.8341110093844738,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, rev_outside",
+     "estimate": 0.5565687463136109,
+     "lo95": 0.5144718844182598,
+     "hi95": 0.5978706998375836,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, corr_inside",
+     "estimate": 0.7113888598998184,
+     "lo95": 0.684807502939864,
+     "hi95": 0.7365567620653195,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, corr_outside",
+     "estimate": 0.8806769442525411,
+     "lo95": 0.8560883294437122,
+     "hi95": 0.9029340513178722,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "M0, trained outside, clean",
+     "estimate": 0.6364127097630585,
+     "lo95": 0.6105290974813828,
+     "hi95": 0.6617852657142306,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, rev_inside",
+     "estimate": 0.5218895810864566,
+     "lo95": 0.4797038450936096,
+     "hi95": 0.5622159804162006,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, rev_outside",
+     "estimate": 0.7180282014855099,
+     "lo95": 0.6695062106848432,
+     "hi95": 0.7616661972731761,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, corr_inside",
+     "estimate": 0.9532731581742333,
+     "lo95": 0.9431472567868022,
+     "hi95": 0.9617980519924014,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, corr_outside",
+     "estimate": 0.7761476808211658,
+     "lo95": 0.7379272713238407,
+     "hi95": 0.8123912641800078,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained inside, clean",
+     "estimate": 0.7776289046969811,
+     "lo95": 0.7533417549355367,
+     "hi95": 0.801489463460176,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, rev_inside",
+     "estimate": 0.668695382137296,
+     "lo95": 0.6309365367917735,
+     "hi95": 0.7051154727627182,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, rev_outside",
+     "estimate": 0.4582386639158614,
+     "lo95": 0.4183325270300044,
+     "hi95": 0.498562893043583,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, corr_inside",
+     "estimate": 0.8843720372617877,
+     "lo95": 0.8671785352572285,
+     "hi95": 0.8996119441385124,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, corr_outside",
+     "estimate": 0.9405107522298619,
+     "lo95": 0.9247066919794923,
+     "hi95": 0.9540131209507801,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "auroc",
+     "quantity": "N0, trained outside, clean",
+     "estimate": 0.6719699719673825,
+     "lo95": 0.6485002306319331,
+     "hi95": 0.6949407156609161,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, unmodified, no hair",
+     "estimate": 0.5820177300943195,
+     "lo95": 0.5652886973625271,
+     "hi95": 0.5987503504237204,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, unmodified, no hair",
+     "estimate": 0.5425534898754936,
+     "lo95": 0.530139263473098,
+     "hi95": 0.555327228399182,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, unmodified, no hair",
+     "estimate": 0.5863368932001474,
+     "lo95": 0.5696745969146265,
+     "hi95": 0.6038178411675971,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, unmodified, no hair",
+     "estimate": 0.5597852265838303,
+     "lo95": 0.5424084069344646,
+     "hi95": 0.5785285108181466,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, correlated, hair inside",
+     "estimate": 0.8019036360391867,
+     "lo95": 0.7806691106616368,
+     "hi95": 0.8206966529871222,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, correlated, hair inside",
+     "estimate": 0.5311068248715403,
+     "lo95": 0.5207976044305217,
+     "hi95": 0.5414721970793466,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, correlated, hair inside",
+     "estimate": 0.8202967207990316,
+     "lo95": 0.8000115003649709,
+     "hi95": 0.8380807360947999,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, correlated, hair inside",
+     "estimate": 0.6265783478952248,
+     "lo95": 0.6079521550996296,
+     "hi95": 0.6445056161521192,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, correlated, hair outside",
+     "estimate": 0.5278560035942972,
+     "lo95": 0.5098142638463845,
+     "hi95": 0.5479567233265946,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, correlated, hair outside",
+     "estimate": 0.6883093967508044,
+     "lo95": 0.6536200840847468,
+     "hi95": 0.7243626152297034,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, correlated, hair outside",
+     "estimate": 0.5784661616549079,
+     "lo95": 0.5480304341226242,
+     "hi95": 0.6102081272358916,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, correlated, hair outside",
+     "estimate": 0.7676684309656953,
+     "lo95": 0.732892668834414,
+     "hi95": 0.8002550463425905,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, reversed, hair inside",
+     "estimate": 0.5230754174235607,
+     "lo95": 0.4959051812658881,
+     "hi95": 0.5499336492921643,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, reversed, hair inside",
+     "estimate": 0.5611308056254457,
+     "lo95": 0.544035189271883,
+     "hi95": 0.5791583610494112,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, reversed, hair inside",
+     "estimate": 0.523411121478681,
+     "lo95": 0.49668014001984834,
+     "hi95": 0.5502774180159243,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, reversed, hair inside",
+     "estimate": 0.5400927813143028,
+     "lo95": 0.5214339185192164,
+     "hi95": 0.5608294267224935,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained inside, reversed, hair outside",
+     "estimate": 0.5550345963412373,
+     "lo95": 0.530823430720948,
+     "hi95": 0.5803769936103542,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "M0, trained outside, reversed, hair outside",
+     "estimate": 0.5464757017578343,
+     "lo95": 0.5212189375010045,
+     "hi95": 0.5729602996385885,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained inside, reversed, hair outside",
+     "estimate": 0.5739201337287264,
+     "lo95": 0.5454262592914996,
+     "hi95": 0.6029888284428117,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "balanced accuracy at 0.5",
+     "quantity": "N0, trained outside, reversed, hair outside",
+     "estimate": 0.4665747113225732,
+     "lo95": 0.44000658360508316,
+     "hi95": 0.49429268470505316,
+     "n_valid": 10000
+    },
+    {
+     "label": "*",
+     "kind": "encoder difference",
+     "quantity": "I(PanDerm-L) - I",
+     "estimate": -0.04147679829361095,
+     "lo95": -0.07028483868427347,
+     "hi95": -0.01132322986032864,
+     "n_valid": 10000
+    }
+   ],
+   "per_fold": [
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I = interaction of M0",
+     "value": 0.6534385752434286
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "I of N0",
+     "value": 0.4603859857702122
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.3647431360348449
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.28869543920858376
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.24112994774016
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.21925603803005222
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "M0 - N0, hair inside",
+     "value": 0.014585569469290405
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.08850931677018636
+    },
+    {
+     "label": "*",
+     "fold": 0,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.07392374730089596
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I = interaction of M0",
+     "value": 0.5750206737225634
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "I of N0",
+     "value": 0.4529023962942782
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.30365127695495664
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.27136939676760674
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.19563382847070865
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.25726856782356955
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.015135504039803571
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.09371899801587302
+    },
+    {
+     "label": "*",
+     "fold": 1,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.1088545020556766
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I = interaction of M0",
+     "value": 0.5983945994645266
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "I of N0",
+     "value": 0.4462131158360627
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.33643298857036674
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.2619616108941598
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.21292418846052608
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.23328892737553664
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.03881744208514937
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.08120987654320988
+    },
+    {
+     "label": "*",
+     "fold": 2,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.12002731862835925
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I = interaction of M0",
+     "value": 0.5657000780931618
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "I of N0",
+     "value": 0.4430749433372881
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.3438856467177785
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.22181443137538326
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.24870321185731237
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.19437173147997572
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.04574773700471563
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.1237037037037037
+    },
+    {
+     "label": "*",
+     "fold": 3,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.16945144070841933
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I = interaction of M0",
+     "value": 0.3485006077748859
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "I of N0",
+     "value": 0.23040025186459834
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of M0, trained with hair inside",
+     "value": 0.14756535910390411
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of M0, trained with hair outside",
+     "value": -0.20093524867098178
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of N0, trained with hair inside",
+     "value": 0.08230192546655946
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "loss of N0, trained with hair outside",
+     "value": -0.14809832639803888
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "M0 - N0, hair inside",
+     "value": -0.009395329246033701
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "M0 - N0, hair outside",
+     "value": 0.10450851695577434
+    },
+    {
+     "label": "*",
+     "fold": 4,
+     "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+     "value": 0.11390384620180805
+    }
+   ],
+   "uninformative": []
+  }
+ }
+}

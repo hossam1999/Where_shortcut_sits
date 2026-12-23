@@ -1,0 +1,73 @@
+{
+ "script": "scripts/replication/extensions/encoder_location/el_run.py",
+ "files": {
+  "HIBA/DL.csv.gz": {
+   "rows": 7314,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "0ac5b9814f4fc4c703be0748354cdfb2f9fd828c6363702b0b12c9ebc936e677",
+   "bytes": 102736
+  },
+  "hair/DL.csv.gz": {
+   "rows": 72184,
+   "images": 12594,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "e1a1c59d12360e7aadf9eb765263cfc95c79ff89437b6775e1437754c8553379",
+   "bytes": 1219502
+  },
+  "HIBA/DINO.csv.gz": {
+   "rows": 7314,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "27aeb79b786dec7ad8387750507ea4b9a4147d4c333b71179876edf4b855b633",
+   "bytes": 101103
+  },
+  "hair/DINO.csv.gz": {
+   "rows": 72184,
+   "images": 12594,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "22bc0413f9d62508c5d05cc4ee8ece9aac65a2b646b02cf4c365bf813bcaa2e8",
+   "bytes": 1214609
+  }
+ }
+}

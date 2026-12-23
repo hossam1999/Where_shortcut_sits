@@ -23,3 +23,12 @@ def test_tables_hold_all_tests_and_every_row_is_starred(S):
 
 def test_family_wording(S):
     Z = copy.deepcopy(S); q = lambda p, e, lo: Z[p][e]["rows"][0].update(lo9875=lo, n_valid=10000); [q(p, e, .1) for p in L.PARTS for e in L.ENC]; f = T.family(Z); assert "did not depend" in f["disc"] and "three encoders" in f["hair"]; q("hair", "DL", -.01); f = T.family(Z); assert "did not depend" in f["disc"] and "which encoders" in f["hair"]; q("HIBA", "DINO", 0); assert "limited to" in T.family(Z)["disc"]
+
+
+def test_publish_strips_the_file_suffix_and_keeps_every_score(tmp_path, monkeypatch):
+    """A74's private table names files (.JPG); the committed IDs have no suffix (as in A80's export)."""
+    import el_run as R, pandas as pd; monkeypatch.setattr(L, "PRIV", tmp_path); monkeypatch.setattr(L, "PRED", tmp_path / "pred"); r = np.random.default_rng(2); (tmp_path / "scores").mkdir(); (tmp_path / "pred").mkdir(); W = {}
+    for p in L.PARTS:
+        k = ["fold", "model", "train_condition", "image"] + (["test_condition"] if p == "HIBA" else []); q = L.base(p)[k].drop_duplicates().reset_index(drop=True); q["score"] = r.random(len(q)); W[p] = (k, q.copy()); q["image"] += ".JPG" if p == "HIBA" else ""; q.to_csv(R.raw_file(p, "DL"), index=False)
+    R.publish("DL")
+    for p in L.PARTS: k, q = W[p]; d = L.load(p, "DL").merge(q, on=k, how="left"); assert len(d) == len(L.base(p)) and np.allclose(d.score_x, d.score_y, atol=1e-12)

@@ -8,6 +8,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import el as L
 NAME = {"PD": "PanDerm-L (A74, A79)", **{e: v["name"] for e, v in L.ENC.items()}}; ORDER = ("PD", "DL", "DINO"); PLACES = ("scripts/replication/extensions/encoder_location", "tests/extensions/encoder_location", "results/extensions/encoder_location_20261223", "results/predictions/A81_encoder_location", "docs/extensions/encoder_location_20261223"); MAN = L.RES / "manifest.json"
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest(); ci = lambda r, a="lo95", b="hi95", s="": f"{r['estimate']:{s}.3f} [{r[a]:.3f}, {r[b]:.3f}]"
+CROP = "resize 256, centre crop 224, ImageNet mean and standard deviation"
+SEES = {("HIBA", "DINO"): CROP, ("hair", "DINO"): CROP, ("HIBA", "DL"): "whole image: resize 224 bicubic, no crop, CLIP mean and standard deviation (model repository)", ("hair", "DL"): "centre crop: resize 256 bilinear, crop 224, ImageNet mean, nearly the same standard deviation (authors' probe code)"}
 FAMILY = {"disc": ("For the added disc in HIBA, the effect did not depend on the encoder tested", "The main claim for added marks is limited to the encoders and data sets where it held, in the abstract as well"), "hair": ("The hair claim may be made for three encoders", "The abstract says for which encoders the effect held with natural hair")}
 
 
@@ -26,10 +28,12 @@ def grid(head, rows): return ["| " + " | ".join(head) + " |", "|" + "---|" * len
 
 def tables(S):
     E = [e for e in ORDER if e in S["HIBA"]]; o = ["### The four primary tests", ""]; prim = {p: S[p]["PD"]["rows"][0]["quantity"] for p in L.PARTS}
-    o += grid(["Label", "Data set", "Encoder", "Interaction I [98.75 % interval]", "Valid draws", "Folds above 0", "Informative", "Result"], [["*", L.PLACE[p], NAME[e], ci(r, "lo9875", "hi9875"), f"{r['n_valid']:,}", f"{sum(x['value'] > 0 for x in S[p][e]['per_fold'] if x['quantity'] == q)} of 5", "**uninformative**" if S[p][e]["uninformative"] else "yes", r["result"]] for p in L.PARTS for e in E if e != "PD" for r in [S[p][e]["rows"][0]] for q in ["I" if p == "HIBA" else r["quantity"]]])
+    o += grid(["Label", "Data set", "Encoder", "Input transform", "Interaction I [98.75 % interval]", "Valid draws", "Folds above 0", "Informative", "Result"], [["*", L.PLACE[p], NAME[e], SEES[p, e], ci(r, "lo9875", "hi9875"), f"{r['n_valid']:,}", f"{sum(x['value'] > 0 for x in S[p][e]['per_fold'] if x['quantity'] == q)} of 5", "**uninformative**" if S[p][e]["uninformative"] else "yes", r["result"]] for p in L.PARTS for e in E if e != "PD" for r in [S[p][e]["rows"][0]] for q in ["I" if p == "HIBA" else r["quantity"]]])
     o += ["PanDerm-L's I from the committed predictions, for comparison: " + "; ".join(f"{L.PLACE[p]} {ci(S[p]['PD']['rows'][0], 'lo9875', 'hi9875')}" for p in L.PARTS) + " (98.75 %).", "", "### PanDerm-L's interaction minus the encoder's (paired, 95 %)", ""]
     o += grid(["Label", "Data set", *(NAME[e] for e in E if e != "PD")], [["*", L.PLACE[p], *(ci(get(S, p, e, "encoder difference", "I(PanDerm-L) - I"), s="+") for e in E if e != "PD")] for p in L.PARTS])
+    if "DL" in E: o += ["DermLIP's two rows use different transforms, so its HIBA and hair interactions are not compared in size. In HIBA its difference from PanDerm-L also includes the different transform (PanDerm-L sees the centre crop).", ""]
     for p in L.PARTS:
+        if "DL" in E: o += [f"*{L.PLACE[p]}, tables below: DermLIP's input is the {SEES[p, 'DL']}.*", ""]
         for kind, t in (("auroc", "AUROC, mean of five folds"), ("loss", "Loss (outside minus inside)"), ("contrast", "Interaction of N0, and masking against the whole image"), ("balanced accuracy at 0.5", "Balanced accuracy at 0.5")):
             q = [x["quantity"] for x in S[p]["PD"]["rows"] if x["kind"] == kind]
             if q: o += [f"### {L.PLACE[p]}: {t} [95 % interval]", ""] + grid(["Label", "Quantity", *(NAME[e] for e in E)], [["*", n, *(ci(get(S, p, e, kind, n)) for e in E)] for n in q])
