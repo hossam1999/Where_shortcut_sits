@@ -2,7 +2,7 @@
  "files": {
   "docs/extensions/encoder_location_20261223/PROTOCOL.md": "05883e644bf90cb79b6b2aa8ce35bc56ef69d71da0133c20cc9626d1879f59c3",
   "docs/extensions/encoder_location_20261223/REPORT.md": "b9bb589b6d52316b6337b34f8c0caa4d09ae1bdcb6c9fdc7e96bdfd402e167fc",
-  "docs/extensions/encoder_location_20261223/STATUS.md": "021ea631c09c3527d53a670cb2b750a1d2b103718c443727f1647b90d6684e81",
+  "docs/extensions/encoder_location_20261223/STATUS.md": "73d73b9e7334095496b1ebab68f00d1e7d4e7a119315b2cb578e32be59425663",
   "results/extensions/encoder_location_20261223/choices_DINO.json": "bc8dc20c5e4e06499e5397195801e406e53b2a12b3fa1a1dbf56f7a259af6aa3",
   "results/extensions/encoder_location_20261223/choices_DL.json": "e44fc2e4976c9b06c4fcb4c1758d554e72c4cef9ce9f884147521a410b2f4867",
   "results/extensions/encoder_location_20261223/features_DINO.json": "9a2182b9429521aaae23f8a9895042bb66b8500a69d8a0b2fef255ed08563a45",
@@ -26,7 +26,7 @@
   "results/predictions/A81_encoder_location/manifest.json": "c15d93baa4f709e017448194d7ee08851e786f281f02bbcd90a85df317166b56",
   "scripts/replication/extensions/encoder_location/el.py": "986e689e7320621e95ff006004559f21d2c8aafa1798164c73f5670eb6ff98e7",
   "scripts/replication/extensions/encoder_location/el_prep.py": "a8477c5aefdbd85de570c5faefd4293e4991790fc80d22d2c040448f1237f9bc",
-  "scripts/replication/extensions/encoder_location/el_report.py": "0c210fe7570a7405cdc87691faa0837f8c7e2cac7e5e42ea238ed2016be3d2b2",
+  "scripts/replication/extensions/encoder_location/el_report.py": "4393014d0198f6b22d9ab2e0b825f5b83edb656815aa3a4515c56e267cfb41d3",
   "scripts/replication/extensions/encoder_location/el_run.py": "6c8d8793d422e185604cbc3c1e2fd7d402a41b7b348d00886745adddf6721bb6",
   "tests/extensions/encoder_location/conftest.py": "cc0526713997691a96c7b08e9d2cd11a78509a00edb88c6913fa3d4063a0994f",
   "tests/extensions/encoder_location/test_fits_stats.py": "c4010ca104436bea6061158a1c1f18306a0f84a541046a1040233d80809f4b26",

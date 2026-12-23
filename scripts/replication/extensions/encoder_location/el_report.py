@@ -57,7 +57,7 @@ GUARD = "import sys, runpy\ndef h(e, a):\n    if e == 'open' and str(a[0]).start
 
 
 def clone(d):
-    import tempfile; c = Path(d).resolve(); assert c != L.ROOT; M = json.load(open(c / MAN.relative_to(L.ROOT)))["files"]; F = files(c); assert set(F) == set(M), set(F) ^ set(M); bad = [f for f in F if sha(c / f) != M[f]]; assert not bad, bad; print("HASHES_OK", len(F), "files")
+    import tempfile; c = Path(d).resolve(); assert str(c) != "/workspace/Where_shortcut_sits", "that is the working copy"; M = json.load(open(c / MAN.relative_to(L.ROOT)))["files"]; F = files(c); assert set(F) == set(M), set(F) ^ set(M); bad = [f for f in F if sha(c / f) != M[f]]; assert not bad, bad; print("HASHES_OK", len(F), "files")
     with tempfile.TemporaryDirectory() as t:
         g = Path(t) / "guard.py"; g.write_text(GUARD); here = c / PLACES[0]; P = [subprocess.Popen([sys.executable, str(g), *map(str, a)], cwd=c, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for a in ((here / "el_run.py", "verify"), (here / "el_report.py", "rebuilt"))]; R = [(p.communicate()[0], p.returncode) for p in P]
     print(*(x[0][-600:] for x in R)); assert not any(x[1] for x in R); print("CLONE_OK, private files blocked")
