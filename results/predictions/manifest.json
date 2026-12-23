@@ -1,0 +1,207 @@
+{
+ "code_commit": "d338871700ce66e4e2138c0dd850c0e150cc8061",
+ "script": "scripts/replication/extensions/final_outputs/fo_predictions.py",
+ "files": {
+  "A74_loc_confirm/HIBA.csv.gz": {
+   "rows": 17066,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "8018c3ff860c10aeef2b708a10287d5669e31ccf409076340e689a833048c4c9",
+   "bytes": 237190
+  },
+  "A76_panderm_loc/HIBA.csv.gz": {
+   "rows": 14628,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "b11db4c7030ec0206b3a193f5742e5f6cd35112339355b88518076aa61a5d0f9",
+   "bytes": 132072
+  },
+  "A74_loc_confirm/MSKCC.csv.gz": {
+   "rows": 95452,
+   "images": 6818,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "ac4294390ceb1aff24df2ff6abd7915ec5046f57d3151a194a49b0be11513cbe",
+   "bytes": 1488888
+  },
+  "A76_panderm_loc/MSKCC.csv.gz": {
+   "rows": 81816,
+   "images": 6818,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "3702be2341d81ab7422afe6b1b6ec780af8b070a5a987af2df3aad3c3f4ed037",
+   "bytes": 870976
+  },
+  "A75_cpt/isic2018_traps.csv.gz": {
+   "rows": 36462,
+   "images": 975,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "c225247a870d6f2c49e7597865e51a36c13ebff6557f4bc0bf7ff173f7e9f9be",
+   "bytes": 513586
+  },
+  "A77_natural19/isic2019_traps.csv.gz": {
+   "rows": 233406,
+   "images": 8726,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "c44f442baba2ab4e8097c47e688e396406db4256e9fa3803de69e74c96a63797",
+   "bytes": 3914931
+  },
+  "A78_same_encoder/isic2018_traps_cpt_encoder.csv.gz": {
+   "rows": 9270,
+   "images": 975,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "eec21ae45882256d533f975468ea0bf23935f62f40a2a510551d959fd45730c7",
+   "bytes": 130006
+  },
+  "A78_same_encoder/isic2019_traps_epvt_encoder.csv.gz": {
+   "rows": 18543,
+   "images": 6181,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "378af5257deed5ba474a3100cf2e6eae08fc0ea4acd6e7505e271dd136f62efb",
+   "bytes": 316464
+  },
+  "A79_hair_location/main_design.csv.gz": {
+   "rows": 180460,
+   "images": 12594,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "db40127bd727b85a8d31d3eac405b8728f94caa6f52950466cb091edb026a77a",
+   "bytes": 2988810
+  },
+  "A79_hair_location/source_design.csv.gz": {
+   "rows": 148000,
+   "images": 9458,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "f3dff10efd8e49123f1fdb33594fe7572e8f8c64d53040910355f95e72386a08",
+   "bytes": 2447941
+  },
+  "A79_hair_location/nocorner_design.csv.gz": {
+   "rows": 111690,
+   "images": 8160,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "b2e9b94a97f9cc9626673117a79c091531f54a915fd9de95dab0118a1f6d33c8",
+   "bytes": 1802244
+  },
+  "A79_hair_location/part_b_isic2018_traps.csv.gz": {
+   "rows": 6180,
+   "images": 975,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "2989fd43a19b6029b1e34cc70da944bd7df17c8a85ffb9c23a4013b7f5cd09ad",
+   "bytes": 87004
+  }
+ }
+}

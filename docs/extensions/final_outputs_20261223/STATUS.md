@@ -1,2 +1,4 @@
 # A80 status log
 - 2026-12-23 — Registered. No output exists.
+- 2026-12-23 12:18 — Started. Machine total US$5.22 at this time (US$0.127 per hour); A80's spend counts from here, limit US$2. The code of A74 to A79 is reused unchanged; no earlier study is refitted, selected or tuned.
+- 2026-12-23 12:40 — **Part 1 done.** `results/predictions/`: 12 files, 842,973 rows, 14.9 MB, allowed columns only (`fo.check_table`, tested); scores are the saved text. Groups are numbers in the sort order of the original names, so the published bootstrap draws are reproduced. `fo_check.py` recomputed the primary contrasts of A74 to A79 (estimates and intervals, 45 numbers) from the committed files: all equal, largest difference 8e-17. One slip was fixed before any push: the bias level of A77 was first written as "1.0" instead of "1". The fitted classifiers are 74 MB in all (limit 20 MB), so their hashes are committed instead (`classifier_hashes.json`).
