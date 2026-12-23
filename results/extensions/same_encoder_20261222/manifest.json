@@ -1,0 +1,109 @@
+{
+ "study": "A78 SAMEENC-20261222-v1",
+ "written_utc": "2026-12-23 06:16",
+ "results": {
+  "E1: T4 on CPT's encoder - CPT, mean of splits 1-5": "With CPT's own pretrained encoder, T4 still exceeded our reproduction of CPT",
+  "E2: T4 on EPVT's encoder - EPVT, bias 1, split 1": "With EPVT's own pretrained encoder, our reproduction of EPVT exceeded T4"
+ },
+ "freeze_commit": "13ee004295e9fef0dc6f33b554f93a7a3be35519",
+ "code_commit": "c4bc3d2d8a89638cc93a3f1dcfbdf39b1d30b628",
+ "code_sha256": {
+  "scripts/replication/extensions/same_encoder/se.py": "a885d6366e332c84a2441907aefefc7c862b5ad35695ae3c5fe665179b2d68e4",
+  "scripts/replication/extensions/same_encoder/se_feats.py": "46ad4fc3faeb9af0e453e30906e5bdc3acef193c0c4ac578cd97757142bb848c",
+  "scripts/replication/extensions/same_encoder/se_run.py": "346915776cdb3da31202654e927668063566cb708f80a5798f975f1c5b52fcbf",
+  "scripts/replication/extensions/natural19/n19.py": "7da4267fcf083f3ac0d76cf302b9e4e15a03eb538b08f03adf265f6fdc3dd072",
+  "scripts/replication/extensions/natural19/n19_run.py": "51be2cc3a3c433af6f7710266a5278d40335e4e642713061ac70313fcd809852",
+  "scripts/replication/extensions/cpt/cp_core.py": "4627c73fc0778df0930c2e4cca30eadf8118bae68dc56a7ecf8cb04d4f9c0aec",
+  "scripts/replication/extensions/cpt/cp_score.py": "ea9d7782a6b3012bf63c19b2f3189ebe669b1d8ba02d00aeee4db00b5023cbf2",
+  "scripts/replication/extensions/loc_confirm/lc.py": "705b031d98323eeea5736e8dfbb95dccadffb0b99955eb9547f8eb4b695466c8",
+  "scripts/replication/extensions/a7_a8_pad/stages.py": "3ae37b71a6d616571857f4571ae1a6b3cbeecbad31a26a05fcb682bf43d37b7c",
+  "scripts/replication/extensions/a7_a8_pad/core.py": "ac325e8dd85ce51164c0d0030c16cdfe556ff534bdaf5ca55a47783fb45829c6",
+  "scripts/replication/v17/v17feat.py": "6d95421be2c5255c253688f8b6a6e2b26319a082a98055ce207445a2d4d92240",
+  "scripts/extensions/multiclass_final/t4_kit/bench.py": "7a4b8faffb7bb20234b75e9d6bcbb09acf4c9b4a426870962bbd9a40c0996022"
+ },
+ "protocol_sha256": "a680f9e29986c8fae0f1a1c181d15669296451dbefcf517dfea333666291ed19",
+ "start_markers": {
+  "cbd.started": "2026-12-23 06:00:36 UTC",
+  "n19.started": "2026-12-23 06:06:45 UTC"
+ },
+ "results_sha256": {
+  "choices.json": "125b571150ea7242fff9b4f721c5cbe61cedf03084cc6e313fc61f1e2e2b9460",
+  "per_split.csv": "8c1de2491a9a0e4941b5c9e4079c26d2337e945f4050e9ea02124b7fea7f48ad",
+  "results.csv": "5659d3a6900cacaf3f53603b06099e02937c8674dac685b6948e8f3c71c2eded"
+ },
+ "private_sha256": {
+  "predictions_cbd.csv.gz": "2380c77b18bda0109e2b1739d9b0af15d7c7dd308fb3106f7fdd4266d4c088c5",
+  "predictions_n19.csv.gz": "e23f205e953f76faa05ec98cac111bcd52d5ee4962fd952aca20bfa4b0aa8456",
+  "A75 CPT predictions": "a3cdb4e63b23b3d598f8eedf422a63584c8426f5ca2bb1c12b05bc80168a63e8",
+  "A75 T4 predictions": "224dcbc74fd1738ae3cd825b5f6cbda1c69870721883a9833db1962bbebc5429",
+  "A77 predictions": "b7d9275a2bceb573db43ef191a2db4f5bc751ee3edd8a89caab991e0fe17b85b"
+ },
+ "inputs": {
+  "features": {
+   "B21k_cbd_clean.npz": {
+    "images": 2594,
+    "shape": [
+     2594,
+     4,
+     768
+    ],
+    "sha256": "44e12e925b68ff371fb0ac27ecb6c46ad34dd9a7ec0f7f1bb5dce4dde74cb93b"
+   },
+   "B21k_cbd_inside.npz": {
+    "images": 2479,
+    "shape": [
+     2479,
+     4,
+     768
+    ],
+    "sha256": "f940abd1e4ed20cfa0d75154d59d51ccb8aa06610a22fe63daf0932ff20a5f58"
+   },
+   "B21k_cbd_outside.npz": {
+    "images": 2479,
+    "shape": [
+     2479,
+     4,
+     768
+    ],
+    "sha256": "f9ddfc2c849ce3a09fb5e65433554050f359aa4b1dfdd8a03c75df75a5187c70"
+   },
+   "B1k_n19_clean.npz": {
+    "images": 20361,
+    "shape": [
+     20361,
+     4,
+     768
+    ],
+    "sha256": "f78c8e8aa880958a81cfd7aa0461d55d0ba67465c328009db76407538fc6dcdb"
+   },
+   "B1k_n19_inside.npz": {
+    "images": 14180,
+    "shape": [
+     14180,
+     4,
+     768
+    ],
+    "sha256": "4acf743075967e29e1884f8d324559ee1e20422927999b8d5ba090857d81553d"
+   },
+   "B1k_n19_outside.npz": {
+    "images": 14180,
+    "shape": [
+     14180,
+     4,
+     768
+    ],
+    "sha256": "423bcdcd65aceec337068a33c32941acca82ddd023b702b0163e22eef730a2d7"
+   }
+  },
+  "inputs": {
+   "images224.npz": "3d52c190c70c0669ae6d82656adda966b0dee0058bb489321c1f899f314438c3",
+   "location/disc_images.npz": "7d4d0e428a01206ef0b8fa2723d11a2605e5a1fb80f0bb3b27acd8fa3c01c7c2",
+   "location/presence.pkl": "f9aaff0cf57980e7c34888720c578afbcd4c49780a5939cc843feb75163c2220"
+  },
+  "n19_table": "76d97302fedb65e1b3e80dc7d4ac1322e179dcfc017b359365d0b6ea879f6840",
+  "encoders": {
+   "B21k": "ac7478131e1b77e5c2f0225849730bd19ee89cfffe600c2dfd2272b34a50a43d",
+   "B1k": "c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9"
+  }
+ }
+}

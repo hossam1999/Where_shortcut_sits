@@ -16,3 +16,6 @@
   Validation AUROC, T4 / T3 / N0. ISIC 2018 splits 1-5: 0.758 / 0.495 / 0.492; 0.668 / 0.372 / 0.364; 0.735 / 0.472 / 0.509; 0.630 / 0.414 / 0.452; 0.671 / 0.412 / 0.422. ISIC 2019 split 1: 0.922 / 0.946 / 0.945.
   Several choices lie at an end of the registered grid (T4 on ISIC 2018: lambda 1, C 0.3 or 1; most others C 30). The grid is not extended.
   **Order of scoring:** ISIC 2018 now (CPT is scored). ISIC 2019 only after A77 is frozen, because A77 uses the same test images.
+- 2026-12-23 06:18 — **Step 4: scored once per benchmark, reported.** Markers 06:00:36 (ISIC 2018, 9,270 rows, sha256 2380c77b18bda0109e2b1739d9b0af15d7c7dd308fb3106f7fdd4266d4c088c5) and 06:06:45 UTC (ISIC 2019, 18,543 rows, sha256 e23f205e953f76faa05ec98cac111bcd52d5ee4962fd952aca20bfa4b0aa8456).
+  E1 0.038 [0.001, 0.074]: "With CPT's own pretrained encoder, T4 still exceeded our reproduction of CPT". E2 -0.040 [-0.058, -0.022]: "With EPVT's own pretrained encoder, our reproduction of EPVT exceeded T4".
+  **Repair after scoring:** the table step stopped on a missing row; `se_tables.py` (with a test) hands the frozen function a copy of E1's row. Frozen files and saved statistics are unchanged; statistics and tables rebuild identically. Study complete.
