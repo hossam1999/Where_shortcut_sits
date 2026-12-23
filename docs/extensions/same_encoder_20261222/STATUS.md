@@ -12,3 +12,7 @@
   sha256 B21k clean 44e12e925b68ff371fb0ac27ecb6c46ad34dd9a7ec0f7f1bb5dce4dde74cb93b, inside f940abd1e4ed20cfa0d75154d59d51ccb8aa06610a22fe63daf0932ff20a5f58, outside f9ddfc2c849ce3a09fb5e65433554050f359aa4b1dfdd8a03c75df75a5187c70;
   B1k clean f78c8e8aa880958a81cfd7aa0461d55d0ba67465c328009db76407538fc6dcdb, inside 4acf743075967e29e1884f8d324559ee1e20422927999b8d5ba090857d81553d, outside 423bcdcd65aceec337068a33c32941acca82ddd023b702b0163e22eef730a2d7.
   Fits are queued: a task starts only when A77 and A78 together have fewer than three running, so A77 keeps its slots.
+- 2026-12-23 06:00 — **Step 3: settings chosen on validation images only and frozen; nothing scored.** 210 fits, no failed candidate. Each task took 7-8.5 min (ISIC 2018, five splits) and 148 min (ISIC 2019), in CPU slots that A77 had left free.
+  Validation AUROC, T4 / T3 / N0. ISIC 2018 splits 1-5: 0.758 / 0.495 / 0.492; 0.668 / 0.372 / 0.364; 0.735 / 0.472 / 0.509; 0.630 / 0.414 / 0.452; 0.671 / 0.412 / 0.422. ISIC 2019 split 1: 0.922 / 0.946 / 0.945.
+  Several choices lie at an end of the registered grid (T4 on ISIC 2018: lambda 1, C 0.3 or 1; most others C 30). The grid is not extended.
+  **Order of scoring:** ISIC 2018 now (CPT is scored). ISIC 2019 only after A77 is frozen, because A77 uses the same test images.
