@@ -1,0 +1,9 @@
+PanDerm-L I mask            0.5067 [0.4584, 0.5557] valid 10000
+PanDerm-L I whole           0.3676 [0.3281, 0.4052] valid 10000
+PanDerm-L I mask - I whole  0.1392 [0.0990, 0.1810] valid 10000
+DermLIP   I mask            0.5482 [0.4960, 0.5999] valid 10000
+DermLIP   I whole           0.4066 [0.3636, 0.4476] valid 10000
+DermLIP   I mask - I whole  0.1416 [0.1059, 0.1788] valid 10000
+DINOv2    I mask            0.5591 [0.5099, 0.6093] valid 10000
+DINOv2    I whole           0.3265 [0.2866, 0.3647] valid 10000
+DINOv2    I mask - I whole  0.2327 [0.1877, 0.2802] valid 10000
