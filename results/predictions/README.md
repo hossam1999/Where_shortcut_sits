@@ -12,7 +12,7 @@ Made by `scripts/replication/extensions/final_outputs/fo_predictions.py` (commit
 | model | classifier, named as in the study's report |
 | train_condition | what differed in training (mark position, seed, bias, encoder) |
 | test_condition | test set or image version |
-| label | 1 melanoma, 0 any other diagnosis |
+| label | 1 melanoma, 0 any other diagnosis; **except MSKCC (A74, A76)**, where 1 is PanDerm's `binary_label`: 1,194 of the 2,386 positives are melanoma, the others are mostly basal and squamous cell carcinomas |
 | score | as saved: probability of melanoma; for CPT the logit difference (0 is probability 0.5) |
 | group | bootstrap unit as an anonymous number. The numbers follow the sort order of the original names, so the published bootstrap draws are reproduced. One numbering for A74 and A76 per data set, one for A77 and A78, one for A79. Without this column the unit is the image |
 
