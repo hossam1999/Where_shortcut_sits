@@ -280,8 +280,8 @@ def verdict(d):
     """Section 5, from the rows of results.csv.  d: frame with columns test, set, quantity, result."""
     P = {q: d[d.test == q].result.tolist() for q in ("P1", "P2", "P3", "P4")}; ok = {q: v == ["pass"] for q, v in P.items()}; n = d[d.test == "no loss"]; need = 9; bad = [f"{r.set}: {r.quantity}" for r in n.itertuples() if r.result != "pass"] + ([f"{need - len(n)} no-loss tests are missing"] if len(n) < need else [])
     if ok["P1"] and ok["P2"] and not bad: t = "T5 replaces T4 as the proposed method; T4 stays in the supplement: better than erasure-based T4 against natural artifacts, without a measurable loss elsewhere" + ("; better than reweighting alone in both benchmarks" if ok["P3"] and ok["P4"] else ""); r = "1 and 2" if ok["P3"] and ok["P4"] else "1"
-    elif not ok["P1"] and not ok["P2"]: t = "T4 stays; T5 is one row in the supplement; the combination did not improve on T4"; r = "4"
-    else: t = "T4 stays; T5 is one row in the supplement with its result; failed: " + "; ".join([q for q in ("P1", "P2") if not ok[q]] + bad); r = "3"
+    elif not ok["P1"] and not ok["P2"]: t = "T4 stays; the combination did not improve on T4; T5 is reported in this repository only (addendum 1)"; r = "4"
+    else: t = "T4 stays; T5 is reported in this repository only (addendum 1); failed: " + "; ".join([q for q in ("P1", "P2") if not ok[q]] + bad); r = "3"
     return {"row_of_section_5": r, "wording": t, "primary": ok, "failed_no_loss_tests": bad}
 
 
