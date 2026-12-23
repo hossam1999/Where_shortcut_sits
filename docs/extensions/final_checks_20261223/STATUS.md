@@ -20,3 +20,10 @@ All times are UTC. Every row of this study is "*".
 8. **Body site** is the first level of ISIC's site field. Anogenital region, and no entry, count as other or unknown.
 9. **Correlated test sets** of A79 get weights by the same rule (descriptive only). The clean set has no hair and is not weighted or scored.
 10. **Visible discs** (Part 1): A74's list. It is committed as extra rows of the new predictions, so that the table can be rebuilt.
+
+## Progress
+- 2026-12-23 18:43 — **Part 4: the balance rule fails in all five folds, so C5 has no verdict (protocol section 5). Known before any Part 4 score.**
+  - Reason: after raking, the largest standardised difference is above 0.15 in every training and reversed test set (0.20 to 0.90 in training, 0.55 to 1.38 in the reversed test sets). The other two limits are met everywhere: effective sample size at least 90 % of the images, 54 to 98 melanomas.
+  - Why: the 90/10 link leaves very few images in the smaller groups: 16 to 19 melanomas without hair in each training set, 5 to 10 melanomas with hair in each reversed test set. In 76 of the 157 categories above the limit, one side has no image at all, so no weight can balance them.
+  - Nothing is changed: no other limit, category or weight rule. The descriptive numbers of Part 4 are still computed and reported, with the remaining differences in `balance.csv`. They do not show that age, sex and body site are balanced.
+  - One engineering fix: the metadata reader (pandas and pyarrow versions clash) now calls pyarrow directly. No rule changed.

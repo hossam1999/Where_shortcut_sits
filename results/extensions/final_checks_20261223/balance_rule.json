@@ -1,0 +1,1690 @@
+{
+ "metadata_sha256": "faee5ce229c9923914b0ea5ffb7c069eae3d2e19730849f42abd1a2a68d99134",
+ "limits": {
+  "largest absolute standardised difference": 0.15,
+  "effective sample size, share of images": 0.25,
+  "melanomas": 20
+ },
+ "failed_folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "reasons": {
+  "0": [
+   "train_inside: largest standardised difference 0.85",
+   "train_outside: largest standardised difference 0.35",
+   "rev_inside: largest standardised difference 0.82",
+   "rev_outside: largest standardised difference 0.71"
+  ],
+  "1": [
+   "train_inside: largest standardised difference 0.90",
+   "train_outside: largest standardised difference 0.20",
+   "rev_inside: largest standardised difference 1.38",
+   "rev_outside: largest standardised difference 0.94"
+  ],
+  "2": [
+   "train_inside: largest standardised difference 0.48",
+   "train_outside: largest standardised difference 0.30",
+   "rev_inside: largest standardised difference 0.60",
+   "rev_outside: largest standardised difference 0.56"
+  ],
+  "3": [
+   "train_inside: largest standardised difference 0.33",
+   "train_outside: largest standardised difference 0.35",
+   "rev_inside: largest standardised difference 0.76",
+   "rev_outside: largest standardised difference 0.81"
+  ],
+  "4": [
+   "train_inside: largest standardised difference 0.81",
+   "train_outside: largest standardised difference 0.31",
+   "rev_inside: largest standardised difference 0.81",
+   "rev_outside: largest standardised difference 0.55"
+  ]
+ },
+ "sets": {
+  "0_train_inside": {
+   "images": 1315,
+   "melanoma": 188,
+   "effective_images": 1188.7212197456977,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.316261652037509,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1014,
+     "rounds": 16,
+     "largest_difference": 9.409921782940062e-07,
+     "effective_images": 1008.3443915055537
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 113,
+     "rounds": 28,
+     "largest_difference": 8.532900935762089e-07,
+     "effective_images": 59.38807203424444
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 19,
+     "rounds": 200,
+     "largest_difference": 0.044495545288855465,
+     "effective_images": 7.453797481121385
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 169,
+     "rounds": 8,
+     "largest_difference": 6.834021994972517e-07,
+     "effective_images": 166.47339743625375
+    }
+   ]
+  },
+  "0_val_inside": {
+   "images": 666,
+   "melanoma": 326,
+   "effective_images": 552.6470603632122,
+   "smallest_weight": 0.1,
+   "largest_weight": 9.254993986051316,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 306,
+     "rounds": 31,
+     "largest_difference": 9.890657285058224e-07,
+     "effective_images": 303.40836944097674
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 34,
+     "rounds": 200,
+     "largest_difference": 0.10389711138127072,
+     "effective_images": 8.238658321817441
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 32,
+     "rounds": 33,
+     "largest_difference": 9.274947911919185e-07,
+     "effective_images": 17.963524620555752
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 294,
+     "rounds": 8,
+     "largest_difference": 7.313097756256326e-07,
+     "effective_images": 291.35365728781636
+    }
+   ]
+  },
+  "0_rev_inside": {
+   "images": 1061,
+   "melanoma": 86,
+   "effective_images": 958.7832506136565,
+   "smallest_weight": 0.1,
+   "largest_weight": 8.356923076923076,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 97,
+     "rounds": 18,
+     "largest_difference": 8.982351452080373e-07,
+     "effective_images": 48.600421790967346
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 878,
+     "rounds": 14,
+     "largest_difference": 9.68227721578202e-07,
+     "effective_images": 869.9465188965975
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 77,
+     "rounds": 11,
+     "largest_difference": 4.4172552149390754e-07,
+     "effective_images": 74.72672419297241
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 9,
+     "rounds": 200,
+     "largest_difference": 0.35866684438663676,
+     "effective_images": 5.3840061532131145
+    }
+   ]
+  },
+  "0_corr_inside": {
+   "images": 730,
+   "melanoma": 334,
+   "effective_images": 679.2753407771905,
+   "smallest_weight": 0.1,
+   "largest_weight": 3.2877476063716156,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 357,
+     "rounds": 18,
+     "largest_difference": 8.313412740573733e-07,
+     "effective_images": 354.29152406394036
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 39,
+     "rounds": 18,
+     "largest_difference": 6.970614551127241e-07,
+     "effective_images": 27.221516734072754
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 33,
+     "rounds": 200,
+     "largest_difference": 0.06053617006182099,
+     "effective_images": 16.891321810572336
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 301,
+     "rounds": 8,
+     "largest_difference": 2.977300911557318e-07,
+     "effective_images": 297.6013810036923
+    }
+   ]
+  },
+  "0_train_outside": {
+   "images": 1315,
+   "melanoma": 188,
+   "effective_images": 1247.880041716397,
+   "smallest_weight": 0.21700153856774554,
+   "largest_weight": 5.160261608130167,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1012,
+     "rounds": 14,
+     "largest_difference": 7.004650233177756e-07,
+     "effective_images": 1008.4785843483924
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 115,
+     "rounds": 11,
+     "largest_difference": 3.280019837681447e-07,
+     "effective_images": 74.3404115291744
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 18,
+     "rounds": 124,
+     "largest_difference": 9.874782411767313e-07,
+     "effective_images": 15.06293734624269
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 170,
+     "rounds": 8,
+     "largest_difference": 4.8063473317983e-07,
+     "effective_images": 169.21481035748846
+    }
+   ]
+  },
+  "0_val_outside": {
+   "images": 415,
+   "melanoma": 43,
+   "effective_images": 394.56864658431994,
+   "smallest_weight": 0.14840453310570187,
+   "largest_weight": 2.8169627721184636,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 336,
+     "rounds": 43,
+     "largest_difference": 9.656221475091986e-07,
+     "effective_images": 334.9807392974591
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 45,
+     "largest_difference": 8.261911493834262e-07,
+     "effective_images": 24.186186304611745
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 4,
+     "rounds": 200,
+     "largest_difference": 0.4980694980694981,
+     "effective_images": 3.282973621103117
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 39,
+     "rounds": 31,
+     "largest_difference": 8.506502678917727e-07,
+     "effective_images": 37.08940015184584
+    }
+   ]
+  },
+  "0_rev_outside": {
+   "images": 563,
+   "melanoma": 80,
+   "effective_images": 517.9069243217435,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.023498956864137,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 48,
+     "rounds": 30,
+     "largest_difference": 8.723188666404091e-07,
+     "effective_images": 25.194487065030387
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 435,
+     "rounds": 11,
+     "largest_difference": 9.929145881257262e-07,
+     "effective_images": 431.828454831467
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 72,
+     "rounds": 12,
+     "largest_difference": 6.775518105461842e-07,
+     "effective_images": 71.26667136980839
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 8,
+     "rounds": 200,
+     "largest_difference": 0.19480519480519484,
+     "effective_images": 6.642487064167062
+    }
+   ]
+  },
+  "0_corr_outside": {
+   "images": 443,
+   "melanoma": 54,
+   "effective_images": 382.1054204038713,
+   "smallest_weight": 0.1,
+   "largest_weight": 7.176524634070725,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 350,
+     "rounds": 9,
+     "largest_difference": 6.955399092789527e-07,
+     "effective_images": 347.9636325378038
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 39,
+     "rounds": 66,
+     "largest_difference": 9.07737581878898e-07,
+     "effective_images": 14.489733601216757
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 5,
+     "rounds": 200,
+     "largest_difference": 0.2768200955712752,
+     "effective_images": 3.7280936700889735
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 49,
+     "rounds": 19,
+     "largest_difference": 7.756952304233122e-07,
+     "effective_images": 48.14121855237846
+    }
+   ]
+  },
+  "1_train_inside": {
+   "images": 1351,
+   "melanoma": 183,
+   "effective_images": 1265.1390678360406,
+   "smallest_weight": 0.10006746147787023,
+   "largest_weight": 3.9899545753398518,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1051,
+     "rounds": 18,
+     "largest_difference": 6.91325484632882e-07,
+     "effective_images": 1046.5579508420185
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 117,
+     "rounds": 200,
+     "largest_difference": 0.004280821917808219,
+     "effective_images": 72.61356462795017
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 18,
+     "rounds": 62,
+     "largest_difference": 8.901209162803791e-07,
+     "effective_images": 10.495451980948156
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 165,
+     "rounds": 17,
+     "largest_difference": 9.950254472000652e-07,
+     "effective_images": 162.20986756113274
+    }
+   ]
+  },
+  "1_val_inside": {
+   "images": 684,
+   "melanoma": 319,
+   "effective_images": 622.8290437632999,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.917961608836099,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 329,
+     "rounds": 8,
+     "largest_difference": 7.2089634373107e-07,
+     "effective_images": 327.2888032394726
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 77,
+     "largest_difference": 9.437130326639398e-07,
+     "effective_images": 20.544058173649077
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 33,
+     "rounds": 200,
+     "largest_difference": 0.0691431944644906,
+     "effective_images": 15.68887010092518
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 286,
+     "rounds": 6,
+     "largest_difference": 9.529393460994129e-07,
+     "effective_images": 284.05087398692694
+    }
+   ]
+  },
+  "1_rev_inside": {
+   "images": 1025,
+   "melanoma": 98,
+   "effective_images": 947.6164543695381,
+   "smallest_weight": 0.1,
+   "largest_weight": 5.868141410549038,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 94,
+     "rounds": 13,
+     "largest_difference": 4.459391139133295e-07,
+     "effective_images": 54.489408246535426
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 833,
+     "rounds": 6,
+     "largest_difference": 1.056612687899694e-07,
+     "effective_images": 826.8294527035969
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 89,
+     "rounds": 13,
+     "largest_difference": 6.23385176312663e-07,
+     "effective_images": 87.11151504198463
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 9,
+     "rounds": 200,
+     "largest_difference": 0.45206634128022094,
+     "effective_images": 4.939986836128123
+    }
+   ]
+  },
+  "1_corr_inside": {
+   "images": 666,
+   "melanoma": 326,
+   "effective_images": 621.3843253681118,
+   "smallest_weight": 0.1,
+   "largest_weight": 3.5285763193191375,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 306,
+     "rounds": 7,
+     "largest_difference": 1.736118035999823e-07,
+     "effective_images": 303.41781215746863
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 34,
+     "rounds": 61,
+     "largest_difference": 9.993080267445276e-07,
+     "effective_images": 18.26269380387394
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 32,
+     "rounds": 26,
+     "largest_difference": 6.431068906853632e-07,
+     "effective_images": 22.23480365772941
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 294,
+     "rounds": 7,
+     "largest_difference": 5.521835858557367e-07,
+     "effective_images": 292.14915295361783
+    }
+   ]
+  },
+  "1_train_outside": {
+   "images": 1351,
+   "melanoma": 183,
+   "effective_images": 1253.4263218343806,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.977739726027398,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1054,
+     "rounds": 12,
+     "largest_difference": 6.613071067661236e-07,
+     "effective_images": 1049.833434529049
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 114,
+     "rounds": 200,
+     "largest_difference": 0.006849315068493149,
+     "effective_images": 67.81480406817242
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 18,
+     "rounds": 200,
+     "largest_difference": 0.01934905847974834,
+     "effective_images": 8.034849262341247
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 165,
+     "rounds": 9,
+     "largest_difference": 7.095130359902058e-07,
+     "effective_images": 163.98395341918095
+    }
+   ]
+  },
+  "1_val_outside": {
+   "images": 429,
+   "melanoma": 63,
+   "effective_images": 366.7551680274554,
+   "smallest_weight": 0.1,
+   "largest_weight": 7.472109490064095,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 330,
+     "rounds": 9,
+     "largest_difference": 9.191562675425757e-07,
+     "effective_images": 327.40655872169015
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 200,
+     "largest_difference": 0.0002715313325885038,
+     "effective_images": 12.499518236970282
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 7,
+     "rounds": 200,
+     "largest_difference": 0.2619047619047619,
+     "effective_images": 5.646709525851841
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 56,
+     "rounds": 16,
+     "largest_difference": 7.547703028132347e-07,
+     "effective_images": 55.178938195044225
+    }
+   ]
+  },
+  "1_rev_outside": {
+   "images": 575,
+   "melanoma": 63,
+   "effective_images": 533.7548857391998,
+   "smallest_weight": 0.1,
+   "largest_weight": 3.705206664387665,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 53,
+     "rounds": 29,
+     "largest_difference": 9.362496947162846e-07,
+     "effective_images": 32.307676337778396
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 459,
+     "rounds": 13,
+     "largest_difference": 9.998459295623013e-07,
+     "effective_images": 455.7240770859523
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 57,
+     "rounds": 18,
+     "largest_difference": 8.45638447433128e-07,
+     "effective_images": 56.08437792871065
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 6,
+     "rounds": 200,
+     "largest_difference": 0.3200189485581121,
+     "effective_images": 2.937110076027399
+    }
+   ]
+  },
+  "1_corr_outside": {
+   "images": 415,
+   "melanoma": 43,
+   "effective_images": 399.38345250319315,
+   "smallest_weight": 0.29038712130612543,
+   "largest_weight": 2.903225806451613,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 336,
+     "rounds": 42,
+     "largest_difference": 9.218471460036015e-07,
+     "effective_images": 334.93028439716164
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 27,
+     "largest_difference": 7.545829803223825e-07,
+     "effective_images": 26.922795253048655
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 4,
+     "rounds": 200,
+     "largest_difference": 0.30159676806056535,
+     "effective_images": 2.9973878521484223
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 39,
+     "rounds": 20,
+     "largest_difference": 8.24672781285507e-07,
+     "effective_images": 37.390832492456425
+    }
+   ]
+  },
+  "2_train_inside": {
+   "images": 1319,
+   "melanoma": 173,
+   "effective_images": 1249.4349581477775,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.711603458646694,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1031,
+     "rounds": 21,
+     "largest_difference": 8.577625864834848e-07,
+     "effective_images": 1026.6859240951949
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 115,
+     "rounds": 200,
+     "largest_difference": 0.004363001745200698,
+     "effective_images": 85.46552891580147
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 17,
+     "rounds": 200,
+     "largest_difference": 0.1598244334487677,
+     "effective_images": 6.609563570638919
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 156,
+     "rounds": 9,
+     "largest_difference": 4.646923432716221e-07,
+     "effective_images": 153.40320337917177
+    }
+   ]
+  },
+  "2_val_inside": {
+   "images": 742,
+   "melanoma": 339,
+   "effective_images": 633.9412554074952,
+   "smallest_weight": 0.1,
+   "largest_weight": 9.345131556472815,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 363,
+     "rounds": 14,
+     "largest_difference": 9.56702010512095e-07,
+     "effective_images": 360.2892306346718
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 40,
+     "rounds": 37,
+     "largest_difference": 8.898302825133264e-07,
+     "effective_images": 23.857128641931798
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 33,
+     "rounds": 32,
+     "largest_difference": 8.92709570043948e-07,
+     "effective_images": 8.988304908345096
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 306,
+     "rounds": 9,
+     "largest_difference": 2.5363244859910594e-07,
+     "effective_images": 297.7075457223473
+    }
+   ]
+  },
+  "2_rev_inside": {
+   "images": 1085,
+   "melanoma": 94,
+   "effective_images": 1015.1519405218804,
+   "smallest_weight": 0.12751386255323047,
+   "largest_weight": 3.8385388755257743,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 99,
+     "rounds": 200,
+     "largest_difference": 0.006054490413723512,
+     "effective_images": 63.362154697317536
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 892,
+     "rounds": 12,
+     "largest_difference": 8.366782534661305e-07,
+     "effective_images": 883.7495327024153
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 84,
+     "rounds": 14,
+     "largest_difference": 7.951807112771547e-07,
+     "effective_images": 82.12244020813458
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 10,
+     "rounds": 200,
+     "largest_difference": 0.2988907816628258,
+     "effective_images": 5.340803602687482
+    }
+   ]
+  },
+  "2_corr_inside": {
+   "images": 684,
+   "melanoma": 319,
+   "effective_images": 610.901335878967,
+   "smallest_weight": 0.1,
+   "largest_weight": 5.576892665533183,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 329,
+     "rounds": 9,
+     "largest_difference": 5.491062948781433e-07,
+     "effective_images": 327.4567293485549
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 200,
+     "largest_difference": 0.0005775484606733716,
+     "effective_images": 13.762547201429216
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 33,
+     "rounds": 64,
+     "largest_difference": 8.989007480864064e-07,
+     "effective_images": 20.209177431805916
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 286,
+     "rounds": 6,
+     "largest_difference": 8.953606266404179e-07,
+     "effective_images": 284.765483026664
+    }
+   ]
+  },
+  "2_train_outside": {
+   "images": 1319,
+   "melanoma": 173,
+   "effective_images": 1236.0188853963887,
+   "smallest_weight": 0.1,
+   "largest_weight": 6.362901565880693,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1032,
+     "rounds": 14,
+     "largest_difference": 8.628399713779544e-07,
+     "effective_images": 1029.2818719979998
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 114,
+     "rounds": 200,
+     "largest_difference": 0.0043630017452007,
+     "effective_images": 82.79818305479095
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 18,
+     "rounds": 200,
+     "largest_difference": 0.033717614474226276,
+     "effective_images": 5.550459404368095
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 155,
+     "rounds": 7,
+     "largest_difference": 5.87332318641165e-07,
+     "effective_images": 152.5461723553945
+    }
+   ]
+  },
+  "2_val_outside": {
+   "images": 419,
+   "melanoma": 45,
+   "effective_images": 346.92046523811194,
+   "smallest_weight": 0.1,
+   "largest_weight": 6.382824918676444,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 338,
+     "rounds": 7,
+     "largest_difference": 2.7129905721956504e-07,
+     "effective_images": 335.80421872554103
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 200,
+     "largest_difference": 0.00013391514699323537,
+     "effective_images": 11.151329575768697
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 5,
+     "rounds": 200,
+     "largest_difference": 0.2574864101769032,
+     "effective_images": 3.368456054160167
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 40,
+     "rounds": 20,
+     "largest_difference": 6.685362272662587e-07,
+     "effective_images": 37.91090966357853
+    }
+   ]
+  },
+  "2_rev_outside": {
+   "images": 581,
+   "melanoma": 81,
+   "effective_images": 546.4454300043992,
+   "smallest_weight": 0.1,
+   "largest_weight": 3.5841630291400253,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 50,
+     "rounds": 200,
+     "largest_difference": 0.009999999999999998,
+     "effective_images": 31.763731800716332
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 450,
+     "rounds": 41,
+     "largest_difference": 8.695677382684203e-07,
+     "effective_images": 447.4108141739313
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 72,
+     "rounds": 20,
+     "largest_difference": 8.423134684742983e-07,
+     "effective_images": 70.10117283612524
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 9,
+     "rounds": 200,
+     "largest_difference": 0.1930848405410412,
+     "effective_images": 6.490859627110679
+    }
+   ]
+  },
+  "2_corr_outside": {
+   "images": 429,
+   "melanoma": 63,
+   "effective_images": 396.86724290195076,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.255338243172878,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 330,
+     "rounds": 9,
+     "largest_difference": 8.295953397019495e-07,
+     "effective_images": 328.46193078983487
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 37,
+     "largest_difference": 8.706316998452479e-07,
+     "effective_images": 20.94268660129404
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 7,
+     "rounds": 200,
+     "largest_difference": 0.08565900661002346,
+     "effective_images": 3.6473970454223004
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 56,
+     "rounds": 14,
+     "largest_difference": 8.031228347082919e-07,
+     "effective_images": 55.14163098913608
+    }
+   ]
+  },
+  "3_train_inside": {
+   "images": 1327,
+   "melanoma": 183,
+   "effective_images": 1244.3999476626582,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.476361698596752,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1030,
+     "rounds": 28,
+     "largest_difference": 9.110558076043385e-07,
+     "effective_images": 1025.9626655683253
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 114,
+     "rounds": 11,
+     "largest_difference": 7.579021857884172e-07,
+     "effective_images": 75.24569749251124
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 18,
+     "rounds": 200,
+     "largest_difference": 0.15128842431353817,
+     "effective_images": 7.784000988888999
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 165,
+     "rounds": 8,
+     "largest_difference": 5.725276219226139e-07,
+     "effective_images": 163.32559026192405
+    }
+   ]
+  },
+  "3_val_inside": {
+   "images": 707,
+   "melanoma": 313,
+   "effective_images": 652.2181506825767,
+   "smallest_weight": 0.1,
+   "largest_weight": 3.9394462098453,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 354,
+     "rounds": 15,
+     "largest_difference": 8.89741216027369e-07,
+     "effective_images": 352.5852181018434
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 40,
+     "rounds": 24,
+     "largest_difference": 8.761039292926043e-07,
+     "effective_images": 24.45146246739238
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 30,
+     "rounds": 22,
+     "largest_difference": 6.934335767261324e-07,
+     "effective_images": 16.18441857304409
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 283,
+     "rounds": 11,
+     "largest_difference": 7.30649480473744e-07,
+     "effective_images": 276.2471816852341
+    }
+   ]
+  },
+  "3_rev_inside": {
+   "images": 1047,
+   "melanoma": 76,
+   "effective_images": 966.2964303654887,
+   "smallest_weight": 0.1,
+   "largest_weight": 5.949936789428596,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 98,
+     "rounds": 9,
+     "largest_difference": 9.669438077730685e-07,
+     "effective_images": 55.840172403172225
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 873,
+     "rounds": 5,
+     "largest_difference": 5.137846663672008e-07,
+     "effective_images": 865.9265394528114
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 69,
+     "rounds": 14,
+     "largest_difference": 6.272798879214392e-07,
+     "effective_images": 67.46712008129647
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 7,
+     "rounds": 200,
+     "largest_difference": 0.3190977563823392,
+     "effective_images": 4.168799278974446
+    }
+   ]
+  },
+  "3_corr_inside": {
+   "images": 742,
+   "melanoma": 339,
+   "effective_images": 631.4359783320738,
+   "smallest_weight": 0.1,
+   "largest_weight": 8.858407079646017,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 363,
+     "rounds": 14,
+     "largest_difference": 6.789229844306882e-07,
+     "effective_images": 360.43357907607606
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 40,
+     "rounds": 39,
+     "largest_difference": 8.419403250137236e-07,
+     "effective_images": 22.224585693161018
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 33,
+     "rounds": 34,
+     "largest_difference": 9.726251918029671e-07,
+     "effective_images": 9.222312824892441
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 306,
+     "rounds": 9,
+     "largest_difference": 5.707904306984091e-07,
+     "effective_images": 296.06958104691114
+    }
+   ]
+  },
+  "3_train_outside": {
+   "images": 1327,
+   "melanoma": 183,
+   "effective_images": 1291.3616093686817,
+   "smallest_weight": 0.1,
+   "largest_weight": 2.618662104421433,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1029,
+     "rounds": 30,
+     "largest_difference": 9.695207111200255e-07,
+     "effective_images": 1027.039867988108
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 115,
+     "rounds": 200,
+     "largest_difference": 0.003496503496503496,
+     "effective_images": 93.79436365153627
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 17,
+     "rounds": 200,
+     "largest_difference": 0.1308751758533968,
+     "effective_images": 11.89179072310391
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 166,
+     "rounds": 8,
+     "largest_difference": 9.81732125593382e-07,
+     "effective_images": 164.65535496882686
+    }
+   ]
+  },
+  "3_val_outside": {
+   "images": 430,
+   "melanoma": 57,
+   "effective_images": 378.14764157428084,
+   "smallest_weight": 0.1,
+   "largest_weight": 5.436723135891853,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 335,
+     "rounds": 30,
+     "largest_difference": 9.55545870101257e-07,
+     "effective_images": 332.8856892220473
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 38,
+     "rounds": 200,
+     "largest_difference": 0.066786186831162,
+     "effective_images": 16.169676004167666
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 7,
+     "rounds": 200,
+     "largest_difference": 0.12549383309008882,
+     "effective_images": 4.433452320098922
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 50,
+     "rounds": 200,
+     "largest_difference": 0.0175438596491228,
+     "effective_images": 48.563097467363335
+    }
+   ]
+  },
+  "3_rev_outside": {
+   "images": 529,
+   "melanoma": 54,
+   "effective_images": 484.296022294452,
+   "smallest_weight": 0.11227693975231179,
+   "largest_weight": 3.8946346776820837,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 47,
+     "rounds": 29,
+     "largest_difference": 8.212471824808887e-07,
+     "effective_images": 24.858539403407622
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 428,
+     "rounds": 19,
+     "largest_difference": 7.710446386192948e-07,
+     "effective_images": 425.2060028192149
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 49,
+     "rounds": 200,
+     "largest_difference": 0.018518518518518517,
+     "effective_images": 47.04111425216781
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 5,
+     "rounds": 200,
+     "largest_difference": 0.05315146242642066,
+     "effective_images": 3.513784312412615
+    }
+   ]
+  },
+  "3_corr_outside": {
+   "images": 419,
+   "melanoma": 45,
+   "effective_images": 344.93295031846935,
+   "smallest_weight": 0.1,
+   "largest_weight": 7.709641856124424,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 338,
+     "rounds": 9,
+     "largest_difference": 6.573947060953267e-07,
+     "effective_images": 335.48160086341403
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 36,
+     "rounds": 200,
+     "largest_difference": 0.055913550914613586,
+     "effective_images": 10.725771987697202
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 5,
+     "rounds": 200,
+     "largest_difference": 0.2244372908650614,
+     "effective_images": 4.158828777409965
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 40,
+     "rounds": 13,
+     "largest_difference": 6.986764757854758e-07,
+     "effective_images": 38.468654042533664
+    }
+   ]
+  },
+  "4_train_inside": {
+   "images": 1298,
+   "melanoma": 178,
+   "effective_images": 1236.0613119501988,
+   "smallest_weight": 0.3385614249256657,
+   "largest_weight": 3.7983035541699106,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1009,
+     "rounds": 23,
+     "largest_difference": 9.611118327763901e-07,
+     "effective_images": 1004.9766050509708
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 111,
+     "rounds": 11,
+     "largest_difference": 6.506256798322063e-07,
+     "effective_images": 74.00401490760066
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 18,
+     "rounds": 19,
+     "largest_difference": 7.552678303324178e-07,
+     "effective_images": 14.874029052986161
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 160,
+     "rounds": 6,
+     "largest_difference": 4.3437737151652556e-07,
+     "effective_images": 158.28947001650252
+    }
+   ]
+  },
+  "4_val_inside": {
+   "images": 730,
+   "melanoma": 334,
+   "effective_images": 666.1080150096025,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.026270131278009,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 357,
+     "rounds": 10,
+     "largest_difference": 7.677098397620985e-07,
+     "effective_images": 355.2348058446065
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 39,
+     "rounds": 36,
+     "largest_difference": 9.32855204249794e-07,
+     "effective_images": 24.048480454573195
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 33,
+     "rounds": 200,
+     "largest_difference": 0.04241121337035142,
+     "effective_images": 14.872522657553047
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 301,
+     "rounds": 8,
+     "largest_difference": 3.0896294136995017e-07,
+     "effective_images": 297.2698896496157
+    }
+   ]
+  },
+  "4_rev_inside": {
+   "images": 1021,
+   "melanoma": 92,
+   "effective_images": 946.1830536155416,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.42983182998722,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 93,
+     "rounds": 16,
+     "largest_difference": 5.661421231817343e-07,
+     "effective_images": 53.99528649332508
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 836,
+     "rounds": 36,
+     "largest_difference": 8.586911220444249e-07,
+     "effective_images": 830.283026895605
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 82,
+     "rounds": 13,
+     "largest_difference": 7.267870946181532e-07,
+     "effective_images": 80.69869215564758
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 10,
+     "rounds": 200,
+     "largest_difference": 0.020736863685350437,
+     "effective_images": 6.070310382804042
+    }
+   ]
+  },
+  "4_corr_inside": {
+   "images": 707,
+   "melanoma": 313,
+   "effective_images": 600.9627094531359,
+   "smallest_weight": 0.1,
+   "largest_weight": 6.030152382836479,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 354,
+     "rounds": 12,
+     "largest_difference": 9.41002623999071e-07,
+     "effective_images": 350.69920315267785
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 40,
+     "rounds": 200,
+     "largest_difference": 0.01612560788608014,
+     "effective_images": 15.005507800902306
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 30,
+     "rounds": 200,
+     "largest_difference": 0.018414570503052563,
+     "effective_images": 11.079332712055741
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 283,
+     "rounds": 11,
+     "largest_difference": 5.30463884373944e-07,
+     "effective_images": 279.48870561193377
+    }
+   ]
+  },
+  "4_train_outside": {
+   "images": 1298,
+   "melanoma": 178,
+   "effective_images": 1236.9009695670147,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.6173441203379735,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 1008,
+     "rounds": 24,
+     "largest_difference": 7.660220825399244e-07,
+     "effective_images": 1004.903663668237
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 112,
+     "rounds": 200,
+     "largest_difference": 0.005357142857142859,
+     "effective_images": 84.37788971487191
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 16,
+     "rounds": 200,
+     "largest_difference": 0.05792863664816703,
+     "effective_images": 6.52173088772368
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 162,
+     "rounds": 9,
+     "largest_difference": 2.730485360591395e-07,
+     "effective_images": 160.91399629268273
+    }
+   ]
+  },
+  "4_val_outside": {
+   "images": 443,
+   "melanoma": 54,
+   "effective_images": 425.8898742715811,
+   "smallest_weight": 0.22258700842443452,
+   "largest_weight": 3.196541804504868,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 350,
+     "rounds": 8,
+     "largest_difference": 7.282331584961693e-07,
+     "effective_images": 349.0940697134655
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 39,
+     "rounds": 26,
+     "largest_difference": 7.873282192871756e-07,
+     "effective_images": 28.16730895655995
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 5,
+     "rounds": 200,
+     "largest_difference": 0.12755102040816327,
+     "effective_images": 4.296768740959796
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 49,
+     "rounds": 17,
+     "largest_difference": 6.573792623310037e-07,
+     "effective_images": 47.95080754408336
+    }
+   ]
+  },
+  "4_rev_outside": {
+   "images": 528,
+   "melanoma": 54,
+   "effective_images": 499.5801915945865,
+   "smallest_weight": 0.1,
+   "largest_weight": 2.818367631467114,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 47,
+     "rounds": 200,
+     "largest_difference": 0.006329113924050632,
+     "effective_images": 31.7580726817994
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 427,
+     "rounds": 11,
+     "largest_difference": 5.338621831968426e-07,
+     "effective_images": 424.95310232313807
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 48,
+     "rounds": 20,
+     "largest_difference": 9.515773892188051e-07,
+     "effective_images": 46.50975502414235
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 6,
+     "rounds": 200,
+     "largest_difference": 0.2200988163032942,
+     "effective_images": 3.6420042179063197
+    }
+   ]
+  },
+  "4_corr_outside": {
+   "images": 430,
+   "melanoma": 57,
+   "effective_images": 393.5222576768134,
+   "smallest_weight": 0.1,
+   "largest_weight": 4.481899668721779,
+   "groups": [
+    {
+     "y": 0,
+     "hair": 0,
+     "images": 335,
+     "rounds": 20,
+     "largest_difference": 7.813500817761138e-07,
+     "effective_images": 331.3852921726979
+    },
+    {
+     "y": 0,
+     "hair": 1,
+     "images": 38,
+     "rounds": 27,
+     "largest_difference": 6.919403634508825e-07,
+     "effective_images": 20.216429718795563
+    },
+    {
+     "y": 1,
+     "hair": 0,
+     "images": 7,
+     "rounds": 200,
+     "largest_difference": 0.1852355505425099,
+     "effective_images": 5.366590485407335
+    },
+    {
+     "y": 1,
+     "hair": 1,
+     "images": 50,
+     "rounds": 15,
+     "largest_difference": 6.369875117373525e-07,
+     "effective_images": 49.36096237610153
+    }
+   ]
+  }
+ },
+ "weights_sha256": "3d13f10ed070910d3b1425e59fc337635747817ce31163f093fa321286beda05"
+}

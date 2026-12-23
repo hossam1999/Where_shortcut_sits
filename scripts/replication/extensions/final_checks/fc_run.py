@@ -69,7 +69,7 @@ def weight_table(): w = pd.read_csv(L.PRIV / "weights.csv", dtype={"image": str}
 
 
 def weights():
-    o = L.PRIV / "weights.csv"; assert not o.exists(); sys.path.append("/workspace/envs/pdf_tools"); E = H.load_design(); E = {(k, s): e for (q, k, s), e in E.items() if q == "main" and s != "clean"}; ids = sorted({i for e in E.values() for i in e.image}); meta = pd.read_parquet(META, columns=["isic_id", "age_approx", "sex", "anatom_site_1"]); demo = L.demographics(meta[meta.isic_id.isin(set(ids))], ids); W, B, T, S = [], [], {}, {}
+    o = L.PRIV / "weights.csv"; assert not o.exists(); sys.path.append("/workspace/envs/pdf_tools"); E = H.load_design(); E = {(k, s): e for (q, k, s), e in E.items() if q == "main" and s != "clean"}; ids = sorted({i for e in E.values() for i in e.image}); import pyarrow.parquet as pq; meta = pd.DataFrame(pq.read_table(META, columns=["isic_id", "age_approx", "sex", "anatom_site_1"]).to_pydict()); demo = L.demographics(meta[meta.isic_id.isin(set(ids))], ids); W, B, T, S = [], [], {}, {}
     for (k, s), e in E.items():
         x = L.covariates(e, demo); w, info = L.balance_weights(e, x); d = L.differences(e, x, w); T[(k, s)] = (e, w, d); W.append(pd.DataFrame({"fold": k, "set": s, "image": e.image, "w": w})); S[f"{k}_{s}"] = {"images": len(e), "melanoma": int(e.y.sum()), "effective_images": L.ess(w), "smallest_weight": w.min(), "largest_weight": w.max(), "groups": info}
         B.append(d.groupby(["y", "variable"]).agg(largest_before=("before", lambda v: v.abs().max()), largest_after=("after", lambda v: v.abs().max())).reset_index().assign(fold=k, set=s))
