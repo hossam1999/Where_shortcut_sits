@@ -19,3 +19,12 @@ Honest map of what is and is not new, for the paper's positioning. Each row: clo
 
 Sources: arXiv 2302.00070; arXiv 2506.10703 (SPLINCE); arXiv 2310.11991; arXiv 2306.12673; arXiv 2208.09756;
 CVPRW 2020 Bissoto; arXiv 2412.04030; arXiv 2504.18983.
+
+## Search update, 2026-12-23 (web search excerpts only; full texts not opened, so read each paper before citing details)
+Question: has anyone compared the same shortcut inside and outside the region of interest, or shown that masking depends on it? No direct precedent was found in ten searches.
+- **Zawish & Davy, "When Masking Helps or Hurts Robustness in Compressed CLIP", arXiv 2609.39704 (2026 preprint).** Closest in idea: background masking helps on some benchmarks and hurts on others, and an excerpt contrasts background-spurious with in-object-spurious data.
+  Natural images, token pruning, no placement experiment. Cite and distinguish.
+- **Sourget et al., "Mask of Truth", J Imaging Inform Med 39(1):767–784, doi 10.1007/s10278-025-01531-5.** Removes the region of interest in chest X-ray and fundus images. Does not move the shortcut. Must be cited.
+- **Boland, Tsaftaris, Dahdouh, MELBA 2025 (arXiv 2511.17421).** Localised against diffuse shortcuts, including ISIC 2017. Extent of the shortcut, not its position relative to the lesion.
+- **Jin et al., MaskMedPaint (arXiv 2411.10686).** States that the method assumes the spurious feature is separable from the region of interest.
+- **"Impact of Caliper Annotations…" (Clinical Ultrasound 2026, hepatocellular carcinoma and hemangioma).** Caliper presence, not position.

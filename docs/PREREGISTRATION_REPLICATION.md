@@ -2206,3 +2206,7 @@ three-version training control. An added comparison marked "*", not a confirmato
 **A78 (2026-12-22; author's request; before any CPT or A77 test score and before any feature or fit of its own).**
 `docs/extensions/same_encoder_20261222/PROTOCOL.md` (SAMEENC-20261222-v1): T4's training method on CPT's encoder (ViT-B/16 ImageNet-21k; ISIC 2018 trap sets) and on EPVT's starting encoder
 (ViT-B/16 ImageNet-1k; ISIC 2019 trap set, bias 1, split 1). Two contrasts, 97.5 % intervals, every row "*". Nothing already committed is rerun.
+
+**A79 (2026-12-23; author's request; before any fit or score of its own).**
+`docs/extensions/hair_location_20261223/PROTOCOL.md` (HAIRLOC-20261223-v1): the training × test location interaction of the masked classifier with naturally occurring hair in ISIC 2019, with lesion size and source balanced (H1), and the value of erasure on masked images with
+hair inside the lesion (H2); k = 2, 97.5 % intervals, every row "*". Part B, descriptive: erasure on unmodified images alone against T4 on the ISIC 2018 trap sets. Related DINOv2 results were known.

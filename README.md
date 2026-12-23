@@ -1,7 +1,7 @@
 # Where the Shortcut Sits
 
 **Masking cannot remove what is inside the region of interest.** This repository contains everything behind the
-manuscript submitted to BMC Medical Imaging (`manuscript_bmc/manuscript.pdf`, Additional file 1
+manuscript prepared for BMC Medical Imaging, never submitted (`manuscript_bmc/manuscript.pdf`, Additional file 1
 `manuscript_bmc/additional_file_1.pdf`): data preparation, pre-registered experiments, the audit of fourteen published
 mitigation methods, statistics, figures and a backbone-agnostic tool. Earlier versions (`paper/`, `paper_neurips/`,
 `report/`) are kept as archives and do not contain the audit or the final arm.
@@ -67,7 +67,7 @@ Every method is deterministic given seed and features: the per-dataset `*_univer
 analysis scripts fall back to it when a historical per-ablation folder is absent (identical predictions, verified).
 
 ## Results you will get
-- `manuscript_bmc/` — the submitted manuscript and Additional file 1 (current); `FINAL_SUBMISSION_CHECK.md` lists the
+- `manuscript_bmc/` — an earlier manuscript and Additional file 1 (never submitted); `FINAL_SUBMISSION_CHECK.md` lists the
   open author items.
 - `docs/REPLICATION_RESULTS.md` — the audit: summary table for all fourteen papers, then one section per paper (gate,
   comparison, location test, files); `results/replication/<paper>/` holds the per-image scores and tables;
@@ -89,7 +89,7 @@ analysis scripts fall back to it when a historical per-ablation folder is absent
   specificity on the unaltered test sets.
 - `paper/main.pdf`, `paper_neurips/main.pdf` — earlier versions (journal draft of November 2026; U-MtE-centred NeurIPS
   format), archived; `manuscript_bmc/` is the current manuscript.
-- `report/full/full_report.pdf` — **complete standalone research record** (pilot → submitted manuscript, Stages 0–17, updated December 2026): every stage's design,
+- `report/full/full_report.pdf` — **complete standalone research record** (pilot → earlier manuscript, Stages 0–17, updated December 2026): every stage's design,
   data, seeds, leakage assessment, results, figures, real images, conclusions, the external review, and every
   pre-registration/audit document verbatim (`make report_full`).
 - `report/report.pdf` — plain-language project report with real example images of every dataset and all plots; its

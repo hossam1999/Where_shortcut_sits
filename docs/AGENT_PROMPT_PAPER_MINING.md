@@ -10,7 +10,7 @@ that need an account.
 
 THE THESIS (what a good candidate must speak to)
 "Masking cannot remove what is inside the region of interest: location-dependent shortcut learning in medical image
-classification" (Elkady, Ghanem, Hafez; BMC Medical Imaging, submitted). Claim: shortcut artifacts (rulers, calipers, markers,
+classification" (Elkady, Ghanem, Hafez; prepared for BMC Medical Imaging, never submitted). Claim: shortcut artifacts (rulers, calipers, markers,
 burned-in text, chest drains, debris, letters) are removed by ROI masking only when they sit OUTSIDE the ROI; inside the ROI,
 masking fails, and the shortcut's location decides which mitigation works. Our methods: (a) mask_cmc, a class-conditional
 constraint on the competitor's own features; (b) DINOv2 ViT-B/14 + mask_cmc; (c) U-MtE, label-free (the information-matched
