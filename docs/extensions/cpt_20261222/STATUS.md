@@ -28,3 +28,6 @@
   Committed: 0.6840, 0.6916, 0.6765, 0.7082, 0.6912; mean 0.6903. Largest split difference 0.0036 (limit 0.02), mean difference 0.0017 (limit 0.01). The paired comparison is therefore available and uses the refit.
   The PanDerm features of the clean images are not byte-identical to T4B's (other machine); predictions sha256 224dcbc74fd1738ae3cd825b5f6cbda1c69870721883a9833db1962bbebc5429.
   Study A77 runs beside this one from now on (author's approval). It may hold the start of a CPT run between two runs; no run is stopped or changed.
+- 2026-12-23 01:50 — **Steps 3 and 5: training finished, choices frozen, nothing scored.** Variant P on splits 1-4, seeds 0-2: 12 runs, 100 epochs each, none diverged, about 26 min per run.
+  Best validation AUROC (seeds 0/1/2): split 1 0.6814, 0.7180, 0.7523; split 2 0.6317, 0.7347, 0.6796; split 3 0.6690, 0.6890, 0.5801; split 4 0.5871, 0.6133, 0.6076.
+  All 36 checkpoints were reloaded and reproduce their recorded validation AUROC. `choices.json` is written; scoring starts only after the remote copy is verified.
