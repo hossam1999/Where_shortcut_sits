@@ -1,6 +1,8 @@
 """A84, all steps after the features (CPU, float64, CUDA hidden).
     python cm_run.py inventory                       reused files by hash; committed T4 and RW-all numbers reproduced from results/predictions/ -> inventory.json
     python cm_run.py select <set> <split> <arm>      the whole grid of one arm on training and validation rows; arms V1 V2 V3 T3 T4 RW-all
+    python cm_run.py refit <set> <split>             Part 3: T3 and T4 at their recorded settings (stages.fit8)
+    python cm_run.py nine <split> plain|erase        Part 6: T4-9-Z plus weights, its own grid, clean validation weighted F1
     python cm_run.py table                           balanced validation AUROC of every version and set, and the version the rule gives
 CM_THREADS sets the threads of one process (default 4)."""
 import os, sys
@@ -55,6 +57,28 @@ def select(s, k, arm):
         w = Q.recorded(s, k, arm) if arm in ("T3", "T4") else None
         if w: c = out["choice_plain"]; out["recorded"] = {**w, "score_at_recorded_setting_now": res["plain"][(w["lambda"], w["C"])], "same_setting": [c["lambda"], c["C"]] == [w["lambda"], w["C"]]}
     out["seconds"] = round(time.time() - t0); save(o, out); c = out.get("choice_balanced", out.get("choice")); print("SELECT_DONE", nm, {q: c.get(q) for q in ("lambda", "C", "score", "val_auroc", "status")}, out.get("recorded"), f"{time.time() - t0:.0f}s; peak {A77.peak():.1f} GB", flush=True)
+
+
+# ------------------------------------------------------------------ fits that need no choice of version: T3 and T4 at their recorded settings (Part 3)
+def refit(s, k):
+    """The committed code (stages.fit8) at the recorded setting, on the same features as the versions."""
+    k = int(k); m = mods(); o = SEL / f"refit_{s}_{k}.json"; assert s in ("BCN20000", "PAD", "HAM10000") and not o.exists() and not (cm.RES / "choices.json").exists(); R, _ = Q.raw(m, s, k); S = m.St.a8_sets(s, raw=[R])[0]; out = {"set": s, "split": k, "arms": {}}; t0 = time.time()
+    for a in ("T3", "T4"):
+        w = Q.recorded(s, k, a); h, tf, v = m.St.fit8(a, S, w["C"], w["lambda"]); mf = m.X.material_failure(h); assert not mf, mf; P = N.pack(h, tf); V = R["clean"](R["va"]); assert np.abs(cm.predict(m, P, V) - h.predict_proba(tf(V))).max() < 1e-12
+        out["arms"][a] = {"lambda": w["lambda"], "C": w["C"], "val_recorded": w["val"], "val_now": float(np.mean(list(v.values()))), "originals_now": S["n_orig"], "originals_recorded": w["n_originals"], "n_iter": h.n_iter, "head_sha256": keep(m, f"refit_{s}_{k}_{a}", P, V, None)}
+    save(o, out); print("REFIT_DONE", s, k, {a: (round(q["val_recorded"], 4), round(q["val_now"], 4)) for a, q in out["arms"].items()}, f"{time.time() - t0:.0f}s", flush=True)
+
+
+# ------------------------------------------------------------------ nine diagnoses: T4-9-Z plus weights (erasure only if V2 is the chosen version)
+def nine(split, erase):
+    erase = {"plain": False, "erase": True}[erase]; o = SEL / f"nine_{split}_{'erase' if erase else 'plain'}.json"; assert not o.exists() and not (cm.RES / "choices.json").exists(); t0 = time.time(); m = mods(); sys.path.insert(0, str(cm.EXT / "final_outputs")); import fo_bcn as F; common, core, bench, ad = F.tools(); assert cm.GRID9 == tuple(bench.GRID)
+    d = common.load_df(); ix = common.split_idx(d, common.fold_ids(d), split); tr, va = ix["train"], ix["val"]; X = F.Blocks(cm.VIEWS, d); y = d.label.to_numpy().astype(int); good = X.feasible[tr]; orig, w, trip = bench.prepare(y[tr], good); fl, _ = common.flags(d.iloc[tr]); u, wi = cm.rake_labels(m, fl, y[tr]); assert np.allclose(w, 1 / np.bincount(orig)[orig])
+    B = [np.concatenate(t) for t in zip(X.get("clean", tr), X.get("inside", tr[good]), X.get("outside", tr[good]))]; A = np.column_stack((np.arange(len(orig)) >= len(tr), fl[orig])).astype(int); e, used = None, []
+    if erase: used = common.eligible(A, y[tr][orig]); q = ad.leace_state(np.concatenate(B, 1), y[tr][orig], A[:, used]); e = (q["mu"], q["L"], q["R"]); B = cm.apply(e, B)
+    h = core.PairHead(1.0).fit_stats(B); x = h.features(B); del B; G = cm.fit_grid(m, x, y[tr][orig], orig, trip, u, list(cm.GRID9), K=9, maxiter=500); del x; V = h.features(cm.apply(e, X.get("clean", va))); T = []
+    for (l, C), r in G.items(): ok = r["converged"] and np.isfinite(r["W"]).all(); T.append({"lambda": l, "C": C, "wf1": bench.wf1(y[va], bench.predict(V, r["W"])) if ok else None, "n_iter": r["n_iter"], "message": r["message"]})
+    c = bench.choose(T); P = cm.pack(h.stats, G[(c["lambda"], c["C"])]["W"], e, list(map(int, used))); f = HEADS / f"nine_{split}_{'erase' if erase else 'plain'}.npz"; f.parent.mkdir(parents=True, exist_ok=True); np.savez(f, **P)
+    save(o, {"set": "nine", "split": split, "erase": erase, "choice": {**c, "head_sha256": lc.sha_file(f)}, "grid": T, "training_weights": wi, "erased": P["used"].tolist(), "originals": len(tr), "with_copies": len(trip), "validation_images": len(va), "seconds": round(time.time() - t0)}); print("NINE_DONE", split, c, f"{time.time() - t0:.0f}s; peak {A77.peak():.1f} GB", flush=True)
 
 
 def version_table():
