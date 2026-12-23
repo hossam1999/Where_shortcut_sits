@@ -21,3 +21,9 @@ def test_pad_images_are_numbered_and_columns_are_limited():
     d = pd.DataFrame({"image": ["PAT_1_2_3.png", "PAT_9_8_7.png", "PAT_1_2_3.png"], "study": "A84", "split": 0, "model": "T5", "train_condition": "a", "test_condition": "b", "label": [0, 1, 0], "score": [.1, .2, .3]}); q = S.number_images(d, None); assert not q.image.str.contains("PAT").any() and q.image[0] == q.image[2] != q.image[1]; S.check(q, True)
     with pytest.raises(ValueError): S.check(d)
     with pytest.raises(ValueError): S.check(q.assign(patient_id=1), True)
+
+
+def test_winner_table():
+    import cm_report as C; r = lambda k, q, e, **o: {"part": "1", "set": "s", "kind": k, "quantity": q, "measure": "AUROC", "estimate": e, "lo95": -1, "hi95": 1, **o}
+    w = C.winners(pd.DataFrame([r("value", f"{a}, mean", e) for a, e in (("T5", .8), ("T4", .7), ("RW-all", .82), ("T4-bal", .9), ("CPT", .6))] + [r("contrast", "T5 - RW-all, mean", -.02, lo95=-.05, hi95=.01), r("value", "T5, location loss (outside - inside)", 0)]))
+    assert len(w) == 1; q = w.iloc[0]; assert q.winner == "RW-all" and abs(q.T5_minus_best_comparator + .02) < 1e-12 and q.lo95 == -.05 and q.best_other_method == "CPT" and q.T4 == .7
