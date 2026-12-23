@@ -1,0 +1,206 @@
+{
+ "code_commit": "f2240797e089bd08c8818900f183c80dcea7147f",
+ "script": "scripts/replication/extensions/final_outputs/fo_bcn.py",
+ "files": {
+  "A80_nine_class/bcn20000.csv.gz": {
+   "rows": 46503,
+   "images": 6813,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "test_condition",
+    "label",
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "group"
+   ],
+   "sha256": "35a26173b82b77bdfba1d9e0a06de32264bb2b3fabb290af7ed41d7b710e56dd",
+   "bytes": 4359532
+  }
+ },
+ "fits": {
+  "R0_released": {
+   "model": "R0",
+   "split": "released",
+   "train": 9930,
+   "test": 1242
+  },
+  "R0_rs0": {
+   "model": "R0",
+   "split": "rs0",
+   "train": 9931,
+   "test": 1241
+  },
+  "R0_rs1": {
+   "model": "R0",
+   "split": "rs1",
+   "train": 9930,
+   "test": 1241
+  },
+  "R0_rs2": {
+   "model": "R0",
+   "split": "rs2",
+   "train": 9929,
+   "test": 1242
+  },
+  "R0_rs3": {
+   "model": "R0",
+   "split": "rs3",
+   "train": 9930,
+   "test": 1242
+  },
+  "R0_rs4": {
+   "model": "R0",
+   "split": "rs4",
+   "train": 9930,
+   "test": 1241
+  },
+  "WZ_released": {
+   "model": "WZ",
+   "split": "released",
+   "train": 9930,
+   "test": 1242,
+   "C": 30.0,
+   "n_iter": 644,
+   "committed_n_iter": 646
+  },
+  "WZ_rs0": {
+   "model": "WZ",
+   "split": "rs0",
+   "train": 9931,
+   "test": 1241,
+   "C": 3.0,
+   "n_iter": 268,
+   "committed_n_iter": 271
+  },
+  "WZ_rs1": {
+   "model": "WZ",
+   "split": "rs1",
+   "train": 9930,
+   "test": 1241,
+   "C": 3.0,
+   "n_iter": 263,
+   "committed_n_iter": 273
+  },
+  "WZ_rs2": {
+   "model": "WZ",
+   "split": "rs2",
+   "train": 9929,
+   "test": 1242,
+   "C": 3.0,
+   "n_iter": 283,
+   "committed_n_iter": 274
+  },
+  "WZ_rs3": {
+   "model": "WZ",
+   "split": "rs3",
+   "train": 9930,
+   "test": 1242,
+   "C": 3.0,
+   "n_iter": 268,
+   "committed_n_iter": 274
+  },
+  "WZ_rs4": {
+   "model": "WZ",
+   "split": "rs4",
+   "train": 9930,
+   "test": 1241,
+   "C": 0.3,
+   "n_iter": 107,
+   "committed_n_iter": 106
+  },
+  "T4-9-Z_released": {
+   "model": "T4-9-Z",
+   "split": "released",
+   "train": 9930,
+   "test": 1242,
+   "C": 30.0,
+   "lam": 0.1,
+   "n_iter": 667,
+   "erased": [
+    0,
+    2
+   ],
+   "triplets": 9698
+  },
+  "T4-9-Z_rs0": {
+   "model": "T4-9-Z",
+   "split": "rs0",
+   "train": 9931,
+   "test": 1241,
+   "C": 3.0,
+   "lam": 0.01,
+   "n_iter": 268,
+   "erased": [
+    0,
+    2
+   ],
+   "triplets": 9705
+  },
+  "T4-9-Z_rs1": {
+   "model": "T4-9-Z",
+   "split": "rs1",
+   "train": 9930,
+   "test": 1241,
+   "C": 3.0,
+   "lam": 0.01,
+   "n_iter": 272,
+   "erased": [
+    0,
+    2
+   ],
+   "triplets": 9705
+  },
+  "T4-9-Z_rs2": {
+   "model": "T4-9-Z",
+   "split": "rs2",
+   "train": 9929,
+   "test": 1242,
+   "C": 3.0,
+   "lam": 0.1,
+   "n_iter": 273,
+   "erased": [
+    0,
+    2
+   ],
+   "triplets": 9689
+  },
+  "T4-9-Z_rs3": {
+   "model": "T4-9-Z",
+   "split": "rs3",
+   "train": 9930,
+   "test": 1242,
+   "C": 0.3,
+   "lam": 0.1,
+   "n_iter": 103,
+   "erased": [
+    0,
+    2
+   ],
+   "triplets": 9691
+  },
+  "T4-9-Z_rs4": {
+   "model": "T4-9-Z",
+   "split": "rs4",
+   "train": 9930,
+   "test": 1241,
+   "C": 3.0,
+   "lam": 0.1,
+   "n_iter": 254,
+   "erased": [
+    0,
+    2
+   ],
+   "triplets": 9688
+  }
+ }
+}

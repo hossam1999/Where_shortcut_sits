@@ -1,7 +1,7 @@
 """A80 Part 1: the column whitelist and the committed prediction files."""
 import json
 import numpy as np, pandas as pd, pytest
-import fo
+import fo, fo_bcn
 
 
 def good(**k): return pd.DataFrame({"image": ["ISIC_0000001", "ISIC_0000002_downsampled"], "study": "A74", "fold": [0, 1], "model": "T4", "train_condition": "x", "test_condition": "y", "label": [0, 1], "score": [.1, .9], "group": [0, 1], **k})
@@ -28,8 +28,8 @@ def test_gzip_is_deterministic(tmp_path): assert fo.write_gz(good(), tmp_path / 
 
 
 def test_committed_files_match_manifest_and_whitelist():
-    M = json.load(open(fo.PRED / "manifest.json"))["files"]; V = fo.PRED / "validation/manifest.json"; M.update(json.load(open(V))["files"] if V.exists() else {}); assert {str(p.relative_to(fo.PRED)) for p in fo.PRED.glob("*/*.csv.gz")} == set(M); assert sum(q["bytes"] for q in M.values()) < fo.MAX_ALL
-    for f, q in M.items(): assert fo.sha(fo.PRED / f) == q["sha256"]; d = fo.check_table(pd.read_csv(fo.PRED / f, dtype={"image": str})); assert len(d) == q["rows"] and d.study.nunique() == 1
+    M = json.load(open(fo.PRED / "manifest.json"))["files"]; V = fo.PRED / "validation/manifest.json"; M.update(json.load(open(V))["files"] if V.exists() else {}); nine = json.load(open(fo.PRED / "A80_nine_class/manifest.json"))["files"]; M.update(nine); assert {str(p.relative_to(fo.PRED)) for p in fo.PRED.glob("*/*.csv.gz")} == set(M); assert sum(q["bytes"] for q in M.values()) < fo.MAX_ALL
+    for f, q in M.items(): assert fo.sha(fo.PRED / f) == q["sha256"]; d = (fo_bcn.check_nine if f in nine else fo.check_table)(pd.read_csv(fo.PRED / f, dtype={"image": str})); assert len(d) == q["rows"] and d.study.nunique() == 1
 
 
 def test_readme_rule_for_marked_images():

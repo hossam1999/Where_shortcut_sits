@@ -1,8 +1,8 @@
-"""A80 Part 2: the nine-class models on BCN20000, refitted at their frozen settings.   python fo_bcn.py fit R0|WZ|T4-9-Z released|rs0..rs4 | evaluate
+"""A80 Part 2: the nine-class models on BCN20000, refitted at their frozen settings.   python fo_bcn.py fit R0|WZ|T4-9-Z released|rs0..rs4 | evaluate | export | recompute
 R0: PanDerm's own linear probe on the one-view feature (v7l_p1/common.probe).  WZ: six blocks, clean training originals only, weight 1, bench.objective without the pair term.  T4-9-Z: originals plus both disc copies of every feasible training image, LEACE, bench.prepare / bench.fit (the code of its study).  Nothing is selected; C, lambda and pow come from the committed files.
 Acceptance per model: weighted F1 within 0.02 of the committed value in every split and within 0.01 for the mean of the five lesion-disjoint splits."""
 import os, sys
-if sys.argv[1:2] != ["evaluate"]: os.environ["CUDA_VISIBLE_DEVICES"] = ""
+if sys.argv[1:2] not in (["evaluate"], ["recompute"]): os.environ["CUDA_VISIBLE_DEVICES"] = ""
 for v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[v] = "4"
 import importlib.util, time
 from pathlib import Path
@@ -103,8 +103,8 @@ def committed():
     return o
 
 
-def evaluate():
-    Z = {(a, s): dict(np.load(WORK / f"{a}_{s}.npz")) for a in MODELS for s in SPLITS}; names = pd.read_csv(ROOT / "results/v7l_p1/e0_manifest.csv.gz").groupby("label").diagnosis.first(); old = committed(); OUT.mkdir(parents=True, exist_ok=True); one = lambda n: np.ones((1, n)); R, PS, CM, C = [], [], [], []
+def evaluate(Z=None, OUT=OUT):
+    private = Z is None; Z = {(a, s): dict(np.load(WORK / f"{a}_{s}.npz")) for a in MODELS for s in SPLITS} if private else Z; names = pd.read_csv(ROOT / "results/v7l_p1/e0_manifest.csv.gz").groupby("label").diagnosis.first(); old = committed(); OUT.mkdir(parents=True, exist_ok=True); one = lambda n: np.ones((1, n)); R, PS, CM, C = [], [], [], []
     acc = {a: acceptance({s: float(from_counts(counts(Z[(a, s)]["y"], Z[(a, s)]["clean"].argmax(1), one(len(Z[(a, s)]["y"]))))["weighted_f1"][0]) for s in SPLITS}, old[a]) for a in MODELS}
     for a in MODELS:
         for s in SPLITS: z = Z[(a, s)]; assert (z["rows"] == Z[("R0", s)]["rows"]).all(); c = counts(z["y"], z["clean"].argmax(1), one(len(z["y"])))[0]; m = from_counts(c); PS.append({"label": "*", "model": a, "split": s, "images": len(z["y"]), "committed_weighted_f1": old[a][s], **{k: float(m[k]) for k in ("accuracy", "balanced_accuracy", "weighted_f1", "macro_f1")}, **{k: v for k, v in json.loads(str(z["info"])).items() if k in ("train", "C", "lam", "n_iter")}}); CM.append((a, s, c))
@@ -126,8 +126,9 @@ def evaluate():
     for a in ("T4-9-Z", "WZ"):
         for v in V[1:]:
             for m in ("accuracy", "weighted_f1"): C.append(row(pt[f"{a}|clean"][m] - pt[f"{a}|{v}"][m], T[f"{a}|clean"][m] - T[f"{a}|{v}"][m], quantity="loss (unmodified - disc)", model=a, version=f"disc {v}", measure=m, **base))
-    acc["R0"]["largest_probability_difference_from_committed_scores"] = r0_check(Z)
+    if private: acc["R0"]["largest_probability_difference_from_committed_scores"] = r0_check(Z)
     for f, t in (("measures.csv", R), ("per_split.csv", PS), ("confusion_matrices.csv", cm), ("disc_test.csv", C)): pd.DataFrame(t).to_csv(OUT / f, index=False)
+    if not private: return acc
     (OUT / "acceptance.json").write_text(json.dumps({"limits": {"split": .02, "mean of the lesion-disjoint splits": .01}, "metric": "weighted F1", "models": acc, "feasible_images": "12,115 here, 12,131 on the earlier machine (retrained lesion U-Net)", "bootstrap": {"seed": SEED, "draws": B}, "predictions_sha256": {f"{a}_{s}": sha(WORK / f"{a}_{s}.npz") for a in MODELS for s in SPLITS}}, indent=1)); print(json.dumps(acc, indent=1)); print("EVALUATED")
 
 
@@ -138,6 +139,50 @@ def r0_check(Z):
     e = pd.read_csv(ROOT / "results/v7l_p1/e1_scores.csv.gz"); e = e[e.arm == "R0"]; img = pd.read_csv(DATA / "p26_panderm/bcn/BCN20000/bcn20000.csv").image; o = {}
     for s in SPLITS: q = e[e.split == s].set_index("image").loc[img.iloc[Z[("R0", s)]["rows"]]]; o[s] = float(np.abs(q[[f"p{k}" for k in range(K)]].to_numpy() - Z[("R0", s)]["clean"]).max())
     return o
+
+
+# ------------------------------------------------------------------ per-image predictions (approved by the author on 2026-12-23, after the first report)
+NINE = PRED / "A80_nine_class"; PROB = [f"p{k}" for k in range(K)]; VERSION = {"clean": "unmodified", "inside": "disc inside", "outside": "disc outside"}; NINE_COLUMNS = ["image", "study", "split", "model", "test_condition", "label", *PROB, "group"]
+
+
+def check_nine(d):
+    """Exactly the allowed columns, public image IDs, labels 0-8, nine probabilities that sum to 1, anonymous group numbers."""
+    if list(d.columns) != NINE_COLUMNS: raise ValueError("columns not allowed or missing")
+    if not all(IMAGE_ID.fullmatch(i) for i in d.image.astype(str).unique()): raise ValueError("an image ID is not a public ISIC ID")
+    if not (pd.api.types.is_integer_dtype(d.group) and d.group.min() >= 0): raise ValueError("groups must be anonymous numbers")
+    if not set(d.label) <= set(range(K)) or not np.allclose(d[PROB].to_numpy(float).sum(1), 1, atol=1e-5): raise ValueError("labels or probabilities")
+    if not (set(d.study) == {"A80"} and set(d.split) <= set(SPLITS) and set(d.model) <= set(MODELS) and set(d.test_condition) <= set(VERSION.values())): raise ValueError("unknown value")
+    return d
+
+
+def export():
+    e = pd.read_csv(ROOT / "results/v7l_p1/e0_manifest.csv.gz"); g = anonymous(e.lesion_id.astype(str)); T, info = [], {}
+    for a in MODELS:
+        for s in SPLITS:
+            z = dict(np.load(WORK / f"{a}_{s}.npz")); q = e.iloc[z["rows"]]; assert (q.label.to_numpy() == z["y"]).all() and (q.lesion_id.astype(str).to_numpy() == z["lesion"]).all() and (q[s] == "test").all(); info[f"{a}_{s}"] = json.loads(str(z["info"])); base = pd.DataFrame({"image": q.isic_id.astype(str).to_numpy(), "study": "A80", "split": s, "model": a, "label": z["y"], "group": [g[i] for i in z["lesion"]]})
+            for v, n in VERSION.items():
+                if v in z: b = base if v == "clean" else base[np.isin(z["rows"], z["disc_rows"])].reset_index(drop=True); assert len(b) == len(z[v]); T.append(pd.concat([b.assign(test_condition=n), pd.DataFrame(z[v].astype(float), columns=PROB)], axis=1)[NINE_COLUMNS])
+    d = check_nine(pd.concat(T, ignore_index=True)); h = write_gz(d, NINE / "bcn20000.csv.gz"); (NINE / "manifest.json").write_text(json.dumps({"code_commit": git("rev-parse", "HEAD"), "script": "scripts/replication/extensions/final_outputs/fo_bcn.py", "files": {"A80_nine_class/bcn20000.csv.gz": {"rows": len(d), "images": int(d.image.nunique()), "columns": NINE_COLUMNS, "sha256": h, "bytes": (NINE / "bcn20000.csv.gz").stat().st_size}}, "fits": info}, indent=1)); print("EXPORTED", len(d), d.image.nunique(), (NINE / "bcn20000.csv.gz").stat().st_size)
+
+
+def from_committed():
+    """The structure evaluate() works on, from the committed file alone."""
+    M = json.load(open(NINE / "manifest.json")); p = NINE / "bcn20000.csv.gz"; assert sha(p) == M["files"]["A80_nine_class/bcn20000.csv.gz"]["sha256"]; d = check_nine(pd.read_csv(p, dtype={"image": str}, float_precision="round_trip")); Z = {}
+    for (a, s), q in d.groupby(["model", "split"], sort=False):
+        V = {v: q[q.test_condition == n] for v, n in VERSION.items()}; c = V["clean"]; z = Z[(a, s)] = {"rows": c.image.to_numpy(str), "y": c.label.to_numpy(), "lesion": c.group.map("{:06d}".format).to_numpy(str), "clean": c[PROB].to_numpy(), "info": json.dumps(M["fits"][f"{a}_{s}"])}
+        if len(V["inside"]):
+            z.update({v: V[v][PROB].to_numpy() for v in ("inside", "outside")}); z["disc_rows"] = V["inside"].image.to_numpy(str); assert (V["outside"].image.to_numpy(str) == z["disc_rows"]).all(); from wtss.synthetic import presence_vector
+            z["marked"] = np.asarray(presence_vector([i + ".JPG" for i in V["inside"].image], (V["inside"].label == 0).astype(int).tolist(), 0, "test_rev"), bool)
+    return Z
+
+
+def recompute():
+    import tempfile
+    sys.path.insert(0, str(ROOT / "src"))
+    with tempfile.TemporaryDirectory() as t:
+        acc = evaluate(from_committed(), Path(t)); old = json.load(open(OUT / "acceptance.json"))["models"]; assert all(acc[a]["reproduced"] == old[a]["reproduced"] and abs(acc[a]["largest_difference"] - old[a]["largest_difference"]) < 1e-12 for a in MODELS)
+        for f in ("measures.csv", "per_split.csv", "confusion_matrices.csv", "disc_test.csv"): a, b = pd.read_csv(Path(t) / f), pd.read_csv(OUT / f); pd.testing.assert_frame_equal(a, b, check_exact=False, rtol=0, atol=1e-9); print(f, len(a), "rows equal")
+    print("NINE_CLASS_RECOMPUTED")
 
 
 if __name__ == "__main__": fit(*sys.argv[2:]) if sys.argv[1] == "fit" else globals()[sys.argv[1]]()

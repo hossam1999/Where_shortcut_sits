@@ -4,7 +4,7 @@ All rows are descriptive ("*"). Script: `scripts/replication/extensions/final_ou
 
 | File | Content |
 |---|---|
-| `acceptance.json` | refitted against committed weighted F1 per split, limits, verdict, hashes of the private predictions |
+| `acceptance.json` | refitted against committed weighted F1 per split, limits, verdict, hashes of the original prediction files |
 | `per_split.csv` | accuracy, balanced accuracy, weighted and macro F1 per model and split, with settings |
 | `measures.csv` | the same, and recall and precision of each diagnosis, with 95 % intervals; paired differences between models |
 | `confusion_matrices.csv` | raw counts (`images`) and share of the true class (`row_share`), per split and summed over the five lesion-disjoint splits |
@@ -15,3 +15,4 @@ All rows are descriptive ("*"). Script: `scripts/replication/extensions/final_ou
 - **Intervals.** 10,000 draws, seed 20261227, lesions resampled; for the lesion-disjoint mean the five splits are resampled too. The five test sets share no image, so the summed matrix counts each of its 6,207 images once.
 - **Rare diagnoses** (dermatofibroma, vascular lesion, solar lentigo) have few test images and wide intervals. An interval of 1 to 1 only means that no error occurred. `splits_defined` below 5: the precision is undefined in a split where the diagnosis was never predicted, and the mean uses the others.
 - **Disc test.** Test images where both disc positions are possible (6,039 over the five splits; 4,386 carry the disc). `unmodified` uses the same images.
+- **Per-image probabilities:** `results/predictions/A80_nine_class/`. `fo_bcn.py recompute` rebuilds these tables from them.

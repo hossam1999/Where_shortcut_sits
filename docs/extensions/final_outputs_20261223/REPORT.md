@@ -19,6 +19,7 @@ Every row is "*": descriptive only, no test, no verdict. Protocol: `PROTOCOL.md`
 | 2 | the same per split; acceptance check | `F/nine_class/per_split.csv`, `F/nine_class/acceptance.json` |
 | 2 | confusion matrices, raw and by row | `F/nine_class/confusion_matrices.csv` |
 | 2 | disc inside and outside | `F/nine_class/disc_test.csv` |
+| 2 | per-image probabilities of the nine-class models, 46,503 rows | `P/A80_nine_class/` |
 | 3 | accuracy, balanced accuracy, sensitivity, specificity, PPV, NPV at two thresholds | `F/binary/measures.csv`, `F/binary/thresholds.csv` |
 | 3 | ROC and precision-recall curves | `F/binary/curves.csv.gz` |
 | 3 | calibration, HIBA and MSKCC | `F/binary/calibration.csv`, `F/binary/calibration_bins.csv` |
@@ -88,5 +89,5 @@ All classifiers and conditions are in `F/binary/measures.csv`. "Validation" is t
 ## Deviations and choices
 - Hair examples come from all hair images of A79's main-design test sets, not only the reversed sets, because no licensed "inside, melanoma" image exists there. Decided from licences, before any photograph was opened.
 - An example melanoma also had to be a melanoma in ISIC's metadata (finding 1).
-- The nine-class per-image predictions are private; the approval for committing predictions names A74 to A79 only. Their hashes are in `F/nine_class/acceptance.json`.
+- The nine-class per-image predictions were added after the first version of this report, with the author's approval of 2026-12-23. All nine-class tables were rebuilt from the committed file and are equal.
 - 7 of the 1,428 rows of Part 3 have no interval, because PPV is undefined in a split or in too many draws.

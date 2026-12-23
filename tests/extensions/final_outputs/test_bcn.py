@@ -52,3 +52,21 @@ def test_committed_tables():
     c = pd.read_csv(N.OUT / "confusion_matrices.csv"); m = pd.read_csv(N.OUT / "measures.csv"); p = pd.read_csv(N.OUT / "per_split.csv"); order = list(dict.fromkeys(c.true))
     for q in p.itertuples(): t = c[(c.model == q.model) & (c.split == q.split)].pivot(index="true", columns="predicted", values="images").loc[order, order].to_numpy(); assert t.sum() == q.images and np.isclose(np.trace(t) / t.sum(), q.accuracy)
     assert set(p.model) == set(N.MODELS) and len(p) == 18 and (m.label == "*").all(); v = m[m.quantity == "value"]; assert v.groupby(["split", "model"]).measure.nunique().eq(22).all() and {"weighted_f1", "macro_f1"} <= set(m.measure) and set(x.split(": ")[1] for x in m.measure if ": " in x) == set(order)
+
+
+def nine(**k): p = np.full((2, 9), 1 / 9); d = pd.DataFrame({"image": ["ISIC_0000001", "ISIC_0000002"], "study": "A80", "split": "rs0", "model": "WZ", "test_condition": "unmodified", "label": [0, 8], **{f"p{j}": p[:, j] for j in range(9)}, "group": [0, 1]}); return d.assign(**k)
+
+
+def test_nine_class_whitelist():
+    N.check_nine(nine())
+    for c in ("patient_id", "sex", "age_approx", "lesion_id", "diagnosis"):
+        with pytest.raises(ValueError): N.check_nine(nine(**{c: "x"}))
+    for k in ({"image": ["IL_0000001", "ISIC_0000002"]}, {"image": ["/a/ISIC_0000001.JPG", "ISIC_0000002"]}, {"group": ["IL_1", "IL_2"]}, {"label": [0, 9]}, {"p0": [.9, .9]}, {"model": "IL_7"}):
+        with pytest.raises(ValueError): N.check_nine(nine(**k))
+
+
+def test_marked_images_follow_from_id_and_label():
+    """Unmarked test images have the clean probabilities in both disc versions; marked ones do not."""
+    Z = N.from_committed()
+    for s in N.RS:
+        for a in ("WZ", "T4-9-Z"): z = Z[(a, s)]; c = z["clean"][np.isin(z["rows"], z["disc_rows"])]; m = z["marked"]; assert (z["inside"][~m] == c[~m]).all() and (z["outside"][~m] == c[~m]).all() and (z["inside"][m] != c[m]).any(1).mean() > .99

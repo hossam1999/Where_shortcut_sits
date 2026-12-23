@@ -19,6 +19,7 @@ def check(clone):
     P = [(a, subprocess.Popen([sys.executable, str(g), s, a], cwd=c, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)) for a in STUDIES]
     for a, p in P: t = p.communicate()[0]; assert p.returncode == 0, (a, t[-1500:]); print(a, "recomputed from the clone")
     r = subprocess.run([sys.executable, str(g), s, "merge"], cwd=c, env=env, capture_output=True, text=True); assert r.returncode == 0, r.stdout + r.stderr; old = pd.read_csv(c / "results/predictions/recomputed_primary_contrasts.csv"); new = pd.read_csv(out); num = [q for q in old if pd.api.types.is_float_dtype(old[q])]; assert len(old) == len(new) and np.allclose(old[num], new[num], atol=1e-12, equal_nan=True); print("CLONE_OK", len(new), "rows of primary contrasts equal the committed table")
+    r = subprocess.run([sys.executable, str(g), str(c / "scripts/replication/extensions/final_outputs/fo_bcn.py"), "recompute"], cwd=c, env=env, capture_output=True, text=True); assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]; print(r.stdout.strip())
 
 
 if __name__ == "__main__": manifest() if sys.argv[1] == "manifest" else check(sys.argv[2])
