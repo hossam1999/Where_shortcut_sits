@@ -31,3 +31,5 @@
 - 2026-12-23 01:50 — **Steps 3 and 5: training finished, choices frozen, nothing scored.** Variant P on splits 1-4, seeds 0-2: 12 runs, 100 epochs each, none diverged, about 26 min per run.
   Best validation AUROC (seeds 0/1/2): split 1 0.6814, 0.7180, 0.7523; split 2 0.6317, 0.7347, 0.6796; split 3 0.6690, 0.6890, 0.5801; split 4 0.5871, 0.6133, 0.6076.
   All 36 checkpoints were reloaded and reproduce their recorded validation AUROC. `choices.json` is written; scoring starts only after the remote copy is verified.
+- 2026-12-23 01:57 — **Scored once, reported.** Remote `choices.json` verified (a1ac79d); marker 2026-12-23 01:50:43 UTC; 33,372 private prediction rows, sha256 a3cdb4e63b23b3d598f8eedf422a63584c8426f5ca2bb1c12b05bc80168a63e8.
+  Gate passed (0.641 against 0.649). T4 - CPT over five splits 0.066 [0.034, 0.097]: "T4 exceeded our reproduction of CPT on identical images". Statistics and tables rebuilt from the saved predictions are identical. Study complete; no further A75 run.
