@@ -1,0 +1,3 @@
+# Please read first
+
+Thank you for reviewing these skin photographs. Please open `skin_photograph_review.pdf` in Adobe Acrobat Reader (not in a web browser), read page 1, and answer the 160 items in order by clicking the boxes; save the file from time to time, and send the saved file back when you are done. If you prefer paper, print the file on A4 and use a pen, or fill in `answer_sheet.csv` instead: one row per item, with the same choices. It takes about 60 to 80 minutes and you may take breaks. We do not ask for a diagnosis; your first impression of the outline, the hair and the ruler marks is what we need. Please answer alone, and do not open the last pages (sources of the photographs) before you have finished. The file is for non-commercial research use only.
