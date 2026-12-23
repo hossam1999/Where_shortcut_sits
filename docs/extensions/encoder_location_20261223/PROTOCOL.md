@@ -82,4 +82,5 @@ For the masked classifier, loss = AUROC(mark outside) − AUROC(mark inside) on 
 - **Primary family is now four:** 2 encoders x (HIBA disc, ISIC 2019 hair). Intervals are **98.75 %** (Bonferroni), and "99.17 %" above reads "98.75 %".
 - **Wording table:** "All four disc tests above 0" reads "both disc tests (HIBA, two encoders) above 0", and the sentence that may then be written is "For the added disc in HIBA, the effect did not depend on the encoder tested". The other rows stay.
 - Section 5's reproduction check covers PanDerm-L's HIBA and hair interactions.
-- **A74 is not changed.** It was registered on both cohorts, so its MSKCC result stays in the paper with the label problem stated. Reports of A81 say that MSKCC was left out and why.
+- **A74's files are not changed.** Later the same day the author also removed MSKCC from the paper, for the same reason and after its results were known. The paper says that the registration covered a second cohort, that it was excluded after scoring, and why; the results stay in this repository
+  (`docs/extensions/loc_confirm_20261222/REPORT.md`, `results/extensions/mskcc_diagnosis_20261223/`). Reports of A81 say that MSKCC was left out and why.
