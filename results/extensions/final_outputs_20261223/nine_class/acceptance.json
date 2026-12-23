@@ -1,0 +1,81 @@
+{
+ "limits": {
+  "split": 0.02,
+  "mean of the lesion-disjoint splits": 0.01
+ },
+ "metric": "weighted F1",
+ "models": {
+  "R0": {
+   "difference": {
+    "released": 0.0025437228218763153,
+    "rs0": 0.001749170218995344,
+    "rs1": 0.002938273639572442,
+    "rs2": 0.0072671664974935934,
+    "rs3": 0.0017356069923009088,
+    "rs4": 0.002969760003730837
+   },
+   "largest_difference": 0.0072671664974935934,
+   "mean_lesion_disjoint_difference": 0.0009687820130973579,
+   "reproduced": true,
+   "largest_probability_difference_from_committed_scores": {
+    "released": 0.5577153387212753,
+    "rs0": 0.5377278327941895,
+    "rs1": 0.36094972491264343,
+    "rs2": 0.30675041675567627,
+    "rs3": 0.3264019042253495,
+    "rs4": 0.4276806116104126
+   }
+  },
+  "WZ": {
+   "difference": {
+    "released": 0.004327815837142923,
+    "rs0": 0.0028510194163611224,
+    "rs1": 0.014079098475811902,
+    "rs2": 0.0017799906978779312,
+    "rs3": 0.002216262441993244,
+    "rs4": 0.0036750514607089
+   },
+   "largest_difference": 0.014079098475811902,
+   "mean_lesion_disjoint_difference": 0.0018517626583186564,
+   "reproduced": true
+  },
+  "T4-9-Z": {
+   "difference": {
+    "released": 0.0003093662795093932,
+    "rs0": 0.0012649054529133563,
+    "rs1": 0.004756849556474263,
+    "rs2": 0.0037855159376696257,
+    "rs3": 0.0008261799637596656,
+    "rs4": 0.0014888128373141685
+   },
+   "largest_difference": 0.004756849556474263,
+   "mean_lesion_disjoint_difference": 0.0005217129270365106,
+   "reproduced": true
+  }
+ },
+ "feasible_images": "12,115 here, 12,131 on the earlier machine (retrained lesion U-Net)",
+ "bootstrap": {
+  "seed": 20261227,
+  "draws": 10000
+ },
+ "predictions_sha256": {
+  "R0_released": "d2cfa815245c6d38e145d4d0a067a7b064d0825abe5207d9e147e351bca3210b",
+  "R0_rs0": "5e8455804f198fb967599b219e8e4e84a1fae42f7e193bfd770ac5a0232830d6",
+  "R0_rs1": "bd7c687609dc85870c5d42012451d1c36c8710bf129db1a0b9e435e0ba296036",
+  "R0_rs2": "25957231a556c0d9a301e59a56996e7d06c7a08491669df1aa50aec42102014d",
+  "R0_rs3": "2d2cbbd495bc1c85a079330479726f9104800d72824d0d5d5f5ada6a15a31bcc",
+  "R0_rs4": "77e60b837c770179507f11d55931d86815df8799441db4ae399938626843e589",
+  "WZ_released": "0eed6fbbb751ffe719ab8dccf081bcd11f229c7b3490cb1d56a72f300859b56f",
+  "WZ_rs0": "3a5b7c80424c83d899d6d3a85a4a33b8c11c8080232e4d63160ff2469b614d80",
+  "WZ_rs1": "e070bd5d824f5ef4a459b22beba1421eedd3c6718bfee45690b96d1196883107",
+  "WZ_rs2": "1074c7aa7dcae836da887a05a553e9516b41910a0788bc231c978f44b891b4df",
+  "WZ_rs3": "d0cdca376cd6f910aae4f39388746911a32f163929e3deb09c537017000a3d4e",
+  "WZ_rs4": "c6c60c6cc010f939d0f544e024fa5f0614a374d706af200433d53c02435ae893",
+  "T4-9-Z_released": "1e11b5e41238688214698d0b1f4da94f92df7787cbe06a961e3714d8365f9e73",
+  "T4-9-Z_rs0": "abda7ef7caf8bdad083378f4d5a8894aff317e87f87e770f759268116ef5883c",
+  "T4-9-Z_rs1": "54560a7849f9cd8b88ae132357392b8e5c56de8adbe97daecbb8ebaf71cccd70",
+  "T4-9-Z_rs2": "fe63d3be30d6e4f5d640b2a7b5043f7001ac304fe913a82af692d30802b2b45c",
+  "T4-9-Z_rs3": "9deed95193ee1876f682f494df4b7d20afec6c3d0402018791d43bab09119ecf",
+  "T4-9-Z_rs4": "23b0e399739f2f9574672b63b1f812598b23220ebb58e59964c27e0d2ea0579e"
+ }
+}

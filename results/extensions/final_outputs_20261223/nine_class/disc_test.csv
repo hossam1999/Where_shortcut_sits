@@ -1,0 +1,27 @@
+label,quantity,model,version,measure,committed,split,images,marked,estimate,lo95,hi95,n_valid
+*,value,T4-9-Z,unmodified,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.6886973698794768,0.6652649922634747,0.7119844236891444,10000
+*,value,T4-9-Z,unmodified,weighted_f1,0.675765242618152,"lesion-disjoint, mean of five",6039,4386,0.6750354664280941,0.6498280981370215,0.6994623973702957,10000
+*,value,T4-9-Z,disc inside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.6842424172931928,0.6606702897407615,0.7076260427764707,10000
+*,value,T4-9-Z,disc inside,weighted_f1,0.6713864843050196,"lesion-disjoint, mean of five",6039,4386,0.669861906812328,0.643783040347932,0.6946367815430173,10000
+*,value,T4-9-Z,disc outside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.6888682467337489,0.6653265286292196,0.7122696586121725,10000
+*,value,T4-9-Z,disc outside,weighted_f1,0.674164755970904,"lesion-disjoint, mean of five",6039,4386,0.6740787345694041,0.6485258393178203,0.6988782034691479,10000
+*,value,WZ,unmodified,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.6912038766270406,0.6675173625886547,0.7149220147091095,10000
+*,value,WZ,unmodified,weighted_f1,0.6752247248399611,"lesion-disjoint, mean of five",6039,4386,0.6766655702273435,0.6508908597759344,0.701792007218717,10000
+*,value,WZ,disc inside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.6658754532816266,0.6369761003955808,0.6934339947960433,10000
+*,value,WZ,disc inside,weighted_f1,0.6443413368614147,"lesion-disjoint, mean of five",6039,4386,0.6432685865155359,0.6140077046387125,0.6722662119821687,10000
+*,value,WZ,disc outside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.6810646900476269,0.6578310910641035,0.7036392820911163,10000
+*,value,WZ,disc outside,weighted_f1,0.660051978290009,"lesion-disjoint, mean of five",6039,4386,0.6618435561518567,0.636156991731454,0.6861941081950413,10000
+*,paired difference,T4-9-Z - WZ,unmodified,accuracy,,"lesion-disjoint, mean of five",6039,4386,-0.002506506747563808,-0.010165210837304053,0.005751130480876254,10000
+*,paired difference,T4-9-Z - WZ,unmodified,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,-0.0016301037992494383,-0.008827595411572195,0.006246445611307378,10000
+*,paired difference,T4-9-Z - WZ,disc inside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.018366964011566234,-0.0034736424366166086,0.040749783073867514,10000
+*,paired difference,T4-9-Z - WZ,disc inside,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,0.026593320296792178,0.00428278571790203,0.04898939076994077,10000
+*,paired difference,T4-9-Z - WZ,disc outside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.007803556686121982,-0.006690549268258316,0.023509684553131596,10000
+*,paired difference,T4-9-Z - WZ,disc outside,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,0.012235178417547399,-0.003775922879634219,0.029366166649001293,10000
+*,loss (unmodified - disc),T4-9-Z,disc inside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.004454952586284033,-0.0023592238863886614,0.011490522151086447,10000
+*,loss (unmodified - disc),T4-9-Z,disc inside,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,0.0051735596157660435,-0.002434443594608945,0.013165183466121434,10000
+*,loss (unmodified - disc),T4-9-Z,disc outside,accuracy,,"lesion-disjoint, mean of five",6039,4386,-0.000170876854272084,-0.0053727482466855575,0.005426067829459595,10000
+*,loss (unmodified - disc),T4-9-Z,disc outside,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,0.0009567318586899409,-0.004636260138992154,0.0069602114965052735,10000
+*,loss (unmodified - disc),WZ,disc inside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.025328423345414075,0.0011377663478036705,0.0517940665375711,10000
+*,loss (unmodified - disc),WZ,disc inside,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,0.03339698371180766,0.009276848809382782,0.0594830356939345,10000
+*,loss (unmodified - disc),WZ,disc outside,accuracy,,"lesion-disjoint, mean of five",6039,4386,0.010139186579413706,-0.00549936757669858,0.026740039669176714,10000
+*,loss (unmodified - disc),WZ,disc outside,weighted_f1,,"lesion-disjoint, mean of five",6039,4386,0.014822014075486778,-0.0005853726150502834,0.03121128452782807,10000

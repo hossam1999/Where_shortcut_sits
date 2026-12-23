@@ -1,0 +1,1702 @@
+label,model,split,true,predicted,images,row_share
+*,R0,released,melanoma,melanoma,219,0.7275747508305648
+*,R0,released,melanoma,squamous cell carcinoma,4,0.013289036544850499
+*,R0,released,melanoma,nevus,55,0.18272425249169436
+*,R0,released,melanoma,basal cell carcinoma,11,0.036544850498338874
+*,R0,released,melanoma,seborrheic keratosis,6,0.019933554817275746
+*,R0,released,melanoma,actinic keratosis,3,0.009966777408637873
+*,R0,released,melanoma,solar lentigo,3,0.009966777408637873
+*,R0,released,melanoma,dermatofibroma,0,0.0
+*,R0,released,melanoma,vascular lesion,0,0.0
+*,R0,released,squamous cell carcinoma,melanoma,3,0.08823529411764706
+*,R0,released,squamous cell carcinoma,squamous cell carcinoma,16,0.47058823529411764
+*,R0,released,squamous cell carcinoma,nevus,1,0.029411764705882353
+*,R0,released,squamous cell carcinoma,basal cell carcinoma,9,0.2647058823529412
+*,R0,released,squamous cell carcinoma,seborrheic keratosis,1,0.029411764705882353
+*,R0,released,squamous cell carcinoma,actinic keratosis,4,0.11764705882352941
+*,R0,released,squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,released,squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,released,squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,released,nevus,melanoma,31,0.07226107226107226
+*,R0,released,nevus,squamous cell carcinoma,0,0.0
+*,R0,released,nevus,nevus,375,0.8741258741258742
+*,R0,released,nevus,basal cell carcinoma,15,0.03496503496503497
+*,R0,released,nevus,seborrheic keratosis,6,0.013986013986013986
+*,R0,released,nevus,actinic keratosis,0,0.0
+*,R0,released,nevus,solar lentigo,1,0.002331002331002331
+*,R0,released,nevus,dermatofibroma,1,0.002331002331002331
+*,R0,released,nevus,vascular lesion,0,0.0
+*,R0,released,basal cell carcinoma,melanoma,12,0.04225352112676056
+*,R0,released,basal cell carcinoma,squamous cell carcinoma,7,0.02464788732394366
+*,R0,released,basal cell carcinoma,nevus,17,0.05985915492957746
+*,R0,released,basal cell carcinoma,basal cell carcinoma,237,0.8345070422535211
+*,R0,released,basal cell carcinoma,seborrheic keratosis,3,0.01056338028169014
+*,R0,released,basal cell carcinoma,actinic keratosis,8,0.028169014084507043
+*,R0,released,basal cell carcinoma,solar lentigo,0,0.0
+*,R0,released,basal cell carcinoma,dermatofibroma,0,0.0
+*,R0,released,basal cell carcinoma,vascular lesion,0,0.0
+*,R0,released,seborrheic keratosis,melanoma,9,0.09473684210526316
+*,R0,released,seborrheic keratosis,squamous cell carcinoma,2,0.021052631578947368
+*,R0,released,seborrheic keratosis,nevus,16,0.16842105263157894
+*,R0,released,seborrheic keratosis,basal cell carcinoma,15,0.15789473684210525
+*,R0,released,seborrheic keratosis,seborrheic keratosis,50,0.5263157894736842
+*,R0,released,seborrheic keratosis,actinic keratosis,3,0.031578947368421054
+*,R0,released,seborrheic keratosis,solar lentigo,0,0.0
+*,R0,released,seborrheic keratosis,dermatofibroma,0,0.0
+*,R0,released,seborrheic keratosis,vascular lesion,0,0.0
+*,R0,released,actinic keratosis,melanoma,0,0.0
+*,R0,released,actinic keratosis,squamous cell carcinoma,1,0.01818181818181818
+*,R0,released,actinic keratosis,nevus,1,0.01818181818181818
+*,R0,released,actinic keratosis,basal cell carcinoma,14,0.2545454545454545
+*,R0,released,actinic keratosis,seborrheic keratosis,2,0.03636363636363636
+*,R0,released,actinic keratosis,actinic keratosis,34,0.6181818181818182
+*,R0,released,actinic keratosis,solar lentigo,3,0.05454545454545454
+*,R0,released,actinic keratosis,dermatofibroma,0,0.0
+*,R0,released,actinic keratosis,vascular lesion,0,0.0
+*,R0,released,solar lentigo,melanoma,3,0.13636363636363635
+*,R0,released,solar lentigo,squamous cell carcinoma,0,0.0
+*,R0,released,solar lentigo,nevus,2,0.09090909090909091
+*,R0,released,solar lentigo,basal cell carcinoma,2,0.09090909090909091
+*,R0,released,solar lentigo,seborrheic keratosis,3,0.13636363636363635
+*,R0,released,solar lentigo,actinic keratosis,3,0.13636363636363635
+*,R0,released,solar lentigo,solar lentigo,9,0.4090909090909091
+*,R0,released,solar lentigo,dermatofibroma,0,0.0
+*,R0,released,solar lentigo,vascular lesion,0,0.0
+*,R0,released,dermatofibroma,melanoma,1,0.07692307692307693
+*,R0,released,dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,released,dermatofibroma,nevus,1,0.07692307692307693
+*,R0,released,dermatofibroma,basal cell carcinoma,4,0.3076923076923077
+*,R0,released,dermatofibroma,seborrheic keratosis,1,0.07692307692307693
+*,R0,released,dermatofibroma,actinic keratosis,0,0.0
+*,R0,released,dermatofibroma,solar lentigo,0,0.0
+*,R0,released,dermatofibroma,dermatofibroma,6,0.46153846153846156
+*,R0,released,dermatofibroma,vascular lesion,0,0.0
+*,R0,released,vascular lesion,melanoma,0,0.0
+*,R0,released,vascular lesion,squamous cell carcinoma,0,0.0
+*,R0,released,vascular lesion,nevus,0,0.0
+*,R0,released,vascular lesion,basal cell carcinoma,0,0.0
+*,R0,released,vascular lesion,seborrheic keratosis,0,0.0
+*,R0,released,vascular lesion,actinic keratosis,0,0.0
+*,R0,released,vascular lesion,solar lentigo,0,0.0
+*,R0,released,vascular lesion,dermatofibroma,0,0.0
+*,R0,released,vascular lesion,vascular lesion,9,1.0
+*,R0,rs0,melanoma,melanoma,178,0.624561403508772
+*,R0,rs0,melanoma,squamous cell carcinoma,1,0.0035087719298245615
+*,R0,rs0,melanoma,nevus,82,0.28771929824561404
+*,R0,rs0,melanoma,basal cell carcinoma,11,0.03859649122807018
+*,R0,rs0,melanoma,seborrheic keratosis,4,0.014035087719298246
+*,R0,rs0,melanoma,actinic keratosis,4,0.014035087719298246
+*,R0,rs0,melanoma,solar lentigo,5,0.017543859649122806
+*,R0,rs0,melanoma,dermatofibroma,0,0.0
+*,R0,rs0,melanoma,vascular lesion,0,0.0
+*,R0,rs0,squamous cell carcinoma,melanoma,4,0.09302325581395349
+*,R0,rs0,squamous cell carcinoma,squamous cell carcinoma,7,0.16279069767441862
+*,R0,rs0,squamous cell carcinoma,nevus,0,0.0
+*,R0,rs0,squamous cell carcinoma,basal cell carcinoma,19,0.4418604651162791
+*,R0,rs0,squamous cell carcinoma,seborrheic keratosis,1,0.023255813953488372
+*,R0,rs0,squamous cell carcinoma,actinic keratosis,12,0.27906976744186046
+*,R0,rs0,squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,rs0,squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs0,squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,rs0,nevus,melanoma,42,0.1
+*,R0,rs0,nevus,squamous cell carcinoma,0,0.0
+*,R0,rs0,nevus,nevus,353,0.8404761904761905
+*,R0,rs0,nevus,basal cell carcinoma,14,0.03333333333333333
+*,R0,rs0,nevus,seborrheic keratosis,8,0.01904761904761905
+*,R0,rs0,nevus,actinic keratosis,1,0.002380952380952381
+*,R0,rs0,nevus,solar lentigo,1,0.002380952380952381
+*,R0,rs0,nevus,dermatofibroma,0,0.0
+*,R0,rs0,nevus,vascular lesion,1,0.002380952380952381
+*,R0,rs0,basal cell carcinoma,melanoma,16,0.05693950177935943
+*,R0,rs0,basal cell carcinoma,squamous cell carcinoma,5,0.017793594306049824
+*,R0,rs0,basal cell carcinoma,nevus,17,0.060498220640569395
+*,R0,rs0,basal cell carcinoma,basal cell carcinoma,233,0.8291814946619217
+*,R0,rs0,basal cell carcinoma,seborrheic keratosis,5,0.017793594306049824
+*,R0,rs0,basal cell carcinoma,actinic keratosis,5,0.017793594306049824
+*,R0,rs0,basal cell carcinoma,solar lentigo,0,0.0
+*,R0,rs0,basal cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs0,basal cell carcinoma,vascular lesion,0,0.0
+*,R0,rs0,seborrheic keratosis,melanoma,7,0.07526881720430108
+*,R0,rs0,seborrheic keratosis,squamous cell carcinoma,0,0.0
+*,R0,rs0,seborrheic keratosis,nevus,20,0.21505376344086022
+*,R0,rs0,seborrheic keratosis,basal cell carcinoma,15,0.16129032258064516
+*,R0,rs0,seborrheic keratosis,seborrheic keratosis,38,0.40860215053763443
+*,R0,rs0,seborrheic keratosis,actinic keratosis,13,0.13978494623655913
+*,R0,rs0,seborrheic keratosis,solar lentigo,0,0.0
+*,R0,rs0,seborrheic keratosis,dermatofibroma,0,0.0
+*,R0,rs0,seborrheic keratosis,vascular lesion,0,0.0
+*,R0,rs0,actinic keratosis,melanoma,8,0.10810810810810811
+*,R0,rs0,actinic keratosis,squamous cell carcinoma,4,0.05405405405405406
+*,R0,rs0,actinic keratosis,nevus,3,0.04054054054054054
+*,R0,rs0,actinic keratosis,basal cell carcinoma,17,0.22972972972972974
+*,R0,rs0,actinic keratosis,seborrheic keratosis,5,0.06756756756756757
+*,R0,rs0,actinic keratosis,actinic keratosis,31,0.4189189189189189
+*,R0,rs0,actinic keratosis,solar lentigo,6,0.08108108108108109
+*,R0,rs0,actinic keratosis,dermatofibroma,0,0.0
+*,R0,rs0,actinic keratosis,vascular lesion,0,0.0
+*,R0,rs0,solar lentigo,melanoma,11,0.5238095238095238
+*,R0,rs0,solar lentigo,squamous cell carcinoma,1,0.047619047619047616
+*,R0,rs0,solar lentigo,nevus,4,0.19047619047619047
+*,R0,rs0,solar lentigo,basal cell carcinoma,0,0.0
+*,R0,rs0,solar lentigo,seborrheic keratosis,2,0.09523809523809523
+*,R0,rs0,solar lentigo,actinic keratosis,0,0.0
+*,R0,rs0,solar lentigo,solar lentigo,3,0.14285714285714285
+*,R0,rs0,solar lentigo,dermatofibroma,0,0.0
+*,R0,rs0,solar lentigo,vascular lesion,0,0.0
+*,R0,rs0,dermatofibroma,melanoma,1,0.07692307692307693
+*,R0,rs0,dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,rs0,dermatofibroma,nevus,7,0.5384615384615384
+*,R0,rs0,dermatofibroma,basal cell carcinoma,2,0.15384615384615385
+*,R0,rs0,dermatofibroma,seborrheic keratosis,0,0.0
+*,R0,rs0,dermatofibroma,actinic keratosis,2,0.15384615384615385
+*,R0,rs0,dermatofibroma,solar lentigo,0,0.0
+*,R0,rs0,dermatofibroma,dermatofibroma,0,0.0
+*,R0,rs0,dermatofibroma,vascular lesion,1,0.07692307692307693
+*,R0,rs0,vascular lesion,melanoma,4,0.36363636363636365
+*,R0,rs0,vascular lesion,squamous cell carcinoma,0,0.0
+*,R0,rs0,vascular lesion,nevus,1,0.09090909090909091
+*,R0,rs0,vascular lesion,basal cell carcinoma,3,0.2727272727272727
+*,R0,rs0,vascular lesion,seborrheic keratosis,0,0.0
+*,R0,rs0,vascular lesion,actinic keratosis,0,0.0
+*,R0,rs0,vascular lesion,solar lentigo,0,0.0
+*,R0,rs0,vascular lesion,dermatofibroma,0,0.0
+*,R0,rs0,vascular lesion,vascular lesion,3,0.2727272727272727
+*,R0,rs1,melanoma,melanoma,206,0.7202797202797203
+*,R0,rs1,melanoma,squamous cell carcinoma,1,0.0034965034965034965
+*,R0,rs1,melanoma,nevus,58,0.20279720279720279
+*,R0,rs1,melanoma,basal cell carcinoma,11,0.038461538461538464
+*,R0,rs1,melanoma,seborrheic keratosis,8,0.027972027972027972
+*,R0,rs1,melanoma,actinic keratosis,1,0.0034965034965034965
+*,R0,rs1,melanoma,solar lentigo,1,0.0034965034965034965
+*,R0,rs1,melanoma,dermatofibroma,0,0.0
+*,R0,rs1,melanoma,vascular lesion,0,0.0
+*,R0,rs1,squamous cell carcinoma,melanoma,4,0.09302325581395349
+*,R0,rs1,squamous cell carcinoma,squamous cell carcinoma,10,0.23255813953488372
+*,R0,rs1,squamous cell carcinoma,nevus,0,0.0
+*,R0,rs1,squamous cell carcinoma,basal cell carcinoma,22,0.5116279069767442
+*,R0,rs1,squamous cell carcinoma,seborrheic keratosis,3,0.06976744186046512
+*,R0,rs1,squamous cell carcinoma,actinic keratosis,4,0.09302325581395349
+*,R0,rs1,squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,rs1,squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs1,squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,rs1,nevus,melanoma,54,0.12857142857142856
+*,R0,rs1,nevus,squamous cell carcinoma,1,0.002380952380952381
+*,R0,rs1,nevus,nevus,321,0.7642857142857142
+*,R0,rs1,nevus,basal cell carcinoma,27,0.06428571428571428
+*,R0,rs1,nevus,seborrheic keratosis,14,0.03333333333333333
+*,R0,rs1,nevus,actinic keratosis,1,0.002380952380952381
+*,R0,rs1,nevus,solar lentigo,1,0.002380952380952381
+*,R0,rs1,nevus,dermatofibroma,0,0.0
+*,R0,rs1,nevus,vascular lesion,1,0.002380952380952381
+*,R0,rs1,basal cell carcinoma,melanoma,22,0.07829181494661921
+*,R0,rs1,basal cell carcinoma,squamous cell carcinoma,8,0.028469750889679714
+*,R0,rs1,basal cell carcinoma,nevus,21,0.07473309608540925
+*,R0,rs1,basal cell carcinoma,basal cell carcinoma,209,0.7437722419928826
+*,R0,rs1,basal cell carcinoma,seborrheic keratosis,4,0.014234875444839857
+*,R0,rs1,basal cell carcinoma,actinic keratosis,15,0.05338078291814947
+*,R0,rs1,basal cell carcinoma,solar lentigo,0,0.0
+*,R0,rs1,basal cell carcinoma,dermatofibroma,2,0.0071174377224199285
+*,R0,rs1,basal cell carcinoma,vascular lesion,0,0.0
+*,R0,rs1,seborrheic keratosis,melanoma,21,0.22580645161290322
+*,R0,rs1,seborrheic keratosis,squamous cell carcinoma,1,0.010752688172043012
+*,R0,rs1,seborrheic keratosis,nevus,19,0.20430107526881722
+*,R0,rs1,seborrheic keratosis,basal cell carcinoma,6,0.06451612903225806
+*,R0,rs1,seborrheic keratosis,seborrheic keratosis,33,0.3548387096774194
+*,R0,rs1,seborrheic keratosis,actinic keratosis,11,0.11827956989247312
+*,R0,rs1,seborrheic keratosis,solar lentigo,2,0.021505376344086023
+*,R0,rs1,seborrheic keratosis,dermatofibroma,0,0.0
+*,R0,rs1,seborrheic keratosis,vascular lesion,0,0.0
+*,R0,rs1,actinic keratosis,melanoma,3,0.04054054054054054
+*,R0,rs1,actinic keratosis,squamous cell carcinoma,3,0.04054054054054054
+*,R0,rs1,actinic keratosis,nevus,4,0.05405405405405406
+*,R0,rs1,actinic keratosis,basal cell carcinoma,24,0.32432432432432434
+*,R0,rs1,actinic keratosis,seborrheic keratosis,9,0.12162162162162163
+*,R0,rs1,actinic keratosis,actinic keratosis,30,0.40540540540540543
+*,R0,rs1,actinic keratosis,solar lentigo,1,0.013513513513513514
+*,R0,rs1,actinic keratosis,dermatofibroma,0,0.0
+*,R0,rs1,actinic keratosis,vascular lesion,0,0.0
+*,R0,rs1,solar lentigo,melanoma,10,0.47619047619047616
+*,R0,rs1,solar lentigo,squamous cell carcinoma,0,0.0
+*,R0,rs1,solar lentigo,nevus,0,0.0
+*,R0,rs1,solar lentigo,basal cell carcinoma,7,0.3333333333333333
+*,R0,rs1,solar lentigo,seborrheic keratosis,0,0.0
+*,R0,rs1,solar lentigo,actinic keratosis,1,0.047619047619047616
+*,R0,rs1,solar lentigo,solar lentigo,3,0.14285714285714285
+*,R0,rs1,solar lentigo,dermatofibroma,0,0.0
+*,R0,rs1,solar lentigo,vascular lesion,0,0.0
+*,R0,rs1,dermatofibroma,melanoma,0,0.0
+*,R0,rs1,dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,rs1,dermatofibroma,nevus,2,0.16666666666666666
+*,R0,rs1,dermatofibroma,basal cell carcinoma,6,0.5
+*,R0,rs1,dermatofibroma,seborrheic keratosis,0,0.0
+*,R0,rs1,dermatofibroma,actinic keratosis,3,0.25
+*,R0,rs1,dermatofibroma,solar lentigo,0,0.0
+*,R0,rs1,dermatofibroma,dermatofibroma,1,0.08333333333333333
+*,R0,rs1,dermatofibroma,vascular lesion,0,0.0
+*,R0,rs1,vascular lesion,melanoma,1,0.09090909090909091
+*,R0,rs1,vascular lesion,squamous cell carcinoma,0,0.0
+*,R0,rs1,vascular lesion,nevus,3,0.2727272727272727
+*,R0,rs1,vascular lesion,basal cell carcinoma,4,0.36363636363636365
+*,R0,rs1,vascular lesion,seborrheic keratosis,0,0.0
+*,R0,rs1,vascular lesion,actinic keratosis,0,0.0
+*,R0,rs1,vascular lesion,solar lentigo,0,0.0
+*,R0,rs1,vascular lesion,dermatofibroma,0,0.0
+*,R0,rs1,vascular lesion,vascular lesion,3,0.2727272727272727
+*,R0,rs2,melanoma,melanoma,189,0.6608391608391608
+*,R0,rs2,melanoma,squamous cell carcinoma,3,0.01048951048951049
+*,R0,rs2,melanoma,nevus,48,0.16783216783216784
+*,R0,rs2,melanoma,basal cell carcinoma,23,0.08041958041958042
+*,R0,rs2,melanoma,seborrheic keratosis,9,0.03146853146853147
+*,R0,rs2,melanoma,actinic keratosis,3,0.01048951048951049
+*,R0,rs2,melanoma,solar lentigo,6,0.02097902097902098
+*,R0,rs2,melanoma,dermatofibroma,4,0.013986013986013986
+*,R0,rs2,melanoma,vascular lesion,1,0.0034965034965034965
+*,R0,rs2,squamous cell carcinoma,melanoma,4,0.09302325581395349
+*,R0,rs2,squamous cell carcinoma,squamous cell carcinoma,6,0.13953488372093023
+*,R0,rs2,squamous cell carcinoma,nevus,1,0.023255813953488372
+*,R0,rs2,squamous cell carcinoma,basal cell carcinoma,30,0.6976744186046512
+*,R0,rs2,squamous cell carcinoma,seborrheic keratosis,1,0.023255813953488372
+*,R0,rs2,squamous cell carcinoma,actinic keratosis,1,0.023255813953488372
+*,R0,rs2,squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,rs2,squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs2,squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,rs2,nevus,melanoma,38,0.09047619047619047
+*,R0,rs2,nevus,squamous cell carcinoma,0,0.0
+*,R0,rs2,nevus,nevus,358,0.8523809523809524
+*,R0,rs2,nevus,basal cell carcinoma,15,0.03571428571428571
+*,R0,rs2,nevus,seborrheic keratosis,6,0.014285714285714285
+*,R0,rs2,nevus,actinic keratosis,2,0.004761904761904762
+*,R0,rs2,nevus,solar lentigo,1,0.002380952380952381
+*,R0,rs2,nevus,dermatofibroma,0,0.0
+*,R0,rs2,nevus,vascular lesion,0,0.0
+*,R0,rs2,basal cell carcinoma,melanoma,20,0.0711743772241993
+*,R0,rs2,basal cell carcinoma,squamous cell carcinoma,9,0.03202846975088968
+*,R0,rs2,basal cell carcinoma,nevus,33,0.11743772241992882
+*,R0,rs2,basal cell carcinoma,basal cell carcinoma,193,0.6868327402135231
+*,R0,rs2,basal cell carcinoma,seborrheic keratosis,12,0.042704626334519574
+*,R0,rs2,basal cell carcinoma,actinic keratosis,14,0.0498220640569395
+*,R0,rs2,basal cell carcinoma,solar lentigo,0,0.0
+*,R0,rs2,basal cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs2,basal cell carcinoma,vascular lesion,0,0.0
+*,R0,rs2,seborrheic keratosis,melanoma,10,0.10752688172043011
+*,R0,rs2,seborrheic keratosis,squamous cell carcinoma,5,0.053763440860215055
+*,R0,rs2,seborrheic keratosis,nevus,16,0.17204301075268819
+*,R0,rs2,seborrheic keratosis,basal cell carcinoma,12,0.12903225806451613
+*,R0,rs2,seborrheic keratosis,seborrheic keratosis,42,0.45161290322580644
+*,R0,rs2,seborrheic keratosis,actinic keratosis,1,0.010752688172043012
+*,R0,rs2,seborrheic keratosis,solar lentigo,6,0.06451612903225806
+*,R0,rs2,seborrheic keratosis,dermatofibroma,1,0.010752688172043012
+*,R0,rs2,seborrheic keratosis,vascular lesion,0,0.0
+*,R0,rs2,actinic keratosis,melanoma,11,0.14864864864864866
+*,R0,rs2,actinic keratosis,squamous cell carcinoma,4,0.05405405405405406
+*,R0,rs2,actinic keratosis,nevus,3,0.04054054054054054
+*,R0,rs2,actinic keratosis,basal cell carcinoma,13,0.17567567567567569
+*,R0,rs2,actinic keratosis,seborrheic keratosis,16,0.21621621621621623
+*,R0,rs2,actinic keratosis,actinic keratosis,23,0.3108108108108108
+*,R0,rs2,actinic keratosis,solar lentigo,4,0.05405405405405406
+*,R0,rs2,actinic keratosis,dermatofibroma,0,0.0
+*,R0,rs2,actinic keratosis,vascular lesion,0,0.0
+*,R0,rs2,solar lentigo,melanoma,12,0.5714285714285714
+*,R0,rs2,solar lentigo,squamous cell carcinoma,0,0.0
+*,R0,rs2,solar lentigo,nevus,3,0.14285714285714285
+*,R0,rs2,solar lentigo,basal cell carcinoma,3,0.14285714285714285
+*,R0,rs2,solar lentigo,seborrheic keratosis,1,0.047619047619047616
+*,R0,rs2,solar lentigo,actinic keratosis,1,0.047619047619047616
+*,R0,rs2,solar lentigo,solar lentigo,1,0.047619047619047616
+*,R0,rs2,solar lentigo,dermatofibroma,0,0.0
+*,R0,rs2,solar lentigo,vascular lesion,0,0.0
+*,R0,rs2,dermatofibroma,melanoma,2,0.15384615384615385
+*,R0,rs2,dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,rs2,dermatofibroma,nevus,6,0.46153846153846156
+*,R0,rs2,dermatofibroma,basal cell carcinoma,2,0.15384615384615385
+*,R0,rs2,dermatofibroma,seborrheic keratosis,1,0.07692307692307693
+*,R0,rs2,dermatofibroma,actinic keratosis,2,0.15384615384615385
+*,R0,rs2,dermatofibroma,solar lentigo,0,0.0
+*,R0,rs2,dermatofibroma,dermatofibroma,0,0.0
+*,R0,rs2,dermatofibroma,vascular lesion,0,0.0
+*,R0,rs2,vascular lesion,melanoma,0,0.0
+*,R0,rs2,vascular lesion,squamous cell carcinoma,3,0.2727272727272727
+*,R0,rs2,vascular lesion,nevus,1,0.09090909090909091
+*,R0,rs2,vascular lesion,basal cell carcinoma,4,0.36363636363636365
+*,R0,rs2,vascular lesion,seborrheic keratosis,0,0.0
+*,R0,rs2,vascular lesion,actinic keratosis,0,0.0
+*,R0,rs2,vascular lesion,solar lentigo,0,0.0
+*,R0,rs2,vascular lesion,dermatofibroma,1,0.09090909090909091
+*,R0,rs2,vascular lesion,vascular lesion,2,0.18181818181818182
+*,R0,rs3,melanoma,melanoma,180,0.6293706293706294
+*,R0,rs3,melanoma,squamous cell carcinoma,1,0.0034965034965034965
+*,R0,rs3,melanoma,nevus,66,0.23076923076923078
+*,R0,rs3,melanoma,basal cell carcinoma,23,0.08041958041958042
+*,R0,rs3,melanoma,seborrheic keratosis,2,0.006993006993006993
+*,R0,rs3,melanoma,actinic keratosis,13,0.045454545454545456
+*,R0,rs3,melanoma,solar lentigo,0,0.0
+*,R0,rs3,melanoma,dermatofibroma,0,0.0
+*,R0,rs3,melanoma,vascular lesion,1,0.0034965034965034965
+*,R0,rs3,squamous cell carcinoma,melanoma,0,0.0
+*,R0,rs3,squamous cell carcinoma,squamous cell carcinoma,21,0.4883720930232558
+*,R0,rs3,squamous cell carcinoma,nevus,0,0.0
+*,R0,rs3,squamous cell carcinoma,basal cell carcinoma,11,0.2558139534883721
+*,R0,rs3,squamous cell carcinoma,seborrheic keratosis,6,0.13953488372093023
+*,R0,rs3,squamous cell carcinoma,actinic keratosis,5,0.11627906976744186
+*,R0,rs3,squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,rs3,squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs3,squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,rs3,nevus,melanoma,56,0.1330166270783848
+*,R0,rs3,nevus,squamous cell carcinoma,0,0.0
+*,R0,rs3,nevus,nevus,324,0.7695961995249406
+*,R0,rs3,nevus,basal cell carcinoma,24,0.057007125890736345
+*,R0,rs3,nevus,seborrheic keratosis,11,0.026128266033254157
+*,R0,rs3,nevus,actinic keratosis,3,0.007125890736342043
+*,R0,rs3,nevus,solar lentigo,0,0.0
+*,R0,rs3,nevus,dermatofibroma,1,0.0023752969121140144
+*,R0,rs3,nevus,vascular lesion,2,0.004750593824228029
+*,R0,rs3,basal cell carcinoma,melanoma,8,0.028469750889679714
+*,R0,rs3,basal cell carcinoma,squamous cell carcinoma,6,0.021352313167259787
+*,R0,rs3,basal cell carcinoma,nevus,15,0.05338078291814947
+*,R0,rs3,basal cell carcinoma,basal cell carcinoma,229,0.8149466192170819
+*,R0,rs3,basal cell carcinoma,seborrheic keratosis,4,0.014234875444839857
+*,R0,rs3,basal cell carcinoma,actinic keratosis,15,0.05338078291814947
+*,R0,rs3,basal cell carcinoma,solar lentigo,1,0.0035587188612099642
+*,R0,rs3,basal cell carcinoma,dermatofibroma,2,0.0071174377224199285
+*,R0,rs3,basal cell carcinoma,vascular lesion,1,0.0035587188612099642
+*,R0,rs3,seborrheic keratosis,melanoma,21,0.22580645161290322
+*,R0,rs3,seborrheic keratosis,squamous cell carcinoma,4,0.043010752688172046
+*,R0,rs3,seborrheic keratosis,nevus,18,0.1935483870967742
+*,R0,rs3,seborrheic keratosis,basal cell carcinoma,3,0.03225806451612903
+*,R0,rs3,seborrheic keratosis,seborrheic keratosis,32,0.34408602150537637
+*,R0,rs3,seborrheic keratosis,actinic keratosis,7,0.07526881720430108
+*,R0,rs3,seborrheic keratosis,solar lentigo,8,0.08602150537634409
+*,R0,rs3,seborrheic keratosis,dermatofibroma,0,0.0
+*,R0,rs3,seborrheic keratosis,vascular lesion,0,0.0
+*,R0,rs3,actinic keratosis,melanoma,1,0.013513513513513514
+*,R0,rs3,actinic keratosis,squamous cell carcinoma,5,0.06756756756756757
+*,R0,rs3,actinic keratosis,nevus,1,0.013513513513513514
+*,R0,rs3,actinic keratosis,basal cell carcinoma,31,0.4189189189189189
+*,R0,rs3,actinic keratosis,seborrheic keratosis,3,0.04054054054054054
+*,R0,rs3,actinic keratosis,actinic keratosis,29,0.3918918918918919
+*,R0,rs3,actinic keratosis,solar lentigo,4,0.05405405405405406
+*,R0,rs3,actinic keratosis,dermatofibroma,0,0.0
+*,R0,rs3,actinic keratosis,vascular lesion,0,0.0
+*,R0,rs3,solar lentigo,melanoma,4,0.19047619047619047
+*,R0,rs3,solar lentigo,squamous cell carcinoma,0,0.0
+*,R0,rs3,solar lentigo,nevus,7,0.3333333333333333
+*,R0,rs3,solar lentigo,basal cell carcinoma,0,0.0
+*,R0,rs3,solar lentigo,seborrheic keratosis,5,0.23809523809523808
+*,R0,rs3,solar lentigo,actinic keratosis,5,0.23809523809523808
+*,R0,rs3,solar lentigo,solar lentigo,0,0.0
+*,R0,rs3,solar lentigo,dermatofibroma,0,0.0
+*,R0,rs3,solar lentigo,vascular lesion,0,0.0
+*,R0,rs3,dermatofibroma,melanoma,1,0.08333333333333333
+*,R0,rs3,dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,rs3,dermatofibroma,nevus,4,0.3333333333333333
+*,R0,rs3,dermatofibroma,basal cell carcinoma,5,0.4166666666666667
+*,R0,rs3,dermatofibroma,seborrheic keratosis,0,0.0
+*,R0,rs3,dermatofibroma,actinic keratosis,0,0.0
+*,R0,rs3,dermatofibroma,solar lentigo,0,0.0
+*,R0,rs3,dermatofibroma,dermatofibroma,2,0.16666666666666666
+*,R0,rs3,dermatofibroma,vascular lesion,0,0.0
+*,R0,rs3,vascular lesion,melanoma,4,0.36363636363636365
+*,R0,rs3,vascular lesion,squamous cell carcinoma,0,0.0
+*,R0,rs3,vascular lesion,nevus,2,0.18181818181818182
+*,R0,rs3,vascular lesion,basal cell carcinoma,5,0.45454545454545453
+*,R0,rs3,vascular lesion,seborrheic keratosis,0,0.0
+*,R0,rs3,vascular lesion,actinic keratosis,0,0.0
+*,R0,rs3,vascular lesion,solar lentigo,0,0.0
+*,R0,rs3,vascular lesion,dermatofibroma,0,0.0
+*,R0,rs3,vascular lesion,vascular lesion,0,0.0
+*,R0,rs4,melanoma,melanoma,202,0.7062937062937062
+*,R0,rs4,melanoma,squamous cell carcinoma,1,0.0034965034965034965
+*,R0,rs4,melanoma,nevus,57,0.1993006993006993
+*,R0,rs4,melanoma,basal cell carcinoma,17,0.05944055944055944
+*,R0,rs4,melanoma,seborrheic keratosis,4,0.013986013986013986
+*,R0,rs4,melanoma,actinic keratosis,3,0.01048951048951049
+*,R0,rs4,melanoma,solar lentigo,2,0.006993006993006993
+*,R0,rs4,melanoma,dermatofibroma,0,0.0
+*,R0,rs4,melanoma,vascular lesion,0,0.0
+*,R0,rs4,squamous cell carcinoma,melanoma,1,0.022727272727272728
+*,R0,rs4,squamous cell carcinoma,squamous cell carcinoma,16,0.36363636363636365
+*,R0,rs4,squamous cell carcinoma,nevus,3,0.06818181818181818
+*,R0,rs4,squamous cell carcinoma,basal cell carcinoma,11,0.25
+*,R0,rs4,squamous cell carcinoma,seborrheic keratosis,8,0.18181818181818182
+*,R0,rs4,squamous cell carcinoma,actinic keratosis,5,0.11363636363636363
+*,R0,rs4,squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,rs4,squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs4,squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,rs4,nevus,melanoma,55,0.13064133016627077
+*,R0,rs4,nevus,squamous cell carcinoma,1,0.0023752969121140144
+*,R0,rs4,nevus,nevus,322,0.7648456057007126
+*,R0,rs4,nevus,basal cell carcinoma,24,0.057007125890736345
+*,R0,rs4,nevus,seborrheic keratosis,11,0.026128266033254157
+*,R0,rs4,nevus,actinic keratosis,2,0.004750593824228029
+*,R0,rs4,nevus,solar lentigo,3,0.007125890736342043
+*,R0,rs4,nevus,dermatofibroma,2,0.004750593824228029
+*,R0,rs4,nevus,vascular lesion,1,0.0023752969121140144
+*,R0,rs4,basal cell carcinoma,melanoma,8,0.028469750889679714
+*,R0,rs4,basal cell carcinoma,squamous cell carcinoma,18,0.06405693950177936
+*,R0,rs4,basal cell carcinoma,nevus,20,0.0711743772241993
+*,R0,rs4,basal cell carcinoma,basal cell carcinoma,214,0.7615658362989324
+*,R0,rs4,basal cell carcinoma,seborrheic keratosis,11,0.03914590747330961
+*,R0,rs4,basal cell carcinoma,actinic keratosis,10,0.03558718861209965
+*,R0,rs4,basal cell carcinoma,solar lentigo,0,0.0
+*,R0,rs4,basal cell carcinoma,dermatofibroma,0,0.0
+*,R0,rs4,basal cell carcinoma,vascular lesion,0,0.0
+*,R0,rs4,seborrheic keratosis,melanoma,20,0.21739130434782608
+*,R0,rs4,seborrheic keratosis,squamous cell carcinoma,0,0.0
+*,R0,rs4,seborrheic keratosis,nevus,16,0.17391304347826086
+*,R0,rs4,seborrheic keratosis,basal cell carcinoma,20,0.21739130434782608
+*,R0,rs4,seborrheic keratosis,seborrheic keratosis,23,0.25
+*,R0,rs4,seborrheic keratosis,actinic keratosis,13,0.14130434782608695
+*,R0,rs4,seborrheic keratosis,solar lentigo,0,0.0
+*,R0,rs4,seborrheic keratosis,dermatofibroma,0,0.0
+*,R0,rs4,seborrheic keratosis,vascular lesion,0,0.0
+*,R0,rs4,actinic keratosis,melanoma,5,0.0684931506849315
+*,R0,rs4,actinic keratosis,squamous cell carcinoma,6,0.0821917808219178
+*,R0,rs4,actinic keratosis,nevus,2,0.0273972602739726
+*,R0,rs4,actinic keratosis,basal cell carcinoma,18,0.2465753424657534
+*,R0,rs4,actinic keratosis,seborrheic keratosis,9,0.1232876712328767
+*,R0,rs4,actinic keratosis,actinic keratosis,32,0.4383561643835616
+*,R0,rs4,actinic keratosis,solar lentigo,1,0.0136986301369863
+*,R0,rs4,actinic keratosis,dermatofibroma,0,0.0
+*,R0,rs4,actinic keratosis,vascular lesion,0,0.0
+*,R0,rs4,solar lentigo,melanoma,4,0.2
+*,R0,rs4,solar lentigo,squamous cell carcinoma,0,0.0
+*,R0,rs4,solar lentigo,nevus,4,0.2
+*,R0,rs4,solar lentigo,basal cell carcinoma,0,0.0
+*,R0,rs4,solar lentigo,seborrheic keratosis,7,0.35
+*,R0,rs4,solar lentigo,actinic keratosis,1,0.05
+*,R0,rs4,solar lentigo,solar lentigo,4,0.2
+*,R0,rs4,solar lentigo,dermatofibroma,0,0.0
+*,R0,rs4,solar lentigo,vascular lesion,0,0.0
+*,R0,rs4,dermatofibroma,melanoma,0,0.0
+*,R0,rs4,dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,rs4,dermatofibroma,nevus,7,0.5384615384615384
+*,R0,rs4,dermatofibroma,basal cell carcinoma,3,0.23076923076923078
+*,R0,rs4,dermatofibroma,seborrheic keratosis,0,0.0
+*,R0,rs4,dermatofibroma,actinic keratosis,0,0.0
+*,R0,rs4,dermatofibroma,solar lentigo,0,0.0
+*,R0,rs4,dermatofibroma,dermatofibroma,3,0.23076923076923078
+*,R0,rs4,dermatofibroma,vascular lesion,0,0.0
+*,R0,rs4,vascular lesion,melanoma,0,0.0
+*,R0,rs4,vascular lesion,squamous cell carcinoma,0,0.0
+*,R0,rs4,vascular lesion,nevus,6,0.5454545454545454
+*,R0,rs4,vascular lesion,basal cell carcinoma,0,0.0
+*,R0,rs4,vascular lesion,seborrheic keratosis,0,0.0
+*,R0,rs4,vascular lesion,actinic keratosis,0,0.0
+*,R0,rs4,vascular lesion,solar lentigo,0,0.0
+*,R0,rs4,vascular lesion,dermatofibroma,0,0.0
+*,R0,rs4,vascular lesion,vascular lesion,5,0.45454545454545453
+*,WZ,released,melanoma,melanoma,258,0.8571428571428571
+*,WZ,released,melanoma,squamous cell carcinoma,2,0.006644518272425249
+*,WZ,released,melanoma,nevus,23,0.07641196013289037
+*,WZ,released,melanoma,basal cell carcinoma,8,0.026578073089700997
+*,WZ,released,melanoma,seborrheic keratosis,3,0.009966777408637873
+*,WZ,released,melanoma,actinic keratosis,4,0.013289036544850499
+*,WZ,released,melanoma,solar lentigo,3,0.009966777408637873
+*,WZ,released,melanoma,dermatofibroma,0,0.0
+*,WZ,released,melanoma,vascular lesion,0,0.0
+*,WZ,released,squamous cell carcinoma,melanoma,1,0.029411764705882353
+*,WZ,released,squamous cell carcinoma,squamous cell carcinoma,24,0.7058823529411765
+*,WZ,released,squamous cell carcinoma,nevus,1,0.029411764705882353
+*,WZ,released,squamous cell carcinoma,basal cell carcinoma,5,0.14705882352941177
+*,WZ,released,squamous cell carcinoma,seborrheic keratosis,1,0.029411764705882353
+*,WZ,released,squamous cell carcinoma,actinic keratosis,2,0.058823529411764705
+*,WZ,released,squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,released,squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,released,squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,released,nevus,melanoma,24,0.055944055944055944
+*,WZ,released,nevus,squamous cell carcinoma,0,0.0
+*,WZ,released,nevus,nevus,384,0.8951048951048951
+*,WZ,released,nevus,basal cell carcinoma,12,0.027972027972027972
+*,WZ,released,nevus,seborrheic keratosis,5,0.011655011655011656
+*,WZ,released,nevus,actinic keratosis,3,0.006993006993006993
+*,WZ,released,nevus,solar lentigo,0,0.0
+*,WZ,released,nevus,dermatofibroma,1,0.002331002331002331
+*,WZ,released,nevus,vascular lesion,0,0.0
+*,WZ,released,basal cell carcinoma,melanoma,5,0.017605633802816902
+*,WZ,released,basal cell carcinoma,squamous cell carcinoma,3,0.01056338028169014
+*,WZ,released,basal cell carcinoma,nevus,15,0.0528169014084507
+*,WZ,released,basal cell carcinoma,basal cell carcinoma,253,0.8908450704225352
+*,WZ,released,basal cell carcinoma,seborrheic keratosis,2,0.007042253521126761
+*,WZ,released,basal cell carcinoma,actinic keratosis,5,0.017605633802816902
+*,WZ,released,basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,released,basal cell carcinoma,dermatofibroma,1,0.0035211267605633804
+*,WZ,released,basal cell carcinoma,vascular lesion,0,0.0
+*,WZ,released,seborrheic keratosis,melanoma,3,0.031578947368421054
+*,WZ,released,seborrheic keratosis,squamous cell carcinoma,2,0.021052631578947368
+*,WZ,released,seborrheic keratosis,nevus,9,0.09473684210526316
+*,WZ,released,seborrheic keratosis,basal cell carcinoma,7,0.07368421052631578
+*,WZ,released,seborrheic keratosis,seborrheic keratosis,68,0.7157894736842105
+*,WZ,released,seborrheic keratosis,actinic keratosis,6,0.06315789473684211
+*,WZ,released,seborrheic keratosis,solar lentigo,0,0.0
+*,WZ,released,seborrheic keratosis,dermatofibroma,0,0.0
+*,WZ,released,seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,released,actinic keratosis,melanoma,1,0.01818181818181818
+*,WZ,released,actinic keratosis,squamous cell carcinoma,1,0.01818181818181818
+*,WZ,released,actinic keratosis,nevus,1,0.01818181818181818
+*,WZ,released,actinic keratosis,basal cell carcinoma,9,0.16363636363636364
+*,WZ,released,actinic keratosis,seborrheic keratosis,2,0.03636363636363636
+*,WZ,released,actinic keratosis,actinic keratosis,39,0.7090909090909091
+*,WZ,released,actinic keratosis,solar lentigo,2,0.03636363636363636
+*,WZ,released,actinic keratosis,dermatofibroma,0,0.0
+*,WZ,released,actinic keratosis,vascular lesion,0,0.0
+*,WZ,released,solar lentigo,melanoma,1,0.045454545454545456
+*,WZ,released,solar lentigo,squamous cell carcinoma,0,0.0
+*,WZ,released,solar lentigo,nevus,2,0.09090909090909091
+*,WZ,released,solar lentigo,basal cell carcinoma,0,0.0
+*,WZ,released,solar lentigo,seborrheic keratosis,2,0.09090909090909091
+*,WZ,released,solar lentigo,actinic keratosis,3,0.13636363636363635
+*,WZ,released,solar lentigo,solar lentigo,14,0.6363636363636364
+*,WZ,released,solar lentigo,dermatofibroma,0,0.0
+*,WZ,released,solar lentigo,vascular lesion,0,0.0
+*,WZ,released,dermatofibroma,melanoma,0,0.0
+*,WZ,released,dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,released,dermatofibroma,nevus,1,0.07692307692307693
+*,WZ,released,dermatofibroma,basal cell carcinoma,3,0.23076923076923078
+*,WZ,released,dermatofibroma,seborrheic keratosis,1,0.07692307692307693
+*,WZ,released,dermatofibroma,actinic keratosis,0,0.0
+*,WZ,released,dermatofibroma,solar lentigo,0,0.0
+*,WZ,released,dermatofibroma,dermatofibroma,8,0.6153846153846154
+*,WZ,released,dermatofibroma,vascular lesion,0,0.0
+*,WZ,released,vascular lesion,melanoma,0,0.0
+*,WZ,released,vascular lesion,squamous cell carcinoma,0,0.0
+*,WZ,released,vascular lesion,nevus,1,0.1111111111111111
+*,WZ,released,vascular lesion,basal cell carcinoma,0,0.0
+*,WZ,released,vascular lesion,seborrheic keratosis,0,0.0
+*,WZ,released,vascular lesion,actinic keratosis,0,0.0
+*,WZ,released,vascular lesion,solar lentigo,0,0.0
+*,WZ,released,vascular lesion,dermatofibroma,0,0.0
+*,WZ,released,vascular lesion,vascular lesion,8,0.8888888888888888
+*,WZ,rs0,melanoma,melanoma,184,0.6456140350877193
+*,WZ,rs0,melanoma,squamous cell carcinoma,1,0.0035087719298245615
+*,WZ,rs0,melanoma,nevus,78,0.2736842105263158
+*,WZ,rs0,melanoma,basal cell carcinoma,8,0.028070175438596492
+*,WZ,rs0,melanoma,seborrheic keratosis,5,0.017543859649122806
+*,WZ,rs0,melanoma,actinic keratosis,4,0.014035087719298246
+*,WZ,rs0,melanoma,solar lentigo,5,0.017543859649122806
+*,WZ,rs0,melanoma,dermatofibroma,0,0.0
+*,WZ,rs0,melanoma,vascular lesion,0,0.0
+*,WZ,rs0,squamous cell carcinoma,melanoma,6,0.13953488372093023
+*,WZ,rs0,squamous cell carcinoma,squamous cell carcinoma,10,0.23255813953488372
+*,WZ,rs0,squamous cell carcinoma,nevus,1,0.023255813953488372
+*,WZ,rs0,squamous cell carcinoma,basal cell carcinoma,19,0.4418604651162791
+*,WZ,rs0,squamous cell carcinoma,seborrheic keratosis,0,0.0
+*,WZ,rs0,squamous cell carcinoma,actinic keratosis,7,0.16279069767441862
+*,WZ,rs0,squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs0,squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs0,squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs0,nevus,melanoma,39,0.09285714285714286
+*,WZ,rs0,nevus,squamous cell carcinoma,0,0.0
+*,WZ,rs0,nevus,nevus,366,0.8714285714285714
+*,WZ,rs0,nevus,basal cell carcinoma,8,0.01904761904761905
+*,WZ,rs0,nevus,seborrheic keratosis,4,0.009523809523809525
+*,WZ,rs0,nevus,actinic keratosis,1,0.002380952380952381
+*,WZ,rs0,nevus,solar lentigo,0,0.0
+*,WZ,rs0,nevus,dermatofibroma,0,0.0
+*,WZ,rs0,nevus,vascular lesion,2,0.004761904761904762
+*,WZ,rs0,basal cell carcinoma,melanoma,21,0.07473309608540925
+*,WZ,rs0,basal cell carcinoma,squamous cell carcinoma,4,0.014234875444839857
+*,WZ,rs0,basal cell carcinoma,nevus,14,0.0498220640569395
+*,WZ,rs0,basal cell carcinoma,basal cell carcinoma,233,0.8291814946619217
+*,WZ,rs0,basal cell carcinoma,seborrheic keratosis,3,0.010676156583629894
+*,WZ,rs0,basal cell carcinoma,actinic keratosis,6,0.021352313167259787
+*,WZ,rs0,basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs0,basal cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs0,basal cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs0,seborrheic keratosis,melanoma,7,0.07526881720430108
+*,WZ,rs0,seborrheic keratosis,squamous cell carcinoma,0,0.0
+*,WZ,rs0,seborrheic keratosis,nevus,13,0.13978494623655913
+*,WZ,rs0,seborrheic keratosis,basal cell carcinoma,15,0.16129032258064516
+*,WZ,rs0,seborrheic keratosis,seborrheic keratosis,47,0.5053763440860215
+*,WZ,rs0,seborrheic keratosis,actinic keratosis,11,0.11827956989247312
+*,WZ,rs0,seborrheic keratosis,solar lentigo,0,0.0
+*,WZ,rs0,seborrheic keratosis,dermatofibroma,0,0.0
+*,WZ,rs0,seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,rs0,actinic keratosis,melanoma,6,0.08108108108108109
+*,WZ,rs0,actinic keratosis,squamous cell carcinoma,4,0.05405405405405406
+*,WZ,rs0,actinic keratosis,nevus,3,0.04054054054054054
+*,WZ,rs0,actinic keratosis,basal cell carcinoma,16,0.21621621621621623
+*,WZ,rs0,actinic keratosis,seborrheic keratosis,6,0.08108108108108109
+*,WZ,rs0,actinic keratosis,actinic keratosis,36,0.4864864864864865
+*,WZ,rs0,actinic keratosis,solar lentigo,3,0.04054054054054054
+*,WZ,rs0,actinic keratosis,dermatofibroma,0,0.0
+*,WZ,rs0,actinic keratosis,vascular lesion,0,0.0
+*,WZ,rs0,solar lentigo,melanoma,13,0.6190476190476191
+*,WZ,rs0,solar lentigo,squamous cell carcinoma,1,0.047619047619047616
+*,WZ,rs0,solar lentigo,nevus,2,0.09523809523809523
+*,WZ,rs0,solar lentigo,basal cell carcinoma,0,0.0
+*,WZ,rs0,solar lentigo,seborrheic keratosis,1,0.047619047619047616
+*,WZ,rs0,solar lentigo,actinic keratosis,1,0.047619047619047616
+*,WZ,rs0,solar lentigo,solar lentigo,3,0.14285714285714285
+*,WZ,rs0,solar lentigo,dermatofibroma,0,0.0
+*,WZ,rs0,solar lentigo,vascular lesion,0,0.0
+*,WZ,rs0,dermatofibroma,melanoma,1,0.07692307692307693
+*,WZ,rs0,dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,rs0,dermatofibroma,nevus,6,0.46153846153846156
+*,WZ,rs0,dermatofibroma,basal cell carcinoma,6,0.46153846153846156
+*,WZ,rs0,dermatofibroma,seborrheic keratosis,0,0.0
+*,WZ,rs0,dermatofibroma,actinic keratosis,0,0.0
+*,WZ,rs0,dermatofibroma,solar lentigo,0,0.0
+*,WZ,rs0,dermatofibroma,dermatofibroma,0,0.0
+*,WZ,rs0,dermatofibroma,vascular lesion,0,0.0
+*,WZ,rs0,vascular lesion,melanoma,4,0.36363636363636365
+*,WZ,rs0,vascular lesion,squamous cell carcinoma,0,0.0
+*,WZ,rs0,vascular lesion,nevus,1,0.09090909090909091
+*,WZ,rs0,vascular lesion,basal cell carcinoma,3,0.2727272727272727
+*,WZ,rs0,vascular lesion,seborrheic keratosis,0,0.0
+*,WZ,rs0,vascular lesion,actinic keratosis,0,0.0
+*,WZ,rs0,vascular lesion,solar lentigo,0,0.0
+*,WZ,rs0,vascular lesion,dermatofibroma,0,0.0
+*,WZ,rs0,vascular lesion,vascular lesion,3,0.2727272727272727
+*,WZ,rs1,melanoma,melanoma,221,0.7727272727272727
+*,WZ,rs1,melanoma,squamous cell carcinoma,3,0.01048951048951049
+*,WZ,rs1,melanoma,nevus,45,0.15734265734265734
+*,WZ,rs1,melanoma,basal cell carcinoma,8,0.027972027972027972
+*,WZ,rs1,melanoma,seborrheic keratosis,9,0.03146853146853147
+*,WZ,rs1,melanoma,actinic keratosis,0,0.0
+*,WZ,rs1,melanoma,solar lentigo,0,0.0
+*,WZ,rs1,melanoma,dermatofibroma,0,0.0
+*,WZ,rs1,melanoma,vascular lesion,0,0.0
+*,WZ,rs1,squamous cell carcinoma,melanoma,4,0.09302325581395349
+*,WZ,rs1,squamous cell carcinoma,squamous cell carcinoma,9,0.20930232558139536
+*,WZ,rs1,squamous cell carcinoma,nevus,1,0.023255813953488372
+*,WZ,rs1,squamous cell carcinoma,basal cell carcinoma,20,0.46511627906976744
+*,WZ,rs1,squamous cell carcinoma,seborrheic keratosis,5,0.11627906976744186
+*,WZ,rs1,squamous cell carcinoma,actinic keratosis,4,0.09302325581395349
+*,WZ,rs1,squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs1,squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs1,squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs1,nevus,melanoma,50,0.11904761904761904
+*,WZ,rs1,nevus,squamous cell carcinoma,2,0.004761904761904762
+*,WZ,rs1,nevus,nevus,326,0.7761904761904762
+*,WZ,rs1,nevus,basal cell carcinoma,22,0.05238095238095238
+*,WZ,rs1,nevus,seborrheic keratosis,12,0.02857142857142857
+*,WZ,rs1,nevus,actinic keratosis,5,0.011904761904761904
+*,WZ,rs1,nevus,solar lentigo,2,0.004761904761904762
+*,WZ,rs1,nevus,dermatofibroma,1,0.002380952380952381
+*,WZ,rs1,nevus,vascular lesion,0,0.0
+*,WZ,rs1,basal cell carcinoma,melanoma,16,0.05693950177935943
+*,WZ,rs1,basal cell carcinoma,squamous cell carcinoma,4,0.014234875444839857
+*,WZ,rs1,basal cell carcinoma,nevus,21,0.07473309608540925
+*,WZ,rs1,basal cell carcinoma,basal cell carcinoma,228,0.8113879003558719
+*,WZ,rs1,basal cell carcinoma,seborrheic keratosis,2,0.0071174377224199285
+*,WZ,rs1,basal cell carcinoma,actinic keratosis,10,0.03558718861209965
+*,WZ,rs1,basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs1,basal cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs1,basal cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs1,seborrheic keratosis,melanoma,18,0.1935483870967742
+*,WZ,rs1,seborrheic keratosis,squamous cell carcinoma,3,0.03225806451612903
+*,WZ,rs1,seborrheic keratosis,nevus,18,0.1935483870967742
+*,WZ,rs1,seborrheic keratosis,basal cell carcinoma,4,0.043010752688172046
+*,WZ,rs1,seborrheic keratosis,seborrheic keratosis,44,0.4731182795698925
+*,WZ,rs1,seborrheic keratosis,actinic keratosis,5,0.053763440860215055
+*,WZ,rs1,seborrheic keratosis,solar lentigo,1,0.010752688172043012
+*,WZ,rs1,seborrheic keratosis,dermatofibroma,0,0.0
+*,WZ,rs1,seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,rs1,actinic keratosis,melanoma,2,0.02702702702702703
+*,WZ,rs1,actinic keratosis,squamous cell carcinoma,3,0.04054054054054054
+*,WZ,rs1,actinic keratosis,nevus,2,0.02702702702702703
+*,WZ,rs1,actinic keratosis,basal cell carcinoma,21,0.28378378378378377
+*,WZ,rs1,actinic keratosis,seborrheic keratosis,6,0.08108108108108109
+*,WZ,rs1,actinic keratosis,actinic keratosis,39,0.527027027027027
+*,WZ,rs1,actinic keratosis,solar lentigo,1,0.013513513513513514
+*,WZ,rs1,actinic keratosis,dermatofibroma,0,0.0
+*,WZ,rs1,actinic keratosis,vascular lesion,0,0.0
+*,WZ,rs1,solar lentigo,melanoma,14,0.6666666666666666
+*,WZ,rs1,solar lentigo,squamous cell carcinoma,0,0.0
+*,WZ,rs1,solar lentigo,nevus,1,0.047619047619047616
+*,WZ,rs1,solar lentigo,basal cell carcinoma,2,0.09523809523809523
+*,WZ,rs1,solar lentigo,seborrheic keratosis,0,0.0
+*,WZ,rs1,solar lentigo,actinic keratosis,0,0.0
+*,WZ,rs1,solar lentigo,solar lentigo,4,0.19047619047619047
+*,WZ,rs1,solar lentigo,dermatofibroma,0,0.0
+*,WZ,rs1,solar lentigo,vascular lesion,0,0.0
+*,WZ,rs1,dermatofibroma,melanoma,0,0.0
+*,WZ,rs1,dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,rs1,dermatofibroma,nevus,2,0.16666666666666666
+*,WZ,rs1,dermatofibroma,basal cell carcinoma,7,0.5833333333333334
+*,WZ,rs1,dermatofibroma,seborrheic keratosis,0,0.0
+*,WZ,rs1,dermatofibroma,actinic keratosis,2,0.16666666666666666
+*,WZ,rs1,dermatofibroma,solar lentigo,0,0.0
+*,WZ,rs1,dermatofibroma,dermatofibroma,1,0.08333333333333333
+*,WZ,rs1,dermatofibroma,vascular lesion,0,0.0
+*,WZ,rs1,vascular lesion,melanoma,1,0.09090909090909091
+*,WZ,rs1,vascular lesion,squamous cell carcinoma,0,0.0
+*,WZ,rs1,vascular lesion,nevus,2,0.18181818181818182
+*,WZ,rs1,vascular lesion,basal cell carcinoma,5,0.45454545454545453
+*,WZ,rs1,vascular lesion,seborrheic keratosis,0,0.0
+*,WZ,rs1,vascular lesion,actinic keratosis,0,0.0
+*,WZ,rs1,vascular lesion,solar lentigo,0,0.0
+*,WZ,rs1,vascular lesion,dermatofibroma,0,0.0
+*,WZ,rs1,vascular lesion,vascular lesion,3,0.2727272727272727
+*,WZ,rs2,melanoma,melanoma,202,0.7062937062937062
+*,WZ,rs2,melanoma,squamous cell carcinoma,2,0.006993006993006993
+*,WZ,rs2,melanoma,nevus,46,0.16083916083916083
+*,WZ,rs2,melanoma,basal cell carcinoma,24,0.08391608391608392
+*,WZ,rs2,melanoma,seborrheic keratosis,3,0.01048951048951049
+*,WZ,rs2,melanoma,actinic keratosis,3,0.01048951048951049
+*,WZ,rs2,melanoma,solar lentigo,6,0.02097902097902098
+*,WZ,rs2,melanoma,dermatofibroma,0,0.0
+*,WZ,rs2,melanoma,vascular lesion,0,0.0
+*,WZ,rs2,squamous cell carcinoma,melanoma,7,0.16279069767441862
+*,WZ,rs2,squamous cell carcinoma,squamous cell carcinoma,6,0.13953488372093023
+*,WZ,rs2,squamous cell carcinoma,nevus,4,0.09302325581395349
+*,WZ,rs2,squamous cell carcinoma,basal cell carcinoma,24,0.5581395348837209
+*,WZ,rs2,squamous cell carcinoma,seborrheic keratosis,2,0.046511627906976744
+*,WZ,rs2,squamous cell carcinoma,actinic keratosis,0,0.0
+*,WZ,rs2,squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs2,squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs2,squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs2,nevus,melanoma,50,0.11904761904761904
+*,WZ,rs2,nevus,squamous cell carcinoma,0,0.0
+*,WZ,rs2,nevus,nevus,346,0.8238095238095238
+*,WZ,rs2,nevus,basal cell carcinoma,16,0.0380952380952381
+*,WZ,rs2,nevus,seborrheic keratosis,6,0.014285714285714285
+*,WZ,rs2,nevus,actinic keratosis,2,0.004761904761904762
+*,WZ,rs2,nevus,solar lentigo,0,0.0
+*,WZ,rs2,nevus,dermatofibroma,0,0.0
+*,WZ,rs2,nevus,vascular lesion,0,0.0
+*,WZ,rs2,basal cell carcinoma,melanoma,13,0.046263345195729534
+*,WZ,rs2,basal cell carcinoma,squamous cell carcinoma,8,0.028469750889679714
+*,WZ,rs2,basal cell carcinoma,nevus,24,0.08540925266903915
+*,WZ,rs2,basal cell carcinoma,basal cell carcinoma,213,0.7580071174377224
+*,WZ,rs2,basal cell carcinoma,seborrheic keratosis,9,0.03202846975088968
+*,WZ,rs2,basal cell carcinoma,actinic keratosis,14,0.0498220640569395
+*,WZ,rs2,basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs2,basal cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs2,basal cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs2,seborrheic keratosis,melanoma,8,0.08602150537634409
+*,WZ,rs2,seborrheic keratosis,squamous cell carcinoma,1,0.010752688172043012
+*,WZ,rs2,seborrheic keratosis,nevus,10,0.10752688172043011
+*,WZ,rs2,seborrheic keratosis,basal cell carcinoma,14,0.15053763440860216
+*,WZ,rs2,seborrheic keratosis,seborrheic keratosis,53,0.5698924731182796
+*,WZ,rs2,seborrheic keratosis,actinic keratosis,0,0.0
+*,WZ,rs2,seborrheic keratosis,solar lentigo,6,0.06451612903225806
+*,WZ,rs2,seborrheic keratosis,dermatofibroma,1,0.010752688172043012
+*,WZ,rs2,seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,rs2,actinic keratosis,melanoma,7,0.0945945945945946
+*,WZ,rs2,actinic keratosis,squamous cell carcinoma,4,0.05405405405405406
+*,WZ,rs2,actinic keratosis,nevus,2,0.02702702702702703
+*,WZ,rs2,actinic keratosis,basal cell carcinoma,15,0.20270270270270271
+*,WZ,rs2,actinic keratosis,seborrheic keratosis,12,0.16216216216216217
+*,WZ,rs2,actinic keratosis,actinic keratosis,31,0.4189189189189189
+*,WZ,rs2,actinic keratosis,solar lentigo,3,0.04054054054054054
+*,WZ,rs2,actinic keratosis,dermatofibroma,0,0.0
+*,WZ,rs2,actinic keratosis,vascular lesion,0,0.0
+*,WZ,rs2,solar lentigo,melanoma,13,0.6190476190476191
+*,WZ,rs2,solar lentigo,squamous cell carcinoma,0,0.0
+*,WZ,rs2,solar lentigo,nevus,1,0.047619047619047616
+*,WZ,rs2,solar lentigo,basal cell carcinoma,3,0.14285714285714285
+*,WZ,rs2,solar lentigo,seborrheic keratosis,2,0.09523809523809523
+*,WZ,rs2,solar lentigo,actinic keratosis,0,0.0
+*,WZ,rs2,solar lentigo,solar lentigo,2,0.09523809523809523
+*,WZ,rs2,solar lentigo,dermatofibroma,0,0.0
+*,WZ,rs2,solar lentigo,vascular lesion,0,0.0
+*,WZ,rs2,dermatofibroma,melanoma,1,0.07692307692307693
+*,WZ,rs2,dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,rs2,dermatofibroma,nevus,7,0.5384615384615384
+*,WZ,rs2,dermatofibroma,basal cell carcinoma,4,0.3076923076923077
+*,WZ,rs2,dermatofibroma,seborrheic keratosis,0,0.0
+*,WZ,rs2,dermatofibroma,actinic keratosis,1,0.07692307692307693
+*,WZ,rs2,dermatofibroma,solar lentigo,0,0.0
+*,WZ,rs2,dermatofibroma,dermatofibroma,0,0.0
+*,WZ,rs2,dermatofibroma,vascular lesion,0,0.0
+*,WZ,rs2,vascular lesion,melanoma,0,0.0
+*,WZ,rs2,vascular lesion,squamous cell carcinoma,1,0.09090909090909091
+*,WZ,rs2,vascular lesion,nevus,2,0.18181818181818182
+*,WZ,rs2,vascular lesion,basal cell carcinoma,4,0.36363636363636365
+*,WZ,rs2,vascular lesion,seborrheic keratosis,1,0.09090909090909091
+*,WZ,rs2,vascular lesion,actinic keratosis,0,0.0
+*,WZ,rs2,vascular lesion,solar lentigo,0,0.0
+*,WZ,rs2,vascular lesion,dermatofibroma,0,0.0
+*,WZ,rs2,vascular lesion,vascular lesion,3,0.2727272727272727
+*,WZ,rs3,melanoma,melanoma,189,0.6608391608391608
+*,WZ,rs3,melanoma,squamous cell carcinoma,3,0.01048951048951049
+*,WZ,rs3,melanoma,nevus,60,0.2097902097902098
+*,WZ,rs3,melanoma,basal cell carcinoma,22,0.07692307692307693
+*,WZ,rs3,melanoma,seborrheic keratosis,2,0.006993006993006993
+*,WZ,rs3,melanoma,actinic keratosis,10,0.03496503496503497
+*,WZ,rs3,melanoma,solar lentigo,0,0.0
+*,WZ,rs3,melanoma,dermatofibroma,0,0.0
+*,WZ,rs3,melanoma,vascular lesion,0,0.0
+*,WZ,rs3,squamous cell carcinoma,melanoma,1,0.023255813953488372
+*,WZ,rs3,squamous cell carcinoma,squamous cell carcinoma,21,0.4883720930232558
+*,WZ,rs3,squamous cell carcinoma,nevus,0,0.0
+*,WZ,rs3,squamous cell carcinoma,basal cell carcinoma,15,0.3488372093023256
+*,WZ,rs3,squamous cell carcinoma,seborrheic keratosis,3,0.06976744186046512
+*,WZ,rs3,squamous cell carcinoma,actinic keratosis,3,0.06976744186046512
+*,WZ,rs3,squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs3,squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs3,squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs3,nevus,melanoma,56,0.1330166270783848
+*,WZ,rs3,nevus,squamous cell carcinoma,4,0.009501187648456057
+*,WZ,rs3,nevus,nevus,332,0.7885985748218527
+*,WZ,rs3,nevus,basal cell carcinoma,14,0.0332541567695962
+*,WZ,rs3,nevus,seborrheic keratosis,10,0.023752969121140142
+*,WZ,rs3,nevus,actinic keratosis,3,0.007125890736342043
+*,WZ,rs3,nevus,solar lentigo,0,0.0
+*,WZ,rs3,nevus,dermatofibroma,2,0.004750593824228029
+*,WZ,rs3,nevus,vascular lesion,0,0.0
+*,WZ,rs3,basal cell carcinoma,melanoma,12,0.042704626334519574
+*,WZ,rs3,basal cell carcinoma,squamous cell carcinoma,5,0.017793594306049824
+*,WZ,rs3,basal cell carcinoma,nevus,13,0.046263345195729534
+*,WZ,rs3,basal cell carcinoma,basal cell carcinoma,235,0.8362989323843416
+*,WZ,rs3,basal cell carcinoma,seborrheic keratosis,3,0.010676156583629894
+*,WZ,rs3,basal cell carcinoma,actinic keratosis,11,0.03914590747330961
+*,WZ,rs3,basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs3,basal cell carcinoma,dermatofibroma,1,0.0035587188612099642
+*,WZ,rs3,basal cell carcinoma,vascular lesion,1,0.0035587188612099642
+*,WZ,rs3,seborrheic keratosis,melanoma,18,0.1935483870967742
+*,WZ,rs3,seborrheic keratosis,squamous cell carcinoma,4,0.043010752688172046
+*,WZ,rs3,seborrheic keratosis,nevus,15,0.16129032258064516
+*,WZ,rs3,seborrheic keratosis,basal cell carcinoma,8,0.08602150537634409
+*,WZ,rs3,seborrheic keratosis,seborrheic keratosis,36,0.3870967741935484
+*,WZ,rs3,seborrheic keratosis,actinic keratosis,6,0.06451612903225806
+*,WZ,rs3,seborrheic keratosis,solar lentigo,6,0.06451612903225806
+*,WZ,rs3,seborrheic keratosis,dermatofibroma,0,0.0
+*,WZ,rs3,seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,rs3,actinic keratosis,melanoma,2,0.02702702702702703
+*,WZ,rs3,actinic keratosis,squamous cell carcinoma,6,0.08108108108108109
+*,WZ,rs3,actinic keratosis,nevus,1,0.013513513513513514
+*,WZ,rs3,actinic keratosis,basal cell carcinoma,29,0.3918918918918919
+*,WZ,rs3,actinic keratosis,seborrheic keratosis,7,0.0945945945945946
+*,WZ,rs3,actinic keratosis,actinic keratosis,27,0.36486486486486486
+*,WZ,rs3,actinic keratosis,solar lentigo,2,0.02702702702702703
+*,WZ,rs3,actinic keratosis,dermatofibroma,0,0.0
+*,WZ,rs3,actinic keratosis,vascular lesion,0,0.0
+*,WZ,rs3,solar lentigo,melanoma,4,0.19047619047619047
+*,WZ,rs3,solar lentigo,squamous cell carcinoma,0,0.0
+*,WZ,rs3,solar lentigo,nevus,6,0.2857142857142857
+*,WZ,rs3,solar lentigo,basal cell carcinoma,0,0.0
+*,WZ,rs3,solar lentigo,seborrheic keratosis,4,0.19047619047619047
+*,WZ,rs3,solar lentigo,actinic keratosis,7,0.3333333333333333
+*,WZ,rs3,solar lentigo,solar lentigo,0,0.0
+*,WZ,rs3,solar lentigo,dermatofibroma,0,0.0
+*,WZ,rs3,solar lentigo,vascular lesion,0,0.0
+*,WZ,rs3,dermatofibroma,melanoma,1,0.08333333333333333
+*,WZ,rs3,dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,rs3,dermatofibroma,nevus,5,0.4166666666666667
+*,WZ,rs3,dermatofibroma,basal cell carcinoma,2,0.16666666666666666
+*,WZ,rs3,dermatofibroma,seborrheic keratosis,1,0.08333333333333333
+*,WZ,rs3,dermatofibroma,actinic keratosis,0,0.0
+*,WZ,rs3,dermatofibroma,solar lentigo,0,0.0
+*,WZ,rs3,dermatofibroma,dermatofibroma,3,0.25
+*,WZ,rs3,dermatofibroma,vascular lesion,0,0.0
+*,WZ,rs3,vascular lesion,melanoma,4,0.36363636363636365
+*,WZ,rs3,vascular lesion,squamous cell carcinoma,0,0.0
+*,WZ,rs3,vascular lesion,nevus,2,0.18181818181818182
+*,WZ,rs3,vascular lesion,basal cell carcinoma,5,0.45454545454545453
+*,WZ,rs3,vascular lesion,seborrheic keratosis,0,0.0
+*,WZ,rs3,vascular lesion,actinic keratosis,0,0.0
+*,WZ,rs3,vascular lesion,solar lentigo,0,0.0
+*,WZ,rs3,vascular lesion,dermatofibroma,0,0.0
+*,WZ,rs3,vascular lesion,vascular lesion,0,0.0
+*,WZ,rs4,melanoma,melanoma,205,0.7167832167832168
+*,WZ,rs4,melanoma,squamous cell carcinoma,0,0.0
+*,WZ,rs4,melanoma,nevus,69,0.24125874125874125
+*,WZ,rs4,melanoma,basal cell carcinoma,6,0.02097902097902098
+*,WZ,rs4,melanoma,seborrheic keratosis,2,0.006993006993006993
+*,WZ,rs4,melanoma,actinic keratosis,3,0.01048951048951049
+*,WZ,rs4,melanoma,solar lentigo,1,0.0034965034965034965
+*,WZ,rs4,melanoma,dermatofibroma,0,0.0
+*,WZ,rs4,melanoma,vascular lesion,0,0.0
+*,WZ,rs4,squamous cell carcinoma,melanoma,0,0.0
+*,WZ,rs4,squamous cell carcinoma,squamous cell carcinoma,16,0.36363636363636365
+*,WZ,rs4,squamous cell carcinoma,nevus,0,0.0
+*,WZ,rs4,squamous cell carcinoma,basal cell carcinoma,11,0.25
+*,WZ,rs4,squamous cell carcinoma,seborrheic keratosis,11,0.25
+*,WZ,rs4,squamous cell carcinoma,actinic keratosis,6,0.13636363636363635
+*,WZ,rs4,squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs4,squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs4,squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs4,nevus,melanoma,58,0.1377672209026128
+*,WZ,rs4,nevus,squamous cell carcinoma,0,0.0
+*,WZ,rs4,nevus,nevus,337,0.8004750593824228
+*,WZ,rs4,nevus,basal cell carcinoma,21,0.0498812351543943
+*,WZ,rs4,nevus,seborrheic keratosis,4,0.009501187648456057
+*,WZ,rs4,nevus,actinic keratosis,0,0.0
+*,WZ,rs4,nevus,solar lentigo,0,0.0
+*,WZ,rs4,nevus,dermatofibroma,1,0.0023752969121140144
+*,WZ,rs4,nevus,vascular lesion,0,0.0
+*,WZ,rs4,basal cell carcinoma,melanoma,14,0.0498220640569395
+*,WZ,rs4,basal cell carcinoma,squamous cell carcinoma,6,0.021352313167259787
+*,WZ,rs4,basal cell carcinoma,nevus,21,0.07473309608540925
+*,WZ,rs4,basal cell carcinoma,basal cell carcinoma,229,0.8149466192170819
+*,WZ,rs4,basal cell carcinoma,seborrheic keratosis,3,0.010676156583629894
+*,WZ,rs4,basal cell carcinoma,actinic keratosis,8,0.028469750889679714
+*,WZ,rs4,basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,rs4,basal cell carcinoma,dermatofibroma,0,0.0
+*,WZ,rs4,basal cell carcinoma,vascular lesion,0,0.0
+*,WZ,rs4,seborrheic keratosis,melanoma,19,0.20652173913043478
+*,WZ,rs4,seborrheic keratosis,squamous cell carcinoma,0,0.0
+*,WZ,rs4,seborrheic keratosis,nevus,13,0.14130434782608695
+*,WZ,rs4,seborrheic keratosis,basal cell carcinoma,24,0.2608695652173913
+*,WZ,rs4,seborrheic keratosis,seborrheic keratosis,30,0.32608695652173914
+*,WZ,rs4,seborrheic keratosis,actinic keratosis,6,0.06521739130434782
+*,WZ,rs4,seborrheic keratosis,solar lentigo,0,0.0
+*,WZ,rs4,seborrheic keratosis,dermatofibroma,0,0.0
+*,WZ,rs4,seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,rs4,actinic keratosis,melanoma,3,0.0410958904109589
+*,WZ,rs4,actinic keratosis,squamous cell carcinoma,5,0.0684931506849315
+*,WZ,rs4,actinic keratosis,nevus,2,0.0273972602739726
+*,WZ,rs4,actinic keratosis,basal cell carcinoma,28,0.3835616438356164
+*,WZ,rs4,actinic keratosis,seborrheic keratosis,9,0.1232876712328767
+*,WZ,rs4,actinic keratosis,actinic keratosis,25,0.3424657534246575
+*,WZ,rs4,actinic keratosis,solar lentigo,1,0.0136986301369863
+*,WZ,rs4,actinic keratosis,dermatofibroma,0,0.0
+*,WZ,rs4,actinic keratosis,vascular lesion,0,0.0
+*,WZ,rs4,solar lentigo,melanoma,7,0.35
+*,WZ,rs4,solar lentigo,squamous cell carcinoma,0,0.0
+*,WZ,rs4,solar lentigo,nevus,4,0.2
+*,WZ,rs4,solar lentigo,basal cell carcinoma,0,0.0
+*,WZ,rs4,solar lentigo,seborrheic keratosis,5,0.25
+*,WZ,rs4,solar lentigo,actinic keratosis,2,0.1
+*,WZ,rs4,solar lentigo,solar lentigo,2,0.1
+*,WZ,rs4,solar lentigo,dermatofibroma,0,0.0
+*,WZ,rs4,solar lentigo,vascular lesion,0,0.0
+*,WZ,rs4,dermatofibroma,melanoma,0,0.0
+*,WZ,rs4,dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,rs4,dermatofibroma,nevus,8,0.6153846153846154
+*,WZ,rs4,dermatofibroma,basal cell carcinoma,3,0.23076923076923078
+*,WZ,rs4,dermatofibroma,seborrheic keratosis,0,0.0
+*,WZ,rs4,dermatofibroma,actinic keratosis,0,0.0
+*,WZ,rs4,dermatofibroma,solar lentigo,0,0.0
+*,WZ,rs4,dermatofibroma,dermatofibroma,2,0.15384615384615385
+*,WZ,rs4,dermatofibroma,vascular lesion,0,0.0
+*,WZ,rs4,vascular lesion,melanoma,0,0.0
+*,WZ,rs4,vascular lesion,squamous cell carcinoma,0,0.0
+*,WZ,rs4,vascular lesion,nevus,10,0.9090909090909091
+*,WZ,rs4,vascular lesion,basal cell carcinoma,1,0.09090909090909091
+*,WZ,rs4,vascular lesion,seborrheic keratosis,0,0.0
+*,WZ,rs4,vascular lesion,actinic keratosis,0,0.0
+*,WZ,rs4,vascular lesion,solar lentigo,0,0.0
+*,WZ,rs4,vascular lesion,dermatofibroma,0,0.0
+*,WZ,rs4,vascular lesion,vascular lesion,0,0.0
+*,T4-9-Z,released,melanoma,melanoma,258,0.8571428571428571
+*,T4-9-Z,released,melanoma,squamous cell carcinoma,1,0.0033222591362126247
+*,T4-9-Z,released,melanoma,nevus,24,0.07973421926910298
+*,T4-9-Z,released,melanoma,basal cell carcinoma,7,0.023255813953488372
+*,T4-9-Z,released,melanoma,seborrheic keratosis,4,0.013289036544850499
+*,T4-9-Z,released,melanoma,actinic keratosis,5,0.016611295681063124
+*,T4-9-Z,released,melanoma,solar lentigo,2,0.006644518272425249
+*,T4-9-Z,released,melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,released,melanoma,vascular lesion,0,0.0
+*,T4-9-Z,released,squamous cell carcinoma,melanoma,1,0.029411764705882353
+*,T4-9-Z,released,squamous cell carcinoma,squamous cell carcinoma,27,0.7941176470588235
+*,T4-9-Z,released,squamous cell carcinoma,nevus,1,0.029411764705882353
+*,T4-9-Z,released,squamous cell carcinoma,basal cell carcinoma,5,0.14705882352941177
+*,T4-9-Z,released,squamous cell carcinoma,seborrheic keratosis,0,0.0
+*,T4-9-Z,released,squamous cell carcinoma,actinic keratosis,0,0.0
+*,T4-9-Z,released,squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,released,squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,released,squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,released,nevus,melanoma,23,0.053613053613053616
+*,T4-9-Z,released,nevus,squamous cell carcinoma,0,0.0
+*,T4-9-Z,released,nevus,nevus,388,0.9044289044289044
+*,T4-9-Z,released,nevus,basal cell carcinoma,12,0.027972027972027972
+*,T4-9-Z,released,nevus,seborrheic keratosis,3,0.006993006993006993
+*,T4-9-Z,released,nevus,actinic keratosis,2,0.004662004662004662
+*,T4-9-Z,released,nevus,solar lentigo,0,0.0
+*,T4-9-Z,released,nevus,dermatofibroma,1,0.002331002331002331
+*,T4-9-Z,released,nevus,vascular lesion,0,0.0
+*,T4-9-Z,released,basal cell carcinoma,melanoma,6,0.02112676056338028
+*,T4-9-Z,released,basal cell carcinoma,squamous cell carcinoma,2,0.007042253521126761
+*,T4-9-Z,released,basal cell carcinoma,nevus,12,0.04225352112676056
+*,T4-9-Z,released,basal cell carcinoma,basal cell carcinoma,258,0.9084507042253521
+*,T4-9-Z,released,basal cell carcinoma,seborrheic keratosis,1,0.0035211267605633804
+*,T4-9-Z,released,basal cell carcinoma,actinic keratosis,5,0.017605633802816902
+*,T4-9-Z,released,basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,released,basal cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,released,basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,released,seborrheic keratosis,melanoma,3,0.031578947368421054
+*,T4-9-Z,released,seborrheic keratosis,squamous cell carcinoma,2,0.021052631578947368
+*,T4-9-Z,released,seborrheic keratosis,nevus,9,0.09473684210526316
+*,T4-9-Z,released,seborrheic keratosis,basal cell carcinoma,6,0.06315789473684211
+*,T4-9-Z,released,seborrheic keratosis,seborrheic keratosis,70,0.7368421052631579
+*,T4-9-Z,released,seborrheic keratosis,actinic keratosis,5,0.05263157894736842
+*,T4-9-Z,released,seborrheic keratosis,solar lentigo,0,0.0
+*,T4-9-Z,released,seborrheic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,released,seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,released,actinic keratosis,melanoma,2,0.03636363636363636
+*,T4-9-Z,released,actinic keratosis,squamous cell carcinoma,0,0.0
+*,T4-9-Z,released,actinic keratosis,nevus,2,0.03636363636363636
+*,T4-9-Z,released,actinic keratosis,basal cell carcinoma,13,0.23636363636363636
+*,T4-9-Z,released,actinic keratosis,seborrheic keratosis,2,0.03636363636363636
+*,T4-9-Z,released,actinic keratosis,actinic keratosis,34,0.6181818181818182
+*,T4-9-Z,released,actinic keratosis,solar lentigo,2,0.03636363636363636
+*,T4-9-Z,released,actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,released,actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,released,solar lentigo,melanoma,1,0.045454545454545456
+*,T4-9-Z,released,solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,released,solar lentigo,nevus,1,0.045454545454545456
+*,T4-9-Z,released,solar lentigo,basal cell carcinoma,2,0.09090909090909091
+*,T4-9-Z,released,solar lentigo,seborrheic keratosis,1,0.045454545454545456
+*,T4-9-Z,released,solar lentigo,actinic keratosis,3,0.13636363636363635
+*,T4-9-Z,released,solar lentigo,solar lentigo,14,0.6363636363636364
+*,T4-9-Z,released,solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,released,solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,released,dermatofibroma,melanoma,0,0.0
+*,T4-9-Z,released,dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,released,dermatofibroma,nevus,1,0.07692307692307693
+*,T4-9-Z,released,dermatofibroma,basal cell carcinoma,4,0.3076923076923077
+*,T4-9-Z,released,dermatofibroma,seborrheic keratosis,1,0.07692307692307693
+*,T4-9-Z,released,dermatofibroma,actinic keratosis,0,0.0
+*,T4-9-Z,released,dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,released,dermatofibroma,dermatofibroma,7,0.5384615384615384
+*,T4-9-Z,released,dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,released,vascular lesion,melanoma,0,0.0
+*,T4-9-Z,released,vascular lesion,squamous cell carcinoma,0,0.0
+*,T4-9-Z,released,vascular lesion,nevus,0,0.0
+*,T4-9-Z,released,vascular lesion,basal cell carcinoma,0,0.0
+*,T4-9-Z,released,vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,released,vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,released,vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,released,vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,released,vascular lesion,vascular lesion,9,1.0
+*,T4-9-Z,rs0,melanoma,melanoma,191,0.6701754385964912
+*,T4-9-Z,rs0,melanoma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs0,melanoma,nevus,74,0.2596491228070175
+*,T4-9-Z,rs0,melanoma,basal cell carcinoma,8,0.028070175438596492
+*,T4-9-Z,rs0,melanoma,seborrheic keratosis,4,0.014035087719298246
+*,T4-9-Z,rs0,melanoma,actinic keratosis,4,0.014035087719298246
+*,T4-9-Z,rs0,melanoma,solar lentigo,4,0.014035087719298246
+*,T4-9-Z,rs0,melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,melanoma,vascular lesion,0,0.0
+*,T4-9-Z,rs0,squamous cell carcinoma,melanoma,6,0.13953488372093023
+*,T4-9-Z,rs0,squamous cell carcinoma,squamous cell carcinoma,9,0.20930232558139536
+*,T4-9-Z,rs0,squamous cell carcinoma,nevus,1,0.023255813953488372
+*,T4-9-Z,rs0,squamous cell carcinoma,basal cell carcinoma,20,0.46511627906976744
+*,T4-9-Z,rs0,squamous cell carcinoma,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs0,squamous cell carcinoma,actinic keratosis,7,0.16279069767441862
+*,T4-9-Z,rs0,squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs0,squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs0,nevus,melanoma,45,0.10714285714285714
+*,T4-9-Z,rs0,nevus,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs0,nevus,nevus,360,0.8571428571428571
+*,T4-9-Z,rs0,nevus,basal cell carcinoma,10,0.023809523809523808
+*,T4-9-Z,rs0,nevus,seborrheic keratosis,4,0.009523809523809525
+*,T4-9-Z,rs0,nevus,actinic keratosis,1,0.002380952380952381
+*,T4-9-Z,rs0,nevus,solar lentigo,0,0.0
+*,T4-9-Z,rs0,nevus,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,nevus,vascular lesion,0,0.0
+*,T4-9-Z,rs0,basal cell carcinoma,melanoma,22,0.07829181494661921
+*,T4-9-Z,rs0,basal cell carcinoma,squamous cell carcinoma,4,0.014234875444839857
+*,T4-9-Z,rs0,basal cell carcinoma,nevus,12,0.042704626334519574
+*,T4-9-Z,rs0,basal cell carcinoma,basal cell carcinoma,232,0.8256227758007118
+*,T4-9-Z,rs0,basal cell carcinoma,seborrheic keratosis,3,0.010676156583629894
+*,T4-9-Z,rs0,basal cell carcinoma,actinic keratosis,7,0.02491103202846975
+*,T4-9-Z,rs0,basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs0,basal cell carcinoma,dermatofibroma,1,0.0035587188612099642
+*,T4-9-Z,rs0,basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs0,seborrheic keratosis,melanoma,6,0.06451612903225806
+*,T4-9-Z,rs0,seborrheic keratosis,squamous cell carcinoma,1,0.010752688172043012
+*,T4-9-Z,rs0,seborrheic keratosis,nevus,15,0.16129032258064516
+*,T4-9-Z,rs0,seborrheic keratosis,basal cell carcinoma,15,0.16129032258064516
+*,T4-9-Z,rs0,seborrheic keratosis,seborrheic keratosis,45,0.4838709677419355
+*,T4-9-Z,rs0,seborrheic keratosis,actinic keratosis,11,0.11827956989247312
+*,T4-9-Z,rs0,seborrheic keratosis,solar lentigo,0,0.0
+*,T4-9-Z,rs0,seborrheic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs0,actinic keratosis,melanoma,7,0.0945945945945946
+*,T4-9-Z,rs0,actinic keratosis,squamous cell carcinoma,3,0.04054054054054054
+*,T4-9-Z,rs0,actinic keratosis,nevus,2,0.02702702702702703
+*,T4-9-Z,rs0,actinic keratosis,basal cell carcinoma,17,0.22972972972972974
+*,T4-9-Z,rs0,actinic keratosis,seborrheic keratosis,6,0.08108108108108109
+*,T4-9-Z,rs0,actinic keratosis,actinic keratosis,36,0.4864864864864865
+*,T4-9-Z,rs0,actinic keratosis,solar lentigo,3,0.04054054054054054
+*,T4-9-Z,rs0,actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs0,solar lentigo,melanoma,12,0.5714285714285714
+*,T4-9-Z,rs0,solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs0,solar lentigo,nevus,3,0.14285714285714285
+*,T4-9-Z,rs0,solar lentigo,basal cell carcinoma,0,0.0
+*,T4-9-Z,rs0,solar lentigo,seborrheic keratosis,1,0.047619047619047616
+*,T4-9-Z,rs0,solar lentigo,actinic keratosis,2,0.09523809523809523
+*,T4-9-Z,rs0,solar lentigo,solar lentigo,3,0.14285714285714285
+*,T4-9-Z,rs0,solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,rs0,dermatofibroma,melanoma,2,0.15384615384615385
+*,T4-9-Z,rs0,dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs0,dermatofibroma,nevus,5,0.38461538461538464
+*,T4-9-Z,rs0,dermatofibroma,basal cell carcinoma,6,0.46153846153846156
+*,T4-9-Z,rs0,dermatofibroma,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs0,dermatofibroma,actinic keratosis,0,0.0
+*,T4-9-Z,rs0,dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,rs0,dermatofibroma,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,rs0,vascular lesion,melanoma,3,0.2727272727272727
+*,T4-9-Z,rs0,vascular lesion,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs0,vascular lesion,nevus,2,0.18181818181818182
+*,T4-9-Z,rs0,vascular lesion,basal cell carcinoma,3,0.2727272727272727
+*,T4-9-Z,rs0,vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs0,vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,rs0,vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,rs0,vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,rs0,vascular lesion,vascular lesion,3,0.2727272727272727
+*,T4-9-Z,rs1,melanoma,melanoma,223,0.7797202797202797
+*,T4-9-Z,rs1,melanoma,squamous cell carcinoma,3,0.01048951048951049
+*,T4-9-Z,rs1,melanoma,nevus,44,0.15384615384615385
+*,T4-9-Z,rs1,melanoma,basal cell carcinoma,7,0.024475524475524476
+*,T4-9-Z,rs1,melanoma,seborrheic keratosis,9,0.03146853146853147
+*,T4-9-Z,rs1,melanoma,actinic keratosis,0,0.0
+*,T4-9-Z,rs1,melanoma,solar lentigo,0,0.0
+*,T4-9-Z,rs1,melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,melanoma,vascular lesion,0,0.0
+*,T4-9-Z,rs1,squamous cell carcinoma,melanoma,3,0.06976744186046512
+*,T4-9-Z,rs1,squamous cell carcinoma,squamous cell carcinoma,11,0.2558139534883721
+*,T4-9-Z,rs1,squamous cell carcinoma,nevus,2,0.046511627906976744
+*,T4-9-Z,rs1,squamous cell carcinoma,basal cell carcinoma,17,0.3953488372093023
+*,T4-9-Z,rs1,squamous cell carcinoma,seborrheic keratosis,6,0.13953488372093023
+*,T4-9-Z,rs1,squamous cell carcinoma,actinic keratosis,4,0.09302325581395349
+*,T4-9-Z,rs1,squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs1,squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs1,nevus,melanoma,50,0.11904761904761904
+*,T4-9-Z,rs1,nevus,squamous cell carcinoma,3,0.007142857142857143
+*,T4-9-Z,rs1,nevus,nevus,321,0.7642857142857142
+*,T4-9-Z,rs1,nevus,basal cell carcinoma,24,0.05714285714285714
+*,T4-9-Z,rs1,nevus,seborrheic keratosis,13,0.030952380952380953
+*,T4-9-Z,rs1,nevus,actinic keratosis,7,0.016666666666666666
+*,T4-9-Z,rs1,nevus,solar lentigo,1,0.002380952380952381
+*,T4-9-Z,rs1,nevus,dermatofibroma,1,0.002380952380952381
+*,T4-9-Z,rs1,nevus,vascular lesion,0,0.0
+*,T4-9-Z,rs1,basal cell carcinoma,melanoma,15,0.05338078291814947
+*,T4-9-Z,rs1,basal cell carcinoma,squamous cell carcinoma,5,0.017793594306049824
+*,T4-9-Z,rs1,basal cell carcinoma,nevus,21,0.07473309608540925
+*,T4-9-Z,rs1,basal cell carcinoma,basal cell carcinoma,226,0.8042704626334519
+*,T4-9-Z,rs1,basal cell carcinoma,seborrheic keratosis,4,0.014234875444839857
+*,T4-9-Z,rs1,basal cell carcinoma,actinic keratosis,10,0.03558718861209965
+*,T4-9-Z,rs1,basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs1,basal cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs1,seborrheic keratosis,melanoma,16,0.17204301075268819
+*,T4-9-Z,rs1,seborrheic keratosis,squamous cell carcinoma,3,0.03225806451612903
+*,T4-9-Z,rs1,seborrheic keratosis,nevus,19,0.20430107526881722
+*,T4-9-Z,rs1,seborrheic keratosis,basal cell carcinoma,4,0.043010752688172046
+*,T4-9-Z,rs1,seborrheic keratosis,seborrheic keratosis,43,0.46236559139784944
+*,T4-9-Z,rs1,seborrheic keratosis,actinic keratosis,6,0.06451612903225806
+*,T4-9-Z,rs1,seborrheic keratosis,solar lentigo,2,0.021505376344086023
+*,T4-9-Z,rs1,seborrheic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs1,actinic keratosis,melanoma,3,0.04054054054054054
+*,T4-9-Z,rs1,actinic keratosis,squamous cell carcinoma,3,0.04054054054054054
+*,T4-9-Z,rs1,actinic keratosis,nevus,2,0.02702702702702703
+*,T4-9-Z,rs1,actinic keratosis,basal cell carcinoma,21,0.28378378378378377
+*,T4-9-Z,rs1,actinic keratosis,seborrheic keratosis,9,0.12162162162162163
+*,T4-9-Z,rs1,actinic keratosis,actinic keratosis,35,0.47297297297297297
+*,T4-9-Z,rs1,actinic keratosis,solar lentigo,1,0.013513513513513514
+*,T4-9-Z,rs1,actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs1,solar lentigo,melanoma,13,0.6190476190476191
+*,T4-9-Z,rs1,solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs1,solar lentigo,nevus,2,0.09523809523809523
+*,T4-9-Z,rs1,solar lentigo,basal cell carcinoma,2,0.09523809523809523
+*,T4-9-Z,rs1,solar lentigo,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs1,solar lentigo,actinic keratosis,0,0.0
+*,T4-9-Z,rs1,solar lentigo,solar lentigo,4,0.19047619047619047
+*,T4-9-Z,rs1,solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,rs1,dermatofibroma,melanoma,0,0.0
+*,T4-9-Z,rs1,dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs1,dermatofibroma,nevus,2,0.16666666666666666
+*,T4-9-Z,rs1,dermatofibroma,basal cell carcinoma,7,0.5833333333333334
+*,T4-9-Z,rs1,dermatofibroma,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs1,dermatofibroma,actinic keratosis,2,0.16666666666666666
+*,T4-9-Z,rs1,dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,rs1,dermatofibroma,dermatofibroma,1,0.08333333333333333
+*,T4-9-Z,rs1,dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,rs1,vascular lesion,melanoma,1,0.09090909090909091
+*,T4-9-Z,rs1,vascular lesion,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs1,vascular lesion,nevus,3,0.2727272727272727
+*,T4-9-Z,rs1,vascular lesion,basal cell carcinoma,5,0.45454545454545453
+*,T4-9-Z,rs1,vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs1,vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,rs1,vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,rs1,vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,rs1,vascular lesion,vascular lesion,2,0.18181818181818182
+*,T4-9-Z,rs2,melanoma,melanoma,203,0.7097902097902098
+*,T4-9-Z,rs2,melanoma,squamous cell carcinoma,1,0.0034965034965034965
+*,T4-9-Z,rs2,melanoma,nevus,47,0.16433566433566432
+*,T4-9-Z,rs2,melanoma,basal cell carcinoma,22,0.07692307692307693
+*,T4-9-Z,rs2,melanoma,seborrheic keratosis,2,0.006993006993006993
+*,T4-9-Z,rs2,melanoma,actinic keratosis,5,0.017482517482517484
+*,T4-9-Z,rs2,melanoma,solar lentigo,5,0.017482517482517484
+*,T4-9-Z,rs2,melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,melanoma,vascular lesion,1,0.0034965034965034965
+*,T4-9-Z,rs2,squamous cell carcinoma,melanoma,6,0.13953488372093023
+*,T4-9-Z,rs2,squamous cell carcinoma,squamous cell carcinoma,6,0.13953488372093023
+*,T4-9-Z,rs2,squamous cell carcinoma,nevus,3,0.06976744186046512
+*,T4-9-Z,rs2,squamous cell carcinoma,basal cell carcinoma,26,0.6046511627906976
+*,T4-9-Z,rs2,squamous cell carcinoma,seborrheic keratosis,1,0.023255813953488372
+*,T4-9-Z,rs2,squamous cell carcinoma,actinic keratosis,1,0.023255813953488372
+*,T4-9-Z,rs2,squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs2,squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs2,nevus,melanoma,54,0.12857142857142856
+*,T4-9-Z,rs2,nevus,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs2,nevus,nevus,343,0.8166666666666667
+*,T4-9-Z,rs2,nevus,basal cell carcinoma,14,0.03333333333333333
+*,T4-9-Z,rs2,nevus,seborrheic keratosis,7,0.016666666666666666
+*,T4-9-Z,rs2,nevus,actinic keratosis,2,0.004761904761904762
+*,T4-9-Z,rs2,nevus,solar lentigo,0,0.0
+*,T4-9-Z,rs2,nevus,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,nevus,vascular lesion,0,0.0
+*,T4-9-Z,rs2,basal cell carcinoma,melanoma,15,0.05338078291814947
+*,T4-9-Z,rs2,basal cell carcinoma,squamous cell carcinoma,7,0.02491103202846975
+*,T4-9-Z,rs2,basal cell carcinoma,nevus,23,0.08185053380782918
+*,T4-9-Z,rs2,basal cell carcinoma,basal cell carcinoma,211,0.7508896797153025
+*,T4-9-Z,rs2,basal cell carcinoma,seborrheic keratosis,9,0.03202846975088968
+*,T4-9-Z,rs2,basal cell carcinoma,actinic keratosis,16,0.05693950177935943
+*,T4-9-Z,rs2,basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs2,basal cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs2,seborrheic keratosis,melanoma,8,0.08602150537634409
+*,T4-9-Z,rs2,seborrheic keratosis,squamous cell carcinoma,1,0.010752688172043012
+*,T4-9-Z,rs2,seborrheic keratosis,nevus,13,0.13978494623655913
+*,T4-9-Z,rs2,seborrheic keratosis,basal cell carcinoma,12,0.12903225806451613
+*,T4-9-Z,rs2,seborrheic keratosis,seborrheic keratosis,52,0.5591397849462365
+*,T4-9-Z,rs2,seborrheic keratosis,actinic keratosis,1,0.010752688172043012
+*,T4-9-Z,rs2,seborrheic keratosis,solar lentigo,6,0.06451612903225806
+*,T4-9-Z,rs2,seborrheic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs2,actinic keratosis,melanoma,7,0.0945945945945946
+*,T4-9-Z,rs2,actinic keratosis,squamous cell carcinoma,4,0.05405405405405406
+*,T4-9-Z,rs2,actinic keratosis,nevus,2,0.02702702702702703
+*,T4-9-Z,rs2,actinic keratosis,basal cell carcinoma,14,0.1891891891891892
+*,T4-9-Z,rs2,actinic keratosis,seborrheic keratosis,12,0.16216216216216217
+*,T4-9-Z,rs2,actinic keratosis,actinic keratosis,31,0.4189189189189189
+*,T4-9-Z,rs2,actinic keratosis,solar lentigo,4,0.05405405405405406
+*,T4-9-Z,rs2,actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs2,solar lentigo,melanoma,13,0.6190476190476191
+*,T4-9-Z,rs2,solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs2,solar lentigo,nevus,2,0.09523809523809523
+*,T4-9-Z,rs2,solar lentigo,basal cell carcinoma,3,0.14285714285714285
+*,T4-9-Z,rs2,solar lentigo,seborrheic keratosis,2,0.09523809523809523
+*,T4-9-Z,rs2,solar lentigo,actinic keratosis,0,0.0
+*,T4-9-Z,rs2,solar lentigo,solar lentigo,1,0.047619047619047616
+*,T4-9-Z,rs2,solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,rs2,dermatofibroma,melanoma,1,0.07692307692307693
+*,T4-9-Z,rs2,dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs2,dermatofibroma,nevus,7,0.5384615384615384
+*,T4-9-Z,rs2,dermatofibroma,basal cell carcinoma,4,0.3076923076923077
+*,T4-9-Z,rs2,dermatofibroma,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs2,dermatofibroma,actinic keratosis,1,0.07692307692307693
+*,T4-9-Z,rs2,dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,rs2,dermatofibroma,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,rs2,vascular lesion,melanoma,1,0.09090909090909091
+*,T4-9-Z,rs2,vascular lesion,squamous cell carcinoma,1,0.09090909090909091
+*,T4-9-Z,rs2,vascular lesion,nevus,1,0.09090909090909091
+*,T4-9-Z,rs2,vascular lesion,basal cell carcinoma,4,0.36363636363636365
+*,T4-9-Z,rs2,vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs2,vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,rs2,vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,rs2,vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,rs2,vascular lesion,vascular lesion,4,0.36363636363636365
+*,T4-9-Z,rs3,melanoma,melanoma,182,0.6363636363636364
+*,T4-9-Z,rs3,melanoma,squamous cell carcinoma,3,0.01048951048951049
+*,T4-9-Z,rs3,melanoma,nevus,68,0.23776223776223776
+*,T4-9-Z,rs3,melanoma,basal cell carcinoma,20,0.06993006993006994
+*,T4-9-Z,rs3,melanoma,seborrheic keratosis,3,0.01048951048951049
+*,T4-9-Z,rs3,melanoma,actinic keratosis,10,0.03496503496503497
+*,T4-9-Z,rs3,melanoma,solar lentigo,0,0.0
+*,T4-9-Z,rs3,melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,melanoma,vascular lesion,0,0.0
+*,T4-9-Z,rs3,squamous cell carcinoma,melanoma,1,0.023255813953488372
+*,T4-9-Z,rs3,squamous cell carcinoma,squamous cell carcinoma,17,0.3953488372093023
+*,T4-9-Z,rs3,squamous cell carcinoma,nevus,0,0.0
+*,T4-9-Z,rs3,squamous cell carcinoma,basal cell carcinoma,17,0.3953488372093023
+*,T4-9-Z,rs3,squamous cell carcinoma,seborrheic keratosis,5,0.11627906976744186
+*,T4-9-Z,rs3,squamous cell carcinoma,actinic keratosis,3,0.06976744186046512
+*,T4-9-Z,rs3,squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs3,squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs3,nevus,melanoma,46,0.10926365795724466
+*,T4-9-Z,rs3,nevus,squamous cell carcinoma,4,0.009501187648456057
+*,T4-9-Z,rs3,nevus,nevus,344,0.8171021377672208
+*,T4-9-Z,rs3,nevus,basal cell carcinoma,16,0.03800475059382423
+*,T4-9-Z,rs3,nevus,seborrheic keratosis,7,0.0166270783847981
+*,T4-9-Z,rs3,nevus,actinic keratosis,3,0.007125890736342043
+*,T4-9-Z,rs3,nevus,solar lentigo,0,0.0
+*,T4-9-Z,rs3,nevus,dermatofibroma,1,0.0023752969121140144
+*,T4-9-Z,rs3,nevus,vascular lesion,0,0.0
+*,T4-9-Z,rs3,basal cell carcinoma,melanoma,9,0.03202846975088968
+*,T4-9-Z,rs3,basal cell carcinoma,squamous cell carcinoma,2,0.0071174377224199285
+*,T4-9-Z,rs3,basal cell carcinoma,nevus,14,0.0498220640569395
+*,T4-9-Z,rs3,basal cell carcinoma,basal cell carcinoma,241,0.8576512455516014
+*,T4-9-Z,rs3,basal cell carcinoma,seborrheic keratosis,2,0.0071174377224199285
+*,T4-9-Z,rs3,basal cell carcinoma,actinic keratosis,13,0.046263345195729534
+*,T4-9-Z,rs3,basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs3,basal cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs3,seborrheic keratosis,melanoma,18,0.1935483870967742
+*,T4-9-Z,rs3,seborrheic keratosis,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs3,seborrheic keratosis,nevus,16,0.17204301075268819
+*,T4-9-Z,rs3,seborrheic keratosis,basal cell carcinoma,12,0.12903225806451613
+*,T4-9-Z,rs3,seborrheic keratosis,seborrheic keratosis,37,0.3978494623655914
+*,T4-9-Z,rs3,seborrheic keratosis,actinic keratosis,4,0.043010752688172046
+*,T4-9-Z,rs3,seborrheic keratosis,solar lentigo,6,0.06451612903225806
+*,T4-9-Z,rs3,seborrheic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs3,actinic keratosis,melanoma,1,0.013513513513513514
+*,T4-9-Z,rs3,actinic keratosis,squamous cell carcinoma,7,0.0945945945945946
+*,T4-9-Z,rs3,actinic keratosis,nevus,1,0.013513513513513514
+*,T4-9-Z,rs3,actinic keratosis,basal cell carcinoma,31,0.4189189189189189
+*,T4-9-Z,rs3,actinic keratosis,seborrheic keratosis,6,0.08108108108108109
+*,T4-9-Z,rs3,actinic keratosis,actinic keratosis,26,0.35135135135135137
+*,T4-9-Z,rs3,actinic keratosis,solar lentigo,2,0.02702702702702703
+*,T4-9-Z,rs3,actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs3,solar lentigo,melanoma,7,0.3333333333333333
+*,T4-9-Z,rs3,solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs3,solar lentigo,nevus,7,0.3333333333333333
+*,T4-9-Z,rs3,solar lentigo,basal cell carcinoma,0,0.0
+*,T4-9-Z,rs3,solar lentigo,seborrheic keratosis,1,0.047619047619047616
+*,T4-9-Z,rs3,solar lentigo,actinic keratosis,4,0.19047619047619047
+*,T4-9-Z,rs3,solar lentigo,solar lentigo,2,0.09523809523809523
+*,T4-9-Z,rs3,solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,rs3,dermatofibroma,melanoma,0,0.0
+*,T4-9-Z,rs3,dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs3,dermatofibroma,nevus,7,0.5833333333333334
+*,T4-9-Z,rs3,dermatofibroma,basal cell carcinoma,1,0.08333333333333333
+*,T4-9-Z,rs3,dermatofibroma,seborrheic keratosis,1,0.08333333333333333
+*,T4-9-Z,rs3,dermatofibroma,actinic keratosis,2,0.16666666666666666
+*,T4-9-Z,rs3,dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,rs3,dermatofibroma,dermatofibroma,1,0.08333333333333333
+*,T4-9-Z,rs3,dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,rs3,vascular lesion,melanoma,4,0.36363636363636365
+*,T4-9-Z,rs3,vascular lesion,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs3,vascular lesion,nevus,2,0.18181818181818182
+*,T4-9-Z,rs3,vascular lesion,basal cell carcinoma,5,0.45454545454545453
+*,T4-9-Z,rs3,vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs3,vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,rs3,vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,rs3,vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,rs3,vascular lesion,vascular lesion,0,0.0
+*,T4-9-Z,rs4,melanoma,melanoma,195,0.6818181818181818
+*,T4-9-Z,rs4,melanoma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs4,melanoma,nevus,74,0.25874125874125875
+*,T4-9-Z,rs4,melanoma,basal cell carcinoma,8,0.027972027972027972
+*,T4-9-Z,rs4,melanoma,seborrheic keratosis,5,0.017482517482517484
+*,T4-9-Z,rs4,melanoma,actinic keratosis,3,0.01048951048951049
+*,T4-9-Z,rs4,melanoma,solar lentigo,1,0.0034965034965034965
+*,T4-9-Z,rs4,melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs4,melanoma,vascular lesion,0,0.0
+*,T4-9-Z,rs4,squamous cell carcinoma,melanoma,0,0.0
+*,T4-9-Z,rs4,squamous cell carcinoma,squamous cell carcinoma,16,0.36363636363636365
+*,T4-9-Z,rs4,squamous cell carcinoma,nevus,2,0.045454545454545456
+*,T4-9-Z,rs4,squamous cell carcinoma,basal cell carcinoma,11,0.25
+*,T4-9-Z,rs4,squamous cell carcinoma,seborrheic keratosis,6,0.13636363636363635
+*,T4-9-Z,rs4,squamous cell carcinoma,actinic keratosis,9,0.20454545454545456
+*,T4-9-Z,rs4,squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs4,squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs4,squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs4,nevus,melanoma,69,0.16389548693586697
+*,T4-9-Z,rs4,nevus,squamous cell carcinoma,2,0.004750593824228029
+*,T4-9-Z,rs4,nevus,nevus,325,0.7719714964370546
+*,T4-9-Z,rs4,nevus,basal cell carcinoma,15,0.035629453681710214
+*,T4-9-Z,rs4,nevus,seborrheic keratosis,6,0.014251781472684086
+*,T4-9-Z,rs4,nevus,actinic keratosis,1,0.0023752969121140144
+*,T4-9-Z,rs4,nevus,solar lentigo,2,0.004750593824228029
+*,T4-9-Z,rs4,nevus,dermatofibroma,1,0.0023752969121140144
+*,T4-9-Z,rs4,nevus,vascular lesion,0,0.0
+*,T4-9-Z,rs4,basal cell carcinoma,melanoma,12,0.042704626334519574
+*,T4-9-Z,rs4,basal cell carcinoma,squamous cell carcinoma,7,0.02491103202846975
+*,T4-9-Z,rs4,basal cell carcinoma,nevus,18,0.06405693950177936
+*,T4-9-Z,rs4,basal cell carcinoma,basal cell carcinoma,228,0.8113879003558719
+*,T4-9-Z,rs4,basal cell carcinoma,seborrheic keratosis,4,0.014234875444839857
+*,T4-9-Z,rs4,basal cell carcinoma,actinic keratosis,12,0.042704626334519574
+*,T4-9-Z,rs4,basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,rs4,basal cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,rs4,basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,rs4,seborrheic keratosis,melanoma,15,0.16304347826086957
+*,T4-9-Z,rs4,seborrheic keratosis,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs4,seborrheic keratosis,nevus,15,0.16304347826086957
+*,T4-9-Z,rs4,seborrheic keratosis,basal cell carcinoma,20,0.21739130434782608
+*,T4-9-Z,rs4,seborrheic keratosis,seborrheic keratosis,32,0.34782608695652173
+*,T4-9-Z,rs4,seborrheic keratosis,actinic keratosis,8,0.08695652173913043
+*,T4-9-Z,rs4,seborrheic keratosis,solar lentigo,0,0.0
+*,T4-9-Z,rs4,seborrheic keratosis,dermatofibroma,2,0.021739130434782608
+*,T4-9-Z,rs4,seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs4,actinic keratosis,melanoma,3,0.0410958904109589
+*,T4-9-Z,rs4,actinic keratosis,squamous cell carcinoma,6,0.0821917808219178
+*,T4-9-Z,rs4,actinic keratosis,nevus,1,0.0136986301369863
+*,T4-9-Z,rs4,actinic keratosis,basal cell carcinoma,21,0.2876712328767123
+*,T4-9-Z,rs4,actinic keratosis,seborrheic keratosis,7,0.0958904109589041
+*,T4-9-Z,rs4,actinic keratosis,actinic keratosis,34,0.4657534246575342
+*,T4-9-Z,rs4,actinic keratosis,solar lentigo,1,0.0136986301369863
+*,T4-9-Z,rs4,actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,rs4,actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,rs4,solar lentigo,melanoma,7,0.35
+*,T4-9-Z,rs4,solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs4,solar lentigo,nevus,3,0.15
+*,T4-9-Z,rs4,solar lentigo,basal cell carcinoma,0,0.0
+*,T4-9-Z,rs4,solar lentigo,seborrheic keratosis,5,0.25
+*,T4-9-Z,rs4,solar lentigo,actinic keratosis,0,0.0
+*,T4-9-Z,rs4,solar lentigo,solar lentigo,5,0.25
+*,T4-9-Z,rs4,solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,rs4,solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,rs4,dermatofibroma,melanoma,0,0.0
+*,T4-9-Z,rs4,dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs4,dermatofibroma,nevus,6,0.46153846153846156
+*,T4-9-Z,rs4,dermatofibroma,basal cell carcinoma,3,0.23076923076923078
+*,T4-9-Z,rs4,dermatofibroma,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs4,dermatofibroma,actinic keratosis,0,0.0
+*,T4-9-Z,rs4,dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,rs4,dermatofibroma,dermatofibroma,4,0.3076923076923077
+*,T4-9-Z,rs4,dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,rs4,vascular lesion,melanoma,0,0.0
+*,T4-9-Z,rs4,vascular lesion,squamous cell carcinoma,0,0.0
+*,T4-9-Z,rs4,vascular lesion,nevus,10,0.9090909090909091
+*,T4-9-Z,rs4,vascular lesion,basal cell carcinoma,0,0.0
+*,T4-9-Z,rs4,vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,rs4,vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,rs4,vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,rs4,vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,rs4,vascular lesion,vascular lesion,1,0.09090909090909091
+*,R0,"five lesion-disjoint splits, summed",melanoma,melanoma,955,0.6682995101469559
+*,R0,"five lesion-disjoint splits, summed",melanoma,squamous cell carcinoma,7,0.00489853044086774
+*,R0,"five lesion-disjoint splits, summed",melanoma,nevus,311,0.21763470958712386
+*,R0,"five lesion-disjoint splits, summed",melanoma,basal cell carcinoma,85,0.05948215535339398
+*,R0,"five lesion-disjoint splits, summed",melanoma,seborrheic keratosis,27,0.018894331700489854
+*,R0,"five lesion-disjoint splits, summed",melanoma,actinic keratosis,24,0.016794961511546535
+*,R0,"five lesion-disjoint splits, summed",melanoma,solar lentigo,14,0.00979706088173548
+*,R0,"five lesion-disjoint splits, summed",melanoma,dermatofibroma,4,0.0027991602519244225
+*,R0,"five lesion-disjoint splits, summed",melanoma,vascular lesion,2,0.0013995801259622112
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,melanoma,13,0.06018518518518518
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,squamous cell carcinoma,60,0.2777777777777778
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,nevus,4,0.018518518518518517
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,basal cell carcinoma,93,0.4305555555555556
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,seborrheic keratosis,19,0.08796296296296297
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,actinic keratosis,27,0.125
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,solar lentigo,0,0.0
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,dermatofibroma,0,0.0
+*,R0,"five lesion-disjoint splits, summed",squamous cell carcinoma,vascular lesion,0,0.0
+*,R0,"five lesion-disjoint splits, summed",nevus,melanoma,245,0.11655566127497621
+*,R0,"five lesion-disjoint splits, summed",nevus,squamous cell carcinoma,2,0.0009514747859181732
+*,R0,"five lesion-disjoint splits, summed",nevus,nevus,1678,0.7982873453853473
+*,R0,"five lesion-disjoint splits, summed",nevus,basal cell carcinoma,104,0.049476688867745006
+*,R0,"five lesion-disjoint splits, summed",nevus,seborrheic keratosis,50,0.023786869647954328
+*,R0,"five lesion-disjoint splits, summed",nevus,actinic keratosis,9,0.004281636536631779
+*,R0,"five lesion-disjoint splits, summed",nevus,solar lentigo,6,0.0028544243577545195
+*,R0,"five lesion-disjoint splits, summed",nevus,dermatofibroma,3,0.0014272121788772598
+*,R0,"five lesion-disjoint splits, summed",nevus,vascular lesion,5,0.002378686964795433
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,melanoma,74,0.052669039145907474
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,squamous cell carcinoma,46,0.032740213523131674
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,nevus,106,0.07544483985765124
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,basal cell carcinoma,1078,0.7672597864768683
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,seborrheic keratosis,36,0.025622775800711744
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,actinic keratosis,59,0.04199288256227758
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,solar lentigo,1,0.0007117437722419929
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,dermatofibroma,4,0.0028469750889679717
+*,R0,"five lesion-disjoint splits, summed",basal cell carcinoma,vascular lesion,1,0.0007117437722419929
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,melanoma,79,0.17025862068965517
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,squamous cell carcinoma,10,0.021551724137931036
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,nevus,89,0.19181034482758622
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,basal cell carcinoma,56,0.1206896551724138
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,seborrheic keratosis,168,0.3620689655172414
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,actinic keratosis,45,0.09698275862068965
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,solar lentigo,16,0.034482758620689655
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,dermatofibroma,1,0.0021551724137931034
+*,R0,"five lesion-disjoint splits, summed",seborrheic keratosis,vascular lesion,0,0.0
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,melanoma,28,0.07588075880758807
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,squamous cell carcinoma,22,0.05962059620596206
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,nevus,13,0.03523035230352303
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,basal cell carcinoma,103,0.2791327913279133
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,seborrheic keratosis,42,0.11382113821138211
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,actinic keratosis,145,0.39295392953929537
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,solar lentigo,16,0.04336043360433604
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,dermatofibroma,0,0.0
+*,R0,"five lesion-disjoint splits, summed",actinic keratosis,vascular lesion,0,0.0
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,melanoma,41,0.3942307692307692
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,squamous cell carcinoma,1,0.009615384615384616
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,nevus,18,0.17307692307692307
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,basal cell carcinoma,10,0.09615384615384616
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,seborrheic keratosis,15,0.14423076923076922
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,actinic keratosis,8,0.07692307692307693
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,solar lentigo,11,0.10576923076923077
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,dermatofibroma,0,0.0
+*,R0,"five lesion-disjoint splits, summed",solar lentigo,vascular lesion,0,0.0
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,melanoma,4,0.06349206349206349
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,squamous cell carcinoma,0,0.0
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,nevus,26,0.4126984126984127
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,basal cell carcinoma,18,0.2857142857142857
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,seborrheic keratosis,1,0.015873015873015872
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,actinic keratosis,7,0.1111111111111111
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,solar lentigo,0,0.0
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,dermatofibroma,6,0.09523809523809523
+*,R0,"five lesion-disjoint splits, summed",dermatofibroma,vascular lesion,1,0.015873015873015872
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,melanoma,9,0.16363636363636364
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,squamous cell carcinoma,3,0.05454545454545454
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,nevus,13,0.23636363636363636
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,basal cell carcinoma,16,0.2909090909090909
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,seborrheic keratosis,0,0.0
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,actinic keratosis,0,0.0
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,solar lentigo,0,0.0
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,dermatofibroma,1,0.01818181818181818
+*,R0,"five lesion-disjoint splits, summed",vascular lesion,vascular lesion,13,0.23636363636363636
+*,WZ,"five lesion-disjoint splits, summed",melanoma,melanoma,1001,0.7004898530440867
+*,WZ,"five lesion-disjoint splits, summed",melanoma,squamous cell carcinoma,9,0.006298110566829951
+*,WZ,"five lesion-disjoint splits, summed",melanoma,nevus,298,0.2085374387683695
+*,WZ,"five lesion-disjoint splits, summed",melanoma,basal cell carcinoma,68,0.04758572428271519
+*,WZ,"five lesion-disjoint splits, summed",melanoma,seborrheic keratosis,21,0.01469559132260322
+*,WZ,"five lesion-disjoint splits, summed",melanoma,actinic keratosis,20,0.013995801259622114
+*,WZ,"five lesion-disjoint splits, summed",melanoma,solar lentigo,12,0.008397480755773267
+*,WZ,"five lesion-disjoint splits, summed",melanoma,dermatofibroma,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",melanoma,vascular lesion,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,melanoma,18,0.08333333333333333
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,squamous cell carcinoma,62,0.28703703703703703
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,nevus,6,0.027777777777777776
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,basal cell carcinoma,89,0.41203703703703703
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,seborrheic keratosis,21,0.09722222222222222
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,actinic keratosis,20,0.09259259259259259
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,solar lentigo,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,dermatofibroma,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",squamous cell carcinoma,vascular lesion,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",nevus,melanoma,253,0.1203615604186489
+*,WZ,"five lesion-disjoint splits, summed",nevus,squamous cell carcinoma,6,0.0028544243577545195
+*,WZ,"five lesion-disjoint splits, summed",nevus,nevus,1707,0.8120837297811608
+*,WZ,"five lesion-disjoint splits, summed",nevus,basal cell carcinoma,81,0.03853472882968601
+*,WZ,"five lesion-disjoint splits, summed",nevus,seborrheic keratosis,36,0.017126546146527116
+*,WZ,"five lesion-disjoint splits, summed",nevus,actinic keratosis,11,0.005233111322549952
+*,WZ,"five lesion-disjoint splits, summed",nevus,solar lentigo,2,0.0009514747859181732
+*,WZ,"five lesion-disjoint splits, summed",nevus,dermatofibroma,4,0.0019029495718363464
+*,WZ,"five lesion-disjoint splits, summed",nevus,vascular lesion,2,0.0009514747859181732
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,melanoma,76,0.05409252669039146
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,squamous cell carcinoma,27,0.019217081850533807
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,nevus,93,0.06619217081850534
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,basal cell carcinoma,1138,0.8099644128113879
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,seborrheic keratosis,20,0.014234875444839857
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,actinic keratosis,49,0.034875444839857654
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,solar lentigo,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,dermatofibroma,1,0.0007117437722419929
+*,WZ,"five lesion-disjoint splits, summed",basal cell carcinoma,vascular lesion,1,0.0007117437722419929
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,melanoma,70,0.15086206896551724
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,squamous cell carcinoma,8,0.017241379310344827
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,nevus,69,0.14870689655172414
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,basal cell carcinoma,65,0.1400862068965517
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,seborrheic keratosis,210,0.4525862068965517
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,actinic keratosis,28,0.0603448275862069
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,solar lentigo,13,0.028017241379310345
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,dermatofibroma,1,0.0021551724137931034
+*,WZ,"five lesion-disjoint splits, summed",seborrheic keratosis,vascular lesion,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,melanoma,20,0.05420054200542006
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,squamous cell carcinoma,22,0.05962059620596206
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,nevus,10,0.02710027100271003
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,basal cell carcinoma,109,0.2953929539295393
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,seborrheic keratosis,40,0.10840108401084012
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,actinic keratosis,158,0.4281842818428184
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,solar lentigo,10,0.02710027100271003
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,dermatofibroma,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",actinic keratosis,vascular lesion,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,melanoma,51,0.49038461538461536
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,squamous cell carcinoma,1,0.009615384615384616
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,nevus,14,0.1346153846153846
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,basal cell carcinoma,5,0.04807692307692308
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,seborrheic keratosis,12,0.11538461538461539
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,actinic keratosis,10,0.09615384615384616
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,solar lentigo,11,0.10576923076923077
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,dermatofibroma,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",solar lentigo,vascular lesion,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,melanoma,3,0.047619047619047616
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,squamous cell carcinoma,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,nevus,28,0.4444444444444444
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,basal cell carcinoma,22,0.3492063492063492
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,seborrheic keratosis,1,0.015873015873015872
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,actinic keratosis,3,0.047619047619047616
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,solar lentigo,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,dermatofibroma,6,0.09523809523809523
+*,WZ,"five lesion-disjoint splits, summed",dermatofibroma,vascular lesion,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,melanoma,9,0.16363636363636364
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,squamous cell carcinoma,1,0.01818181818181818
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,nevus,17,0.3090909090909091
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,basal cell carcinoma,18,0.32727272727272727
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,seborrheic keratosis,1,0.01818181818181818
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,actinic keratosis,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,solar lentigo,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,dermatofibroma,0,0.0
+*,WZ,"five lesion-disjoint splits, summed",vascular lesion,vascular lesion,9,0.16363636363636364
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,melanoma,994,0.695591322603219
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,squamous cell carcinoma,7,0.00489853044086774
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,nevus,307,0.21483554933519944
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,basal cell carcinoma,65,0.04548635409377187
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,seborrheic keratosis,23,0.01609517144856543
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,actinic keratosis,22,0.015395381385584325
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,solar lentigo,10,0.006997900629811057
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,dermatofibroma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",melanoma,vascular lesion,1,0.0006997900629811056
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,melanoma,16,0.07407407407407407
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,squamous cell carcinoma,59,0.27314814814814814
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,nevus,8,0.037037037037037035
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,basal cell carcinoma,91,0.4212962962962963
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,seborrheic keratosis,18,0.08333333333333333
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,actinic keratosis,24,0.1111111111111111
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,dermatofibroma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",squamous cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,melanoma,264,0.12559467174119887
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,squamous cell carcinoma,9,0.004281636536631779
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,nevus,1693,0.8054234062797336
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,basal cell carcinoma,79,0.03758325404376784
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,seborrheic keratosis,37,0.017602283539486202
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,actinic keratosis,14,0.006660323501427212
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,solar lentigo,3,0.0014272121788772598
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,dermatofibroma,3,0.0014272121788772598
+*,T4-9-Z,"five lesion-disjoint splits, summed",nevus,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,melanoma,73,0.05195729537366548
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,squamous cell carcinoma,25,0.017793594306049824
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,nevus,88,0.06263345195729537
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,basal cell carcinoma,1138,0.8099644128113879
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,seborrheic keratosis,22,0.015658362989323844
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,actinic keratosis,58,0.04128113879003559
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,solar lentigo,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,dermatofibroma,1,0.0007117437722419929
+*,T4-9-Z,"five lesion-disjoint splits, summed",basal cell carcinoma,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,melanoma,63,0.13577586206896552
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,squamous cell carcinoma,5,0.010775862068965518
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,nevus,78,0.16810344827586207
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,basal cell carcinoma,63,0.13577586206896552
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,seborrheic keratosis,209,0.4504310344827586
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,actinic keratosis,30,0.06465517241379311
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,solar lentigo,14,0.03017241379310345
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,dermatofibroma,2,0.004310344827586207
+*,T4-9-Z,"five lesion-disjoint splits, summed",seborrheic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,melanoma,21,0.056910569105691054
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,squamous cell carcinoma,23,0.06233062330623306
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,nevus,8,0.02168021680216802
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,basal cell carcinoma,104,0.28184281842818426
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,seborrheic keratosis,40,0.10840108401084012
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,actinic keratosis,162,0.43902439024390244
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,solar lentigo,11,0.02981029810298103
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,dermatofibroma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",actinic keratosis,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,melanoma,52,0.5
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,squamous cell carcinoma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,nevus,17,0.16346153846153846
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,basal cell carcinoma,5,0.04807692307692308
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,seborrheic keratosis,9,0.08653846153846154
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,actinic keratosis,6,0.057692307692307696
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,solar lentigo,15,0.14423076923076922
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,dermatofibroma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",solar lentigo,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,melanoma,3,0.047619047619047616
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,squamous cell carcinoma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,nevus,27,0.42857142857142855
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,basal cell carcinoma,21,0.3333333333333333
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,seborrheic keratosis,1,0.015873015873015872
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,actinic keratosis,5,0.07936507936507936
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,solar lentigo,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,dermatofibroma,6,0.09523809523809523
+*,T4-9-Z,"five lesion-disjoint splits, summed",dermatofibroma,vascular lesion,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,melanoma,9,0.16363636363636364
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,squamous cell carcinoma,1,0.01818181818181818
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,nevus,18,0.32727272727272727
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,basal cell carcinoma,17,0.3090909090909091
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,seborrheic keratosis,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,actinic keratosis,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,solar lentigo,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,dermatofibroma,0,0.0
+*,T4-9-Z,"five lesion-disjoint splits, summed",vascular lesion,vascular lesion,10,0.18181818181818182

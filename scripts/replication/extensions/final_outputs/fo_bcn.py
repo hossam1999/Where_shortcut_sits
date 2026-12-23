@@ -1,4 +1,4 @@
-"""A80 Part 2: the nine-class models on BCN20000, refitted at their frozen settings.   python fo_bcn.py fit R0|WZ|T4-9-Z released|rs0..rs4 | evaluate | write
+"""A80 Part 2: the nine-class models on BCN20000, refitted at their frozen settings.   python fo_bcn.py fit R0|WZ|T4-9-Z released|rs0..rs4 | evaluate
 R0: PanDerm's own linear probe on the one-view feature (v7l_p1/common.probe).  WZ: six blocks, clean training originals only, weight 1, bench.objective without the pair term.  T4-9-Z: originals plus both disc copies of every feasible training image, LEACE, bench.prepare / bench.fit (the code of its study).  Nothing is selected; C, lambda and pow come from the committed files.
 Acceptance per model: weighted F1 within 0.02 of the committed value in every split and within 0.01 for the mean of the five lesion-disjoint splits."""
 import os, sys
@@ -110,7 +110,7 @@ def evaluate():
         for s in SPLITS: z = Z[(a, s)]; assert (z["rows"] == Z[("R0", s)]["rows"]).all(); c = counts(z["y"], z["clean"].argmax(1), one(len(z["y"])))[0]; m = from_counts(c); PS.append({"label": "*", "model": a, "split": s, "images": len(z["y"]), "committed_weighted_f1": old[a][s], **{k: float(m[k]) for k in ("accuracy", "balanced_accuracy", "weighted_f1", "macro_f1")}, **{k: v for k, v in json.loads(str(z["info"])).items() if k in ("train", "C", "lam", "n_iter")}}); CM.append((a, s, c))
     cm = [{"label": "*", "model": a, "split": s, "true": names[i], "predicted": names[j], "images": int(c[i, j]), "row_share": float(c[i, j] / c[i].sum())} for a, s, c in CM + [(a, "five lesion-disjoint splits, summed", sum(c for b, s, c in CM if b == a and s in RS)) for a in MODELS] for i in range(K) for j in range(K)]
     for lab, S, cr in (("released", ("released",), False), ("lesion-disjoint, mean of five", RS, True)):
-        D = [{"y": Z[("R0", s)]["y"], "lesion": Z[("R0", s)]["lesion"], **{a: Z[(a, s)]["clean"].argmax(1) for a in MODELS}} for s in S]; pt, T = bootstrap(D, MODELS, cr); nice = lambda m: m if "_" not in m or not m[-1].isdigit() else f"{m[:-2]}: {names[int(m[-1])]}"
+        D = [{"y": Z[("R0", s)]["y"], "lesion": Z[("R0", s)]["lesion"], **{a: Z[(a, s)]["clean"].argmax(1) for a in MODELS}} for s in S]; pt, T = bootstrap(D, MODELS, cr); nice = lambda m: nice_name(m, names)
         for a in MODELS:
             for m in pt[a]: R.append(row(pt[a][m], T[a][m], split=lab, quantity="value", model=a, measure=nice(m), splits_defined=int(sum(np.isfinite(from_counts(counts(z["y"], z[a], one(len(z["y"]))))[m][0]) for z in D))))
         for a, b in COMPARE:
@@ -129,6 +129,9 @@ def evaluate():
     acc["R0"]["largest_probability_difference_from_committed_scores"] = r0_check(Z)
     for f, t in (("measures.csv", R), ("per_split.csv", PS), ("confusion_matrices.csv", cm), ("disc_test.csv", C)): pd.DataFrame(t).to_csv(OUT / f, index=False)
     (OUT / "acceptance.json").write_text(json.dumps({"limits": {"split": .02, "mean of the lesion-disjoint splits": .01}, "metric": "weighted F1", "models": acc, "feasible_images": "12,115 here, 12,131 on the earlier machine (retrained lesion U-Net)", "bootstrap": {"seed": SEED, "draws": B}, "predictions_sha256": {f"{a}_{s}": sha(WORK / f"{a}_{s}.npz") for a in MODELS for s in SPLITS}}, indent=1)); print(json.dumps(acc, indent=1)); print("EVALUATED")
+
+
+def nice_name(m, names): return f"{m.rsplit('_', 1)[0]}: {names[int(m[-1])]}" if m.startswith(("recall_", "precision_")) else m
 
 
 def r0_check(Z):

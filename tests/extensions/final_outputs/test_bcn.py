@@ -44,8 +44,11 @@ def test_wz_solver_without_the_pair_term_is_multinomial_regression():
     c, core, bench, ad = N.tools(); r = np.random.default_rng(0); y = np.r_[np.arange(9), r.integers(0, 9, 291)]; X = [r.normal(size=(300, 6)) + y[:, None] * .2 for _ in range(6)]; f, n = N.fit_wz(bench, core, X, y, 3.0); h = core.PairHead(1.0); h.fit_stats(X); F = h.features(X); q = LogisticRegression(C=3.0, max_iter=5000, tol=1e-9).fit(F, y); assert np.abs(f(X) - q.predict_proba(F)).max() < 5e-3
 
 
+def test_only_per_class_measures_get_a_diagnosis_name(): n = [f"d{k}" for k in range(9)]; assert [N.nice_name(m, n) for m in ("weighted_f1", "macro_f1", "accuracy", "recall_1", "precision_8")] == ["weighted_f1", "macro_f1", "accuracy", "recall: d1", "precision: d8"]
+
+
 @pytest.mark.skipif(not (N.OUT / "measures.csv").exists(), reason="not written yet")
 def test_committed_tables():
     c = pd.read_csv(N.OUT / "confusion_matrices.csv"); m = pd.read_csv(N.OUT / "measures.csv"); p = pd.read_csv(N.OUT / "per_split.csv"); order = list(dict.fromkeys(c.true))
     for q in p.itertuples(): t = c[(c.model == q.model) & (c.split == q.split)].pivot(index="true", columns="predicted", values="images").loc[order, order].to_numpy(); assert t.sum() == q.images and np.isclose(np.trace(t) / t.sum(), q.accuracy)
-    assert set(p.model) == set(N.MODELS) and len(p) == 18 and (m.label == "*").all()
+    assert set(p.model) == set(N.MODELS) and len(p) == 18 and (m.label == "*").all(); v = m[m.quantity == "value"]; assert v.groupby(["split", "model"]).measure.nunique().eq(22).all() and {"weighted_f1", "macro_f1"} <= set(m.measure) and set(x.split(": ")[1] for x in m.measure if ": " in x) == set(order)
