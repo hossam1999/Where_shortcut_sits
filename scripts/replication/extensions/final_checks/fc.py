@@ -306,6 +306,14 @@ def part3_2019(d, n=N.N_BOOT):
     import n19_run as A77; u = dict(zip(d.image, "g" + d.group.astype(str).str.zfill(7))); arms = [a for a in ("N0", "N1", "T4") + BASELINES if a in set(d.model)]; pt, D, _ = A77.Boot(u, n).run({(a, k): (tuple(g.image), g.label.to_numpy(), g.score.to_numpy()) for (a, k), g in d.groupby(["model", "split"], sort=False)}); return trap_rows("C4b", pt, D, arms, "ISIC 2019, bias 1")
 
 
+def from_draws(Z):
+    """C5, the interactions, losses and contrasts again from the committed fold means (first number: the estimate; then the draws), without any weight per image."""
+    R = []
+    for enc in ENCODERS:
+        for (q, v), d in zip(el.hair_contrasts(lambda a, t, s: Z[(enc, a, t, s)][0]).items(), el.hair_contrasts(lambda a, t, s: Z[(enc, a, t, s)][1:]).values()): R.append({"encoder": ENAME[enc], "quantity": q, "estimate": float(v), **dict(zip(("lo95", "hi95", "n_valid"), lc.interval(d, 95))), **dict(zip(("lo9917", "hi9917"), lc.interval(d, LEVEL)[:2]))})
+    return R
+
+
 def part4(frames, weight, failed, n=H.N_BOOT):
     """frames {encoder: rows of M0 and N0 on the reversed and correlated test sets}; weight {(fold, set): Series image -> weight}; failed: folds that failed the balance rule."""
     R, F, keep = [], [], {}
@@ -313,5 +321,5 @@ def part4(frames, weight, failed, n=H.N_BOOT):
         C, u = el.hair_frames(d); C = {q: (*c, weight[(q[2], q[3])].loc[list(c[0])].to_numpy()) for q, c in C.items() if q[3] != "clean"}; pt, D = boot_weighted(u, C, n); me = lambda z: (lambda a, t, s: np.mean([z[(a, t, k, s)] for k in range(5)], 0)); p, q = el.hair_contrasts(me(pt)), el.hair_contrasts(me(D)); kw = {"encoder": ENAME[enc]}; i, j = "I = interaction of M0", "I of N0"
         r = row("primary" if enc == "PD" else "interaction", ("C5: " if enc == "PD" else "") + i, p[i], q[i], enc == "PD", **kw); R.append({**r, "result": wording("C5", r, len(failed))} if enc == "PD" else r); R += [row("interaction", j, p[j], q[j], **kw), row("interaction", "I(M0) - I(N0)", p[i] - p[j], q[i] - q[j], **kw)] + [row("loss" if k.startswith("loss") else "contrast", k, v, q[k], **kw) for k, v in p.items() if k not in (i, j)]
         R += [row("weighted auroc", f"{a}, trained {t}, {s}", me(pt)(a, t, s), me(D)(a, t, s), **kw) for a in el.ARMS for t in H.POSITIONS for s in H.TEST_SETS if s != "clean"]
-        F += [{"label": "*", "part": "4", "encoder": ENAME[enc], "fold": k, "quantity": m, "value": float(v)} for k in range(5) for m, v in el.hair_contrasts(lambda a, t, s: pt[(a, t, k, s)]).items()]; keep.update({(enc, *k): v for k, v in D.items() if k[3].startswith("rev")})
+        F += [{"label": "*", "part": "4", "encoder": ENAME[enc], "fold": k, "quantity": m, "value": float(v)} for k in range(5) for m, v in el.hair_contrasts(lambda a, t, s: pt[(a, t, k, s)]).items()]; keep.update({(enc, a, t, z): np.r_[me(pt)(a, t, z), me(D)(a, t, z)] for a in el.ARMS for t in H.POSITIONS for z in H.TEST_SETS if z.startswith("rev")})
     return R, F, keep

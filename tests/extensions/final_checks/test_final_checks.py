@@ -113,6 +113,15 @@ def test_balance_weights_and_rule():
     assert len(L.balance_rule({"rev_inside": (e[:30].assign(y=0), np.ones(30), d)})) == 1
 
 
+def test_part_4_with_equal_weights_gives_a79_back(monkeypatch):
+    """The committed predictions of A79 with weight 1 give the committed interaction; the draws alone give the same intervals."""
+    d = el.base("hair"); d = d[~d.test_condition.str.startswith("unmodified")].reset_index(drop=True); C, _ = el.hair_frames(d); w = {(q[2], q[3]): pd.Series(1.0, index=list(c[0])) for q, c in C.items()}; X, F, D = L.part4({"PD": d}, w, [0, 1], 300); assert abs(X[0]["estimate"] - 0.5067341085661022) < 1e-9 and X[0]["result"].startswith("No verdict: 2 of 5") and len({(x["encoder"], x["quantity"]) for x in X}) == len(X)
+    monkeypatch.setattr(L, "ENCODERS", ("PD",)); Z = {(r["quantity"]): r for r in L.from_draws(D)}; assert len(Z) >= 8
+    for x in X:
+        q = x["quantity"].replace("C5: ", "")
+        if q in Z: assert np.isclose(x["estimate"], Z[q]["estimate"]) and np.isclose(x["lo95"], Z[q]["lo95"]) and np.isclose(x["hi95"], Z[q]["hi95"])
+
+
 def test_codes():
     q = pd.DataFrame({"isic_id": ["a", "b", "c", "d"], "age_approx": [35, 40, 60, None], "sex": ["male", None, "female", "male"], "anatom_site_1": ["Trunk", "Head and neck", None, "Anogenital region"]}); d = L.demographics(q, ["a", "b", "c", "d", "e"]); assert d.age.tolist() == [0, 1, 2, 3, 3] and d.sex.tolist() == [1, 2, 0, 1, 2] and d.site.tolist() == [1, 0, 4, 4, 4]
 

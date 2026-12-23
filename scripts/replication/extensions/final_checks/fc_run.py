@@ -6,7 +6,8 @@
     python fc_run.py freeze                  choices.json (commit and push it next)
     python fc_run.py score 1|2|3|4           each part once, behind a start marker, only if the pushed choices.json is identical
     python fc_run.py publish                 results/predictions/A83_final_checks (A80's columns)
-    python fc_run.py stats 1|2|3|4 | verify 1|2|3|4        from the committed predictions (Part 4 also needs the private weights)"""
+    python fc_run.py stats 1|2|3|4 | verify 1|2|3|4        from the committed predictions (Part 4 also needs the private weights)
+    python fc_run.py draws4                  Part 4 checked from the committed bootstrap draws"""
 import os, sys
 STAGE = sys.argv[1] if __name__ == "__main__" else ""
 if STAGE != "feats": os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -242,8 +243,17 @@ def compute(part):
         boot = mods().boot; d = load(FILES["2"][0]); q = d.train_condition.str.extract(r"link (\d+) to \d+, assignment (\d+)").astype(int); R, F = L.part2(boot, {k: g.reset_index(drop=True) for k, g in d.groupby([q[0], q[1]], sort=False)})
     elif part == "3": R = []; F = []; [R.extend(f(pd.concat([base3(b), load(n)], ignore_index=True))) for b, n, f in (("2018", FILES["3"][0], L.part3_2018), ("2019", FILES["3"][1], L.part3_2019))]
     else:
-        failed = json.load(open(L.RES / "balance_rule.json"))["failed_folds"]; R, F, D = L.part4({e: load(f) for e, f in zip(L.ENCODERS, FILES["4"])}, weight_table(), failed); p = L.PRIV / "part4_draws.npz"; np.savez(p, **{"|".join(map(str, k)): v for k, v in D.items()})
+        failed = json.load(open(L.RES / "balance_rule.json"))["failed_folds"]; R, F, D = L.part4({e: load(f) for e, f in zip(L.ENCODERS, FILES["4"])}, weight_table(), failed); p = L.RES / "part4_draws.npz"; D = {"|".join(k): v for k, v in D.items()}
+        if not p.exists(): np.savez_compressed(p, **D)
+        assert all(np.array_equal(v, D[k], equal_nan=True) for k, v in np.load(p).items())
     return plain({"rows": R, "per_fold": F})
+
+
+def draws4():
+    """Part 4 from the committed bootstrap draws alone (no weight per image is needed)."""
+    Z = {tuple(k.split("|")): v for k, v in np.load(L.RES / "part4_draws.npz").items()}; S = json.load(open(L.RES / "stats_part4.json"))["rows"]
+    for r in L.from_draws(Z): q = [x for x in S if x.get("encoder") == r["encoder"] and x["quantity"].replace("C5: ", "") == r["quantity"]]; assert len(q) == 1 and all(np.isclose(q[0][k], r[k], rtol=0, atol=1e-12) for k in r if k in q[0] and k not in ("encoder", "quantity")), r
+    print("IDENTICAL Part 4 interactions, losses and contrasts from the committed draws")
 
 
 def stats(part): o = L.RES / f"stats_part{part}.json"; assert not o.exists(); save(o, compute(part)); print("STATS_DONE", part); [print(json.dumps(r)) for r in json.load(open(o))["rows"] if r["kind"] == "primary"]
@@ -252,4 +262,4 @@ def stats(part): o = L.RES / f"stats_part{part}.json"; assert not o.exists(); sa
 def verify(part): assert json.dumps(json.loads(json.dumps(compute(part))), sort_keys=True) == json.dumps(json.load(open(L.RES / f"stats_part{part}.json")), sort_keys=True), "differs"; print("IDENTICAL statistics, part", part)
 
 
-if __name__ == "__main__": {"inventory": inventory, "feats": feats, "featcheck": featcheck, "weights": weights, "select": select, "freeze": freeze, "score": score, "publish": publish, "stats": stats, "verify": verify}[STAGE](*sys.argv[2:])
+if __name__ == "__main__": {"inventory": inventory, "feats": feats, "featcheck": featcheck, "weights": weights, "select": select, "freeze": freeze, "score": score, "publish": publish, "stats": stats, "draws4": draws4, "verify": verify}[STAGE](*sys.argv[2:])
