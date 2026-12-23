@@ -32,3 +32,8 @@ All times are UTC. Every row of this study is "*".
   - ISIC 2018, LLR-hair: the smallest validation group has 6 melanomas without hair in split 1, so its new head is fitted on 24 images there. It is reported as it is.
   - Publish, statistics and tables were rehearsed on random scores in a scratch copy. Part 4's fold means of the bootstrap draws are committed as aggregates, so that its intervals can be rebuilt without any weight per image.
   - DRO-hair is the slowest part (51 fits per setting). Forecast: selection ends about 21:30, everything pushed about 22:00; new spend for A82 and A83 about US$0.6 to 0.8.
+- 2026-12-23 19:54 — **Selection finished and frozen; no test set is scored.** 70 tasks, 370 selections, no failed setting and no failed baseline.
+  - Equal weights gave every frozen classifier back bit for bit: N0 in all ten splits of Part 3, M0 and N0 in all ten hair sets with PanDerm-L.
+  - ISIC 2018, RW-all: in all five splits the raking of the melanoma images stops after 200 rounds with a remaining difference of 0.09. In ISIC 2019 it reaches every margin in 7 or 8 rounds.
+  - ISIC 2018, LLR-hair: the four validation groups have only 5 to 11 images each, so its cross-validation scores (0.95 to 1.0) are not reliable. In ISIC 2019 they have 93 to 114.
+  - The queue script ended with exit code 1 only because its last line prints a list of failures that does not exist. All 70 result files are complete.
