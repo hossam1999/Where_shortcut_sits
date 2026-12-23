@@ -2210,3 +2210,7 @@ three-version training control. An added comparison marked "*", not a confirmato
 **A79 (2026-12-23; author's request; before any fit or score of its own).**
 `docs/extensions/hair_location_20261223/PROTOCOL.md` (HAIRLOC-20261223-v1): the training × test location interaction of the masked classifier with naturally occurring hair in ISIC 2019, with lesion size and source balanced (H1), and the value of erasure on masked images with
 hair inside the lesion (H2); k = 2, 97.5 % intervals, every row "*". Part B, descriptive: erasure on unmodified images alone against T4 on the ISIC 2018 trap sets. Related DINOv2 results were known.
+
+**A80 (2026-12-23; author's request; before any of its outputs).**
+`docs/extensions/final_outputs_20261223/PROTOCOL.md` (FINALOUT-20261223-v1): descriptive outputs for the manuscript before the machine is destroyed: committed per-image predictions of A74–A79 (the author lifts the earlier rule for these files; public image IDs, labels, scores and anonymous
+groups only), example photographs with CC-0 or CC-BY licence, binary accuracy at two thresholds, curves, population descriptions, and a refit of the nine-class models at frozen settings for accuracy intervals and confusion matrices. No verdicts.
