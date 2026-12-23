@@ -1,0 +1,85 @@
+{
+ "utc": "2026-12-23 15:59",
+ "reused_files_sha256": {
+  "/workspace/data/extensions/loc_confirm_20261222/HIBA/table.csv": "e1a8dfaa9eea61e22516b11fd7771f452f4200a652286c2d94f00b0d3d3facb6",
+  "/workspace/data/extensions/loc_confirm_20261222/HIBA/masks224.npy": "8ba98b1d4354902ed5699ff39f5a7b708eb1c469a97b96a5ebd2075d4abbbfd3",
+  "/workspace/data/hair_location/design.csv": "c5bc91243c71c763768e79f4f2895483635e7a404e10038b8d09c6330f0404dd",
+  "/workspace/data/hair_location/cohort.csv": "4c67d8e9e8754bb63025a91680916b5eb597d4697aa2c1651c2bb51b63b39fe6",
+  "/workspace/data/hair_location/place.csv": "9fe0f90f86d7385a54d10ae899f23106755176eef9f7791fa70998d2f03c313e",
+  "/workspace/data/hair_location/masks224.npy": "6869d91cfe865241a13f3c6427c204060715caa869a207b833f2eaa3485bfd32",
+  "scripts/replication/extensions/loc_confirm/lc.py": "705b031d98323eeea5736e8dfbb95dccadffb0b99955eb9547f8eb4b695466c8",
+  "scripts/replication/extensions/loc_confirm/lc_prep.py": "32ff51b4b66a8d62d0aac2a708800e77c5117d7666513f8b88f3334234faa9ec",
+  "scripts/replication/extensions/loc_confirm/lc_fit.py": "1a2ee3e8f3eb309511e376ac1634e52449bda35c9c3bbfa48044b401fe33febf",
+  "scripts/replication/extensions/loc_confirm/lc_score.py": "47631d57275d1efaf770992d484828540b3f051ee843ad9af352bd289ad257e6",
+  "scripts/replication/extensions/loc_confirm/lc_report.py": "a5cc4d0803f41bd35e4166bee03a30cdfab021046d9bf939be22fe4df55d8971",
+  "scripts/replication/extensions/hair_location/hl.py": "b6c381b47f46170e027ba7b1c5b637f6efc4a9cc983165273d390e01a313ed8b",
+  "scripts/replication/extensions/hair_location/hl_prep.py": "04770acddf44cf55e42129aaad6b83da534fbe3eb8765b369c8713a8bcd33c67",
+  "scripts/replication/extensions/hair_location/hl_run.py": "aafee51fa34bc04af5f1153d714aee6fd7e800091347833427cad072f7bef296",
+  "scripts/replication/extensions/hair_location/hl_report.py": "81abc9da5c9f6654c39d067ae2d619b2216250bf01f002e063d5dd80799256b3",
+  "scripts/replication/extensions/natural19/n19.py": "7da4267fcf083f3ac0d76cf302b9e4e15a03eb538b08f03adf265f6fdc3dd072",
+  "scripts/replication/extensions/natural19/n19_run.py": "51be2cc3a3c433af6f7710266a5278d40335e4e642713061ac70313fcd809852",
+  "scripts/replication/extensions/natural19/n19_prep.py": "b627ecbe623890c77449a6805403ef88d38b9491383473564d1be1e4016b0b06",
+  "scripts/replication/extensions/cpt/cp_score.py": "ea9d7782a6b3012bf63c19b2f3189ebe669b1d8ba02d00aeee4db00b5023cbf2",
+  "scripts/replication/extensions/a7_a8_pad/stages.py": "3ae37b71a6d616571857f4571ae1a6b3cbeecbad31a26a05fcb682bf43d37b7c",
+  "scripts/replication/extensions/a7_a8_pad/core.py": "ac325e8dd85ce51164c0d0030c16cdfe556ff534bdaf5ca55a47783fb45829c6",
+  "scripts/replication/final/pdfeat.py": "27ff20ebc57b2aff27bdb1131d73d43c151d33811ad867c79e31ddeb261ccd29",
+  "scripts/replication/arm_v3/armv3.py": "2d79452de339544a77344c34c088a80f8c8ded15e48869c1a9c211d25cf04385",
+  "src/wtss/data/isic2019.py": "db6f3b2809b2ff5a94d88a4590126800aef321892720a87013937a9442fbc560"
+ },
+ "panderm_l_reproduced": {
+  "HIBA": {
+   "lo95": {
+    "recomputed": 0.3730267918653596,
+    "published": 0.3730267918653596,
+    "difference": 0.0
+   },
+   "hi95": {
+    "recomputed": 0.46506793621724357,
+    "published": 0.4650679362172435,
+    "difference": 5.551115123125783e-17
+   },
+   "lo975": {
+    "recomputed": 0.3670768516742592,
+    "published": 0.3670768516742592,
+    "difference": 0.0
+   },
+   "hi975": {
+    "recomputed": 0.4707951265481299,
+    "published": 0.4707951265481299,
+    "difference": 0.0
+   },
+   "estimate": {
+    "recomputed": 0.41724581836077657,
+    "published": 0.4172458183607765,
+    "difference": 5.551115123125783e-17
+   }
+  },
+  "hair": {
+   "lo95": {
+    "recomputed": 0.45765067187111536,
+    "published": 0.4576506718711153,
+    "difference": 5.551115123125783e-17
+   },
+   "hi95": {
+    "recomputed": 0.5559654132759656,
+    "published": 0.5559654132759656,
+    "difference": 0.0
+   },
+   "lo975": {
+    "recomputed": 0.45046502638086644,
+    "published": 0.4504650263808664,
+    "difference": 5.551115123125783e-17
+   },
+   "hi975": {
+    "recomputed": 0.5634905568013655,
+    "published": 0.5634905568013655,
+    "difference": 0.0
+   },
+   "estimate": {
+    "recomputed": 0.5067341085661022,
+    "published": 0.5067341085661022,
+    "difference": 0.0
+   }
+  }
+ }
+}
