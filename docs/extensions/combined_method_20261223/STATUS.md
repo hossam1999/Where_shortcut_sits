@@ -1,0 +1,13 @@
+# A84: status log
+
+Times are UTC. The protocol is not edited after the first fit on real labels; later facts are written here.
+
+| Time | Fact |
+|---|---|
+| 2026-12-23 21:46 | Start. Machine total US$6.71 at the start of A84. |
+| 21:56 | Tests of section 6 step 2 passed on made-up data and pushed: weights of 1 give T3 and T4 back within 1e-8, weight 2 equals the same original twice, raking reaches its targets, test labels change nothing. |
+| 21:55 | Not on this machine: HAM10000 images, PAD-UFES-20 images, the lesion crops of ISIC 2018, ISIC 2019, HIBA and the hair set, masks and disc renders of 3,066 ISIC 2019 images used only by the bias-0.9 sets. All but PAD-UFES-20 are being rebuilt with the committed code from the recorded sources. |
+| 21:56 | HAM10000 lesion masks: the copy approved by the author for A74 (10,015 files, 10,965,060 bytes, as recorded). HAM10000 split file equal to its recorded sha256. |
+| 22:00 | `inventory.json`: 41 reused files equal their frozen hashes; 51 committed numbers reproduced from `results/predictions/`, largest difference 1e-16. T4: 0.689 (ISIC 2018), 0.724 (ISIC 2019, bias 1). RW-all: 0.815, 0.746. |
+| 22:01 | PAD-UFES-20: the three official image archives (Mendeley Data zr7vgbcyr2, version 1) are behind a browser check, which is not bypassed. The copy inside the benchmark archive is resized to 400 pixels and is not the registered source. The author is asked for the files. |
+| 22:03 | Solver: the 15 settings of a grid are fitted side by side; each has its own L-BFGS-B run with the registered start, limits and tolerance (CPU, float64). HIBA fold 0, T4: A74's setting and validation score come back exactly (0.95752). |
