@@ -1,0 +1,2465 @@
+{
+ "study": "A81 ENCLOC-20261223-v1",
+ "encoder": "DINOv2-L",
+ "frozen_utc": "2026-12-23 17:10",
+ "code_commit": "a115d69c70125876b15d52262b9fe24ff66fe8e4",
+ "protocol_sha256": "05883e644bf90cb79b6b2aa8ce35bc56ef69d71da0133c20cc9626d1879f59c3",
+ "code_sha256": {
+  "scripts/replication/extensions/encoder_location/el.py": "986e689e7320621e95ff006004559f21d2c8aafa1798164c73f5670eb6ff98e7",
+  "scripts/replication/extensions/encoder_location/el_prep.py": "a8477c5aefdbd85de570c5faefd4293e4991790fc80d22d2c040448f1237f9bc",
+  "scripts/replication/extensions/encoder_location/el_run.py": "ba7daba85059ba8bc0557026df2eba5b5e02bfeaff5c9b7e9271a0f60814488f",
+  "scripts/replication/extensions/loc_confirm/lc.py": "705b031d98323eeea5736e8dfbb95dccadffb0b99955eb9547f8eb4b695466c8",
+  "scripts/replication/extensions/hair_location/hl.py": "b6c381b47f46170e027ba7b1c5b637f6efc4a9cc983165273d390e01a313ed8b",
+  "scripts/replication/extensions/hair_location/hl_prep.py": "04770acddf44cf55e42129aaad6b83da534fbe3eb8765b369c8713a8bcd33c67",
+  "scripts/replication/extensions/hair_location/hl_run.py": "aafee51fa34bc04af5f1153d714aee6fd7e800091347833427cad072f7bef296",
+  "scripts/replication/extensions/natural19/n19.py": "7da4267fcf083f3ac0d76cf302b9e4e15a03eb538b08f03adf265f6fdc3dd072",
+  "scripts/replication/extensions/natural19/n19_run.py": "51be2cc3a3c433af6f7710266a5278d40335e4e642713061ac70313fcd809852",
+  "scripts/replication/extensions/natural19/n19_prep.py": "b627ecbe623890c77449a6805403ef88d38b9491383473564d1be1e4016b0b06",
+  "scripts/replication/extensions/a7_a8_pad/core.py": "ac325e8dd85ce51164c0d0030c16cdfe556ff534bdaf5ca55a47783fb45829c6",
+  "scripts/replication/extensions/a7_a8_pad/stages.py": "3ae37b71a6d616571857f4571ae1a6b3cbeecbad31a26a05fcb682bf43d37b7c",
+  "scripts/replication/extensions/final_outputs/fo.py": "2667ccace22c85d642622ef0d20ddda3e1efc29646815b851449089c19709535",
+  "scripts/replication/extensions/final_outputs/fo_binary.py": "c7193f8648d110521c2473e5d1faa726c75b5011a68a9f3b6ed09c22ad22db01",
+  "scripts/replication/final/ablate.py": "05ad303b474ce1069f81cb8a90f4f3c51d1f4839fb874337365a0f42b64f387b",
+  "scripts/replication/final/dlsame.py": "21b7d59882b7eb37f0ef38e32accc0c58d41453ec4e199b99a8ff7f8de3c963e",
+  "scripts/replication/v8/v8feats.py": "47745414438e350235a624270ef97adce820fe3a408eadee8eefc0786cdf4ebc",
+  "scripts/replication/arm_v3/armv3.py": "2d79452de339544a77344c34c088a80f8c8ded15e48869c1a9c211d25cf04385",
+  "scripts/replication/v17/v17feat.py": "6d95421be2c5255c253688f8b6a6e2b26319a082a98055ce207445a2d4d92240",
+  "scripts/replication/v7l_p1/boot.py": "edb4dc91236f0bb05bf46467cf066fcfb2ae41795b9f72ee6d69bebe627da879"
+ },
+ "reused_files_sha256": {
+  "/workspace/data/extensions/loc_confirm_20261222/HIBA/table.csv": "e1a8dfaa9eea61e22516b11fd7771f452f4200a652286c2d94f00b0d3d3facb6",
+  "/workspace/data/extensions/loc_confirm_20261222/HIBA/masks224.npy": "8ba98b1d4354902ed5699ff39f5a7b708eb1c469a97b96a5ebd2075d4abbbfd3",
+  "/workspace/data/hair_location/design.csv": "c5bc91243c71c763768e79f4f2895483635e7a404e10038b8d09c6330f0404dd",
+  "/workspace/data/hair_location/cohort.csv": "4c67d8e9e8754bb63025a91680916b5eb597d4697aa2c1651c2bb51b63b39fe6",
+  "/workspace/data/hair_location/place.csv": "9fe0f90f86d7385a54d10ae899f23106755176eef9f7791fa70998d2f03c313e",
+  "/workspace/data/hair_location/masks224.npy": "6869d91cfe865241a13f3c6427c204060715caa869a207b833f2eaa3485bfd32",
+  "scripts/replication/extensions/loc_confirm/lc.py": "705b031d98323eeea5736e8dfbb95dccadffb0b99955eb9547f8eb4b695466c8",
+  "scripts/replication/extensions/loc_confirm/lc_prep.py": "32ff51b4b66a8d62d0aac2a708800e77c5117d7666513f8b88f3334234faa9ec",
+  "scripts/replication/extensions/loc_confirm/lc_fit.py": "1a2ee3e8f3eb309511e376ac1634e52449bda35c9c3bbfa48044b401fe33febf",
+  "scripts/replication/extensions/loc_confirm/lc_score.py": "47631d57275d1efaf770992d484828540b3f051ee843ad9af352bd289ad257e6",
+  "scripts/replication/extensions/loc_confirm/lc_report.py": "a5cc4d0803f41bd35e4166bee03a30cdfab021046d9bf939be22fe4df55d8971",
+  "scripts/replication/extensions/hair_location/hl.py": "b6c381b47f46170e027ba7b1c5b637f6efc4a9cc983165273d390e01a313ed8b",
+  "scripts/replication/extensions/hair_location/hl_prep.py": "04770acddf44cf55e42129aaad6b83da534fbe3eb8765b369c8713a8bcd33c67",
+  "scripts/replication/extensions/hair_location/hl_run.py": "aafee51fa34bc04af5f1153d714aee6fd7e800091347833427cad072f7bef296",
+  "scripts/replication/extensions/hair_location/hl_report.py": "81abc9da5c9f6654c39d067ae2d619b2216250bf01f002e063d5dd80799256b3",
+  "scripts/replication/extensions/natural19/n19.py": "7da4267fcf083f3ac0d76cf302b9e4e15a03eb538b08f03adf265f6fdc3dd072",
+  "scripts/replication/extensions/natural19/n19_run.py": "51be2cc3a3c433af6f7710266a5278d40335e4e642713061ac70313fcd809852",
+  "scripts/replication/extensions/natural19/n19_prep.py": "b627ecbe623890c77449a6805403ef88d38b9491383473564d1be1e4016b0b06",
+  "scripts/replication/extensions/cpt/cp_score.py": "ea9d7782a6b3012bf63c19b2f3189ebe669b1d8ba02d00aeee4db00b5023cbf2",
+  "scripts/replication/extensions/a7_a8_pad/stages.py": "3ae37b71a6d616571857f4571ae1a6b3cbeecbad31a26a05fcb682bf43d37b7c",
+  "scripts/replication/extensions/a7_a8_pad/core.py": "ac325e8dd85ce51164c0d0030c16cdfe556ff534bdaf5ca55a47783fb45829c6",
+  "scripts/replication/final/pdfeat.py": "27ff20ebc57b2aff27bdb1131d73d43c151d33811ad867c79e31ddeb261ccd29",
+  "scripts/replication/arm_v3/armv3.py": "2d79452de339544a77344c34c088a80f8c8ded15e48869c1a9c211d25cf04385",
+  "src/wtss/data/isic2019.py": "db6f3b2809b2ff5a94d88a4590126800aef321892720a87013937a9442fbc560"
+ },
+ "features_sha256": {
+  "feats/HIBA_clean_dino_masked.npy": "f2a52fba522201dcad83c7d226716a0c187faea785d094eba289314ddf0088eb",
+  "feats/HIBA_inside_dino_masked.npy": "28380b0e5a71e0738c1070d8e59a2b3266189e1482daa953c8b1bdf9d291d10b",
+  "feats/HIBA_outside_dino_masked.npy": "9fb6fab25974b228b304e6f16f0c4923c0040a14ed7da8e833b4014c90d68e86",
+  "pd/hair_clean_DINO.npz": "8098ef589cece27dc0547a35c4900f07e88d837cf1511f4401d1d06332244663",
+  "pd/hair_masked_DINO.npz": "1987bdd8f0cb4b04614bf3137f3b184371fdbd6f8326e2483d777a072a875af9"
+ },
+ "weights": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+ "grids": {
+  "A1": {
+   "alpha": [
+    0.5,
+    1.0
+   ],
+   "C": [
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0
+   ]
+  },
+  "M0, N0": {
+   "C": [
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0
+   ]
+  }
+ },
+ "primary_interval": 98.75,
+ "bootstrap": {
+  "draws": 10000,
+  "min_valid": 9900,
+  "seed HIBA": 20261222,
+  "seed hair": 20261226
+ },
+ "selection": {
+  "HIBA": [
+   {
+    "part": "HIBA",
+    "encoder": "DINO",
+    "fold": 0,
+    "position": "",
+    "choices": {
+     "A1-in": {
+      "alpha": 0.5,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9844367904069397,
+      "weights_sha1": "57f6b609fa4f4be1d5bbc9a3350bc12eb85d64be"
+     },
+     "A1-out": {
+      "alpha": 1.0,
+      "C": 1.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9650465620614874,
+      "weights_sha1": "baa3e63a50c4b978ffd2cca32790d59f6015ba21"
+     }
+    },
+    "grid": {
+     "A1-in": {
+      "0.5|0.3": {
+       "val": 0.9753795126929455,
+       "converged": true,
+       "n_iter": 27,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.9804822043628014,
+       "converged": true,
+       "n_iter": 35,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.9837989539482076,
+       "converged": true,
+       "n_iter": 48,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.9844367904069397,
+       "converged": true,
+       "n_iter": 48,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.9827784156142365,
+       "converged": true,
+       "n_iter": 94,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.9813751754050262,
+       "converged": true,
+       "n_iter": 22,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.9844367904069397,
+       "converged": true,
+       "n_iter": 31,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.9840540885317004,
+       "converged": true,
+       "n_iter": 51,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9821405791555046,
+       "converged": true,
+       "n_iter": 64,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9799719351958157,
+       "converged": true,
+       "n_iter": 95,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "A1-out": {
+      "0.5|0.3": {
+       "val": 0.9265212399540759,
+       "converged": true,
+       "n_iter": 26,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.955861717055747,
+       "converged": true,
+       "n_iter": 29,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.9638984564357699,
+       "converged": true,
+       "n_iter": 49,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.9635157545605306,
+       "converged": true,
+       "n_iter": 72,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.9595611685163925,
+       "converged": true,
+       "n_iter": 112,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.9579027937236892,
+       "converged": true,
+       "n_iter": 21,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.9650465620614874,
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.9631330526852915,
+       "converged": true,
+       "n_iter": 62,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9573925245567037,
+       "converged": true,
+       "n_iter": 85,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9521622655951014,
+       "converged": true,
+       "n_iter": 123,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "train": {
+      "images": 728,
+      "melanoma": 116
+     },
+     "val": {
+      "images": 240,
+      "melanoma": 39
+     }
+    },
+    "seconds": 10
+   },
+   {
+    "part": "HIBA",
+    "encoder": "DINO",
+    "fold": 1,
+    "position": "",
+    "choices": {
+     "A1-in": {
+      "alpha": 1.0,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9768851837817355,
+      "weights_sha1": "8283171eec4477bf80a3adfb7e72bf4afdfdd2e2"
+     },
+     "A1-out": {
+      "alpha": 0.5,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.894404446128584,
+      "weights_sha1": "dbf87d8c7d3ff1fc1907e9c1417f4c6c3cdd5528"
+     }
+    },
+    "grid": {
+     "A1-in": {
+      "0.5|0.3": {
+       "val": 0.96488568902362,
+       "converged": true,
+       "n_iter": 24,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.964759378552482,
+       "converged": true,
+       "n_iter": 28,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.9715801439939371,
+       "converged": true,
+       "n_iter": 48,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.9754957685992169,
+       "converged": true,
+       "n_iter": 67,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.9766325628394594,
+       "converged": true,
+       "n_iter": 85,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.9653909309081723,
+       "converged": true,
+       "n_iter": 22,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.9720853858784894,
+       "converged": true,
+       "n_iter": 34,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.9752431476569408,
+       "converged": true,
+       "n_iter": 50,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9768851837817355,
+       "converged": true,
+       "n_iter": 68,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9752431476569408,
+       "converged": true,
+       "n_iter": 86,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     },
+     "A1-out": {
+      "0.5|0.3": {
+       "val": 0.8659845901225213,
+       "converged": true,
+       "n_iter": 18,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.8863205759757483,
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.894151825186308,
+       "converged": true,
+       "n_iter": 54,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.894404446128584,
+       "converged": true,
+       "n_iter": 66,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.8903625110521662,
+       "converged": true,
+       "n_iter": 107,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.8885941644562333,
+       "converged": true,
+       "n_iter": 20,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.894278135657446,
+       "converged": true,
+       "n_iter": 39,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.8926360995326512,
+       "converged": true,
+       "n_iter": 54,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.8896046482253379,
+       "converged": true,
+       "n_iter": 85,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.8866995073891626,
+       "converged": true,
+       "n_iter": 121,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "train": {
+      "images": 737,
+      "melanoma": 115
+     },
+     "val": {
+      "images": 242,
+      "melanoma": 39
+     }
+    },
+    "seconds": 10
+   },
+   {
+    "part": "HIBA",
+    "encoder": "DINO",
+    "fold": 2,
+    "position": "",
+    "choices": {
+     "A1-in": {
+      "alpha": 0.5,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9838831528582221,
+      "weights_sha1": "15bf8ce4c12e75f23425244d0d83991e31d5dd20"
+     },
+     "A1-out": {
+      "alpha": 1.0,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.8962477965248048,
+      "weights_sha1": "acccb1dff7105c48e02a407dc082d7e6911d4b04"
+     }
+    },
+    "grid": {
+     "A1-in": {
+      "0.5|0.3": {
+       "val": 0.9688995215311005,
+       "converged": true,
+       "n_iter": 23,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.9770838579702845,
+       "converged": true,
+       "n_iter": 30,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.9813648954923193,
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.9838831528582221,
+       "converged": true,
+       "n_iter": 65,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.9819944598337951,
+       "converged": true,
+       "n_iter": 87,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.9775875094434651,
+       "converged": true,
+       "n_iter": 24,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.9819944598337951,
+       "converged": true,
+       "n_iter": 32,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.9832535885167464,
+       "converged": true,
+       "n_iter": 46,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9809871568874339,
+       "converged": true,
+       "n_iter": 66,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9799798539410728,
+       "converged": true,
+       "n_iter": 88,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     },
+     "A1-out": {
+      "0.5|0.3": {
+       "val": 0.836942835557794,
+       "converged": true,
+       "n_iter": 22,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.8660287081339714,
+       "converged": true,
+       "n_iter": 41,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.8854192898514228,
+       "converged": true,
+       "n_iter": 40,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.8938554520271973,
+       "converged": true,
+       "n_iter": 84,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.8958700579199194,
+       "converged": true,
+       "n_iter": 110,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.8695542684462352,
+       "converged": true,
+       "n_iter": 23,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.8881893729539159,
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.8943591035003777,
+       "converged": true,
+       "n_iter": 57,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.8962477965248048,
+       "converged": true,
+       "n_iter": 86,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.8927222362125409,
+       "converged": true,
+       "n_iter": 104,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "train": {
+      "images": 730,
+      "melanoma": 116
+     },
+     "val": {
+      "images": 247,
+      "melanoma": 38
+     }
+    },
+    "seconds": 9
+   },
+   {
+    "part": "HIBA",
+    "encoder": "DINO",
+    "fold": 3,
+    "position": "",
+    "choices": {
+     "A1-in": {
+      "alpha": 0.5,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9657692307692307,
+      "weights_sha1": "1c112088e7e91a0c9364ad1c6d3cc48b8899e6f8"
+     },
+     "A1-out": {
+      "alpha": 0.5,
+      "C": 30.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.8846153846153846,
+      "weights_sha1": "1e600748f1938474bdaf17cfdd8f48dc7790167e"
+     }
+    },
+    "grid": {
+     "A1-in": {
+      "0.5|0.3": {
+       "val": 0.9437179487179488,
+       "converged": true,
+       "n_iter": 21,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.9592307692307692,
+       "converged": true,
+       "n_iter": 26,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.9643589743589743,
+       "converged": true,
+       "n_iter": 43,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.9657692307692307,
+       "converged": true,
+       "n_iter": 69,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.9639743589743589,
+       "converged": true,
+       "n_iter": 82,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.9601282051282052,
+       "converged": true,
+       "n_iter": 21,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.965,
+       "converged": true,
+       "n_iter": 29,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.9655128205128205,
+       "converged": true,
+       "n_iter": 49,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9637179487179487,
+       "converged": true,
+       "n_iter": 65,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9608974358974359,
+       "converged": true,
+       "n_iter": 83,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     },
+     "A1-out": {
+      "0.5|0.3": {
+       "val": 0.8035897435897436,
+       "converged": true,
+       "n_iter": 25,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.843974358974359,
+       "converged": true,
+       "n_iter": 30,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.8664102564102564,
+       "converged": true,
+       "n_iter": 40,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.8816666666666667,
+       "converged": true,
+       "n_iter": 86,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.8846153846153846,
+       "converged": true,
+       "n_iter": 98,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.849102564102564,
+       "converged": true,
+       "n_iter": 27,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.8697435897435898,
+       "converged": true,
+       "n_iter": 38,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.8824358974358975,
+       "converged": true,
+       "n_iter": 49,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.8842307692307693,
+       "converged": true,
+       "n_iter": 81,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.882051282051282,
+       "converged": true,
+       "n_iter": 107,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "train": {
+      "images": 733,
+      "melanoma": 116
+     },
+     "val": {
+      "images": 239,
+      "melanoma": 39
+     }
+    },
+    "seconds": 9
+   },
+   {
+    "part": "HIBA",
+    "encoder": "DINO",
+    "fold": 4,
+    "position": "",
+    "choices": {
+     "A1-in": {
+      "alpha": 0.5,
+      "C": 10.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9729429206819867,
+      "weights_sha1": "d9763c8ea965d9371edbb1b018c33d7f3bb358d7"
+     },
+     "A1-out": {
+      "alpha": 1.0,
+      "C": 30.0,
+      "status": "ok",
+      "n_tried": 10,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "val_auroc": 0.9094390906844576,
+      "weights_sha1": "35923a76ca8600f46d4c927c434ae850735ab788"
+     }
+    },
+    "grid": {
+     "A1-in": {
+      "0.5|0.3": {
+       "val": 0.9549048678033112,
+       "converged": true,
+       "n_iter": 20,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.9642945391648134,
+       "converged": true,
+       "n_iter": 25,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.9688658265381764,
+       "converged": true,
+       "n_iter": 49,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.9729429206819867,
+       "converged": true,
+       "n_iter": 50,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.9729429206819867,
+       "converged": true,
+       "n_iter": 88,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.965282925623919,
+       "converged": true,
+       "n_iter": 21,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.9699777613046701,
+       "converged": true,
+       "n_iter": 32,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.9726958240672103,
+       "converged": true,
+       "n_iter": 44,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9726958240672103,
+       "converged": true,
+       "n_iter": 64,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9699777613046702,
+       "converged": true,
+       "n_iter": 79,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "A1-out": {
+      "0.5|0.3": {
+       "val": 0.8528539659006672,
+       "converged": true,
+       "n_iter": 23,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|1.0": {
+       "val": 0.8678033110946379,
+       "converged": true,
+       "n_iter": 33,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|3.0": {
+       "val": 0.8785520138374104,
+       "converged": true,
+       "n_iter": 48,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|10.0": {
+       "val": 0.8928836174944402,
+       "converged": true,
+       "n_iter": 81,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.5|30.0": {
+       "val": 0.903879416851989,
+       "converged": true,
+       "n_iter": 119,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|0.3": {
+       "val": 0.87039782554979,
+       "converged": true,
+       "n_iter": 20,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|1.0": {
+       "val": 0.8826291079812206,
+       "converged": true,
+       "n_iter": 35,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|3.0": {
+       "val": 0.8958487768717569,
+       "converged": true,
+       "n_iter": 50,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|10.0": {
+       "val": 0.9053619965406474,
+       "converged": true,
+       "n_iter": 76,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "1.0|30.0": {
+       "val": 0.9094390906844576,
+       "converged": true,
+       "n_iter": 118,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "train": {
+      "images": 729,
+      "melanoma": 116
+     },
+     "val": {
+      "images": 251,
+      "melanoma": 38
+     }
+    },
+    "seconds": 14
+   }
+  ],
+  "hair": [
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 0,
+    "position": "inside",
+    "choices": {
+     "M0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9522374594009383,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "b8e7a644cc37b49316eff6d73dd09c0c6b72fd582ceed4546b4c859a5c917a8e"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9548718874052688,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "3a657bbf6b1eb67d2ec059f0b013ef49e41a5a2c66c491047bee3dce028eb368"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9490887766149404
+       },
+       "converged": true,
+       "n_iter": 30,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9522374594009383
+       },
+       "converged": true,
+       "n_iter": 48,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9501443522194154
+       },
+       "converged": true,
+       "n_iter": 78,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9456062793215446
+       },
+       "converged": true,
+       "n_iter": 97,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.942286178274991
+       },
+       "converged": true,
+       "n_iter": 137,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9527878022374594
+       },
+       "converged": true,
+       "n_iter": 30,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9548718874052688
+       },
+       "converged": true,
+       "n_iter": 56,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9537170696499458
+       },
+       "converged": true,
+       "n_iter": 70,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9511909058101768
+       },
+       "converged": true,
+       "n_iter": 105,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9491519307109346
+       },
+       "converged": true,
+       "n_iter": 122,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1315,
+      "train_melanoma": 188,
+      "val": 666,
+      "val_melanoma": 326,
+      "training_ids_sha256": "19792bddbe47604da2b3309a5d14598cccc04d1b3b9975fcc2194ca94d4a06bf"
+     },
+     "N0": {
+      "train": 1315,
+      "train_melanoma": 188,
+      "val": 666,
+      "val_melanoma": 326,
+      "training_ids_sha256": "19792bddbe47604da2b3309a5d14598cccc04d1b3b9975fcc2194ca94d4a06bf"
+     }
+    },
+    "seconds": 15
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 0,
+    "position": "outside",
+    "choices": {
+     "M0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.8768442110527631,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "52e028278f6d7ee971a858e2f2fbe50a0a0c53e1dddd74ee66df0bae9421b526"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9254188547136785,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "a2d3ce9a97bad01eed3f48fe07612aa578b07b9064cf12a680ec5b91b6662161"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.8708427106776694
+       },
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.8764066016504126
+       },
+       "converged": true,
+       "n_iter": 62,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.8768442110527631
+       },
+       "converged": true,
+       "n_iter": 89,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.8748437109277319
+       },
+       "converged": true,
+       "n_iter": 146,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.87128032008002
+       },
+       "converged": true,
+       "n_iter": 182,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9231682920730182
+       },
+       "converged": true,
+       "n_iter": 32,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9254188547136785
+       },
+       "converged": true,
+       "n_iter": 54,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.918417104276069
+       },
+       "converged": true,
+       "n_iter": 78,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9114153538384596
+       },
+       "converged": true,
+       "n_iter": 116,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9056639159789948
+       },
+       "converged": true,
+       "n_iter": 153,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1315,
+      "train_melanoma": 188,
+      "val": 415,
+      "val_melanoma": 43,
+      "training_ids_sha256": "3d18478ee3aad87c1f4db06efe704198dac3006bac8eecb95ae0f640fdad72bd"
+     },
+     "N0": {
+      "train": 1315,
+      "train_melanoma": 188,
+      "val": 415,
+      "val_melanoma": 43,
+      "training_ids_sha256": "3d18478ee3aad87c1f4db06efe704198dac3006bac8eecb95ae0f640fdad72bd"
+     }
+    },
+    "seconds": 13
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 1,
+    "position": "inside",
+    "choices": {
+     "M0": {
+      "C": 0.3,
+      "lambda": 0.0,
+      "val_auroc": 0.9506162236440933,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "b9c2ab41f5c78610d42b5d833565ce4697bc08d4ca6aebcd36c119c396bef0e0"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.958036672821746,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "00e76d9c84fea7f7568fa37edc39d05f2a697352f9253c34dd61fb56603a29dc"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9506162236440933
+       },
+       "converged": true,
+       "n_iter": 27,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9497659638424872
+       },
+       "converged": true,
+       "n_iter": 47,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9446042856529395
+       },
+       "converged": true,
+       "n_iter": 73,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9384892858676516
+       },
+       "converged": true,
+       "n_iter": 99,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9344612874135785
+       },
+       "converged": true,
+       "n_iter": 138,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9572121784686735
+       },
+       "converged": true,
+       "n_iter": 32,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.958036672821746
+       },
+       "converged": true,
+       "n_iter": 52,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9555460127968394
+       },
+       "converged": true,
+       "n_iter": 68,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9532185339459784
+       },
+       "converged": true,
+       "n_iter": 101,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9515094258599218
+       },
+       "converged": true,
+       "n_iter": 112,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1351,
+      "train_melanoma": 183,
+      "val": 684,
+      "val_melanoma": 319,
+      "training_ids_sha256": "e30953a94d6e7fe66390e6f96258fad3a563063c4479dbbe56d84206d1b219b1"
+     },
+     "N0": {
+      "train": 1351,
+      "train_melanoma": 183,
+      "val": 684,
+      "val_melanoma": 319,
+      "training_ids_sha256": "e30953a94d6e7fe66390e6f96258fad3a563063c4479dbbe56d84206d1b219b1"
+     }
+    },
+    "seconds": 13
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 1,
+    "position": "outside",
+    "choices": {
+     "M0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.8852025327435163,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "c5917d5f84f108c6e15082e1fae4dee74d5ea495b10415483a8dcbe5c3a1dc92"
+     },
+     "N0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.925405499175991,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "ea754697609ecaa2e6d18dc767f0c4460148e70323557e5409f97b36eadbdc4f"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.8781334027235667
+       },
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.8852025327435163
+       },
+       "converged": true,
+       "n_iter": 66,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.8834677769103999
+       },
+       "converged": true,
+       "n_iter": 96,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.8754445311822362
+       },
+       "converged": true,
+       "n_iter": 122,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.8697198369329517
+       },
+       "converged": true,
+       "n_iter": 192,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9208083962182322
+       },
+       "converged": true,
+       "n_iter": 36,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9244947523636049
+       },
+       "converged": true,
+       "n_iter": 57,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.925405499175991
+       },
+       "converged": true,
+       "n_iter": 85,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9240610634053257
+       },
+       "converged": true,
+       "n_iter": 119,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9219359875097579
+       },
+       "converged": true,
+       "n_iter": 149,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1351,
+      "train_melanoma": 183,
+      "val": 429,
+      "val_melanoma": 63,
+      "training_ids_sha256": "627185937da50cd91ca75ad0dd276f1dcce7098de4d1e5aceba16573c1b574c7"
+     },
+     "N0": {
+      "train": 1351,
+      "train_melanoma": 183,
+      "val": 429,
+      "val_melanoma": 63,
+      "training_ids_sha256": "627185937da50cd91ca75ad0dd276f1dcce7098de4d1e5aceba16573c1b574c7"
+     }
+    },
+    "seconds": 19
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 2,
+    "position": "inside",
+    "choices": {
+     "M0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9455631436790444,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "81ffa33a3ca6978e551b446df3612d510e42d3f4225b40e82b848906b6a3cdee"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9461560420738269,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "b19485e8254ffb98d047cf50e09e81b676bcb0ca1ec90a0e04103a90b1f33ee0"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9392315744014288
+       },
+       "converged": true,
+       "n_iter": 33,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9446920954200428
+       },
+       "converged": true,
+       "n_iter": 43,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9455631436790444
+       },
+       "converged": true,
+       "n_iter": 68,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9450141636838753
+       },
+       "converged": true,
+       "n_iter": 95,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9439601220931508
+       },
+       "converged": true,
+       "n_iter": 138,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9442382719573698
+       },
+       "converged": true,
+       "n_iter": 31,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9461560420738269
+       },
+       "converged": true,
+       "n_iter": 45,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.944765292752732
+       },
+       "converged": true,
+       "n_iter": 71,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9416324469136343
+       },
+       "converged": true,
+       "n_iter": 93,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9393633296002694
+       },
+       "converged": true,
+       "n_iter": 107,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1319,
+      "train_melanoma": 173,
+      "val": 742,
+      "val_melanoma": 339,
+      "training_ids_sha256": "aa60ee3fd5d4f13e1c30f1b5818b2deef7147e422a88e240156999487c27557a"
+     },
+     "N0": {
+      "train": 1319,
+      "train_melanoma": 173,
+      "val": 742,
+      "val_melanoma": 339,
+      "training_ids_sha256": "aa60ee3fd5d4f13e1c30f1b5818b2deef7147e422a88e240156999487c27557a"
+     }
+    },
+    "seconds": 17
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 2,
+    "position": "outside",
+    "choices": {
+     "M0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.8997623291740938,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "6069fada374f61c2311de78fe617a95d2a8daf45bb9c92ecabc30dea66202879"
+     },
+     "N0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9521687462863933,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "f2d629173da9d702d299e3e178b088a9e8b8be4c855e5a58595031acfe14a267"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.8992275698158051
+       },
+       "converged": true,
+       "n_iter": 41,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.8997623291740938
+       },
+       "converged": true,
+       "n_iter": 67,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.8922162804515745
+       },
+       "converged": true,
+       "n_iter": 92,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.8834818775995247
+       },
+       "converged": true,
+       "n_iter": 131,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.8765300059417706
+       },
+       "converged": true,
+       "n_iter": 186,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9454545454545455
+       },
+       "converged": true,
+       "n_iter": 31,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.950802139037433
+       },
+       "converged": true,
+       "n_iter": 54,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9521687462863933
+       },
+       "converged": true,
+       "n_iter": 82,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.94931669637552
+       },
+       "converged": true,
+       "n_iter": 112,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9472370766488413
+       },
+       "converged": true,
+       "n_iter": 143,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1319,
+      "train_melanoma": 173,
+      "val": 419,
+      "val_melanoma": 45,
+      "training_ids_sha256": "fa33ad0fcf59a4e38c68fce9998c75d1962907622de27cb319e56f9589bebb39"
+     },
+     "N0": {
+      "train": 1319,
+      "train_melanoma": 173,
+      "val": 419,
+      "val_melanoma": 45,
+      "training_ids_sha256": "fa33ad0fcf59a4e38c68fce9998c75d1962907622de27cb319e56f9589bebb39"
+     }
+    },
+    "seconds": 17
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 3,
+    "position": "inside",
+    "choices": {
+     "M0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9605828643713206,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "7228878ea6851f1e5386ae5c93d93d85b06684c41a5c7277ef437abb2b59a0d5"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9597557613402312,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "0ccfb1491178320d8e88b4c40343629620803a5dbd00e3309344098ac4b9c5c5"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9562365190314784
+       },
+       "converged": true,
+       "n_iter": 35,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9605828643713206
+       },
+       "converged": true,
+       "n_iter": 55,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9605261023985988
+       },
+       "converged": true,
+       "n_iter": 80,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9590989442273073
+       },
+       "converged": true,
+       "n_iter": 113,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9575744798170642
+       },
+       "converged": true,
+       "n_iter": 148,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9571852548612575
+       },
+       "converged": true,
+       "n_iter": 33,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9597557613402312
+       },
+       "converged": true,
+       "n_iter": 49,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9592854478519647
+       },
+       "converged": true,
+       "n_iter": 73,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9575501532573264
+       },
+       "converged": true,
+       "n_iter": 97,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9556040284782926
+       },
+       "converged": true,
+       "n_iter": 117,
+       "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1327,
+      "train_melanoma": 183,
+      "val": 707,
+      "val_melanoma": 313,
+      "training_ids_sha256": "68ceecda7997a6c2c44acd51ffd4db114b5e94e41da88de47a2c785d99a8d9cd"
+     },
+     "N0": {
+      "train": 1327,
+      "train_melanoma": 183,
+      "val": 707,
+      "val_melanoma": 313,
+      "training_ids_sha256": "68ceecda7997a6c2c44acd51ffd4db114b5e94e41da88de47a2c785d99a8d9cd"
+     }
+    },
+    "seconds": 16
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 3,
+    "position": "outside",
+    "choices": {
+     "M0": {
+      "C": 0.3,
+      "lambda": 0.0,
+      "val_auroc": 0.8861765674239217,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "7b21acbc1d86105843603fdeb0fb16d8f82960dd42b42dcfa29c44b73cf1e362"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9496731103899158,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "0f7389c504bd88b8a769e2a0c987af6b7e4b6226d07ee87bddda2b65741585c4"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.8861765674239217
+       },
+       "converged": true,
+       "n_iter": 43,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.8839189125629086
+       },
+       "converged": true,
+       "n_iter": 56,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.8798269131273223
+       },
+       "converged": true,
+       "n_iter": 91,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.8728658106391985
+       },
+       "converged": true,
+       "n_iter": 140,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.8684916043459856
+       },
+       "converged": true,
+       "n_iter": 183,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9444052490475519
+       },
+       "converged": true,
+       "n_iter": 37,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9496731103899158
+       },
+       "converged": true,
+       "n_iter": 56,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9478387658153427
+       },
+       "converged": true,
+       "n_iter": 81,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9456751799068718
+       },
+       "converged": true,
+       "n_iter": 115,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9428060768543342
+       },
+       "converged": true,
+       "n_iter": 140,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1327,
+      "train_melanoma": 183,
+      "val": 430,
+      "val_melanoma": 57,
+      "training_ids_sha256": "cfc7a6691d752006f8905df61f9c56024d1bc272e0ffe6f19813a4a13fdd264a"
+     },
+     "N0": {
+      "train": 1327,
+      "train_melanoma": 183,
+      "val": 430,
+      "val_melanoma": 57,
+      "training_ids_sha256": "cfc7a6691d752006f8905df61f9c56024d1bc272e0ffe6f19813a4a13fdd264a"
+     }
+    },
+    "seconds": 16
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 4,
+    "position": "inside",
+    "choices": {
+     "M0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.942025040827436,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "2f7099fb5f8a321281608e643f62b7055967a00281f5202fda62d84d0e37aedb"
+     },
+     "N0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9414353111957903,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "642e8badcfd3b0d53bfbd01deab51f5712dbfd75735f45bf107f146f3da2d16b"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9334664005322688
+       },
+       "converged": true,
+       "n_iter": 31,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.939673682937156
+       },
+       "converged": true,
+       "n_iter": 44,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.942025040827436
+       },
+       "converged": true,
+       "n_iter": 64,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.941473114377306
+       },
+       "converged": true,
+       "n_iter": 96,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9404146252948647
+       },
+       "converged": true,
+       "n_iter": 122,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9379574184963406
+       },
+       "converged": true,
+       "n_iter": 31,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.940769975201113
+       },
+       "converged": true,
+       "n_iter": 46,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9414353111957903
+       },
+       "converged": true,
+       "n_iter": 64,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9410421581080264
+       },
+       "converged": true,
+       "n_iter": 88,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9404524284763806
+       },
+       "converged": true,
+       "n_iter": 118,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1298,
+      "train_melanoma": 178,
+      "val": 730,
+      "val_melanoma": 334,
+      "training_ids_sha256": "d707ec6cc87a8c3c9d4a0e5efbfb24369d4de8ab211925578573bfd67ac41640"
+     },
+     "N0": {
+      "train": 1298,
+      "train_melanoma": 178,
+      "val": 730,
+      "val_melanoma": 334,
+      "training_ids_sha256": "d707ec6cc87a8c3c9d4a0e5efbfb24369d4de8ab211925578573bfd67ac41640"
+     }
+    },
+    "seconds": 15
+   },
+   {
+    "part": "hair",
+    "encoder": "DINO",
+    "fold": 4,
+    "position": "outside",
+    "choices": {
+     "M0": {
+      "C": 3.0,
+      "lambda": 0.0,
+      "val_auroc": 0.893839855279444,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "6bc9f5ab073f95b13d91d56c2bc15de90480b23b74ea6a27993f19c26067d475"
+     },
+     "N0": {
+      "C": 1.0,
+      "lambda": 0.0,
+      "val_auroc": 0.9141673807483576,
+      "n_tried": 5,
+      "n_failed_candidates": 0,
+      "guard_fired": false,
+      "failed": [],
+      "status": "ok",
+      "head_sha256": "327d5f6102817808f455787606cf3d316e859e1ac9f5021f4b36d270f84213b2"
+     }
+    },
+    "grid": {
+     "M0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.8861753784632962
+       },
+       "converged": true,
+       "n_iter": 40,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.8925545082357422
+       },
+       "converged": true,
+       "n_iter": 63,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.893839855279444
+       },
+       "converged": true,
+       "n_iter": 89,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.8900314195944016
+       },
+       "converged": true,
+       "n_iter": 144,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.8860325621251072
+       },
+       "converged": true,
+       "n_iter": 181,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     },
+     "N0": {
+      "0.0|0.3": {
+       "val": {
+        "clean": 0.9094068361420546
+       },
+       "converged": true,
+       "n_iter": 36,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|1.0": {
+       "val": {
+        "clean": 0.9141673807483576
+       },
+       "converged": true,
+       "n_iter": 52,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|3.0": {
+       "val": {
+        "clean": 0.9141197753022946
+       },
+       "converged": true,
+       "n_iter": 84,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|10.0": {
+       "val": {
+        "clean": 0.9137389317337904
+       },
+       "converged": true,
+       "n_iter": 117,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      },
+      "0.0|30.0": {
+       "val": {
+        "clean": 0.9130724554889079
+       },
+       "converged": true,
+       "n_iter": 149,
+       "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+       "material_failure": null
+      }
+     }
+    },
+    "sizes": {
+     "M0": {
+      "train": 1298,
+      "train_melanoma": 178,
+      "val": 443,
+      "val_melanoma": 54,
+      "training_ids_sha256": "8e3e9f66e3a99cd9f34974dd5c142eeff2a9557015ed2ed8300d8eaed7215353"
+     },
+     "N0": {
+      "train": 1298,
+      "train_melanoma": 178,
+      "val": 443,
+      "val_melanoma": 54,
+      "training_ids_sha256": "8e3e9f66e3a99cd9f34974dd5c142eeff2a9557015ed2ed8300d8eaed7215353"
+     }
+    },
+    "seconds": 9
+   }
+  ]
+ }
+}
