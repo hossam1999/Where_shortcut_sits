@@ -40,7 +40,7 @@ R0 is the PanDerm-L linear probe; WZ uses the whole image and the lesion crop, u
 
 | Paired difference in accuracy | Lesion-disjoint | Released split |
 |---|---|---|
-| T4-9-Z − R0 | 0.028 [0.014, 0.041] | 0.089 [0.065, 0.112] |
+| T4-9-Z − R0 | 0.028 [0.015, 0.041] | 0.089 [0.065, 0.112] |
 | WZ − R0 | 0.030 [0.016, 0.045] | 0.081 [0.059, 0.104] |
 | T4-9-Z − WZ | −0.003 [−0.010, 0.005] | 0.007 [−0.004, 0.018] |
 
