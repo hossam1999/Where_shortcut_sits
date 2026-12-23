@@ -1,0 +1,24 @@
+{
+ "encoder": "DermLIP PanDerm-B",
+ "weights": "redlessone/DermLIP_PanDerm-base-w-PubMed-256",
+ "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
+ "sha256": {
+  "open_clip_config.json": "b30d5e277eb2f7e7a6105a801a6282a8a51d3200e67c294707fb304d0d6138bf",
+  "open_clip_model.safetensors": "c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf"
+ },
+ "loader": "SiyuanYan1/Derm1M",
+ "loader_commit": "92d8fa9d9775aaf65bf3150c998d32daf4f1d32f",
+ "HIBA_images": 1219,
+ "HIBA_masked_input_equal_clean_vs_disc_outside": 1217,
+ "largest_feature_difference_there": 0.0,
+ "HIBA_features_changed_by_the_disc_inside": 1217,
+ "hair_images": 12687,
+ "hair_images_changed_by_the_mask": 12646,
+ "features_sha256": {
+  "feats/HIBA_clean_dl_masked.npy": "a27b07f2e249851bc21f79b3ea57429326b5f4fbab058186a0ac109e873e6030",
+  "feats/HIBA_inside_dl_masked.npy": "54d4b0bb37ad0a3f52efabf4291dcd6faaca075223b5e3edcaa431b5c91e3481",
+  "feats/HIBA_outside_dl_masked.npy": "d52026041ea9e1a03514952dd98c47111c28355750bd89f39c594011da677215",
+  "pd/hair_clean_DL.npz": "d2803b70d203940f0a831a2e63327c66e0e25755abd9c3ad9709fca9321ea513",
+  "pd/hair_masked_DL.npz": "6d7fc1d3c1cbdeb0c9b07472f189f0b9da5c4c7799b0f151b4a285dca0143720"
+ }
+}
