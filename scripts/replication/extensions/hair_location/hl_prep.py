@@ -7,7 +7,7 @@
     python hl_prep.py check      hashes"""
 import os, sys
 STAGE = sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else ""
-if STAGE in ("table", "design", "place", "check"): os.environ["CUDA_VISIBLE_DEVICES"] = ""; os.environ["OMP_NUM_THREADS"] = "1"
+if STAGE in ("table", "design", "place"): os.environ["CUDA_VISIBLE_DEVICES"] = ""; os.environ["OMP_NUM_THREADS"] = "1"
 import io, json, struct, time, types, urllib.request, zipfile, zlib
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -131,8 +131,11 @@ def feats():
 
 def check():
     d = pd.read_csv(H.PRIV / "place.csv", dtype={"image": str}); st = H.Store.load(("clean", "masked") + lc.POS, set(d.image)); assert set(st.pos["clean"]) == set(d.image) == set(st.pos["masked"]); f = set(d.image[d.trainval & d.feasible]); assert all(f <= set(st.pos[v]) for v in lc.POS)
-    a, b = (np.stack(st.w(v, d.image[:500])) for v in ("clean", "masked")); full = d.image[:500].map(dict(zip(d.image, d.sha_clean == d.sha_masked))).to_numpy(); assert (np.abs(a - b).max((0, 2))[~full] > 0).all(), "a masked feature equals the whole-image feature"
-    save("prep_feats.json", {"images": len(d), "files": {str(p): {"images": int(len(np.load(p)["keys"])), "sha256": lc.sha_file(p)} for v in H.FEATS for p in H.FEATS[v]}, "design_sha256": lc.sha_file(H.PRIV / "design.csv"), "cohort_sha256": lc.sha_file(H.PRIV / "cohort.csv"), "place_sha256": lc.sha_file(H.PRIV / "place.csv"), "masks_sha256": lc.sha_file(H.PRIV / "masks224.npy")}); print("CHECK_DONE")
+    c, q = (st.F[v][1][[st.pos[v][i] for i in d.image]].astype(np.float32) for v in ("clean", "masked")); same = np.abs(c - q).max((1, 2)) == 0          # equal features are right only where the encoder's own input (its centre crop) is equal
+    Q._gpu(); import armv3; from PIL import Image; lc.check_modules("armv3"); tf = armv3._encoder()[1]; k = pd.read_csv(H.PRIV / "cohort.csv", dtype={"image": str}); row = dict(zip(k.image, k.row)); M = np.load(H.PRIV / "masks224.npy")
+    def equal(i): a = read(i); return bool((tf(Image.fromarray(a)) == tf(Image.fromarray(armv3.mask_image(a, M[row[i]])))).all())
+    other = np.random.default_rng(0).choice(d.image[~same], 300, replace=False); assert all(equal(i) for i in d.image[same]) and not any(equal(i) for i in other), "masked features do not follow from the masked images"
+    save("prep_feats.json", {"images": len(d), "masked_equals_whole_after_the_encoder_crop": int(same.sum()), "files": {str(p): {"images": int(len(np.load(p)["keys"])), "sha256": lc.sha_file(p)} for v in H.FEATS for p in H.FEATS[v]}, "design_sha256": lc.sha_file(H.PRIV / "design.csv"), "cohort_sha256": lc.sha_file(H.PRIV / "cohort.csv"), "place_sha256": lc.sha_file(H.PRIV / "place.csv"), "masks_sha256": lc.sha_file(H.PRIV / "masks224.npy")}); print("CHECK_DONE")
 
 
 if __name__ == "__main__": {"table": table, "masks": masks, "design": design, "place": place, "feats": feats, "check": check}[STAGE]()
