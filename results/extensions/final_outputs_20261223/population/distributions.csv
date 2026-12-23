@@ -1,0 +1,548 @@
+label,dataset,variable,category,column,images,share
+*,A74/A76 HIBA,diagnosis,Nevus,all,514,0.4217
+*,A74/A76 HIBA,diagnosis,Nevus,label 0,514,0.501
+*,A74/A76 HIBA,diagnosis,Basal cell carcinoma,all,226,0.1854
+*,A74/A76 HIBA,diagnosis,Basal cell carcinoma,label 0,226,0.2203
+*,A74/A76 HIBA,diagnosis,Melanoma (all subtypes),all,193,0.1583
+*,A74/A76 HIBA,diagnosis,Melanoma (all subtypes),label 1,193,1.0
+*,A74/A76 HIBA,diagnosis,Squamous cell carcinoma (all subtypes),all,109,0.0894
+*,A74/A76 HIBA,diagnosis,Squamous cell carcinoma (all subtypes),label 0,109,0.1062
+*,A74/A76 HIBA,diagnosis,Seborrheic keratosis,all,47,0.0386
+*,A74/A76 HIBA,diagnosis,Seborrheic keratosis,label 0,47,0.0458
+*,A74/A76 HIBA,diagnosis,Solar or actinic keratosis,all,45,0.0369
+*,A74/A76 HIBA,diagnosis,Solar or actinic keratosis,label 0,45,0.0439
+*,A74/A76 HIBA,diagnosis,Dermatofibroma,all,38,0.0312
+*,A74/A76 HIBA,diagnosis,Dermatofibroma,label 0,38,0.037
+*,A74/A76 HIBA,diagnosis,Benign soft tissue proliferations - Vascular,all,32,0.0263
+*,A74/A76 HIBA,diagnosis,Benign soft tissue proliferations - Vascular,label 0,32,0.0312
+*,A74/A76 HIBA,diagnosis,"other categories, pooled (each too small to show)",all,15,0.0123
+*,A74/A76 HIBA,diagnosis,"other categories, pooled (each too small to show)",label 0,15,0.0146
+*,A74/A76 HIBA,malignancy,Benign,all,646,0.5299
+*,A74/A76 HIBA,malignancy,Benign,label 0,646,0.6296
+*,A74/A76 HIBA,malignancy,Malignant,all,528,0.4331
+*,A74/A76 HIBA,malignancy,Malignant,label 1,193,1.0
+*,A74/A76 HIBA,malignancy,Malignant,label 0,335,0.3265
+*,A74/A76 HIBA,malignancy,Indeterminate,all,45,0.0369
+*,A74/A76 HIBA,malignancy,Indeterminate,label 0,45,0.0439
+*,A74/A76 HIBA,sex,female,all,641,0.5258
+*,A74/A76 HIBA,sex,female,label 1,99,0.513
+*,A74/A76 HIBA,sex,female,label 0,542,0.5283
+*,A74/A76 HIBA,sex,"other categories, pooled (each too small to show)",all,578,0.4742
+*,A74/A76 HIBA,sex,"other categories, pooled (each too small to show)",label 1,94,0.487
+*,A74/A76 HIBA,sex,"other categories, pooled (each too small to show)",label 0,484,0.4717
+*,A74/A76 HIBA,age,40-49,all,177,0.1452
+*,A74/A76 HIBA,age,40-49,label 1,19,0.0984
+*,A74/A76 HIBA,age,40-49,label 0,158,0.154
+*,A74/A76 HIBA,age,50-59,all,170,0.1395
+*,A74/A76 HIBA,age,50-59,label 1,11,0.057
+*,A74/A76 HIBA,age,50-59,label 0,159,0.155
+*,A74/A76 HIBA,age,60-69,all,177,0.1452
+*,A74/A76 HIBA,age,60-69,label 1,47,0.2435
+*,A74/A76 HIBA,age,60-69,label 0,130,0.1267
+*,A74/A76 HIBA,age,70-79,all,246,0.2018
+*,A74/A76 HIBA,age,70-79,label 1,47,0.2435
+*,A74/A76 HIBA,age,70-79,label 0,199,0.194
+*,A74/A76 HIBA,age,80 and over,all,224,0.1838
+*,A74/A76 HIBA,age,80 and over,label 1,55,0.285
+*,A74/A76 HIBA,age,80 and over,label 0,169,0.1647
+*,A74/A76 HIBA,age,"other categories, pooled (each too small to show)",all,225,0.1846
+*,A74/A76 HIBA,age,"other categories, pooled (each too small to show)",label 1,14,0.0725
+*,A74/A76 HIBA,age,"other categories, pooled (each too small to show)",label 0,211,0.2057
+*,A74/A76 HIBA,body site,Trunk,all,543,0.4454
+*,A74/A76 HIBA,body site,Trunk,label 1,80,0.4145
+*,A74/A76 HIBA,body site,Trunk,label 0,463,0.4513
+*,A74/A76 HIBA,body site,Head and neck,all,290,0.2379
+*,A74/A76 HIBA,body site,Head and neck,label 1,36,0.1865
+*,A74/A76 HIBA,body site,Head and neck,label 0,254,0.2476
+*,A74/A76 HIBA,body site,Lower extremity,all,227,0.1862
+*,A74/A76 HIBA,body site,Lower extremity,label 1,42,0.2176
+*,A74/A76 HIBA,body site,Lower extremity,label 0,185,0.1803
+*,A74/A76 HIBA,body site,Upper extremity,all,125,0.1025
+*,A74/A76 HIBA,body site,Upper extremity,label 1,24,0.1244
+*,A74/A76 HIBA,body site,Upper extremity,label 0,101,0.0984
+*,A74/A76 HIBA,body site,not given,all,34,0.0279
+*,A74/A76 HIBA,body site,not given,label 1,11,0.057
+*,A74/A76 HIBA,body site,not given,label 0,23,0.0224
+*,A74/A76 MSKCC,diagnosis,Nevus,all,2060,0.3021
+*,A74/A76 MSKCC,diagnosis,Nevus,label 0,2060,0.4648
+*,A74/A76 MSKCC,diagnosis,Melanoma (all subtypes),all,1199,0.1759
+*,A74/A76 MSKCC,diagnosis,Melanoma (all subtypes),label 1,1194,0.5004
+*,A74/A76 MSKCC,diagnosis,Melanoma (all subtypes),label 0,5,0.0011
+*,A74/A76 MSKCC,diagnosis,Basal cell carcinoma,all,999,0.1465
+*,A74/A76 MSKCC,diagnosis,Basal cell carcinoma,label 1,683,0.2863
+*,A74/A76 MSKCC,diagnosis,Basal cell carcinoma,label 0,316,0.0713
+*,A74/A76 MSKCC,diagnosis,Squamous cell carcinoma (all subtypes),all,508,0.0745
+*,A74/A76 MSKCC,diagnosis,Squamous cell carcinoma (all subtypes),label 1,456,0.1911
+*,A74/A76 MSKCC,diagnosis,Squamous cell carcinoma (all subtypes),label 0,52,0.0117
+*,A74/A76 MSKCC,diagnosis,Solar or actinic keratosis,all,351,0.0515
+*,A74/A76 MSKCC,diagnosis,Solar or actinic keratosis,label 0,351,0.0792
+*,A74/A76 MSKCC,diagnosis,Fibroepithelial polyp,all,284,0.0417
+*,A74/A76 MSKCC,diagnosis,Fibroepithelial polyp,label 0,284,0.0641
+*,A74/A76 MSKCC,diagnosis,Lichen planus like keratosis,all,234,0.0343
+*,A74/A76 MSKCC,diagnosis,Lichen planus like keratosis,label 0,234,0.0528
+*,A74/A76 MSKCC,diagnosis,Solar lentigo,all,138,0.0202
+*,A74/A76 MSKCC,diagnosis,Solar lentigo,label 0,138,0.0311
+*,A74/A76 MSKCC,diagnosis,Lentigo NOS,all,130,0.0191
+*,A74/A76 MSKCC,diagnosis,Lentigo NOS,label 0,130,0.0293
+*,A74/A76 MSKCC,diagnosis,Verruca,all,80,0.0117
+*,A74/A76 MSKCC,diagnosis,Verruca,label 0,80,0.0181
+*,A74/A76 MSKCC,diagnosis,Atypical melanocytic neoplasm,all,77,0.0113
+*,A74/A76 MSKCC,diagnosis,Atypical melanocytic neoplasm,label 0,77,0.0174
+*,A74/A76 MSKCC,diagnosis,Dermatofibroma,all,55,0.0081
+*,A74/A76 MSKCC,diagnosis,Dermatofibroma,label 0,55,0.0124
+*,A74/A76 MSKCC,diagnosis,Collision - Only benign proliferations,all,51,0.0075
+*,A74/A76 MSKCC,diagnosis,Collision - Only benign proliferations,label 0,51,0.0115
+*,A74/A76 MSKCC,diagnosis,Collision - At least one malignant proliferation,all,50,0.0073
+*,A74/A76 MSKCC,diagnosis,Collision - At least one malignant proliferation,label 1,42,0.0176
+*,A74/A76 MSKCC,diagnosis,Collision - At least one malignant proliferation,label 0,8,0.0018
+*,A74/A76 MSKCC,diagnosis,Hemangioma,all,49,0.0072
+*,A74/A76 MSKCC,diagnosis,Hemangioma,label 0,49,0.0111
+*,A74/A76 MSKCC,diagnosis,Lentigo simplex,all,42,0.0062
+*,A74/A76 MSKCC,diagnosis,Lentigo simplex,label 0,42,0.0095
+*,A74/A76 MSKCC,diagnosis,Benign,all,32,0.0047
+*,A74/A76 MSKCC,diagnosis,Benign,label 0,32,0.0072
+*,A74/A76 MSKCC,diagnosis,Angiokeratoma,all,25,0.0037
+*,A74/A76 MSKCC,diagnosis,Angiokeratoma,label 0,25,0.0056
+*,A74/A76 MSKCC,diagnosis,Scar,all,19,0.0028
+*,A74/A76 MSKCC,diagnosis,Scar,label 0,19,0.0043
+*,A74/A76 MSKCC,diagnosis,Neurofibroma,all,14,0.0021
+*,A74/A76 MSKCC,diagnosis,Neurofibroma,label 0,14,0.0032
+*,A74/A76 MSKCC,diagnosis,Hemorrhage,all,9,0.0013
+*,A74/A76 MSKCC,diagnosis,Hemorrhage,label 0,9,0.002
+*,A74/A76 MSKCC,diagnosis,Ink-spot lentigo,all,7,0.001
+*,A74/A76 MSKCC,diagnosis,Ink-spot lentigo,label 0,7,0.0016
+*,A74/A76 MSKCC,diagnosis,Atypical intraepithelial melanocytic proliferation,all,7,0.001
+*,A74/A76 MSKCC,diagnosis,Atypical intraepithelial melanocytic proliferation,label 0,7,0.0016
+*,A74/A76 MSKCC,diagnosis,Epidermal nevus,all,5,0.0007
+*,A74/A76 MSKCC,diagnosis,Epidermal nevus,label 0,5,0.0011
+*,A74/A76 MSKCC,diagnosis,"other categories, pooled (each too small to show)",all,386,0.0566
+*,A74/A76 MSKCC,diagnosis,"other categories, pooled (each too small to show)",label 1,11,0.0046
+*,A74/A76 MSKCC,diagnosis,"other categories, pooled (each too small to show)",label 0,375,0.0846
+*,A74/A76 MSKCC,diagnosis,not given,all,7,0.001
+*,A74/A76 MSKCC,diagnosis,not given,label 0,7,0.0016
+*,A74/A76 MSKCC,malignancy,Benign,all,3612,0.5298
+*,A74/A76 MSKCC,malignancy,Benign,label 1,7,0.0029
+*,A74/A76 MSKCC,malignancy,Benign,label 0,3605,0.8134
+*,A74/A76 MSKCC,malignancy,Malignant,all,2760,0.4048
+*,A74/A76 MSKCC,malignancy,Malignant,label 1,2379,0.9971
+*,A74/A76 MSKCC,malignancy,Malignant,label 0,381,0.086
+*,A74/A76 MSKCC,malignancy,Indeterminate,all,439,0.0644
+*,A74/A76 MSKCC,malignancy,Indeterminate,label 0,439,0.0991
+*,A74/A76 MSKCC,malignancy,not given,all,7,0.001
+*,A74/A76 MSKCC,malignancy,not given,label 0,7,0.0016
+*,A74/A76 MSKCC,sex,male,all,3813,0.5593
+*,A74/A76 MSKCC,sex,male,label 1,1582,0.663
+*,A74/A76 MSKCC,sex,male,label 0,2231,0.5034
+*,A74/A76 MSKCC,sex,female,all,2904,0.4259
+*,A74/A76 MSKCC,sex,female,label 1,774,0.3244
+*,A74/A76 MSKCC,sex,female,label 0,2130,0.4806
+*,A74/A76 MSKCC,sex,not given,all,101,0.0148
+*,A74/A76 MSKCC,sex,not given,label 1,30,0.0126
+*,A74/A76 MSKCC,sex,not given,label 0,71,0.016
+*,A74/A76 MSKCC,age,under 20,all,84,0.0123
+*,A74/A76 MSKCC,age,under 20,label 1,5,0.0021
+*,A74/A76 MSKCC,age,under 20,label 0,79,0.0178
+*,A74/A76 MSKCC,age,20-29,all,314,0.0461
+*,A74/A76 MSKCC,age,20-29,label 1,22,0.0092
+*,A74/A76 MSKCC,age,20-29,label 0,292,0.0659
+*,A74/A76 MSKCC,age,30-39,all,567,0.0832
+*,A74/A76 MSKCC,age,30-39,label 1,84,0.0352
+*,A74/A76 MSKCC,age,30-39,label 0,483,0.109
+*,A74/A76 MSKCC,age,40-49,all,726,0.1065
+*,A74/A76 MSKCC,age,40-49,label 1,168,0.0704
+*,A74/A76 MSKCC,age,40-49,label 0,558,0.1259
+*,A74/A76 MSKCC,age,50-59,all,1154,0.1693
+*,A74/A76 MSKCC,age,50-59,label 1,356,0.1492
+*,A74/A76 MSKCC,age,50-59,label 0,798,0.1801
+*,A74/A76 MSKCC,age,60-69,all,1363,0.1999
+*,A74/A76 MSKCC,age,60-69,label 1,504,0.2112
+*,A74/A76 MSKCC,age,60-69,label 0,859,0.1938
+*,A74/A76 MSKCC,age,70-79,all,1295,0.1899
+*,A74/A76 MSKCC,age,70-79,label 1,602,0.2523
+*,A74/A76 MSKCC,age,70-79,label 0,693,0.1564
+*,A74/A76 MSKCC,age,80 and over,all,1180,0.1731
+*,A74/A76 MSKCC,age,80 and over,label 1,589,0.2469
+*,A74/A76 MSKCC,age,80 and over,label 0,591,0.1333
+*,A74/A76 MSKCC,age,not given,all,135,0.0198
+*,A74/A76 MSKCC,age,not given,label 1,56,0.0235
+*,A74/A76 MSKCC,age,not given,label 0,79,0.0178
+*,A74/A76 MSKCC,body site,Trunk,all,2505,0.3674
+*,A74/A76 MSKCC,body site,Trunk,label 1,668,0.28
+*,A74/A76 MSKCC,body site,Trunk,label 0,1837,0.4145
+*,A74/A76 MSKCC,body site,Lower extremity,all,1505,0.2207
+*,A74/A76 MSKCC,body site,Lower extremity,label 1,540,0.2263
+*,A74/A76 MSKCC,body site,Lower extremity,label 0,965,0.2177
+*,A74/A76 MSKCC,body site,Head and neck,all,1474,0.2162
+*,A74/A76 MSKCC,body site,Head and neck,label 1,659,0.2762
+*,A74/A76 MSKCC,body site,Head and neck,label 0,815,0.1839
+*,A74/A76 MSKCC,body site,Upper extremity,all,1279,0.1876
+*,A74/A76 MSKCC,body site,Upper extremity,label 1,509,0.2133
+*,A74/A76 MSKCC,body site,Upper extremity,label 0,770,0.1737
+*,A74/A76 MSKCC,body site,Anogenital region,all,7,0.001
+*,A74/A76 MSKCC,body site,Anogenital region,label 0,7,0.0016
+*,A74/A76 MSKCC,body site,not given,all,48,0.007
+*,A74/A76 MSKCC,body site,not given,label 1,10,0.0042
+*,A74/A76 MSKCC,body site,not given,label 0,38,0.0086
+*,A75 ISIC 2018 trap sets,diagnosis,Nevus,all,690,0.7077
+*,A75 ISIC 2018 trap sets,diagnosis,Nevus,label 0,690,0.8466
+*,A75 ISIC 2018 trap sets,diagnosis,Melanoma (all subtypes),all,160,0.1641
+*,A75 ISIC 2018 trap sets,diagnosis,Melanoma (all subtypes),label 1,160,1.0
+*,A75 ISIC 2018 trap sets,diagnosis,"other categories, pooled (each too small to show)",all,125,0.1282
+*,A75 ISIC 2018 trap sets,diagnosis,"other categories, pooled (each too small to show)",label 0,125,0.1534
+*,A75 ISIC 2018 trap sets,malignancy,Benign,all,815,0.8359
+*,A75 ISIC 2018 trap sets,malignancy,Benign,label 0,815,1.0
+*,A75 ISIC 2018 trap sets,malignancy,Malignant,all,160,0.1641
+*,A75 ISIC 2018 trap sets,malignancy,Malignant,label 1,160,1.0
+*,A75 ISIC 2018 trap sets,sex,female,all,473,0.4851
+*,A75 ISIC 2018 trap sets,sex,female,label 1,43,0.2687
+*,A75 ISIC 2018 trap sets,sex,female,label 0,430,0.5276
+*,A75 ISIC 2018 trap sets,sex,male,all,445,0.4564
+*,A75 ISIC 2018 trap sets,sex,male,label 1,83,0.5188
+*,A75 ISIC 2018 trap sets,sex,male,label 0,362,0.4442
+*,A75 ISIC 2018 trap sets,sex,not given,all,57,0.0585
+*,A75 ISIC 2018 trap sets,sex,not given,label 1,34,0.2125
+*,A75 ISIC 2018 trap sets,sex,not given,label 0,23,0.0282
+*,A75 ISIC 2018 trap sets,age,30-39,all,89,0.0913
+*,A75 ISIC 2018 trap sets,age,30-39,label 1,10,0.0625
+*,A75 ISIC 2018 trap sets,age,30-39,label 0,79,0.0969
+*,A75 ISIC 2018 trap sets,age,40-49,all,175,0.1795
+*,A75 ISIC 2018 trap sets,age,40-49,label 1,22,0.1375
+*,A75 ISIC 2018 trap sets,age,40-49,label 0,153,0.1877
+*,A75 ISIC 2018 trap sets,age,50-59,all,143,0.1467
+*,A75 ISIC 2018 trap sets,age,50-59,label 1,17,0.1062
+*,A75 ISIC 2018 trap sets,age,50-59,label 0,126,0.1546
+*,A75 ISIC 2018 trap sets,age,60-69,all,162,0.1662
+*,A75 ISIC 2018 trap sets,age,60-69,label 1,29,0.1812
+*,A75 ISIC 2018 trap sets,age,60-69,label 0,133,0.1632
+*,A75 ISIC 2018 trap sets,age,70-79,all,118,0.121
+*,A75 ISIC 2018 trap sets,age,70-79,label 1,25,0.1562
+*,A75 ISIC 2018 trap sets,age,70-79,label 0,93,0.1141
+*,A75 ISIC 2018 trap sets,age,80 and over,all,58,0.0595
+*,A75 ISIC 2018 trap sets,age,80 and over,label 1,14,0.0875
+*,A75 ISIC 2018 trap sets,age,80 and over,label 0,44,0.054
+*,A75 ISIC 2018 trap sets,age,"other categories, pooled (each too small to show)",all,168,0.1723
+*,A75 ISIC 2018 trap sets,age,"other categories, pooled (each too small to show)",label 1,6,0.0375
+*,A75 ISIC 2018 trap sets,age,"other categories, pooled (each too small to show)",label 0,162,0.1988
+*,A75 ISIC 2018 trap sets,age,not given,all,62,0.0636
+*,A75 ISIC 2018 trap sets,age,not given,label 1,37,0.2313
+*,A75 ISIC 2018 trap sets,age,not given,label 0,25,0.0307
+*,A75 ISIC 2018 trap sets,body site,Trunk,all,271,0.2779
+*,A75 ISIC 2018 trap sets,body site,Trunk,label 1,59,0.3688
+*,A75 ISIC 2018 trap sets,body site,Trunk,label 0,212,0.2601
+*,A75 ISIC 2018 trap sets,body site,Lower extremity,all,137,0.1405
+*,A75 ISIC 2018 trap sets,body site,Lower extremity,label 1,24,0.15
+*,A75 ISIC 2018 trap sets,body site,Lower extremity,label 0,113,0.1387
+*,A75 ISIC 2018 trap sets,body site,Upper extremity,all,124,0.1272
+*,A75 ISIC 2018 trap sets,body site,Upper extremity,label 1,42,0.2625
+*,A75 ISIC 2018 trap sets,body site,Upper extremity,label 0,82,0.1006
+*,A75 ISIC 2018 trap sets,body site,Head and neck,all,83,0.0851
+*,A75 ISIC 2018 trap sets,body site,Head and neck,label 1,19,0.1187
+*,A75 ISIC 2018 trap sets,body site,Head and neck,label 0,64,0.0785
+*,A75 ISIC 2018 trap sets,body site,not given,all,360,0.3692
+*,A75 ISIC 2018 trap sets,body site,not given,label 1,16,0.1
+*,A75 ISIC 2018 trap sets,body site,not given,label 0,344,0.4221
+*,A77 ISIC 2019 trap sets,diagnosis,Nevus,all,4720,0.5409
+*,A77 ISIC 2019 trap sets,diagnosis,Nevus,label 0,4720,0.6556
+*,A77 ISIC 2019 trap sets,diagnosis,Melanoma (all subtypes),all,1527,0.175
+*,A77 ISIC 2019 trap sets,diagnosis,Melanoma (all subtypes),label 1,1527,1.0
+*,A77 ISIC 2019 trap sets,diagnosis,Seborrheic keratosis,all,912,0.1045
+*,A77 ISIC 2019 trap sets,diagnosis,Seborrheic keratosis,label 0,912,0.1267
+*,A77 ISIC 2019 trap sets,diagnosis,Solar or actinic keratosis,all,606,0.0694
+*,A77 ISIC 2019 trap sets,diagnosis,Solar or actinic keratosis,label 0,606,0.0842
+*,A77 ISIC 2019 trap sets,diagnosis,Pigmented benign keratosis,all,540,0.0619
+*,A77 ISIC 2019 trap sets,diagnosis,Pigmented benign keratosis,label 0,540,0.075
+*,A77 ISIC 2019 trap sets,diagnosis,Solar lentigo,all,154,0.0176
+*,A77 ISIC 2019 trap sets,diagnosis,Solar lentigo,label 0,154,0.0214
+*,A77 ISIC 2019 trap sets,diagnosis,Dermatofibroma,all,137,0.0157
+*,A77 ISIC 2019 trap sets,diagnosis,Dermatofibroma,label 0,137,0.019
+*,A77 ISIC 2019 trap sets,diagnosis,"other categories, pooled (each too small to show)",all,130,0.0149
+*,A77 ISIC 2019 trap sets,diagnosis,"other categories, pooled (each too small to show)",label 0,130,0.0181
+*,A77 ISIC 2019 trap sets,malignancy,Benign,all,6593,0.7556
+*,A77 ISIC 2019 trap sets,malignancy,Benign,label 0,6593,0.9158
+*,A77 ISIC 2019 trap sets,malignancy,Malignant,all,1527,0.175
+*,A77 ISIC 2019 trap sets,malignancy,Malignant,label 1,1527,1.0
+*,A77 ISIC 2019 trap sets,malignancy,Indeterminate,all,606,0.0694
+*,A77 ISIC 2019 trap sets,malignancy,Indeterminate,label 0,606,0.0842
+*,A77 ISIC 2019 trap sets,sex,female,all,4384,0.5024
+*,A77 ISIC 2019 trap sets,sex,female,label 1,610,0.3995
+*,A77 ISIC 2019 trap sets,sex,female,label 0,3774,0.5242
+*,A77 ISIC 2019 trap sets,sex,male,all,4203,0.4817
+*,A77 ISIC 2019 trap sets,sex,male,label 1,880,0.5763
+*,A77 ISIC 2019 trap sets,sex,male,label 0,3323,0.4616
+*,A77 ISIC 2019 trap sets,sex,not given,all,139,0.0159
+*,A77 ISIC 2019 trap sets,sex,not given,label 1,37,0.0242
+*,A77 ISIC 2019 trap sets,sex,not given,label 0,102,0.0142
+*,A77 ISIC 2019 trap sets,age,20-29,all,409,0.0469
+*,A77 ISIC 2019 trap sets,age,20-29,label 1,34,0.0223
+*,A77 ISIC 2019 trap sets,age,20-29,label 0,375,0.0521
+*,A77 ISIC 2019 trap sets,age,30-39,all,988,0.1132
+*,A77 ISIC 2019 trap sets,age,30-39,label 1,116,0.076
+*,A77 ISIC 2019 trap sets,age,30-39,label 0,872,0.1211
+*,A77 ISIC 2019 trap sets,age,40-49,all,1625,0.1862
+*,A77 ISIC 2019 trap sets,age,40-49,label 1,272,0.1781
+*,A77 ISIC 2019 trap sets,age,40-49,label 0,1353,0.1879
+*,A77 ISIC 2019 trap sets,age,50-59,all,1590,0.1822
+*,A77 ISIC 2019 trap sets,age,50-59,label 1,312,0.2043
+*,A77 ISIC 2019 trap sets,age,50-59,label 0,1278,0.1775
+*,A77 ISIC 2019 trap sets,age,60-69,all,1422,0.163
+*,A77 ISIC 2019 trap sets,age,60-69,label 1,277,0.1814
+*,A77 ISIC 2019 trap sets,age,60-69,label 0,1145,0.159
+*,A77 ISIC 2019 trap sets,age,70-79,all,1332,0.1526
+*,A77 ISIC 2019 trap sets,age,70-79,label 1,272,0.1781
+*,A77 ISIC 2019 trap sets,age,70-79,label 0,1060,0.1472
+*,A77 ISIC 2019 trap sets,age,80 and over,all,799,0.0916
+*,A77 ISIC 2019 trap sets,age,80 and over,label 1,200,0.131
+*,A77 ISIC 2019 trap sets,age,80 and over,label 0,599,0.0832
+*,A77 ISIC 2019 trap sets,age,"other categories, pooled (each too small to show)",all,561,0.0643
+*,A77 ISIC 2019 trap sets,age,"other categories, pooled (each too small to show)",label 1,44,0.0288
+*,A77 ISIC 2019 trap sets,age,"other categories, pooled (each too small to show)",label 0,517,0.0718
+*,A77 ISIC 2019 trap sets,body site,Trunk,all,3449,0.3953
+*,A77 ISIC 2019 trap sets,body site,Trunk,label 1,633,0.4145
+*,A77 ISIC 2019 trap sets,body site,Trunk,label 0,2816,0.3912
+*,A77 ISIC 2019 trap sets,body site,Lower extremity,all,1687,0.1933
+*,A77 ISIC 2019 trap sets,body site,Lower extremity,label 1,284,0.186
+*,A77 ISIC 2019 trap sets,body site,Lower extremity,label 0,1403,0.1949
+*,A77 ISIC 2019 trap sets,body site,Head and neck,all,1668,0.1912
+*,A77 ISIC 2019 trap sets,body site,Head and neck,label 1,251,0.1644
+*,A77 ISIC 2019 trap sets,body site,Head and neck,label 0,1417,0.1968
+*,A77 ISIC 2019 trap sets,body site,"other categories, pooled (each too small to show)",all,953,0.1092
+*,A77 ISIC 2019 trap sets,body site,"other categories, pooled (each too small to show)",label 1,288,0.1886
+*,A77 ISIC 2019 trap sets,body site,"other categories, pooled (each too small to show)",label 0,665,0.0924
+*,A77 ISIC 2019 trap sets,body site,not given,all,969,0.111
+*,A77 ISIC 2019 trap sets,body site,not given,label 1,71,0.0465
+*,A77 ISIC 2019 trap sets,body site,not given,label 0,898,0.1247
+*,A79 main design,diagnosis,Nevus,all,6064,0.4815
+*,A79 main design,diagnosis,Nevus,label 0,6064,0.6022
+*,A79 main design,diagnosis,Nevus,hair free,2244,0.514
+*,A79 main design,diagnosis,Nevus,hair inside,2275,0.393
+*,A79 main design,diagnosis,Nevus,hair outside,1545,0.6335
+*,A79 main design,diagnosis,Melanoma (all subtypes),all,2524,0.2004
+*,A79 main design,diagnosis,Melanoma (all subtypes),label 1,2524,1.0
+*,A79 main design,diagnosis,Melanoma (all subtypes),hair free,817,0.1871
+*,A79 main design,diagnosis,Melanoma (all subtypes),hair inside,1471,0.2541
+*,A79 main design,diagnosis,Melanoma (all subtypes),hair outside,236,0.0968
+*,A79 main design,diagnosis,Basal cell carcinoma,all,1578,0.1253
+*,A79 main design,diagnosis,Basal cell carcinoma,label 0,1578,0.1567
+*,A79 main design,diagnosis,Basal cell carcinoma,hair free,476,0.109
+*,A79 main design,diagnosis,Basal cell carcinoma,hair inside,820,0.1416
+*,A79 main design,diagnosis,Basal cell carcinoma,hair outside,282,0.1156
+*,A79 main design,diagnosis,Seborrheic keratosis,all,837,0.0665
+*,A79 main design,diagnosis,Seborrheic keratosis,label 0,837,0.0831
+*,A79 main design,diagnosis,Seborrheic keratosis,hair free,468,0.1072
+*,A79 main design,diagnosis,Seborrheic keratosis,hair inside,281,0.0485
+*,A79 main design,diagnosis,Seborrheic keratosis,hair outside,88,0.0361
+*,A79 main design,diagnosis,Solar or actinic keratosis,all,468,0.0372
+*,A79 main design,diagnosis,Solar or actinic keratosis,label 0,468,0.0465
+*,A79 main design,diagnosis,Solar or actinic keratosis,hair free,99,0.0227
+*,A79 main design,diagnosis,Solar or actinic keratosis,hair inside,319,0.0551
+*,A79 main design,diagnosis,Solar or actinic keratosis,hair outside,50,0.0205
+*,A79 main design,diagnosis,Pigmented benign keratosis,all,465,0.0369
+*,A79 main design,diagnosis,Pigmented benign keratosis,label 0,465,0.0462
+*,A79 main design,diagnosis,Pigmented benign keratosis,hair free,120,0.0275
+*,A79 main design,diagnosis,Pigmented benign keratosis,hair inside,231,0.0399
+*,A79 main design,diagnosis,Pigmented benign keratosis,hair outside,114,0.0467
+*,A79 main design,diagnosis,Squamous cell carcinoma (all subtypes),all,295,0.0234
+*,A79 main design,diagnosis,Squamous cell carcinoma (all subtypes),label 0,295,0.0293
+*,A79 main design,diagnosis,Squamous cell carcinoma (all subtypes),hair free,80,0.0183
+*,A79 main design,diagnosis,Squamous cell carcinoma (all subtypes),hair inside,176,0.0304
+*,A79 main design,diagnosis,Squamous cell carcinoma (all subtypes),hair outside,39,0.016
+*,A79 main design,diagnosis,Solar lentigo,all,129,0.0102
+*,A79 main design,diagnosis,Solar lentigo,label 0,129,0.0128
+*,A79 main design,diagnosis,Solar lentigo,hair free,15,0.0034
+*,A79 main design,diagnosis,Solar lentigo,hair inside,107,0.0185
+*,A79 main design,diagnosis,Solar lentigo,hair outside,7,0.0029
+*,A79 main design,diagnosis,Benign soft tissue proliferations - Vascular,all,122,0.0097
+*,A79 main design,diagnosis,Benign soft tissue proliferations - Vascular,label 0,122,0.0121
+*,A79 main design,diagnosis,Benign soft tissue proliferations - Vascular,hair free,30,0.0069
+*,A79 main design,diagnosis,Benign soft tissue proliferations - Vascular,hair inside,41,0.0071
+*,A79 main design,diagnosis,Benign soft tissue proliferations - Vascular,hair outside,51,0.0209
+*,A79 main design,diagnosis,"other categories, pooled (each too small to show)",all,112,0.0089
+*,A79 main design,diagnosis,"other categories, pooled (each too small to show)",label 0,112,0.0111
+*,A79 main design,diagnosis,"other categories, pooled (each too small to show)",hair free,17,0.0039
+*,A79 main design,diagnosis,"other categories, pooled (each too small to show)",hair inside,68,0.0117
+*,A79 main design,diagnosis,"other categories, pooled (each too small to show)",hair outside,27,0.0111
+*,A79 main design,malignancy,Benign,all,7728,0.6136
+*,A79 main design,malignancy,Benign,label 0,7728,0.7674
+*,A79 main design,malignancy,Benign,hair free,2894,0.6628
+*,A79 main design,malignancy,Benign,hair inside,3003,0.5187
+*,A79 main design,malignancy,Benign,hair outside,1831,0.7507
+*,A79 main design,malignancy,Malignant,all,4397,0.3491
+*,A79 main design,malignancy,Malignant,label 1,2524,1.0
+*,A79 main design,malignancy,Malignant,label 0,1873,0.186
+*,A79 main design,malignancy,Malignant,hair free,1373,0.3145
+*,A79 main design,malignancy,Malignant,hair inside,2467,0.4262
+*,A79 main design,malignancy,Malignant,hair outside,557,0.2284
+*,A79 main design,malignancy,Indeterminate,all,469,0.0372
+*,A79 main design,malignancy,Indeterminate,label 0,469,0.0466
+*,A79 main design,malignancy,Indeterminate,hair free,99,0.0227
+*,A79 main design,malignancy,Indeterminate,hair inside,319,0.0551
+*,A79 main design,malignancy,Indeterminate,hair outside,51,0.0209
+*,A79 main design,sex,male,all,6393,0.5076
+*,A79 main design,sex,male,label 1,1359,0.5384
+*,A79 main design,sex,male,label 0,5034,0.4999
+*,A79 main design,sex,male,hair free,1927,0.4414
+*,A79 main design,sex,male,hair inside,3159,0.5457
+*,A79 main design,sex,male,hair outside,1307,0.5359
+*,A79 main design,sex,female,all,5929,0.4708
+*,A79 main design,sex,female,label 1,1103,0.437
+*,A79 main design,sex,female,label 0,4826,0.4792
+*,A79 main design,sex,female,hair free,2229,0.5105
+*,A79 main design,sex,female,hair inside,2592,0.4477
+*,A79 main design,sex,female,hair outside,1108,0.4543
+*,A79 main design,sex,not given,all,272,0.0216
+*,A79 main design,sex,not given,label 1,62,0.0246
+*,A79 main design,sex,not given,label 0,210,0.0209
+*,A79 main design,sex,not given,hair free,210,0.0481
+*,A79 main design,sex,not given,hair inside,38,0.0066
+*,A79 main design,sex,not given,hair outside,24,0.0098
+*,A79 main design,age,20-29,all,516,0.041
+*,A79 main design,age,20-29,label 1,31,0.0123
+*,A79 main design,age,20-29,label 0,485,0.0482
+*,A79 main design,age,20-29,hair free,153,0.035
+*,A79 main design,age,20-29,hair inside,216,0.0373
+*,A79 main design,age,20-29,hair outside,147,0.0603
+*,A79 main design,age,30-39,all,1321,0.1049
+*,A79 main design,age,30-39,label 1,151,0.0598
+*,A79 main design,age,30-39,label 0,1170,0.1162
+*,A79 main design,age,30-39,hair free,353,0.0809
+*,A79 main design,age,30-39,hair inside,641,0.1107
+*,A79 main design,age,30-39,hair outside,327,0.1341
+*,A79 main design,age,40-49,all,2221,0.1764
+*,A79 main design,age,40-49,label 1,322,0.1276
+*,A79 main design,age,40-49,label 0,1899,0.1886
+*,A79 main design,age,40-49,hair free,582,0.1333
+*,A79 main design,age,40-49,hair inside,1109,0.1916
+*,A79 main design,age,40-49,hair outside,530,0.2173
+*,A79 main design,age,50-59,all,2169,0.1722
+*,A79 main design,age,50-59,label 1,461,0.1826
+*,A79 main design,age,50-59,label 0,1708,0.1696
+*,A79 main design,age,50-59,hair free,714,0.1635
+*,A79 main design,age,50-59,hair inside,1009,0.1743
+*,A79 main design,age,50-59,hair outside,446,0.1829
+*,A79 main design,age,60-69,all,2117,0.1681
+*,A79 main design,age,60-69,label 1,506,0.2005
+*,A79 main design,age,60-69,label 0,1611,0.16
+*,A79 main design,age,60-69,hair free,767,0.1757
+*,A79 main design,age,60-69,hair inside,986,0.1703
+*,A79 main design,age,60-69,hair outside,364,0.1492
+*,A79 main design,age,70-79,all,1996,0.1585
+*,A79 main design,age,70-79,label 1,526,0.2084
+*,A79 main design,age,70-79,label 0,1470,0.146
+*,A79 main design,age,70-79,hair free,739,0.1693
+*,A79 main design,age,70-79,hair inside,931,0.1608
+*,A79 main design,age,70-79,hair outside,326,0.1337
+*,A79 main design,age,80 and over,all,1530,0.1215
+*,A79 main design,age,80 and over,label 1,457,0.1811
+*,A79 main design,age,80 and over,label 0,1073,0.1066
+*,A79 main design,age,80 and over,hair free,569,0.1303
+*,A79 main design,age,80 and over,hair inside,765,0.1321
+*,A79 main design,age,80 and over,hair outside,196,0.0804
+*,A79 main design,age,"other categories, pooled (each too small to show)",all,724,0.0575
+*,A79 main design,age,"other categories, pooled (each too small to show)",label 1,70,0.0277
+*,A79 main design,age,"other categories, pooled (each too small to show)",label 0,654,0.0649
+*,A79 main design,age,"other categories, pooled (each too small to show)",hair free,489,0.112
+*,A79 main design,age,"other categories, pooled (each too small to show)",hair inside,132,0.0228
+*,A79 main design,age,"other categories, pooled (each too small to show)",hair outside,103,0.0422
+*,A79 main design,body site,Trunk,all,5202,0.4131
+*,A79 main design,body site,Trunk,label 1,999,0.3958
+*,A79 main design,body site,Trunk,label 0,4203,0.4174
+*,A79 main design,body site,Trunk,hair free,1413,0.3236
+*,A79 main design,body site,Trunk,hair inside,2711,0.4683
+*,A79 main design,body site,Trunk,hair outside,1078,0.442
+*,A79 main design,body site,Lower extremity,all,2445,0.1941
+*,A79 main design,body site,Lower extremity,label 1,433,0.1716
+*,A79 main design,body site,Lower extremity,label 0,2012,0.1998
+*,A79 main design,body site,Lower extremity,hair free,1062,0.2432
+*,A79 main design,body site,Lower extremity,hair inside,813,0.1404
+*,A79 main design,body site,Lower extremity,hair outside,570,0.2337
+*,A79 main design,body site,Head and neck,all,2392,0.1899
+*,A79 main design,body site,Head and neck,label 1,542,0.2147
+*,A79 main design,body site,Head and neck,label 0,1850,0.1837
+*,A79 main design,body site,Head and neck,hair free,535,0.1225
+*,A79 main design,body site,Head and neck,hair inside,1435,0.2479
+*,A79 main design,body site,Head and neck,hair outside,422,0.173
+*,A79 main design,body site,Upper extremity,all,1369,0.1087
+*,A79 main design,body site,Upper extremity,label 1,369,0.1462
+*,A79 main design,body site,Upper extremity,label 0,1000,0.0993
+*,A79 main design,body site,Upper extremity,hair free,468,0.1072
+*,A79 main design,body site,Upper extremity,hair inside,609,0.1052
+*,A79 main design,body site,Upper extremity,hair outside,292,0.1197
+*,A79 main design,body site,"other categories, pooled (each too small to show)",all,1186,0.0942
+*,A79 main design,body site,"other categories, pooled (each too small to show)",label 1,181,0.0717
+*,A79 main design,body site,"other categories, pooled (each too small to show)",label 0,1005,0.0998
+*,A79 main design,body site,"other categories, pooled (each too small to show)",hair free,888,0.2034
+*,A79 main design,body site,"other categories, pooled (each too small to show)",hair inside,221,0.0382
+*,A79 main design,body site,"other categories, pooled (each too small to show)",hair outside,77,0.0316
+*,BCN20000 (nine diagnoses),diagnosis,nevus,all,4206,0.3388
+*,BCN20000 (nine diagnoses),diagnosis,nevus,label 0,4206,0.4401
+*,BCN20000 (nine diagnoses),diagnosis,melanoma,all,2857,0.2302
+*,BCN20000 (nine diagnoses),diagnosis,melanoma,label 1,2857,1.0
+*,BCN20000 (nine diagnoses),diagnosis,basal cell carcinoma,all,2809,0.2263
+*,BCN20000 (nine diagnoses),diagnosis,basal cell carcinoma,label 0,2809,0.294
+*,BCN20000 (nine diagnoses),diagnosis,seborrheic keratosis,all,929,0.0748
+*,BCN20000 (nine diagnoses),diagnosis,seborrheic keratosis,label 0,929,0.0972
+*,BCN20000 (nine diagnoses),diagnosis,actinic keratosis,all,737,0.0594
+*,BCN20000 (nine diagnoses),diagnosis,actinic keratosis,label 0,737,0.0771
+*,BCN20000 (nine diagnoses),diagnosis,squamous cell carcinoma,all,431,0.0347
+*,BCN20000 (nine diagnoses),diagnosis,squamous cell carcinoma,label 0,431,0.0451
+*,BCN20000 (nine diagnoses),diagnosis,solar lentigo,all,209,0.0168
+*,BCN20000 (nine diagnoses),diagnosis,solar lentigo,label 0,209,0.0219
+*,BCN20000 (nine diagnoses),diagnosis,dermatofibroma,all,124,0.01
+*,BCN20000 (nine diagnoses),diagnosis,dermatofibroma,label 0,124,0.013
+*,BCN20000 (nine diagnoses),diagnosis,vascular lesion,all,111,0.0089
+*,BCN20000 (nine diagnoses),diagnosis,vascular lesion,label 0,111,0.0116
+*,BCN20000 (nine diagnoses),malignancy,Malignant,all,6097,0.4912
+*,BCN20000 (nine diagnoses),malignancy,Malignant,label 1,2857,1.0
+*,BCN20000 (nine diagnoses),malignancy,Malignant,label 0,3240,0.3391
+*,BCN20000 (nine diagnoses),malignancy,Benign,all,5579,0.4494
+*,BCN20000 (nine diagnoses),malignancy,Benign,label 0,5579,0.5838
+*,BCN20000 (nine diagnoses),malignancy,Indeterminate,all,737,0.0594
+*,BCN20000 (nine diagnoses),malignancy,Indeterminate,label 0,737,0.0771
+*,BCN20000 (nine diagnoses),sex,male,all,6499,0.5236
+*,BCN20000 (nine diagnoses),sex,male,label 1,1465,0.5128
+*,BCN20000 (nine diagnoses),sex,male,label 0,5034,0.5268
+*,BCN20000 (nine diagnoses),sex,female,all,5840,0.4705
+*,BCN20000 (nine diagnoses),sex,female,label 1,1379,0.4827
+*,BCN20000 (nine diagnoses),sex,female,label 0,4461,0.4668
+*,BCN20000 (nine diagnoses),sex,not given,all,74,0.006
+*,BCN20000 (nine diagnoses),sex,not given,label 1,13,0.0046
+*,BCN20000 (nine diagnoses),sex,not given,label 0,61,0.0064
+*,BCN20000 (nine diagnoses),age,20-29,all,456,0.0367
+*,BCN20000 (nine diagnoses),age,20-29,label 1,29,0.0102
+*,BCN20000 (nine diagnoses),age,20-29,label 0,427,0.0447
+*,BCN20000 (nine diagnoses),age,30-39,all,1307,0.1053
+*,BCN20000 (nine diagnoses),age,30-39,label 1,187,0.0655
+*,BCN20000 (nine diagnoses),age,30-39,label 0,1120,0.1172
+*,BCN20000 (nine diagnoses),age,40-49,all,2124,0.1711
+*,BCN20000 (nine diagnoses),age,40-49,label 1,466,0.1631
+*,BCN20000 (nine diagnoses),age,40-49,label 0,1658,0.1735
+*,BCN20000 (nine diagnoses),age,50-59,all,2055,0.1656
+*,BCN20000 (nine diagnoses),age,50-59,label 1,544,0.1904
+*,BCN20000 (nine diagnoses),age,50-59,label 0,1511,0.1581
+*,BCN20000 (nine diagnoses),age,60-69,all,2121,0.1709
+*,BCN20000 (nine diagnoses),age,60-69,label 1,533,0.1866
+*,BCN20000 (nine diagnoses),age,60-69,label 0,1588,0.1662
+*,BCN20000 (nine diagnoses),age,70-79,all,2183,0.1759
+*,BCN20000 (nine diagnoses),age,70-79,label 1,574,0.2009
+*,BCN20000 (nine diagnoses),age,70-79,label 0,1609,0.1684
+*,BCN20000 (nine diagnoses),age,80 and over,all,1889,0.1522
+*,BCN20000 (nine diagnoses),age,80 and over,label 1,508,0.1778
+*,BCN20000 (nine diagnoses),age,80 and over,label 0,1381,0.1445
+*,BCN20000 (nine diagnoses),age,"other categories, pooled (each too small to show)",all,278,0.0224
+*,BCN20000 (nine diagnoses),age,"other categories, pooled (each too small to show)",label 1,16,0.0056
+*,BCN20000 (nine diagnoses),age,"other categories, pooled (each too small to show)",label 0,262,0.0274
+*,BCN20000 (nine diagnoses),body site,Trunk,all,5086,0.4097
+*,BCN20000 (nine diagnoses),body site,Trunk,label 1,1127,0.3945
+*,BCN20000 (nine diagnoses),body site,Trunk,label 0,3959,0.4143
+*,BCN20000 (nine diagnoses),body site,Head and neck,all,3223,0.2596
+*,BCN20000 (nine diagnoses),body site,Head and neck,label 1,635,0.2223
+*,BCN20000 (nine diagnoses),body site,Head and neck,label 0,2588,0.2708
+*,BCN20000 (nine diagnoses),body site,Lower extremity,all,2173,0.1751
+*,BCN20000 (nine diagnoses),body site,Lower extremity,label 1,489,0.1712
+*,BCN20000 (nine diagnoses),body site,Lower extremity,label 0,1684,0.1762
+*,BCN20000 (nine diagnoses),body site,Upper extremity,all,1319,0.1063
+*,BCN20000 (nine diagnoses),body site,Upper extremity,label 1,380,0.133
+*,BCN20000 (nine diagnoses),body site,Upper extremity,label 0,939,0.0983
+*,BCN20000 (nine diagnoses),body site,not given,all,612,0.0493
+*,BCN20000 (nine diagnoses),body site,not given,label 1,226,0.0791
+*,BCN20000 (nine diagnoses),body site,not given,label 0,386,0.0404

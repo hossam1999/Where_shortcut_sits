@@ -1,0 +1,122 @@
+{
+ "script": "scripts/replication/extensions/final_outputs/fo_val.py",
+ "code_commit": "051361ebc91a637102bd5223ad8ee7f5a6edbcd6",
+ "files": {
+  "validation/A74_HIBA.csv.gz": {
+   "rows": 7314,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "e23cb334ec826f746acb7e774ed4b79a97cf6bd0fce119c3f82cba3a8a44463a",
+   "bytes": 95615
+  },
+  "validation/A74_MSKCC.csv.gz": {
+   "rows": 40908,
+   "images": 6818,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "b1a563b1d122c713a87733bd61a4041e77b1583325d6859cc411ec6765a0aec1",
+   "bytes": 644857
+  },
+  "validation/A76_HIBA.csv.gz": {
+   "rows": 7314,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "0675e9a66d86270e3e798f090adf3382be63bd0bee3a24ca0f96909bc86bdead",
+   "bytes": 112545
+  },
+  "validation/A76_MSKCC.csv.gz": {
+   "rows": 40908,
+   "images": 6818,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "2ece6d9775beae672878939fa559410736666c5439aa9f51bcc2f9b1e879727e",
+   "bytes": 641339
+  },
+  "validation/A75.csv.gz": {
+   "rows": 4228,
+   "images": 507,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "6066237a272ca08576e668329ccb90b2fb8fed9a007c091bcbea6088717959a0",
+   "bytes": 56368
+  },
+  "validation/A77.csv.gz": {
+   "rows": 121250,
+   "images": 8883,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "10ea2e18b88ad78cc648bc22af597ad8c395741b8dfca5fb3291275ae182ddd8",
+   "bytes": 1727568
+  },
+  "validation/A79_main_design.csv.gz": {
+   "rows": 33752,
+   "images": 4123,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "931bf65d198cd16baaabdf132258235c45707e3e25208cc2ee82aaca9ea70a28",
+   "bytes": 482013
+  }
+ }
+}

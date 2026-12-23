@@ -28,7 +28,7 @@ def test_gzip_is_deterministic(tmp_path): assert fo.write_gz(good(), tmp_path / 
 
 
 def test_committed_files_match_manifest_and_whitelist():
-    M = json.load(open(fo.PRED / "manifest.json"))["files"]; assert {str(p.relative_to(fo.PRED)) for p in fo.PRED.glob("*/*.csv.gz")} == set(M); assert sum(q["bytes"] for q in M.values()) < fo.MAX_ALL
+    M = json.load(open(fo.PRED / "manifest.json"))["files"]; V = fo.PRED / "validation/manifest.json"; M.update(json.load(open(V))["files"] if V.exists() else {}); assert {str(p.relative_to(fo.PRED)) for p in fo.PRED.glob("*/*.csv.gz")} == set(M); assert sum(q["bytes"] for q in M.values()) < fo.MAX_ALL
     for f, q in M.items(): assert fo.sha(fo.PRED / f) == q["sha256"]; d = fo.check_table(pd.read_csv(fo.PRED / f, dtype={"image": str})); assert len(d) == q["rows"] and d.study.nunique() == 1
 
 

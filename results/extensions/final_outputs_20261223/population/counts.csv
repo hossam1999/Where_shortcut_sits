@@ -1,0 +1,22 @@
+label,dataset,column,images,positives (label 1),groups used by the study,lesion IDs in ISIC,images without lesion ID,patient IDs in ISIC,images without patient ID,images without age,age median,age lower quartile,age upper quartile,meaning of label 1,images found in ISIC's metadata
+*,A74/A76 HIBA,all,1219,193,581.0,1144,0,583,0,below 5,60.0,40.0,75.0,melanoma,1219.0
+*,A74/A76 HIBA,label 1,193,193,143.0,,,,,0,70.0,60.0,80.0,melanoma,
+*,A74/A76 HIBA,label 0,1026,0,475.0,,,,,below 5,55.0,40.0,75.0,melanoma,
+*,A74/A76 MSKCC,all,6818,2386,3821.0,2143,4227,1858,1966,135,60.0,45.0,75.0,PanDerm's binary label (melanoma and part of the carcinomas),6818.0
+*,A74/A76 MSKCC,label 1,2386,2386,1332.0,,,,,56,70.0,55.0,80.0,PanDerm's binary label (melanoma and part of the carcinomas),
+*,A74/A76 MSKCC,label 0,4432,0,2569.0,,,,,79,55.0,40.0,70.0,PanDerm's binary label (melanoma and part of the carcinomas),
+*,A75 ISIC 2018 trap sets,all,975,160,,466,508,60,911,62,50.0,35.0,65.0,melanoma,975.0
+*,A75 ISIC 2018 trap sets,label 1,160,160,,,,,,37,60.0,45.0,70.0,melanoma,
+*,A75 ISIC 2018 trap sets,label 0,815,0,,,,,,25,50.0,30.0,65.0,melanoma,
+*,A77 ISIC 2019 trap sets,all,8726,1527,5867.0,4855,1012,144,8571,191,55.0,40.0,65.0,melanoma,8726.0
+*,A77 ISIC 2019 trap sets,label 1,1527,1527,870.0,,,,,40,60.0,45.0,70.0,melanoma,
+*,A77 ISIC 2019 trap sets,label 0,7199,0,4997.0,,,,,151,50.0,40.0,65.0,melanoma,
+*,A79 main design,all,12594,2524,8275.0,7100,1179,369,12177,338,55.0,40.0,70.0,melanoma,12594.0
+*,A79 main design,label 1,2524,2524,1214.0,,,,,66,65.0,50.0,75.0,melanoma,
+*,A79 main design,label 0,10070,0,7062.0,,,,,272,55.0,40.0,70.0,melanoma,
+*,A79 main design,hair free,4366,817,3507.0,,,,,253,60.0,45.0,70.0,melanoma,
+*,A79 main design,hair inside,5789,1471,3416.0,,,,,47,55.0,45.0,70.0,melanoma,
+*,A79 main design,hair outside,2439,236,1904.0,,,,,38,50.0,40.0,65.0,melanoma,
+*,BCN20000 (nine diagnoses),all,12413,2857,3576.0,3576,0,0,12413,78,60.0,45.0,70.0,melanoma,12413.0
+*,BCN20000 (nine diagnoses),label 1,2857,2857,524.0,,,,,13,60.0,50.0,75.0,melanoma,
+*,BCN20000 (nine diagnoses),label 0,9556,0,3052.0,,,,,65,55.0,40.0,70.0,melanoma,

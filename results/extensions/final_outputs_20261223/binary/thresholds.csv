@@ -1,0 +1,190 @@
+label,set,model,train_condition,part,validation_images,validation_rows,validation_positives,threshold,validation_balanced_accuracy,validation_scored_on
+*,A74_HIBA,A1-in,disc inside,0,240,240,39,0.174244133723619,0.9402985074626866,"validation, disc inside"
+*,A74_HIBA,A1-out,disc outside,0,240,240,39,0.1837706364577191,0.9196326061997704,"validation, disc outside"
+*,A74_HIBA,T4,unmodified + disc inside + disc outside,0,240,480,39,0.2575274779363257,0.8928434749330272,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,T0,"disc, position random per image",0,240,480,39,0.2493075212668183,0.9097780329123611,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,A1-in,disc inside,1,242,242,39,0.2139055551655506,0.9576228369331816,"validation, disc inside"
+*,A74_HIBA,A1-out,disc outside,1,242,242,39,0.1990415633836486,0.8472274851585196,"validation, disc outside"
+*,A74_HIBA,T4,unmodified + disc inside + disc outside,1,242,484,39,0.1543353311256293,0.8487116331943918,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,T0,"disc, position random per image",1,242,484,39,0.1646096927260816,0.8928255652393584,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,A1-in,disc inside,2,247,247,38,0.2771725768422015,0.9425837320574162,"validation, disc inside"
+*,A74_HIBA,A1-out,disc outside,2,247,247,38,0.1509657197165698,0.8779904306220095,"validation, disc outside"
+*,A74_HIBA,T4,unmodified + disc inside + disc outside,2,247,494,38,0.2189012261320786,0.8349282296650717,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,T0,"disc, position random per image",2,247,494,38,0.1409395781862294,0.90311004784689,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,A1-in,disc inside,3,239,239,39,0.1282439298901408,0.9425,"validation, disc inside"
+*,A74_HIBA,A1-out,disc outside,3,239,239,39,0.2082001870932364,0.8174358974358974,"validation, disc outside"
+*,A74_HIBA,T4,unmodified + disc inside + disc outside,3,239,478,39,0.121554177103966,0.838076923076923,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,T0,"disc, position random per image",3,239,478,39,0.2000318344970292,0.8801282051282051,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,A1-in,disc inside,4,251,251,38,0.1885805785918934,0.9262416604892512,"validation, disc inside"
+*,A74_HIBA,A1-out,disc outside,4,251,251,38,0.1732634954509675,0.8064615764764023,"validation, disc outside"
+*,A74_HIBA,T4,unmodified + disc inside + disc outside,4,251,502,38,0.0742521963842978,0.8295033358042995,"validation, disc inside; validation, disc outside"
+*,A74_HIBA,T0,"disc, position random per image",4,251,502,38,0.1156558022135845,0.8790462070669631,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,A1-in,disc inside,0,1361,1361,485,0.4000096442128695,0.8924998823141741,"validation, disc inside"
+*,A74_MSKCC,A1-out,disc outside,0,1361,1361,485,0.3663957945627846,0.6657922609800875,"validation, disc outside"
+*,A74_MSKCC,T4,unmodified + disc inside + disc outside,0,1361,2722,485,0.277017241413938,0.6998811373158216,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,T0,"disc, position random per image",0,1361,2722,485,0.3844936386082667,0.8385309278350516,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,A1-in,disc inside,1,1367,1367,477,0.3069940477940477,0.8843662403128165,"validation, disc inside"
+*,A74_MSKCC,A1-out,disc outside,1,1367,1367,477,0.3726381825674872,0.6972004334204885,"validation, disc outside"
+*,A74_MSKCC,T4,unmodified + disc inside + disc outside,1,1367,2734,477,0.2815015357460722,0.7355145690528349,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,T0,"disc, position random per image",1,1367,2734,477,0.3290975249614648,0.8487815937625138,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,A1-in,disc inside,2,1365,1365,475,0.4287595245546582,0.888527498521585,"validation, disc inside"
+*,A74_MSKCC,A1-out,disc outside,2,1365,1365,475,0.3002702399716168,0.7247013601419279,"validation, disc outside"
+*,A74_MSKCC,T4,unmodified + disc inside + disc outside,2,1365,2730,475,0.4287328849937811,0.7193997634535778,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,T0,"disc, position random per image",2,1365,2730,475,0.3950999415952971,0.847856298048492,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,A1-in,disc inside,3,1359,1359,469,0.3583269125133372,0.8926475168299752,"validation, disc inside"
+*,A74_MSKCC,A1-out,disc outside,3,1359,1359,469,0.349688237391886,0.6983265853716969,"validation, disc outside"
+*,A74_MSKCC,T4,unmodified + disc inside + disc outside,3,1359,2718,469,0.3399595449621094,0.7342331280994705,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,T0,"disc, position random per image",3,1359,2718,469,0.4215946555644351,0.835553772070626,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,A1-in,disc inside,4,1366,1366,480,0.3625995700275958,0.8836272573363431,"validation, disc inside"
+*,A74_MSKCC,A1-out,disc outside,4,1366,1366,480,0.3388566253698902,0.6983211060948081,"validation, disc outside"
+*,A74_MSKCC,T4,unmodified + disc inside + disc outside,4,1366,2732,480,0.3251159923494954,0.728336625282167,"validation, disc inside; validation, disc outside"
+*,A74_MSKCC,T0,"disc, position random per image",4,1366,2732,480,0.4129397741698853,0.8372519281414598,"validation, disc inside; validation, disc outside"
+*,A76_HIBA,P-in,disc inside,0,240,240,39,0.2241267636418342,0.9031764255644852,"validation, disc inside"
+*,A76_HIBA,P-out,disc outside,0,240,240,39,0.1245277263224124,0.8633754305396096,"validation, disc outside"
+*,A76_HIBA,P-clean,unmodified,0,240,240,39,0.0939696729183196,0.8595484117872179,"validation, unmodified"
+*,A76_HIBA,P-3v,unmodified + disc inside + disc outside,0,240,720,39,0.130787044763565,0.8571246332440363,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_HIBA,P-in,disc inside,1,242,242,39,0.2984177470207214,0.9393709738537326,"validation, disc inside"
+*,A76_HIBA,P-out,disc outside,1,242,242,39,0.247142493724823,0.8427434634331186,"validation, disc outside"
+*,A76_HIBA,P-clean,unmodified,1,242,242,39,0.0572485551238059,0.8344701275735759,"validation, unmodified"
+*,A76_HIBA,P-3v,unmodified + disc inside + disc outside,1,242,726,39,0.1394159346818923,0.8348911624773694,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_HIBA,P-in,disc inside,2,247,247,38,0.0775530450046061,0.9198564593301436,"validation, disc inside"
+*,A76_HIBA,P-out,disc outside,2,247,247,38,0.1555544063448905,0.8755980861244019,"validation, disc outside"
+*,A76_HIBA,P-clean,unmodified,2,247,247,38,0.2998097538948059,0.84688995215311,"validation, unmodified"
+*,A76_HIBA,P-3v,unmodified + disc inside + disc outside,2,247,741,38,0.2357769832015037,0.8349282296650717,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_HIBA,P-in,disc inside,3,239,239,39,0.2303248420357703,0.9115384615384616,"validation, disc inside"
+*,A76_HIBA,P-out,disc outside,3,239,239,39,0.1184254139661788,0.8433974358974359,"validation, disc outside"
+*,A76_HIBA,P-clean,unmodified,3,239,239,39,0.2400608137249946,0.8196153846153846,"validation, unmodified"
+*,A76_HIBA,P-3v,unmodified + disc inside + disc outside,3,239,717,39,0.2721804529428482,0.8228418803418803,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_HIBA,P-in,disc inside,4,251,251,38,0.1274270489811897,0.9206202125030888,"validation, disc inside"
+*,A76_HIBA,P-out,disc outside,4,251,251,38,0.2288960516452789,0.8332097850259451,"validation, disc outside"
+*,A76_HIBA,P-clean,unmodified,4,251,251,38,0.1426889821887016,0.7933036817395602,"validation, unmodified"
+*,A76_HIBA,P-3v,unmodified + disc inside + disc outside,4,251,753,38,0.1219277493655681,0.787991104521868,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_MSKCC,P-in,disc inside,0,1361,1361,485,0.4810892939567566,0.8954467353951889,"validation, disc inside"
+*,A76_MSKCC,P-out,disc outside,0,1361,1361,485,0.3555706590414047,0.788831615120275,"validation, disc outside"
+*,A76_MSKCC,P-clean,unmodified,0,1361,1361,485,0.3091793805360794,0.6963658616956174,"validation, unmodified"
+*,A76_MSKCC,P-3v,unmodified + disc inside + disc outside,0,1361,4083,485,0.3026404827833175,0.6921123036608138,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_MSKCC,P-in,disc inside,1,1367,1367,477,0.4107688963413238,0.8855722799331025,"validation, disc inside"
+*,A76_MSKCC,P-out,disc outside,1,1367,1367,477,0.309191569685936,0.7959249051892681,"validation, disc outside"
+*,A76_MSKCC,P-clean,unmodified,1,1367,1367,477,0.4057249724864959,0.6930487833604222,"validation, unmodified"
+*,A76_MSKCC,P-3v,unmodified + disc inside + disc outside,1,1367,4101,477,0.2979126870632171,0.6920543503011173,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_MSKCC,P-in,disc inside,2,1365,1365,475,0.4107163548469543,0.8888823181549379,"validation, disc inside"
+*,A76_MSKCC,P-out,disc outside,2,1365,1365,475,0.3773161321878433,0.8068953282081608,"validation, disc outside"
+*,A76_MSKCC,P-clean,unmodified,2,1365,1365,475,0.3863121122121811,0.7046008279124778,"validation, unmodified"
+*,A76_MSKCC,P-3v,unmodified + disc inside + disc outside,2,1365,4095,475,0.3716720044612884,0.7006150206978119,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_MSKCC,P-in,disc inside,3,1359,1359,469,0.3761452585458755,0.8869852183704272,"validation, disc inside"
+*,A76_MSKCC,P-out,disc outside,3,1359,1359,469,0.4271474033594131,0.8029227857502216,"validation, disc outside"
+*,A76_MSKCC,P-clean,unmodified,3,1359,1359,469,0.3274811655282974,0.7071033276634484,"validation, unmodified"
+*,A76_MSKCC,P-3v,unmodified + disc inside + disc outside,3,1359,4077,469,0.2875202149152756,0.6926427253779257,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A76_MSKCC,P-in,disc inside,4,1366,1366,480,0.3547403216361999,0.8923509217456734,"validation, disc inside"
+*,A76_MSKCC,P-out,disc outside,4,1366,1366,480,0.387345626950264,0.7867052294958615,"validation, disc outside"
+*,A76_MSKCC,P-clean,unmodified,4,1366,1366,480,0.3442960232496261,0.7057867757712566,"validation, unmodified"
+*,A76_MSKCC,P-3v,unmodified + disc inside + disc outside,4,1366,4098,480,0.3312695622444153,0.703325652119388,"validation, disc inside; validation, disc outside; validation, unmodified"
+*,A75,CPT variant P,seed 0,5,154,154,28,0.0300253629684447,0.6904761904761905,validation
+*,A75,CPT variant P,seed 1,5,154,154,28,-0.5665472559630871,0.6468253968253969,validation
+*,A75,CPT variant P,seed 2,5,154,154,28,-1.2470713257789612,0.6309523809523809,validation
+*,A75,CPT variant C,seed 0,5,154,154,28,0.856141209602356,0.6884920634920635,validation
+*,A75,CPT variant C,seed 1,5,154,154,28,-0.7997981011867523,0.7103174603174603,validation
+*,A75,CPT variant C,seed 2,5,154,154,28,-0.4012307114899158,0.5892857142857143,validation
+*,A75,CPT variant P,seed 0,1,154,154,28,0.9709616154432296,0.6547619047619048,validation
+*,A75,CPT variant P,seed 1,1,154,154,28,0.2707956619560718,0.7023809523809523,validation
+*,A75,CPT variant P,seed 2,1,154,154,28,0.4481217861175537,0.7123015873015873,validation
+*,A75,CPT variant P,seed 0,2,154,154,30,2.888946115970612,0.6126344086021506,validation
+*,A75,CPT variant P,seed 1,2,154,154,30,-0.6479719635099173,0.7422043010752688,validation
+*,A75,CPT variant P,seed 2,2,154,154,30,0.230193018913269,0.6489247311827957,validation
+*,A75,CPT variant P,seed 0,3,154,154,31,1.9819474518299105,0.6279832153160241,validation
+*,A75,CPT variant P,seed 1,3,154,154,31,0.9542494267225266,0.6921059533175977,validation
+*,A75,CPT variant P,seed 2,3,154,154,31,-1.3457394540309906,0.6219512195121951,validation
+*,A75,CPT variant P,seed 0,4,154,154,26,1.8918737471103668,0.6490384615384616,validation
+*,A75,CPT variant P,seed 1,4,154,154,26,0.7362498939037323,0.6111778846153846,validation
+*,A75,CPT variant P,seed 2,4,154,154,26,-0.4436557292938232,0.6063701923076923,validation
+*,A75,T4,one fit,1,146,292,28,0.1483284384726912,0.74909200968523,"validation, disc inside; validation, disc outside"
+*,A75,T4,one fit,2,146,292,30,0.1300309974073465,0.6849137931034484,"validation, disc inside; validation, disc outside"
+*,A75,T4,one fit,3,146,292,30,0.2206071456568197,0.6821839080459771,"validation, disc inside; validation, disc outside"
+*,A75,T4,one fit,4,145,290,26,0.344260375881273,0.6593406593406593,"validation, disc inside; validation, disc outside"
+*,A75,T4,one fit,5,145,290,27,0.224415198796477,0.6734149403640929,"validation, disc inside; validation, disc outside"
+*,A77,N0,bias 1,1,2024,2024,353,0.2302472925170651,0.8981797468225673,validation
+*,A77,N1,bias 1,1,2024,2024,353,0.1084558735855238,0.8848351227318886,validation
+*,A77,T1,bias 1,1,2024,4048,353,0.2321602120123875,0.889092467233917,"validation, disc inside; validation, disc outside"
+*,A77,T2,bias 1,1,2024,4048,353,0.1823766897255996,0.8831779582716665,"validation, disc inside; validation, disc outside"
+*,A77,T3,bias 1,1,2024,4048,353,0.1099847653614842,0.8975334103003578,"validation, disc inside; validation, disc outside"
+*,A77,T4,bias 1,1,2024,4048,353,0.1883201934607186,0.8873874102969672,"validation, disc inside; validation, disc outside"
+*,A77,N0,bias 1,2,2009,2009,355,0.2119727033058211,0.8983309774000715,validation
+*,A77,N1,bias 1,2,2009,2009,355,0.0872881281701001,0.8667821925507093,validation
+*,A77,T1,bias 1,2,2009,4018,355,0.1189252217084549,0.8940234514706134,"validation, disc inside; validation, disc outside"
+*,A77,T2,bias 1,2,2009,4018,355,0.1965963067592072,0.8604437386106238,"validation, disc inside; validation, disc outside"
+*,A77,T3,bias 1,2,2009,4018,355,0.1496553227092033,0.8973589420440418,"validation, disc inside; validation, disc outside"
+*,A77,T4,bias 1,2,2009,4018,355,0.1933971898740482,0.8668332850792786,"validation, disc inside; validation, disc outside"
+*,A77,N0,bias 1,3,2022,2022,361,0.2895766858080281,0.8957074552092071,validation
+*,A77,N1,bias 1,3,2022,2022,361,0.2270385788163609,0.8792695719462794,validation
+*,A77,T1,bias 1,3,2022,4044,361,0.2503875346572887,0.9001043992788779,"validation, disc inside; validation, disc outside"
+*,A77,T2,bias 1,3,2022,4044,361,0.299642168680859,0.8780029385228336,"validation, disc inside; validation, disc outside"
+*,A77,T3,bias 1,3,2022,4044,361,0.227752110947402,0.9044413054245932,"validation, disc inside; validation, disc outside"
+*,A77,T4,bias 1,3,2022,4044,361,0.1581134649216922,0.8858395553191099,"validation, disc inside; validation, disc outside"
+*,A77,N0,bias 1,4,2021,2021,370,0.2253180445871866,0.9091844418616072,validation
+*,A77,N1,bias 1,4,2021,2021,370,0.1485185556935087,0.9039443744168154,validation
+*,A77,T1,bias 1,4,2021,4042,370,0.1800245920580056,0.9100356868073404,"validation, disc inside; validation, disc outside"
+*,A77,T2,bias 1,4,2021,4042,370,0.1535546649628815,0.9036873639235844,"validation, disc inside; validation, disc outside"
+*,A77,T3,bias 1,4,2021,4042,370,0.1680966016616209,0.9130183181364284,"validation, disc inside; validation, disc outside"
+*,A77,T4,bias 1,4,2021,4042,370,0.2123671456708593,0.9033247663168924,"validation, disc inside; validation, disc outside"
+*,A77,N0,bias 1,5,2027,2027,358,0.1972004947721501,0.8979015969821021,validation
+*,A77,N1,bias 1,5,2027,2027,358,0.2453910361213213,0.8815468400105774,validation
+*,A77,T1,bias 1,5,2027,4054,358,0.1668028519992232,0.89545432483908,"validation, disc inside; validation, disc outside"
+*,A77,T2,bias 1,5,2027,4054,358,0.2494110459592807,0.8780025004100405,"validation, disc inside; validation, disc outside"
+*,A77,T3,bias 1,5,2027,4054,358,0.1839463114907861,0.9010957285498626,"validation, disc inside; validation, disc outside"
+*,A77,T4,bias 1,5,2027,4054,358,0.1377065045711626,0.8834669172655489,"validation, disc inside; validation, disc outside"
+*,A77,N0,bias 0.9,1,2022,2022,359,0.1745340784454138,0.8929075721461868,validation
+*,A77,N1,bias 0.9,1,2022,2022,359,0.1046139680391194,0.8780336238331572,validation
+*,A77,T1,bias 0.9,1,2022,4044,359,0.1580176445561847,0.8961042985375626,"validation, disc inside; validation, disc outside"
+*,A77,T2,bias 0.9,1,2022,4044,359,0.1357331274785275,0.87338677123097,"validation, disc inside; validation, disc outside"
+*,A77,T3,bias 0.9,1,2022,4044,359,0.143496844252724,0.8996347675191829,"validation, disc inside; validation, disc outside"
+*,A77,T4,bias 0.9,1,2022,4044,359,0.1458221174930321,0.8754051392171411,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair inside,0,666,666,326,0.2214243318644977,0.9037351136773728,validation
+*,A79,N1,hair inside,0,666,666,326,0.2382831228365546,0.859572356549982,validation
+*,A79,M0,hair inside,0,666,666,326,0.2816015376185636,0.8831017683146878,validation
+*,A79,M1,hair inside,0,666,666,326,0.1410409340963247,0.8440905810176832,validation
+*,A79,T4,hair inside,0,649,1298,309,0.1756084164755602,0.8743146773272416,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair outside,0,415,415,43,0.1603475317958956,0.8657164291072768,validation
+*,A79,N1,hair outside,0,415,415,43,0.103205974870387,0.812421855463866,validation
+*,A79,M0,hair outside,0,415,415,43,0.0963326127627004,0.8186109027256814,validation
+*,A79,M1,hair outside,0,415,415,43,0.093918940968476,0.8159227306826706,validation
+*,A79,T4,hair outside,0,406,812,42,0.1046930390695904,0.8211996336996337,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair inside,1,684,684,319,0.1486505307764837,0.9065873663417356,validation
+*,A79,N1,hair inside,1,684,684,319,0.1807757392828382,0.8883583115042728,validation
+*,A79,M0,hair inside,1,684,684,319,0.1268442093488516,0.9062051788551552,validation
+*,A79,M1,hair inside,1,684,684,319,0.1562652273164855,0.8815218791600463,validation
+*,A79,T4,hair inside,1,669,1338,306,0.1541828883258129,0.8805501539458759,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair outside,1,429,429,63,0.1043143288420365,0.8548009367681498,validation
+*,A79,N1,hair outside,1,429,429,63,0.0244736165885392,0.810759823054905,validation
+*,A79,M0,hair outside,1,429,429,63,0.065781434168243,0.8058808222742648,validation
+*,A79,M1,hair outside,1,429,429,63,0.0470371723055068,0.8051001821493624,validation
+*,A79,T4,hair outside,1,422,844,63,0.1601319923773094,0.8155701463500906,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair inside,2,742,742,339,0.0880903014004831,0.8879824619190877,validation
+*,A79,N1,hair inside,2,742,742,339,0.1180652306035558,0.8570785480577088,validation
+*,A79,M0,hair inside,2,742,742,339,0.0790015404997833,0.8824816823674946,validation
+*,A79,M1,hair inside,2,742,742,339,0.1232263415632128,0.8679410322287856,validation
+*,A79,T4,hair inside,2,729,1458,329,0.0964845768923593,0.8715615501519757,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair outside,2,419,419,45,0.114345254915098,0.8740047534165181,validation
+*,A79,N1,hair outside,2,419,419,45,0.0953523306950402,0.8385026737967914,validation
+*,A79,M0,hair outside,2,419,419,45,0.184636539292478,0.8291443850267379,validation
+*,A79,M1,hair outside,2,419,419,45,0.1631168576274487,0.8237967914438502,validation
+*,A79,T4,hair outside,2,408,816,44,0.0662704231743866,0.8697552447552448,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair inside,3,707,707,313,0.1070823355844626,0.9188871409805226,validation
+*,A79,N1,hair inside,3,707,707,313,0.1100271026427621,0.8987771849305071,validation
+*,A79,M0,hair inside,3,707,707,313,0.1092936406460492,0.8953430855808371,validation
+*,A79,M1,hair inside,3,707,707,313,0.0537846645242655,0.8779049966753703,validation
+*,A79,T4,hair inside,3,694,1388,304,0.079678864669803,0.9000295209176787,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair outside,3,430,430,57,0.1070610347623026,0.9019095997366068,validation
+*,A79,N1,hair outside,3,430,430,57,0.067272809515694,0.8785099477917313,validation
+*,A79,M0,hair outside,3,430,430,57,0.1175276848960611,0.8621889845256573,validation
+*,A79,M1,hair outside,3,430,430,57,0.1093209159304856,0.8447627110672122,validation
+*,A79,T4,hair outside,3,420,840,52,0.0702146503820076,0.8719690635451505,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair inside,4,730,730,334,0.2189339953152449,0.8702443597653178,validation
+*,A79,N1,hair inside,4,730,730,334,0.0535734269472644,0.8533236557188653,validation
+*,A79,M0,hair inside,4,730,730,334,0.2573583518001781,0.8667815883384746,validation
+*,A79,M1,hair inside,4,730,730,334,0.1457647322009903,0.8510705861005262,validation
+*,A79,T4,hair inside,4,714,1428,321,0.1787886435837815,0.8653361394497159,"validation, disc inside; validation, disc outside"
+*,A79,N0,hair outside,4,443,443,54,0.2163108484759144,0.8691088260497001,validation
+*,A79,N1,hair outside,4,443,443,54,0.0902900847864444,0.8277158906978959,validation
+*,A79,M0,hair outside,4,443,443,54,0.1758433117543958,0.85292297438827,validation
+*,A79,M1,hair outside,4,443,443,54,0.2303742949004227,0.8511139674378749,validation
+*,A79,T4,hair outside,4,435,870,51,0.1803464663738897,0.8348651960784313,"validation, disc inside; validation, disc outside"
