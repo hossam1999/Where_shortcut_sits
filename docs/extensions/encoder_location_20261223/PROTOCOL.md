@@ -2,6 +2,8 @@
 
 Registered by the author on 2026-12-23 (UTC), before any feature, fit or score of this study exists. Registration of record; not edited after the first fit on real labels. Later facts go to `STATUS.md` here.
 
+**Read Addendum 1 at the end first: MSKCC is dropped from this study and the primary family is four tests, not six.**
+
 ## 0. Why, and what was known when this was written
 - The paper's location tests (A74: disc on HIBA and MSKCC; A79: natural hair on ISIC 2019) use one frozen encoder, PanDerm-L. A reader can ask whether the finding belongs to masking or to that encoder.
 - **PanDerm-L results are known:** interaction 0.417 (HIBA), 0.558 (MSKCC), 0.507 (hair).
@@ -72,3 +74,12 @@ For the masked classifier, loss = AUROC(mark outside) − AUROC(mark inside) on 
 6. Nothing of A74 to A80 is recomputed, refitted or edited.
 - **Commit:** code, tests, aggregates, counts, hashes, and per-image predictions in `results/predictions/A81_encoder_location/` with A80's column whitelist (public image ID, study, fold, model, conditions, label, score, anonymous group; the same group numbers as A74 and A79). No images, masks, features, weights or tokens.
 - Outputs: `results/extensions/encoder_location_20261223/`, `REPORT.md` and `STATUS.md` here, code in `scripts/replication/extensions/encoder_location/`.
+
+## Addendum 1 — 2026-12-23 (author's decision; the machine had not received this study, and no A81 feature, fit or score exists)
+- **MSKCC is dropped from A81.** Everything above that names MSKCC does not apply, including the melanoma-only row of section 5. Nothing is extracted, fitted or scored on MSKCC with the new encoders.
+- **Reason.** Its released binary label does not agree with ISIC's public metadata: of 4,432 test images labelled negative, 373 are listed as malignant (316 basal cell carcinoma, 52 squamous cell carcinoma, 5 melanoma in situ), and only half of the positive images are melanoma.
+- **Known when this was decided:** PanDerm-L's results on MSKCC (interaction 0.558; 0.551 with melanoma as the only positives; 0.560 without the 373 images). No result of the new encoders on any data set.
+- **Primary family is now four:** 2 encoders x (HIBA disc, ISIC 2019 hair). Intervals are **98.75 %** (Bonferroni), and "99.17 %" above reads "98.75 %".
+- **Wording table:** "All four disc tests above 0" reads "both disc tests (HIBA, two encoders) above 0", and the sentence that may then be written is "For the added disc in HIBA, the effect did not depend on the encoder tested". The other rows stay.
+- Section 5's reproduction check covers PanDerm-L's HIBA and hair interactions.
+- **A74 is not changed.** It was registered on both cohorts, so its MSKCC result stays in the paper with the label problem stated. Reports of A81 say that MSKCC was left out and why.
