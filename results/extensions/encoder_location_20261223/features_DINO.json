@@ -1,0 +1,20 @@
+{
+ "encoder": "DINOv2-L",
+ "weights": "dinov2_vitl14_pretrain.pth",
+ "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+ "loader": "torch hub facebookresearch/dinov2, main",
+ "loader_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+ "HIBA_images": 1219,
+ "HIBA_masked_input_equal_clean_vs_disc_outside": 1217,
+ "largest_feature_difference_there": 0.0,
+ "HIBA_features_changed_by_the_disc_inside": 1207,
+ "hair_images": 12687,
+ "hair_images_changed_by_the_mask": 12646,
+ "features_sha256": {
+  "feats/HIBA_clean_dino_masked.npy": "f2a52fba522201dcad83c7d226716a0c187faea785d094eba289314ddf0088eb",
+  "feats/HIBA_inside_dino_masked.npy": "28380b0e5a71e0738c1070d8e59a2b3266189e1482daa953c8b1bdf9d291d10b",
+  "feats/HIBA_outside_dino_masked.npy": "9fb6fab25974b228b304e6f16f0c4923c0040a14ed7da8e833b4014c90d68e86",
+  "pd/hair_clean_DINO.npz": "8098ef589cece27dc0547a35c4900f07e88d837cf1511f4401d1d06332244663",
+  "pd/hair_masked_DINO.npz": "1987bdd8f0cb4b04614bf3137f3b184371fdbd6f8326e2483d777a072a875af9"
+ }
+}
