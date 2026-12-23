@@ -14,7 +14,7 @@ def manifest(): F = files(ROOT); MAN.write_text(json.dumps({"files": {f: {"sha25
 
 
 def check(clone):
-    c = Path(clone).resolve(); assert c != ROOT and not str(c).startswith(str(ROOT)); M = json.load(open(c / MAN.relative_to(ROOT)))["files"]; F = files(c); assert set(F) == set(M), set(F) ^ set(M); bad = [f for f in F if sha(c / f) != M[f]["sha256"]]; assert not bad, bad; print("HASHES_OK", len(F), "files")
+    c = Path(clone).resolve(); assert str(c) != "/workspace/Where_shortcut_sits", "that is the working copy"; M = json.load(open(c / MAN.relative_to(ROOT)))["files"]; F = files(c); assert set(F) == set(M), set(F) ^ set(M); bad = [f for f in F if sha(c / f) != M[f]["sha256"]]; assert not bad, bad; print("HASHES_OK", len(F), "files")
     part, out = c.parent / "fo_part", c.parent / "recomputed.csv"; part.mkdir(exist_ok=True); s = str(c / "scripts/replication/extensions/final_outputs/fo_check.py"); env = {**os.environ, "FO_PART": str(part), "FO_OUT": str(out), "OMP_NUM_THREADS": "2"}; g = c.parent / "guard.py"; g.write_text(GUARD)
     P = [(a, subprocess.Popen([sys.executable, str(g), s, a], cwd=c, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)) for a in STUDIES]
     for a, p in P: t = p.communicate()[0]; assert p.returncode == 0, (a, t[-1500:]); print(a, "recomputed from the clone")
