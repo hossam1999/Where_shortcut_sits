@@ -5,7 +5,7 @@ Registered by the author on 2026-12-23 (UTC), before any feature, fit or score o
 ## 0. What is known, and what this study cannot show
 - **The idea came after test results.** A83 showed that reweighting by artifact labels (RW-all) beats erasure and T4 on both trap benchmarks: 0.815 against 0.686 and 0.689 (ISIC 2018), 0.746 against 0.726 and 0.724 (ISIC 2019). T4 is robust to the disc. Nobody has fitted the two together. The paper must say that this method was designed with knowledge of these results.
 - Every test image was used before, so every row is "*".
-- Known, and not expected to change: on the disc sets T3 and T4 are within 0.002 of each other. Where the disc is the only artifact label (PAD, HIBA) the new weights are all 1, so a version without erasure equals T3 there. **A gain on the disc sets is not expected; the question there is whether anything is lost.**
+- Known, and not expected to change: on BCN20000, PAD-UFES-20 and HAM10000 with the disc, T3 and T4 are within 0.002 of each other (not measured on HIBA). Where the disc is the only artifact label (PAD, HIBA) the new weights are all 1, so a version without erasure equals T3 there. **A gain on the disc sets is not expected; the question there is whether anything is lost.**
 - Known higher scores of others that this method may not reach: v7L on ISIC 2019 (0.779, split 1) and in nine-class balanced accuracy (0.530), and results published under other protocols (0.740 and 0.750 on ISIC 2018).
 - Not known: any score of a classifier with copies and weights together, on any set.
 
