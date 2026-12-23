@@ -1,0 +1,18 @@
+{
+ "recipe": "v8feats.run, encoder pd (PanDerm-L), view whole, 8 dihedral views, class token and mean patch token over the last four layers",
+ "images": 1219,
+ "changed_by_the_disc": {
+  "inside": 1206,
+  "outside": 782
+ },
+ "unchanged_because_the_crop_removes_the_whole_disc": {
+  "inside": 13,
+  "outside": 437
+ },
+ "images_whose_whole_view_equals_the_masked_view": 1,
+ "features_sha256": {
+  "feats/HIBA_clean_pd_whole.npy": "425b6735ccfdf7dc8c90a23567551ceaf6ca981047f917a86317f7b5a93a198e",
+  "feats/HIBA_inside_pd_whole.npy": "23a0feb8da6bfe892bfac1de4384cbfefa8da4fb43ba6ce4c283e11f0be7487b",
+  "feats/HIBA_outside_pd_whole.npy": "2bf20b708364205c214ccf8938f44d4a27a7c5d4694f4336b4df0b57d608234e"
+ }
+}
