@@ -1,0 +1,1371 @@
+{
+ "rows": [
+  {
+   "label": "*",
+   "kind": "primary",
+   "quantity": "C4a: N1 (erasure alone) - RW-all, mean of five splits",
+   "estimate": -0.12893076231763723,
+   "lo95": -0.1567660352598132,
+   "hi95": -0.10194940679474944,
+   "n_valid": 10000,
+   "lo9917": -0.16594636650538244,
+   "hi9917": -0.09180941425654698,
+   "benchmark": "ISIC 2018",
+   "result": "Balancing was better than erasure (ISIC 2018)"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "N0, mean of five splits",
+   "estimate": 0.45543653752893964,
+   "lo95": 0.4055938985174248,
+   "hi95": 0.5054494067683274,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "N1, mean of five splits",
+   "estimate": 0.6857139035447319,
+   "lo95": 0.6422303678488744,
+   "hi95": 0.7278495927126025,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "T4, mean of five splits",
+   "estimate": 0.6885476969129946,
+   "lo95": 0.6450041924976708,
+   "hi95": 0.7313253519943752,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "RW-all, mean of five splits",
+   "estimate": 0.8146446658623692,
+   "lo95": 0.7776056965039694,
+   "hi95": 0.8492695248714952,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "RW-hair, mean of five splits",
+   "estimate": 0.4566939369852081,
+   "lo95": 0.407039330157102,
+   "hi95": 0.5064869315359541,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "SUB-hair, mean of five splits",
+   "estimate": 0.41527328524918083,
+   "lo95": 0.3665626460616977,
+   "hi95": 0.4646829285084799,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "DRO-hair, mean of five splits",
+   "estimate": 0.4567134030041379,
+   "lo95": 0.40707594443189277,
+   "hi95": 0.5065161030256079,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "LLR-hair, mean of five splits",
+   "estimate": 0.9831976030466716,
+   "lo95": 0.9759619359511996,
+   "hi95": 0.9894780643394473,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - RW-hair, mean of five splits",
+   "estimate": 0.22901996655952384,
+   "lo95": 0.19685869946436543,
+   "hi95": 0.26255695933630585,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - SUB-hair, mean of five splits",
+   "estimate": 0.2704406182955511,
+   "lo95": 0.23461291438391244,
+   "hi95": 0.3067954195796462,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - DRO-hair, mean of five splits",
+   "estimate": 0.22900050054059407,
+   "lo95": 0.19684064230453768,
+   "hi95": 0.2625269838288252,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - LLR-hair, mean of five splits",
+   "estimate": -0.29748369950193965,
+   "lo95": -0.340211161954399,
+   "hi95": -0.25563829802953786,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - RW-all, mean of five splits",
+   "estimate": -0.1260969689493746,
+   "lo95": -0.1540184298009426,
+   "hi95": -0.09818488069385385,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - RW-hair, mean of five splits",
+   "estimate": 0.23185375992778645,
+   "lo95": 0.19821676359965623,
+   "hi95": 0.26707581672813024,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - SUB-hair, mean of five splits",
+   "estimate": 0.2732744116638137,
+   "lo95": 0.23617906660299667,
+   "hi95": 0.31142761305598027,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - DRO-hair, mean of five splits",
+   "estimate": 0.23183429390885668,
+   "lo95": 0.19818603012090424,
+   "hi95": 0.2670993476315875,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - LLR-hair, mean of five splits",
+   "estimate": -0.29464990613367703,
+   "lo95": -0.33787055190623155,
+   "hi95": -0.2522029841055048,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "RW-all - N0, mean of five splits",
+   "estimate": 0.3592081283334295,
+   "lo95": 0.32623781183804157,
+   "hi95": 0.393324526682465,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "RW-hair - N0, mean of five splits",
+   "estimate": 0.0012573994562684598,
+   "lo95": -0.004180391312812511,
+   "hi95": 0.006857279512577676,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "SUB-hair - N0, mean of five splits",
+   "estimate": -0.04016325227975881,
+   "lo95": -0.06395779517882709,
+   "hi95": -0.01582787203849773,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "DRO-hair - N0, mean of five splits",
+   "estimate": 0.00127686547519823,
+   "lo95": -0.004144528922734941,
+   "hi95": 0.006838691173749107,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "LLR-hair - N0, mean of five splits",
+   "estimate": 0.5277610655177319,
+   "lo95": 0.47726397134180026,
+   "hi95": 0.578101242961812,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 1",
+   "estimate": 0.4415892373209446,
+   "lo95": 0.3848798689368095,
+   "hi95": 0.49734721103394675,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 2",
+   "estimate": 0.4699784510905054,
+   "lo95": 0.4145547076047546,
+   "hi95": 0.5252789444729982,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 3",
+   "estimate": 0.43683994415701727,
+   "lo95": 0.3784624465571618,
+   "hi95": 0.49517642353501756,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 4",
+   "estimate": 0.4785395408163265,
+   "lo95": 0.4214212949510788,
+   "hi95": 0.5355097534358695,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 5",
+   "estimate": 0.4502355142599045,
+   "lo95": 0.39580755216469127,
+   "hi95": 0.5051653638601394,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 1",
+   "estimate": 0.6818621757646148,
+   "lo95": 0.6331280288405252,
+   "hi95": 0.7294833817097467,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 2",
+   "estimate": 0.6921607679247749,
+   "lo95": 0.6418727665484799,
+   "hi95": 0.7399169931631502,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 3",
+   "estimate": 0.6717418083271742,
+   "lo95": 0.621916401015571,
+   "hi95": 0.720393367577271,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 4",
+   "estimate": 0.7021524234693878,
+   "lo95": 0.6561836313659322,
+   "hi95": 0.7466468148208287,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 5",
+   "estimate": 0.680652342237708,
+   "lo95": 0.6343133843376041,
+   "hi95": 0.7266290962924498,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 1",
+   "estimate": 0.6846044650922698,
+   "lo95": 0.634167805583184,
+   "hi95": 0.7336577800038605,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 2",
+   "estimate": 0.6885692830090114,
+   "lo95": 0.6384151600243338,
+   "hi95": 0.7373360731589155,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 3",
+   "estimate": 0.6738934056007226,
+   "lo95": 0.6235432971583263,
+   "hi95": 0.7240153415340151,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 4",
+   "estimate": 0.7081632653061225,
+   "lo95": 0.6628452673232986,
+   "hi95": 0.752369805243071,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 5",
+   "estimate": 0.6875080655568461,
+   "lo95": 0.6413143798512067,
+   "hi95": 0.7340161714739788,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 1",
+   "estimate": 0.8166860240030971,
+   "lo95": 0.7747109669544986,
+   "hi95": 0.8550960400274789,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 2",
+   "estimate": 0.8235111662531016,
+   "lo95": 0.7820584383607255,
+   "hi95": 0.8617067695698704,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 3",
+   "estimate": 0.8187073991952041,
+   "lo95": 0.7761896193903391,
+   "hi95": 0.8580993210453768,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 4",
+   "estimate": 0.7845503826530613,
+   "lo95": 0.7402971377919266,
+   "hi95": 0.8259745134149622,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 5",
+   "estimate": 0.8297683572073816,
+   "lo95": 0.7900054983003598,
+   "hi95": 0.8665864899946795,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 1",
+   "estimate": 0.4392179636082075,
+   "lo95": 0.38194442232024606,
+   "hi95": 0.4956547549414707,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 2",
+   "estimate": 0.47203539245135173,
+   "lo95": 0.4170689817428948,
+   "hi95": 0.5272336690656287,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 3",
+   "estimate": 0.44073252853740663,
+   "lo95": 0.38215088064728303,
+   "hi95": 0.4988220997387214,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 4",
+   "estimate": 0.4800223214285715,
+   "lo95": 0.42366324039188435,
+   "hi95": 0.5367915647819944,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 5",
+   "estimate": 0.45146147890050325,
+   "lo95": 0.3965218242527547,
+   "hi95": 0.5065362178112768,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 1",
+   "estimate": 0.397212543554007,
+   "lo95": 0.34139076545146396,
+   "hi95": 0.45513741607471875,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 2",
+   "estimate": 0.4450666057202559,
+   "lo95": 0.38737864628610064,
+   "hi95": 0.5026355181455906,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 3",
+   "estimate": 0.3993265993265993,
+   "lo95": 0.3413853072489875,
+   "hi95": 0.45958340951981624,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 4",
+   "estimate": 0.40730229591836736,
+   "lo95": 0.3516901520921385,
+   "hi95": 0.4639022426724166,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 5",
+   "estimate": 0.4274583817266744,
+   "lo95": 0.37009079761773406,
+   "hi95": 0.48535871634618366,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 1",
+   "estimate": 0.43939540585882053,
+   "lo95": 0.3820925066161063,
+   "hi95": 0.4957241078008084,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 2",
+   "estimate": 0.472051717382787,
+   "lo95": 0.41708674455625677,
+   "hi95": 0.5271372920446095,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 3",
+   "estimate": 0.44069967972407004,
+   "lo95": 0.38207886435288085,
+   "hi95": 0.49887437749350605,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 4",
+   "estimate": 0.47994260204081635,
+   "lo95": 0.42364025506365677,
+   "hi95": 0.5367373480613779,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 5",
+   "estimate": 0.4514776100141953,
+   "lo95": 0.39639929670236274,
+   "hi95": 0.5066599534873373,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 1",
+   "estimate": 0.9886920893018454,
+   "lo95": 0.9813429443188686,
+   "hi95": 0.9945309885643476,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 2",
+   "estimate": 0.9796428105001959,
+   "lo95": 0.9692087314231757,
+   "hi95": 0.9882931160012481,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 3",
+   "estimate": 0.9797815553913115,
+   "lo95": 0.9684242044640461,
+   "hi95": 0.9892615184281274,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 4",
+   "estimate": 0.9844866071428572,
+   "lo95": 0.9752254847606117,
+   "hi95": 0.9922365456529122,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 5",
+   "estimate": 0.983384952897148,
+   "lo95": 0.9710284398915817,
+   "hi95": 0.9926577244405266,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 1",
+   "estimate": -0.13482384823848226,
+   "lo95": -0.16534727495285106,
+   "hi95": -0.10437005947801549,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 2",
+   "estimate": -0.13135039832832673,
+   "lo95": -0.16121374874451058,
+   "hi95": -0.10302209277625338,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 3",
+   "estimate": -0.14696559086802985,
+   "lo95": -0.17741348602838267,
+   "hi95": -0.11709963918994587,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 4",
+   "estimate": -0.08239795918367354,
+   "lo95": -0.12374528578846306,
+   "hi95": -0.04102540338632393,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 5",
+   "estimate": -0.14911601496967364,
+   "lo95": -0.17909026894705893,
+   "hi95": -0.1192446373988397,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2018"
+  },
+  {
+   "label": "*",
+   "kind": "primary",
+   "quantity": "C4b: N1 (erasure alone) - RW-all, mean of five splits",
+   "estimate": -0.02073753893834196,
+   "lo95": -0.028013193472079385,
+   "hi95": -0.013474800850209242,
+   "n_valid": 10000,
+   "lo9917": -0.03077279654828464,
+   "hi9917": -0.011320840178503433,
+   "benchmark": "ISIC 2019, bias 1",
+   "result": "Balancing was better than erasure (ISIC 2019, bias 1)"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "N0, mean of five splits",
+   "estimate": 0.5704515069538851,
+   "lo95": 0.5460415582570305,
+   "hi95": 0.594304033181433,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "N1, mean of five splits",
+   "estimate": 0.7255813683268739,
+   "lo95": 0.7050396050171606,
+   "hi95": 0.7454597716713667,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "T4, mean of five splits",
+   "estimate": 0.7243779460132455,
+   "lo95": 0.7034804520458923,
+   "hi95": 0.7444497611417066,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "RW-all, mean of five splits",
+   "estimate": 0.7463189072652159,
+   "lo95": 0.7254720381150437,
+   "hi95": 0.7658210345833284,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "RW-hair, mean of five splits",
+   "estimate": 0.6081655820091567,
+   "lo95": 0.5851379300738684,
+   "hi95": 0.6303792285382985,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "SUB-hair, mean of five splits",
+   "estimate": 0.5688215101967664,
+   "lo95": 0.5457015191052891,
+   "hi95": 0.5916479364163971,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "DRO-hair, mean of five splits",
+   "estimate": 0.5995098707178388,
+   "lo95": 0.5761766795514063,
+   "hi95": 0.6218181540580275,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc",
+   "quantity": "LLR-hair, mean of five splits",
+   "estimate": 0.5350215329427087,
+   "lo95": 0.512695592571075,
+   "hi95": 0.5569191299323234,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - RW-hair, mean of five splits",
+   "estimate": 0.11741578631771721,
+   "lo95": 0.10978303714713805,
+   "hi95": 0.1253297543877704,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - SUB-hair, mean of five splits",
+   "estimate": 0.1567598581301075,
+   "lo95": 0.1453746848091378,
+   "hi95": 0.16839545693118696,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - DRO-hair, mean of five splits",
+   "estimate": 0.12607149760903513,
+   "lo95": 0.117911663602719,
+   "hi95": 0.1344110691422142,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "N1 - LLR-hair, mean of five splits",
+   "estimate": 0.1905598353841652,
+   "lo95": 0.1751299155135958,
+   "hi95": 0.20598235105583443,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - RW-all, mean of five splits",
+   "estimate": -0.021940961251970426,
+   "lo95": -0.030443020216742323,
+   "hi95": -0.013566082374850364,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - RW-hair, mean of five splits",
+   "estimate": 0.11621236400408874,
+   "lo95": 0.10766297865799966,
+   "hi95": 0.1248809309087125,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - SUB-hair, mean of five splits",
+   "estimate": 0.15555643581647904,
+   "lo95": 0.14435841429165816,
+   "hi95": 0.16674096897689467,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - DRO-hair, mean of five splits",
+   "estimate": 0.12486807529540667,
+   "lo95": 0.1160783132759911,
+   "hi95": 0.1337258360853558,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "T4 - LLR-hair, mean of five splits",
+   "estimate": 0.18935641307053674,
+   "lo95": 0.17487539803041258,
+   "hi95": 0.20384398038888982,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "RW-all - N0, mean of five splits",
+   "estimate": 0.17586740031133075,
+   "lo95": 0.16575789839398744,
+   "hi95": 0.18607713684686203,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "RW-hair - N0, mean of five splits",
+   "estimate": 0.03771407505527158,
+   "lo95": 0.03298394265694531,
+   "hi95": 0.04252091309803882,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "SUB-hair - N0, mean of five splits",
+   "estimate": -0.0016299967571187235,
+   "lo95": -0.009900034490241957,
+   "hi95": 0.006721371852469946,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "DRO-hair - N0, mean of five splits",
+   "estimate": 0.029058363763953654,
+   "lo95": 0.024548954452460962,
+   "hi95": 0.033631165009106796,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "LLR-hair - N0, mean of five splits",
+   "estimate": -0.035429974011176424,
+   "lo95": -0.0488906622300949,
+   "hi95": -0.021693876384435047,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 1",
+   "estimate": 0.5702476385240207,
+   "lo95": 0.5443907162716872,
+   "hi95": 0.5958426766072227,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 2",
+   "estimate": 0.5943968927493612,
+   "lo95": 0.5691164386172848,
+   "hi95": 0.6191307038323988,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 3",
+   "estimate": 0.5419426724792056,
+   "lo95": 0.5149036911095869,
+   "hi95": 0.5681290131131844,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 4",
+   "estimate": 0.5772434241868237,
+   "lo95": 0.5518737865699984,
+   "hi95": 0.6019362762321224,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N0, split 5",
+   "estimate": 0.568426906830015,
+   "lo95": 0.5416350122275889,
+   "hi95": 0.5940111059496286,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 1",
+   "estimate": 0.7260256536201434,
+   "lo95": 0.7045332790454015,
+   "hi95": 0.747488836954947,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 2",
+   "estimate": 0.7234704322116344,
+   "lo95": 0.7015143166396945,
+   "hi95": 0.7445855231175128,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 3",
+   "estimate": 0.7311211320014632,
+   "lo95": 0.7081606389336373,
+   "hi95": 0.7526155982468145,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 4",
+   "estimate": 0.7124430515195592,
+   "lo95": 0.6892810372272237,
+   "hi95": 0.734669564376015,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "N1, split 5",
+   "estimate": 0.7348465722815695,
+   "lo95": 0.7122155321934147,
+   "hi95": 0.7559833620409014,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 1",
+   "estimate": 0.7264566293682508,
+   "lo95": 0.7047017131634015,
+   "hi95": 0.7479106690109848,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 2",
+   "estimate": 0.7286396764583369,
+   "lo95": 0.7062800218450322,
+   "hi95": 0.750235010698651,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 3",
+   "estimate": 0.7299546102257447,
+   "lo95": 0.7059821462360272,
+   "hi95": 0.7521985868553391,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 4",
+   "estimate": 0.7052039617375224,
+   "lo95": 0.6825802197192746,
+   "hi95": 0.726885040428902,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "T4, split 5",
+   "estimate": 0.7316348522763724,
+   "lo95": 0.7090617708993601,
+   "hi95": 0.7530087106045773,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 1",
+   "estimate": 0.7539218264921215,
+   "lo95": 0.7316193459464745,
+   "hi95": 0.7754288365794778,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 2",
+   "estimate": 0.7451903423405152,
+   "lo95": 0.72205530605622,
+   "hi95": 0.7673063140415162,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 3",
+   "estimate": 0.7493712296223997,
+   "lo95": 0.7257890978398548,
+   "hi95": 0.7712093327443581,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 4",
+   "estimate": 0.7269305618494212,
+   "lo95": 0.7034256629256664,
+   "hi95": 0.7496597317003075,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-all, split 5",
+   "estimate": 0.756180576021622,
+   "lo95": 0.7323730830185763,
+   "hi95": 0.7778951001497889,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 1",
+   "estimate": 0.6153129486029731,
+   "lo95": 0.5910911219487593,
+   "hi95": 0.6397616931011155,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 2",
+   "estimate": 0.6156425182927022,
+   "lo95": 0.5909555234750385,
+   "hi95": 0.6393862611409246,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 3",
+   "estimate": 0.5925180638344095,
+   "lo95": 0.5668335346555112,
+   "hi95": 0.6173523653915924,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 4",
+   "estimate": 0.5987290088578896,
+   "lo95": 0.5745114922414805,
+   "hi95": 0.6225591548041534,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "RW-hair, split 5",
+   "estimate": 0.6186253704578096,
+   "lo95": 0.5933706438994258,
+   "hi95": 0.6426334574621989,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 1",
+   "estimate": 0.5596318678397376,
+   "lo95": 0.5348770259004043,
+   "hi95": 0.5843321797665925,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 2",
+   "estimate": 0.5774921859237827,
+   "lo95": 0.5516900779454957,
+   "hi95": 0.60289210237396,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 3",
+   "estimate": 0.5464415100066301,
+   "lo95": 0.5197766983946747,
+   "hi95": 0.5726456247214727,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 4",
+   "estimate": 0.5890644481274561,
+   "lo95": 0.563273865801731,
+   "hi95": 0.614232055414338,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "SUB-hair, split 5",
+   "estimate": 0.5714775390862258,
+   "lo95": 0.5471046325820924,
+   "hi95": 0.5950205969320116,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 1",
+   "estimate": 0.5952539147844047,
+   "lo95": 0.5706911874606205,
+   "hi95": 0.6198260208584795,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 2",
+   "estimate": 0.6154898810485808,
+   "lo95": 0.5908136702605317,
+   "hi95": 0.639220585070534,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 3",
+   "estimate": 0.5922177188073381,
+   "lo95": 0.5664999888863027,
+   "hi95": 0.6170661021548031,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 4",
+   "estimate": 0.598560350864962,
+   "lo95": 0.5743710284864252,
+   "hi95": 0.6224113107467738,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "DRO-hair, split 5",
+   "estimate": 0.5960274880839078,
+   "lo95": 0.5704657144501064,
+   "hi95": 0.6201977608725548,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 1",
+   "estimate": 0.5399106781635785,
+   "lo95": 0.5144615812981826,
+   "hi95": 0.5649316246872472,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 2",
+   "estimate": 0.5450552751044253,
+   "lo95": 0.5174476962908013,
+   "hi95": 0.5716197240509553,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 3",
+   "estimate": 0.474725948366711,
+   "lo95": 0.4497841654575775,
+   "hi95": 0.4988165309761641,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 4",
+   "estimate": 0.6132423988589001,
+   "lo95": 0.5878767627548329,
+   "hi95": 0.6376337585191998,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "auroc per split",
+   "quantity": "LLR-hair, split 5",
+   "estimate": 0.5021733642199286,
+   "lo95": 0.47526106105769894,
+   "hi95": 0.5281828034219902,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 1",
+   "estimate": -0.027896172871978098,
+   "lo95": -0.03670878436044619,
+   "hi95": -0.019377815283977567,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 2",
+   "estimate": -0.02171991012888075,
+   "lo95": -0.030417154859143973,
+   "hi95": -0.01314615100835797,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 3",
+   "estimate": -0.018250097620936434,
+   "lo95": -0.02789893098477541,
+   "hi95": -0.008898545803958307,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 4",
+   "estimate": -0.014487510329861952,
+   "lo95": -0.02395620590819349,
+   "hi95": -0.005141379741542155,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  },
+  {
+   "label": "*",
+   "kind": "contrast per split",
+   "quantity": "N1 - RW-all, split 5",
+   "estimate": -0.021334003740052565,
+   "lo95": -0.029905105058008738,
+   "hi95": -0.013124933941781906,
+   "n_valid": 10000,
+   "benchmark": "ISIC 2019, bias 1"
+  }
+ ],
+ "per_fold": []
+}

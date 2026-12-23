@@ -1,0 +1,1869 @@
+{
+ "rows": [
+  {
+   "label": "*",
+   "kind": "primary",
+   "quantity": "C5: I = interaction of M0",
+   "estimate": 0.5088802012172988,
+   "lo95": 0.4601789180951645,
+   "hi95": 0.5585905321809108,
+   "n_valid": 10000,
+   "lo9917": 0.4437112610677642,
+   "hi9917": 0.5741867450103681,
+   "encoder": "PanDerm-L",
+   "result": "No verdict: 5 of 5 folds failed the balance rule"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I of N0",
+   "estimate": 0.3759432585094845,
+   "lo95": 0.33491881043409316,
+   "hi95": 0.41418407947106717,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I(M0) - I(N0)",
+   "estimate": 0.1329369427078143,
+   "lo95": 0.0914244246634244,
+   "hi95": 0.1771421422267785,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of M0, trained with hair inside",
+   "estimate": 0.30664364909742875,
+   "lo95": 0.2679017304283612,
+   "hi95": 0.3454949694147556,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of M0, trained with hair outside",
+   "estimate": -0.20223655211987002,
+   "lo95": -0.2356041011088731,
+   "hi95": -0.1687214155265277,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of N0, trained with hair inside",
+   "estimate": 0.15587563982649616,
+   "lo95": 0.11567230786694162,
+   "hi95": 0.19433104891943348,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of N0, trained with hair outside",
+   "estimate": -0.22006761868298835,
+   "lo95": -0.2550018074053562,
+   "hi95": -0.18409752475486074,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "M0 - N0, hair inside",
+   "estimate": 0.007712690651840326,
+   "lo95": -0.012509568024886016,
+   "hi95": 0.027619616684113144,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "M0 - N0, hair outside",
+   "estimate": 0.15448060473748576,
+   "lo95": 0.12453275512974328,
+   "hi95": 0.1856455602858533,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "estimate": 0.14676791408564543,
+   "lo95": 0.11318513645443645,
+   "hi95": 0.18175676067705118,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, rev_inside",
+   "estimate": 0.4863140779430017,
+   "lo95": 0.44154493443112186,
+   "hi95": 0.5270311509712792,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, rev_outside",
+   "estimate": 0.7929577270404304,
+   "lo95": 0.7555389071078324,
+   "hi95": 0.8265207564948265,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, corr_inside",
+   "estimate": 0.9416833347314608,
+   "lo95": 0.9291187223318313,
+   "hi95": 0.9526898156477822,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, corr_outside",
+   "estimate": 0.6805176877485375,
+   "lo95": 0.6370632965743241,
+   "hi95": 0.7205484901859185,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, rev_inside",
+   "estimate": 0.7428051709371897,
+   "lo95": 0.7083192709665322,
+   "hi95": 0.7779255729609696,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, rev_outside",
+   "estimate": 0.5405686188173197,
+   "lo95": 0.4978964766330834,
+   "hi95": 0.582449688715666,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, corr_inside",
+   "estimate": 0.720264281010748,
+   "lo95": 0.692984235065528,
+   "hi95": 0.7465093194385469,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, corr_outside",
+   "estimate": 0.8924843097520909,
+   "lo95": 0.8678168370337471,
+   "hi95": 0.9152962672763119,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, rev_inside",
+   "estimate": 0.47860138729116136,
+   "lo95": 0.4343696071146507,
+   "hi95": 0.5200112816942754,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, rev_outside",
+   "estimate": 0.6344770271176575,
+   "lo95": 0.583729229732376,
+   "hi95": 0.6813027465645641,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, corr_inside",
+   "estimate": 0.9463621177720439,
+   "lo95": 0.9321535500750893,
+   "hi95": 0.9583317121373703,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, corr_outside",
+   "estimate": 0.8190488129390976,
+   "lo95": 0.7854392796007621,
+   "hi95": 0.8490518045419126,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, rev_inside",
+   "estimate": 0.6061556327628222,
+   "lo95": 0.5637235120141475,
+   "hi95": 0.6466519461957443,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, rev_outside",
+   "estimate": 0.3860880140798339,
+   "lo95": 0.3475840861545783,
+   "hi95": 0.4235496904310807,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, corr_inside",
+   "estimate": 0.8614946382517935,
+   "lo95": 0.8395305135829381,
+   "hi95": 0.8817704948148085,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, corr_outside",
+   "estimate": 0.9382277846721028,
+   "lo95": 0.9203639530475615,
+   "hi95": 0.9534331632242046,
+   "n_valid": 10000,
+   "encoder": "PanDerm-L"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I = interaction of M0",
+   "estimate": 0.5612287599585423,
+   "lo95": 0.5079466763983691,
+   "hi95": 0.6155191402539196,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I of N0",
+   "estimate": 0.42589561454463504,
+   "lo95": 0.38288913721741785,
+   "hi95": 0.4689832523033389,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I(M0) - I(N0)",
+   "estimate": 0.13533314541390723,
+   "lo95": 0.09502490759906124,
+   "hi95": 0.17736970185690232,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of M0, trained with hair inside",
+   "estimate": 0.31092097673851915,
+   "lo95": 0.2700608137731974,
+   "hi95": 0.3515504280849009,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of M0, trained with hair outside",
+   "estimate": -0.2503077832200231,
+   "lo95": -0.2868888272517182,
+   "hi95": -0.21428704603207405,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of N0, trained with hair inside",
+   "estimate": 0.22015864548228703,
+   "lo95": 0.1785873401147349,
+   "hi95": 0.2584559720801319,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of N0, trained with hair outside",
+   "estimate": -0.205736969062348,
+   "lo95": -0.24202327487942565,
+   "hi95": -0.17041581741619488,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "M0 - N0, hair inside",
+   "estimate": -0.012988438518752754,
+   "lo95": -0.031197853525622057,
+   "hi95": 0.004922847112078879,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "M0 - N0, hair outside",
+   "estimate": 0.09751174479401487,
+   "lo95": 0.06403757381413558,
+   "hi95": 0.13244511618631655,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "estimate": 0.11050018331276762,
+   "lo95": 0.07407177984169609,
+   "hi95": 0.14899843624756207,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, rev_inside",
+   "estimate": 0.4879974788074585,
+   "lo95": 0.44321220054164795,
+   "hi95": 0.5287459151293876,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, rev_outside",
+   "estimate": 0.7989184555459776,
+   "lo95": 0.7605326890623636,
+   "hi95": 0.8328754258488478,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, corr_inside",
+   "estimate": 0.9393319220545452,
+   "lo95": 0.9258804599851905,
+   "hi95": 0.9505701671890738,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, corr_outside",
+   "estimate": 0.6267602280235238,
+   "lo95": 0.5817062561421599,
+   "hi95": 0.6688457007689634,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, rev_inside",
+   "estimate": 0.7988869344272814,
+   "lo95": 0.7659989654892005,
+   "hi95": 0.829810212316124,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, rev_outside",
+   "estimate": 0.5485791512072583,
+   "lo95": 0.5035892617038344,
+   "hi95": 0.590573215666144,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, corr_inside",
+   "estimate": 0.7148650847306568,
+   "lo95": 0.6872282032400628,
+   "hi95": 0.7399374236663556,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, corr_outside",
+   "estimate": 0.8839923322333952,
+   "lo95": 0.8584667700580533,
+   "hi95": 0.9066156482729468,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, rev_inside",
+   "estimate": 0.5009859173262112,
+   "lo95": 0.4556780786269887,
+   "hi95": 0.542906206447189,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, rev_outside",
+   "estimate": 0.7211445628084983,
+   "lo95": 0.6726556358447339,
+   "hi95": 0.764354553590231,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, corr_inside",
+   "estimate": 0.9522253158260847,
+   "lo95": 0.94053777372447,
+   "hi95": 0.9617796513914533,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, corr_outside",
+   "estimate": 0.7734870080757734,
+   "lo95": 0.7324902606518218,
+   "hi95": 0.8122716237357134,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, rev_inside",
+   "estimate": 0.6568043754755915,
+   "lo95": 0.6170434356480031,
+   "hi95": 0.6945132471002236,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, rev_outside",
+   "estimate": 0.45106740641324344,
+   "lo95": 0.4075386791077671,
+   "hi95": 0.4911811336197995,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, corr_inside",
+   "estimate": 0.883773661032599,
+   "lo95": 0.8653139212273863,
+   "hi95": 0.9004327217773362,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, corr_outside",
+   "estimate": 0.9466103021884298,
+   "lo95": 0.9309823546860598,
+   "hi95": 0.9596194527440988,
+   "n_valid": 10000,
+   "encoder": "DermLIP PanDerm-B"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I = interaction of M0",
+   "estimate": 0.5638023036799682,
+   "lo95": 0.5143242695267488,
+   "hi95": 0.6158454571769808,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I of N0",
+   "estimate": 0.33050923279472505,
+   "lo95": 0.2896739685265407,
+   "hi95": 0.36948598750371237,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I(M0) - I(N0)",
+   "estimate": 0.23329307088524315,
+   "lo95": 0.18722403801412027,
+   "hi95": 0.28424835635154355,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of M0, trained with hair inside",
+   "estimate": 0.3130839483274201,
+   "lo95": 0.2711986364494843,
+   "hi95": 0.3559506649803051,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of M0, trained with hair outside",
+   "estimate": -0.25071835535254805,
+   "lo95": -0.28442729329686295,
+   "hi95": -0.2176183173598985,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of N0, trained with hair inside",
+   "estimate": 0.1559774314336732,
+   "lo95": 0.11292185163239296,
+   "hi95": 0.19593366665619996,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss of N0, trained with hair outside",
+   "estimate": -0.17453180136105184,
+   "lo95": -0.20960085124252784,
+   "hi95": -0.14022155456278643,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "M0 - N0, hair inside",
+   "estimate": 0.01623813542596475,
+   "lo95": -0.006218148979188789,
+   "hi95": 0.03807070572788934,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "M0 - N0, hair outside",
+   "estimate": 0.1992558391235943,
+   "lo95": 0.1679741531368017,
+   "hi95": 0.23003863405566802,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "contrast",
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "estimate": 0.18301770369762954,
+   "lo95": 0.14698103668060516,
+   "hi95": 0.2198542880996089,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, rev_inside",
+   "estimate": 0.4581745875122108,
+   "lo95": 0.4124301582453936,
+   "hi95": 0.4996192278449831,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, rev_outside",
+   "estimate": 0.7712585358396309,
+   "lo95": 0.7293444782130586,
+   "hi95": 0.8086049564341006,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, corr_inside",
+   "estimate": 0.944021084812606,
+   "lo95": 0.9312691669669348,
+   "hi95": 0.9548328377641307,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained inside, corr_outside",
+   "estimate": 0.6798740182983052,
+   "lo95": 0.6371148473946766,
+   "hi95": 0.7209983050275077,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, rev_inside",
+   "estimate": 0.7738589613711847,
+   "lo95": 0.7398817234850237,
+   "hi95": 0.8057421775564108,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, rev_outside",
+   "estimate": 0.5231406060186367,
+   "lo95": 0.47875575114803703,
+   "hi95": 0.5646662952498899,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, corr_inside",
+   "estimate": 0.7436754100607417,
+   "lo95": 0.7192447442370264,
+   "hi95": 0.767501975083097,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "M0, trained outside, corr_outside",
+   "estimate": 0.8891454699974324,
+   "lo95": 0.8630254931259542,
+   "hi95": 0.9128317559627693,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, rev_inside",
+   "estimate": 0.44193645208624605,
+   "lo95": 0.39772847700880476,
+   "hi95": 0.48292863819691945,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, rev_outside",
+   "estimate": 0.5979138835199193,
+   "lo95": 0.548159739276395,
+   "hi95": 0.6434987054056645,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, corr_inside",
+   "estimate": 0.9440596707308953,
+   "lo95": 0.9297093606753335,
+   "hi95": 0.9559980056205237,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained inside, corr_outside",
+   "estimate": 0.7834892582903306,
+   "lo95": 0.7420975820072835,
+   "hi95": 0.8208344649425482,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, rev_inside",
+   "estimate": 0.4984165682560942,
+   "lo95": 0.45905823028019394,
+   "hi95": 0.537900324432452,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, rev_outside",
+   "estimate": 0.32388476689504236,
+   "lo95": 0.2872625940738429,
+   "hi95": 0.3595651193045901,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, corr_inside",
+   "estimate": 0.872345829865138,
+   "lo95": 0.852702864571657,
+   "hi95": 0.8907752530984833,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  },
+  {
+   "label": "*",
+   "kind": "weighted auroc",
+   "quantity": "N0, trained outside, corr_outside",
+   "estimate": 0.9401321011364308,
+   "lo95": 0.9229529323236698,
+   "hi95": 0.9553968146595897,
+   "n_valid": 10000,
+   "encoder": "DINOv2-L"
+  }
+ ],
+ "per_fold": [
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "I = interaction of M0",
+   "value": 0.6097693061256169
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "I of N0",
+   "value": 0.43194412809893007
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.35540796003613573
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.25436134608948113
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.20557501899414832
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.22636910910478175
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.05165057259520345
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.20826857731316623
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 0,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.15661800471796278
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "I = interaction of M0",
+   "value": 0.5236043649130621
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "I of N0",
+   "value": 0.44647842719830805
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.3505586427129225
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.17304572220013958
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.17346148653576066
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.2730169406625474
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.021020874665340417
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.11190312906926919
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 1,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.1329240037346096
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "I = interaction of M0",
+   "value": 0.5424907561075099
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "I of N0",
+   "value": 0.3795669330063117
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.3068461635438594
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.23564459256365045
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.16898698937394274
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.21057994363236898
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.0227103606160175
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.06322166903130122
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 2,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.04051130841528372
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "I = interaction of M0",
+   "value": 0.577099574135226
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "I of N0",
+   "value": 0.3739659477804206
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.36748612922219326
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.2096134449130327
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.16254109673704464
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.21142485104337594
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.024904858703787336
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.2338747992136817
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 3,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.25877965791746904
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "I = interaction of M0",
+   "value": 0.29143700480507884
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "I of N0",
+   "value": 0.24776085646345303
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.15291934997203283
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.138517654833046
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.06881360749158505
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.17894724897186798
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.010128253417108879
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.1551348490600103
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "PanDerm-L",
+   "fold": 4,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.14500659564290141
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "I = interaction of M0",
+   "value": 0.6704221458121578
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "I of N0",
+   "value": 0.5018223185827826
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.3805335565626299
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.2898885892495279
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.28508933613419885
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.2167329824485837
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.025360385109053585
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.09311977909686858
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 0,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.067759393987815
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "I = interaction of M0",
+   "value": 0.5969438944025002
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "I of N0",
+   "value": 0.4853197655366034
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.34049544079782224
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.25644845360467794
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.2269818348526068
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.2583379306839966
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.0025764462027609847
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.10848722905049446
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 1,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.11106367525325544
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "I = interaction of M0",
+   "value": 0.5893096177317603
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "I of N0",
+   "value": 0.41673844079902034
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.34399900709074416
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.2453106106410161
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.2197513692659383
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.19698707153308204
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.036791389011954556
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.06510770979286529
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 2,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.10189909880481984
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "I = interaction of M0",
+   "value": 0.5713813320676587
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "I of N0",
+   "value": 0.47048135877778785
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.3408329791426664
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.23054835292499232
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.2709019802774808
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.19957937850030705
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.046008288856244195
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.131976477698589
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 3,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.1779847665548332
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "I = interaction of M0",
+   "value": 0.3780868097786343
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "I of N0",
+   "value": 0.2551161890269804
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.14874390009873306
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.22934290967990123
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.09806870688120961
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.1570474821457708
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.004926453631858063
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.08886752833125666
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DermLIP PanDerm-B",
+   "fold": 4,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.09379398196311473
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "I = interaction of M0",
+   "value": 0.6672376067118062
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "I of N0",
+   "value": 0.4290523317824896
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.3980402948296867
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.2691973118821195
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.24370487470839086
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.18534745707409875
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.03757998471533619
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.2744759849944408
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 0,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.23689600027910462
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "I = interaction of M0",
+   "value": 0.6555517618830796
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "I of N0",
+   "value": 0.36090702332851965
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.35614083389863693
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.2994109279844427
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.13291740019023546
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.2279896231382842
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "M0 - N0, hair inside",
+   "value": -0.017338562139637803
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.07767717334997437
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 1,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.09501573548961217
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "I = interaction of M0",
+   "value": 0.5136004003567407
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "I of N0",
+   "value": 0.29472903009591067
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.2554306364716403
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.2581697638851004
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.1426251734255929
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.15210385667031778
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.018520001296971067
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.15814894415641834
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 2,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.13962894285944727
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "I = interaction of M0",
+   "value": 0.6179921652279913
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "I of N0",
+   "value": 0.35189106809156834
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.3809994290909946
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.23699273613699667
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.19344553256503116
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.15844553552653717
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.023462789932700234
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.24480753519397086
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 3,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.22134474526127063
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "I = interaction of M0",
+   "value": 0.3646295842202223
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "I of N0",
+   "value": 0.2159667106751363
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "loss of M0, trained with hair inside",
+   "value": 0.17480854734614149
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "loss of M0, trained with hair outside",
+   "value": -0.1898210368740808
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "loss of N0, trained with hair inside",
+   "value": 0.06719417627911506
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "loss of N0, trained with hair outside",
+   "value": -0.14877253439602123
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "M0 - N0, hair inside",
+   "value": 0.01896646332445384
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "M0 - N0, hair outside",
+   "value": 0.24116955792316686
+  },
+  {
+   "label": "*",
+   "part": "4",
+   "encoder": "DINOv2-L",
+   "fold": 4,
+   "quantity": "(M0 - N0) with hair outside minus (M0 - N0) with hair inside",
+   "value": 0.222203094598713
+  }
+ ]
+}

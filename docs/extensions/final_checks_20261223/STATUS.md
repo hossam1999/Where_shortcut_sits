@@ -37,3 +37,5 @@ All times are UTC. Every row of this study is "*".
   - ISIC 2018, RW-all: in all five splits the raking of the melanoma images stops after 200 rounds with a remaining difference of 0.09. In ISIC 2019 it reaches every margin in 7 or 8 rounds.
   - ISIC 2018, LLR-hair: the four validation groups have only 5 to 11 images each, so its cross-validation scores (0.95 to 1.0) are not reliable. In ISIC 2019 they have 93 to 114.
   - The queue script ended with exit code 1 only because its last line prints a list of failures that does not exist. All 70 result files are complete.
+- 2026-12-23 19:55 to 19:56 — **Scored once per part** after `choices.json` was verified on the remote (sha256 `52704df8…`). Private score files: part 1 `a85c4d24…`, part 2 `fcb58078…`, part 3 `ce4af5cc…`, part 4 `7957f9fd…`.
+- 2026-12-23 20:02 — **Statistics, predictions and report done.** A second run gave identical statistics for all four parts. After scoring, one descriptive script was added (`fc_artifact_check.py`, artifact labels only) to explain LLR-hair's 0.983 in ISIC 2018; it changes no result.

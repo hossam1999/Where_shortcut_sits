@@ -1,0 +1,3564 @@
+{
+ "rows": [
+  {
+   "label": "*",
+   "kind": "primary",
+   "quantity": "C3: I, link 70/30, mean of five assignments",
+   "estimate": 0.09526262478437572,
+   "lo95": 0.07973807527186534,
+   "hi95": 0.11630649600884362,
+   "n_valid": 10000,
+   "lo9917": 0.07428075694801088,
+   "hi9917": 0.1231036041450716,
+   "smallest_seed": 0.06737895245869896,
+   "largest_seed": 0.14342832394309435,
+   "sd_over_seeds": 0.028777817085577403,
+   "result": "The effect was also present with a weaker link (70/30)"
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I, link 50/50, mean of five assignments",
+   "estimate": -0.0021682185321059587,
+   "lo95": -0.006371050655465797,
+   "hi95": 0.0018109602047863378,
+   "n_valid": 10000,
+   "smallest_seed": -0.01795076990858957,
+   "largest_seed": 0.017850414622020194,
+   "sd_over_seeds": 0.013277187588714056
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-in, link 50/50, mean of five assignments",
+   "estimate": -0.003277505216156973,
+   "lo95": -0.006371868071684252,
+   "hi95": -0.00029823870585990003,
+   "n_valid": 10000,
+   "smallest_seed": -0.019247014432937304,
+   "largest_seed": 0.017482750444457573,
+   "sd_over_seeds": 0.013568776899047048
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-out, link 50/50, mean of five assignments",
+   "estimate": -0.001109286684051014,
+   "lo95": -0.005481012255832232,
+   "hi95": 0.0031626444792713176,
+   "n_valid": 10000,
+   "smallest_seed": -0.0017831095733020774,
+   "largest_seed": -0.00036766417756262104,
+   "sd_over_seeds": 0.0005124105655384373
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I, link 60/40, mean of five assignments",
+   "estimate": 0.03479349384443007,
+   "lo95": 0.027686979871309855,
+   "hi95": 0.04476550083052716,
+   "n_valid": 10000,
+   "smallest_seed": 0.018624137803538,
+   "largest_seed": 0.0613670737384453,
+   "sd_over_seeds": 0.016009180224429955
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-in, link 60/40, mean of five assignments",
+   "estimate": 0.03368420716037905,
+   "lo95": 0.027130882027759956,
+   "hi95": 0.04233817526394872,
+   "n_valid": 10000,
+   "smallest_seed": 0.017327893279190265,
+   "largest_seed": 0.06099940956088268,
+   "sd_over_seeds": 0.016355339235893558
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-out, link 60/40, mean of five assignments",
+   "estimate": -0.001109286684051014,
+   "lo95": -0.005481012255832232,
+   "hi95": 0.0031626444792713176,
+   "n_valid": 10000,
+   "smallest_seed": -0.0017831095733020774,
+   "largest_seed": -0.00036766417756262104,
+   "sd_over_seeds": 0.0005124105655384373
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-in, link 70/30, mean of five assignments",
+   "estimate": 0.09415333810032471,
+   "lo95": 0.07931975180123604,
+   "hi95": 0.11353753272752397,
+   "n_valid": 10000,
+   "smallest_seed": 0.06608270793435123,
+   "largest_seed": 0.14306065976553173,
+   "sd_over_seeds": 0.029182125547290924
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-out, link 70/30, mean of five assignments",
+   "estimate": -0.001109286684051014,
+   "lo95": -0.005481012255832232,
+   "hi95": 0.0031626444792713176,
+   "n_valid": 10000,
+   "smallest_seed": -0.0017831095733020774,
+   "largest_seed": -0.00036766417756262104,
+   "sd_over_seeds": 0.0005124105655384373
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I, link 80/20, mean of five assignments",
+   "estimate": 0.20528610064910238,
+   "lo95": 0.17883426324319876,
+   "hi95": 0.2383700548578271,
+   "n_valid": 10000,
+   "smallest_seed": 0.17867354289008808,
+   "largest_seed": 0.23016068180796745,
+   "sd_over_seeds": 0.020893929216031146
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-in, link 80/20, mean of five assignments",
+   "estimate": 0.20417681396505136,
+   "lo95": 0.17847269644547356,
+   "hi95": 0.23584363276266668,
+   "n_valid": 10000,
+   "smallest_seed": 0.1776694672547553,
+   "largest_seed": 0.22979301763040483,
+   "sd_over_seeds": 0.021193700044186824
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-out, link 80/20, mean of five assignments",
+   "estimate": -0.001109286684051014,
+   "lo95": -0.005481012255832232,
+   "hi95": 0.0031626444792713176,
+   "n_valid": 10000,
+   "smallest_seed": -0.0017831095733020774,
+   "largest_seed": -0.00036766417756262104,
+   "sd_over_seeds": 0.0005124105655384373
+  },
+  {
+   "label": "*",
+   "kind": "interaction",
+   "quantity": "I, link 90/10, mean of five assignments",
+   "estimate": 0.3889626877865293,
+   "lo95": 0.35338843486274185,
+   "hi95": 0.4276442079572347,
+   "n_valid": 10000,
+   "smallest_seed": 0.35390344251866523,
+   "largest_seed": 0.4231157031563685,
+   "sd_over_seeds": 0.030340016854392835
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-in, link 90/10, mean of five assignments",
+   "estimate": 0.3878534011024783,
+   "lo95": 0.35304164339585176,
+   "hi95": 0.42556108046702645,
+   "n_valid": 10000,
+   "smallest_seed": 0.35289936688333245,
+   "largest_seed": 0.4220203636466586,
+   "sd_over_seeds": 0.03061653504993599
+  },
+  {
+   "label": "*",
+   "kind": "loss",
+   "quantity": "loss A1-out, link 90/10, mean of five assignments",
+   "estimate": -0.001109286684051014,
+   "lo95": -0.005481012255832232,
+   "hi95": 0.0031626444792713176,
+   "n_valid": 10000,
+   "smallest_seed": -0.0017831095733020774,
+   "largest_seed": -0.00036766417756262104,
+   "sd_over_seeds": 0.0005124105655384373
+  }
+ ],
+ "per_fold": [
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.013466765505312672
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.0186557944156166
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.005189028910303928
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.01518050771782109
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.006123230003826974
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.009057277713994116
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.03764052039914112
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.02425161045850699
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.01338890994063413
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.02027197179551754
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.0254343993956182
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005162427600100661
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.0026923076923077716
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.012948717948717992
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.01025641025641022
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "I",
+   "value": -0.021126760563380254
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": -0.015567086730911783
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.00555967383246847
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "I",
+   "value": -0.00038270187523914423
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": -0.008291873963515717
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.007909172088276573
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.004294556018693996
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": -0.01225211570039153
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016546671719085526
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "I",
+   "value": -0.018005540166204925
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": -0.012591286829513937
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005414253336690988
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "I",
+   "value": -0.009871794871794903
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": -0.001410256410256494
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.00846153846153841
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "I",
+   "value": -0.03521126760563387
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": -0.02483320978502601
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.010378057820607856
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "I",
+   "value": -0.01071565250669737
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": -0.02041076667942343
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.00969511417272606
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "I",
+   "value": -0.007831249210559554
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": -0.02564102564102566
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.017809776430466107
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "I",
+   "value": -0.008687987912364581
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": -0.008939813648954908
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": -0.0002518257365903276
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "I",
+   "value": -0.027307692307692255
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": -0.016410256410256396
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.010897435897435859
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "I",
+   "value": -0.02162095379293305
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": -0.012478379046207078
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.009142574746725973
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.003699451460645542
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": -0.0066334991708125735
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.010332950631458115
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.01957812302639894
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.003284072249589487
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016294050776809454
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "I",
+   "value": -0.007680684966003493
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": -0.00528834046839588
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.0023923444976076125
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "I",
+   "value": -0.006153846153846176
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.003461538461538405
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.009615384615384581
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.0018532246108227124
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.005683222139856614
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.0038299975290339017
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.007016201046051829
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": -0.0010205383339710883
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.008036739380022917
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.012883668056081987
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": -0.0037893141341416303
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016672982190223617
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "I",
+   "value": -0.008058423570888928
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": -0.0032737345756737035
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.004784688995215225
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "I",
+   "value": -0.010128205128205114
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": -0.0029487179487179827
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "50/50",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.007179487179487132
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.06659253768223372
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.07178156659253765
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.005189028910303928
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.05102691669855841
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.041969638984564295
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.009057277713994116
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.09170140204622967
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.07831249210559554
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.01338890994063413
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.06610425585494839
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.07126668345504905
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005162427600100661
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.03141025641025641
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.04166666666666663
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.01025641025641022
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.03582900914257481
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.04138868297504328
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.00555967383246847
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.031253986477867035
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.023344814389590463
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.007909172088276573
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.058986990021472785
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.04244031830238726
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016546671719085526
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.007806597834298601
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.01322085117098959
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005414253336690988
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.009871794871794903
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.018333333333333313
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.00846153846153841
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.030763528539659024
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.04114158636026688
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.010378057820607856
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.014415103967342802
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.004719989794616741
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.00969511417272606
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.016294050776809343
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": -0.0015157256536567631
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.017809776430466107
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.015109544195416769
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.014857718458826441
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": -0.0002518257365903276
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.016538461538461613
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.02743589743589747
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.010897435897435859
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.029280948851000743
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.038423523597726716
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.009142574746725973
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.028702640642939148
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.018369690011481032
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.010332950631458115
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.0620184413287862
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.045724390551976746
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016294050776809454
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.01246537396121894
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.014857718458826552
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.0023923444976076125
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.018589743589743635
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.028205128205128216
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.009615384615384581
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.05053125772176914
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.05436125525080304
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.0038299975290339017
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.03584640898073721
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.027809669600714293
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.008036739380022917
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.05090311986863716
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.03423013767841354
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016672982190223617
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.015487282800302316
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.02027197179551754
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.004784688995215225
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.02230769230769236
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.029487179487179493
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "60/40",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.007179487179487132
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.1517173214726959
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.15690635038299983
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.005189028910303928
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.11621380278096693
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.10715652506697282
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.009057277713994116
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.18150814702538853
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.1681192370847544
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.01338890994063413
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.16142029715436923
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.1665827247544699
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005162427600100661
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.10628205128205126
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.11653846153846148
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.01025641025641022
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.11193476649369904
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.11749444032616752
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.00555967383246847
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.07705064421482333
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.06914147212654675
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.007909172088276573
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.11911077428318806
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.10256410256410253
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016546671719085526
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.06169730546461849
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.06711155880130948
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005414253336690988
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.05166666666666664
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.06012820512820505
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.00846153846153841
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.09772671114405729
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.10810476896466514
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.010378057820607856
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.07500956754688093
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.06531445337415487
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.00969511417272606
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.0673234811165846
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.04951370468611849
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.017809776430466107
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.047091412742382266
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.04683958700579194
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": -0.0002518257365903276
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.04974358974358983
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.06064102564102569
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.010897435897435859
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.1082283172720534
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.11737089201877937
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.009142574746725973
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.08215333588467921
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.0718203852532211
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.010332950631458115
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.1292156119742328
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.11292156119742336
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016294050776809454
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.07227398640141036
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.07466633089901797
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.0023923444976076125
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.08653846153846156
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.09615384615384615
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.009615384615384581
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.09908574252532731
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.10291574005436122
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.0038299975290339017
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.09542033422630425
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.08738359484628133
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.008036739380022917
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.1091322470632815
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.09245926487305789
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016672982190223617
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.06081591538655262
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.06560060438176785
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.004784688995215225
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.06320512820512825
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.07038461538461538
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "70/30",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.007179487179487132
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.24808500123548305
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.253274030145787
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.005189028910303928
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.208317387421865
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.1992601097078709
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.009057277713994116
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.2541366679297714
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.24074775798913728
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.01338890994063413
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.25308486527323104
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.2582472928733317
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005162427600100661
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.18717948717948718
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.1974358974358974
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.01025641025641022
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.26575240919199405
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.2713120830244625
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.00555967383246847
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.18739635157545598
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.1794871794871794
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.007909172088276573
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.20866489832007085
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.19211822660098532
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016546671719085526
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.11886174767061197
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.12427600100730296
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005414253336690988
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.11269230769230776
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.12115384615384617
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.00846153846153841
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.23894242648875708
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.24932048430936493
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.010378057820607856
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.20436280137772678
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.19466768720500072
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.00969511417272606
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.19830743968675013
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.18049766325628402
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.017809776430466107
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.20763031981868552
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.2073784940820952
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": -0.0002518257365903276
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.1692307692307693
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.18012820512820515
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.010897435897435859
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.2343711391153941
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.24351371386212006
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.009142574746725973
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.21546115575966318
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.20512820512820507
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.010332950631458115
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.2723253757736517
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.2560313249968422
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016294050776809454
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.20108285066733822
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.20347519516494583
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.0023923444976076125
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.18320512820512824
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.19282051282051282
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.009615384615384581
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.21769211761798857
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.22152211514702247
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.0038299975290339017
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.1856104094910065
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.17757367011098357
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.008036739380022917
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.21295945433876473
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.1962864721485411
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016672982190223617
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.17577436414001524
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.18055905313523046
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.004784688995215225
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.1710256410256411
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.17820512820512824
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "80/20",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.007179487179487132
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.46145292809488514
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.46664195700518907
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.005189028910303928
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.4439341752774589
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.43487689756346476
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.009057277713994116
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.4225085259568019
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.40911961601616775
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.01338890994063413
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.39435910350037784
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.3995215311004785
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005162427600100661
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.36397435897435904
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.37423076923076926
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 0,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.01025641025641022
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.42760069187052135
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.4331603657029898
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.00555967383246847
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.3876769996172982
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.3797678275290216
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.007909172088276573
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.4166982442844512
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.40015157256536565
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016546671719085526
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.2970284563082347
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.3024427096449257
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.005414253336690988
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.24051282051282064
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.24897435897435904
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 1,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.00846153846153841
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.4089448974549049
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.4193229552755128
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.010378057820607856
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.42862610026789116
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.4189309860951651
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.00969511417272606
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.33775419982316535
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.31994442339269924
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.017809776430466107
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.38201964240745406
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.38176781667086374
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": -0.0002518257365903276
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.3564102564102565
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.36730769230769234
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 2,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.010897435897435859
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.41326908821349145
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.4224116629602174
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.009142574746725973
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.46906493175149894
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.4587319811200408
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.010332950631458115
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.5009473285335354
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.48465327775672595
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016294050776809454
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.3597330647192143
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.3621254092168219
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.0023923444976076125
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.3725641025641026
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.3821794871794872
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 3,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.009615384615384581
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "I",
+   "value": 0.3769458858413639
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-in",
+   "value": 0.3807758833703978
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 0,
+   "quantity": "loss A1-out",
+   "value": 0.0038299975290339017
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "I",
+   "value": 0.3357571118765149
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-in",
+   "value": 0.327720372496492
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 1,
+   "quantity": "loss A1-out",
+   "value": -0.008036739380022917
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "I",
+   "value": 0.41227737779461926
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-in",
+   "value": 0.39560439560439564
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 2,
+   "quantity": "loss A1-out",
+   "value": -0.016672982190223617
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "I",
+   "value": 0.3784940820951902
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-in",
+   "value": 0.3832787710904054
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 3,
+   "quantity": "loss A1-out",
+   "value": 0.004784688995215225
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "I",
+   "value": 0.3355128205128206
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-in",
+   "value": 0.34269230769230774
+  },
+  {
+   "label": "*",
+   "part": "2",
+   "link": "90/10",
+   "seed": 4,
+   "fold": 4,
+   "quantity": "loss A1-out",
+   "value": 0.007179487179487132
+  }
+ ]
+}
