@@ -36,7 +36,7 @@ def cbd_labels(m, k, ids, part):
     import data as Dt; D16 = Dt.p16_data(); d = pd.read_csv(CBD / f"split{k}_{part}.csv"); d = d.assign(iid=[D16.image_id(x) for x in d["image"]]).set_index("iid").loc[list(ids)]; return (d[D16.ARTS].to_numpy() > .5).astype(int)
 
 
-def n19_files(): X = [N.PRIV, W / "n19x"]; return {"clean": [N.PRIV / "pd/n19_clean.npz"], **{v: [p / f"pd/n19_{v}.npz" for p in X] for v in lc.POS}}
+def n19_files(both): X = [N.PRIV, W / "n19x"] if both else [N.PRIV]; return {"clean": [N.PRIV / "pd/n19_clean.npz"], **{v: [p / f"pd/n19_{v}.npz" for p in X] for v in lc.POS}}
 
 
 def n19_feasible(both):
@@ -61,7 +61,7 @@ def full(m, s, k):
 def raw(m, s, k, crop=False, clean_only=False):
     """(training and validation rows without test rows, artifact labels of the validation images)."""
     if s in ("ISIC2019", "ISIC2019b09"):
-        b = "1" if s == "ISIC2019" else "0.9"; S = N.split_set(b, k); f = n19_files(); f = {"clean": f["clean"]} if clean_only else f; R = N.raw_split(S, Files(f), n19_feasible(b == "0.9"), N.name(b, k)); d = pd.read_csv(N.TRAPS / f"val_bias_{b}_{k}.csv"); d.index = N.plain(d.image); va = (d.loc[R["ids"][R["va"]], N.ARTS].to_numpy() > N.THR).astype(int); assert not set(R["ids"]) & set(S["test"].image)
+        b = "1" if s == "ISIC2019" else "0.9"; S = N.split_set(b, k); f = n19_files(b == "0.9"); f = {"clean": f["clean"]} if clean_only else f; R = N.raw_split(S, Files(f), n19_feasible(b == "0.9"), N.name(b, k)); d = pd.read_csv(N.TRAPS / f"val_bias_{b}_{k}.csv"); d.index = N.plain(d.image); va = (d.loc[R["ids"][R["va"]], N.ARTS].to_numpy() > N.THR).astype(int); assert not set(R["ids"]) & set(S["test"].image)
     elif s == "hair":
         k, t = str(k).split("-"); E = H.load_design(); tr, va = E[("main", int(k), f"train_{t}")], E[("main", int(k), f"val_{t}")]; T = pd.read_csv(H.PRIV / "place.csv", dtype={"image": str}); feas = set(T.image[T.feasible]); ids = set(tr.image) | set(va.image); R = H.raw(tr, va, H.Store.load(("clean",) + lc.POS, ids), f"hair_{k}_{t}", feasible=feas); va = va.set_index("image").a.loc[R["ids"][R["va"]]].to_numpy().astype(int)[:, None]
     else:
