@@ -1,0 +1,18 @@
+{
+ "encoder": "DermLIP PanDerm-B",
+ "relative_differences": {
+  "part_D_view0_vs_plain": 0.0,
+  "part_H_view0_vs_plain": 0.0,
+  "part_H_embedding_is_the_mean_of_eight_plain_passes": 0.0,
+  "part_H_batch_of_views_vs_one_view_at_a_time": 0.0
+ },
+ "images": 4,
+ "weights": "redlessone/DermLIP_PanDerm-base-w-PubMed-256",
+ "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
+ "sha256": {
+  "open_clip_config.json": "b30d5e277eb2f7e7a6105a801a6282a8a51d3200e67c294707fb304d0d6138bf",
+  "open_clip_model.safetensors": "c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf"
+ },
+ "loader": "SiyuanYan1/Derm1M",
+ "loader_commit": "92d8fa9d9775aaf65bf3150c998d32daf4f1d32f"
+}
