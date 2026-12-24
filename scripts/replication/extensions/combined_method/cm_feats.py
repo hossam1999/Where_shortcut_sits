@@ -102,7 +102,11 @@ def crop_inputs(ds):
         for f in (N.PRIV, N19X): t = pd.read_csv(f / "table.csv", dtype={"image": str}); G = np.load(f / "masks224.npy", mmap_mode="r"); assert len(G) == len(t); M.update({i: G[j] for j, i in enumerate(t.image)}); T.append(t)
         read = Q.read
     else:                                                                           # hair: only the images of A79's main design
-        sys.path.insert(0, str(cm.EXT / "hair_location")); import hl_prep as Q; t = pd.read_csv(H.PRIV / "place.csv", dtype={"image": str}); k = pd.read_csv(H.PRIV / "cohort.csv", dtype={"image": str}); r = dict(zip(k.image, k.row)); G = np.load(H.PRIV / "masks224.npy", mmap_mode="r"); u = set(el.main_design().image); t = t[t.image.isin(u)]; M = {i: G[r[i]] for i in t.image}; T = [t]; read = Q.read
+        sys.path.insert(0, str(cm.EXT / "hair_location")); import hl_prep as Q; t = pd.read_csv(H.PRIV / "place.csv", dtype={"image": str}); k = pd.read_csv(H.PRIV / "cohort.csv", dtype={"image": str}); r = dict(zip(k.image, k.row)); G = np.load(H.PRIV / "masks224.npy", mmap_mode="r"); u = set(el.main_design().image); t = t[t.image.isin(u)].reset_index(drop=True); M = {i: G[r[i]] for i in t.image}; read = Q.read
+        a77 = pd.read_csv(N.PRIV / "table.csv", dtype={"image": str}).set_index("image"); t["feasible"] = t.feasible & t.trainval          # discs exist only for training / validation images
+        for v in ("inside", "outside"):                                             # A79's table leaves the disc hashes of images rendered by A77 empty: they stand in A77's table
+            q = t.feasible & t["sha_" + v].isna(); assert not t.disc_needed[q].any(); t.loc[q, "sha_" + v] = a77["sha_" + v].loc[t.image[q]].to_numpy(); assert t.loc[t.feasible, "sha_" + v].notna().all()
+        T = [t]
     T = pd.concat(T, ignore_index=True); R = {r.image: r for r in T.itertuples()}
     def make(v):
         def load(i):

@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-24 02:19",
+ "utc": "2026-12-24 02:42",
  "recipe": {
   "pd": "pdfeat.run, PanDerm-L, 8 views, blocks 15, 18, 21 and the pooled feature",
   "crop": "armv7.ring_zoom, armv3 class token and mean patch token of the last four layers, 8 views"
@@ -233,6 +233,15 @@
     2048
    ],
    "keys_sha256": "3d990e579d95721aac8860ecb5236873d172dcebc81d575133d97a0387e50dac"
+  },
+  "crop/hair_clean.npz": {
+   "sha256": "e11d16434200601376e71f7d354ccbf3da06ba86fab1a329ebfc69c1770eb0d6",
+   "images": 12687,
+   "shape": [
+    12687,
+    2048
+   ],
+   "keys_sha256": "479f65ef5154790f1e892aa464e5997edd9350230822825f9b98f77cedebbf03"
   },
   "n19x/pd/n19_inside.npz": {
    "sha256": "9ee6ed7022d4cd1af4a4b2de5a7bfd5b8f762eca1c86515f14098514d3ef7239",
