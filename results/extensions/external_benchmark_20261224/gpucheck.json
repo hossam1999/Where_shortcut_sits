@@ -1,0 +1,12 @@
+{
+ "PD whole image": 0.0,
+ "PD lesion crop": 0.0,
+ "VIT whole image": 0.0,
+ "VIT lesion crop shape": [
+  24,
+  1536
+ ],
+ "mask pixels that differ": 0,
+ "largest relative difference allowed": 0.005,
+ "ok": true
+}

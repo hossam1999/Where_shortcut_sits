@@ -1,0 +1,49 @@
+{
+ "Derm7pt-D": {
+  "list": "edraAtlas/atlas-dermato-all.csv",
+  "list_sha256": "1830078b1712123a1e477a12ab26a0ef1afabd3564b3c3664e778d92f69ae15f",
+  "images_in_list": 872,
+  "images_found": 872,
+  "missing": [],
+  "unit": "case",
+  "units": 871,
+  "identical_files": 0,
+  "files_sha256": "77be55fb2b7785d447f9030945543a57a83d392b96e39d77c578992d68a5b5d3"
+ },
+ "Derm7pt-C": {
+  "list": "edraAtlas/atlas-clinical-all.csv",
+  "list_sha256": "1f706098c96a01fddac9080b0ed170c9e6a075e115d27654ac199087975664d8",
+  "images_in_list": 839,
+  "images_found": 838,
+  "missing": [
+   "nbl051"
+  ],
+  "unit": "case",
+  "units": 839,
+  "identical_files": 0,
+  "files_sha256": "7f91436448de044d919271f7c93c2700fe38eb20cc89ebcca41a43a2e0aedba0"
+ },
+ "PAD": {
+  "list": "pad-ufes/padufes-test-wocarc.csv",
+  "list_sha256": "5547285cb5385c24494733ee058e52365700224b651c838245ab1e189f4518fd",
+  "images_in_list": 531,
+  "images_found": 531,
+  "missing": [],
+  "unit": "patient_id",
+  "units": 385,
+  "identical_files": 1,
+  "files_sha256": "6ebd6c5fe839fcd60d85e7d16d903fd2b62eed1cc2c7a26aebd452022487b747"
+ },
+ "PH2": {
+  "list": "ph2images/ph2.csv",
+  "list_sha256": "32da2461eea77064976e56a6de4e3fa5abaa178a0fac9b2919f5ce9550f3e7d7",
+  "images_in_list": 200,
+  "images_found": 0,
+  "missing": "collection not on the machine",
+  "unit": "image",
+  "units": 200,
+  "identical_files": 0,
+  "files_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "cases_in_both_Derm7pt_lists": 839
+}
