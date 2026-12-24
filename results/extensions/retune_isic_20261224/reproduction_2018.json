@@ -1,0 +1,115 @@
+{
+ "utc": "2026-12-24 15:29",
+ "training_rows": [
+  {
+   "split": 1,
+   "training_images": 1770,
+   "melanomas": 358,
+   "groups_with_more_than_one_image": 0,
+   "largest_group": 1
+  },
+  {
+   "split": 2,
+   "training_images": 1765,
+   "melanomas": 358,
+   "groups_with_more_than_one_image": 0,
+   "largest_group": 1
+  },
+  {
+   "split": 3,
+   "training_images": 1766,
+   "melanomas": 358,
+   "groups_with_more_than_one_image": 0,
+   "largest_group": 1
+  },
+  {
+   "split": 4,
+   "training_images": 1768,
+   "melanomas": 358,
+   "groups_with_more_than_one_image": 0,
+   "largest_group": 1
+  },
+  {
+   "split": 5,
+   "training_images": 1769,
+   "melanomas": 358,
+   "groups_with_more_than_one_image": 0,
+   "largest_group": 1
+  }
+ ],
+ "rows": [
+  {
+   "benchmark": "ISIC 2018",
+   "split": 1,
+   "classifier": "N0",
+   "lambda": 0.0,
+   "C": 30.0,
+   "committed": 0.4415892373209446,
+   "refitted": 0.4415892373209446,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2018",
+   "split": 1,
+   "classifier": "N1",
+   "lambda": 0.0,
+   "C": 0.3,
+   "committed": 0.6818621757646148,
+   "refitted": 0.6818621757646148,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2018",
+   "split": 1,
+   "classifier": "RW-all",
+   "lambda": 0.0,
+   "C": 0.3,
+   "committed": 0.8166860240030971,
+   "refitted": 0.8166860240030971,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2018",
+   "split": 1,
+   "classifier": "T4",
+   "lambda": 1.0,
+   "C": 0.3,
+   "committed": 0.6846044650922698,
+   "refitted": 0.6846044650922698,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 2.224109785231576e-11,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2018",
+   "split": 1,
+   "classifier": "T4 by stages.fit8",
+   "lambda": 1.0,
+   "C": 0.3,
+   "committed": 0.6846044650922698,
+   "refitted": 0.6846044650922698,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2018",
+   "split": 1,
+   "classifier": "T5",
+   "lambda": 1.0,
+   "C": 30.0,
+   "committed": 0.8377048651438895,
+   "refitted": 0.8377048651438895,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 6.468338910747828e-05,
+   "within_1e-6": true
+  }
+ ],
+ "stop": false
+}

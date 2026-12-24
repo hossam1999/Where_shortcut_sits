@@ -1,0 +1,79 @@
+{
+ "utc": "2026-12-24 15:29",
+ "training_rows": [
+  {
+   "split": 1,
+   "training_images": 12156,
+   "melanomas": 2189,
+   "groups_with_more_than_one_image": 1997,
+   "largest_group": 18
+  },
+  {
+   "split": 2,
+   "training_images": 12156,
+   "melanomas": 2183,
+   "groups_with_more_than_one_image": 1969,
+   "largest_group": 17
+  },
+  {
+   "split": 3,
+   "training_images": 12150,
+   "melanomas": 2180,
+   "groups_with_more_than_one_image": 1987,
+   "largest_group": 17
+  },
+  {
+   "split": 4,
+   "training_images": 12143,
+   "melanomas": 2167,
+   "groups_with_more_than_one_image": 1997,
+   "largest_group": 19
+  },
+  {
+   "split": 5,
+   "training_images": 12149,
+   "melanomas": 2182,
+   "groups_with_more_than_one_image": 1990,
+   "largest_group": 17
+  }
+ ],
+ "rows": [
+  {
+   "benchmark": "ISIC 2019",
+   "split": 1,
+   "classifier": "N0",
+   "lambda": 0.0,
+   "C": 3.0,
+   "committed": 0.5702476385240207,
+   "refitted": 0.5702476385240207,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2019",
+   "split": 1,
+   "classifier": "N1",
+   "lambda": 0.0,
+   "C": 30.0,
+   "committed": 0.7260256536201434,
+   "refitted": 0.7260256536201434,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  },
+  {
+   "benchmark": "ISIC 2019",
+   "split": 1,
+   "classifier": "RW-all",
+   "lambda": 0.0,
+   "C": 30.0,
+   "committed": 0.7539218264921215,
+   "refitted": 0.7539218264921215,
+   "difference": 0.0,
+   "largest_difference_of_a_score": 0.0,
+   "within_1e-6": true
+  }
+ ],
+ "stop": false
+}
