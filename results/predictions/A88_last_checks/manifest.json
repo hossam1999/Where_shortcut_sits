@@ -1,0 +1,141 @@
+{
+ "script": "scripts/replication/extensions/last_checks/lx_run.py",
+ "groups": "the numbers of the committed files of A74, A77 and A86",
+ "files": {
+  "part1_hiba_links_whole_image.csv.gz": {
+   "rows": 60950,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "5d350e060ce352f4b6eeb3a85c7d6fd741e8843b057b55e82558530f2e264f7e",
+   "bytes": 992213
+  },
+  "part3_disc_without_a_link_hiba.csv.gz": {
+   "rows": 9752,
+   "images": 1219,
+   "columns": [
+    "image",
+    "study",
+    "fold",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "d861b5c3f4010cb2f6b82887ae6dac3f60ba620adb29254bbda2d277b13d927d",
+   "bytes": 129604
+  },
+  "part3_disc_without_a_link_bcn20000.csv.gz": {
+   "rows": 48312,
+   "images": 6039,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "4f200bc0bc18d1858712988edd6e1ab97b6d6f7a797e95c407b8580274aff1d6",
+   "bytes": 792649
+  },
+  "part3_disc_without_a_link_pad_ufes_20.csv.gz": {
+   "rows": 2640,
+   "images": 330,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "38d1e9ef852e8ed924c86ba29a9df503da9ee0b638d2e47461b52a0feff06a77",
+   "bytes": 41151
+  },
+  "part3_disc_without_a_link_ham10000.csv.gz": {
+   "rows": 11704,
+   "images": 1463,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "58620a7653ae283a54fda5687f059d8e7047ad282b0e4f6ed59b1baeef61e01c",
+   "bytes": 197830
+  },
+  "part4_isic2018_traps_small_c.csv.gz": {
+   "rows": 18540,
+   "images": 975,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "c815802533260d7460da29f05833e3ebcc4db84a7deb988bcaea8ff8a3105503",
+   "bytes": 257607
+  },
+  "part4_isic2019_traps_small_c.csv.gz": {
+   "rows": 185430,
+   "images": 8338,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "aba7257dc354ccb2541ff2ce09869079c150ed0846a3abf8d4a5addbd0bfd89f",
+   "bytes": 3122735
+  },
+  "part4_isic2019_unbiased.csv.gz": {
+   "rows": 5493,
+   "images": 1831,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "49ba971e832dc98dbd4db08c1612fc3c68ea1a1afb73228600ec303df3998b5f",
+   "bytes": 93772
+  }
+ }
+}

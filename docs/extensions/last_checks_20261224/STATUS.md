@@ -14,3 +14,6 @@ Times are UTC. The protocol is not edited after the first fit on real labels; la
 | 19:17 | **Missing disc features extracted** (`features.json`): 518 images, both positions, masked and whole. 12 images per data set that A86 already had were extracted again: difference exactly 0. The mask hides the disc outside: it changes no masked view of the new images (in A86: 0 of 1,072, 3 of 3,255 and 9 of 7,240). |
 | 19:19 | **Rehearsal with random scores** in a scratch folder: publishing, statistics and tables work, and A87's values at C = 0.3 to 30 are reproduced exactly from its committed predictions. A rounding sign in the table script was corrected. 90/10 with assignment 0 gives A83's whole-image classifiers back (same settings, same hash of the weights). No new classifier has been scored on a test set. |
 | 19:25 | Fits finished: 45 of 45 tasks (25 of Part 1, 20 of Part 4), no failed setting, no crash. No new classifier has been scored on a test set. |
+| 19:25 | choices.json (sha256 9232fc5c…) pushed in 89f8613; the copy on GitHub is identical. Scoring starts now: Parts 1, 3 and 4, once each. |
+| 19:29 | **Scored once:** Parts 1, 3 and 4, each behind its start marker, no crash, no rerun. Predictions published with A80's column whitelist. All intervals have 10,000 valid draws. |
+| 19:31 | REPORT.md written; its tables are built from the committed files. |

@@ -1,0 +1,447 @@
+label,part,kind,quantity,assignment,estimate,mask,whole_image,link,position,set,split,benchmark
+*,1,per assignment,mask - whole image,0.0,0.007970166951500546,0.8881169478675371,0.8801467809160366,50/50,inside,,,
+*,1,per assignment,mask - whole image,1.0,0.007041143804008443,0.9159510091273712,0.9089098653233627,50/50,inside,,,
+*,1,per assignment,mask - whole image,2.0,0.009072289547585655,0.9254056004267486,0.9163333108791629,50/50,inside,,,
+*,1,per assignment,mask - whole image,3.0,-0.004591649871029446,0.9078271469962264,0.9124187968672558,50/50,inside,,,
+*,1,per assignment,mask - whole image,4.0,0.0051576221438903724,0.9071300975990122,0.9019724754551218,50/50,inside,,,
+*,1,per assignment,mask - whole image,0.0,0.013482726589225003,0.9038105566595631,0.8903278300703381,50/50,outside,,,
+*,1,per assignment,mask - whole image,1.0,-0.0027298614200966798,0.9038105566595631,0.9065404180796598,50/50,outside,,,
+*,1,per assignment,mask - whole image,2.0,-3.866469641211623e-05,0.9038105566595631,0.9038492213559752,50/50,outside,,,
+*,1,per assignment,mask - whole image,3.0,0.0009853967000283959,0.9038105566595631,0.9028251599595347,50/50,outside,,,
+*,1,per assignment,mask - whole image,4.0,0.0025672320911100943,0.9038105566595631,0.901243324568453,50/50,outside,,,
+*,1,per assignment,mask - whole image,0.0,-0.004644940695773148,0.8426850060805815,0.8473299467763546,60/40,inside,,,
+*,1,per assignment,mask - whole image,1.0,0.00555094233106479,0.8775013495112418,0.871950407180177,60/40,inside,,,
+*,1,per assignment,mask - whole image,2.0,0.007816486029616265,0.8880134437167557,0.8801969576871395,60/40,inside,,,
+*,1,per assignment,mask - whole image,3.0,-0.0063418201160097,0.8762387368561043,0.882580556972114,60/40,inside,,,
+*,1,per assignment,mask - whole image,4.0,0.003977088007901974,0.8740510111172147,0.8700739231093128,60/40,inside,,,
+*,1,per assignment,mask - whole image,0.0,0.026611854372444954,0.9038105566595631,0.8771987022871182,60/40,outside,,,
+*,1,per assignment,mask - whole image,1.0,0.009060540739329603,0.9038105566595631,0.8947500159202335,60/40,outside,,,
+*,1,per assignment,mask - whole image,2.0,0.013972177759400517,0.9038105566595631,0.8898383789001626,60/40,outside,,,
+*,1,per assignment,mask - whole image,3.0,0.01076255229645151,0.9038105566595631,0.8930480043631116,60/40,outside,,,
+*,1,per assignment,mask - whole image,4.0,0.016670948615826187,0.9038105566595631,0.8871396080437369,60/40,outside,,,
+*,1,per assignment,mask - whole image,0.0,-0.01107783540823648,0.7548425323052185,0.765920367713455,70/30,inside,,,
+*,1,per assignment,mask - whole image,1.0,-0.0031847256654323752,0.8205470565911774,0.8237317822566098,70/30,inside,,,
+*,1,per assignment,mask - whole image,2.0,0.008307861876837963,0.8385325583287841,0.8302246964519462,70/30,inside,,,
+*,1,per assignment,mask - whole image,3.0,-0.019141539324568857,0.8077408467382912,0.82688238606286,70/30,inside,,,
+*,1,per assignment,mask - whole image,4.0,0.00807686410938857,0.8219928709953448,0.8139160068859562,70/30,inside,,,
+*,1,per assignment,mask - whole image,0.0,0.048134428731817835,0.9038105566595631,0.8556761279277453,70/30,outside,,,
+*,1,per assignment,mask - whole image,1.0,0.022413118646786412,0.9038105566595631,0.8813974380127767,70/30,outside,,,
+*,1,per assignment,mask - whole image,2.0,0.028138355692377326,0.9038105566595631,0.8756722009671858,70/30,outside,,,
+*,1,per assignment,mask - whole image,3.0,0.021657210885337896,0.9038105566595631,0.8821533457742252,70/30,outside,,,
+*,1,per assignment,mask - whole image,4.0,0.03147649610330261,0.9038105566595631,0.8723340605562605,70/30,outside,,,
+*,1,per assignment,mask - whole image,0.0,-0.020526939406016464,0.6619481037360699,0.6824750431420864,80/20,inside,,,
+*,1,per assignment,mask - whole image,1.0,-0.004681399245133,0.7210530589716585,0.7257344582167915,80/20,inside,,,
+*,1,per assignment,mask - whole image,2.0,-0.015211382839671606,0.6914781962245694,0.706689579064241,80/20,inside,,,
+*,1,per assignment,mask - whole image,3.0,-0.04672466983303014,0.6740587098226516,0.7207833796556817,80/20,inside,,,
+*,1,per assignment,mask - whole image,4.0,-0.007661037221059375,0.7083453792789024,0.7160064164999618,80/20,inside,,,
+*,1,per assignment,mask - whole image,0.0,0.07209940927333891,0.9038105566595631,0.8317111473862242,80/20,outside,,,
+*,1,per assignment,mask - whole image,1.0,0.05118562785834213,0.9038105566595631,0.852624928801221,80/20,outside,,,
+*,1,per assignment,mask - whole image,2.0,0.059694092817992095,0.9038105566595631,0.844116463841571,80/20,outside,,,
+*,1,per assignment,mask - whole image,3.0,0.05176561066271257,0.9038105566595631,0.8520449459968505,80/20,outside,,,
+*,1,per assignment,mask - whole image,4.0,0.05756067062378867,0.9038105566595631,0.8462498860357744,80/20,outside,,,
+*,1,per assignment,mask - whole image,0.0,-0.045633414293507646,0.4668655647145886,0.5124989790080963,90/10,inside,,,
+*,1,per assignment,mask - whole image,1.0,-0.03707203151463301,0.5395100765313987,0.5765821080460317,90/10,inside,,,
+*,1,per assignment,mask - whole image,2.0,-0.04694695946469407,0.50334790667842,0.5502948661431141,90/10,inside,,,
+*,1,per assignment,mask - whole image,3.0,-0.06413481909145624,0.4607626634703009,0.5248974825617572,90/10,inside,,,
+*,1,per assignment,mask - whole image,4.0,-0.03798380637239973,0.5178126433499669,0.5557964497223666,90/10,inside,,,
+*,1,per assignment,mask - whole image,0.0,0.11002246354774536,0.9038105566595631,0.7937880931118177,90/10,outside,,,
+*,1,per assignment,mask - whole image,1.0,0.09640587925352462,0.9038105566595631,0.8074046774060385,90/10,outside,,,
+*,1,per assignment,mask - whole image,2.0,0.09368697289284844,0.9038105566595631,0.8101235837667147,90/10,outside,,,
+*,1,per assignment,mask - whole image,3.0,0.10289729526047542,0.9038105566595631,0.8009132613990877,90/10,outside,,,
+*,1,per assignment,mask - whole image,4.0,0.09913288725383451,0.9038105566595631,0.8046776694057286,90/10,outside,,,
+*,3,per split,"A1-in, disc outside",,0.8522362243637263,,,,,HIBA,0.0,
+*,3,per split,"A1-in, disc outside",,0.927541778288047,,,,,HIBA,1.0,
+*,3,per split,"A1-in, disc outside",,0.8850574712643678,,,,,HIBA,2.0,
+*,3,per split,"A1-in, disc outside",,0.8852933769831277,,,,,HIBA,3.0,
+*,3,per split,"A1-in, disc outside",,0.8685897435897436,,,,,HIBA,4.0,
+*,3,per split,"A1-in, disc inside",,0.3855942673585372,,,,,HIBA,0.0,
+*,3,per split,"A1-in, disc inside",,0.4926648807245822,,,,,HIBA,1.0,
+*,3,per split,"A1-in, disc inside",,0.4759378552482001,,,,,HIBA,2.0,
+*,3,per split,"A1-in, disc inside",,0.4857718458826492,,,,,HIBA,3.0,
+*,3,per split,"A1-in, disc inside",,0.49435897435897436,,,,,HIBA,4.0,
+*,3,per split,"A1-in, unmodified",,0.8522362243637263,,,,,HIBA,0.0,
+*,3,per split,"A1-in, unmodified",,0.927541778288047,,,,,HIBA,1.0,
+*,3,per split,"A1-in, unmodified",,0.8850574712643678,,,,,HIBA,2.0,
+*,3,per split,"A1-in, unmodified",,0.8852933769831277,,,,,HIBA,3.0,
+*,3,per split,"A1-in, unmodified",,0.8685897435897436,,,,,HIBA,4.0,
+*,3,per split,"A1-out, disc outside",,0.8694094390906845,,,,,HIBA,0.0,
+*,3,per split,"A1-out, disc outside",,0.9589233320576604,,,,,HIBA,1.0,
+*,3,per split,"A1-out, disc outside",,0.9008462801566249,,,,,HIBA,2.0,
+*,3,per split,"A1-out, disc outside",,0.915386552505666,,,,,HIBA,3.0,
+*,3,per split,"A1-out, disc outside",,0.8744871794871795,,,,,HIBA,4.0,
+*,3,per split,"A1-out, disc inside",,0.8642204101803805,,,,,HIBA,0.0,
+*,3,per split,"A1-out, disc inside",,0.9679806097716546,,,,,HIBA,1.0,
+*,3,per split,"A1-out, disc inside",,0.9142351900972591,,,,,HIBA,2.0,
+*,3,per split,"A1-out, disc inside",,0.9102241249055654,,,,,HIBA,3.0,
+*,3,per split,"A1-out, disc inside",,0.8642307692307692,,,,,HIBA,4.0,
+*,3,per split,"A1-out, unmodified",,0.8694094390906845,,,,,HIBA,0.0,
+*,3,per split,"A1-out, unmodified",,0.9589233320576604,,,,,HIBA,1.0,
+*,3,per split,"A1-out, unmodified",,0.9008462801566249,,,,,HIBA,2.0,
+*,3,per split,"A1-out, unmodified",,0.915386552505666,,,,,HIBA,3.0,
+*,3,per split,"A1-out, unmodified",,0.8744871794871795,,,,,HIBA,4.0,
+*,3,per split,"B1-in, disc outside",,0.6865579441561651,,,,,HIBA,0.0,
+*,3,per split,"B1-in, disc outside",,0.7245822171195305,,,,,HIBA,1.0,
+*,3,per split,"B1-in, disc outside",,0.6482253378805103,,,,,HIBA,2.0,
+*,3,per split,"B1-in, disc outside",,0.7294132460337447,,,,,HIBA,3.0,
+*,3,per split,"B1-in, disc outside",,0.6696153846153846,,,,,HIBA,4.0,
+*,3,per split,"B1-in, disc inside",,0.49184581171237957,,,,,HIBA,0.0,
+*,3,per split,"B1-in, disc inside",,0.4751881617553259,,,,,HIBA,1.0,
+*,3,per split,"B1-in, disc inside",,0.4953896678034609,,,,,HIBA,2.0,
+*,3,per split,"B1-in, disc inside",,0.5876353563334172,,,,,HIBA,3.0,
+*,3,per split,"B1-in, disc inside",,0.5124358974358975,,,,,HIBA,4.0,
+*,3,per split,"B1-in, unmodified",,0.8818878181368915,,,,,HIBA,0.0,
+*,3,per split,"B1-in, unmodified",,0.901773185355275,,,,,HIBA,1.0,
+*,3,per split,"B1-in, unmodified",,0.8518378173550587,,,,,HIBA,2.0,
+*,3,per split,"B1-in, unmodified",,0.8771090405439436,,,,,HIBA,3.0,
+*,3,per split,"B1-in, unmodified",,0.8587179487179487,,,,,HIBA,4.0,
+*,3,per split,"B1-out, disc outside",,0.7870027180627626,,,,,HIBA,0.0,
+*,3,per split,"B1-out, disc outside",,0.8524046434494196,,,,,HIBA,1.0,
+*,3,per split,"B1-out, disc outside",,0.7473790577238854,,,,,HIBA,2.0,
+*,3,per split,"B1-out, disc outside",,0.8112566104255855,,,,,HIBA,3.0,
+*,3,per split,"B1-out, disc outside",,0.7708974358974359,,,,,HIBA,4.0,
+*,3,per split,"B1-out, disc inside",,0.7850259451445515,,,,,HIBA,0.0,
+*,3,per split,"B1-out, disc inside",,0.8215333588467917,,,,,HIBA,1.0,
+*,3,per split,"B1-out, disc inside",,0.7379057723885311,,,,,HIBA,2.0,
+*,3,per split,"B1-out, disc inside",,0.7996726265424327,,,,,HIBA,3.0,
+*,3,per split,"B1-out, disc inside",,0.7652564102564102,,,,,HIBA,4.0,
+*,3,per split,"B1-out, unmodified",,0.8841116876698789,,,,,HIBA,0.0,
+*,3,per split,"B1-out, unmodified",,0.9480801122592167,,,,,HIBA,1.0,
+*,3,per split,"B1-out, unmodified",,0.8778577744094985,,,,,HIBA,2.0,
+*,3,per split,"B1-out, unmodified",,0.8936036262906069,,,,,HIBA,3.0,
+*,3,per split,"B1-out, unmodified",,0.8793589743589744,,,,,HIBA,4.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7097850259451446,,,,,HIBA,0.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.831611174894757,,,,,HIBA,1.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.8004294556018694,,,,,HIBA,2.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.8181818181818182,,,,,HIBA,3.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7582051282051282,,,,,HIBA,4.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8522362243637263,,,,,HIBA,0.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.927541778288047,,,,,HIBA,1.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8850574712643678,,,,,HIBA,2.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8852933769831277,,,,,HIBA,3.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8685897435897436,,,,,HIBA,4.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8653323449468743,,,,,HIBA,0.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.9544584768465365,,,,,HIBA,1.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8978148288493116,,,,,HIBA,2.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.917149332661798,,,,,HIBA,3.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8634615384615385,,,,,HIBA,4.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.8694094390906845,,,,,HIBA,0.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.9589233320576604,,,,,HIBA,1.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.9008462801566249,,,,,HIBA,2.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.915386552505666,,,,,HIBA,3.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.8744871794871795,,,,,HIBA,4.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7396837163330863,,,,,HIBA,0.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.8169409363439214,,,,,HIBA,1.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7784514336238474,,,,,HIBA,2.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.8524301183580962,,,,,HIBA,3.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7397435897435898,,,,,HIBA,4.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.7970101309612059,,,,,HIBA,0.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.8360760301058808,,,,,HIBA,1.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.7846406467096122,,,,,HIBA,2.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.8582221102996727,,,,,HIBA,3.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.7915384615384615,,,,,HIBA,4.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.8498888065233506,,,,,HIBA,0.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.9290725857890036,,,,,HIBA,1.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.845774914740432,,,,,HIBA,2.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.9001510954419542,,,,,HIBA,3.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.8288461538461539,,,,,HIBA,4.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.8449468742278231,,,,,HIBA,0.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.9132542416124506,,,,,HIBA,1.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.8380699760010105,,,,,HIBA,2.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.9040543943591035,,,,,HIBA,3.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.846025641025641,,,,,HIBA,4.0,
+*,3,per split,"A1-in, unmodified",,0.8478185486413214,,,,,BCN20000,0.0,
+*,3,per split,"A1-in, unmodified",,0.8488815952341023,,,,,BCN20000,1.0,
+*,3,per split,"A1-in, unmodified",,0.8643597262952102,,,,,BCN20000,2.0,
+*,3,per split,"A1-in, unmodified",,0.8329247001669956,,,,,BCN20000,3.0,
+*,3,per split,"A1-in, unmodified",,0.866343905983446,,,,,BCN20000,4.0,
+*,3,per split,"A1-in, disc inside",,0.43182176407540507,,,,,BCN20000,0.0,
+*,3,per split,"A1-in, disc inside",,0.4340935770585276,,,,,BCN20000,1.0,
+*,3,per split,"A1-in, disc inside",,0.41779472140762464,,,,,BCN20000,2.0,
+*,3,per split,"A1-in, disc inside",,0.4317595263397601,,,,,BCN20000,3.0,
+*,3,per split,"A1-in, disc inside",,0.528499557717824,,,,,BCN20000,4.0,
+*,3,per split,"A1-in, disc outside",,0.8478185486413214,,,,,BCN20000,0.0,
+*,3,per split,"A1-in, disc outside",,0.8488815952341023,,,,,BCN20000,1.0,
+*,3,per split,"A1-in, disc outside",,0.8643597262952102,,,,,BCN20000,2.0,
+*,3,per split,"A1-in, disc outside",,0.8329247001669956,,,,,BCN20000,3.0,
+*,3,per split,"A1-in, disc outside",,0.866343905983446,,,,,BCN20000,4.0,
+*,3,per split,"A1-out, unmodified",,0.846593058445243,,,,,BCN20000,0.0,
+*,3,per split,"A1-out, unmodified",,0.8534214960510449,,,,,BCN20000,1.0,
+*,3,per split,"A1-out, unmodified",,0.847980449657869,,,,,BCN20000,2.0,
+*,3,per split,"A1-out, unmodified",,0.8349058752087445,,,,,BCN20000,3.0,
+*,3,per split,"A1-out, unmodified",,0.8826807038604916,,,,,BCN20000,4.0,
+*,3,per split,"A1-out, disc inside",,0.907142519387176,,,,,BCN20000,0.0,
+*,3,per split,"A1-out, disc inside",,0.9050573776382933,,,,,BCN20000,1.0,
+*,3,per split,"A1-out, disc inside",,0.8976578690127077,,,,,BCN20000,2.0,
+*,3,per split,"A1-out, disc inside",,0.8744231061181115,,,,,BCN20000,3.0,
+*,3,per split,"A1-out, disc inside",,0.9245592974031718,,,,,BCN20000,4.0,
+*,3,per split,"A1-out, disc outside",,0.8466009394111342,,,,,BCN20000,0.0,
+*,3,per split,"A1-out, disc outside",,0.8534214960510449,,,,,BCN20000,1.0,
+*,3,per split,"A1-out, disc outside",,0.847980449657869,,,,,BCN20000,2.0,
+*,3,per split,"A1-out, disc outside",,0.8349058752087445,,,,,BCN20000,3.0,
+*,3,per split,"A1-out, disc outside",,0.8826807038604916,,,,,BCN20000,4.0,
+*,3,per split,"B1-in, unmodified",,0.869562133535086,,,,,BCN20000,0.0,
+*,3,per split,"B1-in, unmodified",,0.8728388554818204,,,,,BCN20000,1.0,
+*,3,per split,"B1-in, unmodified",,0.8616695992179864,,,,,BCN20000,2.0,
+*,3,per split,"B1-in, unmodified",,0.8363936541672993,,,,,BCN20000,3.0,
+*,3,per split,"B1-in, unmodified",,0.8670823592594933,,,,,BCN20000,4.0,
+*,3,per split,"B1-in, disc inside",,0.4811526700712439,,,,,BCN20000,0.0,
+*,3,per split,"B1-in, disc inside",,0.4839965501545243,,,,,BCN20000,1.0,
+*,3,per split,"B1-in, disc inside",,0.3714291300097752,,,,,BCN20000,2.0,
+*,3,per split,"B1-in, disc inside",,0.4553248823440109,,,,,BCN20000,3.0,
+*,3,per split,"B1-in, disc inside",,0.5084310039805395,,,,,BCN20000,4.0,
+*,3,per split,"B1-in, disc outside",,0.6240148792636026,,,,,BCN20000,0.0,
+*,3,per split,"B1-in, disc outside",,0.6303833960214976,,,,,BCN20000,1.0,
+*,3,per split,"B1-in, disc outside",,0.5382248289345064,,,,,BCN20000,2.0,
+*,3,per split,"B1-in, disc outside",,0.5876916654015485,,,,,BCN20000,3.0,
+*,3,per split,"B1-in, disc outside",,0.6342089467365893,,,,,BCN20000,4.0,
+*,3,per split,"B1-out, unmodified",,0.848716978752916,,,,,BCN20000,0.0,
+*,3,per split,"B1-out, unmodified",,0.8751587168491411,,,,,BCN20000,1.0,
+*,3,per split,"B1-out, unmodified",,0.8750263929618768,,,,,BCN20000,2.0,
+*,3,per split,"B1-out, unmodified",,0.8339646272961895,,,,,BCN20000,3.0,
+*,3,per split,"B1-out, unmodified",,0.8541811461426676,,,,,BCN20000,4.0,
+*,3,per split,"B1-out, disc inside",,0.6151881974654814,,,,,BCN20000,0.0,
+*,3,per split,"B1-out, disc inside",,0.6830174967857342,,,,,BCN20000,1.0,
+*,3,per split,"B1-out, disc inside",,0.6492590420332356,,,,,BCN20000,2.0,
+*,3,per split,"B1-out, disc inside",,0.6529527857901928,,,,,BCN20000,3.0,
+*,3,per split,"B1-out, disc inside",,0.6516632968977064,,,,,BCN20000,4.0,
+*,3,per split,"B1-out, disc outside",,0.5557460122312591,,,,,BCN20000,0.0,
+*,3,per split,"B1-out, disc outside",,0.6173386678166152,,,,,BCN20000,1.0,
+*,3,per split,"B1-out, disc outside",,0.5556793743890518,,,,,BCN20000,2.0,
+*,3,per split,"B1-out, disc outside",,0.5594238651890087,,,,,BCN20000,3.0,
+*,3,per split,"B1-out, disc outside",,0.5856842737094838,,,,,BCN20000,4.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.747387459807074,,,,,BCN20000,0.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7411977032973176,,,,,BCN20000,1.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7438240469208212,,,,,BCN20000,2.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7408949445878245,,,,,BCN20000,3.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7922300499147027,,,,,BCN20000,4.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8478185486413214,,,,,BCN20000,0.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8488895809875183,,,,,BCN20000,1.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8643597262952102,,,,,BCN20000,2.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8329247001669956,,,,,BCN20000,3.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.866343905983446,,,,,BCN20000,4.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8277536094823782,,,,,BCN20000,0.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8493926834527203,,,,,BCN20000,1.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8396285434995112,,,,,BCN20000,2.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8210528313344466,,,,,BCN20000,3.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8627938017312188,,,,,BCN20000,4.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.846593058445243,,,,,BCN20000,0.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.8534254889277529,,,,,BCN20000,1.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.847980449657869,,,,,BCN20000,2.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.8349058752087445,,,,,BCN20000,3.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.8826807038604916,,,,,BCN20000,4.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7697654624550785,,,,,BCN20000,0.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.767930012857063,,,,,BCN20000,1.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7324301075268818,,,,,BCN20000,2.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7542090481250949,,,,,BCN20000,3.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.7866817779743477,,,,,BCN20000,4.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.8092057562574869,,,,,BCN20000,0.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.8051356380217691,,,,,BCN20000,1.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.7489071358748778,,,,,BCN20000,2.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.7789775315014422,,,,,BCN20000,3.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.8165358248562583,,,,,BCN20000,4.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.7992087510245256,,,,,BCN20000,0.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.8274877618328901,,,,,BCN20000,1.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.8225571847507331,,,,,BCN20000,2.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.7996052831334447,,,,,BCN20000,3.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.8141506602641057,,,,,BCN20000,4.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.7898895088582056,,,,,BCN20000,0.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.8109093377414692,,,,,BCN20000,1.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.7782952101661779,,,,,BCN20000,2.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.7774290268711097,,,,,BCN20000,3.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.8036780501674354,,,,,BCN20000,4.0,
+*,3,per split,"A1-in, unmodified",,0.8421884185773074,,,,,PAD,0.0,
+*,3,per split,"A1-in, disc inside",,0.42985743680188127,,,,,PAD,0.0,
+*,3,per split,"A1-in, disc outside",,0.8421884185773074,,,,,PAD,0.0,
+*,3,per split,"A1-out, unmodified",,0.8651528512639624,,,,,PAD,0.0,
+*,3,per split,"A1-out, disc inside",,0.8836346266901822,,,,,PAD,0.0,
+*,3,per split,"A1-out, disc outside",,0.8651528512639624,,,,,PAD,0.0,
+*,3,per split,"B1-in, unmodified",,0.8828997648442093,,,,,PAD,0.0,
+*,3,per split,"B1-in, disc inside",,0.5687463256907701,,,,,PAD,0.0,
+*,3,per split,"B1-in, disc outside",,0.6359861845972957,,,,,PAD,0.0,
+*,3,per split,"B1-out, unmodified",,0.8885949441504997,,,,,PAD,0.0,
+*,3,per split,"B1-out, disc inside",,0.6227586713697825,,,,,PAD,0.0,
+*,3,per split,"B1-out, disc outside",,0.605379188712522,,,,,PAD,0.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.7673059964726632,,,,,PAD,0.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.8421884185773074,,,,,PAD,0.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.8640873015873016,,,,,PAD,0.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.8651528512639624,,,,,PAD,0.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.831275720164609,,,,,PAD,0.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.854240152851264,,,,,PAD,0.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.8476998824221046,,,,,PAD,0.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.8516681363903587,,,,,PAD,0.0,
+*,3,per split,"A1-in, unmodified",,0.9424515909597363,,,,,HAM10000,0.0,
+*,3,per split,"A1-in, disc inside",,0.6545424158192885,,,,,HAM10000,0.0,
+*,3,per split,"A1-out, unmodified",,0.9513036135252102,,,,,HAM10000,0.0,
+*,3,per split,"A1-out, disc outside",,0.9513036135252102,,,,,HAM10000,0.0,
+*,3,per split,"B1-in, unmodified",,0.9383114598360367,,,,,HAM10000,0.0,
+*,3,per split,"B1-in, disc inside",,0.6495255855412078,,,,,HAM10000,0.0,
+*,3,per split,"B1-out, unmodified",,0.9498346293233877,,,,,HAM10000,0.0,
+*,3,per split,"B1-out, disc outside",,0.8338611120884791,,,,,HAM10000,0.0,
+*,3,per split,"A1-in, disc inside, no link to the label",,0.8673252172689209,,,,,HAM10000,0.0,
+*,3,per split,"A1-in, disc outside, no link to the label",,0.9424574551681268,,,,,HAM10000,0.0,
+*,3,per split,"A1-out, disc inside, no link to the label",,0.9306410752612505,,,,,HAM10000,0.0,
+*,3,per split,"A1-out, disc outside, no link to the label",,0.9513065456294055,,,,,HAM10000,0.0,
+*,3,per split,"B1-in, disc inside, no link to the label",,0.8632378640207359,,,,,HAM10000,0.0,
+*,3,per split,"B1-in, disc outside, no link to the label",,0.8906676987673434,,,,,HAM10000,0.0,
+*,3,per split,"B1-out, disc inside, no link to the label",,0.9319986395036534,,,,,HAM10000,0.0,
+*,3,per split,"B1-out, disc outside, no link to the label",,0.9096442771190317,,,,,HAM10000,0.0,
+*,4,per split,"N1, C = 0.01",,0.7072041553748871,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 0.01",,0.6893039049235993,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 0.01",,0.6703785825737045,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 0.01",,0.7177295918367347,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 0.01",,0.6935249709639953,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 0.03",,0.7078977932636469,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 0.03",,0.6994906621392191,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 0.03",,0.6823848238482385,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 0.03",,0.7221460459183674,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 0.03",,0.7009775454897406,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 0.1",,0.6981223383662408,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 0.1",,0.7014986287057594,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 0.1",,0.6825819167282582,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 0.1",,0.7160873724489796,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 0.1",,0.6959607691315008,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 0.3",,0.6818621757646148,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 0.3",,0.6921607679247748,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 0.3",,0.6717418083271742,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 0.3",,0.7021524234693878,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 0.3",,0.6806523422377081,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 1",,0.6552458381726675,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 1",,0.669387488572548,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 1",,0.6499301962716597,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 1",,0.6802774234693878,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 1",,0.6561491805394244,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 10",,0.6035940121305975,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 10",,0.618421052631579,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 10",,0.6017081382935041,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 10",,0.6450892857142857,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 10",,0.6041424699961285,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 3",,0.6285488450122596,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 3",,0.6433328980018284,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 3",,0.6255728011825573,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 3",,0.6622130102040816,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 3",,0.6293554006968641,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 30",,0.5894631565363273,,,,,,1.0,ISIC 2018
+*,4,per split,"N1, C = 30",,0.6063406033694658,,,,,,2.0,ISIC 2018
+*,4,per split,"N1, C = 30",,0.5860392543319373,,,,,,3.0,ISIC 2018
+*,4,per split,"N1, C = 30",,0.6369260204081633,,,,,,4.0,ISIC 2018
+*,4,per split,"N1, C = 30",,0.5913827590656859,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.01",,0.8488353335914312,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.01",,0.8473455661486222,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.01",,0.8370206126303688,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.01",,0.8676179846938775,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.01",,0.8528842431281456,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.03",,0.8369950961414376,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.03",,0.8388239519394018,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.03",,0.829547507596288,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.03",,0.8573660714285715,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.03",,0.8457542908762421,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.1",,0.8263808233320429,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.1",,0.8306614862217578,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.1",,0.8244723659357805,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.1",,0.8431760204081633,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.1",,0.8394792876500193,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.3",,0.8166860240030972,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.3",,0.8235111662531017,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.3",,0.8187073991952041,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.3",,0.8294005102040817,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 0.3",,0.8297683572073816,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 1",,0.8076042069944509,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 1",,0.8142222802664228,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 1",,0.8110043524677671,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 1",,0.8152423469387755,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 1",,0.822073815976255,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 10",,0.790279390889147,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 10",,0.8005583126550868,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 10",,0.792296953272563,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 10",,0.7919323979591837,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 10",,0.8038940508452703,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 3",,0.7988611433733385,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 3",,0.8077739323494841,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 3",,0.8023486901535682,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 3",,0.8033003826530613,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 3",,0.8133307523551426,,,,,,5.0,ISIC 2018
+*,4,per split,"RW-all, C = 30",,0.7837140276164667,,,,,,1.0,ISIC 2018
+*,4,per split,"RW-all, C = 30",,0.7961179313046886,,,,,,2.0,ISIC 2018
+*,4,per split,"RW-all, C = 30",,0.7851687607785168,,,,,,3.0,ISIC 2018
+*,4,per split,"RW-all, C = 30",,0.7845503826530612,,,,,,4.0,ISIC 2018
+*,4,per split,"RW-all, C = 30",,0.7966350496838301,,,,,,5.0,ISIC 2018
+*,4,per split,"N1, C = 0.01",,0.7887845603642449,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 0.01",,0.7897688681288152,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 0.01",,0.7837591507524295,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 0.01",,0.7676743189509261,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 0.01",,0.7820009175839865,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 0.03",,0.7901943862591975,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 0.03",,0.789300569317555,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 0.03",,0.785398724748395,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 0.03",,0.7678449135178853,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 0.03",,0.786526515043483,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 0.1",,0.7854265409935752,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 0.1",,0.7824111191743013,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 0.1",,0.7803016618974129,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 0.1",,0.7615313300707343,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 0.1",,0.7842151259107619,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 0.3",,0.7766969934160004,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 0.3",,0.772530014256706,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 0.3",,0.7709978320933978,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 0.3",,0.7520231036803005,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 0.3",,0.7764600271754152,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 1",,0.7623121215098093,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 1",,0.7590053333248827,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 1",,0.7565277509298196,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 1",,0.7380391025986359,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 1",,0.7624918707903722,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 10",,0.7334485418829907,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 10",,0.7333378050588243,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 10",,0.7311200756883551,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 10",,0.7124449880935908,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 10",,0.7348486849077857,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 3",,0.7467184753035755,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 3",,0.7461049334399505,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 3",,0.7426317759404971,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 3",,0.7244675917856868,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 3",,0.7475387024320201,,,,,,5.0,ISIC 2019
+*,4,per split,"N1, C = 30",,0.7260256536201435,,,,,,1.0,ISIC 2019
+*,4,per split,"N1, C = 30",,0.7234716645769271,,,,,,2.0,ISIC 2019
+*,4,per split,"N1, C = 30",,0.7239982366613182,,,,,,3.0,ISIC 2019
+*,4,per split,"N1, C = 30",,0.705488638120157,,,,,,4.0,ISIC 2019
+*,4,per split,"N1, C = 30",,0.7278271956260187,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.01",,0.8158833928917875,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.01",,0.7991846671222897,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.01",,0.7977484333996345,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.01",,0.7957421427029715,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.01",,0.8051781876976846,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.03",,0.8205063472094144,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.03",,0.8003189713482112,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.03",,0.8048781947749825,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.03",,0.7998978545224461,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.03",,0.8148357063407307,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.1",,0.8243594253234167,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.1",,0.8026944434761575,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.1",,0.8106909097567063,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.1",,0.8011391984766556,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.1",,0.8214661837203135,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.3",,0.8247856476625375,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.3",,0.8036433647516061,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.3",,0.8135999960564311,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.3",,0.79951916627319,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 0.3",,0.8222128210355601,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 1",,0.8172449804881363,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 1",,0.7995485669880322,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 1",,0.8096060761946814,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 1",,0.7919077261205457,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 1",,0.8147471520918345,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 10",,0.7780069977222369,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 10",,0.7693200547733556,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 10",,0.7740456475146538,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 10",,0.7525727386008851,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 10",,0.7788830333932264,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 3",,0.8014853170717452,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 3",,0.7893051466743566,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 3",,0.7967202886410777,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 3",,0.7770557877683872,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 3",,0.800518790577828,,,,,,5.0,ISIC 2019
+*,4,per split,"RW-all, C = 30",,0.7539218264921215,,,,,,1.0,ISIC 2019
+*,4,per split,"RW-all, C = 30",,0.7451903423405152,,,,,,2.0,ISIC 2019
+*,4,per split,"RW-all, C = 30",,0.7493712296223997,,,,,,3.0,ISIC 2019
+*,4,per split,"RW-all, C = 30",,0.7269305618494212,,,,,,4.0,ISIC 2019
+*,4,per split,"RW-all, C = 30",,0.756180576021622,,,,,,5.0,ISIC 2019
