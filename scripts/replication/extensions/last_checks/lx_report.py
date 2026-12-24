@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 ROOT = Path(__file__).resolve().parents[4]; RES = ROOT / "results/extensions/last_checks_20261224"; DOC = ROOT / "docs/extensions/last_checks_20261224/REPORT.md"; A, Z = "<!-- TABLES -->", "<!-- END TABLES -->"
 LINKS = ("50/50", "60/40", "70/30", "80/20", "90/10"); POS = ("inside", "outside"); CLF = {"A1-in": "Mask, trained with the disc inside", "A1-out": "Mask, trained with the disc outside", "B1-in": "Whole image, trained with the disc inside", "B1-out": "Whole image, trained with the disc outside"}; TITLE = {"HIBA": "HIBA", "BCN20000": "BCN20000", "PAD": "PAD-UFES-20", "HAM10000": "HAM10000"}; NL = "no link to the label"
-f3 = lambda x: f"{x:.3f}".replace("-", "−"); sg = lambda x: ("+" if x >= 0.0005 else "") + f3(x); ci = lambda r, a="lo95", b="hi95": f"[{f3(r[a])}, {f3(r[b])}]"; val = lambda r: f"{f3(r['estimate'])} {ci(r)}"; dif = lambda r: f"{sg(r['estimate'])} {ci(r)}"; table = lambda h, R: "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(map(str, r)) + " |" for r in R])
+f3 = lambda x: f"{x:.3f}".replace("-0.000", "0.000").replace("-", "−"); sg = lambda x: ("+" if x >= 0.0005 else "") + f3(x); ci = lambda r, a="lo95", b="hi95": f"[{f3(r[a])}, {f3(r[b])}]"; val = lambda r: f"{f3(r['estimate'])} {ci(r)}"; dif = lambda r: f"{sg(r['estimate'])} {ci(r)}"; table = lambda h, R: "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(map(str, r)) + " |" for r in R])
 
 
 def build(res=RES):
