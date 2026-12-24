@@ -1,0 +1,186 @@
+label,set,part,kind,quantity,estimate,split
+*,BCN20000,1,per split,"A1-in, unmodified",0.8478185486413214,0.0
+*,BCN20000,1,per split,"A1-in, unmodified",0.8488815952341023,1.0
+*,BCN20000,1,per split,"A1-in, unmodified",0.8643597262952102,2.0
+*,BCN20000,1,per split,"A1-in, unmodified",0.8329247001669956,3.0
+*,BCN20000,1,per split,"A1-in, unmodified",0.866343905983446,4.0
+*,BCN20000,1,per split,"A1-in, disc inside",0.43182176407540507,0.0
+*,BCN20000,1,per split,"A1-in, disc inside",0.4340935770585276,1.0
+*,BCN20000,1,per split,"A1-in, disc inside",0.41779472140762464,2.0
+*,BCN20000,1,per split,"A1-in, disc inside",0.4317595263397601,3.0
+*,BCN20000,1,per split,"A1-in, disc inside",0.528499557717824,4.0
+*,BCN20000,1,per split,"A1-in, disc outside",0.8478185486413214,0.0
+*,BCN20000,1,per split,"A1-in, disc outside",0.8488815952341023,1.0
+*,BCN20000,1,per split,"A1-in, disc outside",0.8643597262952102,2.0
+*,BCN20000,1,per split,"A1-in, disc outside",0.8329247001669956,3.0
+*,BCN20000,1,per split,"A1-in, disc outside",0.866343905983446,4.0
+*,BCN20000,1,per split,"A1-out, unmodified",0.846593058445243,0.0
+*,BCN20000,1,per split,"A1-out, unmodified",0.8534214960510449,1.0
+*,BCN20000,1,per split,"A1-out, unmodified",0.847980449657869,2.0
+*,BCN20000,1,per split,"A1-out, unmodified",0.8349058752087445,3.0
+*,BCN20000,1,per split,"A1-out, unmodified",0.8826807038604916,4.0
+*,BCN20000,1,per split,"A1-out, disc inside",0.907142519387176,0.0
+*,BCN20000,1,per split,"A1-out, disc inside",0.9050573776382933,1.0
+*,BCN20000,1,per split,"A1-out, disc inside",0.8976578690127077,2.0
+*,BCN20000,1,per split,"A1-out, disc inside",0.8744231061181115,3.0
+*,BCN20000,1,per split,"A1-out, disc inside",0.9245592974031718,4.0
+*,BCN20000,1,per split,"A1-out, disc outside",0.8466009394111342,0.0
+*,BCN20000,1,per split,"A1-out, disc outside",0.8534214960510449,1.0
+*,BCN20000,1,per split,"A1-out, disc outside",0.847980449657869,2.0
+*,BCN20000,1,per split,"A1-out, disc outside",0.8349058752087445,3.0
+*,BCN20000,1,per split,"A1-out, disc outside",0.8826807038604916,4.0
+*,BCN20000,1,per split,"B1-in, unmodified",0.869562133535086,0.0
+*,BCN20000,1,per split,"B1-in, unmodified",0.8728388554818204,1.0
+*,BCN20000,1,per split,"B1-in, unmodified",0.8616695992179864,2.0
+*,BCN20000,1,per split,"B1-in, unmodified",0.8363936541672993,3.0
+*,BCN20000,1,per split,"B1-in, unmodified",0.8670823592594933,4.0
+*,BCN20000,1,per split,"B1-in, disc inside",0.4811526700712439,0.0
+*,BCN20000,1,per split,"B1-in, disc inside",0.4839965501545243,1.0
+*,BCN20000,1,per split,"B1-in, disc inside",0.3714291300097752,2.0
+*,BCN20000,1,per split,"B1-in, disc inside",0.4553248823440109,3.0
+*,BCN20000,1,per split,"B1-in, disc inside",0.5084310039805395,4.0
+*,BCN20000,1,per split,"B1-in, disc outside",0.6240148792636026,0.0
+*,BCN20000,1,per split,"B1-in, disc outside",0.6303833960214976,1.0
+*,BCN20000,1,per split,"B1-in, disc outside",0.5382248289345064,2.0
+*,BCN20000,1,per split,"B1-in, disc outside",0.5876916654015485,3.0
+*,BCN20000,1,per split,"B1-in, disc outside",0.6342089467365893,4.0
+*,BCN20000,1,per split,"B1-out, unmodified",0.848716978752916,0.0
+*,BCN20000,1,per split,"B1-out, unmodified",0.8751587168491411,1.0
+*,BCN20000,1,per split,"B1-out, unmodified",0.8750263929618768,2.0
+*,BCN20000,1,per split,"B1-out, unmodified",0.8339646272961895,3.0
+*,BCN20000,1,per split,"B1-out, unmodified",0.8541811461426676,4.0
+*,BCN20000,1,per split,"B1-out, disc inside",0.6151881974654814,0.0
+*,BCN20000,1,per split,"B1-out, disc inside",0.6830174967857342,1.0
+*,BCN20000,1,per split,"B1-out, disc inside",0.6492590420332356,2.0
+*,BCN20000,1,per split,"B1-out, disc inside",0.6529527857901928,3.0
+*,BCN20000,1,per split,"B1-out, disc inside",0.6516632968977064,4.0
+*,BCN20000,1,per split,"B1-out, disc outside",0.5557460122312591,0.0
+*,BCN20000,1,per split,"B1-out, disc outside",0.6173386678166152,1.0
+*,BCN20000,1,per split,"B1-out, disc outside",0.5556793743890518,2.0
+*,BCN20000,1,per split,"B1-out, disc outside",0.5594238651890087,3.0
+*,BCN20000,1,per split,"B1-out, disc outside",0.5856842737094838,4.0
+*,BCN20000,2,per split,"T0, unmodified",0.8598567240400984,0.0
+*,BCN20000,2,per split,"T0, unmodified",0.8782012889006013,1.0
+*,BCN20000,2,per split,"T0, unmodified",0.8840469208211144,2.0
+*,BCN20000,2,per split,"T0, unmodified",0.847422954303932,3.0
+*,BCN20000,2,per split,"T0, unmodified",0.8616209641751438,4.0
+*,BCN20000,2,per split,"T0, disc inside",0.5116992938654561,0.0
+*,BCN20000,2,per split,"T0, disc inside",0.5488728109053449,1.0
+*,BCN20000,2,per split,"T0, disc inside",0.49853763440860216,2.0
+*,BCN20000,2,per split,"T0, disc inside",0.5089418551692728,3.0
+*,BCN20000,2,per split,"T0, disc inside",0.5521221646553358,4.0
+*,BCN20000,2,per split,"T0, disc outside",0.5651677069541643,0.0
+*,BCN20000,2,per split,"T0, disc outside",0.5980890092075737,1.0
+*,BCN20000,2,per split,"T0, disc outside",0.548375366568915,2.0
+*,BCN20000,2,per split,"T0, disc outside",0.5488386215272506,3.0
+*,BCN20000,2,per split,"T0, disc outside",0.5948102925380678,4.0
+*,BCN20000,2,per split,"C2, unmodified",0.8902969547947797,0.0
+*,BCN20000,2,per split,"C2, unmodified",0.8934021705277785,1.0
+*,BCN20000,2,per split,"C2, unmodified",0.8611065493646138,2.0
+*,BCN20000,2,per split,"C2, unmodified",0.8430203431000456,3.0
+*,BCN20000,2,per split,"C2, unmodified",0.8711971630757566,4.0
+*,BCN20000,2,per split,"C2, disc inside",0.8919243742513082,0.0
+*,BCN20000,2,per split,"C2, disc inside",0.8950192855944994,1.0
+*,BCN20000,2,per split,"C2, disc inside",0.8592961876832844,2.0
+*,BCN20000,2,per split,"C2, disc inside",0.8477911036890846,3.0
+*,BCN20000,2,per split,"C2, disc inside",0.8714972831237758,4.0
+*,BCN20000,2,per split,"C2, disc outside",0.8895837273816279,0.0
+*,BCN20000,2,per split,"C2, disc outside",0.8928032390215855,1.0
+*,BCN20000,2,per split,"C2, disc outside",0.8594916911045943,2.0
+*,BCN20000,2,per split,"C2, disc outside",0.8472635494155154,3.0
+*,BCN20000,2,per split,"C2, disc outside",0.8729583938838693,4.0
+*,BCN20000,2,per split,"E0, unmodified",0.8562905869743396,0.0
+*,BCN20000,2,per split,"E0, unmodified",0.8964247781956989,1.0
+*,BCN20000,2,per split,"E0, unmodified",0.8251026392961877,2.0
+*,BCN20000,2,per split,"E0, unmodified",0.8185099438287536,3.0
+*,BCN20000,2,per split,"E0, unmodified",0.8654948821633917,4.0
+*,BCN20000,2,per split,"E0, disc inside",0.7659707773784755,0.0
+*,BCN20000,2,per split,"E0, disc inside",0.8460785957851193,1.0
+*,BCN20000,2,per split,"E0, disc inside",0.7299276637341153,2.0
+*,BCN20000,2,per split,"E0, disc inside",0.7338507666616062,3.0
+*,BCN20000,2,per split,"E0, disc inside",0.8033344916914134,4.0
+*,BCN20000,2,per split,"E0, disc outside",0.7833364857196898,0.0
+*,BCN20000,2,per split,"E0, disc outside",0.8575261733068207,1.0
+*,BCN20000,2,per split,"E0, disc outside",0.7363831867057673,2.0
+*,BCN20000,2,per split,"E0, disc outside",0.7354903597996053,3.0
+*,BCN20000,2,per split,"E0, disc outside",0.811437732987932,4.0
+*,BCN20000,2,per split,"R0, unmodified",0.8435667675430301,0.0
+*,BCN20000,2,per split,"R0, unmodified",0.8837194445109924,1.0
+*,BCN20000,2,per split,"R0, unmodified",0.8526608015640273,2.0
+*,BCN20000,2,per split,"R0, unmodified",0.8349779869439806,3.0
+*,BCN20000,2,per split,"R0, unmodified",0.8783052694762116,4.0
+*,BCN20000,2,per split,"R0, disc inside",0.7075255343294874,0.0
+*,BCN20000,2,per split,"R0, disc inside",0.7895314758470888,1.0
+*,BCN20000,2,per split,"R0, disc inside",0.7182013685239492,2.0
+*,BCN20000,2,per split,"R0, disc inside",0.6884431455897981,3.0
+*,BCN20000,2,per split,"R0, disc inside",0.7595130157326089,4.0
+*,BCN20000,2,per split,"R0, disc outside",0.734332639808335,0.0
+*,BCN20000,2,per split,"R0, disc outside",0.8083738610319191,1.0
+*,BCN20000,2,per split,"R0, disc outside",0.7321837732160312,2.0
+*,BCN20000,2,per split,"R0, disc outside",0.7090898739942311,3.0
+*,BCN20000,2,per split,"R0, disc outside",0.7756444683136412,4.0
+*,BCN20000,2,per split,"T4, unmodified",0.9008535086060148,0.0
+*,BCN20000,2,per split,"T4, unmodified",0.8982734801114811,1.0
+*,BCN20000,2,per split,"T4, unmodified",0.8728602150537634,2.0
+*,BCN20000,2,per split,"T4, unmodified",0.8538484894489146,3.0
+*,BCN20000,2,per split,"T4, unmodified",0.874656441523978,4.0
+*,BCN20000,2,per split,"T4, disc inside",0.8990960532122817,0.0
+*,BCN20000,2,per split,"T4, disc inside",0.8987486324397276,1.0
+*,BCN20000,2,per split,"T4, disc inside",0.8734584555229716,2.0
+*,BCN20000,2,per split,"T4, disc inside",0.8556816456657051,3.0
+*,BCN20000,2,per split,"T4, disc inside",0.8759595943640615,4.0
+*,BCN20000,2,per split,"T4, disc outside",0.8998644473866717,0.0
+*,BCN20000,2,per split,"T4, disc outside",0.8979780072350926,1.0
+*,BCN20000,2,per split,"T4, disc outside",0.8726295210166178,2.0
+*,BCN20000,2,per split,"T4, disc outside",0.8542583877334143,3.0
+*,BCN20000,2,per split,"T4, disc outside",0.8745221772919695,4.0
+*,PAD,1,per split,"A1-in, unmodified",0.8421884185773074,0.0
+*,PAD,1,per split,"A1-in, disc inside",0.42985743680188127,0.0
+*,PAD,1,per split,"A1-in, disc outside",0.8421884185773074,0.0
+*,PAD,1,per split,"A1-out, unmodified",0.8651528512639624,0.0
+*,PAD,1,per split,"A1-out, disc inside",0.8836346266901822,0.0
+*,PAD,1,per split,"A1-out, disc outside",0.8651528512639624,0.0
+*,PAD,1,per split,"B1-in, unmodified",0.8828997648442093,0.0
+*,PAD,1,per split,"B1-in, disc inside",0.5687463256907701,0.0
+*,PAD,1,per split,"B1-in, disc outside",0.6359861845972957,0.0
+*,PAD,1,per split,"B1-out, unmodified",0.8885949441504997,0.0
+*,PAD,1,per split,"B1-out, disc inside",0.6227586713697825,0.0
+*,PAD,1,per split,"B1-out, disc outside",0.605379188712522,0.0
+*,PAD,2,per split,"T0, unmodified",0.8959435626102292,0.0
+*,PAD,2,per split,"T0, disc inside",0.5739271017048795,0.0
+*,PAD,2,per split,"T0, disc outside",0.5977366255144033,0.0
+*,PAD,2,per split,"C2, unmodified",0.9131760728982952,0.0
+*,PAD,2,per split,"C2, disc inside",0.9106407995296885,0.0
+*,PAD,2,per split,"C2, disc outside",0.9046516754850088,0.0
+*,PAD,2,per split,"E0, unmodified",0.8825690770135215,0.0
+*,PAD,2,per split,"E0, disc inside",0.7686654908877131,0.0
+*,PAD,2,per split,"E0, disc outside",0.7676734273956496,0.0
+*,PAD,2,per split,"R0, unmodified",0.8842225161669606,0.0
+*,PAD,2,per split,"R0, disc inside",0.7315917107583775,0.0
+*,PAD,2,per split,"R0, disc outside",0.7243533215755438,0.0
+*,PAD,2,per split,"T4, unmodified",0.915380658436214,0.0
+*,PAD,2,per split,"T4, disc inside",0.9141681363903587,0.0
+*,PAD,2,per split,"T4, disc outside",0.9163359788359788,0.0
+*,HAM10000,1,per split,"A1-in, unmodified",0.9424515909597363,0.0
+*,HAM10000,1,per split,"A1-in, disc inside",0.6545424158192885,0.0
+*,HAM10000,1,per split,"A1-out, unmodified",0.9513036135252102,0.0
+*,HAM10000,1,per split,"A1-out, disc outside",0.9513036135252102,0.0
+*,HAM10000,1,per split,"B1-in, unmodified",0.9383114598360367,0.0
+*,HAM10000,1,per split,"B1-in, disc inside",0.6495255855412078,0.0
+*,HAM10000,1,per split,"B1-out, unmodified",0.9498346293233877,0.0
+*,HAM10000,1,per split,"B1-out, disc outside",0.8338611120884791,0.0
+*,HAM10000,2,per split,"T0, unmodified",0.9486852444788478,0.0
+*,HAM10000,2,per split,"T0, disc inside",0.7332342282115337,0.0
+*,HAM10000,2,per split,"T0, disc outside",0.8104130748390275,0.0
+*,HAM10000,2,per split,"C2, unmodified",0.957551927565298,0.0
+*,HAM10000,2,per split,"C2, disc inside",0.9564318637627107,0.0
+*,HAM10000,2,per split,"C2, disc outside",0.9605631985738246,0.0
+*,HAM10000,2,per split,"E0, unmodified",0.9470198092959431,0.0
+*,HAM10000,2,per split,"E0, disc inside",0.8521369175375016,0.0
+*,HAM10000,2,per split,"E0, disc outside",0.8866859012701875,0.0
+*,HAM10000,2,per split,"R0, unmodified",0.9442313782062559,0.0
+*,HAM10000,2,per split,"R0, disc inside",0.8473839766369937,0.0
+*,HAM10000,2,per split,"R0, disc outside",0.8879349776573661,0.0
+*,HAM10000,2,per split,"T4, unmodified",0.9615161324372823,0.0
+*,HAM10000,2,per split,"T4, disc inside",0.9611965330799995,0.0
+*,HAM10000,2,per split,"T4, disc outside",0.9613431382897623,0.0

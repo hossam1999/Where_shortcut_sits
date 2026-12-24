@@ -1,0 +1,57 @@
+{
+ "script": "scripts/replication/extensions/matched_whole/mw_run.py",
+ "files": {
+  "bcn20000.csv.gz": {
+   "rows": 167476,
+   "images": 6039,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "342f4472ef13caa4509a19dc38968f57f0e40cd4287b166e6d326a6d62867b97",
+   "bytes": 2733019
+  },
+  "pad_ufes_20.csv.gz": {
+   "rows": 9192,
+   "images": 330,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "0db57f0db5f1886997502aeaa9093030b9e96f186dab5c861d5861fb563d300a",
+   "bytes": 123936
+  },
+  "ham10000.csv.gz": {
+   "rows": 32944,
+   "images": 1463,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "8b6ff9c13be44c59c2d9b3bcb2e60902867112b1701e3b61ed636b37565bf81e",
+   "bytes": 555595
+  }
+ },
+ "groups": "the numbers of A84's committed files"
+}
