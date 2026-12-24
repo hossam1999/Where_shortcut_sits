@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-24 00:40",
+ "utc": "2026-12-24 02:19",
  "recipe": {
   "pd": "pdfeat.run, PanDerm-L, 8 views, blocks 15, 18, 21 and the pooled feature",
   "crop": "armv7.ring_zoom, armv3 class token and mean patch token of the last four layers, 8 views"
@@ -98,6 +98,33 @@
   },
   "PAD/table.csv": {
    "sha256": "c07f1bb7c4a3a38d3f48319688622de636482ca8c07068b2e92bcd3d719d23f7"
+  },
+  "crop/HAM10000_clean.npz": {
+   "sha256": "63e61ee93280d5707990277602f5438695080adc818e6cc379f54aa2bf512b71",
+   "images": 9789,
+   "shape": [
+    9789,
+    2048
+   ],
+   "keys_sha256": "e825c1d3185689aa886167e7e84810fe162fa4e61143e2d32440da359238ab30"
+  },
+  "crop/HAM10000_inside.npz": {
+   "sha256": "6f4400f50bf5dbde72ddc8ca1b7ddcc69fbee3b3e87093433135940a633e4cb9",
+   "images": 9058,
+   "shape": [
+    9058,
+    2048
+   ],
+   "keys_sha256": "8c8efdb9e3db233a19d702bf82ffcaf9621d26acfbf9f7405d279beb4214635b"
+  },
+  "crop/HAM10000_outside.npz": {
+   "sha256": "828269252fe502e78a191f85bfa3bf987f7d2b9f99ebd0120eac1a9215c2313b",
+   "images": 9058,
+   "shape": [
+    9058,
+    2048
+   ],
+   "keys_sha256": "8c8efdb9e3db233a19d702bf82ffcaf9621d26acfbf9f7405d279beb4214635b"
   },
   "crop/HIBA_clean.npz": {
    "sha256": "ae393d2b2a821c600204d0c601d4a6b3c4c65b6e41fa9ccf28cd8f3c3f323cea",
@@ -229,6 +256,36 @@
   },
   "n19x/table.csv": {
    "sha256": "bf060fd640e1401b07a277479ad79f4add81a56651641132cea225a293f3cacb"
+  },
+  "pd/HAM10000_clean.npz": {
+   "sha256": "84488af0758e3213f4d87ea72ef0b78e077b8f2ae9201a22478eee8703287b68",
+   "images": 9789,
+   "shape": [
+    9789,
+    4,
+    1024
+   ],
+   "keys_sha256": "e825c1d3185689aa886167e7e84810fe162fa4e61143e2d32440da359238ab30"
+  },
+  "pd/HAM10000_inside.npz": {
+   "sha256": "47b9c5149256e348faab84b2bf3c00aad0a88e326fb06ccddbba0a225cc572e2",
+   "images": 9058,
+   "shape": [
+    9058,
+    4,
+    1024
+   ],
+   "keys_sha256": "8c8efdb9e3db233a19d702bf82ffcaf9621d26acfbf9f7405d279beb4214635b"
+  },
+  "pd/HAM10000_outside.npz": {
+   "sha256": "24997c2bac696035411875be34e10b3416d4444fb7ae75e93a5a03fd0f00b2d7",
+   "images": 9058,
+   "shape": [
+    9058,
+    4,
+    1024
+   ],
+   "keys_sha256": "8c8efdb9e3db233a19d702bf82ffcaf9621d26acfbf9f7405d279beb4214635b"
   },
   "pd/PAD_clean.npz": {
    "sha256": "16415e3d78b6d6e54a4390800f6f13b80ed7138352f0f86551f6a0f630bbd516",

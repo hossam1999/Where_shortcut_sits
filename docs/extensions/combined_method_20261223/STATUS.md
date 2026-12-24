@@ -22,3 +22,4 @@ Times are UTC. The protocol is not edited after the first fit on real labels; la
 | 00:40 | Features done and hashed (`features.json`, 20 files): crops of HIBA, ISIC 2018, ISIC 2019 and PAD-UFES-20, W blocks of PAD-UFES-20, disc copies for ISIC 2019 bias 0.9. HAM10000 and the hair crops follow. |
 | 00:40 | **Deviation in order:** the V3 selection fits of HIBA and ISIC 2018 ran before the hashes of their crops were pushed (section 6 allows only V1 and V2 to start earlier). The crop files were complete before those fits and have not been written since (file times 21:59 to 22:17 UTC). No test score exists. |
 | 00:40 | Scoring rehearsed with random classifiers for all seven parts except HAM10000, whose features are not ready. |
+| 02:20 | HAM10000 W blocks and lesion crops done and hashed (`features.json`, 26 files; the 20 earlier hashes unchanged). No HAM10000 fit has run yet. The hair crops follow. |
