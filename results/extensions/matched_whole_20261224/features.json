@@ -1,0 +1,68 @@
+{
+ "utc": "2026-12-24 14:00",
+ "recipe": "v8feats.run, PanDerm-L, 8 dihedral views, class token and mean patch token over the last four layers",
+ "sets": {
+  "PAD": {
+   "images": 2164,
+   "images_with_a_disc": 1072,
+   "masked view changed by the disc inside": 1072,
+   "whole view changed by the disc inside": 1072,
+   "masked view changed by the disc outside": 0,
+   "whole view changed by the disc outside": 1072,
+   "whole view equal to the masked view": 0,
+   "names_sha256": {
+    "clean": "992e2b63e9ff94707fb319e4f64f38caaf1ca3251660e42e2ac87a4411f8cfae",
+    "inside": "751126d5c858066cde829cff3f02a6fe2802f815963a8012f6620b6f6fc8f59c",
+    "outside": "751126d5c858066cde829cff3f02a6fe2802f815963a8012f6620b6f6fc8f59c"
+   }
+  },
+  "HAM10000": {
+   "images": 9789,
+   "images_with_a_disc": 3255,
+   "masked view changed by the disc inside": 3247,
+   "whole view changed by the disc inside": 3247,
+   "masked view changed by the disc outside": 3,
+   "whole view changed by the disc outside": 2403,
+   "whole view equal to the masked view": 5,
+   "names_sha256": {
+    "clean": "32c0224939641d819f7edbcb5a17091ec2ed79150350ac0b3d3c333330730d91",
+    "inside": "be7bcce2515b90dd4c31142710019280203893456b3b37b5679ff539ba842642",
+    "outside": "be7bcce2515b90dd4c31142710019280203893456b3b37b5679ff539ba842642"
+   }
+  },
+  "BCN20000": {
+   "images": 12115,
+   "images_with_a_disc": 7240,
+   "masked view changed by the disc inside": 7240,
+   "whole view changed by the disc inside": 7240,
+   "masked view changed by the disc outside": 9,
+   "whole view changed by the disc outside": 7183,
+   "whole view equal to the masked view": 0,
+   "names_sha256": {
+    "clean": "f1869023f6d15b011927dc047a2d56ee5f7ce5e8c9d43295836ae2c28f008db7",
+    "inside": "fa3c7f3232030712088b875179ddc73660e0d133f06739de2450cc65553c4d3b",
+    "outside": "fa3c7f3232030712088b875179ddc73660e0d133f06739de2450cc65553c4d3b"
+   }
+  }
+ },
+ "features_sha256": {
+  "PAD_clean_pd_masked.npy": "a209c21a30bf78f77bffcb262b042740b943e42874ee6aa919f40dd70b83134d",
+  "PAD_clean_pd_whole.npy": "68821fca6206328ec7e5cb45459766267082b05f3906cd7fae92495ef624f626",
+  "PAD_inside_pd_masked.npy": "560cab3d9c30201436479e59b0cbad66c5c18fc008f69524727935d2faf35311",
+  "PAD_inside_pd_whole.npy": "30e6cadca20789e7e7fea27fc86fdd6dfb60b2e0e78500ea74cbabdf4764e9ad",
+  "PAD_outside_pd_masked.npy": "96ceef2d109b88ebbce0e53b57fb9d0a32573e362f9937b089f8b8b8adb45431",
+  "PAD_outside_pd_whole.npy": "d2bc5f2c6f34133612b25b8d5f7e39abd3046c3fb6520970280d02ac658df50b",
+  "HAM10000_clean_pd_masked.npy": "c45b651d86886a13128003472850129a3af4e8ced325efddf1d71079fa9af172",
+  "HAM10000_clean_pd_whole.npy": "7113833d4aebc4e466f46afee0e61112309d77e3a10d9bf61bc9486c3cb40387",
+  "HAM10000_inside_pd_masked.npy": "4d661cc48727dc1d0d60fa8d0a0ae031c224f0818e2a7355b2be2214d97fd8d0",
+  "HAM10000_inside_pd_whole.npy": "20066ec960e3ae449dee2e4e2b2302174ac012dd45d9be22502445709b96ea60",
+  "HAM10000_outside_pd_masked.npy": "01ce652c78fef88ce7d29ed1184cbd37582fe3f8629bb1e5e4456ccc615dd49b",
+  "HAM10000_outside_pd_whole.npy": "9d78ccd0b210f969d2bb5a4f57a8c9404611d9a001899dd6a05c98f881417aed",
+  "BCN20000_clean_pd_masked.npy": "bb6edd280fb39d36dcbc715ddfb68fa1a6f9cbe3db13ff72dce01b5bb74ee624",
+  "BCN20000_clean_pd_whole.npy": "259ca43fba2671a89a58ebd1cc982f1f2f2a0ee65826fa6341e94b7c09e44278",
+  "BCN20000_inside_pd_masked.npy": "3bf6f239460599917960ae68afea87fac0830177e2a93e5bfa1cb2183391fd3a",
+  "BCN20000_inside_pd_whole.npy": "3ae31f84ff160b8b6239f40021d3de97d4b7895cf5dc5114625d84603277002e",
+  "BCN20000_outside_pd_masked.npy": "d43c49dd72249e60a075f91d913596bd354d2acbf5c7be1b63e36ca8686745cb",
+  "BCN20000_outside_pd_whole.npy": "c2cafb18be37cf09dfef95f5e82b161c8b25e7fce775fd3520ffb2037b4e20ee"
+ }
+}
