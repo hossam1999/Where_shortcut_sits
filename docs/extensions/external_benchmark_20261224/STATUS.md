@@ -53,3 +53,5 @@
 ## 2026-12-24 09:43 — scored once, statistics, report
 - `choices.json` pushed and verified (commit `52968f0`). All four collections were scored once, 09:42:37 to 09:43:04, and no number was shown before the last one was done.
 - P1 fails, P2 passes. See `REPORT.md`. Every AUROC was recomputed with scikit-learn from the raw scores: the same.
+- **Fresh clone of `25512a7`** (reading files of this machine's data folders blocked): `results.csv`, `measures.csv`, `verdict.json` and `TABLES.md` rebuilt identical, the hashes of the prediction files agree, 11 tests pass.
+- **Time and spend:** 08:18 to 09:47 UTC, about 1.5 h; machine total US$8.70, so about US$0.24 of the US$3 limit. Nothing is running.
