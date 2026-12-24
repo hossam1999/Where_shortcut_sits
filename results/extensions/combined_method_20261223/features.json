@@ -1,0 +1,264 @@
+{
+ "utc": "2026-12-24 00:40",
+ "recipe": {
+  "pd": "pdfeat.run, PanDerm-L, 8 views, blocks 15, 18, 21 and the pooled feature",
+  "crop": "armv7.ring_zoom, armv3 class token and mean patch token of the last four layers, 8 views"
+ },
+ "tables": {
+  "HAM10000": {
+   "set": "HAM10000",
+   "images": 10015,
+   "feasible": 9789,
+   "splits": {
+    "test": {
+     "images": 1463,
+     "malignant": 291,
+     "marked": 1092
+    },
+    "train": {
+     "images": 7837,
+     "malignant": 1537,
+     "marked": 2034
+    },
+    "val": {
+     "images": 489,
+     "malignant": 96,
+     "marked": 129
+    }
+   },
+   "training_set_now": {
+    "n_originals": 7837,
+    "train_class": [
+     6300,
+     1537
+    ],
+    "train_pres": 2034
+   },
+   "training_set_recorded": {
+    "n_originals": 7837,
+    "train_class": [
+     6300,
+     1537
+    ],
+    "train_pres": 2034
+   },
+   "render_audit": {
+    "renders": 19578,
+    "changed_pixels_outside_the_disc": 0
+   },
+   "table_sha256": "d6c882ac6593c03cc19eb1d7473d2c7db446e66d34a27f4543da42cb5462280c"
+  },
+  "PAD": {
+   "set": "PAD",
+   "images": 2298,
+   "feasible": 2164,
+   "splits": {
+    "test": {
+     "images": 330,
+     "malignant": 162,
+     "marked": 171
+    },
+    "train": {
+     "images": 1515,
+     "malignant": 744,
+     "marked": 741
+    },
+    "val": {
+     "images": 319,
+     "malignant": 157,
+     "marked": 160
+    }
+   },
+   "training_set_now": {
+    "n_originals": 1515,
+    "train_class": [
+     771,
+     744
+    ],
+    "train_pres": 741
+   },
+   "training_set_recorded": {
+    "n_originals": 1513,
+    "train_class": [
+     769,
+     744
+    ],
+    "train_pres": 741
+   },
+   "render_audit": {
+    "renders": 4328,
+    "changed_pixels_outside_the_disc": 0
+   },
+   "table_sha256": "c07f1bb7c4a3a38d3f48319688622de636482ca8c07068b2e92bcd3d719d23f7"
+  }
+ },
+ "features": {
+  "HAM10000/table.csv": {
+   "sha256": "d6c882ac6593c03cc19eb1d7473d2c7db446e66d34a27f4543da42cb5462280c"
+  },
+  "PAD/table.csv": {
+   "sha256": "c07f1bb7c4a3a38d3f48319688622de636482ca8c07068b2e92bcd3d719d23f7"
+  },
+  "crop/HIBA_clean.npz": {
+   "sha256": "ae393d2b2a821c600204d0c601d4a6b3c4c65b6e41fa9ccf28cd8f3c3f323cea",
+   "images": 1219,
+   "shape": [
+    1219,
+    2048
+   ],
+   "keys_sha256": "5809052a8b21d0d13f5951609090561f0edc969119960aa7513db25d07032cb0"
+  },
+  "crop/HIBA_inside.npz": {
+   "sha256": "c05fc59520cb2518ae7dcd4ae96633ef6d7c57904fd10d2ea471eac6cb927959",
+   "images": 1219,
+   "shape": [
+    1219,
+    2048
+   ],
+   "keys_sha256": "5809052a8b21d0d13f5951609090561f0edc969119960aa7513db25d07032cb0"
+  },
+  "crop/HIBA_outside.npz": {
+   "sha256": "d60292d8cd99e3035786d425582a330d4ded61abaaf49fa9458e5dff04b9a7a8",
+   "images": 1219,
+   "shape": [
+    1219,
+    2048
+   ],
+   "keys_sha256": "5809052a8b21d0d13f5951609090561f0edc969119960aa7513db25d07032cb0"
+  },
+  "crop/ISIC2018_clean.npz": {
+   "sha256": "d2e7086f48df8922ad00f7e952fbcebe8263c3c05b09ce08a14aeab1fe60b2da",
+   "images": 2594,
+   "shape": [
+    2594,
+    2048
+   ],
+   "keys_sha256": "b67ac10bc80b3201763c849f071907f60b27d526e0fc90f42f856a2fff1d8113"
+  },
+  "crop/ISIC2018_inside.npz": {
+   "sha256": "849f7adff289621f3abf70f777f4a60473e409a79c9c287450f86d6d1bef0486",
+   "images": 2479,
+   "shape": [
+    2479,
+    2048
+   ],
+   "keys_sha256": "9ccf1d2d7ea180e2137fccdbb481e137ebd780af221d70738b697f93e920c097"
+  },
+  "crop/ISIC2018_outside.npz": {
+   "sha256": "208c33cefd515349cd34d0eec98626f49d9acfb7f638ac1da2904fdfe9b730d8",
+   "images": 2479,
+   "shape": [
+    2479,
+    2048
+   ],
+   "keys_sha256": "9ccf1d2d7ea180e2137fccdbb481e137ebd780af221d70738b697f93e920c097"
+  },
+  "crop/ISIC2019_clean.npz": {
+   "sha256": "52d8e5390d84bf164a3ae1b529201dd5a4f1fbe0023cf9e19103d339b57c72c8",
+   "images": 20599,
+   "shape": [
+    20599,
+    2048
+   ],
+   "keys_sha256": "7bbec168d535ca42fda3c1323de9eca9e21f77f8d972896396874aed848c6a2a"
+  },
+  "crop/ISIC2019_inside.npz": {
+   "sha256": "1e7a67a92a5d78fd545f747babfba71d7c0383127b4ea8adc672366813aa4e90",
+   "images": 19916,
+   "shape": [
+    19916,
+    2048
+   ],
+   "keys_sha256": "f78f4b91ef411c7bc961959a9ca4eeafff45af85a0c3a3a86e4c606b0a1f329d"
+  },
+  "crop/ISIC2019_outside.npz": {
+   "sha256": "44a9e3bdcb5b882cbb3beb9c3730205396e999ed5e1233f84ad5de9b401d55a8",
+   "images": 19916,
+   "shape": [
+    19916,
+    2048
+   ],
+   "keys_sha256": "f78f4b91ef411c7bc961959a9ca4eeafff45af85a0c3a3a86e4c606b0a1f329d"
+  },
+  "crop/PAD_clean.npz": {
+   "sha256": "0aa42123f84853eb088ff644b9b3a648f7d37851ef0a4e5b6fa42adf740a5fcb",
+   "images": 2164,
+   "shape": [
+    2164,
+    2048
+   ],
+   "keys_sha256": "dac0f42a3688a5a3ede1d6e5a7cf5b361b985eb295ba2ccc367339d8b6e86a58"
+  },
+  "crop/PAD_inside.npz": {
+   "sha256": "2321a73e0754337f8bb72b066111a23ffbec9ecc81631acf42a0396b8641f741",
+   "images": 1846,
+   "shape": [
+    1846,
+    2048
+   ],
+   "keys_sha256": "3d990e579d95721aac8860ecb5236873d172dcebc81d575133d97a0387e50dac"
+  },
+  "crop/PAD_outside.npz": {
+   "sha256": "b76819393969d031ce16b539940a559ca8a67157a1076cd8208749792a81eed4",
+   "images": 1846,
+   "shape": [
+    1846,
+    2048
+   ],
+   "keys_sha256": "3d990e579d95721aac8860ecb5236873d172dcebc81d575133d97a0387e50dac"
+  },
+  "n19x/pd/n19_inside.npz": {
+   "sha256": "9ee6ed7022d4cd1af4a4b2de5a7bfd5b8f762eca1c86515f14098514d3ef7239",
+   "images": 2757,
+   "shape": [
+    2757,
+    4,
+    1024
+   ],
+   "keys_sha256": "3a3287db81bec5f08a602d0cc951ca992fd28e7083fbddbca24a22d6d408fc22"
+  },
+  "n19x/pd/n19_outside.npz": {
+   "sha256": "ac5b0650e0924de1010e7c3c429bb72dae549e69b90bdc8398d76ffe5cadfbfd",
+   "images": 2757,
+   "shape": [
+    2757,
+    4,
+    1024
+   ],
+   "keys_sha256": "3a3287db81bec5f08a602d0cc951ca992fd28e7083fbddbca24a22d6d408fc22"
+  },
+  "n19x/table.csv": {
+   "sha256": "bf060fd640e1401b07a277479ad79f4add81a56651641132cea225a293f3cacb"
+  },
+  "pd/PAD_clean.npz": {
+   "sha256": "16415e3d78b6d6e54a4390800f6f13b80ed7138352f0f86551f6a0f630bbd516",
+   "images": 2164,
+   "shape": [
+    2164,
+    4,
+    1024
+   ],
+   "keys_sha256": "dac0f42a3688a5a3ede1d6e5a7cf5b361b985eb295ba2ccc367339d8b6e86a58"
+  },
+  "pd/PAD_inside.npz": {
+   "sha256": "f5e564c467a32e09dcb659bf630e1f9b384cb5521daebc1e5380a999411123fb",
+   "images": 1846,
+   "shape": [
+    1846,
+    4,
+    1024
+   ],
+   "keys_sha256": "3d990e579d95721aac8860ecb5236873d172dcebc81d575133d97a0387e50dac"
+  },
+  "pd/PAD_outside.npz": {
+   "sha256": "80ba3816da92e835d27ce4ac0a9f119b039111ebd8f4eab2b4ab25049721c11b",
+   "images": 1846,
+   "shape": [
+    1846,
+    4,
+    1024
+   ],
+   "keys_sha256": "3d990e579d95721aac8860ecb5236873d172dcebc81d575133d97a0387e50dac"
+  }
+ }
+}
