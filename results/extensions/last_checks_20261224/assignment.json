@@ -1,0 +1,37 @@
+{
+ "HIBA": {
+  "test_images": 1219,
+  "with_a_disc": 611,
+  "melanomas": 193,
+  "share_with_a_disc_melanoma": 0.49740932642487046,
+  "share_with_a_disc_other": 0.5019493177387915,
+  "assignment_sha256": "eb54a55f8dbf294287a936ed45713ac80bad265e582b9064aa49d34baafa0a34"
+ },
+ "BCN20000": {
+  "test_images": 6039,
+  "with_a_disc": 3071,
+  "melanomas": 1366,
+  "share_with_a_disc_melanoma": 0.49633967789165445,
+  "share_with_a_disc_other": 0.512090734003852,
+  "assignment_sha256": "f7a616c3d741e801dc7c8a4e42e99553f4f346f02a0ad674366cdde9a3612d37",
+  "disc_features_missing": 250
+ },
+ "PAD": {
+  "test_images": 330,
+  "with_a_disc": 164,
+  "melanomas": 162,
+  "share_with_a_disc_melanoma": 0.5246913580246914,
+  "share_with_a_disc_other": 0.47023809523809523,
+  "assignment_sha256": "2caccc90053607de0b5c46c334502c81c4431a10e5087d3579b330bf6a9a9233",
+  "disc_features_missing": 84
+ },
+ "HAM10000": {
+  "test_images": 1463,
+  "with_a_disc": 737,
+  "melanomas": 291,
+  "share_with_a_disc_melanoma": 0.5051546391752577,
+  "share_with_a_disc_other": 0.5034129692832765,
+  "assignment_sha256": "ab4cf1434e3a9a81199e2932551d4468bf8780d1aa3f729facd798748eb4cdd2",
+  "disc_features_missing": 184
+ }
+}
