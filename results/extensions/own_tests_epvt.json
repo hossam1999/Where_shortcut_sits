@@ -1,0 +1,18 @@
+{
+ "note": "ISIC 2019 trap sets, bias 1, split 1; EPVT: mean AUROC of five runs of the authors' code",
+ "images_per_split": [
+  6181
+ ],
+ "draws": 2000,
+ "auroc": {
+  "T5": 0.8110701261625166,
+  "EPVT": 0.6962879044754932
+ },
+ "difference_to_EPVT": {
+  "T5": [
+   0.11478222168702346,
+   0.09941066466975593,
+   0.1305987684895955
+  ]
+ }
+}

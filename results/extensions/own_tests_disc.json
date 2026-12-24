@@ -1,0 +1,22 @@
+{
+ "note": "ISIC 2018 trap sets, images that are test images in both pipelines; DISC: one run of the released code, below the published value",
+ "images_per_split": [
+  464,
+  464,
+  464,
+  464,
+  464
+ ],
+ "draws": 10000,
+ "auroc": {
+  "T5": 0.8418597112207827,
+  "DISC": 0.4823431315223254
+ },
+ "difference_to_DISC": {
+  "T5": [
+   0.35951657969845735,
+   0.32250487637535813,
+   0.3962201400937981
+  ]
+ }
+}

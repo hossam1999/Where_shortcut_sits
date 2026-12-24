@@ -1,0 +1,24 @@
+{
+ "note": "ISIC 2018 trap set 5, the split of the CPT paper; CPT: mean AUROC of three runs of our implementation",
+ "images_per_split": [
+  618
+ ],
+ "draws": 10000,
+ "auroc": {
+  "T5": 0.8370918828235901,
+  "T4": 0.6875080655568461,
+  "CPT": 0.6412279003742419
+ },
+ "difference_to_CPT": {
+  "T5": [
+   0.19586398244934822,
+   0.15849061212838975,
+   0.23282210503046405
+  ],
+  "T4": [
+   0.04628016518260414,
+   0.0066029468956690165,
+   0.0860007543307407
+  ]
+ }
+}
