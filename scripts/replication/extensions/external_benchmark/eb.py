@@ -22,7 +22,7 @@ def vit_dirs(): return Path("/workspace/data/same_encoder/pd"), PRIV / "vit"
 
 def w_files(enc):
     if enc == "PD": return Q.n19_files(True)
-    a, b = vit_dirs(); return {v: [a / f"B1k_n19_{v}.npz", b / f"train_w_{v}.npz"] for v in VIEWS}
+    a, b = vit_dirs(); return {v: [a / f"B1k_n19_{v}.npz"] + ([b / f"train_w_{v}.npz"] if v != "clean" else []) for v in VIEWS}          # A78 has every unmodified image
 
 
 def with_crop(R, crop, width):
@@ -70,7 +70,7 @@ def files_of(c):
     """{image name in the list: file} for the images that exist."""
     if c.startswith("Derm7pt"): F = {p.stem.lower(): p for p in D7.rglob("*") if p.suffix.lower() == ".jpg"}; return {i: F[i.lower()] for i in test_list(c).image if i.lower() in F}
     if c == "PAD": P = Q.D / "p27_padufes/img512"; return {i: P / (Path(i).stem + ".jpg") for i in test_list(c).image if (P / (Path(i).stem + ".jpg")).exists()}
-    F = {p.stem.upper(): p for p in PH2.rglob("*_Dermoscopic_Image/IMD*.bmp")}; return {i: F[i.upper()] for i in test_list(c).image if i.upper() in F}
+    F = {p.stem.upper(): p for p in PH2.rglob("IMD*.bmp") if p.stem[3:].isdigit()}; return {i: F[i.upper()] for i in test_list(c).image if i.upper() in F}
 
 
 def loader(c): F = files_of(c); return [i for i in test_list(c).image if i in F], (lambda i: lc.clean_image(F[i]))

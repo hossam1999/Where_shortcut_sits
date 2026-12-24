@@ -11,7 +11,7 @@
 | Derm7pt-D | `atlas-dermato-all.csv` | 872 | 872 | case (871) |
 | Derm7pt-C | `atlas-clinical-all.csv` | 839 | **838** | case |
 | PAD-UFES-20 | `padufes-test-wocarc.csv` | 531 | 531 | patient (385) |
-| PH2 | `ph2.csv` | 200 | **0: not on the machine** | image |
+| PH2 | `ph2.csv` | 200 | 200 (from 08:40) | image |
 
 - The lists come with Bissoto's repository (@ 54b20fbc). EPVT's evaluation code reads these four files, and their counts are the registered ones.
 - **Derm7pt:** Kaggle copy `menakamohanakumar/derm7pt`, sha256 `e1c92eee…`, equal to the copy recorded on 2026-12-17. The clinical image `nbl051` is not in the official release (its case has the dermoscopic file in both columns), so it cannot be tested.
@@ -33,3 +33,12 @@
 - 11 tests on made-up data pass.
 - The new GPU code gives the stored features of A77, A78 and A84 back without any difference, and the same masks (24 images, `gpucheck.json`).
 - **Near-duplicates** (perceptual hash, distance 8 or less, against 20,599 ISIC 2019 images): see `near_duplicates.json`.
+
+## 2026-12-24 08:40 — PH2 obtained; near-duplicates looked at
+- **PH2:** the author named the Kaggle copy `athina123/ph2dataset` as the source. It was downloaded with the author's token; no licence or terms had to be accepted. It is an unofficial copy that states no licence.
+  - `ph2dataset.zip`: 424,765,398 bytes, sha256 `03e79a7e…`.
+  - All 200 images of the benchmark's list are there, all different, as RGB bitmaps of about 767 x 575 pixels, and there are no extra images. The archive holds two identical copies of each image.
+  - The official file is no longer available, so the copy cannot be compared with it.
+  - PH2 arrived before the freeze, so its hashes go into `features.json` like the others (decision 8 is not needed). Its predictions stay private (decision 7).
+- **Near-duplicates:** 106 (Derm7pt-D), 57 (Derm7pt-C) and 108 (PAD) images are within the registered distance. No flagged pair correlates above 0.97 (64 x 64 grey, best of 8 orientations). The six closest pairs, looked at without labels, show different lesions. The rule seems to find look-alikes and not copies. The registered analysis without the flagged images is reported all the same.
+- **Correction to 08:18:** A78 already had every unmodified training image, so only the ViT-B/16 blocks with a disc were missing.

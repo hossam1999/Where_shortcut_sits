@@ -48,7 +48,7 @@ def phash():
 def extract(o, keys, load, tensor, fn, batch):
     """fn(batch of input tensors on the GPU) -> (b, ...) features; written as float16 with their keys."""
     import torch; keys = list(keys); assert len(set(keys)) == len(keys)
-    if o.exists(): print("exists", o.name, flush=True); return
+    if o.exists() or not keys: print("exists" if keys else "nothing missing:", o.name, flush=True); return
     class DS(torch.utils.data.Dataset):
         def __len__(s): return len(keys)
         def __getitem__(s, i): return tensor(load(keys[i])), i
