@@ -1,0 +1,81 @@
+{
+ "utc": "2026-12-24 19:17",
+ "recipe": "A86's: v8feats.run, PanDerm-L, 8 dihedral views, class token and mean patch token over the last four layers",
+ "check": "12 images per set that A86 already has were extracted again",
+ "sets": {
+  "BCN20000": {
+   "new_images": 250,
+   "names_sha256": "8a73adc3eca684b68cbd31f75a4f410203b5ca241a0dd4a55381455e3dedfbe2",
+   "masked, inside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 250
+   },
+   "masked, outside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 0
+   },
+   "whole, inside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 250
+   },
+   "whole, outside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 250
+   }
+  },
+  "PAD": {
+   "new_images": 84,
+   "names_sha256": "402093355ccdbb90b7bd0aecece1ad0947f690444eab3ae5540b8ffacff1d71e",
+   "masked, inside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 84
+   },
+   "masked, outside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 0
+   },
+   "whole, inside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 84
+   },
+   "whole, outside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 84
+   }
+  },
+  "HAM10000": {
+   "new_images": 184,
+   "names_sha256": "33b4341dc80320b168b246f0d1a79bd76e4b6d2dbfef815b7d75cb11d5888418",
+   "masked, inside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 184
+   },
+   "masked, outside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 0
+   },
+   "whole, inside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 184
+   },
+   "whole, outside": {
+    "largest_relative_difference_from_A86_on_the_check_images": 0.0,
+    "new_images_changed_by_the_disc": 126
+   }
+  }
+ },
+ "features_sha256": {
+  "BCN20000_inside_pd_masked.npy": "d85ee211fe2f9768b3fa4d70a29bf442e8f322ac6318cb9a641780a0c75ae051",
+  "BCN20000_outside_pd_masked.npy": "aeefe0970f129bb1df8f97fd145413087bd8935983216327e07e4e1bd6d4ddfb",
+  "BCN20000_inside_pd_whole.npy": "c04d1ae1ea953db921920afec99a0cd4257575adb92082cc906d043fb64bc72e",
+  "BCN20000_outside_pd_whole.npy": "dd4c57a60e921bc8497c499a499a70fa277eb33483c1fa0e54f8bd294a18f1af",
+  "PAD_inside_pd_masked.npy": "5b578b3cdf2650f992bffdac986c938704f18489ee0ed93b3d4ca590bad8546a",
+  "PAD_outside_pd_masked.npy": "ec2ba0ee31df7dbfca992cd165336ac819ee288d422cc4f53dfda247d980f74f",
+  "PAD_inside_pd_whole.npy": "0c8609e24a9938a4916c3f3c133a95eb9f5f2ddd91c477e631255b2bf2ce4896",
+  "PAD_outside_pd_whole.npy": "23de85f18a4c7b574cf3bafe4ada652e63a44aeffcbcb58aaca65369d34bbbc8",
+  "HAM10000_inside_pd_masked.npy": "e5bc317c04eec1eb8e41bafd998864f64b66057cbbdb78f9d9b1b6c22ff247c6",
+  "HAM10000_outside_pd_masked.npy": "6c97e45e2dc22952c46fa576f5b5f16f64df9726c745f86e86cbe63d6feac02c",
+  "HAM10000_inside_pd_whole.npy": "9e388bf9f812297a196f3236d7194c138e22451f1d021dd48512921b47f1c976",
+  "HAM10000_outside_pd_whole.npy": "f68525c57ae31ffd2ca73c8de1cab8cd02cc7e7d83f7020b250d7ef963ac3704"
+ }
+}
