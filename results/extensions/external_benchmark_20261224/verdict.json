@@ -1,0 +1,96 @@
+{
+ "P1": {
+  "kind": "primary",
+  "images": "all images",
+  "collection": "Mean",
+  "quantity": "P1: T5, PanDerm-L - 0.8577",
+  "estimate": -0.05298580282197507,
+  "level": 97.5,
+  "lo": -0.08545551399619412,
+  "hi": -0.023802152209415516,
+  "valid_draws": 10000,
+  "ok": true,
+  "result": "fail"
+ },
+ "P2": {
+  "kind": "primary",
+  "images": "all images",
+  "collection": "Mean",
+  "quantity": "P2: T5 - N0, PanDerm-L",
+  "estimate": 0.03599920507871068,
+  "level": 97.5,
+  "lo": 0.01868056338154078,
+  "hi": 0.05409125188454762,
+  "valid_draws": 10000,
+  "ok": true,
+  "result": "pass"
+ },
+ "N0_PanDerm-L_mean": 0.7687149920993143,
+ "N0_above_0.8577": false,
+ "wording_P1": "below the best published mean",
+ "wording_P2": "The method improved transfer to new collections",
+ "main_table_and_abstract": false,
+ "counts": {
+  "Derm7pt-D": {
+   "images": 872,
+   "melanomas": 252,
+   "units": 871,
+   "near_duplicates": 106
+  },
+  "Derm7pt-C": {
+   "images": 838,
+   "melanomas": 247,
+   "units": 838,
+   "near_duplicates": 57
+  },
+  "PAD": {
+   "images": 531,
+   "melanomas": 52,
+   "units": 385,
+   "near_duplicates": 108
+  },
+  "PH2": {
+   "images": 200,
+   "melanomas": 40,
+   "units": 200,
+   "near_duplicates": 27
+  }
+ },
+ "published_higher_than_T5": {
+  "Derm7pt-D": [
+   "APDG"
+  ],
+  "Derm7pt-C": [
+   "DRO",
+   "DoPrompt",
+   "SelfReg",
+   "EPVT",
+   "PLDG",
+   "APDG"
+  ],
+  "PAD": [
+   "ERM",
+   "DRO",
+   "MMLD",
+   "DoPrompt",
+   "SelfReg",
+   "EPVT",
+   "PLDG",
+   "APDG"
+  ],
+  "PH2": [
+   "ERM",
+   "DoPrompt",
+   "SelfReg",
+   "EPVT",
+   "APDG"
+  ],
+  "Mean": [
+   "DoPrompt",
+   "SelfReg",
+   "EPVT",
+   "PLDG",
+   "APDG"
+  ]
+ }
+}

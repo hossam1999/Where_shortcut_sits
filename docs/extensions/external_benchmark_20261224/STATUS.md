@@ -49,3 +49,7 @@
 - **Images without a lesion mask:** 3 (all Derm7pt-C). Their crop is the whole image.
 - **Training rows:** 11,955 training images (2,166 melanomas) and 1,989 validation images (384 melanomas) with a valid disc place, the same for all eight classifiers.
 - **Selection:** one of the 15 settings of T5 on ViT-B/16 did not converge and could not be chosen. T5 on PanDerm-L and N0 on both encoders chose C = 30, the end of A84's grid. The grid is registered and stays.
+
+## 2026-12-24 09:43 — scored once, statistics, report
+- `choices.json` pushed and verified (commit `52968f0`). All four collections were scored once, 09:42:37 to 09:43:04, and no number was shown before the last one was done.
+- P1 fails, P2 passes. See `REPORT.md`. Every AUROC was recomputed with scikit-learn from the raw scores: the same.
