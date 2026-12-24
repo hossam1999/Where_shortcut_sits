@@ -1,0 +1,49 @@
+{
+ "P1": "above 0",
+ "P2": "above 0",
+ "P3": "above 0",
+ "wording P1 and P2": "Reweighting did better than erasure in both benchmarks, also when settings were chosen on training images only",
+ "wording P3": "the lead of T5 over reweighting alone is kept",
+ "wording T4 - CPT": "no lead over CPT was shown with these settings",
+ "primary": [
+  {
+   "label": "*",
+   "benchmark": "ISIC 2018",
+   "kind": "primary",
+   "quantity": "P1: RW-all - N1",
+   "estimate": 0.14879309281598663,
+   "lo95": 0.11949711362865385,
+   "hi95": 0.17812689435570592,
+   "n_valid": 10000,
+   "lo9833": 0.11316838245958989,
+   "hi9833": 0.1840467960057288,
+   "result": "above 0"
+  },
+  {
+   "label": "*",
+   "benchmark": "ISIC 2018",
+   "kind": "primary",
+   "quantity": "P3: T5 - RW-all",
+   "estimate": 0.013096519619715585,
+   "lo95": 0.0045028590823338495,
+   "hi95": 0.02214972410746212,
+   "n_valid": 10000,
+   "lo9833": 0.002525604915084435,
+   "hi9833": 0.023995265749305248,
+   "result": "above 0"
+  },
+  {
+   "label": "*",
+   "benchmark": "ISIC 2019",
+   "kind": "primary",
+   "quantity": "P2: RW-all - N1",
+   "estimate": 0.048886980483207054,
+   "lo95": 0.041019328445144186,
+   "hi95": 0.05688361599283209,
+   "n_valid": 10000,
+   "lo9833": 0.03915100445195606,
+   "hi9833": 0.059065176978662544,
+   "result": "above 0"
+  }
+ ]
+}

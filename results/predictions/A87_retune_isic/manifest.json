@@ -1,0 +1,39 @@
+{
+ "script": "scripts/replication/extensions/retune_isic/rt_run.py",
+ "note": "settings chosen by five-fold cross-validation inside the training images (A87); 'N1, C=3' is N1 at a fixed C",
+ "files": {
+  "isic2018_traps.csv.gz": {
+   "rows": 46350,
+   "images": 975,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score"
+   ],
+   "sha256": "b296240c2dc3ed6be2113374caf751d3e951bad4a40452b2d15d957ad6269b1a",
+   "bytes": 660247
+  },
+  "isic2019_traps.csv.gz": {
+   "rows": 401765,
+   "images": 8338,
+   "columns": [
+    "image",
+    "study",
+    "split",
+    "model",
+    "train_condition",
+    "test_condition",
+    "label",
+    "score",
+    "group"
+   ],
+   "sha256": "14decdc15398d21717d05a40b0ad1bbfdbb2d220d270023c8ce377a5d2d9b8b7",
+   "bytes": 6804586
+  }
+ }
+}
