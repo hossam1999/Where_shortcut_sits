@@ -1,0 +1,36 @@
+{
+ "utc": "2026-12-24 11:16",
+ "files_equal_to_their_earlier_hash": {
+  "A84 pd/PAD_clean.npz": "16415e3d78b6d6e54a4390800f6f13b80ed7138352f0f86551f6a0f630bbd516",
+  "A84 pd/PAD_inside.npz": "f5e564c467a32e09dcb659bf630e1f9b384cb5521daebc1e5380a999411123fb",
+  "A84 pd/PAD_outside.npz": "80ba3816da92e835d27ce4ac0a9f119b039111ebd8f4eab2b4ab25049721c11b",
+  "A84 pd/HAM10000_clean.npz": "84488af0758e3213f4d87ea72ef0b78e077b8f2ae9201a22478eee8703287b68",
+  "A84 pd/HAM10000_inside.npz": "47b9c5149256e348faab84b2bf3c00aad0a88e326fb06ccddbba0a225cc572e2",
+  "A84 pd/HAM10000_outside.npz": "24997c2bac696035411875be34e10b3416d4444fb7ae75e93a5a03fd0f00b2d7",
+  "A84 PAD/table.csv": "c07f1bb7c4a3a38d3f48319688622de636482ca8c07068b2e92bcd3d719d23f7",
+  "A84 HAM10000/table.csv": "d6c882ac6593c03cc19eb1d7473d2c7db446e66d34a27f4543da42cb5462280c",
+  "A84 /workspace/data/final/pd/bcn.npz": "85105fdb8071f1805ebe9bbc28922b3d3cb52e529000546fe560084862e8ef09",
+  "A84 /workspace/data/final/pd/bcnloc_inside.npz": "4fddab70596b7c8787659d85b5b9ff44a787fbb7acd9c180dc4d9cb7196a37fe",
+  "A84 /workspace/data/final/pd/bcnloc_outside.npz": "ca9b0b57def5ea47db7c0d7585e9824099c9c037c3a63cc003e3e8d74db89875",
+  "A84 /workspace/data/v7l_p1/zoom_bcn.npy": "8621be1aae64f92f2ca263fd587f5ad46e2b83401a4db8012c02302b82c88f69",
+  "A84 /workspace/data/v7l_p1/zoom_bcnloc_inside.npy": "12038d55a3d8316575b7165cada2c7930e29ba7bfe44864915c1ad3cdc7e23dd",
+  "A84 /workspace/data/v7l_p1/zoom_bcnloc_outside.npy": "d4a3859a0b2a0cf2bb881b0e9da4922f9216a6580bdcaf4712ba1be98da8d082",
+  "A84 /workspace/data/v7l_p1/disc_table.csv": "730a63c2911d881a3e9c5828048729f3312a88c95f7979c82d34fc05d0a911d6",
+  "A84 predictions part3_bcn20000.csv.gz": "e375b1471474bece47c356db3aa42ed92707e1c0a0c8d44c7e9e2d39ff7963c8",
+  "A84 predictions part3_pad_ufes_20.csv.gz": "a801569e78177569939e8f32d482088c1ccd2428f891e115912a929db3f3f7a6",
+  "A84 predictions part3_ham10000.csv.gz": "27db667dc10af78ea73b95e4372b4b336dfc7215dc261de3d8377a989d150d24"
+ },
+ "files_hashed_now": {
+  "ablation_ham_am16_scores.csv.gz": "5fd4e0f989c63fb964bf5f6a2131be425877917751a709ba2527a523dab41e57",
+  "PAD masks224.npz": "8c22e2fa1b92c00cff53b3abec52557395a8aac84eed637052594f93bea232b5",
+  "HAM10000 masks224.npz": "7cb8cf1891c75a3db28e383c130eddc0d1a45e163f33109af8a7b22184dba99c",
+  "BCN20000 masks224.npz": "2e9f30495150b2a78298e052cb363eb99c4346d1b509a1091431447e08f1aabb",
+  "PanDerm-L weights": "23405e92f853c6f7ac9da80ccf4cfde84d4feb22cd9d7b98c7e850e3875554b2"
+ },
+ "missing": [
+  "saved predictions of A1 (BCN20000, PAD-UFES-20)",
+  "saved predictions of T0 and C2 (all three sets)",
+  "masked-view features (all three sets)",
+  "whole-view features (all three sets; new in this study)"
+ ]
+}

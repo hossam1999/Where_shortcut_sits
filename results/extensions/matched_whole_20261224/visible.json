@@ -1,0 +1,29 @@
+{
+ "BCN20000": {
+  "test images": 6039,
+  "marked": 4386,
+  "disc at least half visible, inside": 0.9981760145918832,
+  "disc at least half visible, outside": 0.909484724122207,
+  "at both positions": 0.9078887368901049,
+  "marked images kept": 3982,
+  "images kept": 5635
+ },
+ "PAD": {
+  "test images": 330,
+  "marked": 171,
+  "disc at least half visible, inside": 1.0,
+  "disc at least half visible, outside": 0.9298245614035088,
+  "at both positions": 0.9298245614035088,
+  "marked images kept": 159,
+  "images kept": 318
+ },
+ "HAM10000": {
+  "test images": 1463,
+  "marked": 1092,
+  "disc at least half visible, inside": 0.9853479853479854,
+  "disc at least half visible, outside": 0.5082417582417582,
+  "at both positions": 0.5036630036630036,
+  "marked images kept": 550,
+  "images kept": 921
+ }
+}
