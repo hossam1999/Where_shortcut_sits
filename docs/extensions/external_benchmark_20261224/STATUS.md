@@ -42,3 +42,10 @@
   - PH2 arrived before the freeze, so its hashes go into `features.json` like the others (decision 8 is not needed). Its predictions stay private (decision 7).
 - **Near-duplicates:** 106 (Derm7pt-D), 57 (Derm7pt-C) and 108 (PAD) images are within the registered distance. No flagged pair correlates above 0.97 (64 x 64 grey, best of 8 orientations). The six closest pairs, looked at without labels, show different lesions. The rule seems to find look-alikes and not copies. The registered analysis without the flagged images is reported all the same.
 - **Correction to 08:18:** A78 already had every unmodified training image, so only the ViT-B/16 blocks with a disc were missing.
+
+## 2026-12-24 09:42 — features, reproduction and selection done; nothing scored
+- **Reproduction:** A84's T5 on ISIC 2019, bias 1, split 1, fitted again: same setting, same validation scores for the whole grid, same weights, and the same 6,181 test scores (AUROC 0.811). The largest difference is 0 (`reproduction.json`).
+- **Near-duplicates with PH2:** 27 of its 200 images are within the registered distance; no pair correlates above 0.89. One Derm7pt-D image has distance 0, but it shows a different lesion.
+- **Images without a lesion mask:** 3 (all Derm7pt-C). Their crop is the whole image.
+- **Training rows:** 11,955 training images (2,166 melanomas) and 1,989 validation images (384 melanomas) with a valid disc place, the same for all eight classifiers.
+- **Selection:** one of the 15 settings of T5 on ViT-B/16 did not converge and could not be chosen. T5 on PanDerm-L and N0 on both encoders chose C = 30, the end of A84's grid. The grid is registered and stays.

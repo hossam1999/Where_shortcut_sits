@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-24 08:58",
+ "utc": "2026-12-24 09:41",
  "train": {
   "/workspace/data/combined_method/crop/ISIC2019_clean.npz": {
    "sha256": "52d8e5390d84bf164a3ae1b529201dd5a4f1fbe0023cf9e19103d339b57c72c8",
@@ -168,5 +168,182 @@
    ]
   }
  },
- "test": {}
+ "test": {
+  "/workspace/data/external_benchmark/test/Derm7pt-C_PD_crop.npz": {
+   "sha256": "f2a6c3c14d8cbfb71aa1c2c1d527b04669ffd7bf36025fe98049179175bfb03a",
+   "images": 838,
+   "keys_sha256": "75f890b0d1b5f921bcf485be2824a7d92ef0b299d1e78227eacff6d61421982e",
+   "shape": [
+    838,
+    2048
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-C_PD_w.npz": {
+   "sha256": "f83b74a638a89af05592ef8d42907742c6955b6a59d6d9d6da1494faaf352c81",
+   "images": 838,
+   "keys_sha256": "75f890b0d1b5f921bcf485be2824a7d92ef0b299d1e78227eacff6d61421982e",
+   "shape": [
+    838,
+    4,
+    1024
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-C_VIT_crop.npz": {
+   "sha256": "e7cbffecaf565fc4fd92dcbb3fd10250e72218624b0bbbbf778c635dec6c8761",
+   "images": 838,
+   "keys_sha256": "75f890b0d1b5f921bcf485be2824a7d92ef0b299d1e78227eacff6d61421982e",
+   "shape": [
+    838,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-C_VIT_w.npz": {
+   "sha256": "082755bfb4c687fa9456ecece525a7a47729067c34e8664731cef8da5fe28960",
+   "images": 838,
+   "keys_sha256": "75f890b0d1b5f921bcf485be2824a7d92ef0b299d1e78227eacff6d61421982e",
+   "shape": [
+    838,
+    4,
+    768
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-C_masks224.npz": {
+   "sha256": "787136e3071e3a72f29a6659a056caa1f9f7ca3bb6a63c249bd678f9f4cbbd2c",
+   "images": 838,
+   "keys_sha256": "75f890b0d1b5f921bcf485be2824a7d92ef0b299d1e78227eacff6d61421982e",
+   "without_a_lesion_mask": 3
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-D_PD_crop.npz": {
+   "sha256": "ef4f1c8f3137c124bd84363b0ada7460cf4af74620ca527662efcafaa897b434",
+   "images": 872,
+   "keys_sha256": "cf2b7334fc2bd197f81291f86c2e722bbee57f9324e72f03071aa2bf4df52e82",
+   "shape": [
+    872,
+    2048
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-D_PD_w.npz": {
+   "sha256": "9c340eb8e5206c6e418aa80eb4ad2ca7c109ae6679221a165a8a02d2bc4b3ccf",
+   "images": 872,
+   "keys_sha256": "cf2b7334fc2bd197f81291f86c2e722bbee57f9324e72f03071aa2bf4df52e82",
+   "shape": [
+    872,
+    4,
+    1024
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-D_VIT_crop.npz": {
+   "sha256": "4e13e204de2cfb3fcec93f29b8e630e477546eb46799d75dcd0a019252882dea",
+   "images": 872,
+   "keys_sha256": "cf2b7334fc2bd197f81291f86c2e722bbee57f9324e72f03071aa2bf4df52e82",
+   "shape": [
+    872,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-D_VIT_w.npz": {
+   "sha256": "fc3cb4d31b2d18a4b8ee1438958e3f9727a97c2bb05d903d2c5a79ae66a7cb4d",
+   "images": 872,
+   "keys_sha256": "cf2b7334fc2bd197f81291f86c2e722bbee57f9324e72f03071aa2bf4df52e82",
+   "shape": [
+    872,
+    4,
+    768
+   ]
+  },
+  "/workspace/data/external_benchmark/test/Derm7pt-D_masks224.npz": {
+   "sha256": "d33c646e47b47692980d7ee6d247ee9b10ff338d8b18bbcca6e20f1a79d29bd9",
+   "images": 872,
+   "keys_sha256": "cf2b7334fc2bd197f81291f86c2e722bbee57f9324e72f03071aa2bf4df52e82",
+   "without_a_lesion_mask": 0
+  },
+  "/workspace/data/external_benchmark/test/PAD_PD_crop.npz": {
+   "sha256": "d6a29b985d2f1b79fb011c0268435d07d0b6d5a5645c77ddef41e5530fbf4df1",
+   "images": 531,
+   "keys_sha256": "a9fc15cebabd9a4634c25259d8e13d7506f0bf0459e7f828e9066f679200ddd3",
+   "shape": [
+    531,
+    2048
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PAD_PD_w.npz": {
+   "sha256": "7f2744ce9d6ce2c5c63e9a2d488ae50fae8bc2bfe7d187d6b942a03920f506ed",
+   "images": 531,
+   "keys_sha256": "a9fc15cebabd9a4634c25259d8e13d7506f0bf0459e7f828e9066f679200ddd3",
+   "shape": [
+    531,
+    4,
+    1024
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PAD_VIT_crop.npz": {
+   "sha256": "576acd0347f56305b213a5a68fefe605bf1a81557d247a1ba7ecae077adf4ba6",
+   "images": 531,
+   "keys_sha256": "a9fc15cebabd9a4634c25259d8e13d7506f0bf0459e7f828e9066f679200ddd3",
+   "shape": [
+    531,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PAD_VIT_w.npz": {
+   "sha256": "e83df33bf3d67d96963551182da9d7ab0f97a5cd24d09279126fe11d91ca9a06",
+   "images": 531,
+   "keys_sha256": "a9fc15cebabd9a4634c25259d8e13d7506f0bf0459e7f828e9066f679200ddd3",
+   "shape": [
+    531,
+    4,
+    768
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PAD_masks224.npz": {
+   "sha256": "b44a3c61ff659a82c566c6757952f9b6228d38ac7f5c04e49abd77a2dd32b308",
+   "images": 531,
+   "keys_sha256": "a9fc15cebabd9a4634c25259d8e13d7506f0bf0459e7f828e9066f679200ddd3",
+   "without_a_lesion_mask": 0
+  },
+  "/workspace/data/external_benchmark/test/PH2_PD_crop.npz": {
+   "sha256": "d7270f165eb242889b9374012f8223e8987d6e58f5a935e073f8460aa2c937f0",
+   "images": 200,
+   "keys_sha256": "5a997c6d44d399d3b7152efb73c6f87692fe38a6cd5f152706f254cb07056d50",
+   "shape": [
+    200,
+    2048
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PH2_PD_w.npz": {
+   "sha256": "614e217a71542c920d87913692041d7591c4776e2e66039ea3bd26b970fb6e35",
+   "images": 200,
+   "keys_sha256": "5a997c6d44d399d3b7152efb73c6f87692fe38a6cd5f152706f254cb07056d50",
+   "shape": [
+    200,
+    4,
+    1024
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PH2_VIT_crop.npz": {
+   "sha256": "5a079e25052b8f6c1fef113acc84e5ab594501134546a0dc7451ec60e462d023",
+   "images": 200,
+   "keys_sha256": "5a997c6d44d399d3b7152efb73c6f87692fe38a6cd5f152706f254cb07056d50",
+   "shape": [
+    200,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PH2_VIT_w.npz": {
+   "sha256": "fc1bafa84c0e6f8bde62a2b6bd2441823fda8dcc1639e4309460ae54c70f5705",
+   "images": 200,
+   "keys_sha256": "5a997c6d44d399d3b7152efb73c6f87692fe38a6cd5f152706f254cb07056d50",
+   "shape": [
+    200,
+    4,
+    768
+   ]
+  },
+  "/workspace/data/external_benchmark/test/PH2_masks224.npz": {
+   "sha256": "02ee41cf22244164d0925f51735a0dc2a9b850c06de2beb22be1fdfed15add18",
+   "images": 200,
+   "keys_sha256": "5a997c6d44d399d3b7152efb73c6f87692fe38a6cd5f152706f254cb07056d50",
+   "without_a_lesion_mask": 0
+  }
+ }
 }
