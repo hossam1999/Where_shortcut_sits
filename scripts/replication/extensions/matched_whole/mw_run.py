@@ -44,6 +44,11 @@ def keep(m, n, P, V):
     f = HEADS / f"{n}.npz"; f.parent.mkdir(parents=True, exist_ok=True); np.savez(f, **P); assert np.array_equal(cm.predict(m, dict(np.load(f)), V), cm.predict(m, P, V)); return lc.sha_file(f)
 
 
+def head_rows(R, s):
+    """A raw split for the classifiers on W blocks (Part 2).  T0 and C2 place each training image by a hash of its name; the original study hashed the HAM10000 names without the file ending (stages.a8_raw_splits), so A84's table names are cut to that form.  The other two sets already have the original names."""
+    return {**R, "ids": np.array([Path(i).stem for i in np.asarray(R["ids"]).astype(str)])} if s == "HAM10000" else R
+
+
 # ------------------------------------------------------------------ test rows
 def rows(R, s, k, model, train, test, p): t = R["te"]; return pd.DataFrame({"image": np.asarray(R["ids"])[t].astype(str), "label": R["y"][t].astype(int), "score": np.asarray(p, float), "group": np.asarray(R["groups"])[t].astype(str), "set": s, "split": int(k), "model": model, "train_condition": train, "test_condition": test})
 
@@ -65,7 +70,7 @@ def reproduce(what, s, k):
             a, c = recorded_a1(s, k, v); h = mw.fit_view(m, V, R, v, a, c); mf = m.X.material_failure(h); assert not mf, mf; va = R["va"]; Bv = mw.one_view(V, np.asarray(R["ids"])[va], R["pres_va"], v); P = mw.pack_view(m, h, Bv); n = f"A1-{SHORT[v]}"
             out["arms"][n] = {"alpha": a, "C": c, "val_auroc": cm.auc(R["y"][va], h.predict_proba(Bv)[:, 1]), **m.X.fit_message(h), "head_sha256": keep(m, f"{s}_{k}_{n}", P, [Bv[4]])}; T += test_view(m, V, R, s, k, n, v, P)
     else:
-        S = m.St.a8_sets(s, raw=[R])[0]; Vb = S["val"]["inside"][0]; M = x1(); ids = np.asarray(R["ids"])[R["tr"]].astype(str)
+        R = head_rows(R, s); S = m.St.a8_sets(s, raw=[R])[0]; Vb = S["val"]["inside"][0]; M = x1(); ids = np.asarray(R["ids"])[R["tr"]].astype(str)
         for a, train, fit in (("T0", T0NAME, lambda c: m.St.fit8("T0", S, c, 0.0)), ("C2", "one balanced copy per image", lambda c: M.fit_c("C2", S, c, ids))):
             c = recorded_c(s, k, a); h, tf, v = fit(c["C"]); mf = m.X.material_failure(h); assert not mf, mf; P = cm.pack(h.stats, h.W, None, []); assert np.array_equal(cm.predict(m, P, Vb), h.predict_proba(Vb))
             out["arms"][a] = {"C": c["C"], "val_now": float(np.mean(list(v.values()))), "val_recorded": c["val_mean_auroc"], **m.X.fit_message(h), "head_sha256": keep(m, f"{s}_{k}_{a}", P, Vb)}; T += test_whole(m, S, R, s, k, a, train, P)
@@ -118,7 +123,7 @@ def select(part, s, k):
             if h is not None: Bv = mw.one_view(V, np.asarray(R["ids"])[R["va"]], R["pres_va"], v); c["head_sha256"] = keep(m, f"{s}_{k}_{n}", mw.pack_view(m, h, Bv), [Bv[4]])
             out["choices"][n], out["grids"][n] = c, g
     else:
-        S = m.St.a8_sets(s, raw=[R])[0]; del S["trip"]; A = mw.t0_labels(R)
+        R = head_rows(R, s); S = m.St.a8_sets(s, raw=[R])[0]; del S["trip"]; A = mw.t0_labels(R)
         for n in ("E0", "R0"):
             c, g, P = mw.select_t0(m, S, A, n)
             if P is not None: c["head_sha256"] = keep(m, f"{s}_{k}_{n}", P, S["val"]["inside"][0])
@@ -151,7 +156,7 @@ def score(part):
                 if c["status"] == "ok": f = HEADS / f"{s}_{k}_{n}.npz"; assert lc.sha_file(f) == c["head_sha256"]; J.append((s, k, n, dict(np.load(f))))
     assert J; A77.start(mk); T = []; memo = (None, None, None)
     for s, k, n, P in J:
-        if memo[0] != (s, k): R = Q.full(m, s, k); memo = ((s, k), R, mw.View(s, "whole") if part == "1" else m.St.a8_sets(s, raw=[R])[0])
+        if memo[0] != (s, k): R = Q.full(m, s, k); R = R if part == "1" else head_rows(R, s); memo = ((s, k), R, mw.View(s, "whole") if part == "1" else m.St.a8_sets(s, raw=[R])[0])
         _, R, Z = memo; T += test_view(m, Z, R, s, k, n, next(v for v in POS if n.endswith(SHORT[v])), P) if part == "1" else test_whole(m, Z, R, s, k, n, T0NAME + {"E0": ", artifact labels erased", "R0": ", weighted images"}[n], P)
     d = pd.concat(T, ignore_index=True); assert np.isfinite(d.score).all(); d.to_csv(o.with_name("tmp_" + o.name), index=False); os.replace(o.with_name("tmp_" + o.name), o); print("SCORED part", part, len(d), "rows", lc.sha_file(o), flush=True)
 

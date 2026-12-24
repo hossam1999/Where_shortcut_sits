@@ -113,3 +113,8 @@ def test_wording_and_the_two_general_rules():
 
 def test_registered_constants():
     t = (mw.DOC / "PROTOCOL.md").read_text(); assert mw.SEED == 20261224 and "seed 20261224" in t and mw.B == 10_000 and mw.MIN_VALID == 9_900 and abs(mw.LEVEL - 99.17) < .005 and mw.CS == cm.CS and mw.ALPHAS == (0.5, 1.0) and set(mw.SETS) == {"BCN20000", "PAD", "HAM10000"}
+
+
+def test_ham_names_are_hashed_as_in_the_original_study():
+    R = {"ids": np.array(["ISIC_0027419.jpg", "ISIC_0025030.jpg"]), "y": 1}; q = mw_run.head_rows(R, "HAM10000"); assert list(q["ids"]) == ["ISIC_0027419", "ISIC_0025030"] and q["y"] == 1 and mw_run.head_rows(R, "PAD") is R and mw_run.head_rows(R, "BCN20000") is R
+    s = (mw.EXT / "a7_a8_pad/stages.py").read_text(); assert 'st = np.array([Path(n).stem for n in nm])' in s and 'split_from_table(st, t.mal' in s; assert inspect.getsource(mw_run).count("head_rows(R, s)") == 4
