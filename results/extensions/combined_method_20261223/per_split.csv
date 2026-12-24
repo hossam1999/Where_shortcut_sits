@@ -1,0 +1,434 @@
+label,part,set,kind,quantity,measure,estimate,lo95,hi95,n_valid
+*,1,ISIC 2018 traps,per split,"T5, split 1",AUROC,0.8377048651438895,0.8005917648407577,0.8724849963346458,10000.0
+*,1,ISIC 2018 traps,per split,"T5, split 2",AUROC,0.8390361760480606,0.8012323137956766,0.8738889971022187,10000.0
+*,1,ISIC 2018 traps,per split,"T5, split 3",AUROC,0.8497495277983083,0.8128146292255599,0.8837702399034129,10000.0
+*,1,ISIC 2018 traps,per split,"T5, split 4",AUROC,0.8196269132653061,0.7792078604568362,0.8571993720282348,10000.0
+*,1,ISIC 2018 traps,per split,"T5, split 5",AUROC,0.8370918828235901,0.7990411625342135,0.8722621466362805,10000.0
+*,1,ISIC 2018 traps,per split,"T4, split 1",AUROC,0.68460446509227,0.634167805583184,0.7336577800038605,10000.0
+*,1,ISIC 2018 traps,per split,"T4, split 2",AUROC,0.6885692830090113,0.6384151600243338,0.7373360731589155,10000.0
+*,1,ISIC 2018 traps,per split,"T4, split 3",AUROC,0.6738934056007226,0.6235432971583263,0.7240153415340151,10000.0
+*,1,ISIC 2018 traps,per split,"T4, split 4",AUROC,0.7081632653061225,0.6628452673232986,0.752369805243071,10000.0
+*,1,ISIC 2018 traps,per split,"T4, split 5",AUROC,0.6875080655568461,0.6413143798512067,0.7340161714739788,10000.0
+*,1,ISIC 2018 traps,per split,"RW-all, split 1",AUROC,0.8166860240030972,0.7747109669544986,0.8550960400274789,10000.0
+*,1,ISIC 2018 traps,per split,"RW-all, split 2",AUROC,0.8235111662531017,0.7820584383607255,0.8617067695698704,10000.0
+*,1,ISIC 2018 traps,per split,"RW-all, split 3",AUROC,0.8187073991952041,0.7761896193903391,0.8580993210453768,10000.0
+*,1,ISIC 2018 traps,per split,"RW-all, split 4",AUROC,0.7845503826530612,0.7402971377919266,0.8259745134149622,10000.0
+*,1,ISIC 2018 traps,per split,"RW-all, split 5",AUROC,0.8297683572073816,0.7900054983003598,0.8665864899946795,10000.0
+*,1,ISIC 2018 traps,per split,"T4-bal, split 1",AUROC,0.5938508194605756,0.5428695281951955,0.6447472726086773,10000.0
+*,1,ISIC 2018 traps,per split,"T4-bal, split 2",AUROC,0.6026674937965261,0.5507535073240337,0.6532415133962869,10000.0
+*,1,ISIC 2018 traps,per split,"T4-bal, split 3",AUROC,0.6738934056007226,0.6235432971583263,0.7240153415340151,10000.0
+*,1,ISIC 2018 traps,per split,"T4-bal, split 4",AUROC,0.6378029336734694,0.5890530230559085,0.685092696209179,10000.0
+*,1,ISIC 2018 traps,per split,"T4-bal, split 5",AUROC,0.6213221060782036,0.5732659413800633,0.6694544734768547,10000.0
+*,1,ISIC 2018 traps,per split,"N1, split 1",AUROC,0.6818621757646148,0.6331280288405252,0.7294833817097467,10000.0
+*,1,ISIC 2018 traps,per split,"N1, split 2",AUROC,0.6921607679247748,0.6418727665484799,0.7399169931631502,10000.0
+*,1,ISIC 2018 traps,per split,"N1, split 3",AUROC,0.6717418083271742,0.621916401015571,0.720393367577271,10000.0
+*,1,ISIC 2018 traps,per split,"N1, split 4",AUROC,0.7021524234693878,0.6561836313659322,0.7466468148208287,10000.0
+*,1,ISIC 2018 traps,per split,"N1, split 5",AUROC,0.6806523422377081,0.6343133843376041,0.7266290962924498,10000.0
+*,1,ISIC 2018 traps,per split,"N0, split 1",AUROC,0.4415892373209446,0.3848798689368095,0.4973472110339467,10000.0
+*,1,ISIC 2018 traps,per split,"N0, split 2",AUROC,0.4699784510905054,0.4145547076047546,0.5252789444729982,10000.0
+*,1,ISIC 2018 traps,per split,"N0, split 3",AUROC,0.4368399441570173,0.3784624465571618,0.4951764235350175,10000.0
+*,1,ISIC 2018 traps,per split,"N0, split 4",AUROC,0.4785395408163265,0.4214212949510788,0.5355097534358695,10000.0
+*,1,ISIC 2018 traps,per split,"N0, split 5",AUROC,0.4502355142599045,0.3958075521646912,0.5051653638601394,10000.0
+*,1,ISIC 2018 traps,per split,"CPT, split 1",AUROC,0.6273927818643266,0.5923936945986256,0.661414738292011,10000.0
+*,1,ISIC 2018 traps,per split,"CPT, split 2",AUROC,0.6519470201558487,0.6193850503367977,0.6835623314877022,10000.0
+*,1,ISIC 2018 traps,per split,"CPT, split 3",AUROC,0.6196216911664066,0.5693475342653938,0.6685657338522997,10000.0
+*,1,ISIC 2018 traps,per split,"CPT, split 4",AUROC,0.5748193027210885,0.5351160418069536,0.6134180869840905,10000.0
+*,1,ISIC 2018 traps,per split,"CPT, split 5",AUROC,0.6412279003742419,0.604273262446344,0.6770022869810448,10000.0
+*,1,ISIC 2018 traps,per split,"CBDebug, split 1",AUROC,0.4055630834086118,0.365397964246798,0.4463097622585722,10000.0
+*,1,ISIC 2018 traps,per split,"CBDebug, split 2",AUROC,0.5404695050280789,0.4937368787688688,0.586723047994473,10000.0
+*,1,ISIC 2018 traps,per split,"CBDebug, split 3",AUROC,0.5612493498672361,0.520567914774849,0.600515212313708,10000.0
+*,1,ISIC 2018 traps,per split,"CBDebug, split 4",AUROC,0.4879039115646258,0.4444398053906011,0.5318997371291299,10000.0
+*,1,ISIC 2018 traps,per split,"CBDebug, split 5",AUROC,0.4927409988385598,0.4463652926089965,0.5408333402305718,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4, split 1",AUROC,0.1531004000516195,0.1139741923042394,0.1916396741325159,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4, split 2",AUROC,0.1504668930390492,0.1128949970128529,0.1877446591219622,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4, split 3",AUROC,0.1758561221975856,0.1380986250824188,0.2133402393883023,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4, split 4",AUROC,0.1114636479591836,0.0745155980444775,0.1481871377760671,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4, split 5",AUROC,0.149583817266744,0.1122491524122511,0.1869310792631167,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - RW-all, split 1",AUROC,0.0210188411407923,-0.0014907303320664,0.043228268720461,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - RW-all, split 2",AUROC,0.0155250097949588,-0.0069931699268574,0.0373395662132433,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - RW-all, split 3",AUROC,0.0310421286031041,0.012059595476781,0.0506189480104129,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - RW-all, split 4",AUROC,0.0350765306122449,0.0195404113815662,0.0506249601758634,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - RW-all, split 5",AUROC,0.0073235256162085,-0.0140000455097087,0.0287975000742404,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4-bal, split 1",AUROC,0.2438540456833139,0.2053446956237866,0.2826324902702801,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4-bal, split 2",AUROC,0.2363686822515345,0.197026559300028,0.2763729732866718,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4-bal, split 3",AUROC,0.1758561221975856,0.1380986250824188,0.2133402393883023,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4-bal, split 4",AUROC,0.1818239795918367,0.1455516219142663,0.2196623918193434,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - T4-bal, split 5",AUROC,0.2157697767453865,0.1803008663918873,0.2512974209399182,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N1, split 1",AUROC,0.1558426893792747,0.1163621214416547,0.1945729871860615,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N1, split 2",AUROC,0.1468754081232858,0.1088885761324285,0.1851904501327072,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N1, split 3",AUROC,0.178007719471134,0.1405335313411677,0.215200627191782,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N1, split 4",AUROC,0.1174744897959183,0.0798263687777291,0.1554065366120455,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N1, split 5",AUROC,0.156439540585882,0.1180405091090362,0.1940047319921501,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N0, split 1",AUROC,0.3961156278229449,0.3527819477283051,0.4394694249452419,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N0, split 2",AUROC,0.3690577249575552,0.3265975368644506,0.4122260355006594,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N0, split 3",AUROC,0.4129095836412909,0.3691784778851685,0.4574382320349485,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N0, split 4",AUROC,0.3410873724489796,0.3023957865770942,0.380094670143855,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - N0, split 5",AUROC,0.3868563685636856,0.3444283958153555,0.4287621156320343,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CPT, split 1",AUROC,0.2103120832795629,0.1761767076479836,0.2439892714585694,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CPT, split 2",AUROC,0.1870891558922118,0.1526700878540411,0.22025541242886,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CPT, split 3",AUROC,0.2301278366319016,0.190616701451812,0.2700795955355164,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CPT, split 4",AUROC,0.2448076105442176,0.2017078792522192,0.2863338497939397,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CPT, split 5",AUROC,0.1958639824493482,0.1586060572148665,0.2326109062463513,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CBDebug, split 1",AUROC,0.4321417817352777,0.3802975683443409,0.4822644230626321,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CBDebug, split 2",AUROC,0.2985666710199817,0.244004420830392,0.3539762912752612,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CBDebug, split 3",AUROC,0.2885001779310722,0.24155957831463,0.3343485219554278,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CBDebug, split 4",AUROC,0.3317230017006803,0.2779955440946131,0.3840617876348023,10000.0
+*,1,ISIC 2018 traps,per split,"T5 - CBDebug, split 5",AUROC,0.3443508839850303,0.2868068688286116,0.3992935746866234,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5, split 1",AUROC,0.8110701261625166,0.7907396021666007,0.8306246733447085,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5, split 2",AUROC,0.7816738126248429,0.7595451926026516,0.8031497893557693,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5, split 3",AUROC,0.8039810328418309,0.7820643270862057,0.8240493823833847,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5, split 4",AUROC,0.7881861589885027,0.7656073870664143,0.8092386789578568,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5, split 5",AUROC,0.8133480653801477,0.7920062235668299,0.8330067580857644,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4, split 1",AUROC,0.7264566293682508,0.7047017131634015,0.7479106690109848,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4, split 2",AUROC,0.7286396764583369,0.7062800218450322,0.750235010698651,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4, split 3",AUROC,0.7299546102257447,0.7059821462360272,0.7521985868553391,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4, split 4",AUROC,0.7052039617375224,0.6825802197192746,0.726885040428902,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4, split 5",AUROC,0.7316348522763724,0.7090617708993601,0.7530087106045773,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"RW-all, split 1",AUROC,0.7539218264921215,0.7316193459464745,0.7754288365794778,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"RW-all, split 2",AUROC,0.7451903423405152,0.72205530605622,0.7673063140415162,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"RW-all, split 3",AUROC,0.7493712296223997,0.7257890978398548,0.7712093327443581,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"RW-all, split 4",AUROC,0.7269305618494212,0.7034256629256664,0.7496597317003075,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"RW-all, split 5",AUROC,0.756180576021622,0.7323730830185763,0.7778951001497889,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4-bal, split 1",AUROC,0.7324195168635107,0.7102266141518206,0.7540265780499901,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4-bal, split 2",AUROC,0.728641965136738,0.7062838577936006,0.750239399493521,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4-bal, split 3",AUROC,0.729952673651713,0.7059763222803233,0.7521961657638837,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4-bal, split 4",AUROC,0.7147095473451859,0.6917004023290556,0.7367350553700818,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T4-bal, split 5",AUROC,0.7316322114936021,0.7090651443430716,0.7530067691773485,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N1, split 1",AUROC,0.7260256536201434,0.7045332790454015,0.747488836954947,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N1, split 2",AUROC,0.7234704322116344,0.7015143166396945,0.7445855231175128,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N1, split 3",AUROC,0.7311211320014632,0.7081606389336373,0.7526155982468145,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N1, split 4",AUROC,0.7124430515195592,0.6892810372272237,0.734669564376015,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N1, split 5",AUROC,0.7348465722815695,0.7122155321934147,0.7559833620409014,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N0, split 1",AUROC,0.5702476385240207,0.5443907162716872,0.5958426766072227,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N0, split 2",AUROC,0.5943968927493612,0.5691164386172848,0.6191307038323988,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N0, split 3",AUROC,0.5419426724792056,0.5149036911095869,0.5681290131131844,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N0, split 4",AUROC,0.5772434241868237,0.5518737865699984,0.6019362762321224,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"N0, split 5",AUROC,0.568426906830015,0.5416350122275889,0.5940111059496286,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4, split 1",AUROC,0.0846134967942657,0.0737974655719164,0.0958905474702507,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4, split 2",AUROC,0.0530341361665059,0.0427545505009046,0.0636952233161889,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4, split 3",AUROC,0.0740264226160861,0.0635832104718759,0.0849540012647303,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4, split 4",AUROC,0.0829821972509803,0.0712054429889782,0.0957973766589932,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4, split 5",AUROC,0.0817132131037753,0.0705625311014923,0.0929651763538991,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - RW-all, split 1",AUROC,0.0571482996703951,0.0479023085179121,0.0666886850742609,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - RW-all, split 2",AUROC,0.0364834702843277,0.0286787575035371,0.0445064454982724,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - RW-all, split 3",AUROC,0.0546098032194312,0.0443315164737993,0.0651013036433679,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - RW-all, split 4",AUROC,0.0612555971390815,0.0512702473657571,0.0719727508780342,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - RW-all, split 5",AUROC,0.0571674893585256,0.048534021409767,0.0663405286593133,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4-bal, split 1",AUROC,0.0786506092990059,0.0679741675545799,0.0896868748138634,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4-bal, split 2",AUROC,0.0530318474881049,0.0427513700174562,0.0636932819541441,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4-bal, split 3",AUROC,0.0740283591901178,0.0635831879870746,0.0849544233369422,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4-bal, split 4",AUROC,0.0734766116433168,0.0624031363490168,0.0853776287775807,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - T4-bal, split 5",AUROC,0.0817158538865455,0.0705681461211366,0.0929686062869737,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N1, split 1",AUROC,0.0850444725423732,0.0731024355379116,0.0976033057744621,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N1, split 2",AUROC,0.0582033804132084,0.0474604301200114,0.0693548415833561,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N1, split 3",AUROC,0.0728599008403676,0.0609286780730004,0.085085031103164,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N1, split 4",AUROC,0.0757431074689435,0.0635265895301602,0.0888759283742473,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N1, split 5",AUROC,0.0785014930985782,0.0676676416638092,0.0894028928183373,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N0, split 1",AUROC,0.2408224876384959,0.2263649300081764,0.2557926981999569,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N0, split 2",AUROC,0.1872769198754816,0.1746812610923562,0.2004770548869809,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N0, split 3",AUROC,0.2620383603626253,0.2460519400911371,0.2782372897557499,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N0, split 4",AUROC,0.210942734801679,0.1967183568332743,0.225816195554159,10000.0
+*,2,"ISIC 2019 traps, bias 1",per split,"T5 - N0, split 5",AUROC,0.2449211585501327,0.2298561517181472,0.259998264706578,10000.0
+*,3,BCN20000,per split,"T5, unmodified, split 0",AUROC,0.9015943193997856,,,
+*,3,BCN20000,per split,"T5, unmodified, split 1",AUROC,0.8982894516183129,,,
+*,3,BCN20000,per split,"T5, unmodified, split 2",AUROC,0.884629521016618,,,
+*,3,BCN20000,per split,"T5, unmodified, split 3",AUROC,0.8423523607104904,,,
+*,3,BCN20000,per split,"T5, unmodified, split 4",AUROC,0.8803666203323435,,,
+*,3,BCN20000,per split,"T4, unmodified, split 0",AUROC,0.9008535086060148,,,
+*,3,BCN20000,per split,"T4, unmodified, split 1",AUROC,0.898273480111481,,,
+*,3,BCN20000,per split,"T4, unmodified, split 2",AUROC,0.8728602150537634,,,
+*,3,BCN20000,per split,"T4, unmodified, split 3",AUROC,0.8538484894489144,,,
+*,3,BCN20000,per split,"T4, unmodified, split 4",AUROC,0.8746564415239779,,,
+*,3,BCN20000,per split,"T3, unmodified, split 0",AUROC,0.8932956623163736,,,
+*,3,BCN20000,per split,"T3, unmodified, split 1",AUROC,0.8929909042268593,,,
+*,3,BCN20000,per split,"T3, unmodified, split 2",AUROC,0.8864086021505376,,,
+*,3,BCN20000,per split,"T3, unmodified, split 3",AUROC,0.8579664490663428,,,
+*,3,BCN20000,per split,"T3, unmodified, split 4",AUROC,0.8810695330763886,,,
+*,3,BCN20000,per split,"T5, disc inside, split 0",AUROC,0.8995137444045143,,,
+*,3,BCN20000,per split,"T5, disc inside, split 1",AUROC,0.896672336551592,,,
+*,3,BCN20000,per split,"T5, disc inside, split 2",AUROC,0.8852043010752688,,,
+*,3,BCN20000,per split,"T5, disc inside, split 3",AUROC,0.8434036739031425,,,
+*,3,BCN20000,per split,"T5, disc inside, split 4",AUROC,0.8801968155683326,,,
+*,3,BCN20000,per split,"T4, disc inside, split 0",AUROC,0.8990960532122818,,,
+*,3,BCN20000,per split,"T4, disc inside, split 1",AUROC,0.8987486324397276,,,
+*,3,BCN20000,per split,"T4, disc inside, split 2",AUROC,0.8734584555229716,,,
+*,3,BCN20000,per split,"T4, disc inside, split 3",AUROC,0.8556816456657053,,,
+*,3,BCN20000,per split,"T4, disc inside, split 4",AUROC,0.8759595943640616,,,
+*,3,BCN20000,per split,"T3, disc inside, split 0",AUROC,0.8909313725490196,,,
+*,3,BCN20000,per split,"T3, disc inside, split 1",AUROC,0.8924598516247015,,,
+*,3,BCN20000,per split,"T3, disc inside, split 2",AUROC,0.8877927663734115,,,
+*,3,BCN20000,per split,"T3, disc inside, split 3",AUROC,0.8593441627448004,,,
+*,3,BCN20000,per split,"T3, disc inside, split 4",AUROC,0.8819343526884438,,,
+*,3,BCN20000,per split,"T5, disc outside, split 0",AUROC,0.9006170796292794,,,
+*,3,BCN20000,per split,"T5, disc outside, split 1",AUROC,0.8977583990161551,,,
+*,3,BCN20000,per split,"T5, disc outside, split 2",AUROC,0.8849227761485826,,,
+*,3,BCN20000,per split,"T5, disc outside, split 3",AUROC,0.8426673751328373,,,
+*,3,BCN20000,per split,"T5, disc outside, split 4",AUROC,0.8802678966323373,,,
+*,3,BCN20000,per split,"T4, disc outside, split 0",AUROC,0.8998644473866717,,,
+*,3,BCN20000,per split,"T4, disc outside, split 1",AUROC,0.8979780072350926,,,
+*,3,BCN20000,per split,"T4, disc outside, split 2",AUROC,0.8726295210166178,,,
+*,3,BCN20000,per split,"T4, disc outside, split 3",AUROC,0.8542583877334142,,,
+*,3,BCN20000,per split,"T4, disc outside, split 4",AUROC,0.8745221772919693,,,
+*,3,BCN20000,per split,"T3, disc outside, split 0",AUROC,0.8905018599079504,,,
+*,3,BCN20000,per split,"T3, disc outside, split 1",AUROC,0.8926914384737629,,,
+*,3,BCN20000,per split,"T3, disc outside, split 2",AUROC,0.886377321603128,,,
+*,3,BCN20000,per split,"T3, disc outside, split 3",AUROC,0.8577994534689541,,,
+*,3,BCN20000,per split,"T3, disc outside, split 4",AUROC,0.8807101788083653,,,
+*,3,PAD-UFES-20,per split,"T5, unmodified, split 0",AUROC,0.9069664902998236,,,
+*,3,PAD-UFES-20,per split,"T4, unmodified, split 0",AUROC,0.915380658436214,,,
+*,3,PAD-UFES-20,per split,"T3, unmodified, split 0",AUROC,0.916519694297472,,,
+*,3,PAD-UFES-20,per split,"T5, disc inside, split 0",AUROC,0.9071869488536156,,,
+*,3,PAD-UFES-20,per split,"T4, disc inside, split 0",AUROC,0.9141681363903584,,,
+*,3,PAD-UFES-20,per split,"T3, disc inside, split 0",AUROC,0.9150132275132274,,,
+*,3,PAD-UFES-20,per split,"T5, disc outside, split 0",AUROC,0.9070399764844208,,,
+*,3,PAD-UFES-20,per split,"T4, disc outside, split 0",AUROC,0.9163359788359788,,,
+*,3,PAD-UFES-20,per split,"T3, disc outside, split 0",AUROC,0.916629923574368,,,
+*,3,HAM10000,per split,"T5, unmodified, split 0",AUROC,0.9606892790542204,,,
+*,3,HAM10000,per split,"T4, unmodified, split 0",AUROC,0.9615161324372824,,,
+*,3,HAM10000,per split,"T3, unmodified, split 0",AUROC,0.9615777066253826,,,
+*,3,HAM10000,per split,"T5, disc inside, split 0",AUROC,0.959613196814562,,,
+*,3,HAM10000,per split,"T4, disc inside, split 0",AUROC,0.9611965330799994,,,
+*,3,HAM10000,per split,"T3, disc inside, split 0",AUROC,0.9614047124778626,,,
+*,3,HAM10000,per split,"T5, disc outside, split 0",AUROC,0.960730328512954,,,
+*,3,HAM10000,per split,"T4, disc outside, split 0",AUROC,0.9613431382897624,,,
+*,3,HAM10000,per split,"T3, disc outside, split 0",AUROC,0.9612199899135616,,,
+*,4,HIBA,per split,"T5, unmodified, split 0",AUROC,0.9006671608598962,,,
+*,4,HIBA,per split,"T5, unmodified, split 1",AUROC,0.9567546880979716,,,
+*,4,HIBA,per split,"T5, unmodified, split 2",AUROC,0.8730579765062523,,,
+*,4,HIBA,per split,"T5, unmodified, split 3",AUROC,0.8797532107781415,,,
+*,4,HIBA,per split,"T5, unmodified, split 4",AUROC,0.8947435897435897,,,
+*,4,HIBA,per split,"T5, disc inside, split 0",AUROC,0.9004200642451198,,,
+*,4,HIBA,per split,"T5, disc inside, split 1",AUROC,0.96070927414211,,,
+*,4,HIBA,per split,"T5, disc inside, split 2",AUROC,0.8715422508525956,,,
+*,4,HIBA,per split,"T5, disc inside, split 3",AUROC,0.8820196424074541,,,
+*,4,HIBA,per split,"T5, disc inside, split 4",AUROC,0.8946153846153846,,,
+*,4,HIBA,per split,"T5, disc outside, split 0",AUROC,0.9010378057820608,,,
+*,4,HIBA,per split,"T5, disc outside, split 1",AUROC,0.9570098226814644,,,
+*,4,HIBA,per split,"T5, disc outside, split 2",AUROC,0.8728053555639762,,,
+*,4,HIBA,per split,"T5, disc outside, split 3",AUROC,0.8810123394610929,,,
+*,4,HIBA,per split,"T5, disc outside, split 4",AUROC,0.8952564102564102,,,
+*,4,HIBA,per split,"A1-in, disc outside, split 0",AUROC,0.8522362243637263,,,
+*,4,HIBA,per split,"A1-in, disc outside, split 1",AUROC,0.927541778288047,,,
+*,4,HIBA,per split,"A1-in, disc outside, split 2",AUROC,0.8850574712643678,,,
+*,4,HIBA,per split,"A1-in, disc outside, split 3",AUROC,0.8852933769831277,,,
+*,4,HIBA,per split,"A1-in, disc outside, split 4",AUROC,0.8685897435897436,,,
+*,4,HIBA,per split,"A1-in, disc inside, split 0",AUROC,0.3855942673585371,,,
+*,4,HIBA,per split,"A1-in, disc inside, split 1",AUROC,0.4926648807245822,,,
+*,4,HIBA,per split,"A1-in, disc inside, split 2",AUROC,0.4759378552482001,,,
+*,4,HIBA,per split,"A1-in, disc inside, split 3",AUROC,0.4857718458826492,,,
+*,4,HIBA,per split,"A1-in, disc inside, split 4",AUROC,0.4943589743589743,,,
+*,4,HIBA,per split,"A1-in, unmodified, split 0",AUROC,0.8522362243637263,,,
+*,4,HIBA,per split,"A1-in, unmodified, split 1",AUROC,0.927541778288047,,,
+*,4,HIBA,per split,"A1-in, unmodified, split 2",AUROC,0.8850574712643678,,,
+*,4,HIBA,per split,"A1-in, unmodified, split 3",AUROC,0.8852933769831277,,,
+*,4,HIBA,per split,"A1-in, unmodified, split 4",AUROC,0.8685897435897436,,,
+*,4,HIBA,per split,"A1-out, disc outside, split 0",AUROC,0.8694094390906845,,,
+*,4,HIBA,per split,"A1-out, disc outside, split 1",AUROC,0.9589233320576604,,,
+*,4,HIBA,per split,"A1-out, disc outside, split 2",AUROC,0.9008462801566248,,,
+*,4,HIBA,per split,"A1-out, disc outside, split 3",AUROC,0.915386552505666,,,
+*,4,HIBA,per split,"A1-out, disc outside, split 4",AUROC,0.8744871794871795,,,
+*,4,HIBA,per split,"A1-out, disc inside, split 0",AUROC,0.8642204101803805,,,
+*,4,HIBA,per split,"A1-out, disc inside, split 1",AUROC,0.9679806097716546,,,
+*,4,HIBA,per split,"A1-out, disc inside, split 2",AUROC,0.9142351900972592,,,
+*,4,HIBA,per split,"A1-out, disc inside, split 3",AUROC,0.9102241249055654,,,
+*,4,HIBA,per split,"A1-out, disc inside, split 4",AUROC,0.8642307692307692,,,
+*,4,HIBA,per split,"A1-out, unmodified, split 0",AUROC,0.8694094390906845,,,
+*,4,HIBA,per split,"A1-out, unmodified, split 1",AUROC,0.9589233320576604,,,
+*,4,HIBA,per split,"A1-out, unmodified, split 2",AUROC,0.9008462801566248,,,
+*,4,HIBA,per split,"A1-out, unmodified, split 3",AUROC,0.915386552505666,,,
+*,4,HIBA,per split,"A1-out, unmodified, split 4",AUROC,0.8744871794871795,,,
+*,4,HIBA,per split,"T4, disc outside, split 0",AUROC,0.8989374845564616,,,
+*,4,HIBA,per split,"T4, disc outside, split 1",AUROC,0.9508865926776376,,,
+*,4,HIBA,per split,"T4, disc outside, split 2",AUROC,0.8733105974485285,,,
+*,4,HIBA,per split,"T4, disc outside, split 3",AUROC,0.8961218836565097,,,
+*,4,HIBA,per split,"T4, disc outside, split 4",AUROC,0.883974358974359,,,
+*,4,HIBA,per split,"T4, disc inside, split 0",AUROC,0.8986903879416851,,,
+*,4,HIBA,per split,"T4, disc inside, split 1",AUROC,0.955223880597015,,,
+*,4,HIBA,per split,"T4, disc inside, split 2",AUROC,0.8728053555639763,,,
+*,4,HIBA,per split,"T4, disc inside, split 3",AUROC,0.8976328380760513,,,
+*,4,HIBA,per split,"T4, disc inside, split 4",AUROC,0.8820512820512821,,,
+*,4,HIBA,per split,"T4, unmodified, split 0",AUROC,0.8984432913269088,,,
+*,4,HIBA,per split,"T4, unmodified, split 1",AUROC,0.9511417272611302,,,
+*,4,HIBA,per split,"T4, unmodified, split 2",AUROC,0.8724264241505622,,,
+*,4,HIBA,per split,"T4, unmodified, split 3",AUROC,0.8971291866028708,,,
+*,4,HIBA,per split,"T4, unmodified, split 4",AUROC,0.8815384615384616,,,
+*,4,HIBA,per split,"P-in, unmodified, split 0",AUROC,0.8938720039535458,,,
+*,4,HIBA,per split,"P-in, unmodified, split 1",AUROC,0.8933537441000127,,,
+*,4,HIBA,per split,"P-in, unmodified, split 2",AUROC,0.8515851964127827,,,
+*,4,HIBA,per split,"P-in, unmodified, split 3",AUROC,0.8777386048854192,,,
+*,4,HIBA,per split,"P-in, unmodified, split 4",AUROC,0.8482051282051282,,,
+*,4,HIBA,per split,"P-in, disc outside, split 0",AUROC,0.7121324437855201,,,
+*,4,HIBA,per split,"P-in, disc outside, split 1",AUROC,0.7104222477356806,,,
+*,4,HIBA,per split,"P-in, disc outside, split 2",AUROC,0.6645193886573197,,,
+*,4,HIBA,per split,"P-in, disc outside, split 3",AUROC,0.7280282044824982,,,
+*,4,HIBA,per split,"P-in, disc outside, split 4",AUROC,0.6816666666666666,,,
+*,4,HIBA,per split,"P-in, disc inside, split 0",AUROC,0.5254509513219668,,,
+*,4,HIBA,per split,"P-in, disc inside, split 1",AUROC,0.4995535144788876,,,
+*,4,HIBA,per split,"P-in, disc inside, split 2",AUROC,0.5339143615005684,,,
+*,4,HIBA,per split,"P-in, disc inside, split 3",AUROC,0.5979602115336187,,,
+*,4,HIBA,per split,"P-in, disc inside, split 4",AUROC,0.5552564102564103,,,
+*,4,HIBA,per split,"P-out, unmodified, split 0",AUROC,0.8715097603162836,,,
+*,4,HIBA,per split,"P-out, unmodified, split 1",AUROC,0.8967980609771654,,,
+*,4,HIBA,per split,"P-out, unmodified, split 2",AUROC,0.8625742074017935,,,
+*,4,HIBA,per split,"P-out, unmodified, split 3",AUROC,0.894610929236968,,,
+*,4,HIBA,per split,"P-out, unmodified, split 4",AUROC,0.8648717948717949,,,
+*,4,HIBA,per split,"P-out, disc outside, split 0",AUROC,0.7635285396590066,,,
+*,4,HIBA,per split,"P-out, disc outside, split 1",AUROC,0.7625972700599566,,,
+*,4,HIBA,per split,"P-out, disc outside, split 2",AUROC,0.7320954907161803,,,
+*,4,HIBA,per split,"P-out, disc outside, split 3",AUROC,0.8065978342986654,,,
+*,4,HIBA,per split,"P-out, disc outside, split 4",AUROC,0.7643589743589743,,,
+*,4,HIBA,per split,"P-out, disc inside, split 0",AUROC,0.8098591549295775,,,
+*,4,HIBA,per split,"P-out, disc inside, split 1",AUROC,0.7395075902538589,,,
+*,4,HIBA,per split,"P-out, disc inside, split 2",AUROC,0.7331059744852848,,,
+*,4,HIBA,per split,"P-out, disc inside, split 3",AUROC,0.7967766305716445,,,
+*,4,HIBA,per split,"P-out, disc inside, split 4",AUROC,0.7911538461538461,,,
+*,4,HIBA,per split,"P-clean, unmodified, split 0",AUROC,0.8619965406473931,,,
+*,4,HIBA,per split,"P-clean, unmodified, split 1",AUROC,0.9105753284857762,,,
+*,4,HIBA,per split,"P-clean, unmodified, split 2",AUROC,0.8352911456359732,,,
+*,4,HIBA,per split,"P-clean, unmodified, split 3",AUROC,0.9070763031981868,,,
+*,4,HIBA,per split,"P-clean, unmodified, split 4",AUROC,0.8744871794871796,,,
+*,4,HIBA,per split,"P-clean, disc outside, split 0",AUROC,0.8653323449468742,,,
+*,4,HIBA,per split,"P-clean, disc outside, split 1",AUROC,0.8962877918101799,,,
+*,4,HIBA,per split,"P-clean, disc outside, split 2",AUROC,0.8164708854364027,,,
+*,4,HIBA,per split,"P-clean, disc outside, split 3",AUROC,0.9032989171493327,,,
+*,4,HIBA,per split,"P-clean, disc outside, split 4",AUROC,0.8798717948717948,,,
+*,4,HIBA,per split,"P-clean, disc inside, split 0",AUROC,0.9078329626884112,,,
+*,4,HIBA,per split,"P-clean, disc inside, split 1",AUROC,0.9002423778543182,,,
+*,4,HIBA,per split,"P-clean, disc inside, split 2",AUROC,0.8248073765315145,,,
+*,4,HIBA,per split,"P-clean, disc inside, split 3",AUROC,0.9083354318811384,,,
+*,4,HIBA,per split,"P-clean, disc inside, split 4",AUROC,0.9023076923076924,,,
+*,4,HIBA,per split,"P-3v, unmodified, split 0",AUROC,0.8716333086236719,,,
+*,4,HIBA,per split,"P-3v, unmodified, split 1",AUROC,0.9071310116086236,,,
+*,4,HIBA,per split,"P-3v, unmodified, split 2",AUROC,0.8453959833270178,,,
+*,4,HIBA,per split,"P-3v, unmodified, split 3",AUROC,0.9030470914127424,,,
+*,4,HIBA,per split,"P-3v, unmodified, split 4",AUROC,0.8734615384615384,,,
+*,4,HIBA,per split,"P-3v, disc outside, split 0",AUROC,0.8706449221645663,,,
+*,4,HIBA,per split,"P-3v, disc outside, split 1",AUROC,0.9045796657736956,,,
+*,4,HIBA,per split,"P-3v, disc outside, split 2",AUROC,0.8418592901351523,,,
+*,4,HIBA,per split,"P-3v, disc outside, split 3",AUROC,0.9040543943591036,,,
+*,4,HIBA,per split,"P-3v, disc outside, split 4",AUROC,0.8728205128205128,,,
+*,4,HIBA,per split,"P-3v, disc inside, split 0",AUROC,0.8849765258215962,,,
+*,4,HIBA,per split,"P-3v, disc inside, split 1",AUROC,0.911468299528001,,,
+*,4,HIBA,per split,"P-3v, disc inside, split 2",AUROC,0.8470380194518126,,,
+*,4,HIBA,per split,"P-3v, disc inside, split 3",AUROC,0.910853689247041,,,
+*,4,HIBA,per split,"P-3v, disc inside, split 4",AUROC,0.8817948717948718,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair inside, fold 0",AUROC,0.4854859868813357,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair outside, fold 0",AUROC,0.6871376811594203,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair inside, fold 0",AUROC,0.9093252888163068,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair outside, fold 0",AUROC,0.723459963819861,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, unmodified, no hair, fold 0",AUROC,0.6707266843189172,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair inside, fold 0",AUROC,0.7356112104949313,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair outside, fold 0",AUROC,0.5001035196687371,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair inside, fold 0",AUROC,0.7078116494284159,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair outside, fold 0",AUROC,0.9274493001999428,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, unmodified, no hair, fold 0",AUROC,0.6250409784390367,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair inside, fold 1",AUROC,0.6644431235277282,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair outside, fold 1",AUROC,0.8434399801587302,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair inside, fold 1",AUROC,0.9311710573800072,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair outside, fold 1",AUROC,0.7070517629407352,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, unmodified, no hair, fold 1",AUROC,0.8026284651791752,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair inside, fold 1",AUROC,0.7874975232811572,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair outside, fold 1",AUROC,0.5854104662698412,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair inside, fold 1",AUROC,0.6903193792854565,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair outside, fold 1",AUROC,0.8479619904976243,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, unmodified, no hair, fold 1",AUROC,0.6679344151453686,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair inside, fold 2",AUROC,0.6809476780385167,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair outside, fold 2",AUROC,0.8174074074074074,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair inside, fold 2",AUROC,0.9305191737879503,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair outside, fold 2",AUROC,0.5858270448434383,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, unmodified, no hair, fold 2",AUROC,0.7456703201591225,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair inside, fold 2",AUROC,0.7303926830839256,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair outside, fold 2",AUROC,0.4210123456790124,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair inside, fold 2",AUROC,0.7297805642633228,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair outside, fold 2",AUROC,0.8827738745771532,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, unmodified, no hair, fold 2",AUROC,0.5860568080626504,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair inside, fold 3",AUROC,0.6348989105100548,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair outside, fold 3",AUROC,0.822066276803119,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair inside, fold 3",AUROC,0.9279445457007548,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair outside, fold 3",AUROC,0.783065953654189,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, unmodified, no hair, fold 3",AUROC,0.7581889882637081,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair inside, fold 3",AUROC,0.7400536614450647,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair outside, fold 3",AUROC,0.4837426900584795,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair inside, fold 3",AUROC,0.7384512908349621,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair outside, fold 3",AUROC,0.8959001782531194,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, unmodified, no hair, fold 3",AUROC,0.6008339937356126,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair inside, fold 4",AUROC,0.7007417980998736,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, reversed, hair outside, fold 4",AUROC,0.7294499140490701,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair inside, fold 4",AUROC,0.9312855775936166,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, correlated, hair outside, fold 4",AUROC,0.6677014251446309,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair inside, unmodified, no hair, fold 4",AUROC,0.7744367380347219,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair inside, fold 4",AUROC,0.701666120653344,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, reversed, hair outside, fold 4",AUROC,0.5150414127207376,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair inside, fold 4",AUROC,0.8641118373039685,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, correlated, hair outside, fold 4",AUROC,0.9646771083203988,,,
+*,5,ISIC 2019 natural hair,per split,"T5, trained with hair outside, unmodified, no hair, fold 4",AUROC,0.7119889716968941,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, unmodified, no hair, fold 0",AUROC,0.7042659605766401,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair inside, fold 0",AUROC,0.9222086130768764,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair outside, fold 0",AUROC,0.7548319527753975,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair inside, fold 0",AUROC,0.5485986881335718,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair outside, fold 0",AUROC,0.6986801242236025,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, unmodified, no hair, fold 1",AUROC,0.8077839756592292,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair inside, fold 1",AUROC,0.9270028870443884,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair outside, fold 1",AUROC,0.7176169042260565,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair inside, fold 1",AUROC,0.6960460559628382,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair outside, fold 1",AUROC,0.8488653273809523,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, unmodified, no hair, fold 2",AUROC,0.7597932739120664,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair inside, fold 2",AUROC,0.9441490960621806,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair outside, fold 2",AUROC,0.6675774134790529,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair inside, fold 2",AUROC,0.6956008330291775,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair outside, fold 2",AUROC,0.8296296296296296,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, unmodified, no hair, fold 3",AUROC,0.748830144533756,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair inside, fold 3",AUROC,0.9415519298476764,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair outside, fold 3",AUROC,0.7984551396316102,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair inside, fold 3",AUROC,0.6001544799176107,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair outside, fold 3",AUROC,0.7697076023391812,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, unmodified, no hair, fold 4",AUROC,0.7777969241373368,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair inside, fold 4",AUROC,0.965140039895558,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, correlated, hair outside, fold 4",AUROC,0.7427684492733173,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair inside, fold 4",AUROC,0.6797865867927178,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair inside, reversed, hair outside, fold 4",AUROC,0.7020237537115174,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, unmodified, no hair, fold 0",AUROC,0.6624889673433362,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair inside, fold 0",AUROC,0.7766436823323051,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair outside, fold 0",AUROC,0.9333999809578216,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair inside, fold 0",AUROC,0.6817531305903399,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair outside, fold 0",AUROC,0.4169254658385093,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, unmodified, no hair, fold 1",AUROC,0.6190669371196754,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair inside, fold 1",AUROC,0.712901479610249,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair outside, fold 1",AUROC,0.8803450862715679,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair inside, fold 1",AUROC,0.7502917024414945,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair outside, fold 1",AUROC,0.4252542162698412,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, unmodified, no hair, fold 2",AUROC,0.6300818082707079,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair inside, fold 2",AUROC,0.7687293339631553,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair outside, fold 2",AUROC,0.9001648018041459,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair inside, fold 2",AUROC,0.8030573029606888,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair outside, fold 2",AUROC,0.5008148148148148,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, unmodified, no hair, fold 3",AUROC,0.6396939507151214,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair inside, fold 3",AUROC,0.8044606454540796,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair outside, fold 3",AUROC,0.9202614379084968,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair inside, fold 3",AUROC,0.7837823188248685,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair outside, fold 3",AUROC,0.5480311890838206,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, unmodified, no hair, fold 4",AUROC,0.6859518373325291,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair inside, fold 4",AUROC,0.8424855256969559,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, correlated, hair outside, fold 4",AUROC,0.9551761441136352,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair inside, fold 4",AUROC,0.7466537183507277,,,
+*,5,ISIC 2019 natural hair,per split,"T4, trained with hair outside, reversed, hair outside, fold 4",AUROC,0.5414517893420847,,,
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5, split 2",AUROC,0.8417624620900251,0.8235892170067244,0.8595644567552111,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5, split 3",AUROC,0.8305974168668468,0.8116196407677414,0.8490446578712899,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5, split 4",AUROC,0.8480768562100269,0.83003038667031,0.8650499409959908,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5, split 5",AUROC,0.8555448650543287,0.8380247290043441,0.8720332435466762,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T4, split 2",AUROC,0.8009202613834144,0.7810235013035282,0.8202755989324486,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T4, split 3",AUROC,0.788437121856811,0.7685985005151097,0.8082461275840443,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T4, split 4",AUROC,0.7991302336242015,0.780152758002622,0.8175502334364984,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T4, split 5",AUROC,0.8178219418156327,0.800447675287985,0.8351250708269259,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"RW-all, split 2",AUROC,0.8123538750681771,0.791748945216965,0.8320869159927813,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"RW-all, split 3",AUROC,0.7976516971335623,0.7773396071446995,0.817891759732715,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"RW-all, split 4",AUROC,0.8169401495427643,0.7973196542450858,0.8355927853627937,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"RW-all, split 5",AUROC,0.8237616543988783,0.8052674901400342,0.8416142935012794,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - T4, split 2",AUROC,0.0408422007066107,0.0310294639915972,0.0508576407482264,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - T4, split 3",AUROC,0.0421602950100358,0.0319937468868452,0.0524587986259131,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - T4, split 4",AUROC,0.0489466225858253,0.0402904179133218,0.0579501157538526,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - T4, split 5",AUROC,0.0377229232386959,0.0282686142186544,0.0468997574712213,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - RW-all, split 2",AUROC,0.029408587021848,0.0197244991872859,0.0391513849410325,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - RW-all, split 3",AUROC,0.0329457197332845,0.0224865084629349,0.0435772235957917,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - RW-all, split 4",AUROC,0.0311367066672626,0.0238347222016839,0.0385030067274235,10000.0
+*,7,"ISIC 2019 traps, bias 0.9",per split,"T5 - RW-all, split 5",AUROC,0.0317832106554504,0.0231818751775155,0.0403494550803936,10000.0

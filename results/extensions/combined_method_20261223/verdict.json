@@ -1,0 +1,14 @@
+{
+ "row_of_section_5": "3",
+ "wording": "T4 stays; T5 is reported in this repository only (addendum 1); failed: PAD-UFES-20: T5 - T4, unmodified; PAD-UFES-20: T5 - T4, worse disc position",
+ "primary": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true
+ },
+ "failed_no_loss_tests": [
+  "PAD-UFES-20: T5 - T4, unmodified",
+  "PAD-UFES-20: T5 - T4, worse disc position"
+ ]
+}

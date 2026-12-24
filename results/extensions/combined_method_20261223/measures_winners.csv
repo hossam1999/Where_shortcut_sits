@@ -1,0 +1,301 @@
+label,set,trained_with,test,threshold,measure,T5,T4,reweighting,best_other,best_other_method,winner
+*,ISIC 2018 traps,,reversed test,0.5,accuracy,0.8278317152103559,0.7517799352750809,0.8252427184466018,0.5305285868392665,CPT variant P (mean of three seeds),T5
+*,ISIC 2018 traps,,reversed test,0.5,balanced_accuracy,0.5995125743259622,0.5462572239234399,0.6009496295629354,0.5749831822283339,CPT variant P (mean of three seeds),RW-all
+*,ISIC 2018 traps,,reversed test,0.5,sensitivity,0.2152649184181934,0.2005584162264433,0.2234294409476353,0.6493559652858434,CPT variant P (mean of three seeds),CPT variant P
+*,ISIC 2018 traps,,reversed test,0.5,specificity,0.9837602302337308,0.8919560316204365,0.9784698181782356,0.5006103991708246,CPT variant P (mean of three seeds),T5
+*,ISIC 2018 traps,,reversed test,0.5,ppv,0.7727965727965728,0.3207923875877868,0.7300369424222307,0.2735499498252534,CPT variant C (mean of three seeds),T5
+*,ISIC 2018 traps,,reversed test,0.5,npv,0.8312205314636231,0.8143455624580384,0.8318852066993714,0.8545220891634623,CPT variant P (mean of three seeds),CPT variant P
+*,ISIC 2018 traps,,reversed test,validation,accuracy,0.6928802588996764,0.6233009708737864,0.7521035598705501,0.5887810140237325,CPT variant P (mean of three seeds),RW-all
+*,ISIC 2018 traps,,reversed test,validation,balanced_accuracy,0.7393029642303183,0.629353984714713,0.7190145899268726,0.6002064782552586,CPT variant C (mean of three seeds),T5
+*,ISIC 2018 traps,,reversed test,validation,sensitivity,0.8171071631511246,0.6389297695540319,0.6628282941815593,0.7275132275132276,CPT variant C (mean of three seeds),T5
+*,ISIC 2018 traps,,reversed test,validation,specificity,0.6614987653095117,0.6197781998753941,0.7752008856721858,0.5960404069444964,CPT variant P (mean of three seeds),RW-all
+*,ISIC 2018 traps,,reversed test,validation,ppv,0.3824803990811452,0.3058076281045634,0.4333894575465159,0.2878874785125392,CPT variant P (mean of three seeds),RW-all
+*,ISIC 2018 traps,,reversed test,validation,npv,0.9350151538848877,0.8749392032623291,0.9013371944427492,0.8728549679120382,CPT variant C (mean of three seeds),T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,0.5,accuracy,0.8434233942727716,0.746092865232163,0.7928166963274551,0.7396214204821228,N1,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,0.5,balanced_accuracy,0.6917893662367826,0.6294788820122905,0.6702203856458316,0.6381163190868385,T2,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,0.5,sensitivity,0.453606411398041,0.4463045414069457,0.4776491540516473,0.4854853072128227,T2,T2
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,0.5,specificity,0.929972321075524,0.8126532226176353,0.8627916172400159,0.7982206405693951,N1,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,0.5,ppv,0.5927900399239479,0.3474662039775643,0.436867298283947,0.3439353742218695,N1,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,0.5,npv,0.8846240282058716,0.8686414957046509,0.8815093755722045,0.8737684607505798,T2,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,validation,accuracy,0.7093350590519334,0.6342015855039638,0.6533894191878338,0.6654910208704095,T2,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,validation,balanced_accuracy,0.718000420412617,0.655674408385436,0.6685761110565349,0.6546686222543341,N1,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,validation,sensitivity,0.7316117542297418,0.6894033837934105,0.6924309884238646,0.6728406055209261,N1,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,validation,specificity,0.7043890865954923,0.6219454329774615,0.6447212336892052,0.6724396994859628,T2,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,validation,ppv,0.3567819199090805,0.2886416947629088,0.3069848710351001,0.3015428358904669,T2,T5
+*,"ISIC 2019 traps, bias 1",,reversed test of the same bias,validation,npv,0.9222882986068726,0.9006565332412719,0.9048852801322936,0.8978644967079162,N1,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,0.5,accuracy,0.8625049421534993,0.810649769259535,0.837159567486655,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,0.5,balanced_accuracy,0.7069469817381835,0.6848571645298205,0.7099091236735307,,,RW-all
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,0.5,sensitivity,0.4621308349482036,0.4869328863304775,0.509722565289617,,,RW-all
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,0.5,specificity,0.9517631285281634,0.8827814427291636,0.9100956820574442,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,0.5,ppv,0.6822151509903933,0.4808832061609424,0.5581903321333732,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,0.5,npv,0.8881454318761826,0.8853297531604767,0.8928554654121399,,,RW-all
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,validation,accuracy,0.7589016596321903,0.7331652800123252,0.7090904651486631,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,validation,balanced_accuracy,0.7572931889708481,0.7174983632725817,0.725963759080652,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,validation,sensitivity,0.7546662045197754,0.6928901323495632,0.7527978343183301,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,validation,specificity,0.7599201734219206,0.7421065941956001,0.6991296838429741,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,validation,ppv,0.4150922204932674,0.374820301881785,0.3617911940950233,,,T5
+*,"ISIC 2019 traps, bias 0.9",,reversed test of the same bias,validation,npv,0.9329017549753188,0.9155791848897934,0.9277099221944808,,,T5
+*,HIBA,,unmodified,0.5,accuracy,0.8939910977341418,0.8906948161583681,,0.8898956203511708,A1-out (disc outside),T5
+*,HIBA,,unmodified,0.5,balanced_accuracy,0.7227970097684999,0.7142683520667106,,0.7137744543163265,A1-out (disc outside),T5
+*,HIBA,,unmodified,0.5,sensitivity,0.4720647773279352,0.4561403508771929,,0.4560053981106612,A1-out (disc outside),T5
+*,HIBA,,unmodified,0.5,specificity,0.9735292422090644,0.972396353256228,,0.995091099526292,A1-in (disc inside),A1-in
+*,HIBA,,unmodified,0.5,ppv,0.7971197691197692,0.7975095785440613,,0.8674185463659148,"T0 (disc, position random per image)",T0
+*,HIBA,,unmodified,0.5,npv,0.9077264547348024,0.9050344586372376,,0.904631507396698,A1-out (disc outside),T5
+*,HIBA,,unmodified,validation,accuracy,0.8408528024543985,0.8306683342234757,,0.8757562176211897,"T0 (disc, position random per image)",T0
+*,HIBA,,unmodified,validation,balanced_accuracy,0.8317069833359959,0.8106549531074689,,0.8170842365684706,A1-out (disc outside),T5
+*,HIBA,,unmodified,validation,sensitivity,0.8184885290148447,0.7819163292847504,,0.797165991902834,A1-out (disc outside),T5
+*,HIBA,,unmodified,validation,specificity,0.8449254376571472,0.8393935769301877,,0.9539025418883976,A1-in (disc inside),A1-in
+*,HIBA,,unmodified,validation,ppv,0.5086055658781232,0.4881590195685567,,0.660502235982112,A1-in (disc inside),A1-in
+*,HIBA,,unmodified,validation,npv,0.9624059081077576,0.9543944001197816,,0.9571946740150452,A1-out (disc outside),T5
+*,HIBA,,disc inside,0.5,accuracy,0.8939649509525026,0.892294458454221,,0.8972912915898863,A1-out (disc outside),A1-out
+*,HIBA,,disc inside,0.5,balanced_accuracy,0.7228718753143273,0.7174600182347831,,0.7161047289069067,A1-out (disc outside),T5
+*,HIBA,,disc inside,0.5,sensitivity,0.4721997300944669,0.4615384615384615,,0.4508771929824561,A1-out (disc outside),T5
+*,HIBA,,disc inside,0.5,specificity,0.9735440205341878,0.9733815749311048,,0.9813322648313572,A1-out (disc outside),A1-out
+*,HIBA,,disc inside,0.5,ppv,0.7950937950937951,0.8036700767263427,,0.8436666666666668,A1-out (disc outside),A1-out
+*,HIBA,,disc inside,0.5,npv,0.9076556921005248,0.9059404969215392,,0.9046845674514772,A1-out (disc outside),T5
+*,HIBA,,disc inside,validation,accuracy,0.8417402563083597,0.8406005260465206,,0.8465974801327274,A1-out (disc outside),A1-out
+*,HIBA,,disc inside,validation,balanced_accuracy,0.8301759927240943,0.8165723840075095,,0.8264377062758914,A1-out (disc outside),T5
+*,HIBA,,disc inside,validation,sensitivity,0.8133603238866396,0.7819163292847504,,0.7973009446693657,A1-out (disc outside),T5
+*,HIBA,,disc inside,validation,specificity,0.8469916615615487,0.8512284387302685,,0.8555744678824171,A1-out (disc outside),A1-out
+*,HIBA,,disc inside,validation,ppv,0.507498338588623,0.5056769126748843,,0.5131066353666973,A1-out (disc outside),A1-out
+*,HIBA,,disc inside,validation,npv,0.961352562904358,0.9549671769142152,,0.9575655937194824,A1-out (disc outside),T5
+*,HIBA,,disc outside,0.5,accuracy,0.8956080008850265,0.8906983029087169,,0.8898956203511708,A1-out (disc outside),T5
+*,HIBA,,disc outside,0.5,balanced_accuracy,0.7259144467779514,0.7142708396288997,,0.7137744543163265,A1-out (disc outside),T5
+*,HIBA,,disc outside,0.5,sensitivity,0.477327935222672,0.4561403508771929,,0.4560053981106612,A1-out (disc outside),T5
+*,HIBA,,disc outside,0.5,specificity,0.9745009583332308,0.9724013283806062,,0.995091099526292,A1-in (disc inside),A1-in
+*,HIBA,,disc outside,0.5,ppv,0.8000865800865802,0.7916003161407412,,0.7772409278601229,A1-out (disc outside),T5
+*,HIBA,,disc outside,0.5,npv,0.9085429906845092,0.905033040046692,,0.904631507396698,A1-out (disc outside),T5
+*,HIBA,,disc outside,validation,accuracy,0.8384223568727085,0.8289607035192784,,0.867983750604442,A1-in (disc inside),A1-in
+*,HIBA,,disc outside,validation,balanced_accuracy,0.8302680161998458,0.8116951105329097,,0.8170842365684706,A1-out (disc outside),T5
+*,HIBA,,disc outside,validation,sensitivity,0.8184885290148447,0.7870445344129555,,0.797165991902834,A1-out (disc outside),T5
+*,HIBA,,disc outside,validation,specificity,0.8420475033848467,0.8363456866528637,,0.9539025418883976,A1-in (disc inside),A1-in
+*,HIBA,,disc outside,validation,ppv,0.5032566868160089,0.485928192422134,,0.660502235982112,A1-in (disc inside),A1-in
+*,HIBA,,disc outside,validation,npv,0.9622851490974428,0.9554609537124634,,0.9571946740150452,A1-out (disc outside),T5
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",0.5,accuracy,0.7344193497720046,0.8078889090244218,,0.8301775948378808,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",0.5,accuracy,0.5588030382789246,0.6089464180801356,,0.6406132934249882,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",0.5,balanced_accuracy,0.7140345914383364,0.7949785847268316,,0.8189365854540114,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",0.5,balanced_accuracy,0.5240313052656658,0.5791432612336186,,0.6132462559949939,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",0.5,sensitivity,0.4409608033516029,0.6140663856387301,,0.6573799523085058,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",0.5,sensitivity,0.055167953709562,0.1734506690199648,,0.2356370437067848,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",0.5,specificity,0.9871083795250698,0.9758907838149332,,0.980493218599517,N0,T5
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",0.5,specificity,0.9928946568217694,0.9848358534472724,,0.9908554682832031,N0,T5
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",0.5,ppv,0.9687359302354932,0.9569558335906856,,0.966893437975836,N0,T5
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",0.5,ppv,0.7980620155038759,0.9106761318022344,,0.9645186904162214,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",0.5,npv,0.673195767402649,0.74602792263031,,0.7687723636627197,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",0.5,npv,0.5498634457588196,0.5806698679924012,,0.6016196489334107,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",validation,accuracy,0.8498714567879444,0.8721002767798026,,0.8867741369190038,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",validation,accuracy,0.6508639058362485,0.6943419044742265,,0.7753263216757951,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",validation,balanced_accuracy,0.850480838641855,0.8696903747006479,,0.8851639877923747,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",validation,balanced_accuracy,0.632189542007805,0.6804841034267797,,0.7652861809486959,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",validation,sensitivity,0.8449943133155446,0.8408736129049638,,0.8758166978012726,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",validation,sensitivity,0.3621065025281752,0.476066883359019,,0.6331964528259275,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",validation,specificity,0.8559673639681653,0.8985071364963317,,0.8945112777834769,N0,T4
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",validation,specificity,0.9022725814874348,0.8849013234945403,,0.897375909071464,N0,T5
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",validation,ppv,0.8380022592443845,0.8800967131358721,,0.8803649575272573,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",validation,ppv,0.7574506994572953,0.7809692173563142,,0.8436737227903576,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair inside",validation,npv,0.8670505881309509,0.8674840092658996,,0.8956194281578064,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair inside",validation,npv,0.6233219742774964,0.665269672870636,,0.73979651927948,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",0.5,accuracy,0.8789259448751823,0.879419200007049,,0.8821388867782964,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",0.5,accuracy,0.9026151254308408,0.917000722352728,,0.9223376335478224,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",0.5,balanced_accuracy,0.5301656965713266,0.5639822796566961,,0.5662033254051733,N1,N1
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",0.5,balanced_accuracy,0.6421725886399139,0.7448749871710632,,0.7608657491240789,N1,N1
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",0.5,sensitivity,0.0677101021287067,0.1449315795949823,,0.1493370376846508,N1,N1
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",0.5,sensitivity,0.2982465206945011,0.5164347561409984,,0.557525337892535,N1,N1
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",0.5,specificity,0.9926212910139466,0.98303297971841,,0.9893701859521412,M0,T5
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",0.5,specificity,0.9860986565853268,0.9733152182011277,,0.9781761706184462,N0,T5
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",0.5,ppv,0.5599999999999999,0.5111111111111111,,0.61710407239819,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",0.5,ppv,0.7504567981038569,0.7273050210604598,,0.7762052430585465,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",0.5,npv,0.8838708400726318,0.8912002682685852,,0.8919175505638123,N1,N1
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",0.5,npv,0.9106279253959656,0.9350967407226562,,0.9393558382987977,N1,N1
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",validation,accuracy,0.811538324442498,0.8479530340512044,,0.8605352844062729,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",validation,accuracy,0.8597222493252831,0.8431728886203768,,0.8589168905893999,N0,T5
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",validation,balanced_accuracy,0.5918506844180573,0.6375665466381641,,0.66574288359006,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",validation,balanced_accuracy,0.8186392654666163,0.8283192124013837,,0.8548848106394699,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",validation,sensitivity,0.2993512204283318,0.3566965216659219,,0.4056715431990829,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",validation,sensitivity,0.7642378556209646,0.8093847020652406,,0.8484505838239009,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",validation,specificity,0.884350148407783,0.9184365716104064,,0.9319487532083228,M0,M0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",validation,specificity,0.8730406753122681,0.8472537227375267,,0.8613190374550392,N0,T5
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",validation,ppv,0.2765976457472621,0.3766922935555011,,0.4354143098904924,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",validation,ppv,0.4636192531325516,0.4365801160197735,,0.4664616671041816,N0,N0
+*,ISIC 2019 natural hair,hair inside,"correlated, hair outside",validation,npv,0.8999409794807434,0.910039973258972,,0.916907525062561,N0,N0
+*,ISIC 2019 natural hair,hair outside,"correlated, hair outside",validation,npv,0.9646427512168884,0.9709794759750366,,0.9752710461616516,N0,N0
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",0.5,accuracy,0.8278502004692869,0.8214174816805124,,0.8284969329816848,M1,M1
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",0.5,accuracy,0.8147065107592993,0.7497346704189325,,0.8119631446850037,M1,T5
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",0.5,balanced_accuracy,0.556471672734298,0.5862370832718156,,0.5897973157091048,N1,N1
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",0.5,balanced_accuracy,0.5198104868469642,0.5286420517116636,,0.5460340899688495,N1,N1
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",0.5,sensitivity,0.1230843123466381,0.2104141119997264,,0.2127652720976554,N1,N1
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",0.5,sensitivity,0.0486192320461202,0.1749726556555642,,0.214649708930142,N1,N1
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",0.5,specificity,0.989859033121958,0.9620600545439044,,0.973540823397764,M1,T5
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",0.5,specificity,0.991001741647808,0.8823114477677627,,0.9740077388036396,M1,T5
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",0.5,ppv,0.7467004309109572,0.5677954913620258,,0.6359346636409804,M1,T5
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",0.5,ppv,0.5272154316271964,0.285157126543042,,0.4950774725377675,M1,T5
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",0.5,npv,0.8307708978652955,0.8411622047424316,,0.8422444462776184,N1,N1
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",0.5,npv,0.8190511107444763,0.8228325247764587,,0.8294267296791077,N1,N1
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",validation,accuracy,0.7762002040830486,0.7885158823589906,,0.7934979248749631,M1,M1
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",validation,accuracy,0.7382400252140157,0.6518182492709428,,0.6841851377295859,M0,T5
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",validation,balanced_accuracy,0.6609544471519219,0.6681952300327193,,0.6657374439999215,M1,T4
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",validation,balanced_accuracy,0.5720580392954725,0.593855475842216,,0.6090102386850577,N1,N1
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",validation,sensitivity,0.4767829468787857,0.4762614371321335,,0.4700256080351105,N1,T5
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",validation,sensitivity,0.3062771563658539,0.4990503983617144,,0.5341413496790489,N1,N1
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",validation,specificity,0.8451259474250582,0.8601290229333051,,0.8820559727111672,M0,M0
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",validation,specificity,0.8378389222250909,0.6886605533227177,,0.7471553385081375,M0,T5
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",validation,ppv,0.4236492773185659,0.4386248134871151,,0.4558585047343653,M1,M1
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",validation,ppv,0.3183125020385194,0.2717221083010556,,0.2863261329186303,M1,T5
+*,ISIC 2019 natural hair,hair inside,"unmodified, no hair",validation,npv,0.8767676830291748,0.877637791633606,,0.8758339166641236,N1,T4
+*,ISIC 2019 natural hair,hair outside,"unmodified, no hair",validation,npv,0.839912223815918,0.8581630706787109,,0.8651442766189575,N1,N1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",0.5,accuracy,0.8899759791014288,0.8728477330524653,,0.8972983580802015,M1,M1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",0.5,accuracy,0.819112505391985,0.6966653119712479,,0.8060474456457991,M1,T5
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",0.5,balanced_accuracy,0.5562548578306223,0.5820312647401286,,0.590028614019848,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",0.5,balanced_accuracy,0.5138181299121044,0.4585510100399672,,0.545160831592504,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",0.5,sensitivity,0.1169708994708994,0.1982848324514991,,0.2072486772486772,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",0.5,sensitivity,0.1119797178130511,0.1460185185185185,,0.2189506172839506,N1,N1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",0.5,specificity,0.9955388161903452,0.9657776970287578,,0.9958685859271872,M0,M0
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",0.5,specificity,0.9156565420111576,0.771083501561416,,0.888685860715872,M1,T5
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",0.5,ppv,,0.5607445273327626,,0.8402747252747252,M1,M1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",0.5,ppv,0.1617865853658536,0.0788229968552415,,0.1900552315272668,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",0.5,npv,0.8922676920890809,0.8984773397445679,,0.9001185894012451,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",0.5,npv,0.8838618397712708,0.8695662617683411,,0.8911399483680725,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",validation,accuracy,0.8604290130663648,0.8349678778987247,,0.8947712928480444,M0,M0
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",validation,accuracy,0.5515759976871546,0.4889982441285054,,0.5124217723464113,M1,T5
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",validation,balanced_accuracy,0.6864872048176315,0.6629986458770125,,0.6814701118580826,M1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",validation,balanced_accuracy,0.5028857793652257,0.4938239224610042,,0.5391841887664665,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",validation,sensitivity,0.4532054673721341,0.4346031746031745,,0.4353703703703703,N1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",validation,sensitivity,0.4392680776014109,0.5017019400352734,,0.5734391534391535,M0,M0
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",validation,specificity,0.9197689422631288,0.8913941171508505,,0.9709366455230674,M0,M0
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",validation,specificity,0.5665034811290404,0.4859459048867353,,0.5053128219773774,M1,T5
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",validation,ppv,0.5172796468393347,0.3767626002931167,,0.6027080136186528,M0,M0
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",validation,ppv,0.1228638976559958,0.1147350703033906,,0.134426061719795,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair outside",validation,npv,0.924244737625122,0.920301914215088,,0.9230689764022828,M1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair outside",validation,npv,0.8810582399368286,0.8781309127807617,,0.8947036504745484,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",0.5,accuracy,0.8731867258655619,0.7995745526136399,,0.8069064149886118,N1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",0.5,accuracy,0.9139997357414916,0.9053846667328154,,0.918972599440566,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",0.5,balanced_accuracy,0.567194591579035,0.5583423340715594,,0.5714971824141012,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",0.5,balanced_accuracy,0.5271000335436223,0.5412007709546653,,0.570299281918644,N1,N1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",0.5,sensitivity,0.1989137118676352,0.2676703756865896,,0.2878612817875761,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",0.5,sensitivity,0.0607681814676804,0.1020425309156948,,0.1653556837810471,N1,N1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",0.5,specificity,0.9354754712904348,0.8490142924565293,,0.8551330830406261,N1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",0.5,specificity,0.9934318856195644,0.9803590109936356,,0.9924308669342532,M1,T5
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",0.5,ppv,0.242703634085213,0.1455440890675051,,0.1592757188590478,N1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",0.5,ppv,,0.3385904450372216,,0.6155128205128204,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",0.5,npv,0.9264973640441896,0.9259178042411804,,0.9283067941665648,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",0.5,npv,0.9191118717193604,0.9213060975074768,,0.92636376619339,N1,N1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",validation,accuracy,0.6189971724082999,0.6438639463455044,,0.648359796877065,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",validation,accuracy,0.8706995822108772,0.8259489488646977,,0.8751352053282917,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",validation,balanced_accuracy,0.6024895527746599,0.5889100357782291,,0.5959762612702744,N1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",validation,balanced_accuracy,0.622081969233664,0.6536933849516946,,0.6793239657641459,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",validation,sensitivity,0.582658258139625,0.522572282122568,,0.5674055444498806,M1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",validation,sensitivity,0.3224427936683965,0.4447117090472515,,0.4717415555848201,N1,N1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",validation,specificity,0.6223208474096947,0.6552477894338902,,0.658666467116292,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",validation,specificity,0.9217211447989316,0.8626750608561375,,0.9157963899705212,M1,T5
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",validation,ppv,0.1277297139413872,0.1262470924095025,,0.1288779876722234,N1,N1
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",validation,ppv,0.2847507809428968,0.2339292875744531,,0.3532673524016929,M1,M1
+*,ISIC 2019 natural hair,hair inside,"reversed, hair inside",validation,npv,0.9427332043647766,0.9369140982627868,,0.9390624165534972,N1,T5
+*,ISIC 2019 natural hair,hair outside,"reversed, hair inside",validation,npv,0.9360390782356264,0.9432085752487184,,0.946197521686554,M1,M1
+*,BCN20000,,unmodified,0.5,accuracy,0.8659224541539501,0.8668921729544034,,0.8690381793400181,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,unmodified,0.5,balanced_accuracy,0.7745902142186207,0.7701843890416684,,0.7737598441812856,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,unmodified,0.5,sensitivity,0.6077968973084638,0.5934562535943898,,0.5997547131212035,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,unmodified,0.5,specificity,0.9413835311287776,0.9469125244889472,,0.9477649752413676,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,unmodified,0.5,ppv,0.7536384003459342,0.7670470404031342,,0.7715281386564794,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,unmodified,0.5,npv,0.8914044380187989,0.8885306239128112,,0.8901823997497559,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,unmodified,validation,accuracy,0.8032817202900293,0.8052907234260903,,0.8182479972378669,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,unmodified,validation,balanced_accuracy,0.7976315225774335,0.790771140043708,,0.7939246523975889,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,unmodified,validation,sensitivity,0.7873031375982468,0.7640988203248613,,0.7495926630100457,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,unmodified,validation,specificity,0.8079599075566202,0.8174434597625551,,0.838256641785132,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,unmodified,validation,ppv,0.5502827266518604,0.5573962375549039,,0.5781082986587747,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,unmodified,validation,npv,0.929247772693634,0.922601330280304,,0.9197170853614808,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc inside,0.5,accuracy,0.8650944776398776,0.8647279717860528,,0.8705341627563044,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,0.5,balanced_accuracy,0.7730071950694859,0.7680117104780927,,0.7739511159541677,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,0.5,sensitivity,0.6048369856624979,0.5912583926318229,,0.597564873549011,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc inside,0.5,specificity,0.9411774044764736,0.9447650283243624,,0.9503373583593244,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,0.5,ppv,0.7521972461031396,0.7584771383376477,,0.7792478867361139,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,0.5,npv,0.8906631708145142,0.8877800226211547,,0.8899008989334106,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc inside,validation,accuracy,0.8047754962236393,0.8082652256537045,,0.8182390215427953,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,validation,balanced_accuracy,0.7980692706954493,0.7924363309432453,,0.7936654231034941,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc inside,validation,sensitivity,0.7858245279725782,0.7633635262072144,,0.7488703559053856,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc inside,validation,specificity,0.8103140134183203,0.8215091356792763,,0.8384604903016026,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,validation,ppv,0.5533042233259435,0.5617502070969058,,0.5779002746154912,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc inside,validation,npv,0.9290486454963685,0.9227673411369324,,0.9195371985435484,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc outside,0.5,accuracy,0.8657605529947496,0.8662334502253378,,0.868215932382487,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc outside,0.5,balanced_accuracy,0.7739594510889768,0.7697593203227022,,0.7727066612847528,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc outside,0.5,sensitivity,0.6063205609107791,0.5934562535943898,,0.5982841248859095,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc outside,0.5,specificity,0.9415983412671748,0.9460623870510144,,0.947129197683596,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc outside,0.5,ppv,0.7542270862332607,0.7636058649584394,,0.7683102483411284,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc outside,0.5,npv,0.8910513639450073,0.8884420037269593,,0.889755117893219,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc outside,validation,accuracy,0.8036065938070264,0.8052882725508216,,0.8147638671933743,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc outside,validation,balanced_accuracy,0.7981039709934181,0.79025584005341,,0.7919324557831482,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc outside,validation,sensitivity,0.7880441798782843,0.7626442748703159,,0.7503279571276928,T3 (unmodified + disc inside + disc outside),T5
+*,BCN20000,,disc outside,validation,specificity,0.8081637621085521,0.8178674052365043,,0.8335369544386035,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc outside,validation,ppv,0.5507683937833091,0.5564950070895411,,0.5709727861498568,T3 (unmodified + disc inside + disc outside),T3
+*,BCN20000,,disc outside,validation,npv,0.9295549511909484,0.9221657872200012,,0.9195308804512023,T3 (unmodified + disc inside + disc outside),T5
+*,PAD-UFES-20,,unmodified,0.5,accuracy,0.8363636363636363,0.8575757575757575,,0.8575757575757575,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,0.5,balanced_accuracy,0.8365299823633157,0.8581349206349206,,0.8581349206349206,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,0.5,sensitivity,0.845679012345679,0.8888888888888888,,0.8888888888888888,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,0.5,specificity,0.8273809523809523,0.8273809523809523,,0.8273809523809523,T3 (unmodified + disc inside + disc outside),T5
+*,PAD-UFES-20,,unmodified,0.5,ppv,0.8253012048192772,0.8323699421965318,,0.8323699421965318,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,0.5,npv,0.8475610017776489,0.8853503465652466,,0.8853503465652466,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,validation,accuracy,0.8272727272727273,0.8545454545454545,,0.8515151515151516,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,validation,balanced_accuracy,0.8276014109347443,0.8550485008818343,,0.8519620811287478,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,validation,sensitivity,0.845679012345679,0.8827160493827161,,0.8765432098765432,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,validation,specificity,0.8095238095238095,0.8273809523809523,,0.8273809523809523,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,validation,ppv,0.8106508875739645,0.8313953488372093,,0.8304093567251462,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,unmodified,validation,npv,0.8447204828262329,0.8797468543052673,,0.8742138147354126,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,0.5,accuracy,0.8363636363636363,0.8515151515151516,,0.8515151515151516,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,0.5,balanced_accuracy,0.8365299823633157,0.8521825396825397,,0.8521825396825397,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,0.5,sensitivity,0.845679012345679,0.8888888888888888,,0.8888888888888888,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,0.5,specificity,0.8273809523809523,0.8154761904761905,,0.8154761904761905,T3 (unmodified + disc inside + disc outside),T5
+*,PAD-UFES-20,,disc inside,0.5,ppv,0.8253012048192772,0.8228571428571428,,0.8228571428571428,T3 (unmodified + disc inside + disc outside),T5
+*,PAD-UFES-20,,disc inside,0.5,npv,0.8475610017776489,0.8838709592819214,,0.8838709592819214,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,validation,accuracy,0.8242424242424242,0.8484848484848485,,0.8424242424242424,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,validation,balanced_accuracy,0.8246252204585538,0.8490961199294533,,0.8429232804232805,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,validation,sensitivity,0.845679012345679,0.8827160493827161,,0.8703703703703703,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,validation,specificity,0.8035714285714286,0.8154761904761905,,0.8154761904761905,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,validation,ppv,0.8058823529411765,0.8218390804597702,,0.8197674418604651,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc inside,validation,npv,0.84375,0.8782051205635071,,0.8670886158943176,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,0.5,accuracy,0.8363636363636363,0.8545454545454545,,0.8545454545454545,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,0.5,balanced_accuracy,0.8365299823633157,0.8551587301587301,,0.8551587301587301,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,0.5,sensitivity,0.845679012345679,0.8888888888888888,,0.8888888888888888,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,0.5,specificity,0.8273809523809523,0.8214285714285714,,0.8214285714285714,T3 (unmodified + disc inside + disc outside),T5
+*,PAD-UFES-20,,disc outside,0.5,ppv,0.8253012048192772,0.8275862068965517,,0.8275862068965517,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,0.5,npv,0.8475610017776489,0.8846153616905212,,0.8846153616905212,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,validation,accuracy,0.8333333333333334,0.8515151515151516,,0.8484848484848485,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,validation,balanced_accuracy,0.8335537918871252,0.8520723104056438,,0.8489858906525574,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,validation,sensitivity,0.845679012345679,0.8827160493827161,,0.8765432098765432,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,validation,specificity,0.8214285714285714,0.8214285714285714,,0.8214285714285714,T3 (unmodified + disc inside + disc outside),T5
+*,PAD-UFES-20,,disc outside,validation,ppv,0.8203592814371258,0.8265895953757225,,0.8255813953488372,T3 (unmodified + disc inside + disc outside),T4
+*,PAD-UFES-20,,disc outside,validation,npv,0.8466257452964783,0.8789808750152588,,0.8734177350997925,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,0.5,accuracy,0.911825017088175,0.9166097060833904,,0.9166097060833904,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,0.5,balanced_accuracy,0.8493880698544504,0.8562491936713463,,0.8562491936713463,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,0.5,sensitivity,0.7457044673539519,0.7560137457044673,,0.7560137457044673,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,0.5,specificity,0.9530716723549488,0.9564846416382252,,0.9564846416382252,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,0.5,ppv,0.7977941176470589,0.8118081180811808,,0.8118081180811808,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,0.5,npv,0.9378673434257508,0.9404362440109252,,0.9404362440109252,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,validation,accuracy,0.9029391660970608,0.9070403280929596,,0.9056732740943269,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,validation,balanced_accuracy,0.9058384058735912,0.8954822138559515,,0.901086931025181,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,unmodified,validation,sensitivity,0.9106529209621992,0.8762886597938144,,0.8934707903780069,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,unmodified,validation,specificity,0.9010238907849828,0.9146757679180888,,0.908703071672355,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,validation,ppv,0.6955380577427821,0.7183098591549296,,0.7084468664850136,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,unmodified,validation,npv,0.975970447063446,0.9675090312957764,,0.9717153310775756,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,disc inside,0.5,accuracy,0.911825017088175,0.9172932330827068,,0.9179767600820232,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc inside,0.5,balanced_accuracy,0.8493880698544504,0.8540926310357364,,0.854519252196146,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc inside,0.5,sensitivity,0.7457044673539519,0.7491408934707904,,0.7491408934707904,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc inside,0.5,specificity,0.9530716723549488,0.9590443686006824,,0.9598976109215016,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc inside,0.5,ppv,0.7977941176470589,0.8195488721804511,,0.8226415094339623,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc inside,0.5,npv,0.9378673434257508,0.939014196395874,,0.9390650987625122,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc inside,validation,accuracy,0.8981544771018455,0.9056732740943269,,0.9056732740943269,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc inside,validation,balanced_accuracy,0.9015604658527144,0.8933373796371228,,0.901086931025181,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,disc inside,validation,sensitivity,0.9072164948453608,0.872852233676976,,0.8934707903780069,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,disc inside,validation,specificity,0.8959044368600683,0.9138225255972696,,0.908703071672355,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc inside,validation,ppv,0.6839378238341969,0.7154929577464789,,0.7084468664850136,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc inside,validation,npv,0.9749303460121156,0.9666064977645874,,0.9717153310775756,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,disc outside,0.5,accuracy,0.9111414900888584,0.913192071086808,,0.9138755980861244,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc outside,0.5,balanced_accuracy,0.8489614486940408,0.8541160878692985,,0.8545427090297081,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc outside,0.5,sensitivity,0.7457044673539519,0.7560137457044673,,0.7560137457044673,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc outside,0.5,specificity,0.9522184300341296,0.9522184300341296,,0.9530716723549488,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc outside,0.5,ppv,0.7948717948717948,0.7971014492753623,,0.8,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc outside,0.5,npv,0.9378151297569276,0.9401853680610656,,0.940235674381256,T3 (unmodified + disc inside + disc outside),T3
+*,HAM10000,,disc outside,validation,accuracy,0.901572112098428,0.9063568010936432,,0.9043062200956936,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc outside,validation,balanced_accuracy,0.9036935716547624,0.895055592695542,,0.9002336887043618,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,disc outside,validation,sensitivity,0.9072164948453608,0.8762886597938144,,0.8934707903780069,T3 (unmodified + disc inside + disc outside),T5
+*,HAM10000,,disc outside,validation,specificity,0.9001706484641638,0.9138225255972696,,0.9069965870307168,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc outside,validation,ppv,0.6929133858267716,0.7162921348314607,,0.7046070460704607,T3 (unmodified + disc inside + disc outside),T4
+*,HAM10000,,disc outside,validation,npv,0.9750462174415588,0.967479646205902,,0.9716635942459106,T3 (unmodified + disc inside + disc outside),T5
