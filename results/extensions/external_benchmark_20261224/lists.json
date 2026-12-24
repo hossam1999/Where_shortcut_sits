@@ -38,12 +38,12 @@
   "list": "ph2images/ph2.csv",
   "list_sha256": "32da2461eea77064976e56a6de4e3fa5abaa178a0fac9b2919f5ce9550f3e7d7",
   "images_in_list": 200,
-  "images_found": 0,
-  "missing": "collection not on the machine",
+  "images_found": 200,
+  "missing": [],
   "unit": "image",
   "units": 200,
   "identical_files": 0,
-  "files_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  "files_sha256": "062477a8f32c3cca8c58d29d35afb6229365be03858385a839381e4828beb925"
  },
  "cases_in_both_Derm7pt_lists": 839
 }

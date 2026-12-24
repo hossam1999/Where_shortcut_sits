@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-24 08:28",
+ "utc": "2026-12-24 08:58",
  "train": {
   "/workspace/data/combined_method/crop/ISIC2019_clean.npz": {
    "sha256": "52d8e5390d84bf164a3ae1b529201dd5a4f1fbe0023cf9e19103d339b57c72c8",
@@ -50,6 +50,53 @@
   },
   "/workspace/data/combined_method/n19x/table.csv": {
    "sha256": "bf060fd640e1401b07a277479ad79f4add81a56651641132cea225a293f3cacb"
+  },
+  "/workspace/data/external_benchmark/vit/train_crop_clean.npz": {
+   "sha256": "1590c346d67889f5fc2984d821e9f87b56628ac114ccc4378832dc51e46795c2",
+   "images": 13944,
+   "keys_sha256": "e660493da10807b3247bf3157d1d2fefa904c0df95aeb194365ee06762317d10",
+   "shape": [
+    13944,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/vit/train_crop_inside.npz": {
+   "sha256": "d2940a753aa89ee0f59c0473ad568118cf69074166a3785163c83ab55e6ce5ea",
+   "images": 13944,
+   "keys_sha256": "e660493da10807b3247bf3157d1d2fefa904c0df95aeb194365ee06762317d10",
+   "shape": [
+    13944,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/vit/train_crop_outside.npz": {
+   "sha256": "5cf80fda195a24b1bf099c38eaaebf5aee1357ba61e36785d96039f3cf398f8f",
+   "images": 13944,
+   "keys_sha256": "e660493da10807b3247bf3157d1d2fefa904c0df95aeb194365ee06762317d10",
+   "shape": [
+    13944,
+    1536
+   ]
+  },
+  "/workspace/data/external_benchmark/vit/train_w_inside.npz": {
+   "sha256": "ec639ce59579c092a323c98e2bb9543633e385356b5aa27d3ab5f1eea8abfd1d",
+   "images": 4052,
+   "keys_sha256": "98e41cb7073ccf4fa327ec043db4498e370e3dd807193edb0f9305d40ce5b588",
+   "shape": [
+    4052,
+    4,
+    768
+   ]
+  },
+  "/workspace/data/external_benchmark/vit/train_w_outside.npz": {
+   "sha256": "d01431c19d878c99e3a8cb02815351f304ae8a33ec595a0aa46a3126cb03525b",
+   "images": 4052,
+   "keys_sha256": "98e41cb7073ccf4fa327ec043db4498e370e3dd807193edb0f9305d40ce5b588",
+   "shape": [
+    4052,
+    4,
+    768
+   ]
   },
   "/workspace/data/natural19/pd/n19_clean.npz": {
    "sha256": "ceaa6560f23640c2fe2cfd192ffd02f5c948383c63b00203466864c744a9746e",

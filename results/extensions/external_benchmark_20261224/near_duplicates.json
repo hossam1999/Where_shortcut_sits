@@ -66,6 +66,26 @@
     "12": 132
    }
   },
-  "PH2": "not on the machine"
+  "PH2": {
+   "images": 200,
+   "near_training_or_validation": 23,
+   "near_any_isic2019": 27,
+   "smallest_distance": 4,
+   "images_by_distance": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 3,
+    "5": 0,
+    "6": 3,
+    "7": 0,
+    "8": 21,
+    "9": 0,
+    "10": 43,
+    "11": 0,
+    "12": 81
+   }
+  }
  }
 }
