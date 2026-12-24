@@ -13,7 +13,7 @@ from clean import clean
 
 ROOT = Path(__file__).resolve().parents[2]; E = "scripts/replication/extensions/"
 STUDIES = ["assignments_crossed", "changed_position", "combined_method", "copies_isic2019", "cpt", "encoder_location", "external_benchmark", "final_checks", "final_outputs",
-           "gain_by_position", "hair_location", "hair_specific", "last_checks", "loc_confirm", "marked_sensitivity", "matched_whole", "mskcc_diagnosis", "natural19", "panderm_loc",
+           "gain_by_position", "hair_location", "hair_specific", "last_checks", "loc_confirm", "marked_sensitivity", "matched_whole", "mskcc_diagnosis", "natural19", "own_tests", "panderm_loc",
            "retune_isic", "same_encoder", "x1_followup", "a7_a8_pad"]
 ENTRY = ["scripts/run_transplant.py", "scripts/run_finetune_spec.py", "scripts/run_spec_e13.py", "scripts/data/train_lesion_unet.py", "scripts/data/prepare_isic2019.py", "scripts/data/prepare_spec_cohort.py",
          "scripts/data/train_unet_spec.py", "scripts/replication/isic2019_artifacts/audit.py", E + "closeout/baseline_audit.py"]

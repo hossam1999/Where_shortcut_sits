@@ -21,6 +21,7 @@ Study folders are in `scripts/replication/extensions/` unless a full path is giv
 | ISIC 2019 trap sets | `natural19/`, `copies_isic2019/`, `retune_isic/` |
 | Reweighted method (T5) | `combined_method/` |
 | PanDerm's standard classifier | `panderm_loc/` |
+| Our methods on the test of each published article | `own_tests/` (EPVT, DISC, CPT), `combined_method/` (CBDebug, PanDerm), `isic_matched/` |
 | Training on ISIC 2019, test on other collections | `external_benchmark/` |
 | Nine diagnoses, BCN20000 | `final_outputs/fo_bcn.py`, `scripts/extensions/multiclass_final/` |
 | Accuracy at thresholds, calibration, test populations | `final_outputs/`, `marked_sensitivity/` |
