@@ -189,7 +189,7 @@ def t4():
 def publish():
     m = mods(); import common as C, cm_score as CS; df = C.load_df(); bcn = dict(zip(df.image.astype(str), df.isic_id.astype(str))); stem = lambda q: q.str.replace(r"\.\w+$", "", regex=True); vis = pd.read_csv(mw.PRIV / "visible.csv", dtype={"image": str}); T4 = t4(); a1 = old_rows("a1"); h = a1.set == "HAM10000"; D = pd.concat([a1[~h], saved_ham(a1[h]), old_rows("t0"), read("part1"), read("part2")], ignore_index=True); M = {"script": CODE[1], "files": {}, "groups": "the numbers of A84's committed files"}
     for s, d in D.groupby("set", sort=False):
-        v = d[d.model.str.match(r"[AB]1-") & d.image.isin(set(vis.image[(vis.set == s) & vis.keep])) & [t == COND["inside" if n.endswith("-in") else "outside"] for n, t in zip(d.model, d.test_condition)]]; d = pd.concat([d, v.assign(test_condition=v.test_condition + VISIBLE)], ignore_index=True)
+        v = d[d.model.str.match(r"[AB]1-") & d.image.isin(set(vis.image[(vis.set == s) & vis.keep])) & np.array([t == COND["inside" if n.endswith("-in") else "outside"] for n, t in zip(d.model, d.test_condition)])]; d = pd.concat([d, v.assign(test_condition=v.test_condition + VISIBLE)], ignore_index=True)
         d = d.assign(image=d.image.map(bcn)) if s == "BCN20000" else CS.number_images(d, None) if s == "PAD" else d; d["image"] = stem(d.image); assert d.image.notna().all(); g = T4[s].drop_duplicates(["split", "image"]).set_index(["split", "image"]); q = g.loc[list(zip(d.split, d.image))]; assert (q.label.to_numpy() == d.label.to_numpy()).all(), "labels differ from A84's file"
         a = pd.DataFrame({"g": d.group.to_numpy(), "n": q.group.to_numpy()}).drop_duplicates(); assert a.g.is_unique and a.n.is_unique, "groups differ from A84's file"; d = d.assign(group=q.group.to_numpy().astype(int), study="A86")[["image", "study", "split", "model", "train_condition", "test_condition", "label", "score", "group"]]; CS.check(d, s == "PAD"); f = f"{NAMES[s]}.csv.gz"; z = fo.write_gz(d, mw.PRED / f)
         M["files"][f] = {"rows": len(d), "images": int(d.image.nunique()), "columns": list(d.columns), "sha256": z, "bytes": (mw.PRED / f).stat().st_size}; print("PUBLISHED", f, M["files"][f])
@@ -197,10 +197,14 @@ def publish():
 
 
 # ------------------------------------------------------------------ results from committed files only
+def compute_set(s):
+    boot = mods().boot; f = f"{NAMES[s]}.csv.gz"; assert fo.sha(mw.PRED / f) == json.load(open(mw.PRED / "manifest.json"))["files"][f]["sha256"]; d = pd.read_csv(mw.PRED / f, dtype={"image": str}, float_precision="round_trip"); R = mw.part1(boot, s, d) + mw.part2(boot, s, pd.concat([d[~d.model.str.match(r"[AB]1-")], t4()[s]], ignore_index=True)); print("done", s, flush=True); return R
+
+
 def compute():
-    boot = mods().boot; M = json.load(open(mw.PRED / "manifest.json"))["files"]; T4 = t4(); R = []
-    for s in SETS: f = f"{NAMES[s]}.csv.gz"; assert fo.sha(mw.PRED / f) == M[f]["sha256"]; d = pd.read_csv(mw.PRED / f, dtype={"image": str}, float_precision="round_trip"); R += mw.part1(boot, s, d) + mw.part2(boot, s, pd.concat([d[~d.model.str.match(r"[AB]1-")], T4[s]], ignore_index=True)); print("done", s, flush=True)
-    return R
+    """One process per data set (forked before any thread pool starts); rows in the order of SETS."""
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(len(SETS)) as p: return [r for q in p.map(compute_set, SETS, chunksize=1) for r in q]
 
 
 def write(out):
