@@ -17,3 +17,4 @@ Times are UTC. The protocol is not edited after the first fit on real labels; la
 | 19:25 | choices.json (sha256 9232fc5c…) pushed in 89f8613; the copy on GitHub is identical. Scoring starts now: Parts 1, 3 and 4, once each. |
 | 19:29 | **Scored once:** Parts 1, 3 and 4, each behind its start marker, no crash, no rerun. Predictions published with A80's column whitelist. All intervals have 10,000 valid draws. |
 | 19:31 | REPORT.md written; its tables are built from the committed files. |
+| 19:33 | **Fresh clone of 416a41c, without the private data:** 16 tests pass, every number is rebuilt identically from the committed predictions, the tables are identical, no token, image, feature or clinical field is in the A88 files. Machine total US$10.02; A88 cost US$0.08 and took about half an hour. **A88 is finished.** |
