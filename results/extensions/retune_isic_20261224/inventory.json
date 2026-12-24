@@ -1,0 +1,34 @@
+{
+ "utc": "2026-12-24 15:26",
+ "files_equal_to_the_hash_frozen_by_A83_or_A84": {
+  "/workspace/data/final/pd/cbd224.npz": "795c0d00d6339e87596aac698c083d29a80a1af00b5f80de20fba0d88b20bc26",
+  "/workspace/data/final/pd/cbdloc_inside.npz": "cdf1d47a59057880620b07ca1d8aaeda67023deca77a19422afef3aa37cf46fb",
+  "/workspace/data/final/pd/cbdloc_outside.npz": "bfbc082ef3799e8167056109fa42363f8a2e15d10cd67bda579b845dde8d5e90",
+  "/workspace/data/combined_method/crop/ISIC2018_clean.npz": "d2e7086f48df8922ad00f7e952fbcebe8263c3c05b09ce08a14aeab1fe60b2da",
+  "/workspace/data/combined_method/crop/ISIC2018_inside.npz": "849f7adff289621f3abf70f777f4a60473e409a79c9c287450f86d6d1bef0486",
+  "/workspace/data/combined_method/crop/ISIC2018_outside.npz": "208c33cefd515349cd34d0eec98626f49d9acfb7f638ac1da2904fdfe9b730d8",
+  "/workspace/data/natural19/pd/n19_clean.npz": "ceaa6560f23640c2fe2cfd192ffd02f5c948383c63b00203466864c744a9746e",
+  "/workspace/data/natural19/table.csv": "76d97302fedb65e1b3e80dc7d4ac1322e179dcfc017b359365d0b6ea879f6840",
+  "/workspace/data/p16_cbdebug/split1_train.csv": "2771a48c5c2f37747575ebd8021948bc5af6bb4c86c9129bbb573b8c1fbb4d81",
+  "/workspace/data/p16_cbdebug/split2_train.csv": "778584855b67ae555fb71ac33d6fd38be90858079b8f34e4641e381719d08243",
+  "/workspace/data/p16_cbdebug/split3_train.csv": "30f25a7249ec80efa2d45223340edd7e9eb8832a5af66e8cc04ee26c9cba1567",
+  "/workspace/data/p16_cbdebug/split4_train.csv": "336985834d1fe8279c2f98f279a4725f0146fc67ea5638f4932d7b2ea8b015fd",
+  "/workspace/data/p16_cbdebug/split5_train.csv": "3d1ac3d4463c782d0c9f760d2439d57a4ea9efbe3dcc618c6a8a02e8345f2eaa",
+  "/workspace/data/natural19/traps/trap_sets/train_bias_1_1.csv": "447672f591df78e0de9642ef88d47518da4f148f757b85a3dd3992a8f8d6bc93",
+  "/workspace/data/natural19/traps/trap_sets/train_bias_1_2.csv": "42a5da406d9d414448fbf2408454d59015c92a568fe587122241a5fda255bfe0",
+  "/workspace/data/natural19/traps/trap_sets/train_bias_1_3.csv": "3a16f3fb88f5a42f2f3debc15ff398256957fc87c39e1f837433efa6c4e582e2",
+  "/workspace/data/natural19/traps/trap_sets/train_bias_1_4.csv": "b03deb87058bc00f09e828894ce4c40e1dce760aa16935d4ab576cb858e2d5c1",
+  "/workspace/data/natural19/traps/trap_sets/train_bias_1_5.csv": "23079a3a4c8cefde953c976cf34fa038b5a2ceb5b6bd956f0300225312420bc9"
+ },
+ "files_without_an_earlier_hash_in_A83_or_A84": {
+  "/workspace/data/natural19/dl/ISIC_2019_Training_Metadata.csv": "d93994a8ed201d474de9a7af7e17ec30929cbc4a5220659ecbde17cbe83e9316"
+ },
+ "image_files_hashed": {
+  "2018": 2594,
+  "2019": 20599
+ },
+ "image_files_with_a_byte_identical_twin": {
+  "2018": 0,
+  "2019": 84
+ }
+}

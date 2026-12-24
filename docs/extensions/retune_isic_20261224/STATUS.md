@@ -1,0 +1,13 @@
+# A87: status log
+
+Times are UTC. The protocol is not edited after the first fit on real labels; later facts are written here.
+
+| Time | Fact |
+|---|---|
+| 2026-12-24 15:22 | Start. Machine total US$9.44 at the start of A87 (US$0.127 per hour). Forecast: 2 to 3 hours and about US$0.40; limits 6 hours and US$1. |
+| 15:26 | **Inventory** (`inventory.json`): nothing is missing. The 18 feature files and training tables equal the hashes frozen by A83 or A84. The ISIC 2019 lesion table had no earlier hash there; its hash is recorded now. |
+| 15:26 | **Groups for the folds.** ISIC 2018: no two of the 2,594 image files are byte-identical and no lesion ID is used, so every image is its own group. ISIC 2019: images with the same lesion ID stay together, and byte-identical files too (84 of 20,599 files have a twin). |
+| 15:27 | **The training-only loader** gives the same training images, order, labels, artifact labels and features as the frozen loaders in all ten splits: 1,765 to 1,770 images (ISIC 2018) and 12,143 to 12,156 (ISIC 2019). As in A75, A77, A83 and A84 these are the released training images that have disc copies (released: 1,822 and 12,359 in split 1). |
+| 15:28 | **Reading of the protocol, fixed before any fit of the selection:** (1) "Unmarked, inside and outside copies" for T4 and T5: every held-out image is scored in all three versions. A84 put the disc only on validation images that carry it in the training environment, 90/10 linked to the label; that would bring a link back into the score. (2) A setting that fails in any of the five folds is excluded; so is one whose refit on all training images fails, and then the next best is taken. The older rule that stops an arm when more than half of its settings fail is not used, because section 1 has its own rule. (3) If no artifact label is eligible in a held-out fold (fewer than 3 images with or without it in a class), its weights are 1 for that label, as in A83 and A84. |
+| 15:28 | **Code.** Cross-validation solves the settings of a grid side by side with A84's `fit_grid`; the refit on all training images uses A83's solver for N0, N1 and RW-all and A84's for T4 and T5. While the selection runs, a guard raises an error if a validation file, a test file or a file with predictions is opened. |
+| 15:28 | **All 20 tests on made-up data pass** (section 6, step 2): folds never mix fitted and held-out rows or divide a group; held-out rows change no fitted weight, map or scale; no validation or test file is opened; equal weights give N0 back; other test labels change no setting; the refits equal the frozen classifiers. |
